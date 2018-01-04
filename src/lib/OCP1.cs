@@ -1,0 +1,617 @@
+/* Basic encoding/decoding functions */
+
+using System;
+using System.Collections.Generic;
+
+namespace DeusO.AES70 {
+
+  public static class OCP1 {
+
+    public interface IDataType {
+      uint OCP1EncodedLength();
+      uint OCP1Encode(byte[] buffer, uint pos);
+    }
+
+    public abstract class DataType : IDataType {
+      public abstract uint OCP1EncodedLength();
+      public abstract uint OCP1Encode(byte[] buffer, uint pos);
+      public byte[] OCP1Encode() {
+        uint bytes = OCP1EncodedLength();
+        byte[] ret = new byte[bytes];
+        OCP1Encode(ret, 0);
+        return ret;
+      }
+    }
+
+    public delegate uint DecodeFunc<T>(
+        byte[] buffer, uint pos, out T ret);
+
+    /* Decoder functions */
+
+    public static uint DecodeUInt8(byte[] buffer, uint pos,
+                                   out System.Byte v)
+    {
+      v = buffer[pos];
+      return pos+1;
+    }
+
+    public static uint DecodeUInt16(byte[] buffer, uint pos,
+                                    out System.UInt16 v)
+    {
+      int tmp = ((ushort)buffer[pos+0] << 8) | (ushort)buffer[pos+1];
+      v = (ushort)tmp;
+      return pos + 2;
+    }
+
+    public static uint DecodeBoolean(byte[] buffer, uint pos,
+                                     out bool v) {
+      v = buffer[pos] != 0;
+      return pos+1;
+    }
+
+    public static uint DecodeUInt32(byte[] buffer, uint pos,
+                                    out System.UInt32 v) {
+      v = ((uint)buffer[pos+0] << 24) |
+          ((uint)buffer[pos+1] << 16) |
+          ((uint)buffer[pos+2] <<  8) |
+           (uint)buffer[pos+3];
+      return pos + 4;
+    }
+
+    public static uint DecodeUInt64(byte[] buffer, uint pos,
+                                    out System.UInt64 v) {
+      v = ((uint)buffer[pos+0] << 56) |
+          ((uint)buffer[pos+1] << 48) |
+          ((uint)buffer[pos+2] << 40) |
+          ((uint)buffer[pos+3] << 32) |
+          ((uint)buffer[pos+4] << 24) |
+          ((uint)buffer[pos+5] << 16) |
+          ((uint)buffer[pos+6] <<  8) |
+           (uint)buffer[pos+7];
+      return pos + 8;
+    }
+
+    public static uint DecodeInt8(byte[] buffer, uint pos,
+                                  out System.SByte v) {
+      byte tmp;
+      pos = DecodeUInt8(buffer, pos, out tmp);
+      v = (sbyte)tmp;
+      return pos;
+    }
+
+    public static uint DecodeInt16(byte[] buffer, uint pos,
+                                   out System.Int16 v) {
+      ushort tmp;
+      pos = DecodeUInt16(buffer, pos, out tmp);
+      v = (short)tmp;
+      return pos;
+    }
+
+    public static uint DecodeInt32(byte[] buffer, uint pos,
+                                   out System.Int32 v) {
+      uint tmp;
+      pos = DecodeUInt32(buffer, pos, out tmp);
+      v = (int)tmp;
+      return pos;
+    }
+
+    public static uint DecodeInt64(byte[] buffer, uint pos,
+                                   out System.Int64 v) {
+      ulong tmp;
+      pos = DecodeUInt64(buffer, pos, out tmp);
+      v = (long)tmp;
+      return pos;
+    }
+
+    public static uint DecodeSingle(byte[] buffer, uint pos,
+                                    out System.Single v) {
+      int tmp;
+      pos = DecodeInt32(buffer, pos, out tmp);
+      v = BitConverter.ToSingle(BitConverter.GetBytes(tmp), 0);
+      return pos;
+    }
+
+    public static uint DecodeDouble(byte[] buffer, uint pos,
+                                    out System.Double v) {
+      long tmp;
+      pos = DecodeInt64(buffer, pos, out tmp);
+      v = BitConverter.Int64BitsToDouble((int)tmp);
+      return pos;
+    }
+
+    public static DecodeFunc<byte[]> DecoderBlobFixedLen(ushort n) {
+      return (byte[] buffer, uint pos, out byte[] v) => {
+        byte[] ret = new byte[n];
+        Array.Copy(buffer, pos, ret, 0, n);
+        pos += n;
+        v = ret;
+        return pos;
+      };
+    }
+
+    public static uint DecodeBlob(byte[] buffer, uint pos,
+                                  out byte[] v) {
+      ushort n;
+      pos = DecodeUInt16(buffer, pos, out n);
+      byte[] ret = new byte[n];
+      Array.Copy(buffer, pos, ret, 0, n);
+      pos += n;
+      v = ret;
+      return pos;
+    }
+
+    private static uint utf8_encoded_length(byte[] buffer, uint pos, uint codepoints) {
+      uint i = pos;
+
+      while (codepoints-- > 0) {
+        byte c = buffer[i];
+        i ++;
+        if (c <= 0x9f) continue;
+        i ++;
+        if (c == 0xa0) continue;
+        i ++;
+        if (c <= 0xf5) continue;
+        i ++;
+        if (c <= 0xfb) continue;
+        i ++;
+      }
+
+      return i - pos;
+    }
+
+    public static uint DecodeString(byte[] buffer, uint pos,
+                                    out string v) {
+      ushort codepoints;
+      pos = DecodeUInt16(buffer, pos, out codepoints);
+      uint bytes = utf8_encoded_length(buffer, pos, codepoints);
+      byte[] tmp = new byte[bytes];
+      Array.Copy(buffer, pos, tmp, 0, bytes);
+      v = System.Text.Encoding.UTF8.GetString(tmp);
+      pos += bytes;
+      return pos;
+    }
+
+    public static uint DecodeEnum8<T>(byte[] buffer, uint pos,
+                                            out T v)
+      where T : struct, IConvertible
+    {
+      byte tmp;
+      pos = DecodeUInt8(buffer, pos, out tmp);
+      v = (T)Enum.ToObject(typeof(T), tmp);
+      return pos;
+    }
+
+    public static uint DecodeEnum16<T>(byte[] buffer, uint pos,
+                                       out T v)
+      where T : struct, IConvertible
+    {
+      ushort tmp;
+      pos = DecodeUInt16(buffer, pos, out tmp);
+      v = (T)Enum.ToObject(typeof(T), tmp);
+      return pos;
+    }
+
+    public static DecodeFunc<T[]> DecoderArray<T>(
+      DecodeFunc<T> decode)
+    {
+      return (byte[] buffer, uint pos, out T[] v) => {
+        ushort n;
+        pos = DecodeUInt16(buffer, pos, out n);
+        T[] ret = new T[n];
+
+        for (ushort i = 0; i < n; i++) {
+          pos = decode(buffer, pos, out ret[i]);
+        }
+
+        v = ret;
+
+        return pos;
+      };
+    }
+
+    public static DecodeFunc<T[,]> DecoderMatrix<T>(
+      DecodeFunc<T> decode)
+    {
+      return (byte[] buffer, uint pos, out T[,] v) => {
+        ushort n;
+        ushort k;
+        pos = DecodeUInt16(buffer, pos, out n);
+        pos = DecodeUInt16(buffer, pos, out k);
+
+        T[,] ret = new T[n,k];
+
+        /* FIXME: probably wrong */
+        for (ushort j = 0; j < k; j++) {
+          for (ushort i = 0; i < n; i++) {
+            pos = decode(buffer, pos, out ret[i, j]);
+          }
+        }
+
+        v = ret;
+
+        return pos;
+      };
+    }
+
+    public static DecodeFunc<Dictionary<TKey, TValue>>
+    DecoderMap<TKey,TValue>(
+      DecodeFunc<TKey> decode_key, DecodeFunc<TValue> decode_value)
+    {
+      return (byte[] buffer, uint pos, out Dictionary<TKey, TValue> v) => {
+        ushort n;
+        pos = DecodeUInt16(buffer, pos, out n);
+
+        Dictionary<TKey, TValue> ret = new Dictionary<TKey, TValue>(n);
+
+        for (ushort i = 0; i < n; i++) {
+          TKey key;
+          TValue value;
+
+          pos = decode_key(buffer, pos, out key);
+          pos = decode_value(buffer, pos, out value);
+
+          ret.Add(key, value);
+        }
+
+        v = ret;
+
+        return pos;
+      };
+    }
+
+    public static DecodeFunc<Dictionary<TKey, List<TValue>>>
+    DecoderMultiMap<TKey, TValue>(
+     DecodeFunc<TKey> decode_key, DecodeFunc<TValue> decode_value)
+    {
+      return (byte[] buffer, uint pos, out Dictionary<TKey, List<TValue>> v)
+          => {
+        ushort n;
+
+        pos = DecodeUInt16(buffer, pos, out n);
+
+        Dictionary<TKey, List<TValue>> ret = new Dictionary<TKey, List<TValue>>(n);
+
+        for (ushort i = 0; i < n; i++) {
+          TKey key;
+          TValue value;
+
+          pos = decode_key(buffer, pos, out key);
+          pos = decode_value(buffer, pos, out value);
+
+          List<TValue> tmp;
+
+          if (ret.TryGetValue(key, out tmp)) {
+            tmp.Add(value);
+          } else {
+            tmp = new List<TValue>();
+            tmp.Add(value);
+            ret.Add(key, tmp);
+          }
+        }
+
+        v = ret;
+
+        return pos;
+      };
+    }
+
+    /* Encoder functions */
+
+    public delegate uint EncodedLengthFunc<T>(T ret);
+
+    public static uint EncodedLengthUInt8(byte v) { return 1; }
+    public static uint EncodedLengthInt8(sbyte v) { return 1; }
+    public static uint EncodedLengthBoolean(bool v) { return 1; }
+    public static uint EncodedLengthUInt16(ushort v) { return 2; }
+    public static uint EncodedLengthInt16(short v) { return 2; }
+    public static uint EncodedLengthUInt32(uint v) { return 4; }
+    public static uint EncodedLengthInt32(int v) { return 4; }
+    public static uint EncodedLengthUInt64(ulong v) { return 8; }
+    public static uint EncodedLengthInt64(long v) { return 8; }
+    public static uint EncodedLengthSingle(float v) { return 4; }
+    public static uint EncodedLengthDouble(double v) { return 8; }
+
+    public static uint EncodedLengthEnum8<T>(T v) {
+      return 1;
+    }
+
+    public static uint EncodedLengthEnum16<T>(T v) {
+      return 2;
+    }
+
+    public static uint EncodedLengthBlob(byte[] v) {
+      return 2 + (uint)v.Length;
+    }
+
+    public static uint EncodedLengthString(string v) {
+      uint bytes = 2;
+      bytes += (uint)System.Text.Encoding.UTF8.GetByteCount(v);
+      return bytes;
+    }
+
+    public static EncodedLengthFunc<byte[]> EncodedLengthBlobFixedLen(uint n) {
+      return (byte[] v) => {
+        /* check if length is correct and throw an exception otherwise */
+        return n;
+      };
+    }
+
+    public static EncodedLengthFunc<T> EncodedLengthClass<T>()
+      where T : class, IDataType
+    {
+      return (T v) => v.OCP1EncodedLength();
+    }
+
+    public static EncodedLengthFunc<T[]> EncodedLengthArray<T>(
+      EncodedLengthFunc<T> len)
+    {
+      return (T[] v) => {
+        uint bytes = 2;
+        for (int i = 0; i < v.Length; i++) {
+          bytes += len(v[i]);
+        }
+        return bytes;
+      };
+    }
+
+    public static EncodedLengthFunc<T[,]> EncodedLengthMatrix<T>(
+      EncodedLengthFunc<T> len)
+    {
+      return (T[,] v) => {
+        uint bytes = 2 + 2;
+        for (int j = 0; j < v.GetLength(0); j++) {
+          for (int i = 0; i < v.GetLength(1); i++) {
+            bytes += len(v[j,i]);
+          }
+        }
+        return bytes;
+      };
+    }
+
+    public static EncodedLengthFunc<Dictionary<TKey, TValue>>
+    EncodedLengthMap<TKey,TValue>(
+      EncodedLengthFunc<TKey> len_key,
+      EncodedLengthFunc<TValue> len_value)
+    {
+      return (Dictionary<TKey, TValue> v) => {
+        uint bytes = 2;
+        foreach(KeyValuePair<TKey, TValue> entry in v)
+        {
+          bytes += len_key(entry.Key);
+          bytes += len_value(entry.Value);
+        }
+        return bytes;
+      };
+    }
+
+    public static EncodedLengthFunc<Dictionary<TKey, List<TValue>>>
+    EncodedLengthMultiMap<TKey,TValue>(
+      EncodedLengthFunc<TKey> len_key,
+      EncodedLengthFunc<TValue> len_value)
+    {
+      return (Dictionary<TKey, List<TValue>> v) => {
+        uint bytes = 2;
+        foreach(KeyValuePair<TKey, List<TValue>> entry in v)
+        {
+          uint key_bytes = len_key(entry.Key);
+          foreach (TValue tmp in entry.Value) {
+            bytes += key_bytes + len_value(tmp);
+          }
+        }
+        return bytes;
+      };
+    }
+
+    /* actual encoders */
+
+    public delegate uint EncodeFunc<T>(byte[] buffer, uint pos, T ret);
+
+    public static uint EncodeUInt8(byte[] buffer, uint pos,
+                                   System.Byte v)
+    {
+      buffer[pos] = v;
+      return pos+1;
+    }
+
+    public static uint EncodeUInt16(byte[] buffer, uint pos,
+                                    System.UInt16 v)
+    {
+      buffer[pos+0] = (byte)(v >> 8);
+      buffer[pos+1] = (byte)v;
+      return pos + 2;
+    }
+
+    public static uint EncodeBoolean(byte[] buffer, uint pos, bool v) {
+      buffer[pos] = (byte)(v ? 1 : 0);
+      return pos+1;
+    }
+
+    public static uint EncodeUInt32(byte[] buffer, uint pos,
+                                    System.UInt32 v) {
+      buffer[pos+0] = (byte)(v >> 24);
+      buffer[pos+1] = (byte)(v >> 16);
+      buffer[pos+2] = (byte)(v >> 8);
+      buffer[pos+3] = (byte)(v);
+      return pos + 4;
+    }
+
+    public static uint EncodeUInt64(byte[] buffer, uint pos,
+                                    System.UInt64 v) {
+      buffer[pos+0] = (byte)(v >> 56);
+      buffer[pos+1] = (byte)(v >> 48);
+      buffer[pos+2] = (byte)(v >> 40);
+      buffer[pos+3] = (byte)(v >> 32);
+      buffer[pos+4] = (byte)(v >> 24);
+      buffer[pos+5] = (byte)(v >> 16);
+      buffer[pos+6] = (byte)(v >> 8);
+      buffer[pos+7] = (byte)(v);
+      return pos + 8;
+    }
+
+    public static uint EncodeInt8(byte[] buffer, uint pos,
+                                  System.SByte v) {
+      byte tmp = (byte)v;
+      return EncodeUInt8(buffer, pos, tmp);
+    }
+
+    public static uint EncodeInt16(byte[] buffer, uint pos,
+                                   System.Int16 v) {
+      ushort tmp = (ushort)v;
+      return EncodeUInt16(buffer, pos, tmp);
+    }
+
+    public static uint EncodeInt32(byte[] buffer, uint pos,
+                                   System.Int32 v) {
+      uint tmp = (uint)v;
+      return EncodeUInt32(buffer, pos, tmp);
+    }
+
+    public static uint EncodeInt64(byte[] buffer, uint pos,
+                                   System.Int64 v) {
+      ulong tmp = (ulong)v;
+      return EncodeUInt64(buffer, pos, tmp);
+    }
+
+    public static uint EncodeSingle(byte[] buffer, uint pos,
+                                    System.Single v) {
+      int tmp = BitConverter.ToInt32(BitConverter.GetBytes(v), 0);
+      return EncodeInt32(buffer, pos, tmp);
+    }
+
+    public static uint EncodeDouble(byte[] buffer, uint pos,
+                                    System.Double v) {
+      long tmp = BitConverter.DoubleToInt64Bits(v);
+      return EncodeInt64(buffer, pos, tmp);
+    }
+
+    public static EncodeFunc<byte[]> EncoderBlobFixedLen(ushort n) {
+      return (byte[] buffer, uint pos, byte[] v) => {
+        Array.Copy(v, 0, buffer, pos, n);
+        pos += n;
+        return pos;
+      };
+    }
+
+    public static uint EncodeBlob(byte[] buffer, uint pos,
+                                  byte[] v) {
+      /* FIXME: check length */
+      ushort n = (ushort)v.Length;
+      pos = EncodeUInt16(buffer, pos, n);
+      Array.Copy(v, 0, buffer, pos, n);
+      pos += n;
+      return pos;
+    }
+
+    public static uint EncodeString(byte[] buffer, uint pos,
+                                    string v) {
+      /* FIXME: check length */
+      ushort codepoints = (ushort)v.Length;
+      pos = EncodeUInt16(buffer, pos, codepoints);
+      pos += (uint)System.Text.Encoding.UTF8.GetBytes(
+        v, 0, (int)codepoints, buffer, (int)pos);
+      return pos;
+    }
+
+    public static uint EncodeEnum8<T>(byte[] buffer, uint pos,
+                                      T v)
+      where T : struct, IConvertible
+    {
+      byte tmp = Convert.ToByte(v);
+      return EncodeUInt8(buffer, pos, tmp);
+    }
+
+    public static uint EncodeEnum16<T>(byte[] buffer, uint pos,
+                                       T v)
+      where T : struct, IConvertible
+    {
+      ushort tmp = Convert.ToUInt16(v);
+      return EncodeUInt16(buffer, pos, tmp);
+    }
+
+    public static EncodeFunc<T[]> EncoderArray<T>(
+      EncodeFunc<T> encode)
+    {
+      return (byte[] buffer, uint pos, T[] v) => {
+        ushort n = (ushort)v.Length;
+        pos = EncodeUInt16(buffer, pos, n);
+
+        for (ushort i = 0; i < n; i++) {
+          pos = encode(buffer, pos, v[i]);
+        }
+
+        return pos;
+      };
+    }
+
+    public static EncodeFunc<T[,]> EncoderMatrix<T>(
+      EncodeFunc<T> encode)
+    {
+      return (byte[] buffer, uint pos, T[,] v) => {
+        /* FIXME: check length */
+        ushort n = (ushort)v.GetLength(0);
+        ushort k = (ushort)v.GetLength(1);
+        pos = EncodeUInt16(buffer, pos, n);
+        pos = EncodeUInt16(buffer, pos, k);
+
+        /* FIXME: probably wrong */
+        for (ushort j = 0; j < k; j++) {
+          for (ushort i = 0; i < n; i++) {
+            pos = encode(buffer, pos, v[i, j]);
+          }
+        }
+
+        return pos;
+      };
+    }
+
+    public static EncodeFunc<Dictionary<TKey, TValue>>
+    EncoderMap<TKey,TValue>(
+      EncodeFunc<TKey> encode_key, EncodeFunc<TValue> encode_value)
+    {
+      return (byte[] buffer, uint pos, Dictionary<TKey, TValue> v) => {
+        /* FIXME: check count */
+        ushort n = (ushort)v.Count;
+        pos = EncodeUInt16(buffer, pos, n);
+
+        foreach(KeyValuePair<TKey, TValue> entry in v) {
+          pos = encode_key(buffer, pos, entry.Key);
+          pos = encode_value(buffer, pos, entry.Value);
+        }
+
+        return pos;
+      };
+    }
+
+    public static EncodeFunc<Dictionary<TKey, List<TValue>>>
+    EncoderMultiMap<TKey, TValue>(
+     EncodeFunc<TKey> encode_key, EncodeFunc<TValue> encode_value)
+    {
+      return (byte[] buffer, uint pos, Dictionary<TKey, List<TValue>> v)
+          => {
+        ushort n = 0;
+
+        uint len_pos = pos;
+
+        pos += 2;
+
+        foreach(KeyValuePair<TKey, List<TValue>> entry in v) {
+          foreach (TValue value in entry.Value) {
+            pos = encode_key(buffer, pos, entry.Key);
+            pos = encode_value(buffer, pos, value);
+            n ++;
+          }
+        }
+
+        EncodeUInt16(buffer, len_pos, n);
+
+        return pos;
+      };
+    }
+
+    public static EncodeFunc<T> EncodeClass<T>()
+      where T : class, IDataType
+    {
+      return (byte[] buffer, uint pos, T v) => v.OCP1Encode(buffer, pos);
+    }
+  }
+}
