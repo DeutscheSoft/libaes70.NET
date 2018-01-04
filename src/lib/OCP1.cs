@@ -1,6 +1,7 @@
 /* Basic encoding/decoding functions */
 
 using System;
+using System.Collections;
 using System.Collections.Generic;
 
 namespace DeusO.AES70 {
@@ -38,85 +39,124 @@ namespace DeusO.AES70 {
     public static uint DecodeUInt16(byte[] buffer, uint pos,
                                     out System.UInt16 v)
     {
-      int tmp = ((ushort)buffer[pos+0] << 8) | (ushort)buffer[pos+1];
-      v = (ushort)tmp;
-      return pos + 2;
+      unchecked
+      {
+        int tmp = ((ushort)buffer[pos+0] << 8) | (ushort)buffer[pos+1];
+        v = (ushort)tmp;
+        return pos + 2;
+      }
     }
 
     public static uint DecodeBoolean(byte[] buffer, uint pos,
-                                     out bool v) {
-      v = buffer[pos] != 0;
-      return pos+1;
+                                     out bool v)
+    {
+      unchecked
+      {
+        v = buffer[pos] != 0;
+        return pos+1;
+      }
     }
 
     public static uint DecodeUInt32(byte[] buffer, uint pos,
-                                    out System.UInt32 v) {
-      v = ((uint)buffer[pos+0] << 24) |
-          ((uint)buffer[pos+1] << 16) |
-          ((uint)buffer[pos+2] <<  8) |
-           (uint)buffer[pos+3];
-      return pos + 4;
+                                    out System.UInt32 v)
+    {
+      unchecked
+      {
+        v = ((uint)buffer[pos+0] << 24) |
+            ((uint)buffer[pos+1] << 16) |
+            ((uint)buffer[pos+2] <<  8) |
+             (uint)buffer[pos+3];
+        return pos + 4;
+      }
     }
 
     public static uint DecodeUInt64(byte[] buffer, uint pos,
-                                    out System.UInt64 v) {
-      v = ((uint)buffer[pos+0] << 56) |
-          ((uint)buffer[pos+1] << 48) |
-          ((uint)buffer[pos+2] << 40) |
-          ((uint)buffer[pos+3] << 32) |
-          ((uint)buffer[pos+4] << 24) |
-          ((uint)buffer[pos+5] << 16) |
-          ((uint)buffer[pos+6] <<  8) |
-           (uint)buffer[pos+7];
-      return pos + 8;
+                                    out System.UInt64 v)
+    {
+      unchecked
+      {
+        v = ((ulong)buffer[pos+0] << 56) |
+            ((ulong)buffer[pos+1] << 48) |
+            ((ulong)buffer[pos+2] << 40) |
+            ((ulong)buffer[pos+3] << 32) |
+            ((ulong)buffer[pos+4] << 24) |
+            ((ulong)buffer[pos+5] << 16) |
+            ((ulong)buffer[pos+6] <<  8) |
+             (ulong)buffer[pos+7];
+        return pos + 8;
+      }
     }
 
     public static uint DecodeInt8(byte[] buffer, uint pos,
-                                  out System.SByte v) {
-      byte tmp;
-      pos = DecodeUInt8(buffer, pos, out tmp);
-      v = (sbyte)tmp;
-      return pos;
+                                  out System.SByte v)
+    {
+      unchecked
+      {
+        byte tmp;
+        pos = DecodeUInt8(buffer, pos, out tmp);
+        v = (sbyte)tmp;
+        return pos;
+      }
     }
 
     public static uint DecodeInt16(byte[] buffer, uint pos,
-                                   out System.Int16 v) {
-      ushort tmp;
-      pos = DecodeUInt16(buffer, pos, out tmp);
-      v = (short)tmp;
-      return pos;
+                                   out System.Int16 v)
+    {
+      unchecked
+      {
+        ushort tmp;
+        pos = DecodeUInt16(buffer, pos, out tmp);
+        v = (short)tmp;
+        return pos;
+      }
     }
 
     public static uint DecodeInt32(byte[] buffer, uint pos,
-                                   out System.Int32 v) {
-      uint tmp;
-      pos = DecodeUInt32(buffer, pos, out tmp);
-      v = (int)tmp;
-      return pos;
+                                   out System.Int32 v)
+    {
+      unchecked
+      {
+        uint tmp;
+        pos = DecodeUInt32(buffer, pos, out tmp);
+        v = (int)tmp;
+        return pos;
+      }
     }
 
     public static uint DecodeInt64(byte[] buffer, uint pos,
-                                   out System.Int64 v) {
-      ulong tmp;
-      pos = DecodeUInt64(buffer, pos, out tmp);
-      v = (long)tmp;
-      return pos;
+                                   out System.Int64 v)
+    {
+      unchecked
+      {
+        ulong tmp;
+        pos = DecodeUInt64(buffer, pos, out tmp);
+        v = (long)tmp;
+        return pos;
+      }
     }
 
     public static uint DecodeSingle(byte[] buffer, uint pos,
-                                    out System.Single v) {
-      int tmp;
-      pos = DecodeInt32(buffer, pos, out tmp);
-      v = BitConverter.ToSingle(BitConverter.GetBytes(tmp), 0);
-      return pos;
+                                    out System.Single v)
+    {
+      unchecked
+      {
+        int tmp;
+        pos = DecodeInt32(buffer, pos, out tmp);
+        v = BitConverter.ToSingle(BitConverter.GetBytes(tmp), 0);
+        return pos;
+      }
     }
 
     public static uint DecodeDouble(byte[] buffer, uint pos,
-                                    out System.Double v) {
-      long tmp;
-      pos = DecodeInt64(buffer, pos, out tmp);
-      v = BitConverter.Int64BitsToDouble((int)tmp);
-      return pos;
+                                    out System.Double v)
+    {
+      unchecked
+      {
+        long tmp;
+        pos = DecodeInt64(buffer, pos, out tmp);
+        v = BitConverter.Int64BitsToDouble((int)tmp);
+        return pos;
+      }
     }
 
     public static DecodeFunc<byte[]> DecoderBlobFixedLen(ushort n) {
@@ -138,6 +178,23 @@ namespace DeusO.AES70 {
       pos += n;
       v = ret;
       return pos;
+    }
+
+    static uint low_decode_bitstring(byte[] buffer, uint pos, ushort len, out BitArray v) {
+      BitArray tmp = new BitArray((int)len);
+
+      for (ushort k = 0; k < len; k++) {
+         tmp.Set((int)k, (buffer[ pos + k >> 3 ] & (128 >> (k & 7))) != 0);
+      }
+
+      v = tmp;
+      return pos + (uint)((len + 7) >> 3);
+    }
+
+    public static uint DecodeBitstring(byte[] buffer, uint pos, out BitArray v) {
+      ushort n;
+      pos = DecodeUInt16(buffer, pos, out n);
+      return low_decode_bitstring(buffer, pos, n, out v);
     }
 
     private static uint utf8_encoded_length(byte[] buffer, uint pos, uint codepoints) {
@@ -323,6 +380,10 @@ namespace DeusO.AES70 {
       return 2 + (uint)v.Length;
     }
 
+    public static uint EncodedLengthBitstring(BitArray v) {
+      return 2 + (((uint)v.Length + 7) >> 3);
+    }
+
     public static uint EncodedLengthString(string v) {
       uint bytes = 2;
       bytes += (uint)System.Text.Encoding.UTF8.GetByteCount(v);
@@ -333,6 +394,13 @@ namespace DeusO.AES70 {
       return (byte[] v) => {
         /* check if length is correct and throw an exception otherwise */
         return n;
+      };
+    }
+
+    public static EncodedLengthFunc<BitArray> EncodedLengthBitstringFixedLen(ushort n) {
+      return (BitArray v) => {
+        /* check if length is correct and throw an exception otherwise */
+        return (uint)((n + 7) >> 3);
       };
     }
 
@@ -493,13 +561,48 @@ namespace DeusO.AES70 {
     }
 
     public static uint EncodeBlob(byte[] buffer, uint pos,
-                                  byte[] v) {
+                                  byte[] v)
+    {
       /* FIXME: check length */
       ushort n = (ushort)v.Length;
       pos = EncodeUInt16(buffer, pos, n);
       Array.Copy(v, 0, buffer, pos, n);
       pos += n;
       return pos;
+    }
+
+    static uint low_encode_bitstring(byte[] buffer, uint pos, BitArray v,
+                                     ushort len)
+    {
+      int bytes = (len + 7) >> 3;
+
+      int k = 0;
+
+      for (int i = 0; i < bytes; i++) {
+        byte tmp = 0;
+
+        for (int j = 0; j < 8 && k < len; k++, j++) {
+          if (v.Get(k)) {
+            tmp |= (byte)(128 >> j);
+          }
+        }
+
+        buffer[pos+i] = tmp;
+      }
+
+      return pos + (uint)bytes;
+    }
+
+    public static uint EncodeBitstring(byte[] buffer, uint pos, BitArray v) {
+      ushort n = (ushort)v.Length;
+      pos = EncodeUInt16(buffer, pos, n);
+      return low_encode_bitstring(buffer, pos, v, n);
+    }
+
+    public static EncodeFunc<BitArray> EncoderBitstringFixedLen(ushort n) {
+      return (byte[] buffer, uint pos, BitArray v) => {
+        return low_encode_bitstring(buffer, pos, v, n);
+      };
     }
 
     public static uint EncodeString(byte[] buffer, uint pos,
