@@ -154,7 +154,7 @@ namespace DeusO.AES70 {
       {
         long tmp;
         pos = DecodeInt64(buffer, pos, out tmp);
-        v = BitConverter.Int64BitsToDouble((int)tmp);
+        v = BitConverter.Int64BitsToDouble(tmp);
         return pos;
       }
     }
