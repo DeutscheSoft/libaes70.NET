@@ -74,7 +74,7 @@ namespace DeusO.AES70 {
   /// this standard, in the section entitled "Class identifiers". The UML
   /// definition given here is intended to be identical, but in the case of
   /// any discrepancy, Part 1 shall be definitive..
-  using OcaClassID = System.String;
+  // using OcaClassID = System.UInt16[];
   
   /// The datatype of a 16-bit bitset member
   using OcaBitSetItem16 = System.UInt16;
@@ -413,7 +413,7 @@ namespace DeusO.AES70 {
   
   public class OcaClassIdentification : OCP1.DataType {
   
-    public System.String ClassID;
+    public System.UInt16[] ClassID;
   
     /// Version number of the class.
     public System.UInt16 ClassVersion;
@@ -422,16 +422,16 @@ namespace DeusO.AES70 {
     public OcaClassIdentification() {
     }
   
-    public OcaClassIdentification(System.String ClassID, System.UInt16 ClassVersion) {
+    public OcaClassIdentification(System.UInt16[] ClassID, System.UInt16 ClassVersion) {
       this.ClassID = ClassID;
       this.ClassVersion = ClassVersion;
     }
   
     public static uint OCP1Decode(System.Byte[] buffer, uint pos,
                                   out OcaClassIdentification v) {
-      System.String ClassID;
+      System.UInt16[] ClassID;
       System.UInt16 ClassVersion;
-      pos = OCP1.DecodeString(buffer, pos, out ClassID);
+      pos = OCP1.DecoderArray<System.UInt16>(OCP1.DecodeUInt16)(buffer, pos, out ClassID);
       pos = OCP1.DecodeUInt16(buffer, pos, out ClassVersion);
       v = new OcaClassIdentification(ClassID, ClassVersion);
       return pos;
@@ -439,13 +439,13 @@ namespace DeusO.AES70 {
   
     public override uint OCP1EncodedLength() {
       uint bytes = 0;
-      bytes += OCP1.EncodedLengthString(ClassID);
+      bytes += OCP1.EncodedLengthArray<System.UInt16>(OCP1.EncodedLengthUInt16)(ClassID);
       bytes += OCP1.EncodedLengthUInt16(ClassVersion);
       return bytes;
     }
   
     public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
-      pos = OCP1.EncodeString(buffer, pos, ClassID);
+      pos = OCP1.EncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, ClassID);
       pos = OCP1.EncodeUInt16(buffer, pos, ClassVersion);
       return pos;
     }
@@ -915,7 +915,7 @@ namespace DeusO.AES70 {
     public System.String Name;
   
     /// ClassID of the class from which the manager instance was created.
-    public System.String ClassID;
+    public System.UInt16[] ClassID;
   
     /// Version number of the class from which this instance was created.
     public System.UInt16 ClassVersion;
@@ -924,7 +924,7 @@ namespace DeusO.AES70 {
     public OcaManagerDescriptor() {
     }
   
-    public OcaManagerDescriptor(System.UInt32 ObjectNumber, System.String Name, System.String ClassID, System.UInt16 ClassVersion) {
+    public OcaManagerDescriptor(System.UInt32 ObjectNumber, System.String Name, System.UInt16[] ClassID, System.UInt16 ClassVersion) {
       this.ObjectNumber = ObjectNumber;
       this.Name = Name;
       this.ClassID = ClassID;
@@ -935,11 +935,11 @@ namespace DeusO.AES70 {
                                   out OcaManagerDescriptor v) {
       System.UInt32 ObjectNumber;
       System.String Name;
-      System.String ClassID;
+      System.UInt16[] ClassID;
       System.UInt16 ClassVersion;
       pos = OCP1.DecodeUInt32(buffer, pos, out ObjectNumber);
       pos = OCP1.DecodeString(buffer, pos, out Name);
-      pos = OCP1.DecodeString(buffer, pos, out ClassID);
+      pos = OCP1.DecoderArray<System.UInt16>(OCP1.DecodeUInt16)(buffer, pos, out ClassID);
       pos = OCP1.DecodeUInt16(buffer, pos, out ClassVersion);
       v = new OcaManagerDescriptor(ObjectNumber, Name, ClassID, ClassVersion);
       return pos;
@@ -949,7 +949,7 @@ namespace DeusO.AES70 {
       uint bytes = 0;
       bytes += OCP1.EncodedLengthUInt32(ObjectNumber);
       bytes += OCP1.EncodedLengthString(Name);
-      bytes += OCP1.EncodedLengthString(ClassID);
+      bytes += OCP1.EncodedLengthArray<System.UInt16>(OCP1.EncodedLengthUInt16)(ClassID);
       bytes += OCP1.EncodedLengthUInt16(ClassVersion);
       return bytes;
     }
@@ -957,7 +957,7 @@ namespace DeusO.AES70 {
     public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt32(buffer, pos, ObjectNumber);
       pos = OCP1.EncodeString(buffer, pos, Name);
-      pos = OCP1.EncodeString(buffer, pos, ClassID);
+      pos = OCP1.EncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, ClassID);
       pos = OCP1.EncodeUInt16(buffer, pos, ClassVersion);
       return pos;
     }
@@ -976,21 +976,21 @@ namespace DeusO.AES70 {
     }
   }
   
-  public enum OcaManagerDefaultObjectNumbers : byte {
-      DeviceManager = 1,
-      SecurityManager = 2,
-      FirmwareManager = 3,
-      SubscriptionManager = 4,
-      PowerManager = 5,
-      NetworkManager = 6,
-      MediaClockManager = 7,
-      LibraryManager = 8,
-      AudioProcessingManager = 9,
-      DeviceTimeManager = 10,
-      TaskManager = 11,
-      CodingManager = 12,
-      DiagnosticManager = 13,
-  };
+  public static class OcaManagerDefaultObjectNumbers {
+    public static uint DeviceManager = 1;
+    public static uint SecurityManager = 2;
+    public static uint FirmwareManager = 3;
+    public static uint SubscriptionManager = 4;
+    public static uint PowerManager = 5;
+    public static uint NetworkManager = 6;
+    public static uint MediaClockManager = 7;
+    public static uint LibraryManager = 8;
+    public static uint AudioProcessingManager = 9;
+    public static uint DeviceTimeManager = 10;
+    public static uint TaskManager = 11;
+    public static uint CodingManager = 12;
+    public static uint DiagnosticManager = 13;
+  }
   
   /// Bitset defining bit flags that indicate the device states CAP devices
   /// can be in. The state is returned by the device's Device Manager on
