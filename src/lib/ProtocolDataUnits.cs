@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using System.Net.Sockets;
 
 namespace DeusO.AES70 {
 
@@ -12,8 +13,8 @@ namespace DeusO.AES70 {
   }
 
   public struct Parameters : OCP1.IDataType {
-    byte count;
-    byte[] data;
+    public byte count;
+    public byte[] data;
 
     public Parameters(byte count, byte[] data) {
       this.count = count;
@@ -81,16 +82,16 @@ namespace DeusO.AES70 {
 
   public abstract class CommandBase {
     /// The command handle.
-    uint handle;
+    public uint handle;
 
     /// The target object number.
-    uint target;
+    public uint target;
 
     /// The method to call.
-    OcaMethodID method;
+    public OcaMethodID method;
 
     /// Encoded parameter data.
-    Parameters parameters;
+    public Parameters parameters;
     
     public CommandBase(uint handle, uint target,
                        OcaMethodID method, Parameters parameters) 
@@ -266,13 +267,13 @@ namespace DeusO.AES70 {
   public class Response : PDUType {
 
     /// Command handle.
-    uint handle;
+    public uint handle;
 
     /// OcaStatus.
-    OcaStatus status;
+    public OcaStatus status;
 
     /// Encoded parameter data.
-    Parameters parameters;
+    public Parameters parameters;
 
     public Response(uint handle, OcaStatus status, Parameters parameters) {
       this.handle = handle;
@@ -468,6 +469,23 @@ namespace DeusO.AES70 {
       end += (uint)written;
       return written;
     }
+
+    public IAsyncResult BeginReceive(Socket socket,
+                                     SocketFlags socketFlags,
+                                     AsyncCallback callback,
+                                     object state)
+    {
+      return socket.BeginReceive(buffer, (int)end, (int)GetSpace(),
+                                 socketFlags, callback, state);
+    }
+
+    public int EndReceive(Socket socket, IAsyncResult result,
+                          out SocketError error)
+    {
+      int bytes = socket.EndReceive(result, out error);
+      end += (uint)bytes;
+      return bytes;
+    }
   }
 
   public class MessageParser {
@@ -591,6 +609,22 @@ namespace DeusO.AES70 {
 
       return Parse();
     }
+
+    public IAsyncResult BeginReceive(Socket socket,
+                                     SocketFlags socketFlags,
+                                     AsyncCallback callback,
+                                     object state) {
+      buffer.MakeSpace(4096);
+      return buffer.BeginReceive(socket, socketFlags, callback, state);
+    }
+
+    public PDUType[] EndReceive(Socket socket, IAsyncResult result,
+                          out SocketError error)
+    {
+      buffer.EndReceive(socket, result, out error);
+
+      return Parse();
+    }
   }
 
 
@@ -601,11 +635,11 @@ namespace DeusO.AES70 {
 
     public ushort ProtocolVersion;
 
-    MessageWriter(ushort ProtocolVersion) {
+    public MessageWriter(ushort ProtocolVersion) {
       this.ProtocolVersion = ProtocolVersion;
     }
 
-    MessageWriter() : this(1) {
+    public MessageWriter() : this(1) {
     }
 
     public void CreateMessage(PDUType[] pdus) {
@@ -665,6 +699,10 @@ namespace DeusO.AES70 {
     public Task<uint> WriteAsync(System.IO.Stream stream, PDUType[] pdus) {
       CreateMessage(pdus);
       return WriteAsync(stream);
+    }
+
+    public uint GetLength() {
+      return buffer.GetLength();
     }
   }
 
