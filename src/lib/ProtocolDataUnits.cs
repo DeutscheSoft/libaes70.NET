@@ -491,7 +491,7 @@ namespace DeusO.AES70 {
   public class MessageParser {
     private byte_buffer buffer;
 
-    const uint MSG_HEADER_SIZE = 2 + 4 + 1 + 2;
+    const uint MSG_HEADER_SIZE = 1 + 2 + 4 + 1 + 2;
 
     public void Feed(byte[] data, uint length) {
       buffer = buffer.Append(new byte_buffer(data, 0, length));
@@ -631,7 +631,7 @@ namespace DeusO.AES70 {
   public class MessageWriter {
     byte_buffer buffer;
 
-    const uint MSG_HEADER_SIZE = 2 + 4 + 1 + 2;
+    const uint MSG_HEADER_SIZE = 1 + 2 + 4 + 1 + 2;
 
     public ushort ProtocolVersion;
 
