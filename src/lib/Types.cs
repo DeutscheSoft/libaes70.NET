@@ -977,19 +977,19 @@ namespace DeusO.AES70 {
   }
   
   public static class OcaManagerDefaultObjectNumbers {
-    public static uint DeviceManager = 1;
-    public static uint SecurityManager = 2;
-    public static uint FirmwareManager = 3;
-    public static uint SubscriptionManager = 4;
-    public static uint PowerManager = 5;
-    public static uint NetworkManager = 6;
-    public static uint MediaClockManager = 7;
-    public static uint LibraryManager = 8;
-    public static uint AudioProcessingManager = 9;
-    public static uint DeviceTimeManager = 10;
-    public static uint TaskManager = 11;
-    public static uint CodingManager = 12;
-    public static uint DiagnosticManager = 13;
+    public const uint DeviceManager = 1;
+    public const uint SecurityManager = 2;
+    public const uint FirmwareManager = 3;
+    public const uint SubscriptionManager = 4;
+    public const uint PowerManager = 5;
+    public const uint NetworkManager = 6;
+    public const uint MediaClockManager = 7;
+    public const uint LibraryManager = 8;
+    public const uint AudioProcessingManager = 9;
+    public const uint DeviceTimeManager = 10;
+    public const uint TaskManager = 11;
+    public const uint CodingManager = 12;
+    public const uint DiagnosticManager = 13;
   }
   
   /// Bitset defining bit flags that indicate the device states CAP devices
