@@ -25,6 +25,31 @@ namespace DeusO.AES70.Controller {
       return handle;
     }
 
+    private List<FactoryFunc> factories = new List<FactoryFunc>();
+
+    public ObjectBase CreateObject(ushort[] ClassID, uint ObjectNumber) {
+
+      if (ClassID != null)
+        while (ClassID.Length > 0) {
+          foreach (FactoryFunc factory in factories) {
+            ObjectBase o = factory(ClassID, this, ObjectNumber);
+
+            if (o != null) return o;
+          }
+          Array.Resize<ushort>(ref ClassID, ClassID.Length - 1);
+        }
+
+      return new ObjectBase(this, ObjectNumber);
+    }
+
+    public ObjectBase CreateObject(OcaClassIdentification id, uint ObjectNumber) {
+      return CreateObject(id.ClassID, ObjectNumber);
+    }
+
+    public ObjectBase CreateObject(OcaObjectIdentification id) {
+      return CreateObject(id.ClassIdentification, id.ONo);
+    }
+
     public OcaDeviceManager DeviceManager;
     public OcaSecurityManager SecurityManager;
     public OcaFirmwareManager FirmwareManager;
@@ -41,6 +66,7 @@ namespace DeusO.AES70.Controller {
     public OcaBlock Root;
 
     public Device(TCPConnection connection) {
+      factories.Add(OCC.CreateObject);
       this.connection = connection;
       DeviceManager = new OcaDeviceManager(this, (uint)OcaManagerDefaultObjectNumbers.DeviceManager);
       SecurityManager = new OcaSecurityManager(this, (uint)OcaManagerDefaultObjectNumbers.SecurityManager);
