@@ -145,7 +145,7 @@ namespace DeusO.AES70 {
       if (size < MIN_SIZE) {
         throw new ProtocolError("Command too small.");
       }
-      if (pos + size - 4 >= end) {
+      if (pos + size - 4 > end) {
         throw new ProtocolError("Command larger than message.");
       }
       size -= MIN_SIZE;
@@ -181,7 +181,7 @@ namespace DeusO.AES70 {
       if (size < MIN_SIZE) {
         throw new ProtocolError("CommandRrq too small.");
       }
-      if (pos + size - 4 >= end) {
+      if (pos + size - 4 > end) {
         throw new ProtocolError("CommandRrq larger than message.");
       }
       size -= MIN_SIZE;
@@ -245,7 +245,7 @@ namespace DeusO.AES70 {
       if (size < MIN_SIZE) {
         throw new ProtocolError("Notification too small.");
       }
-      if (pos + size - 4 >= end) {
+      if (pos + size - 4 > end) {
         throw new ProtocolError("Notification larger than message.");
       }
       size -= MIN_SIZE;
@@ -307,7 +307,7 @@ namespace DeusO.AES70 {
       if (size < MIN_SIZE) {
         throw new ProtocolError("Response too small.");
       }
-      if (pos + size - 4 >= end) {
+      if (pos + size - 4 > end) {
         throw new ProtocolError("Response larger than message.");
       }
       size -= MIN_SIZE;
@@ -373,6 +373,9 @@ namespace DeusO.AES70 {
 
     public void MakeSpace(uint bytes) {
       if (bytes == 0) return;
+      if (end > 0 && end == pos) {
+        end = pos = 0;
+      }
       if (GetSpace() >= bytes) return;
 
       if (buffer == null) {
@@ -491,7 +494,7 @@ namespace DeusO.AES70 {
   public class MessageParser {
     private byte_buffer buffer;
 
-    const uint MSG_HEADER_SIZE = 1 + 2 + 4 + 1 + 2;
+    const uint MSG_HEADER_SIZE = 2 + 4 + 1 + 2;
 
     public void Feed(byte[] data, uint length) {
       buffer = buffer.Append(new byte_buffer(data, 0, length));
@@ -509,7 +512,7 @@ namespace DeusO.AES70 {
       ushort count;
 
       /* Not enough data */
-      if (this.buffer.GetLength() < MSG_HEADER_SIZE)
+      if (this.buffer.GetLength() < MSG_HEADER_SIZE + 1)
         return null;
 
       byte[] buffer = this.buffer.buffer;
@@ -631,7 +634,7 @@ namespace DeusO.AES70 {
   public class MessageWriter {
     byte_buffer buffer;
 
-    const uint MSG_HEADER_SIZE = 1 + 2 + 4 + 1 + 2;
+    const uint MSG_HEADER_SIZE = 2 + 4 + 1 + 2;
 
     public ushort ProtocolVersion;
 
@@ -661,7 +664,7 @@ namespace DeusO.AES70 {
         bytes += pdu.OCP1EncodedLength();
       }
 
-      this.buffer.MakeSpace(bytes);
+      this.buffer.MakeSpace(bytes+1);
 
       // If one of the encoders generates an error, we do not want to keep
       // the Writer in a broken state.
@@ -670,6 +673,7 @@ namespace DeusO.AES70 {
 
       buffer[pos++] = 0x3b;
       pos = OCP1.EncodeUInt16(buffer, pos, ProtocolVersion);
+      // We do not count the sync_value
       pos = OCP1.EncodeUInt32(buffer, pos, bytes);
       buffer[pos++] = type;
       pos = OCP1.EncodeUInt16(buffer, pos, (ushort)pdus.Length);
@@ -678,7 +682,7 @@ namespace DeusO.AES70 {
         pos = pdu.OCP1Encode(buffer, pos);
       }
 
-      this.buffer.pos = pos;
+      this.buffer.end = pos;
     }
 
     public Task<uint> WriteAsync(System.IO.Stream stream) {
