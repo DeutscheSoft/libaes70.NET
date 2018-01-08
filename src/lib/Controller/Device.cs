@@ -5,7 +5,7 @@ using System.Collections.Generic;
 
 namespace DeusO.AES70.Controller {
   public class Device {
-    public Connection connection;
+    public TCPConnection connection;
 
     private static Random random = new Random();
 
@@ -40,7 +40,7 @@ namespace DeusO.AES70.Controller {
     public OcaDiagnosticManager DiagnosticManager;
     public OcaBlock Root;
 
-    public Device(Connection connection) {
+    public Device(TCPConnection connection) {
       this.connection = connection;
       DeviceManager = new OcaDeviceManager(this, (uint)OcaManagerDefaultObjectNumbers.DeviceManager);
       SecurityManager = new OcaSecurityManager(this, (uint)OcaManagerDefaultObjectNumbers.SecurityManager);
@@ -99,7 +99,9 @@ namespace DeusO.AES70.Controller {
       }
     }
 
-    public Task<Response> SendCommandRrq(uint target, OcaMethodID method, Parameters parameters) {
+    public Task<Response> SendCommandRrq(uint target, OcaMethodID method,
+                                         Parameters parameters)
+    {
       TaskCompletionSource<Response> source;
 
       CommandRrq cmd = new CommandRrq(GetHandle(out source), target, method, parameters);
@@ -111,6 +113,14 @@ namespace DeusO.AES70.Controller {
 
     public int NumberOfPendingCalls() {
       return pending_calls.Count;
+    }
+
+    public static async Task<Device> Connect(System.Net.IPAddress address,
+                                             int port)
+    {
+      TCPConnection connection = await TCPConnection.Connect(address, port);
+
+      return new Device(connection);
     }
   }
 }
