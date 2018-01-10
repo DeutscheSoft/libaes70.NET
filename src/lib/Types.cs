@@ -375,7 +375,7 @@ namespace DeusO.AES70 {
       pos = OCP1.DecodeUInt32(buffer, pos, out Major);
       pos = OCP1.DecodeUInt32(buffer, pos, out Minor);
       pos = OCP1.DecodeUInt32(buffer, pos, out Build);
-      pos = OCP1.DecodeEnum16<OcaComponent>(buffer, pos, out Component);
+      pos = OCP1.DecoderEnum16<OcaComponent>(buffer, pos, out Component);
       v = new OcaVersion(Major, Minor, Build, Component);
       return pos;
     }
@@ -393,7 +393,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt32(buffer, pos, Major);
       pos = OCP1.EncodeUInt32(buffer, pos, Minor);
       pos = OCP1.EncodeUInt32(buffer, pos, Build);
-      pos = OCP1.EncodeEnum16<OcaComponent>(buffer, pos, Component);
+      pos = OCP1.EncoderEnum16<OcaComponent>(buffer, pos, Component);
       return pos;
     }
   
@@ -781,7 +781,7 @@ namespace DeusO.AES70 {
       OcaMethodID GetterMethodID;
       OcaMethodID SetterMethodID;
       pos = OcaPropertyID.OCP1Decode(buffer, pos, out PropertyID);
-      pos = OCP1.DecodeEnum8<OcaBaseDataType>(buffer, pos, out BaseDataType);
+      pos = OCP1.DecoderEnum8<OcaBaseDataType>(buffer, pos, out BaseDataType);
       pos = OcaMethodID.OCP1Decode(buffer, pos, out GetterMethodID);
       pos = OcaMethodID.OCP1Decode(buffer, pos, out SetterMethodID);
       v = new OcaPropertyDescriptor(PropertyID, BaseDataType, GetterMethodID, SetterMethodID);
@@ -799,7 +799,7 @@ namespace DeusO.AES70 {
   
     public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeClass<OcaPropertyID>()(buffer, pos, PropertyID);
-      pos = OCP1.EncodeEnum8<OcaBaseDataType>(buffer, pos, BaseDataType);
+      pos = OCP1.EncoderEnum8<OcaBaseDataType>(buffer, pos, BaseDataType);
       pos = OCP1.EncodeClass<OcaMethodID>()(buffer, pos, GetterMethodID);
       pos = OCP1.EncodeClass<OcaMethodID>()(buffer, pos, SetterMethodID);
       return pos;
@@ -1318,7 +1318,7 @@ namespace DeusO.AES70 {
       OcaMediaConnectorState State;
       System.UInt16 ErrorCode;
       pos = OCP1.DecodeUInt16(buffer, pos, out ConnectorID);
-      pos = OCP1.DecodeEnum8<OcaMediaConnectorState>(buffer, pos, out State);
+      pos = OCP1.DecoderEnum8<OcaMediaConnectorState>(buffer, pos, out State);
       pos = OCP1.DecodeUInt16(buffer, pos, out ErrorCode);
       v = new OcaMediaConnectorStatus(ConnectorID, State, ErrorCode);
       return pos;
@@ -1334,7 +1334,7 @@ namespace DeusO.AES70 {
   
     public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt16(buffer, pos, ConnectorID);
-      pos = OCP1.EncodeEnum8<OcaMediaConnectorState>(buffer, pos, State);
+      pos = OCP1.EncoderEnum8<OcaMediaConnectorState>(buffer, pos, State);
       pos = OCP1.EncodeUInt16(buffer, pos, ErrorCode);
       return pos;
     }
@@ -1383,7 +1383,7 @@ namespace DeusO.AES70 {
                                   out OcaPortID v) {
       OcaPortMode Mode;
       System.UInt16 Index;
-      pos = OCP1.DecodeEnum8<OcaPortMode>(buffer, pos, out Mode);
+      pos = OCP1.DecoderEnum8<OcaPortMode>(buffer, pos, out Mode);
       pos = OCP1.DecodeUInt16(buffer, pos, out Index);
       v = new OcaPortID(Mode, Index);
       return pos;
@@ -1397,7 +1397,7 @@ namespace DeusO.AES70 {
     }
   
     public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
-      pos = OCP1.EncodeEnum8<OcaPortMode>(buffer, pos, Mode);
+      pos = OCP1.EncoderEnum8<OcaPortMode>(buffer, pos, Mode);
       pos = OCP1.EncodeUInt16(buffer, pos, Index);
       return pos;
     }
@@ -1465,7 +1465,7 @@ namespace DeusO.AES70 {
       OcaMediaStreamCastMode StreamCastMode;
       pos = OCP1.DecodeBoolean(buffer, pos, out Secure);
       pos = OCP1.DecodeBlob(buffer, pos, out StreamParameters);
-      pos = OCP1.DecodeEnum8<OcaMediaStreamCastMode>(buffer, pos, out StreamCastMode);
+      pos = OCP1.DecoderEnum8<OcaMediaStreamCastMode>(buffer, pos, out StreamCastMode);
       v = new OcaMediaConnection(Secure, StreamParameters, StreamCastMode);
       return pos;
     }
@@ -1481,7 +1481,7 @@ namespace DeusO.AES70 {
     public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeBoolean(buffer, pos, Secure);
       pos = OCP1.EncodeBlob(buffer, pos, StreamParameters);
-      pos = OCP1.EncodeEnum8<OcaMediaStreamCastMode>(buffer, pos, StreamCastMode);
+      pos = OCP1.EncoderEnum8<OcaMediaStreamCastMode>(buffer, pos, StreamCastMode);
       return pos;
     }
   
@@ -1703,8 +1703,8 @@ namespace DeusO.AES70 {
       OcaMediaConnectorElement ChangedElement;
       pos = OcaEvent.OCP1Decode(buffer, pos, out Event);
       pos = OcaMediaSourceConnector.OCP1Decode(buffer, pos, out SourceConnector);
-      pos = OCP1.DecodeEnum8<OcaPropertyChangeType>(buffer, pos, out ChangeType);
-      pos = OCP1.DecodeEnum16<OcaMediaConnectorElement>(buffer, pos, out ChangedElement);
+      pos = OCP1.DecoderEnum8<OcaPropertyChangeType>(buffer, pos, out ChangeType);
+      pos = OCP1.DecoderEnum16<OcaMediaConnectorElement>(buffer, pos, out ChangedElement);
       v = new OcaMediaSourceConnectorChangedEventData(Event, SourceConnector, ChangeType, ChangedElement);
       return pos;
     }
@@ -1721,8 +1721,8 @@ namespace DeusO.AES70 {
     public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeClass<OcaEvent>()(buffer, pos, Event);
       pos = OCP1.EncodeClass<OcaMediaSourceConnector>()(buffer, pos, SourceConnector);
-      pos = OCP1.EncodeEnum8<OcaPropertyChangeType>(buffer, pos, ChangeType);
-      pos = OCP1.EncodeEnum16<OcaMediaConnectorElement>(buffer, pos, ChangedElement);
+      pos = OCP1.EncoderEnum8<OcaPropertyChangeType>(buffer, pos, ChangeType);
+      pos = OCP1.EncoderEnum16<OcaMediaConnectorElement>(buffer, pos, ChangedElement);
       return pos;
     }
   
@@ -1894,8 +1894,8 @@ namespace DeusO.AES70 {
       OcaMediaConnectorElement ChangedElement;
       pos = OcaEvent.OCP1Decode(buffer, pos, out Event);
       pos = OcaMediaSinkConnector.OCP1Decode(buffer, pos, out SinkConnector);
-      pos = OCP1.DecodeEnum8<OcaPropertyChangeType>(buffer, pos, out ChangeType);
-      pos = OCP1.DecodeEnum16<OcaMediaConnectorElement>(buffer, pos, out ChangedElement);
+      pos = OCP1.DecoderEnum8<OcaPropertyChangeType>(buffer, pos, out ChangeType);
+      pos = OCP1.DecoderEnum16<OcaMediaConnectorElement>(buffer, pos, out ChangedElement);
       v = new OcaMediaSinkConnectorChangedEventData(Event, SinkConnector, ChangeType, ChangedElement);
       return pos;
     }
@@ -1912,8 +1912,8 @@ namespace DeusO.AES70 {
     public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeClass<OcaEvent>()(buffer, pos, Event);
       pos = OCP1.EncodeClass<OcaMediaSinkConnector>()(buffer, pos, SinkConnector);
-      pos = OCP1.EncodeEnum8<OcaPropertyChangeType>(buffer, pos, ChangeType);
-      pos = OCP1.EncodeEnum16<OcaMediaConnectorElement>(buffer, pos, ChangedElement);
+      pos = OCP1.EncoderEnum8<OcaPropertyChangeType>(buffer, pos, ChangeType);
+      pos = OCP1.EncoderEnum16<OcaMediaConnectorElement>(buffer, pos, ChangedElement);
       return pos;
     }
   
@@ -2092,7 +2092,7 @@ namespace DeusO.AES70 {
       pos = OcaEvent.OCP1Decode(buffer, pos, out Event);
       pos = OCP1.DecodeUInt16(buffer, pos, out groupIndex);
       pos = OCP1.DecodeUInt16(buffer, pos, out citizenIndex);
-      pos = OCP1.DecodeEnum8<OcaGrouperStatusChangeType>(buffer, pos, out changeType);
+      pos = OCP1.DecoderEnum8<OcaGrouperStatusChangeType>(buffer, pos, out changeType);
       v = new OcaGrouperStatusChangeEventData(Event, groupIndex, citizenIndex, changeType);
       return pos;
     }
@@ -2110,7 +2110,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeClass<OcaEvent>()(buffer, pos, Event);
       pos = OCP1.EncodeUInt16(buffer, pos, groupIndex);
       pos = OCP1.EncodeUInt16(buffer, pos, citizenIndex);
-      pos = OCP1.EncodeEnum8<OcaGrouperStatusChangeType>(buffer, pos, changeType);
+      pos = OCP1.EncoderEnum8<OcaGrouperStatusChangeType>(buffer, pos, changeType);
       return pos;
     }
   
@@ -2301,7 +2301,7 @@ namespace DeusO.AES70 {
       System.Single DelayValue;
       OcaDelayUnit DelayUnit;
       pos = OCP1.DecodeSingle(buffer, pos, out DelayValue);
-      pos = OCP1.DecodeEnum8<OcaDelayUnit>(buffer, pos, out DelayUnit);
+      pos = OCP1.DecoderEnum8<OcaDelayUnit>(buffer, pos, out DelayUnit);
       v = new OcaDelayValue(DelayValue, DelayUnit);
       return pos;
     }
@@ -2315,7 +2315,7 @@ namespace DeusO.AES70 {
   
     public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeSingle(buffer, pos, DelayValue);
-      pos = OCP1.EncodeEnum8<OcaDelayUnit>(buffer, pos, DelayUnit);
+      pos = OCP1.EncoderEnum8<OcaDelayUnit>(buffer, pos, DelayUnit);
       return pos;
     }
   
@@ -2894,7 +2894,7 @@ namespace DeusO.AES70 {
                                   out OcaProtoPortID v) {
       OcaPortMode Mode;
       System.UInt16 Index;
-      pos = OCP1.DecodeEnum8<OcaPortMode>(buffer, pos, out Mode);
+      pos = OCP1.DecoderEnum8<OcaPortMode>(buffer, pos, out Mode);
       pos = OCP1.DecodeUInt16(buffer, pos, out Index);
       v = new OcaProtoPortID(Mode, Index);
       return pos;
@@ -2908,7 +2908,7 @@ namespace DeusO.AES70 {
     }
   
     public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
-      pos = OCP1.EncodeEnum8<OcaPortMode>(buffer, pos, Mode);
+      pos = OCP1.EncoderEnum8<OcaPortMode>(buffer, pos, Mode);
       pos = OCP1.EncodeUInt16(buffer, pos, Index);
       return pos;
     }
@@ -3426,7 +3426,7 @@ namespace DeusO.AES70 {
                                   out OcaTaskStatus v) {
       OcaTaskState State;
       System.Byte[] Parameter;
-      pos = OCP1.DecodeEnum8<OcaTaskState>(buffer, pos, out State);
+      pos = OCP1.DecoderEnum8<OcaTaskState>(buffer, pos, out State);
       pos = OCP1.DecodeBlob(buffer, pos, out Parameter);
       v = new OcaTaskStatus(State, Parameter);
       return pos;
@@ -3440,7 +3440,7 @@ namespace DeusO.AES70 {
     }
   
     public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
-      pos = OCP1.EncodeEnum8<OcaTaskState>(buffer, pos, State);
+      pos = OCP1.EncoderEnum8<OcaTaskState>(buffer, pos, State);
       pos = OCP1.EncodeBlob(buffer, pos, Parameter);
       return pos;
     }
@@ -3607,8 +3607,8 @@ namespace DeusO.AES70 {
       System.String Creator;
       System.UInt64 UpDate;
       pos = OCP1.DecodeString(buffer, pos, out Name);
-      pos = OCP1.DecodeEnum8<OcaLibVolType>(buffer, pos, out Type);
-      pos = OCP1.DecodeEnum8<OcaLibAccess>(buffer, pos, out Access);
+      pos = OCP1.DecoderEnum8<OcaLibVolType>(buffer, pos, out Type);
+      pos = OCP1.DecoderEnum8<OcaLibAccess>(buffer, pos, out Access);
       pos = OCP1.DecodeUInt32(buffer, pos, out Version);
       pos = OCP1.DecodeString(buffer, pos, out Creator);
       pos = OCP1.DecodeUInt64(buffer, pos, out UpDate);
@@ -3629,8 +3629,8 @@ namespace DeusO.AES70 {
   
     public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeString(buffer, pos, Name);
-      pos = OCP1.EncodeEnum8<OcaLibVolType>(buffer, pos, Type);
-      pos = OCP1.EncodeEnum8<OcaLibAccess>(buffer, pos, Access);
+      pos = OCP1.EncoderEnum8<OcaLibVolType>(buffer, pos, Type);
+      pos = OCP1.EncoderEnum8<OcaLibAccess>(buffer, pos, Access);
       pos = OCP1.EncodeUInt32(buffer, pos, Version);
       pos = OCP1.EncodeString(buffer, pos, Creator);
       pos = OCP1.EncodeUInt64(buffer, pos, UpDate);
@@ -4372,9 +4372,9 @@ namespace DeusO.AES70 {
       pos = OCP1.DecodeUInt16(buffer, pos, out Priority);
       pos = OcaStreamConnectorIdentification.OCP1Decode(buffer, pos, out RemoteConnectorIdentification);
       pos = OCP1.DecodeBoolean(buffer, pos, out Secure);
-      pos = OCP1.DecodeEnum8<OcaStreamStatus>(buffer, pos, out Status);
+      pos = OCP1.DecoderEnum8<OcaStreamStatus>(buffer, pos, out Status);
       pos = OCP1.DecodeBlob(buffer, pos, out StreamParameters);
-      pos = OCP1.DecodeEnum8<OcaStreamType>(buffer, pos, out StreamType);
+      pos = OCP1.DecoderEnum8<OcaStreamType>(buffer, pos, out StreamType);
       v = new OcaStream(ErrorNumber, IDAdvertised, Index, Label, LocalConnectorONo, Priority, RemoteConnectorIdentification, Secure, Status, StreamParameters, StreamType);
       return pos;
     }
@@ -4404,9 +4404,9 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt16(buffer, pos, Priority);
       pos = OCP1.EncodeClass<OcaStreamConnectorIdentification>()(buffer, pos, RemoteConnectorIdentification);
       pos = OCP1.EncodeBoolean(buffer, pos, Secure);
-      pos = OCP1.EncodeEnum8<OcaStreamStatus>(buffer, pos, Status);
+      pos = OCP1.EncoderEnum8<OcaStreamStatus>(buffer, pos, Status);
       pos = OCP1.EncodeBlob(buffer, pos, StreamParameters);
-      pos = OCP1.EncodeEnum8<OcaStreamType>(buffer, pos, StreamType);
+      pos = OCP1.EncoderEnum8<OcaStreamType>(buffer, pos, StreamType);
       return pos;
     }
   

@@ -228,7 +228,7 @@ namespace DeusO.AES70 {
       return pos;
     }
 
-    public static uint DecodeEnum8<T>(byte[] buffer, uint pos,
+    public static uint DecoderEnum8<T>(byte[] buffer, uint pos,
                                             out T v)
       where T : struct, IConvertible
     {
@@ -238,7 +238,7 @@ namespace DeusO.AES70 {
       return pos;
     }
 
-    public static uint DecodeEnum16<T>(byte[] buffer, uint pos,
+    public static uint DecoderEnum16<T>(byte[] buffer, uint pos,
                                        out T v)
       where T : struct, IConvertible
     {
@@ -615,7 +615,7 @@ namespace DeusO.AES70 {
       return pos;
     }
 
-    public static uint EncodeEnum8<T>(byte[] buffer, uint pos,
+    public static uint EncoderEnum8<T>(byte[] buffer, uint pos,
                                       T v)
       where T : struct, IConvertible
     {
@@ -623,7 +623,7 @@ namespace DeusO.AES70 {
       return EncodeUInt8(buffer, pos, tmp);
     }
 
-    public static uint EncodeEnum16<T>(byte[] buffer, uint pos,
+    public static uint EncoderEnum16<T>(byte[] buffer, uint pos,
                                        T v)
       where T : struct, IConvertible
     {
