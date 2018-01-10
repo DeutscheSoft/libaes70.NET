@@ -162,6 +162,14 @@ namespace DeusO.AES70 {
     public static OcaBaseDataType RandomOcaBaseDataType(Random random) {
       return (OcaBaseDataType)Enum.ToObject(typeof(OcaBaseDataType), random.Next() % 16);
     }
+    public static OcaPortMode RandomOcaPortMode(Random random) {
+      return (OcaPortMode)Enum.ToObject(typeof(OcaPortMode), random.Next() % 2);
+    }
+    public static OcaPortID RandomOcaPortID(Random random) {
+      OcaPortMode Mode = TestHelpers.RandomOcaPortMode(random);
+      System.UInt16 Index = TestHelpers.RandomUInt16(random);
+      return new OcaPortID(Mode, Index);
+    }
     public static OcaEnumItem16 RandomOcaEnumItem16(Random random) {
       System.UInt16 Value = TestHelpers.RandomUInt16(random);
       return new OcaEnumItem16(Value);
@@ -276,14 +284,6 @@ namespace DeusO.AES70 {
       OcaMediaConnectorState State = TestHelpers.RandomOcaMediaConnectorState(random);
       System.UInt16 ErrorCode = TestHelpers.RandomUInt16(random);
       return new OcaMediaConnectorStatus(ConnectorID, State, ErrorCode);
-    }
-    public static OcaPortMode RandomOcaPortMode(Random random) {
-      return (OcaPortMode)Enum.ToObject(typeof(OcaPortMode), random.Next() % 2);
-    }
-    public static OcaPortID RandomOcaPortID(Random random) {
-      OcaPortMode Mode = TestHelpers.RandomOcaPortMode(random);
-      System.UInt16 Index = TestHelpers.RandomUInt16(random);
-      return new OcaPortID(Mode, Index);
     }
     public static OcaMediaStreamCastMode RandomOcaMediaStreamCastMode(Random random) {
       return (OcaMediaStreamCastMode)Enum.ToObject(typeof(OcaMediaStreamCastMode), random.Next() % 3);
