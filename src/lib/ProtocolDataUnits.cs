@@ -12,6 +12,14 @@ namespace DeusO.AES70 {
     }
   }
 
+  public class CommandError : Exception {
+    public readonly OcaStatus Status;
+
+    public CommandError(OcaStatus status) : base(status.ToString()) {
+      this.status = status;
+    }
+  }
+
   public struct Parameters : OCP1.IDataType {
     public byte count;
     public byte[] data;

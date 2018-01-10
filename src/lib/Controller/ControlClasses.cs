@@ -57,7 +57,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaClassIdentification ClassIdentification;
@@ -74,7 +74,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Boolean lockable;
@@ -95,7 +95,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -110,7 +110,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -124,7 +124,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.String Role;
@@ -146,11 +146,31 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
+    /// General event that is emitted when a property changes. In each setter
+    /// method (of derived classes) this event must be raised with the proper
+    /// derived event data structure.
+    private event EventHandler<OcaPropertyChangedEventData> _PropertyChanged;
+    public event PropertyChanged
+    {
+      add {
+        lock (PropertyChanged) {
+          PropertyChanged += value;
+        }
+      }
+      remove {
+        lock (PropertyChanged) {
+          PropertyChanged += value;
+        }
+      }
+    }
+  
+  
   }
   
   
@@ -183,7 +203,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Boolean enabled;
@@ -212,7 +232,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -232,7 +252,7 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
     
         pos = OCP1.EncodeString(buffer, pos, Label);
-        pos = OCP1.EncodeEnum8<OcaPortMode>(buffer, pos, Mode);
+        pos = OCP1.EncoderEnum8<OcaPortMode>(buffer, pos, Mode);
       
         p = new Parameters(2, buffer);
       }
@@ -240,7 +260,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaPortID ID;
@@ -269,7 +289,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -283,7 +303,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaPort[] OcaPorts;
@@ -312,7 +332,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.String Name;
@@ -343,7 +363,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -357,7 +377,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.String label;
@@ -386,7 +406,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 9), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -400,7 +420,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 10), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32 owner;
@@ -417,7 +437,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 11), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Single latency;
@@ -446,7 +466,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 12), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -460,7 +480,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 13), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -476,6 +496,7 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+  
   }
   
   
@@ -493,6 +514,7 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
+  
   
   
   }
@@ -525,11 +547,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaMuteState state;
-      OCP1.DecodeEnum8<OcaMuteState>(response.parameters.data, 0, out state);
+      OCP1.DecoderEnum8<OcaMuteState>(response.parameters.data, 0, out state);
       return state;
     }
     
@@ -546,7 +568,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaMuteState>(buffer, pos, state);
+        pos = OCP1.EncoderEnum8<OcaMuteState>(buffer, pos, state);
       
         p = new Parameters(1, buffer);
       }
@@ -554,11 +576,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -589,11 +612,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaPolarityState state;
-      OCP1.DecodeEnum8<OcaPolarityState>(response.parameters.data, 0, out state);
+      OCP1.DecoderEnum8<OcaPolarityState>(response.parameters.data, 0, out state);
       return state;
     }
     
@@ -610,7 +633,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaPolarityState>(buffer, pos, state);
+        pos = OCP1.EncoderEnum8<OcaPolarityState>(buffer, pos, state);
       
         p = new Parameters(1, buffer);
       }
@@ -618,11 +641,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -654,7 +678,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -693,7 +717,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -719,7 +743,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.String Name;
@@ -750,7 +774,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -764,7 +788,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.String[] Names;
@@ -793,7 +817,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -819,7 +843,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Boolean enabled;
@@ -850,7 +874,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -864,7 +888,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Boolean[] enableds;
@@ -893,11 +917,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 10), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -928,7 +953,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -967,11 +992,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -1002,7 +1028,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -1041,7 +1067,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -1055,7 +1081,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -1094,11 +1120,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -1129,7 +1156,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -1168,11 +1195,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -1205,7 +1233,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -1244,7 +1272,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -1262,7 +1290,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaDelayUnit>(buffer, pos, UoM);
+        pos = OCP1.EncoderEnum8<OcaDelayUnit>(buffer, pos, UoM);
       
         p = new Parameters(1, buffer);
       }
@@ -1270,7 +1298,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaDelayValue Value;
@@ -1278,6 +1306,7 @@ namespace DeusO.AES70.Controller {
       return Value;
     }
     
+  
   }
   
   
@@ -1308,7 +1337,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -1347,11 +1376,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -1384,7 +1414,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -1423,7 +1453,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -1437,11 +1467,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaFilterPassband Passband;
-      OCP1.DecodeEnum8<OcaFilterPassband>(response.parameters.data, 0, out Passband);
+      OCP1.DecoderEnum8<OcaFilterPassband>(response.parameters.data, 0, out Passband);
       return Passband;
     }
     
@@ -1458,7 +1488,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaFilterPassband>(buffer, pos, Passband);
+        pos = OCP1.EncoderEnum8<OcaFilterPassband>(buffer, pos, Passband);
       
         p = new Parameters(1, buffer);
       }
@@ -1466,7 +1496,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -1480,11 +1510,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaClassicalFilterShape Shape;
-      OCP1.DecodeEnum8<OcaClassicalFilterShape>(response.parameters.data, 0, out Shape);
+      OCP1.DecoderEnum8<OcaClassicalFilterShape>(response.parameters.data, 0, out Shape);
       return Shape;
     }
     
@@ -1501,7 +1531,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaClassicalFilterShape>(buffer, pos, Shape);
+        pos = OCP1.EncoderEnum8<OcaClassicalFilterShape>(buffer, pos, Shape);
       
         p = new Parameters(1, buffer);
       }
@@ -1509,7 +1539,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -1523,7 +1553,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -1562,7 +1592,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -1576,7 +1606,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -1615,11 +1645,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 10), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -1650,7 +1681,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -1689,7 +1720,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -1703,11 +1734,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaParametricEQShape type;
-      OCP1.DecodeEnum8<OcaParametricEQShape>(response.parameters.data, 0, out type);
+      OCP1.DecoderEnum8<OcaParametricEQShape>(response.parameters.data, 0, out type);
       return type;
     }
     
@@ -1724,7 +1755,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaParametricEQShape>(buffer, pos, type);
+        pos = OCP1.EncoderEnum8<OcaParametricEQShape>(buffer, pos, type);
       
         p = new Parameters(1, buffer);
       }
@@ -1732,7 +1763,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -1746,7 +1777,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -1785,7 +1816,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -1799,7 +1830,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -1838,7 +1869,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -1852,7 +1883,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -1891,11 +1922,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 10), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -1926,7 +1958,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -1964,7 +1996,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -1977,7 +2009,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -2015,7 +2047,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -2029,7 +2061,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Byte Order;
@@ -2037,6 +2069,7 @@ namespace DeusO.AES70.Controller {
       return Order;
     }
     
+  
   }
   
   
@@ -2067,7 +2100,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -2094,7 +2127,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Single[] Coefficients;
@@ -2123,7 +2156,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -2137,7 +2170,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -2176,11 +2209,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -2211,7 +2245,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaTransferFunction TransferFunction;
@@ -2243,7 +2277,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -2256,7 +2290,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -2294,7 +2328,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -2308,7 +2342,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32 Min;
@@ -2325,7 +2359,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32 Max;
@@ -2333,6 +2367,7 @@ namespace DeusO.AES70.Controller {
       return Max;
     }
     
+  
   }
   
   
@@ -2368,7 +2403,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Boolean triggered;
@@ -2385,7 +2420,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Single Gain;
@@ -2402,11 +2437,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaDynamicsFunction Func;
-      OCP1.DecodeEnum8<OcaDynamicsFunction>(response.parameters.data, 0, out Func);
+      OCP1.DecoderEnum8<OcaDynamicsFunction>(response.parameters.data, 0, out Func);
       return Func;
     }
     
@@ -2423,7 +2458,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaDynamicsFunction>(buffer, pos, Func);
+        pos = OCP1.EncoderEnum8<OcaDynamicsFunction>(buffer, pos, Func);
       
         p = new Parameters(1, buffer);
       }
@@ -2431,7 +2466,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -2446,7 +2481,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -2486,7 +2521,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -2500,7 +2535,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -2539,7 +2574,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -2553,11 +2588,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaPresentationUnit Units;
-      OCP1.DecodeEnum8<OcaPresentationUnit>(response.parameters.data, 0, out Units);
+      OCP1.DecoderEnum8<OcaPresentationUnit>(response.parameters.data, 0, out Units);
       return Units;
     }
     
@@ -2574,7 +2609,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaPresentationUnit>(buffer, pos, Units);
+        pos = OCP1.EncoderEnum8<OcaPresentationUnit>(buffer, pos, Units);
       
         p = new Parameters(1, buffer);
       }
@@ -2582,7 +2617,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 10), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -2596,11 +2631,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 11), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaLevelDetectionLaw Law;
-      OCP1.DecodeEnum8<OcaLevelDetectionLaw>(response.parameters.data, 0, out Law);
+      OCP1.DecoderEnum8<OcaLevelDetectionLaw>(response.parameters.data, 0, out Law);
       return Law;
     }
     
@@ -2617,7 +2652,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaLevelDetectionLaw>(buffer, pos, Law);
+        pos = OCP1.EncoderEnum8<OcaLevelDetectionLaw>(buffer, pos, Law);
       
         p = new Parameters(1, buffer);
       }
@@ -2625,7 +2660,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 12), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -2639,7 +2674,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 13), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -2678,7 +2713,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 14), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -2692,7 +2727,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 15), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -2731,7 +2766,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 16), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -2745,7 +2780,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 17), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -2784,7 +2819,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 18), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -2798,7 +2833,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 19), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -2837,7 +2872,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 20), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -2851,7 +2886,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 21), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -2890,7 +2925,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 22), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -2904,7 +2939,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 23), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -2943,7 +2978,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 24), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -2957,7 +2992,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 25), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -2996,11 +3031,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 26), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -3031,11 +3067,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaLevelDetectionLaw Law;
-      OCP1.DecodeEnum8<OcaLevelDetectionLaw>(response.parameters.data, 0, out Law);
+      OCP1.DecoderEnum8<OcaLevelDetectionLaw>(response.parameters.data, 0, out Law);
       return Law;
     }
     
@@ -3052,7 +3088,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaLevelDetectionLaw>(buffer, pos, Law);
+        pos = OCP1.EncoderEnum8<OcaLevelDetectionLaw>(buffer, pos, Law);
       
         p = new Parameters(1, buffer);
       }
@@ -3060,7 +3096,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -3074,7 +3110,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -3113,7 +3149,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -3139,7 +3175,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -3176,7 +3212,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -3190,7 +3226,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -3229,11 +3265,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -3303,7 +3340,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -3344,7 +3381,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -3358,7 +3395,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -3397,7 +3434,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -3411,7 +3448,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -3450,7 +3487,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -3464,7 +3501,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -3503,7 +3540,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -3517,7 +3554,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -3556,7 +3593,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 10), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -3570,7 +3607,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 11), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -3609,11 +3646,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 12), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -3644,7 +3682,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -3683,7 +3721,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -3697,7 +3735,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -3736,7 +3774,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -3750,7 +3788,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -3789,7 +3827,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -3803,11 +3841,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaWaveformType waveform;
-      OCP1.DecodeEnum8<OcaWaveformType>(response.parameters.data, 0, out waveform);
+      OCP1.DecoderEnum8<OcaWaveformType>(response.parameters.data, 0, out waveform);
       return waveform;
     }
     
@@ -3824,7 +3862,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaWaveformType>(buffer, pos, waveform);
+        pos = OCP1.EncoderEnum8<OcaWaveformType>(buffer, pos, waveform);
       
         p = new Parameters(1, buffer);
       }
@@ -3832,7 +3870,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -3846,11 +3884,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaSweepType sweepType;
-      OCP1.DecodeEnum8<OcaSweepType>(response.parameters.data, 0, out sweepType);
+      OCP1.DecoderEnum8<OcaSweepType>(response.parameters.data, 0, out sweepType);
       return sweepType;
     }
     
@@ -3867,7 +3905,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaSweepType>(buffer, pos, sweepType);
+        pos = OCP1.EncoderEnum8<OcaSweepType>(buffer, pos, sweepType);
       
         p = new Parameters(1, buffer);
       }
@@ -3875,7 +3913,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 10), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -3889,7 +3927,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 11), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -3928,7 +3966,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 12), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -3942,7 +3980,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 13), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Boolean sweepRepeat;
@@ -3971,7 +4009,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 14), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -3985,7 +4023,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 15), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Boolean generating;
@@ -4002,7 +4040,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 16), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -4016,11 +4054,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 17), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -4046,6 +4085,7 @@ namespace DeusO.AES70.Controller {
     public OcaSignalInput(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
   
+  
   }
   
   
@@ -4069,6 +4109,7 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaSignalOutput(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
+  
   
   
   }
@@ -4101,7 +4142,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -4140,11 +4181,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -4179,7 +4221,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Boolean active;
@@ -4208,11 +4250,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -4229,6 +4272,7 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaSummingPoint(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
+  
   
   
   }
@@ -4250,6 +4294,7 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaBasicActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
+  
   
   
   }
@@ -4282,7 +4327,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Boolean Setting;
@@ -4311,11 +4356,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -4346,7 +4392,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -4385,11 +4431,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -4420,7 +4467,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -4459,11 +4506,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -4494,7 +4542,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -4533,11 +4581,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -4568,7 +4617,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -4607,11 +4656,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -4642,7 +4692,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -4681,11 +4731,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -4716,7 +4767,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -4755,11 +4806,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -4789,7 +4841,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -4828,11 +4880,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -4863,7 +4916,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -4902,11 +4955,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -4937,7 +4991,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -4976,11 +5030,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -5011,7 +5066,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -5050,11 +5105,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -5085,7 +5141,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.String Value;
@@ -5114,7 +5170,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -5127,7 +5183,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 Len;
@@ -5135,6 +5191,7 @@ namespace DeusO.AES70.Controller {
       return Len;
     }
     
+  
   }
   
   
@@ -5165,7 +5222,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 nrBits;
@@ -5194,7 +5251,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Boolean Value;
@@ -5225,7 +5282,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -5239,7 +5296,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       BitArray BitString;
@@ -5268,11 +5325,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -5304,14 +5362,15 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaSensorReadingState state;
-      OCP1.DecodeEnum8<OcaSensorReadingState>(response.parameters.data, 0, out state);
+      OCP1.DecoderEnum8<OcaSensorReadingState>(response.parameters.data, 0, out state);
       return state;
     }
     
+  
   }
   
   
@@ -5342,7 +5401,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -5360,6 +5419,7 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+  
   }
   
   
@@ -5392,11 +5452,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaLevelMeterLaw law;
-      OCP1.DecodeEnum8<OcaLevelMeterLaw>(response.parameters.data, 0, out law);
+      OCP1.DecoderEnum8<OcaLevelMeterLaw>(response.parameters.data, 0, out law);
       return law;
     }
     
@@ -5414,7 +5474,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaLevelMeterLaw>(buffer, pos, law);
+        pos = OCP1.EncoderEnum8<OcaLevelMeterLaw>(buffer, pos, law);
       
         p = new Parameters(1, buffer);
       }
@@ -5422,11 +5482,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -5457,7 +5518,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -5475,6 +5536,7 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+  
   }
   
   
@@ -5505,7 +5567,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -5523,6 +5585,7 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+  
   }
   
   
@@ -5553,7 +5616,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -5571,6 +5634,7 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+  
   }
   
   
@@ -5593,6 +5657,25 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaIdentificationSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
+  
+  
+  
+    /// Event that is emitted when someone actuates the device identification
+    /// control.
+    private event EventHandler<OcaEvent> _Identify;
+    public event Identify
+    {
+      add {
+        lock (Identify) {
+          Identify += value;
+        }
+      }
+      remove {
+        lock (Identify) {
+          Identify += value;
+        }
+      }
+    }
   
   
   }
@@ -5625,7 +5708,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -5643,6 +5726,7 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+  
   }
   
   
@@ -5673,7 +5757,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -5691,6 +5775,7 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+  
   }
   
   
@@ -5721,7 +5806,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -5739,6 +5824,7 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+  
   }
   
   
@@ -5758,6 +5844,7 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaBasicSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
+  
   
   
   }
@@ -5790,7 +5877,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Boolean Reading;
@@ -5798,6 +5885,7 @@ namespace DeusO.AES70.Controller {
       return Reading;
     }
     
+  
   }
   
   
@@ -5828,7 +5916,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -5846,6 +5934,7 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+  
   }
   
   
@@ -5876,7 +5965,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -5894,6 +5983,7 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+  
   }
   
   
@@ -5924,7 +6014,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -5942,6 +6032,7 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+  
   }
   
   
@@ -5972,7 +6063,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -5990,6 +6081,7 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+  
   }
   
   
@@ -6020,7 +6112,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -6038,6 +6130,7 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+  
   }
   
   
@@ -6068,7 +6161,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -6086,6 +6179,7 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+  
   }
   
   
@@ -6116,7 +6210,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -6134,6 +6228,7 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+  
   }
   
   
@@ -6164,7 +6259,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -6182,6 +6277,7 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+  
   }
   
   
@@ -6212,7 +6308,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -6230,6 +6326,7 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+  
   }
   
   
@@ -6260,7 +6357,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -6278,6 +6375,7 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+  
   }
   
   
@@ -6308,7 +6406,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.String String;
@@ -6325,7 +6423,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 maxLen;
@@ -6354,11 +6452,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -6389,7 +6488,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 NrBits;
@@ -6418,7 +6517,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Byte bit;
@@ -6435,7 +6534,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       BitArray BitString;
@@ -6443,6 +6542,7 @@ namespace DeusO.AES70.Controller {
       return BitString;
     }
     
+  
   }
   
   
@@ -6482,7 +6582,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(0, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32 Type;
@@ -6512,7 +6612,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32 ObjectNumber;
@@ -6542,7 +6642,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -6558,7 +6658,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaObjectIdentification[] Members;
@@ -6577,7 +6677,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaBlockMember[] Members;
@@ -6606,7 +6706,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 Index;
@@ -6635,7 +6735,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -6650,7 +6750,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       Dictionary<System.UInt16, OcaSignalPath> Members;
@@ -6667,7 +6767,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       Dictionary<System.UInt16, OcaSignalPath> Members;
@@ -6684,7 +6784,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 Identifier;
@@ -6702,7 +6802,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 Identifier;
@@ -6719,7 +6819,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaLibVolData_ParamSet Data;
@@ -6749,7 +6849,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -6765,7 +6865,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaGlobalBlockTypeIdentifier GlobalType;
@@ -6782,7 +6882,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 16), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       Dictionary<System.UInt32, System.UInt32> ONoMap;
@@ -6808,9 +6908,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
     
         pos = OCP1.EncodeString(buffer, pos, SearchName);
-        pos = OCP1.EncodeEnum8<OcaStringComparisonType>(buffer, pos, NameComparisonType);
+        pos = OCP1.EncoderEnum8<OcaStringComparisonType>(buffer, pos, NameComparisonType);
         pos = OCP1.EncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, SearchClassID);
-        pos = OCP1.EncodeEnum16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
+        pos = OCP1.EncoderEnum16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
       
         p = new Parameters(4, buffer);
       }
@@ -6818,7 +6918,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 17), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaObjectSearchResult[] Result;
@@ -6844,9 +6944,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
     
         pos = OCP1.EncodeString(buffer, pos, SearchName);
-        pos = OCP1.EncodeEnum8<OcaStringComparisonType>(buffer, pos, NameComparisonType);
+        pos = OCP1.EncoderEnum8<OcaStringComparisonType>(buffer, pos, NameComparisonType);
         pos = OCP1.EncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, SearchClassID);
-        pos = OCP1.EncodeEnum16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
+        pos = OCP1.EncoderEnum16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
       
         p = new Parameters(4, buffer);
       }
@@ -6854,7 +6954,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 18), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaObjectSearchResult[] Result;
@@ -6877,7 +6977,7 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
     
         pos = OCP1.EncoderArray<System.String>(OCP1.EncodeString)(buffer, pos, SearchPath);
-        pos = OCP1.EncodeEnum16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
+        pos = OCP1.EncoderEnum16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
       
         p = new Parameters(2, buffer);
       }
@@ -6885,7 +6985,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 20), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaObjectSearchResult[] Result;
@@ -6911,9 +7011,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
     
         pos = OCP1.EncodeString(buffer, pos, SearchName);
-        pos = OCP1.EncodeEnum8<OcaStringComparisonType>(buffer, pos, NameComparisonType);
+        pos = OCP1.EncoderEnum8<OcaStringComparisonType>(buffer, pos, NameComparisonType);
         pos = OCP1.EncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, SearchClassID);
-        pos = OCP1.EncodeEnum16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
+        pos = OCP1.EncoderEnum16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
       
         p = new Parameters(4, buffer);
       }
@@ -6921,7 +7021,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 19), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaObjectSearchResult[] Result;
@@ -6929,6 +7029,7 @@ namespace DeusO.AES70.Controller {
       return Result;
     }
     
+  
   }
   
   
@@ -6987,7 +7088,7 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
     
         pos = OCP1.EncodeString(buffer, pos, name);
-        pos = OCP1.EncodeEnum8<OcaPortMode>(buffer, pos, portmode);
+        pos = OCP1.EncoderEnum8<OcaPortMode>(buffer, pos, portmode);
       
         p = new Parameters(2, buffer);
       }
@@ -6995,7 +7096,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaProtoPortID id;
@@ -7024,7 +7125,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -7038,7 +7139,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaProtoPort[] Ports;
@@ -7068,7 +7169,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32 ProtoObjectNumber;
@@ -7098,7 +7199,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -7113,7 +7214,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaProtoObjectIdentification[] Members;
@@ -7142,7 +7243,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 Index;
@@ -7159,7 +7260,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 Index;
@@ -7177,7 +7278,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       Dictionary<System.UInt16, OcaProtoSignalPath> Members;
@@ -7195,7 +7296,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaGlobalBlockTypeIdentifier GlobalType;
@@ -7225,11 +7326,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -7302,7 +7404,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -7341,7 +7443,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -7355,7 +7457,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -7403,7 +7505,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -7417,7 +7519,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32[,] members;
@@ -7447,7 +7549,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -7476,7 +7578,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32 memberONo;
@@ -7509,7 +7611,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -7522,7 +7624,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32 ONo;
@@ -7550,7 +7652,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -7563,7 +7665,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Byte Ports;
@@ -7591,7 +7693,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -7604,7 +7706,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Byte Ports;
@@ -7632,7 +7734,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -7661,7 +7763,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -7678,11 +7780,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 16), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -7713,7 +7816,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.String Label;
@@ -7742,7 +7845,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -7756,7 +7859,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32 owner;
@@ -7773,7 +7876,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -7789,6 +7892,7 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+  
   }
   
   
@@ -7913,7 +8017,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -7951,7 +8055,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -7965,7 +8069,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 Count;
@@ -7982,7 +8086,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaGrouperGroup[] GroupList;
@@ -8014,7 +8118,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 CitizenIndex;
@@ -8045,7 +8149,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -8059,7 +8163,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 Count;
@@ -8076,7 +8180,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaGrouperCitizen[] List;
@@ -8105,7 +8209,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Boolean IsMember;
@@ -8136,7 +8240,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -8162,7 +8266,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaGrouperCitizen[] Members;
@@ -8179,7 +8283,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Boolean ActuatorOrSensor;
@@ -8208,7 +8312,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -8222,11 +8326,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaGrouperMode Mode;
-      OCP1.DecodeEnum8<OcaGrouperMode>(response.parameters.data, 0, out Mode);
+      OCP1.DecoderEnum8<OcaGrouperMode>(response.parameters.data, 0, out Mode);
       return Mode;
     }
     
@@ -8243,7 +8347,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaGrouperMode>(buffer, pos, Mode);
+        pos = OCP1.EncoderEnum8<OcaGrouperMode>(buffer, pos, Mode);
       
         p = new Parameters(1, buffer);
       }
@@ -8251,11 +8355,33 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
+    /// Event that is emitted whenever key aspects of a group's status change.
+    /// Status events include:  Citizen joins grouper Citizen leaves grouper
+    /// Citizen fails to execute grouper value change request Connection to
+    /// online citizen is lost Connection to offline citizen is reestablished
+    /// Citizen enrolls in group Citizen de-enrolls from group 
+    private event EventHandler<OcaGrouperStatusChangeEventData> _StatusChange;
+    public event StatusChange
+    {
+      add {
+        lock (StatusChange) {
+          StatusChange += value;
+        }
+      }
+      remove {
+        lock (StatusChange) {
+          StatusChange += value;
+        }
+      }
+    }
+  
+  
   }
   
   
@@ -8320,7 +8446,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Double Observation;
@@ -8337,11 +8463,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaObserverState state;
-      OCP1.DecodeEnum8<OcaObserverState>(response.parameters.data, 0, out state);
+      OCP1.DecoderEnum8<OcaObserverState>(response.parameters.data, 0, out state);
       return state;
     }
     
@@ -8355,7 +8481,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaProperty property;
@@ -8385,7 +8511,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -8399,7 +8525,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Double Threshold;
@@ -8428,7 +8554,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -8442,11 +8568,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaRelationalOperator operator_;
-      OCP1.DecodeEnum8<OcaRelationalOperator>(response.parameters.data, 0, out operator_);
+      OCP1.DecoderEnum8<OcaRelationalOperator>(response.parameters.data, 0, out operator_);
       return operator_;
     }
     
@@ -8463,7 +8589,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaRelationalOperator>(buffer, pos, operator_);
+        pos = OCP1.EncoderEnum8<OcaRelationalOperator>(buffer, pos, operator_);
       
         p = new Parameters(1, buffer);
       }
@@ -8471,7 +8597,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -8485,7 +8611,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Boolean twoWay;
@@ -8514,7 +8640,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -8528,7 +8654,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Double hysteresis;
@@ -8557,7 +8683,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -8571,7 +8697,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Single period;
@@ -8600,11 +8726,30 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
+    /// Event emitted to signal an asynchronous, periodic, or
+    /// conditional-periodic observation.
+    private event EventHandler<OcaObservationEventData> _Observation;
+    public event Observation
+    {
+      add {
+        lock (Observation) {
+          Observation += value;
+        }
+      }
+      remove {
+        lock (Observation) {
+          Observation += value;
+        }
+      }
+    }
+  
+  
   }
   
   
@@ -8664,7 +8809,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32 ID;
@@ -8695,7 +8840,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -8721,7 +8866,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -8735,7 +8880,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaLibVol Volume;
@@ -8752,7 +8897,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 Count;
@@ -8769,7 +8914,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       Dictionary<System.UInt32, OcaLibVol> Volumes;
@@ -8786,11 +8931,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaLibAccess Access;
-      OCP1.DecodeEnum8<OcaLibAccess>(response.parameters.data, 0, out Access);
+      OCP1.DecoderEnum8<OcaLibAccess>(response.parameters.data, 0, out Access);
       return Access;
     }
     
@@ -8808,7 +8953,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaLibAccess>(buffer, pos, Access);
+        pos = OCP1.EncoderEnum8<OcaLibAccess>(buffer, pos, Access);
       
         p = new Parameters(1, buffer);
       }
@@ -8816,11 +8961,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -8852,11 +8998,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(0, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaPowerSupplyType type;
-      OCP1.DecodeEnum8<OcaPowerSupplyType>(response.parameters.data, 0, out type);
+      OCP1.DecoderEnum8<OcaPowerSupplyType>(response.parameters.data, 0, out type);
       return type;
     }
     
@@ -8869,7 +9015,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.String info;
@@ -8886,11 +9032,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaPowerSupplyState state;
-      OCP1.DecodeEnum8<OcaPowerSupplyState>(response.parameters.data, 0, out state);
+      OCP1.DecoderEnum8<OcaPowerSupplyState>(response.parameters.data, 0, out state);
       return state;
     }
     
@@ -8907,7 +9053,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaPowerSupplyState>(buffer, pos, state);
+        pos = OCP1.EncoderEnum8<OcaPowerSupplyState>(buffer, pos, state);
       
         p = new Parameters(1, buffer);
       }
@@ -8915,7 +9061,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -8929,7 +9075,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Boolean charging;
@@ -8946,7 +9092,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Single fraction;
@@ -8963,7 +9109,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Single fraction;
@@ -8980,14 +9126,15 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaPowerSupplyLocation Location;
-      OCP1.DecodeEnum8<OcaPowerSupplyLocation>(response.parameters.data, 0, out Location);
+      OCP1.DecoderEnum8<OcaPowerSupplyLocation>(response.parameters.data, 0, out Location);
       return Location;
     }
     
+  
   }
   
   
@@ -9034,11 +9181,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -9110,7 +9258,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Double[] Observation;
@@ -9127,11 +9275,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaObserverState state;
-      OCP1.DecodeEnum8<OcaObserverState>(response.parameters.data, 0, out state);
+      OCP1.DecoderEnum8<OcaObserverState>(response.parameters.data, 0, out state);
       return state;
     }
     
@@ -9148,7 +9296,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaProperty[] property;
@@ -9181,7 +9329,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -9195,7 +9343,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Double Threshold;
@@ -9224,7 +9372,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -9238,11 +9386,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaRelationalOperator operator_;
-      OCP1.DecodeEnum8<OcaRelationalOperator>(response.parameters.data, 0, out operator_);
+      OCP1.DecoderEnum8<OcaRelationalOperator>(response.parameters.data, 0, out operator_);
       return operator_;
     }
     
@@ -9259,7 +9407,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaRelationalOperator>(buffer, pos, operator_);
+        pos = OCP1.EncoderEnum8<OcaRelationalOperator>(buffer, pos, operator_);
       
         p = new Parameters(1, buffer);
       }
@@ -9267,7 +9415,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -9281,7 +9429,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Boolean twoWay;
@@ -9310,7 +9458,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -9324,7 +9472,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Double hysteresis;
@@ -9353,7 +9501,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -9367,7 +9515,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Single period;
@@ -9396,11 +9544,36 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
+    /// Event emitted to signal an asynchronous, periodic, or
+    /// conditional-periodic observation. This event returns the complete list
+    /// of values being observed, regardless of which one(s) may have
+    /// triggered it in the first place. The order of values in the returned
+    /// list is determined by the order of values set by
+    /// SetObservedProperties, and is the same as the order of values returned
+    /// by GetLastObservation, and the same as the order of object
+    /// identifications returned by GetObservedProperties.
+    private event EventHandler<OcaObservationListEventData> _Observation;
+    public event Observation
+    {
+      add {
+        lock (Observation) {
+          Observation += value;
+        }
+      }
+      remove {
+        lock (Observation) {
+          Observation += value;
+        }
+      }
+    }
+  
+  
   }
   
   
@@ -9448,7 +9621,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaTaskCommand>(buffer, pos, Command);
+        pos = OCP1.EncoderEnum8<OcaTaskCommand>(buffer, pos, Command);
         pos = OCP1.EncodeBlob(buffer, pos, StateParameter);
       
         p = new Parameters(2, buffer);
@@ -9457,7 +9630,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -9471,7 +9644,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaTaskStatus State;
@@ -9489,7 +9662,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 ID;
@@ -9519,7 +9692,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -9533,11 +9706,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaTimeMode TimeMode;
-      OCP1.DecodeEnum8<OcaTimeMode>(response.parameters.data, 0, out TimeMode);
+      OCP1.DecoderEnum8<OcaTimeMode>(response.parameters.data, 0, out TimeMode);
       return TimeMode;
     }
     
@@ -9554,7 +9727,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaTimeMode>(buffer, pos, TimeMode);
+        pos = OCP1.EncoderEnum8<OcaTimeMode>(buffer, pos, TimeMode);
       
         p = new Parameters(1, buffer);
       }
@@ -9562,7 +9735,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -9576,11 +9749,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaTimeUnits TimeUnits;
-      OCP1.DecodeEnum8<OcaTimeUnits>(response.parameters.data, 0, out TimeUnits);
+      OCP1.DecoderEnum8<OcaTimeUnits>(response.parameters.data, 0, out TimeUnits);
       return TimeUnits;
     }
     
@@ -9597,7 +9770,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaTimeUnits>(buffer, pos, TimeUnits);
+        pos = OCP1.EncoderEnum8<OcaTimeUnits>(buffer, pos, TimeUnits);
       
         p = new Parameters(1, buffer);
       }
@@ -9605,7 +9778,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -9622,7 +9795,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32 ClockONo;
@@ -9654,7 +9827,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -9668,7 +9841,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt64 StartTime;
@@ -9697,7 +9870,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -9711,7 +9884,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -9750,11 +9923,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -9786,7 +9960,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaTaskCommand>(buffer, pos, Command);
+        pos = OCP1.EncoderEnum8<OcaTaskCommand>(buffer, pos, Command);
       
         p = new Parameters(1, buffer);
       }
@@ -9794,7 +9968,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -9808,11 +9982,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaTaskState State;
-      OCP1.DecodeEnum8<OcaTaskState>(response.parameters.data, 0, out State);
+      OCP1.DecoderEnum8<OcaTaskState>(response.parameters.data, 0, out State);
       return State;
     }
     
@@ -9826,7 +10000,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 ID;
@@ -9856,7 +10030,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -9870,11 +10044,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaTimeMode TimeMode;
-      OCP1.DecodeEnum8<OcaTimeMode>(response.parameters.data, 0, out TimeMode);
+      OCP1.DecoderEnum8<OcaTimeMode>(response.parameters.data, 0, out TimeMode);
       return TimeMode;
     }
     
@@ -9891,7 +10065,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaTimeMode>(buffer, pos, TimeMode);
+        pos = OCP1.EncoderEnum8<OcaTimeMode>(buffer, pos, TimeMode);
       
         p = new Parameters(1, buffer);
       }
@@ -9899,7 +10073,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -9913,7 +10087,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt64 StartTime;
@@ -9942,7 +10116,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -9956,7 +10130,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -9995,11 +10169,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -10030,7 +10205,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaTaskCommand>(buffer, pos, Command);
+        pos = OCP1.EncoderEnum8<OcaTaskCommand>(buffer, pos, Command);
         pos = OCP1.EncodeBlob(buffer, pos, StateParameter);
       
         p = new Parameters(2, buffer);
@@ -10039,7 +10214,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -10066,7 +10241,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -10093,7 +10268,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -10108,7 +10283,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32[] TaskONos;
@@ -10125,7 +10300,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 ID;
@@ -10155,11 +10330,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -10198,7 +10374,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaProperty property;
@@ -10227,7 +10403,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -10241,11 +10417,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaRamperInterpolationLaw law;
-      OCP1.DecodeEnum8<OcaRamperInterpolationLaw>(response.parameters.data, 0, out law);
+      OCP1.DecoderEnum8<OcaRamperInterpolationLaw>(response.parameters.data, 0, out law);
       return law;
     }
     
@@ -10262,7 +10438,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaRamperInterpolationLaw>(buffer, pos, law);
+        pos = OCP1.EncoderEnum8<OcaRamperInterpolationLaw>(buffer, pos, law);
       
         p = new Parameters(1, buffer);
       }
@@ -10270,7 +10446,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -10284,7 +10460,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Double goal;
@@ -10313,11 +10489,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -10344,11 +10521,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaMediaClockAvailability Availability;
-      OCP1.DecodeEnum8<OcaMediaClockAvailability>(response.parameters.data, 0, out Availability);
+      OCP1.DecoderEnum8<OcaMediaClockAvailability>(response.parameters.data, 0, out Availability);
       return Availability;
     }
     
@@ -10366,7 +10543,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaMediaClockAvailability>(buffer, pos, Availability);
+        pos = OCP1.EncoderEnum8<OcaMediaClockAvailability>(buffer, pos, Availability);
       
         p = new Parameters(1, buffer);
       }
@@ -10374,7 +10551,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -10389,7 +10566,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -10429,7 +10606,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -10444,7 +10621,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt64 Offset;
@@ -10475,7 +10652,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -10490,7 +10667,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       Dictionary<System.UInt32, OcaMediaClockRate[]> Rates;
@@ -10498,6 +10675,7 @@ namespace DeusO.AES70.Controller {
       return Rates;
     }
     
+  
   }
   
   
@@ -10524,11 +10702,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaTimeSourceAvailability Availability;
-      OCP1.DecodeEnum8<OcaTimeSourceAvailability>(response.parameters.data, 0, out Availability);
+      OCP1.DecoderEnum8<OcaTimeSourceAvailability>(response.parameters.data, 0, out Availability);
       return Availability;
     }
     
@@ -10541,11 +10719,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaTimeProtocol Protocol;
-      OCP1.DecodeEnum8<OcaTimeProtocol>(response.parameters.data, 0, out Protocol);
+      OCP1.DecoderEnum8<OcaTimeProtocol>(response.parameters.data, 0, out Protocol);
       return Protocol;
     }
     
@@ -10562,7 +10740,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaTimeProtocol>(buffer, pos, Protocol);
+        pos = OCP1.EncoderEnum8<OcaTimeProtocol>(buffer, pos, Protocol);
       
         p = new Parameters(1, buffer);
       }
@@ -10570,7 +10748,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -10584,7 +10762,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.String Parameters;
@@ -10614,7 +10792,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -10628,11 +10806,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaTimeReferenceType ReferenceType;
-      OCP1.DecodeEnum8<OcaTimeReferenceType>(response.parameters.data, 0, out ReferenceType);
+      OCP1.DecoderEnum8<OcaTimeReferenceType>(response.parameters.data, 0, out ReferenceType);
       return ReferenceType;
     }
     
@@ -10650,7 +10828,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaTimeReferenceType>(buffer, pos, ReferenceType);
+        pos = OCP1.EncoderEnum8<OcaTimeReferenceType>(buffer, pos, ReferenceType);
       
         p = new Parameters(1, buffer);
       }
@@ -10658,7 +10836,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -10673,7 +10851,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.String ID;
@@ -10703,7 +10881,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -10717,11 +10895,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaTimeSourceSyncStatus SyncStatus;
-      OCP1.DecodeEnum8<OcaTimeSourceSyncStatus>(response.parameters.data, 0, out SyncStatus);
+      OCP1.DecoderEnum8<OcaTimeSourceSyncStatus>(response.parameters.data, 0, out SyncStatus);
       return SyncStatus;
     }
     
@@ -10735,11 +10913,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -10766,7 +10945,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -10806,7 +10985,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -10820,11 +10999,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaPositionAndRotationFlags Flags;
-      OCP1.DecodeEnum16<OcaPositionAndRotationFlags>(response.parameters.data, 0, out Flags);
+      OCP1.DecoderEnum16<OcaPositionAndRotationFlags>(response.parameters.data, 0, out Flags);
       return Flags;
     }
     
@@ -10842,7 +11021,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum16<OcaPositionAndRotationFlags>(buffer, pos, Flags);
+        pos = OCP1.EncoderEnum16<OcaPositionAndRotationFlags>(buffer, pos, Flags);
       
         p = new Parameters(1, buffer);
       }
@@ -10850,11 +11029,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -10882,7 +11062,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.String Label;
@@ -10911,7 +11091,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -10925,7 +11105,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32 Owner;
@@ -10942,7 +11122,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Byte[] Name;
@@ -10971,7 +11151,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -10985,7 +11165,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaNetworkSystemInterfaceDescriptor[] SystemInterfaces;
@@ -11002,11 +11182,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaApplicationNetworkState State;
-      OCP1.DecodeEnum8<OcaApplicationNetworkState>(response.parameters.data, 0, out State);
+      OCP1.DecoderEnum8<OcaApplicationNetworkState>(response.parameters.data, 0, out State);
       return State;
     }
     
@@ -11020,7 +11200,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 ErrorCode;
@@ -11041,7 +11221,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaApplicationNetworkCommand>(buffer, pos, Command);
+        pos = OCP1.EncoderEnum8<OcaApplicationNetworkCommand>(buffer, pos, Command);
       
         p = new Parameters(1, buffer);
       }
@@ -11049,7 +11229,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 9), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -11063,7 +11243,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 10), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -11079,6 +11259,7 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+  
   }
   
   
@@ -11104,14 +11285,15 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaNetworkControlProtocol Protocol;
-      OCP1.DecodeEnum8<OcaNetworkControlProtocol>(response.parameters.data, 0, out Protocol);
+      OCP1.DecoderEnum8<OcaNetworkControlProtocol>(response.parameters.data, 0, out Protocol);
       return Protocol;
     }
     
+  
   }
   
   
@@ -11137,11 +11319,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaNetworkMediaProtocol Protocol;
-      OCP1.DecodeEnum8<OcaNetworkMediaProtocol>(response.parameters.data, 0, out Protocol);
+      OCP1.DecoderEnum8<OcaNetworkMediaProtocol>(response.parameters.data, 0, out Protocol);
       return Protocol;
     }
     
@@ -11155,7 +11337,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaPort[] OcaPorts;
@@ -11184,7 +11366,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.String Name;
@@ -11215,7 +11397,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -11229,7 +11411,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 MaxSourceConnectors;
@@ -11246,7 +11428,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 MaxSinkConnectors;
@@ -11263,7 +11445,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 MaxPins;
@@ -11280,7 +11462,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 MaxPins;
@@ -11298,7 +11480,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaMediaSourceConnector[] Connectors;
@@ -11327,7 +11509,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaMediaSourceConnector Connector;
@@ -11344,7 +11526,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaMediaSinkConnector[] Connectors;
@@ -11373,7 +11555,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaMediaSinkConnector Connector;
@@ -11390,7 +11572,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaMediaConnectorStatus[] Statuses;
@@ -11419,7 +11601,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaMediaConnectorStatus Status;
@@ -11446,7 +11628,7 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
     
         pos = OCP1.EncodeClass<OcaMediaSourceConnector>()(buffer, pos, Connector);
-        pos = OCP1.EncodeEnum8<OcaMediaConnectorState>(buffer, pos, InitialStatus);
+        pos = OCP1.EncoderEnum8<OcaMediaConnectorState>(buffer, pos, InitialStatus);
       
         p = new Parameters(2, buffer);
       }
@@ -11454,7 +11636,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaMediaSourceConnector Connector_;
@@ -11491,7 +11673,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 16), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaMediaSinkConnector Connector_;
@@ -11514,7 +11696,7 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
     
         pos = OCP1.EncodeUInt16(buffer, pos, ConnectorID);
-        pos = OCP1.EncodeEnum8<OcaMediaConnectorCommand>(buffer, pos, Command);
+        pos = OCP1.EncoderEnum8<OcaMediaConnectorCommand>(buffer, pos, Command);
       
         p = new Parameters(2, buffer);
       }
@@ -11522,7 +11704,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 17), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -11550,7 +11732,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 18), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -11578,7 +11760,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 19), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -11606,7 +11788,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 20), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -11634,7 +11816,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 21), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -11660,7 +11842,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 22), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -11675,7 +11857,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 23), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -11703,7 +11885,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 24), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -11721,6 +11903,61 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+  
+    /// Event indicating that a media source connector has changed. The change
+    /// type indicates if the connector was added, deleted or changed.
+    private event EventHandler<OcaMediaSourceConnectorChangedEventData> _SourceConnectorChanged;
+    public event SourceConnectorChanged
+    {
+      add {
+        lock (SourceConnectorChanged) {
+          SourceConnectorChanged += value;
+        }
+      }
+      remove {
+        lock (SourceConnectorChanged) {
+          SourceConnectorChanged += value;
+        }
+      }
+    }
+  
+  
+    /// Event indicating that a media sink connector has changed. The change
+    /// type indicates if the connector was added, deleted or changed.
+    private event EventHandler<OcaMediaSinkConnectorChangedEventData> _SinkConnectorChanged;
+    public event SinkConnectorChanged
+    {
+      add {
+        lock (SinkConnectorChanged) {
+          SinkConnectorChanged += value;
+        }
+      }
+      remove {
+        lock (SinkConnectorChanged) {
+          SinkConnectorChanged += value;
+        }
+      }
+    }
+  
+  
+    /// Event indicating that the status of a source or sink connector has
+    /// changed.
+    private event EventHandler<OcaMediaConnectorStatus> _ConnectorStatusChanged;
+    public event ConnectorStatusChanged
+    {
+      add {
+        lock (ConnectorStatusChanged) {
+          ConnectorStatusChanged += value;
+        }
+      }
+      remove {
+        lock (ConnectorStatusChanged) {
+          ConnectorStatusChanged += value;
+        }
+      }
+    }
+  
+  
   }
   
   
@@ -11743,6 +11980,7 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
+  
   
   
   }
@@ -11778,7 +12016,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 OcaVersion;
@@ -11795,7 +12033,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaModelGUID GUID;
@@ -11812,7 +12050,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.String serialNumber;
@@ -11829,7 +12067,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.String Name;
@@ -11858,7 +12096,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -11872,7 +12110,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaModelDescription Description;
@@ -11889,7 +12127,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.String role;
@@ -11918,7 +12156,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -11932,7 +12170,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.String Code;
@@ -11961,7 +12199,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -11975,7 +12213,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Boolean enabled;
@@ -12004,7 +12242,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -12018,11 +12256,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaDeviceState state;
-      OCP1.DecodeEnum16<OcaDeviceState>(response.parameters.data, 0, out state);
+      OCP1.DecoderEnum16<OcaDeviceState>(response.parameters.data, 0, out state);
       return state;
     }
     
@@ -12052,7 +12290,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -12066,11 +12304,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaResetCause resetCause;
-      OCP1.DecodeEnum8<OcaResetCause>(response.parameters.data, 0, out resetCause);
+      OCP1.DecoderEnum8<OcaResetCause>(response.parameters.data, 0, out resetCause);
       return resetCause;
     }
     
@@ -12089,7 +12327,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 16), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -12103,7 +12341,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 17), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.String Message;
@@ -12132,7 +12370,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 18), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -12147,7 +12385,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 19), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaManagerDescriptor[] Managers;
@@ -12164,7 +12402,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 20), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.String ID;
@@ -12172,6 +12410,7 @@ namespace DeusO.AES70.Controller {
       return ID;
     }
     
+  
   }
   
   
@@ -12224,7 +12463,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -12254,7 +12493,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -12284,7 +12523,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -12300,7 +12539,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -12316,11 +12555,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -12369,7 +12609,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaVersion[] componentVersions;
@@ -12390,7 +12630,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -12415,7 +12655,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum16<OcaComponent>(buffer, pos, component);
+        pos = OCP1.EncoderEnum16<OcaComponent>(buffer, pos, component);
       
         p = new Parameters(1, buffer);
       }
@@ -12423,7 +12663,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -12455,7 +12695,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -12481,7 +12721,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -12498,7 +12738,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -12527,7 +12767,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum16<OcaComponent>(buffer, pos, component);
+        pos = OCP1.EncoderEnum16<OcaComponent>(buffer, pos, component);
         pos = OCP1.EncodeBlob(buffer, pos, serverAddress);
         pos = OCP1.EncodeString(buffer, pos, updateFileName);
       
@@ -12537,7 +12777,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -12556,11 +12796,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -12611,7 +12852,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -12641,7 +12882,7 @@ namespace DeusO.AES70.Controller {
         pos = OCP1.EncodeClass<OcaEvent>()(buffer, pos, Event);
         pos = OCP1.EncodeClass<OcaMethod>()(buffer, pos, Subscriber);
         pos = OCP1.EncodeBlob(buffer, pos, SubscriberContext);
-        pos = OCP1.EncodeEnum8<OcaNotificationDeliveryMode>(buffer, pos, NotificationDeliveryMode);
+        pos = OCP1.EncoderEnum8<OcaNotificationDeliveryMode>(buffer, pos, NotificationDeliveryMode);
         pos = OCP1.EncodeBlob(buffer, pos, DestinationInformation);
       
         p = new Parameters(5, buffer);
@@ -12650,7 +12891,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -12674,7 +12915,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -12695,7 +12936,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -12729,7 +12970,7 @@ namespace DeusO.AES70.Controller {
         pos = OCP1.EncodeClass<OcaPropertyID>()(buffer, pos, Property);
         pos = OCP1.EncodeClass<OcaMethod>()(buffer, pos, Subscriber);
         pos = OCP1.EncodeBlob(buffer, pos, SubscriberContext);
-        pos = OCP1.EncodeEnum8<OcaNotificationDeliveryMode>(buffer, pos, NotificationDeliveryMode);
+        pos = OCP1.EncoderEnum8<OcaNotificationDeliveryMode>(buffer, pos, NotificationDeliveryMode);
         pos = OCP1.EncodeBlob(buffer, pos, DestinationInformation);
       
         p = new Parameters(6, buffer);
@@ -12738,7 +12979,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -12771,7 +13012,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -12789,7 +13030,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 Max;
@@ -12797,6 +13038,44 @@ namespace DeusO.AES70.Controller {
       return Max;
     }
     
+  
+    /// Event that is raised when the value of the State property changes from
+    /// Normal to EventsDisabled.
+    private event EventHandler<OcaEvent> _NotificationsDisabled;
+    public event NotificationsDisabled
+    {
+      add {
+        lock (NotificationsDisabled) {
+          NotificationsDisabled += value;
+        }
+      }
+      remove {
+        lock (NotificationsDisabled) {
+          NotificationsDisabled += value;
+        }
+      }
+    }
+  
+  
+    /// Event that is raised when the value of the State property changes from
+    /// EventsDisabled to Normal. Event data includes a lists of which objects
+    /// changed state during the period that notifications were disabled.
+    private event EventHandler<System.UInt32[]> _SynchronizeState;
+    public event SynchronizeState
+    {
+      add {
+        lock (SynchronizeState) {
+          SynchronizeState += value;
+        }
+      }
+      remove {
+        lock (SynchronizeState) {
+          SynchronizeState += value;
+        }
+      }
+    }
+  
+  
   }
   
   
@@ -12830,11 +13109,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaPowerState State;
-      OCP1.DecodeEnum8<OcaPowerState>(response.parameters.data, 0, out State);
+      OCP1.DecoderEnum8<OcaPowerState>(response.parameters.data, 0, out State);
       return State;
     }
     
@@ -12851,7 +13130,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaPowerState>(buffer, pos, State);
+        pos = OCP1.EncoderEnum8<OcaPowerState>(buffer, pos, State);
       
         p = new Parameters(1, buffer);
       }
@@ -12859,7 +13138,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -12873,7 +13152,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32[] psuList;
@@ -12890,7 +13169,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32[] psuList;
@@ -12926,7 +13205,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -12940,7 +13219,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Boolean state;
@@ -12948,6 +13227,7 @@ namespace DeusO.AES70.Controller {
       return state;
     }
     
+  
   }
   
   
@@ -12985,7 +13265,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32[] Networks;
@@ -13003,7 +13283,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32[] StreamNetworks;
@@ -13021,7 +13301,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32[] ControlNetworks;
@@ -13039,7 +13319,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32[] MediaTransportNetworks;
@@ -13047,6 +13327,7 @@ namespace DeusO.AES70.Controller {
       return MediaTransportNetworks;
     }
     
+  
   }
   
   
@@ -13082,7 +13363,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32[] Clocks;
@@ -13101,11 +13382,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaMediaClockType[] MediaClockTypes;
-      OCP1.DecoderArray<OcaMediaClockType>(OCP1.DecodeEnum8<OcaMediaClockType>)(response.parameters.data, 0, out MediaClockTypes);
+      OCP1.DecoderArray<OcaMediaClockType>(OCP1.DecoderEnum8<OcaMediaClockType>)(response.parameters.data, 0, out MediaClockTypes);
       return MediaClockTypes;
     }
     
@@ -13119,7 +13400,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32[] Clocks;
@@ -13127,6 +13408,7 @@ namespace DeusO.AES70.Controller {
       return Clocks;
     }
     
+  
   }
   
   
@@ -13163,7 +13445,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaLibVolType>(buffer, pos, Type);
+        pos = OCP1.EncoderEnum8<OcaLibVolType>(buffer, pos, Type);
       
         p = new Parameters(1, buffer);
       }
@@ -13171,7 +13453,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32 ID;
@@ -13199,7 +13481,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -13217,7 +13499,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaLibVolType>(buffer, pos, Type);
+        pos = OCP1.EncoderEnum8<OcaLibVolType>(buffer, pos, Type);
       
         p = new Parameters(1, buffer);
       }
@@ -13225,7 +13507,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 Count;
@@ -13246,7 +13528,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaLibVolType>(buffer, pos, Type);
+        pos = OCP1.EncoderEnum8<OcaLibVolType>(buffer, pos, Type);
       
         p = new Parameters(1, buffer);
       }
@@ -13254,7 +13536,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32[] Libraries;
@@ -13271,7 +13553,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 ID;
@@ -13299,11 +13581,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -13326,6 +13609,7 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaAudioProcessingManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
+  
   
   
   }
@@ -13366,7 +13650,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt64 DeviceTime;
@@ -13396,7 +13680,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -13411,7 +13695,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32[] TimeSourceONos;
@@ -13428,7 +13712,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32 TimeSourceONo;
@@ -13457,11 +13741,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -13511,7 +13796,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaTaskCommand>(buffer, pos, Command);
+        pos = OCP1.EncoderEnum8<OcaTaskCommand>(buffer, pos, Command);
       
         p = new Parameters(1, buffer);
       }
@@ -13519,7 +13804,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -13533,11 +13818,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaTaskManagerState State;
-      OCP1.DecodeEnum8<OcaTaskManagerState>(response.parameters.data, 0, out State);
+      OCP1.DecoderEnum8<OcaTaskManagerState>(response.parameters.data, 0, out State);
       return State;
     }
     
@@ -13550,7 +13835,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       Dictionary<System.UInt32, System.UInt32> Tasks;
@@ -13567,7 +13852,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       Dictionary<System.UInt16, System.UInt32> Groups;
@@ -13596,7 +13881,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -13622,7 +13907,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -13637,7 +13922,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       Dictionary<System.UInt16, System.UInt16> Slots;
@@ -13645,6 +13930,7 @@ namespace DeusO.AES70.Controller {
       return Slots;
     }
     
+  
   }
   
   
@@ -13678,7 +13964,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       Dictionary<System.UInt16, System.String> Schemes;
@@ -13695,7 +13981,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       Dictionary<System.UInt16, System.String> Schemes;
@@ -13703,6 +13989,7 @@ namespace DeusO.AES70.Controller {
       return Schemes;
     }
     
+  
   }
   
   
@@ -13749,7 +14036,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.String StatusDescription;
@@ -13757,6 +14044,7 @@ namespace DeusO.AES70.Controller {
       return StatusDescription;
     }
     
+  
   }
   
   
@@ -13808,7 +14096,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -13823,7 +14111,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       Dictionary<System.UInt32, System.UInt16> ConnectorPins;
@@ -13840,7 +14128,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Byte[] IDAdvertised;
@@ -13857,7 +14145,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32 Network;
@@ -13876,7 +14164,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Byte[] RemoteChannelID;
@@ -13893,11 +14181,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaNetworkMediaSourceOrSink SourceOrSink;
-      OCP1.DecodeEnum8<OcaNetworkMediaSourceOrSink>(response.parameters.data, 0, out SourceOrSink);
+      OCP1.DecoderEnum8<OcaNetworkMediaSourceOrSink>(response.parameters.data, 0, out SourceOrSink);
       return SourceOrSink;
     }
     
@@ -13910,11 +14198,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaNetworkSignalChannelStatus Status;
-      OCP1.DecodeEnum8<OcaNetworkSignalChannelStatus>(response.parameters.data, 0, out Status);
+      OCP1.DecoderEnum8<OcaNetworkSignalChannelStatus>(response.parameters.data, 0, out Status);
       return Status;
     }
     
@@ -13939,7 +14227,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -13965,7 +14253,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -13992,7 +14280,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -14021,11 +14309,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -14057,11 +14346,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaNetworkLinkType Type;
-      OCP1.DecodeEnum8<OcaNetworkLinkType>(response.parameters.data, 0, out Type);
+      OCP1.DecoderEnum8<OcaNetworkLinkType>(response.parameters.data, 0, out Type);
       return Type;
     }
     
@@ -14074,7 +14363,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Byte[] Name;
@@ -14103,7 +14392,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -14117,11 +14406,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaNetworkControlProtocol Protocol;
-      OCP1.DecodeEnum8<OcaNetworkControlProtocol>(response.parameters.data, 0, out Protocol);
+      OCP1.DecoderEnum8<OcaNetworkControlProtocol>(response.parameters.data, 0, out Protocol);
       return Protocol;
     }
     
@@ -14134,11 +14423,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaNetworkMediaProtocol Protocol;
-      OCP1.DecodeEnum8<OcaNetworkMediaProtocol>(response.parameters.data, 0, out Protocol);
+      OCP1.DecoderEnum8<OcaNetworkMediaProtocol>(response.parameters.data, 0, out Protocol);
       return Protocol;
     }
     
@@ -14151,11 +14440,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaNetworkStatus Status;
-      OCP1.DecodeEnum8<OcaNetworkStatus>(response.parameters.data, 0, out Status);
+      OCP1.DecoderEnum8<OcaNetworkStatus>(response.parameters.data, 0, out Status);
       return Status;
     }
     
@@ -14168,7 +14457,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaNetworkStatistics Status;
@@ -14185,7 +14474,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -14199,7 +14488,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaNetworkSystemInterfaceID[] Interfaces;
@@ -14229,7 +14518,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -14243,7 +14532,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32[] Ports;
@@ -14259,7 +14548,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -14272,11 +14561,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -14319,7 +14609,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaRamperCommand>(buffer, pos, Command);
+        pos = OCP1.EncoderEnum8<OcaRamperCommand>(buffer, pos, Command);
       
         p = new Parameters(1, buffer);
       }
@@ -14327,7 +14617,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -14341,11 +14631,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaRamperState State;
-      OCP1.DecodeEnum8<OcaRamperState>(response.parameters.data, 0, out State);
+      OCP1.DecoderEnum8<OcaRamperState>(response.parameters.data, 0, out State);
       return State;
     }
     
@@ -14358,7 +14648,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaProperty property;
@@ -14387,7 +14677,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -14401,11 +14691,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaTimeMode TimeMode;
-      OCP1.DecodeEnum8<OcaTimeMode>(response.parameters.data, 0, out TimeMode);
+      OCP1.DecoderEnum8<OcaTimeMode>(response.parameters.data, 0, out TimeMode);
       return TimeMode;
     }
     
@@ -14422,7 +14712,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaTimeMode>(buffer, pos, TimeMode);
+        pos = OCP1.EncoderEnum8<OcaTimeMode>(buffer, pos, TimeMode);
       
         p = new Parameters(1, buffer);
       }
@@ -14430,7 +14720,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -14444,7 +14734,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt64 StartTime;
@@ -14473,7 +14763,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -14487,7 +14777,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       {
@@ -14526,7 +14816,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -14540,11 +14830,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaRamperInterpolationLaw law;
-      OCP1.DecodeEnum8<OcaRamperInterpolationLaw>(response.parameters.data, 0, out law);
+      OCP1.DecoderEnum8<OcaRamperInterpolationLaw>(response.parameters.data, 0, out law);
       return law;
     }
     
@@ -14561,7 +14851,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaRamperInterpolationLaw>(buffer, pos, law);
+        pos = OCP1.EncoderEnum8<OcaRamperInterpolationLaw>(buffer, pos, law);
       
         p = new Parameters(1, buffer);
       }
@@ -14569,7 +14859,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -14583,7 +14873,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Double goal;
@@ -14612,11 +14902,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -14645,11 +14936,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(0, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaMediaClockType Type;
-      OCP1.DecodeEnum8<OcaMediaClockType>(response.parameters.data, 0, out Type);
+      OCP1.DecoderEnum8<OcaMediaClockType>(response.parameters.data, 0, out Type);
       return Type;
     }
     
@@ -14667,7 +14958,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaMediaClockType>(buffer, pos, Type);
+        pos = OCP1.EncoderEnum8<OcaMediaClockType>(buffer, pos, Type);
       
         p = new Parameters(1, buffer);
       }
@@ -14675,7 +14966,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -14689,7 +14980,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 ID;
@@ -14719,7 +15010,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -14733,7 +15024,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaMediaClockRate[] ID;
@@ -14750,7 +15041,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaMediaClockRate rate;
@@ -14779,7 +15070,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -14793,14 +15084,15 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaMediaClockLockState state;
-      OCP1.DecodeEnum8<OcaMediaClockLockState>(response.parameters.data, 0, out state);
+      OCP1.DecoderEnum8<OcaMediaClockLockState>(response.parameters.data, 0, out state);
       return state;
     }
     
+  
   }
   
   
@@ -14833,11 +15125,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaNetworkLinkType Type;
-      OCP1.DecodeEnum8<OcaNetworkLinkType>(response.parameters.data, 0, out Type);
+      OCP1.DecoderEnum8<OcaNetworkLinkType>(response.parameters.data, 0, out Type);
       return Type;
     }
     
@@ -14850,7 +15142,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Byte[] Name;
@@ -14879,7 +15171,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -14893,11 +15185,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaNetworkControlProtocol Protocol;
-      OCP1.DecodeEnum8<OcaNetworkControlProtocol>(response.parameters.data, 0, out Protocol);
+      OCP1.DecoderEnum8<OcaNetworkControlProtocol>(response.parameters.data, 0, out Protocol);
       return Protocol;
     }
     
@@ -14910,11 +15202,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaNetworkMediaProtocol Protocol;
-      OCP1.DecodeEnum8<OcaNetworkMediaProtocol>(response.parameters.data, 0, out Protocol);
+      OCP1.DecoderEnum8<OcaNetworkMediaProtocol>(response.parameters.data, 0, out Protocol);
       return Protocol;
     }
     
@@ -14927,11 +15219,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaNetworkStatus Status;
-      OCP1.DecodeEnum8<OcaNetworkStatus>(response.parameters.data, 0, out Status);
+      OCP1.DecoderEnum8<OcaNetworkStatus>(response.parameters.data, 0, out Status);
       return Status;
     }
     
@@ -14944,7 +15236,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaNetworkStatistics Status;
@@ -14961,7 +15253,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -14975,7 +15267,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaNetworkSystemInterfaceID[] Interfaces;
@@ -15005,7 +15297,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -15025,7 +15317,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32[] StreamConnectors;
@@ -15060,7 +15352,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -15080,7 +15372,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32[] StreamConnectors;
@@ -15115,7 +15407,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -15135,7 +15427,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32[] SignalChannels;
@@ -15170,7 +15462,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 16), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -15190,7 +15482,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 17), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32[] SignalChannels;
@@ -15225,7 +15517,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 18), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -15238,7 +15530,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 19), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -15251,11 +15543,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 20), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
@@ -15320,7 +15613,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt16 Index;
@@ -15349,7 +15642,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -15363,7 +15656,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.Byte[] IDAdvertised;
@@ -15380,7 +15673,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       System.UInt32 Network;
@@ -15398,7 +15691,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       Dictionary<System.UInt16, System.UInt32> Pins;
@@ -15415,11 +15708,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaNetworkMediaSourceOrSink SourceOrSink;
-      OCP1.DecodeEnum8<OcaNetworkMediaSourceOrSink>(response.parameters.data, 0, out SourceOrSink);
+      OCP1.DecoderEnum8<OcaNetworkMediaSourceOrSink>(response.parameters.data, 0, out SourceOrSink);
       return SourceOrSink;
     }
     
@@ -15432,11 +15725,11 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       OcaStreamConnectorStatus Status;
-      OCP1.DecodeEnum8<OcaStreamConnectorStatus>(response.parameters.data, 0, out Status);
+      OCP1.DecoderEnum8<OcaStreamConnectorStatus>(response.parameters.data, 0, out Status);
       return Status;
     }
     
@@ -15449,7 +15742,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
       Dictionary<System.UInt16, OcaStream> Streams;
@@ -15478,7 +15771,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -15505,7 +15798,7 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
@@ -15525,7 +15818,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeEnum8<OcaNetworkMediaSourceOrSink>(buffer, pos, SourceOrSink);
+        pos = OCP1.EncoderEnum8<OcaNetworkMediaSourceOrSink>(buffer, pos, SourceOrSink);
       
         p = new Parameters(1, buffer);
       }
@@ -15533,11 +15826,12 @@ namespace DeusO.AES70.Controller {
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
-        throw new Exception("An error.");
+        throw new CommandError(response.status);
       }
     
     }
     
+  
   }
   
   
