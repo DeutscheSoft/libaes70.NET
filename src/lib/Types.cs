@@ -284,52 +284,6 @@ namespace DeusO.AES70 {
       OcaBlobFixedLen = 15,
   };
   
-  /// The datatype of an enumeration choice. Long format, used if normal
-  /// 8-bit format isn't going to be big enough.
-  public class OcaEnumItem16 : OCP1.DataType {
-  
-    public System.UInt16 Value;
-  
-  
-    public OcaEnumItem16() {
-    }
-  
-    public OcaEnumItem16(System.UInt16 Value) {
-      this.Value = Value;
-    }
-  
-    public static uint OCP1Decode(System.Byte[] buffer, uint pos,
-                                  out OcaEnumItem16 v) {
-      System.UInt16 Value;
-      pos = OCP1.DecodeUInt16(buffer, pos, out Value);
-      v = new OcaEnumItem16(Value);
-      return pos;
-    }
-  
-    public override uint OCP1EncodedLength() {
-      uint bytes = 0;
-      bytes += OCP1.EncodedLengthUInt16(Value);
-      return bytes;
-    }
-  
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
-      pos = OCP1.EncodeUInt16(buffer, pos, Value);
-      return pos;
-    }
-  
-    public override bool Equals(Object o) {
-      if (o == null || GetType() != o.GetType())
-        return false;
-  
-      OcaEnumItem16 tmp = (OcaEnumItem16)o;
-  
-      return Value.Equals(tmp.Value);
-    }
-  
-    public override int GetHashCode() {
-      return Value.GetHashCode();
-    }
-  }
   
   /// Enumeration (16-bit) for of software &amp; firmware components in the
   /// device. Except for the boot loader, all other values of this enum are

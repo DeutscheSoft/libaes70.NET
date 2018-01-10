@@ -16,7 +16,7 @@ namespace DeusO.AES70 {
     public readonly OcaStatus Status;
 
     public CommandError(OcaStatus status) : base(status.ToString()) {
-      this.status = status;
+      this.Status = status;
     }
   }
 
@@ -320,7 +320,7 @@ namespace DeusO.AES70 {
       }
       size -= MIN_SIZE;
       pos = OCP1.DecodeUInt32(buffer, pos, out handle);
-      pos = OCP1.DecodeEnum8<OcaStatus>(buffer, pos, out status);
+      pos = OCP1.DecoderEnum8<OcaStatus>(buffer, pos, out status);
       pos = Parameters.OCP1Decode(buffer, pos, size, out parameters);
       v = new Response(handle, status, parameters);
       return pos;
@@ -329,7 +329,7 @@ namespace DeusO.AES70 {
     public uint OCP1Encode(byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt32(buffer, pos, OCP1EncodedLength());
       pos = OCP1.EncodeUInt32(buffer, pos, handle);
-      pos = OCP1.EncodeEnum8<OcaStatus>(buffer, pos, status);
+      pos = OCP1.EncoderEnum8<OcaStatus>(buffer, pos, status);
       pos = parameters.OCP1Encode(buffer, pos);
       return pos;
     }
