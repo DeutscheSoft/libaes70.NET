@@ -6697,7 +6697,7 @@ namespace DeusO.AES70.Controller {
       {
         uint bytes = 0;
     
-        bytes += OCP1.EncodedLengthClass<OcaSignalPath>()(Path);
+        bytes += Path.OCP1EncodedLength();
     
         byte[] buffer = new byte[bytes];
         uint pos = 0;
@@ -7234,7 +7234,7 @@ namespace DeusO.AES70.Controller {
       {
         uint bytes = 0;
     
-        bytes += OCP1.EncodedLengthClass<OcaProtoSignalPath>()(Path);
+        bytes += Path.OCP1EncodedLength();
     
         byte[] buffer = new byte[bytes];
         uint pos = 0;
@@ -7317,7 +7317,7 @@ namespace DeusO.AES70.Controller {
       {
         uint bytes = 0;
     
-        bytes += OCP1.EncodedLengthClass<OcaGlobalBlockTypeIdentifier>()(GlobalType);
+        bytes += GlobalType.OCP1EncodedLength();
     
         byte[] buffer = new byte[bytes];
         uint pos = 0;
@@ -8109,7 +8109,7 @@ namespace DeusO.AES70.Controller {
       {
         uint bytes = 0;
     
-        bytes += OCP1.EncodedLengthClass<OcaGrouperCitizen>()(Citizen);
+        bytes += Citizen.OCP1EncodedLength();
     
         byte[] buffer = new byte[bytes];
         uint pos = 0;
@@ -8804,7 +8804,7 @@ namespace DeusO.AES70.Controller {
       {
         uint bytes = 0;
     
-        bytes += OCP1.EncodedLengthClass<OcaLibVol>()(Volume);
+        bytes += Volume.OCP1EncodedLength();
     
         byte[] buffer = new byte[bytes];
         uint pos = 0;
@@ -8834,7 +8834,7 @@ namespace DeusO.AES70.Controller {
         uint bytes = 0;
     
         bytes += 4;
-        bytes += OCP1.EncodedLengthClass<OcaLibVol>()(Volume);
+        bytes += Volume.OCP1EncodedLength();
     
         byte[] buffer = new byte[bytes];
         uint pos = 0;
@@ -11631,7 +11631,7 @@ namespace DeusO.AES70.Controller {
       {
         uint bytes = 0;
     
-        bytes += OCP1.EncodedLengthClass<OcaMediaSourceConnector>()(Connector);
+        bytes += Connector.OCP1EncodedLength();
         bytes += 1;
     
         byte[] buffer = new byte[bytes];
@@ -11669,7 +11669,7 @@ namespace DeusO.AES70.Controller {
         uint bytes = 0;
     
         bytes += 5;
-        bytes += OCP1.EncodedLengthClass<OcaMediaSinkConnector>()(Connector);
+        bytes += Connector.OCP1EncodedLength();
     
         byte[] buffer = new byte[bytes];
         uint pos = 0;
@@ -11784,7 +11784,7 @@ namespace DeusO.AES70.Controller {
         uint bytes = 0;
     
         bytes += 2;
-        bytes += OCP1.EncodedLengthClass<OcaMediaConnection>()(Connection);
+        bytes += Connection.OCP1EncodedLength();
     
         byte[] buffer = new byte[bytes];
         uint pos = 0;
@@ -11812,7 +11812,7 @@ namespace DeusO.AES70.Controller {
         uint bytes = 0;
     
         bytes += 2;
-        bytes += OCP1.EncodedLengthClass<OcaMediaCoding>()(Coding);
+        bytes += Coding.OCP1EncodedLength();
     
         byte[] buffer = new byte[bytes];
         uint pos = 0;
@@ -15620,7 +15620,7 @@ namespace DeusO.AES70.Controller {
       {
         uint bytes = 0;
     
-        bytes += OCP1.EncodedLengthClass<OcaStream>()(Stream);
+        bytes += Stream.OCP1EncodedLength();
     
         byte[] buffer = new byte[bytes];
         uint pos = 0;

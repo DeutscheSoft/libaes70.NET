@@ -170,10 +170,6 @@ namespace DeusO.AES70 {
       System.UInt16 Index = TestHelpers.RandomUInt16(random);
       return new OcaPortID(Mode, Index);
     }
-    public static OcaEnumItem16 RandomOcaEnumItem16(Random random) {
-      System.UInt16 Value = TestHelpers.RandomUInt16(random);
-      return new OcaEnumItem16(Value);
-    }
     public static OcaComponent RandomOcaComponent(Random random) {
       return (OcaComponent)Enum.ToObject(typeof(OcaComponent), random.Next() % 1);
     }
