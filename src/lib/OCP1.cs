@@ -266,6 +266,23 @@ namespace DeusO.AES70 {
       };
     }
 
+    public static DecodeFunc<T[]> DecoderArrayFixedLen<T>(
+      int N,
+      DecodeFunc<T> decode)
+    {
+      return (byte[] buffer, uint pos, out T[] v) => {
+        T[] ret = new T[N];
+
+        for (ushort i = 0; i < N; i++) {
+          pos = decode(buffer, pos, out ret[i]);
+        }
+
+        v = ret;
+
+        return pos;
+      };
+    }
+
     public static DecodeFunc<T[,]> DecoderMatrix<T>(
       DecodeFunc<T> decode)
     {
@@ -416,6 +433,19 @@ namespace DeusO.AES70 {
       return (T[] v) => {
         uint bytes = 2;
         for (int i = 0; i < v.Length; i++) {
+          bytes += len(v[i]);
+        }
+        return bytes;
+      };
+    }
+
+    public static EncodedLengthFunc<T[]> EncodedLengthArrayFixedLen<T>(
+      int N,
+      EncodedLengthFunc<T> len)
+    {
+      return (T[] v) => {
+        uint bytes = 0;
+        for (int i = 0; i < N; i++) {
           bytes += len(v[i]);
         }
         return bytes;
@@ -639,6 +669,19 @@ namespace DeusO.AES70 {
         pos = EncodeUInt16(buffer, pos, n);
 
         for (ushort i = 0; i < n; i++) {
+          pos = encode(buffer, pos, v[i]);
+        }
+
+        return pos;
+      };
+    }
+
+    public static EncodeFunc<T[]> EncoderArrayFixedLen<T>(
+      int N,
+      EncodeFunc<T> encode)
+    {
+      return (byte[] buffer, uint pos, T[] v) => {
+        for (ushort i = 0; i < N; i++) {
           pos = encode(buffer, pos, v[i]);
         }
 

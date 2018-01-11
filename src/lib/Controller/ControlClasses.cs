@@ -10948,7 +10948,7 @@ namespace DeusO.AES70.Controller {
   
     /// Retrieves value of property PositionAndRotation. Result indicates
     /// whether retrieval was successful.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetPositionAndRotation()
+    public async Task<Tuple<System.Single[], System.Single[], System.Single[]>> GetPositionAndRotation()
     {
       Parameters p;
       p = new Parameters();
@@ -10962,21 +10962,21 @@ namespace DeusO.AES70.Controller {
         p = response.parameters;
         uint pos = 0;
     
-        System.Single PositionAndRotation;
-        System.Single minPositionAndRotation;
-        System.Single maxPositionAndRotation;
-        pos = OCP1.DecodeSingle(p.data, pos, out PositionAndRotation);
-        pos = OCP1.DecodeSingle(p.data, pos, out minPositionAndRotation);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxPositionAndRotation);
+        System.Single[] PositionAndRotation;
+        System.Single[] minPositionAndRotation;
+        System.Single[] maxPositionAndRotation;
+        pos = OCP1.DecoderArrayFixedLen<System.Single>(6, OCP1.DecodeSingle)(p.data, pos, out PositionAndRotation);
+        pos = OCP1.DecoderArrayFixedLen<System.Single>(6, OCP1.DecodeSingle)(p.data, pos, out minPositionAndRotation);
+        pos = OCP1.DecoderArrayFixedLen<System.Single>(6, OCP1.DecodeSingle)(p.data, pos, out maxPositionAndRotation);
     
-        return new Tuple<System.Single, System.Single, System.Single>(PositionAndRotation, minPositionAndRotation, maxPositionAndRotation);
+        return new Tuple<System.Single[], System.Single[], System.Single[]>(PositionAndRotation, minPositionAndRotation, maxPositionAndRotation);
       }
     }
     
     /// Sets value of property PositionAndRotation. Result indicates whether
     /// setting was successful. This is an optional method, not implemented
     /// for read-only position objects.
-    public async Task SetPositionAndRotation(System.Single PositionAndRotation)
+    public async Task SetPositionAndRotation(System.Single[] PositionAndRotation)
     {
       Parameters p;
       {
@@ -10987,7 +10987,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncodeSingle(buffer, pos, PositionAndRotation);
+        pos = OCP1.EncoderArrayFixedLen<System.Single>(6, OCP1.EncodeSingle)(buffer, pos, PositionAndRotation);
       
         p = new Parameters(1, buffer);
       }

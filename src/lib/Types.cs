@@ -202,7 +202,7 @@ namespace DeusO.AES70 {
   /// ascending angle values. For GPS systems, these axes shall be
   /// interpreted as follows:  c1 = longitude c2 = latitude c3 = altitude rX
   /// not used rY not used rZ not used 
-  using OcaPositionAndRotation = System.Single;
+  // using OcaPositionAndRotation = System.Single[];
   
   /// ID of an OcaTaskGroup object.
   using OcaTaskGroupID = System.UInt16;

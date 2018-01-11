@@ -103,6 +103,16 @@ namespace DeusO.AES70 {
       };
     }
     
+    public static RandomFunc<T[]> RandomArrayFixedLen<T>(int N, RandomFunc<T> gen) {
+      return (Random random) => {
+        var ret = new T[N];
+        for (int i = 0; i < N; i++) {
+          ret[i] = gen(random);
+        }
+        return ret;
+      };
+    }
+    
     public static RandomFunc<T[,]> RandomMatrix<T>(RandomFunc<T> gen) {
       return (Random random) => {
         int n = RandomUInt16(random) & 0xff;
