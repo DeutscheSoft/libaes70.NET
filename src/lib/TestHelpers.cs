@@ -291,6 +291,11 @@ namespace DeusO.AES70 {
       System.UInt16 ErrorCode = TestHelpers.RandomUInt16(random);
       return new OcaMediaConnectorStatus(ConnectorID, State, ErrorCode);
     }
+    public static OcaMediaConnectorStatusChangedEventData RandomOcaMediaConnectorStatusChangedEventData(Random random) {
+      OcaEvent Event = TestHelpers.RandomOcaEvent(random);
+      OcaMediaConnectorStatus ConnectorStatus = TestHelpers.RandomOcaMediaConnectorStatus(random);
+      return new OcaMediaConnectorStatusChangedEventData(Event, ConnectorStatus);
+    }
     public static OcaMediaStreamCastMode RandomOcaMediaStreamCastMode(Random random) {
       return (OcaMediaStreamCastMode)Enum.ToObject(typeof(OcaMediaStreamCastMode), random.Next() % 3);
     }
@@ -340,6 +345,11 @@ namespace DeusO.AES70 {
       OcaPropertyChangeType ChangeType = TestHelpers.RandomOcaPropertyChangeType(random);
       OcaMediaConnectorElement ChangedElement = TestHelpers.RandomOcaMediaConnectorElement(random);
       return new OcaMediaSinkConnectorChangedEventData(Event, SinkConnector, ChangeType, ChangedElement);
+    }
+    public static OcaObjectListEventData RandomOcaObjectListEventData(Random random) {
+      OcaEvent Event = TestHelpers.RandomOcaEvent(random);
+      System.UInt32[] objectList = TestHelpers.RandomArray<System.UInt32>(TestHelpers.RandomUInt32)(random);
+      return new OcaObjectListEventData(Event, objectList);
     }
     public static OcaObservationEventData RandomOcaObservationEventData(Random random) {
       OcaEvent Event = TestHelpers.RandomOcaEvent(random);

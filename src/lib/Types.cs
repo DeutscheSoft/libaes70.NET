@@ -115,8 +115,6 @@ namespace DeusO.AES70 {
   /// an OcaMediaTransportNetwork instance.
   using OcaMediaConnectorID = System.UInt16;
   
-  using OcaMediaConnectorStatusChangedEventData = OcaMediaConnectorStatus;
-  
   /// A ratio expressed in dB. Typically used for gain settings.
   using OcaDB = System.Single;
   
@@ -132,10 +130,6 @@ namespace DeusO.AES70 {
   
   /// Codec parameters
   using OcaMediaCodingSchemeID = System.UInt16;
-  
-  /// Event data for events returning object lists, for example the
-  /// SynchronizeState event defined in OcaSubscriptionManager.
-  // using OcaObjectListEventData = System.UInt32[];
   
   /// An absolute level expressed in dB relative to the nominal device
   /// operating level. The nominal device operating level is a
@@ -1275,6 +1269,55 @@ namespace DeusO.AES70 {
     }
   }
   
+  public class OcaMediaConnectorStatusChangedEventData : OCP1.DataType {
+    public OcaEvent Event;
+  
+    /// The status that has changed.
+    public OcaMediaConnectorStatus ConnectorStatus;
+  
+  
+    public OcaMediaConnectorStatusChangedEventData() {
+    }
+  
+    public OcaMediaConnectorStatusChangedEventData(OcaEvent Event, OcaMediaConnectorStatus ConnectorStatus) {
+      this.Event = Event;
+      this.ConnectorStatus = ConnectorStatus;
+    }
+  
+    public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                  out OcaMediaConnectorStatusChangedEventData v) {
+      OcaEvent Event;
+      OcaMediaConnectorStatus ConnectorStatus;
+      pos = OcaEvent.OCP1Decode(buffer, pos, out Event);
+      pos = OcaMediaConnectorStatus.OCP1Decode(buffer, pos, out ConnectorStatus);
+      v = new OcaMediaConnectorStatusChangedEventData(Event, ConnectorStatus);
+      return pos;
+    }
+  
+    public override uint OCP1EncodedLength() {
+      return 13;
+    }
+  
+    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+      pos = Event.OCP1Encode(buffer, pos);
+      pos = ConnectorStatus.OCP1Encode(buffer, pos);
+      return pos;
+    }
+  
+    public override bool Equals(Object o) {
+      if (o == null || GetType() != o.GetType())
+        return false;
+  
+      OcaMediaConnectorStatusChangedEventData tmp = (OcaMediaConnectorStatusChangedEventData)o;
+  
+      return Event.Equals(tmp.Event) && ConnectorStatus.Equals(tmp.ConnectorStatus);
+    }
+  
+    public override int GetHashCode() {
+      return Event.GetHashCode() ^ ConnectorStatus.GetHashCode();
+    }
+  }
+  
   /// Enum that describes whether a port is for input or output.
   public enum OcaPortMode : byte {
       Input = 1,
@@ -1847,6 +1890,60 @@ namespace DeusO.AES70 {
   
     public override int GetHashCode() {
       return Event.GetHashCode() ^ SinkConnector.GetHashCode() ^ ChangeType.GetHashCode() ^ ChangedElement.GetHashCode();
+    }
+  }
+  
+  /// Event data for events returning object lists, for example the
+  /// SynchronizeState event defined in OcaSubscriptionManager.
+  public class OcaObjectListEventData : OCP1.DataType {
+    public OcaEvent Event;
+  
+    /// List of object numbers.
+    public System.UInt32[] objectList;
+  
+  
+    public OcaObjectListEventData() {
+    }
+  
+    public OcaObjectListEventData(OcaEvent Event, System.UInt32[] objectList) {
+      this.Event = Event;
+      this.objectList = objectList;
+    }
+  
+    public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                  out OcaObjectListEventData v) {
+      OcaEvent Event;
+      System.UInt32[] objectList;
+      pos = OcaEvent.OCP1Decode(buffer, pos, out Event);
+      pos = OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(buffer, pos, out objectList);
+      v = new OcaObjectListEventData(Event, objectList);
+      return pos;
+    }
+  
+    public override uint OCP1EncodedLength() {
+      uint bytes = 0;
+      bytes += 8;
+      bytes += 2 + (uint)objectList.Length * 4;
+      return bytes;
+    }
+  
+    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+      pos = Event.OCP1Encode(buffer, pos);
+      pos = OCP1.EncoderArray<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, objectList);
+      return pos;
+    }
+  
+    public override bool Equals(Object o) {
+      if (o == null || GetType() != o.GetType())
+        return false;
+  
+      OcaObjectListEventData tmp = (OcaObjectListEventData)o;
+  
+      return Event.Equals(tmp.Event) && objectList.Equals(tmp.objectList);
+    }
+  
+    public override int GetHashCode() {
+      return Event.GetHashCode() ^ objectList.GetHashCode();
     }
   }
   

@@ -230,7 +230,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -258,7 +257,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 3), p);
     
       if (response.status != OcaStatus.OK) {
@@ -287,7 +285,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -330,7 +327,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 6), p);
     
       if (response.status != OcaStatus.OK) {
@@ -361,7 +357,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 7), p);
     
       if (response.status != OcaStatus.OK) {
@@ -404,7 +399,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 9), p);
     
       if (response.status != OcaStatus.OK) {
@@ -464,7 +458,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 12), p);
     
       if (response.status != OcaStatus.OK) {
@@ -574,7 +567,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -639,7 +631,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -715,7 +706,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -741,7 +731,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
     
       if (response.status != OcaStatus.OK) {
@@ -772,7 +761,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -815,7 +803,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
     
       if (response.status != OcaStatus.OK) {
@@ -841,7 +828,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
     
       if (response.status != OcaStatus.OK) {
@@ -872,7 +858,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
     
       if (response.status != OcaStatus.OK) {
@@ -915,7 +900,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 10), p);
     
       if (response.status != OcaStatus.OK) {
@@ -990,7 +974,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -1065,7 +1048,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -1118,7 +1100,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -1193,7 +1174,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -1270,7 +1250,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -1296,7 +1275,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 3), p);
     
       if (response.status != OcaStatus.OK) {
@@ -1374,7 +1352,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -1451,7 +1428,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -1494,7 +1470,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -1537,7 +1512,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
     
       if (response.status != OcaStatus.OK) {
@@ -1590,7 +1564,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
     
       if (response.status != OcaStatus.OK) {
@@ -1643,7 +1616,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 10), p);
     
       if (response.status != OcaStatus.OK) {
@@ -1718,7 +1690,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -1761,7 +1732,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -1814,7 +1784,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
     
       if (response.status != OcaStatus.OK) {
@@ -1867,7 +1836,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
     
       if (response.status != OcaStatus.OK) {
@@ -1920,7 +1888,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 10), p);
     
       if (response.status != OcaStatus.OK) {
@@ -1994,7 +1961,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -2045,7 +2011,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -2154,7 +2119,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
     
       if (response.status != OcaStatus.OK) {
@@ -2207,7 +2171,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
     
       if (response.status != OcaStatus.OK) {
@@ -2275,7 +2238,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(3, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -2326,7 +2288,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -2464,7 +2425,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -2519,7 +2479,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
     
       if (response.status != OcaStatus.OK) {
@@ -2572,7 +2531,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
     
       if (response.status != OcaStatus.OK) {
@@ -2615,7 +2573,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 10), p);
     
       if (response.status != OcaStatus.OK) {
@@ -2658,7 +2615,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 12), p);
     
       if (response.status != OcaStatus.OK) {
@@ -2711,7 +2667,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 14), p);
     
       if (response.status != OcaStatus.OK) {
@@ -2764,7 +2719,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 16), p);
     
       if (response.status != OcaStatus.OK) {
@@ -2817,7 +2771,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 18), p);
     
       if (response.status != OcaStatus.OK) {
@@ -2870,7 +2823,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 20), p);
     
       if (response.status != OcaStatus.OK) {
@@ -2923,7 +2875,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 22), p);
     
       if (response.status != OcaStatus.OK) {
@@ -2976,7 +2927,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 24), p);
     
       if (response.status != OcaStatus.OK) {
@@ -3029,7 +2979,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 26), p);
     
       if (response.status != OcaStatus.OK) {
@@ -3094,7 +3043,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -3147,7 +3095,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -3173,7 +3120,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
     
       if (response.status != OcaStatus.OK) {
@@ -3210,7 +3156,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
     
       if (response.status != OcaStatus.OK) {
@@ -3263,7 +3208,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
     
       if (response.status != OcaStatus.OK) {
@@ -3379,7 +3323,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -3432,7 +3375,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -3485,7 +3427,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
     
       if (response.status != OcaStatus.OK) {
@@ -3538,7 +3479,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
     
       if (response.status != OcaStatus.OK) {
@@ -3591,7 +3531,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 10), p);
     
       if (response.status != OcaStatus.OK) {
@@ -3644,7 +3583,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 12), p);
     
       if (response.status != OcaStatus.OK) {
@@ -3719,7 +3657,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -3772,7 +3709,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -3825,7 +3761,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
     
       if (response.status != OcaStatus.OK) {
@@ -3868,7 +3803,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
     
       if (response.status != OcaStatus.OK) {
@@ -3911,7 +3845,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 10), p);
     
       if (response.status != OcaStatus.OK) {
@@ -3964,7 +3897,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 12), p);
     
       if (response.status != OcaStatus.OK) {
@@ -4007,7 +3939,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 14), p);
     
       if (response.status != OcaStatus.OK) {
@@ -4179,7 +4110,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -4248,7 +4178,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -4354,7 +4283,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -4429,7 +4357,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -4504,7 +4431,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -4579,7 +4505,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -4654,7 +4579,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -4729,7 +4653,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -4804,7 +4727,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -4878,7 +4800,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -4953,7 +4874,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -5028,7 +4948,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -5103,7 +5022,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -5168,7 +5086,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -5249,7 +5166,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -5280,7 +5196,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 3), p);
     
       if (response.status != OcaStatus.OK) {
@@ -5323,7 +5238,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 5), p);
     
       if (response.status != OcaStatus.OK) {
@@ -5480,7 +5394,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -6452,7 +6365,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 3), p);
     
       if (response.status != OcaStatus.OK) {
@@ -6517,7 +6429,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -6612,7 +6523,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
@@ -6642,7 +6552,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -6706,7 +6615,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
@@ -6735,7 +6643,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
@@ -6849,7 +6756,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
     
       if (response.status != OcaStatus.OK) {
@@ -6918,7 +6824,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(4, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 17), p);
     
       if (response.status != OcaStatus.OK) {
@@ -6954,7 +6859,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(4, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 18), p);
     
       if (response.status != OcaStatus.OK) {
@@ -6985,7 +6889,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 20), p);
     
       if (response.status != OcaStatus.OK) {
@@ -7021,7 +6924,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(4, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 19), p);
     
       if (response.status != OcaStatus.OK) {
@@ -7096,7 +6998,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
@@ -7125,7 +7026,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -7169,7 +7069,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
@@ -7199,7 +7098,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
@@ -7243,7 +7141,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
@@ -7326,7 +7223,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
     
       if (response.status != OcaStatus.OK) {
@@ -7443,7 +7339,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -7505,7 +7400,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -7549,7 +7443,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
@@ -7578,7 +7471,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
@@ -7611,7 +7503,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(3, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
@@ -7652,7 +7543,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
@@ -7693,7 +7583,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
     
       if (response.status != OcaStatus.OK) {
@@ -7734,7 +7623,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
     
       if (response.status != OcaStatus.OK) {
@@ -7763,7 +7651,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
     
       if (response.status != OcaStatus.OK) {
@@ -7845,7 +7732,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -8017,7 +7903,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
@@ -8055,7 +7940,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -8118,7 +8002,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
@@ -8149,7 +8032,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
@@ -8209,7 +8091,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
     
       if (response.status != OcaStatus.OK) {
@@ -8240,7 +8121,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
@@ -8266,7 +8146,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
     
       if (response.status != OcaStatus.OK) {
@@ -8312,7 +8191,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
     
       if (response.status != OcaStatus.OK) {
@@ -8355,7 +8233,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
     
       if (response.status != OcaStatus.OK) {
@@ -8513,7 +8390,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -8556,7 +8432,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
@@ -8599,7 +8474,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
@@ -8642,7 +8516,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
@@ -8685,7 +8558,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
     
       if (response.status != OcaStatus.OK) {
@@ -8728,7 +8600,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
     
       if (response.status != OcaStatus.OK) {
@@ -8813,7 +8684,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
@@ -8844,7 +8714,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -8870,7 +8739,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
@@ -8965,7 +8833,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
@@ -9065,7 +8932,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -9185,7 +9051,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
@@ -9333,7 +9198,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -9376,7 +9240,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
@@ -9419,7 +9282,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
@@ -9462,7 +9324,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
@@ -9505,7 +9366,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
     
       if (response.status != OcaStatus.OK) {
@@ -9548,7 +9408,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
     
       if (response.status != OcaStatus.OK) {
@@ -9636,7 +9495,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
@@ -9698,7 +9556,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -9741,7 +9598,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
@@ -9784,7 +9640,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
@@ -9833,7 +9688,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
@@ -9876,7 +9730,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
     
       if (response.status != OcaStatus.OK) {
@@ -9929,7 +9782,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
     
       if (response.status != OcaStatus.OK) {
@@ -9974,7 +9826,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
@@ -10036,7 +9887,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -10079,7 +9929,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
@@ -10122,7 +9971,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
@@ -10175,7 +10023,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
@@ -10220,7 +10067,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
@@ -10247,7 +10093,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -10274,7 +10119,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
@@ -10336,7 +10180,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
@@ -10409,7 +10252,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -10452,7 +10294,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -10495,7 +10336,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
     
       if (response.status != OcaStatus.OK) {
@@ -10557,7 +10397,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -10612,7 +10451,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -10658,7 +10496,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
@@ -10754,7 +10591,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
@@ -10798,7 +10634,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
@@ -10842,7 +10677,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
@@ -10887,7 +10721,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
     
       if (response.status != OcaStatus.OK) {
@@ -10991,7 +10824,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -11035,7 +10867,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -11097,7 +10928,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -11157,7 +10987,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 5), p);
     
       if (response.status != OcaStatus.OK) {
@@ -11235,7 +11064,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 9), p);
     
       if (response.status != OcaStatus.OK) {
@@ -11372,7 +11200,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
@@ -11403,7 +11230,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -11515,7 +11341,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
@@ -11561,7 +11386,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
     
       if (response.status != OcaStatus.OK) {
@@ -11607,7 +11431,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
     
       if (response.status != OcaStatus.OK) {
@@ -11642,7 +11465,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
     
       if (response.status != OcaStatus.OK) {
@@ -11679,7 +11501,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 16), p);
     
       if (response.status != OcaStatus.OK) {
@@ -11710,7 +11531,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 17), p);
     
       if (response.status != OcaStatus.OK) {
@@ -11738,7 +11558,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 18), p);
     
       if (response.status != OcaStatus.OK) {
@@ -11766,7 +11585,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 19), p);
     
       if (response.status != OcaStatus.OK) {
@@ -11794,7 +11612,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 20), p);
     
       if (response.status != OcaStatus.OK) {
@@ -11822,7 +11639,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 21), p);
     
       if (response.status != OcaStatus.OK) {
@@ -11848,7 +11664,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 22), p);
     
       if (response.status != OcaStatus.OK) {
@@ -11957,7 +11772,7 @@ namespace DeusO.AES70.Controller {
     /// Event indicating that the status of a source or sink connector has
     /// changed.
     /*
-    private event EventHandler<OcaMediaConnectorStatus> _ConnectorStatusChanged;
+    private event EventHandler<OcaMediaConnectorStatusChangedEventData> _ConnectorStatusChanged;
     public event ConnectorStatusChanged
     {
       add {
@@ -12108,7 +11923,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
@@ -12168,7 +11982,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
@@ -12211,7 +12024,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
@@ -12254,7 +12066,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
     
       if (response.status != OcaStatus.OK) {
@@ -12302,7 +12113,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
     
       if (response.status != OcaStatus.OK) {
@@ -12382,7 +12192,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 18), p);
     
       if (response.status != OcaStatus.OK) {
@@ -12475,7 +12284,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -12505,7 +12313,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
@@ -12535,7 +12342,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
@@ -12675,7 +12481,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
@@ -12707,7 +12512,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -12733,7 +12537,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
@@ -12789,7 +12592,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(3, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
@@ -12864,7 +12666,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -12903,7 +12704,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(5, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
@@ -12991,7 +12791,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(6, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
@@ -13024,7 +12823,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(3, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
@@ -13079,7 +12877,7 @@ namespace DeusO.AES70.Controller {
     /// EventsDisabled to Normal. Event data includes a lists of which objects
     /// changed state during the period that notifications were disabled.
     /*
-    private event EventHandler<System.UInt32[]> _SynchronizeState;
+    private event EventHandler<OcaObjectListEventData> _SynchronizeState;
     public event SynchronizeState
     {
       add {
@@ -13154,7 +12952,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -13221,7 +13018,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(3, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
@@ -13469,7 +13265,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
@@ -13497,7 +13292,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -13523,7 +13317,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
@@ -13552,7 +13345,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -13597,7 +13389,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
@@ -13696,7 +13487,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -13757,7 +13547,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
@@ -13820,7 +13609,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
@@ -13897,7 +13685,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
     
       if (response.status != OcaStatus.OK) {
@@ -13923,7 +13710,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
@@ -14052,7 +13838,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
@@ -14112,7 +13897,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(2, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
@@ -14243,7 +14027,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
@@ -14269,7 +14052,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -14296,7 +14078,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -14325,7 +14106,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
     
       if (response.status != OcaStatus.OK) {
@@ -14408,7 +14188,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
@@ -14534,7 +14313,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
@@ -14633,7 +14411,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
@@ -14693,7 +14470,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -14736,7 +14512,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
@@ -14779,7 +14554,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
@@ -14832,7 +14606,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
@@ -14875,7 +14648,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
     
       if (response.status != OcaStatus.OK) {
@@ -14918,7 +14690,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
     
       if (response.status != OcaStatus.OK) {
@@ -14982,7 +14753,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -15026,7 +14796,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -15086,7 +14855,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
@@ -15187,7 +14955,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
     
       if (response.status != OcaStatus.OK) {
@@ -15313,7 +15080,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
     
       if (response.status != OcaStatus.OK) {
@@ -15368,7 +15134,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
     
       if (response.status != OcaStatus.OK) {
@@ -15423,7 +15188,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
     
       if (response.status != OcaStatus.OK) {
@@ -15478,7 +15242,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 16), p);
     
       if (response.status != OcaStatus.OK) {
@@ -15533,7 +15296,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 18), p);
     
       if (response.status != OcaStatus.OK) {
@@ -15629,7 +15391,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
     
       if (response.status != OcaStatus.OK) {
@@ -15658,7 +15419,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
     
       if (response.status != OcaStatus.OK) {
@@ -15787,7 +15547,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
     
       if (response.status != OcaStatus.OK) {
@@ -15814,7 +15573,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
     
       if (response.status != OcaStatus.OK) {
@@ -15842,7 +15600,6 @@ namespace DeusO.AES70.Controller {
       
         p = new Parameters(1, buffer);
       }
-      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
     
       if (response.status != OcaStatus.OK) {
