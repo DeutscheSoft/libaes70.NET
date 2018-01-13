@@ -291,11 +291,6 @@ namespace DeusO.AES70 {
       System.UInt16 ErrorCode = TestHelpers.RandomUInt16(random);
       return new OcaMediaConnectorStatus(ConnectorID, State, ErrorCode);
     }
-    public static OcaMediaConnectorStatusChangedEventData RandomOcaMediaConnectorStatusChangedEventData(Random random) {
-      OcaEvent Event = TestHelpers.RandomOcaEvent(random);
-      OcaMediaConnectorStatus ConnectorStatus = TestHelpers.RandomOcaMediaConnectorStatus(random);
-      return new OcaMediaConnectorStatusChangedEventData(Event, ConnectorStatus);
-    }
     public static OcaMediaStreamCastMode RandomOcaMediaStreamCastMode(Random random) {
       return (OcaMediaStreamCastMode)Enum.ToObject(typeof(OcaMediaStreamCastMode), random.Next() % 3);
     }
@@ -321,13 +316,6 @@ namespace DeusO.AES70 {
       System.Single AlignmentLevel = TestHelpers.RandomSingle(random);
       return new OcaMediaSourceConnector(IDInternal, IDExternal, Connection, Coding, PinCount, ChannelPinMap, AlignmentLevel);
     }
-    public static OcaMediaSourceConnectorChangedEventData RandomOcaMediaSourceConnectorChangedEventData(Random random) {
-      OcaEvent Event = TestHelpers.RandomOcaEvent(random);
-      OcaMediaSourceConnector SourceConnector = TestHelpers.RandomOcaMediaSourceConnector(random);
-      OcaPropertyChangeType ChangeType = TestHelpers.RandomOcaPropertyChangeType(random);
-      OcaMediaConnectorElement ChangedElement = TestHelpers.RandomOcaMediaConnectorElement(random);
-      return new OcaMediaSourceConnectorChangedEventData(Event, SourceConnector, ChangeType, ChangedElement);
-    }
     public static OcaMediaSinkConnector RandomOcaMediaSinkConnector(Random random) {
       System.UInt16 IDInternal = TestHelpers.RandomUInt16(random);
       System.String IDExternal = TestHelpers.RandomString(random);
@@ -339,37 +327,8 @@ namespace DeusO.AES70 {
       System.Single AlignmentGain = TestHelpers.RandomSingle(random);
       return new OcaMediaSinkConnector(IDInternal, IDExternal, Connection, Coding, PinCount, ChannelPinMap, AlignmentLevel, AlignmentGain);
     }
-    public static OcaMediaSinkConnectorChangedEventData RandomOcaMediaSinkConnectorChangedEventData(Random random) {
-      OcaEvent Event = TestHelpers.RandomOcaEvent(random);
-      OcaMediaSinkConnector SinkConnector = TestHelpers.RandomOcaMediaSinkConnector(random);
-      OcaPropertyChangeType ChangeType = TestHelpers.RandomOcaPropertyChangeType(random);
-      OcaMediaConnectorElement ChangedElement = TestHelpers.RandomOcaMediaConnectorElement(random);
-      return new OcaMediaSinkConnectorChangedEventData(Event, SinkConnector, ChangeType, ChangedElement);
-    }
-    public static OcaObjectListEventData RandomOcaObjectListEventData(Random random) {
-      OcaEvent Event = TestHelpers.RandomOcaEvent(random);
-      System.UInt32[] objectList = TestHelpers.RandomArray<System.UInt32>(TestHelpers.RandomUInt32)(random);
-      return new OcaObjectListEventData(Event, objectList);
-    }
-    public static OcaObservationEventData RandomOcaObservationEventData(Random random) {
-      OcaEvent Event = TestHelpers.RandomOcaEvent(random);
-      System.Double Reading = TestHelpers.RandomDouble(random);
-      return new OcaObservationEventData(Event, Reading);
-    }
-    public static OcaObservationListEventData RandomOcaObservationListEventData(Random random) {
-      OcaEvent Event = TestHelpers.RandomOcaEvent(random);
-      System.Double[] Reading = TestHelpers.RandomArray<System.Double>(TestHelpers.RandomDouble)(random);
-      return new OcaObservationListEventData(Event, Reading);
-    }
     public static OcaGrouperStatusChangeType RandomOcaGrouperStatusChangeType(Random random) {
       return (OcaGrouperStatusChangeType)Enum.ToObject(typeof(OcaGrouperStatusChangeType), random.Next() % 7);
-    }
-    public static OcaGrouperStatusChangeEventData RandomOcaGrouperStatusChangeEventData(Random random) {
-      OcaEvent Event = TestHelpers.RandomOcaEvent(random);
-      System.UInt16 groupIndex = TestHelpers.RandomUInt16(random);
-      System.UInt16 citizenIndex = TestHelpers.RandomUInt16(random);
-      OcaGrouperStatusChangeType changeType = TestHelpers.RandomOcaGrouperStatusChangeType(random);
-      return new OcaGrouperStatusChangeEventData(Event, groupIndex, citizenIndex, changeType);
     }
     public static OcaNotificationDeliveryMode RandomOcaNotificationDeliveryMode(Random random) {
       return (OcaNotificationDeliveryMode)Enum.ToObject(typeof(OcaNotificationDeliveryMode), random.Next() % 2);

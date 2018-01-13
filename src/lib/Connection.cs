@@ -86,6 +86,7 @@ namespace DeusO.AES70 {
     }
 
     private void BeginReceive() {
+      Console.WriteLine("BeginReceive started");
       parser.BeginReceive(client.Client, SocketFlags.None,
                           new AsyncCallback(BeginReceiveCallback),
                           this);
@@ -94,6 +95,8 @@ namespace DeusO.AES70 {
     static private void BeginReceiveCallback(IAsyncResult result) {
       TCPConnection con = (TCPConnection)result.AsyncState;
 
+      Console.WriteLine("BeginReceive done");
+
       con.EndReceive(result);
     }
 
@@ -101,9 +104,11 @@ namespace DeusO.AES70 {
       SocketError err;
       PDUType[] message = parser.EndReceive(client.Client, result, out err);
 
-      do {
+      while (message != null) {
+        Console.WriteLine("Received message {0}", message);
         OnMessage(message, CallbackState);
-      } while ((message = parser.Parse()) != null);
+        message = parser.Parse();
+      }
 
       // FIXME: handle err, maybe we are closed.
 
@@ -111,30 +116,41 @@ namespace DeusO.AES70 {
     }
 
     private bool sending = false;
+    private readonly object senderLock = new object();
 
     private async void Sender() {
       uint written = 0;
 
       try {
-        while (writer.GetLength() > 0) {
+        do {
+          lock (senderLock)
+          {
+            if (writer.GetLength() == 0) {
+              sending = false;
+              break;
+            }
+          }
           written += await writer.WriteAsync(client.GetStream());
-        }
+        } while (true);
       } catch (ObjectDisposedException e) {
         OnClose(CallbackState);
         throw;
-      } finally {
-        sending = false;
       }
+
+      Console.WriteLine("Sender done. {0} data in buffer.", writer.GetLength());
     }
 
     public void SendMessage(PDUType[] message) {
       writer.CreateMessage(message);
 
-      if (sending)
-        return;
+      lock (senderLock)
+      {
+        if (sending)
+          return;
 
-      sending = true;
-
+        sending = true;
+      }
+      Console.WriteLine("Starting sender.");
       Task.Run(Sender);
     }
 

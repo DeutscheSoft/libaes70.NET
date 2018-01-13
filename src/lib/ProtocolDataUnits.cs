@@ -207,7 +207,10 @@ namespace DeusO.AES70 {
     public ulong handle;
 
     /// Event identification.
-    public OcaEventID id;
+    public OcaEvent Event;
+
+    /// Event context. Usually null.
+    public System.Byte[] context;
 
     /// Event parameters.
     public Parameters parameters; 
@@ -221,9 +224,10 @@ namespace DeusO.AES70 {
       return new OcaMethodID(0, 0);
     }
 
-    public Notification(ulong handle, OcaEventID id, Parameters parameters) {
+    public Notification(ulong handle, OcaEvent Event,
+                        byte[] context, Parameters parameters) {
       this.handle = handle;
-      this.id = id;
+      this.Event = Event;
       this.parameters = parameters;
     }
 
@@ -235,7 +239,8 @@ namespace DeusO.AES70 {
       uint ret = 0;
       ret += 4; // size
       ret += 8; // handle
-      ret += id.OCP1EncodedLength();
+      ret += OCP1.EncodedLengthBlob(context);
+      ret += Event.OCP1EncodedLength();
       ret += parameters.OCP1EncodedLength();
       return ret;
     }
@@ -244,7 +249,9 @@ namespace DeusO.AES70 {
                                            out Notification v) {
       uint size;
       ulong handle;
-      OcaEventID id;
+      OcaEvent Event;
+      byte[] context;
+      byte param_count;
       Parameters parameters;
 
       const uint MIN_SIZE = 4 + 8 + 4 + 1;
@@ -258,15 +265,28 @@ namespace DeusO.AES70 {
       }
       size -= MIN_SIZE;
       pos = OCP1.DecodeUInt64(buffer, pos, out handle);
-      pos = OcaEventID.OCP1Decode(buffer, pos, out id);
-      pos = Parameters.OCP1Decode(buffer, pos, size, out parameters);
-      v = new Notification(handle, id, parameters);
+      param_count = buffer[pos++];
+      if (param_count == 0)
+        throw new ProtocolError("Notification with 0 parameters.");
+      pos = OCP1.DecodeBlob(buffer, pos, out context);
+      pos = OcaEvent.OCP1Decode(buffer, pos, out Event);
+
+      byte[] data = new byte[end - pos];
+      Buffer.BlockCopy(buffer, (int)pos, data, 0, (int)(end - pos));
+
+      pos = end;
+
+      /* We do not include the Event */
+      param_count --;
+
+      parameters = new Parameters(param_count, data);
+      v = new Notification(handle, Event, context, parameters);
       return pos;
     }
 
     public uint OCP1Encode(byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt32(buffer, pos, OCP1EncodedLength());
-      pos = id.OCP1Encode(buffer, pos);
+      pos = Event.OCP1Encode(buffer, pos);
       pos = parameters.OCP1Encode(buffer, pos);
       return pos;
     }
@@ -471,6 +491,7 @@ namespace DeusO.AES70 {
     }
 
     public async Task<uint> WriteAsync(System.IO.Stream stream) {
+      Console.WriteLine("Writing {0} bytes of data.", GetLength());
       await stream.WriteAsync(buffer, (int)pos, (int)GetLength());
       return GetLength();
     }
@@ -553,6 +574,8 @@ namespace DeusO.AES70 {
       if (count == 0) {
         throw new ProtocolError("Received an empty message.");
       }
+
+      Console.WriteLine("Received {0} if type {1}", count, type);
 
       PDUType[] ret = new PDUType[count];
 
@@ -672,38 +695,49 @@ namespace DeusO.AES70 {
         bytes += pdu.OCP1EncodedLength();
       }
 
-      this.buffer.MakeSpace(bytes+1);
+      lock (this)
+      {
+        this.buffer.MakeSpace(bytes+1);
 
-      // If one of the encoders generates an error, we do not want to keep
-      // the Writer in a broken state.
-      uint pos = this.buffer.pos;
-      byte[] buffer = this.buffer.buffer;
+        // If one of the encoders generates an error, we do not want to keep
+        // the Writer in a broken state.
+        uint pos = this.buffer.pos;
+        byte[] buffer = this.buffer.buffer;
 
-      buffer[pos++] = 0x3b;
-      pos = OCP1.EncodeUInt16(buffer, pos, ProtocolVersion);
-      // We do not count the sync_value
-      pos = OCP1.EncodeUInt32(buffer, pos, bytes);
-      buffer[pos++] = type;
-      pos = OCP1.EncodeUInt16(buffer, pos, (ushort)pdus.Length);
+        buffer[pos++] = 0x3b;
+        pos = OCP1.EncodeUInt16(buffer, pos, ProtocolVersion);
+        // We do not count the sync_value
+        pos = OCP1.EncodeUInt32(buffer, pos, bytes);
+        buffer[pos++] = type;
+        pos = OCP1.EncodeUInt16(buffer, pos, (ushort)pdus.Length);
 
-      foreach (PDUType pdu in pdus) {
-        pos = pdu.OCP1Encode(buffer, pos);
+        foreach (PDUType pdu in pdus) {
+          pos = pdu.OCP1Encode(buffer, pos);
+        }
+
+        this.buffer.end = pos;
       }
-
-      this.buffer.end = pos;
     }
 
     public Task<uint> WriteAsync(System.IO.Stream stream) {
-      byte_buffer tmp = buffer;
+      byte_buffer tmp;
+      
+      lock (this)
+      {
+        tmp = buffer;
 
-      if (tmp.GetLength() == 0) return Task.FromResult(0u);
+        if (tmp.GetLength() == 0) return Task.FromResult(0u);
 
-      buffer = new byte_buffer();
+        buffer = new byte_buffer();
+      }
 
       try {
         return tmp.WriteAsync(stream);
       } catch (Exception) {
-        buffer = tmp.Append(buffer);
+        lock (this)
+        {
+          buffer = tmp.Append(buffer);
+        }
         throw;
       }
     }

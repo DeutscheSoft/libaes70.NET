@@ -86,6 +86,65 @@ namespace DeusO.AES70.Controller {
       connection.SetNonblocking(LowHandleMessage, LowHandleClose, this);
     }
 
+    private readonly Dictionary<ulong, EventHandler<Parameters>> _event_handlers = new Dictionary<ulong, EventHandler<Parameters>>();
+
+    public void Subscribe(OcaEvent ev, EventHandler<Parameters> handler) {
+      ulong handle = ((ulong)ev.EventID.DefLevel << 16) | 
+                     ((ulong)ev.EventID.EventIndex) |
+                     ((ulong)ev.EmitterONo << 32);
+      bool do_subscribe = false;
+      lock(_event_handlers)
+      {
+        EventHandler<Parameters> tmp;
+
+        if (_event_handlers.TryGetValue(handle, out tmp)) {
+          _event_handlers[handle] = tmp + handler;
+        } else {
+          do_subscribe = true;
+          _event_handlers[handle] = handler;
+        }
+        if (do_subscribe) {
+          Console.WriteLine("Subscribing to {0}", handle);
+          // NOTE: setting the full method to zero
+          // should be legal, but some devices do not like
+          // that.
+          SubscriptionManager.AddSubscription(
+              ev,
+              new OcaMethod(1, new OcaMethodID(2, 3)),
+              null,
+              OcaNotificationDeliveryMode.Reliable,
+              null);
+          Console.WriteLine("Done", handle);
+        }
+      }
+    }
+
+    public void Unsubscribe(OcaEvent ev, EventHandler<Parameters> handler) {
+      ulong handle = ((ulong)ev.EventID.DefLevel << 16) | 
+                     ((ulong)ev.EventID.EventIndex) |
+                     ((ulong)ev.EmitterONo << 32);
+      bool do_unsubscribe = false;
+      lock(_event_handlers)
+      {
+        EventHandler<Parameters> tmp;
+
+        if (_event_handlers.TryGetValue(handle, out tmp)) {
+          tmp -= handler;
+          if (tmp == null) {
+            do_unsubscribe = true;
+            _event_handlers.Remove(handle);
+          } else {
+            _event_handlers[handle] = tmp;
+          }
+        }
+      }
+      if (do_unsubscribe) {
+        SubscriptionManager.RemoveSubscription(
+            ev,
+            new OcaMethod(1, new OcaMethodID(2, 3)));
+      }
+    }
+
     protected static void LowHandleClose(object state) {
       Device me = (Device)state;
 
@@ -112,9 +171,33 @@ namespace DeusO.AES70.Controller {
             Response rsp = (Response)message[i];
             TaskCompletionSource<Response> source;
 
+            Console.WriteLine("Response: {0}", rsp.status);
+
             if (pending_calls.TryGetValue(rsp.handle, out source)) {
               pending_calls.Remove(rsp.handle);
               source.SetResult(rsp);
+            } else {
+              Console.Write("Received response with unknown handle.");
+            }
+          }
+        }
+        break;
+      case PDU.NTF:
+        {
+          for (int i = 0; i < message.Length; i++) {
+            Notification ntf = (Notification)message[i];
+            OcaEvent ev = ntf.Event;
+            ulong handle = ((ulong)ev.EventID.DefLevel << 16) | 
+                           ((ulong)ev.EventID.EventIndex) |
+                           ((ulong)ev.EmitterONo << 32);
+
+            Console.WriteLine("Received NTF.");
+
+            EventHandler<Parameters> handler;
+
+            if (_event_handlers.TryGetValue(handle, out handler)) {
+              handler(this, ntf.parameters);
+              // Call
             }
           }
         }
@@ -130,9 +213,13 @@ namespace DeusO.AES70.Controller {
     {
       TaskCompletionSource<Response> source;
 
+      Console.WriteLine("SendCommand");
+
       CommandRrq cmd = new CommandRrq(GetHandle(out source), target, method, parameters);
 
       connection.SendMessage(cmd);
+
+      Console.WriteLine("Done");
       
       return source.Task;
     }

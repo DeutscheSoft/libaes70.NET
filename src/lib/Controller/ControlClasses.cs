@@ -152,27 +152,56 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    private readonly object PropertyChangedLock = new object();
+    private event EventHandler<Tuple<OcaPropertyID, System.Byte[], OcaPropertyChangeType>> _PropertyChanged;
+    
+    private void _PropertyChangedHandler(object sender, Parameters p) {
+      Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
+      Console.WriteLine("{0}", BitConverter.ToString(p.data));
+    
+      lock (PropertyChangedLock) {
+        if (_PropertyChanged == null) return;
+        uint pos = 0;
+    
+        OcaPropertyID PropertyID;
+        System.Byte[] PropertyValue;
+        OcaPropertyChangeType ChangeType;
+          pos = OcaPropertyID.OCP1Decode(p.data, pos, out PropertyID);
+          int len = p.data.Length - (int)pos - 1;
+          PropertyValue = new byte[len];
+          Buffer.BlockCopy(p.data, (int)pos, PropertyValue, 0, len);
+          pos += (uint)len;
+          pos = OCP1.DecoderEnum8<OcaPropertyChangeType>(p.data, pos, out ChangeType);
+    
+        _PropertyChanged(this, new Tuple<OcaPropertyID, System.Byte[], OcaPropertyChangeType>(PropertyID, PropertyValue, ChangeType));
+      }
+    }
+    
     /// General event that is emitted when a property changes. In each setter
     /// method (of derived classes) this event must be raised with the proper
     /// derived event data structure.
-    /*
-    private event EventHandler<OcaPropertyChangedEventData> _PropertyChanged;
-    public event PropertyChanged
+    public event EventHandler<Tuple<OcaPropertyID, System.Byte[], OcaPropertyChangeType>> PropertyChanged
     {
       add {
-        lock (PropertyChanged) {
-          PropertyChanged += value;
+        lock (PropertyChangedLock) {
+          if (_PropertyChanged == null) {
+            // subscribe
+            device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(1, 1)), this._PropertyChangedHandler);
+          }
+          _PropertyChanged += value;
         }
       }
       remove {
-        lock (PropertyChanged) {
-          PropertyChanged += value;
+        lock (PropertyChangedLock) {
+          _PropertyChanged -= value;
+          if (_PropertyChanged == null) {
+            device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(1, 1)), this._PropertyChangedHandler);
+          }
         }
       }
     }
   
   
-    */
   }
   
   
@@ -468,7 +497,7 @@ namespace DeusO.AES70.Controller {
     
     /// Returns path from the given object down to root. The return value
     /// indicates whether the operation succeeded. Added in version 2.
-    public async Task<Tuple<System.String[], System.UInt32[]>> GetPath()
+    public async Task<Arguments<System.String[], System.UInt32[]>> GetPath()
     {
       Parameters p;
       p = new Parameters();
@@ -481,13 +510,21 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.String[] NamePath;
         System.UInt32[] ONoPath;
-        pos = OCP1.DecoderArray<System.String>(OCP1.DecodeString)(p.data, pos, out NamePath);
-        pos = OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(p.data, pos, out ONoPath);
+        do {
+          if (count > 2)
+            count = 2;
     
-        return new Tuple<System.String[], System.UInt32[]>(NamePath, ONoPath);
+          if (count == 0) break;
+          pos = OCP1.DecoderArray<System.String>(OCP1.DecodeString)(p.data, pos, out NamePath);
+          if (count == 1) break;
+          pos = OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(p.data, pos, out ONoPath);
+        } while (false);
+    
+        return new Arguments<System.String[], System.UInt32[]>(count, NamePath, ONoPath);
       }
     }
     
@@ -664,7 +701,7 @@ namespace DeusO.AES70.Controller {
     /// Gets the value of the Position property and, optionally, its
     /// implementation min and max. The return value indicates whether the
     /// data was successfully retrieved.
-    public async Task<Tuple<System.UInt16, System.UInt16, System.UInt16>> GetPosition()
+    public async Task<Arguments<System.UInt16, System.UInt16, System.UInt16>> GetPosition()
     {
       Parameters p;
       p = new Parameters();
@@ -677,15 +714,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.UInt16 position;
         System.UInt16 minPosition;
         System.UInt16 maxPosition;
-        pos = OCP1.DecodeUInt16(p.data, pos, out position);
-        pos = OCP1.DecodeUInt16(p.data, pos, out minPosition);
-        pos = OCP1.DecodeUInt16(p.data, pos, out maxPosition);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.UInt16, System.UInt16, System.UInt16>(position, minPosition, maxPosition);
+          if (count == 0) break;
+          pos = OCP1.DecodeUInt16(p.data, pos, out position);
+          if (count == 1) break;
+          pos = OCP1.DecodeUInt16(p.data, pos, out minPosition);
+          if (count == 2) break;
+          pos = OCP1.DecodeUInt16(p.data, pos, out maxPosition);
+        } while (false);
+    
+        return new Arguments<System.UInt16, System.UInt16, System.UInt16>(count, position, minPosition, maxPosition);
       }
     }
     
@@ -932,7 +978,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Gain property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetGain()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetGain()
     {
       Parameters p;
       p = new Parameters();
@@ -945,15 +991,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Gain;
         System.Single minGain;
         System.Single maxGain;
-        pos = OCP1.DecodeSingle(p.data, pos, out Gain);
-        pos = OCP1.DecodeSingle(p.data, pos, out minGain);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxGain);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Gain, minGain, maxGain);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Gain);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minGain);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxGain);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Gain, minGain, maxGain);
       }
     }
     
@@ -1006,7 +1061,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Position property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetPosition()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetPosition()
     {
       Parameters p;
       p = new Parameters();
@@ -1019,15 +1074,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Position;
         System.Single minPosition;
         System.Single maxPosition;
-        pos = OCP1.DecodeSingle(p.data, pos, out Position);
-        pos = OCP1.DecodeSingle(p.data, pos, out minPosition);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxPosition);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Position, minPosition, maxPosition);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Position);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minPosition);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxPosition);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Position, minPosition, maxPosition);
       }
     }
     
@@ -1058,7 +1122,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets the value and limits of the MidpointGain property. The return
     /// value indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetMidpointGain()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetMidpointGain()
     {
       Parameters p;
       p = new Parameters();
@@ -1071,15 +1135,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Gain;
         System.Single minGain;
         System.Single maxGain;
-        pos = OCP1.DecodeSingle(p.data, pos, out Gain);
-        pos = OCP1.DecodeSingle(p.data, pos, out minGain);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxGain);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Gain, minGain, maxGain);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Gain);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minGain);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxGain);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Gain, minGain, maxGain);
       }
     }
     
@@ -1132,7 +1205,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value of the DelayTime property. The return value indicates
     /// whether the property was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetDelayTime()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetDelayTime()
     {
       Parameters p;
       p = new Parameters();
@@ -1145,15 +1218,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Time;
         System.Single minTime;
         System.Single maxTime;
-        pos = OCP1.DecodeSingle(p.data, pos, out Time);
-        pos = OCP1.DecodeSingle(p.data, pos, out minTime);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxTime);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Time, minTime, maxTime);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Time);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minTime);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxTime);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Time, minTime, maxTime);
       }
     }
     
@@ -1208,7 +1290,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value of the DelayValue property. The return value indicates
     /// whether the property was successfully retrieved.
-    public async Task<Tuple<OcaDelayValue, OcaDelayValue, OcaDelayValue>> GetDelayValue()
+    public async Task<Arguments<OcaDelayValue, OcaDelayValue, OcaDelayValue>> GetDelayValue()
     {
       Parameters p;
       p = new Parameters();
@@ -1221,15 +1303,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         OcaDelayValue Value;
         OcaDelayValue minValue;
         OcaDelayValue maxValue;
-        pos = OcaDelayValue.OCP1Decode(p.data, pos, out Value);
-        pos = OcaDelayValue.OCP1Decode(p.data, pos, out minValue);
-        pos = OcaDelayValue.OCP1Decode(p.data, pos, out maxValue);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<OcaDelayValue, OcaDelayValue, OcaDelayValue>(Value, minValue, maxValue);
+          if (count == 0) break;
+          pos = OcaDelayValue.OCP1Decode(p.data, pos, out Value);
+          if (count == 1) break;
+          pos = OcaDelayValue.OCP1Decode(p.data, pos, out minValue);
+          if (count == 2) break;
+          pos = OcaDelayValue.OCP1Decode(p.data, pos, out maxValue);
+        } while (false);
+    
+        return new Arguments<OcaDelayValue, OcaDelayValue, OcaDelayValue>(count, Value, minValue, maxValue);
       }
     }
     
@@ -1310,7 +1401,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value of the Frequency property. The return value indicates
     /// whether the property was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetFrequency()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetFrequency()
     {
       Parameters p;
       p = new Parameters();
@@ -1323,15 +1414,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Frequency;
         System.Single minFrequency;
         System.Single maxFrequency;
-        pos = OCP1.DecodeSingle(p.data, pos, out Frequency);
-        pos = OCP1.DecodeSingle(p.data, pos, out minFrequency);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxFrequency);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Frequency, minFrequency, maxFrequency);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Frequency);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minFrequency);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxFrequency);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Frequency, minFrequency, maxFrequency);
       }
     }
     
@@ -1386,7 +1486,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value of the Frequency property. The return value indicates
     /// if the property was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetFrequency()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetFrequency()
     {
       Parameters p;
       p = new Parameters();
@@ -1399,15 +1499,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Frequency;
         System.Single minFrequency;
         System.Single maxFrequency;
-        pos = OCP1.DecodeSingle(p.data, pos, out Frequency);
-        pos = OCP1.DecodeSingle(p.data, pos, out minFrequency);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxFrequency);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Frequency, minFrequency, maxFrequency);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Frequency);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minFrequency);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxFrequency);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Frequency, minFrequency, maxFrequency);
       }
     }
     
@@ -1522,7 +1631,7 @@ namespace DeusO.AES70.Controller {
     
     /// Returns the order of the filter. The return value indicates if the
     /// property was successfully retrieved.
-    public async Task<Tuple<System.UInt16, System.UInt16, System.UInt16>> GetOrder()
+    public async Task<Arguments<System.UInt16, System.UInt16, System.UInt16>> GetOrder()
     {
       Parameters p;
       p = new Parameters();
@@ -1535,15 +1644,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.UInt16 Order;
         System.UInt16 minOrder;
         System.UInt16 maxOrder;
-        pos = OCP1.DecodeUInt16(p.data, pos, out Order);
-        pos = OCP1.DecodeUInt16(p.data, pos, out minOrder);
-        pos = OCP1.DecodeUInt16(p.data, pos, out maxOrder);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.UInt16, System.UInt16, System.UInt16>(Order, minOrder, maxOrder);
+          if (count == 0) break;
+          pos = OCP1.DecodeUInt16(p.data, pos, out Order);
+          if (count == 1) break;
+          pos = OCP1.DecodeUInt16(p.data, pos, out minOrder);
+          if (count == 2) break;
+          pos = OCP1.DecodeUInt16(p.data, pos, out maxOrder);
+        } while (false);
+    
+        return new Arguments<System.UInt16, System.UInt16, System.UInt16>(count, Order, minOrder, maxOrder);
       }
     }
     
@@ -1574,7 +1692,7 @@ namespace DeusO.AES70.Controller {
     
     /// Returns the filter parameter. The return value indicates if the
     /// property was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetParameter()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetParameter()
     {
       Parameters p;
       p = new Parameters();
@@ -1587,15 +1705,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Parameter;
         System.Single minParameter;
         System.Single maxParameter;
-        pos = OCP1.DecodeSingle(p.data, pos, out Parameter);
-        pos = OCP1.DecodeSingle(p.data, pos, out minParameter);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxParameter);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Parameter, minParameter, maxParameter);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Parameter);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minParameter);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxParameter);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Parameter, minParameter, maxParameter);
       }
     }
     
@@ -1648,7 +1775,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the equalizer frequency setpoint. The return value indicates
     /// whether the data was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetFrequency()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetFrequency()
     {
       Parameters p;
       p = new Parameters();
@@ -1661,15 +1788,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Frequency;
         System.Single minFrequency;
         System.Single maxFrequency;
-        pos = OCP1.DecodeSingle(p.data, pos, out Frequency);
-        pos = OCP1.DecodeSingle(p.data, pos, out minFrequency);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxFrequency);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Frequency, minFrequency, maxFrequency);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Frequency);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minFrequency);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxFrequency);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Frequency, minFrequency, maxFrequency);
       }
     }
     
@@ -1742,7 +1878,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets the width parameter property of the equalizer. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetWidthParameter()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetWidthParameter()
     {
       Parameters p;
       p = new Parameters();
@@ -1755,15 +1891,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Width;
         System.Single minWidth;
         System.Single maxWidth;
-        pos = OCP1.DecodeSingle(p.data, pos, out Width);
-        pos = OCP1.DecodeSingle(p.data, pos, out minWidth);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxWidth);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Width, minWidth, maxWidth);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Width);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minWidth);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxWidth);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Width, minWidth, maxWidth);
       }
     }
     
@@ -1794,7 +1939,7 @@ namespace DeusO.AES70.Controller {
     
     /// Returns the in-band gain of the equalizer. The return value indicates
     /// whether the data was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetInbandGain()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetInbandGain()
     {
       Parameters p;
       p = new Parameters();
@@ -1807,15 +1952,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single gain;
         System.Single minGain;
         System.Single maxGain;
-        pos = OCP1.DecodeSingle(p.data, pos, out gain);
-        pos = OCP1.DecodeSingle(p.data, pos, out minGain);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxGain);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(gain, minGain, maxGain);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out gain);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minGain);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxGain);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, gain, minGain, maxGain);
       }
     }
     
@@ -1846,7 +2000,7 @@ namespace DeusO.AES70.Controller {
     
     /// Returns the shape parameter of the equalizer. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetShapeParameter()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetShapeParameter()
     {
       Parameters p;
       p = new Parameters();
@@ -1859,15 +2013,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single shape;
         System.Single minShape;
         System.Single maxShape;
-        pos = OCP1.DecodeSingle(p.data, pos, out shape);
-        pos = OCP1.DecodeSingle(p.data, pos, out minShape);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxShape);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(shape, minShape, maxShape);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out shape);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minShape);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxShape);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, shape, minShape, maxShape);
       }
     }
     
@@ -1920,7 +2083,7 @@ namespace DeusO.AES70.Controller {
   
   
     /// Returns the polynomial coefficients used.
-    public async Task<Tuple<System.Single[], System.Single[]>> GetCoefficients()
+    public async Task<Arguments<System.Single[], System.Single[]>> GetCoefficients()
     {
       Parameters p;
       p = new Parameters();
@@ -1933,13 +2096,21 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single[] A;
         System.Single[] B;
-        pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out A);
-        pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out B);
+        do {
+          if (count > 2)
+            count = 2;
     
-        return new Tuple<System.Single[], System.Single[]>(A, B);
+          if (count == 0) break;
+          pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out A);
+          if (count == 1) break;
+          pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out B);
+        } while (false);
+    
+        return new Arguments<System.Single[], System.Single[]>(count, A, B);
       }
     }
     
@@ -1970,7 +2141,7 @@ namespace DeusO.AES70.Controller {
     }
     
     /// Gets the filter sampling rate.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetSampleRate()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetSampleRate()
     {
       Parameters p;
       p = new Parameters();
@@ -1983,15 +2154,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Rate;
         System.Single minRate;
         System.Single maxRate;
-        pos = OCP1.DecodeSingle(p.data, pos, out Rate);
-        pos = OCP1.DecodeSingle(p.data, pos, out minRate);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxRate);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Rate, minRate, maxRate);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Rate);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minRate);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxRate);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Rate, minRate, maxRate);
       }
     }
     
@@ -2060,7 +2240,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the length of the FIR filter. The return value indicates whether
     /// the value was successfully retrieved.
-    public async Task<Tuple<System.UInt32, System.UInt32, System.UInt32>> GetLength()
+    public async Task<Arguments<System.UInt32, System.UInt32, System.UInt32>> GetLength()
     {
       Parameters p;
       p = new Parameters();
@@ -2073,15 +2253,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.UInt32 Length;
         System.UInt32 minLength;
         System.UInt32 maxLength;
-        pos = OCP1.DecodeUInt32(p.data, pos, out Length);
-        pos = OCP1.DecodeUInt32(p.data, pos, out minLength);
-        pos = OCP1.DecodeUInt32(p.data, pos, out maxLength);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.UInt32, System.UInt32, System.UInt32>(Length, minLength, maxLength);
+          if (count == 0) break;
+          pos = OCP1.DecodeUInt32(p.data, pos, out Length);
+          if (count == 1) break;
+          pos = OCP1.DecodeUInt32(p.data, pos, out minLength);
+          if (count == 2) break;
+          pos = OCP1.DecodeUInt32(p.data, pos, out maxLength);
+        } while (false);
+    
+        return new Arguments<System.UInt32, System.UInt32, System.UInt32>(count, Length, minLength, maxLength);
       }
     }
     
@@ -2129,7 +2318,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets the sample rate of the FIR filter. The return value indicates
     /// whether the data was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetSampleRate()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetSampleRate()
     {
       Parameters p;
       p = new Parameters();
@@ -2142,15 +2331,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Rate;
         System.Single minRate;
         System.Single maxRate;
-        pos = OCP1.DecodeSingle(p.data, pos, out Rate);
-        pos = OCP1.DecodeSingle(p.data, pos, out minRate);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxRate);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Rate, minRate, maxRate);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Rate);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minRate);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxRate);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Rate, minRate, maxRate);
       }
     }
     
@@ -2247,7 +2445,7 @@ namespace DeusO.AES70.Controller {
     }
     
     /// Gets the filter sampling rate.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetSampleRate()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetSampleRate()
     {
       Parameters p;
       p = new Parameters();
@@ -2260,15 +2458,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Rate;
         System.Single minRate;
         System.Single maxRate;
-        pos = OCP1.DecodeSingle(p.data, pos, out Rate);
-        pos = OCP1.DecodeSingle(p.data, pos, out minRate);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxRate);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Rate, minRate, maxRate);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Rate);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minRate);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxRate);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Rate, minRate, maxRate);
       }
     }
     
@@ -2436,7 +2643,7 @@ namespace DeusO.AES70.Controller {
     /// Gets the value of the Ratio property. The return value indicates
     /// whether the property was successfully retrieved. GetRatio() is a
     /// DEPRECATED method. Please use GetSlope() instead.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetRatio()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetRatio()
     {
       Parameters p;
       p = new Parameters();
@@ -2449,15 +2656,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Ratio;
         System.Single minRatio;
         System.Single maxRatio;
-        pos = OCP1.DecodeSingle(p.data, pos, out Ratio);
-        pos = OCP1.DecodeSingle(p.data, pos, out minRatio);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxRatio);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Ratio, minRatio, maxRatio);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Ratio);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minRatio);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxRatio);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Ratio, minRatio, maxRatio);
       }
     }
     
@@ -2489,7 +2705,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets the value of the Threshold property. The return value indicates
     /// if the value was successfully retrieved.
-    public async Task<Tuple<OcaDBr, System.Single, System.Single>> GetThreshold()
+    public async Task<Arguments<OcaDBr, System.Single, System.Single>> GetThreshold()
     {
       Parameters p;
       p = new Parameters();
@@ -2502,15 +2718,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         OcaDBr Threshold;
         System.Single minThreshold;
         System.Single maxThreshold;
-        pos = OcaDBr.OCP1Decode(p.data, pos, out Threshold);
-        pos = OCP1.DecodeSingle(p.data, pos, out minThreshold);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxThreshold);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<OcaDBr, System.Single, System.Single>(Threshold, minThreshold, maxThreshold);
+          if (count == 0) break;
+          pos = OcaDBr.OCP1Decode(p.data, pos, out Threshold);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minThreshold);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxThreshold);
+        } while (false);
+    
+        return new Arguments<OcaDBr, System.Single, System.Single>(count, Threshold, minThreshold, maxThreshold);
       }
     }
     
@@ -2625,7 +2850,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets the value of the AttackTime property. The return value indicates
     /// if the value was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetAttackTime()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetAttackTime()
     {
       Parameters p;
       p = new Parameters();
@@ -2638,15 +2863,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Time;
         System.Single minTime;
         System.Single maxTime;
-        pos = OCP1.DecodeSingle(p.data, pos, out Time);
-        pos = OCP1.DecodeSingle(p.data, pos, out minTime);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxTime);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Time, minTime, maxTime);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Time);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minTime);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxTime);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Time, minTime, maxTime);
       }
     }
     
@@ -2677,7 +2911,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets the value of the ReleaseTime property. The return value indicates
     /// if the value was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetReleaseTime()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReleaseTime()
     {
       Parameters p;
       p = new Parameters();
@@ -2690,15 +2924,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Time;
         System.Single minTime;
         System.Single maxTime;
-        pos = OCP1.DecodeSingle(p.data, pos, out Time);
-        pos = OCP1.DecodeSingle(p.data, pos, out minTime);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxTime);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Time, minTime, maxTime);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Time);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minTime);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxTime);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Time, minTime, maxTime);
       }
     }
     
@@ -2729,7 +2972,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets the value of the HoldTime property. The return value indicates if
     /// the value was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetHoldTime()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetHoldTime()
     {
       Parameters p;
       p = new Parameters();
@@ -2742,15 +2985,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Time;
         System.Single minTime;
         System.Single maxTime;
-        pos = OCP1.DecodeSingle(p.data, pos, out Time);
-        pos = OCP1.DecodeSingle(p.data, pos, out minTime);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxTime);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Time, minTime, maxTime);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Time);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minTime);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxTime);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Time, minTime, maxTime);
       }
     }
     
@@ -2781,7 +3033,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets the value of the DynamicGainFLoor property. The return value
     /// indicates if the value was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetDynamicGainFloor()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetDynamicGainFloor()
     {
       Parameters p;
       p = new Parameters();
@@ -2794,15 +3046,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Limit;
         System.Single minLimit;
         System.Single maxLimit;
-        pos = OCP1.DecodeSingle(p.data, pos, out Limit);
-        pos = OCP1.DecodeSingle(p.data, pos, out minLimit);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxLimit);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Limit, minLimit, maxLimit);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Limit);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minLimit);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxLimit);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Limit, minLimit, maxLimit);
       }
     }
     
@@ -2833,7 +3094,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets the value of the DynamicGainCeiling property. The return value
     /// indicates if the value was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetDynamicGainCeiling()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetDynamicGainCeiling()
     {
       Parameters p;
       p = new Parameters();
@@ -2846,15 +3107,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Limit;
         System.Single minLimit;
         System.Single maxLimit;
-        pos = OCP1.DecodeSingle(p.data, pos, out Limit);
-        pos = OCP1.DecodeSingle(p.data, pos, out minLimit);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxLimit);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Limit, minLimit, maxLimit);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Limit);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minLimit);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxLimit);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Limit, minLimit, maxLimit);
       }
     }
     
@@ -2885,7 +3155,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets the value of the KneeParameter property. The return value
     /// indicates if the value was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetKneeParameter()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetKneeParameter()
     {
       Parameters p;
       p = new Parameters();
@@ -2898,15 +3168,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Parameter;
         System.Single minParameter;
         System.Single maxParameter;
-        pos = OCP1.DecodeSingle(p.data, pos, out Parameter);
-        pos = OCP1.DecodeSingle(p.data, pos, out minParameter);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxParameter);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Parameter, minParameter, maxParameter);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Parameter);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minParameter);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxParameter);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Parameter, minParameter, maxParameter);
       }
     }
     
@@ -2937,7 +3216,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets the value of the Slope property. The return value indicates
     /// whether the property was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetSlope()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetSlope()
     {
       Parameters p;
       p = new Parameters();
@@ -2950,15 +3229,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Slope;
         System.Single minSlope;
         System.Single maxSlope;
-        pos = OCP1.DecodeSingle(p.data, pos, out Slope);
-        pos = OCP1.DecodeSingle(p.data, pos, out minSlope);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxSlope);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Slope, minSlope, maxSlope);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Slope);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minSlope);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxSlope);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Slope, minSlope, maxSlope);
       }
     }
     
@@ -3053,7 +3341,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets the value of the AttackTime property. The return value indicates
     /// if the value was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetAttackTime()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetAttackTime()
     {
       Parameters p;
       p = new Parameters();
@@ -3066,15 +3354,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Time;
         System.Single minTime;
         System.Single maxTime;
-        pos = OCP1.DecodeSingle(p.data, pos, out Time);
-        pos = OCP1.DecodeSingle(p.data, pos, out minTime);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxTime);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Time, minTime, maxTime);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Time);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minTime);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxTime);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Time, minTime, maxTime);
       }
     }
     
@@ -3105,7 +3402,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets the value of the ReleaseTime property. The return value indicates
     /// if the value was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single>> GetReleaseTime(System.Single Time)
+    public async Task<Arguments<System.Single, System.Single>> GetReleaseTime(System.Single Time)
     {
       Parameters p;
       {
@@ -3129,13 +3426,21 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single minTime;
         System.Single maxTime;
-        pos = OCP1.DecodeSingle(p.data, pos, out minTime);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxTime);
+        do {
+          if (count > 2)
+            count = 2;
     
-        return new Tuple<System.Single, System.Single>(minTime, maxTime);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minTime);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxTime);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single>(count, minTime, maxTime);
       }
     }
     
@@ -3166,7 +3471,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets the value of the HoldTime property. The return value indicates if
     /// the value was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetHoldTime()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetHoldTime()
     {
       Parameters p;
       p = new Parameters();
@@ -3179,15 +3484,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Time;
         System.Single minTime;
         System.Single maxTime;
-        pos = OCP1.DecodeSingle(p.data, pos, out Time);
-        pos = OCP1.DecodeSingle(p.data, pos, out minTime);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxTime);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Time, minTime, maxTime);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Time);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minTime);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxTime);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Time, minTime, maxTime);
       }
     }
     
@@ -3279,7 +3593,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the number of curve segments. The return value indicates whether
     /// the value was successfully retrieved.
-    public async Task<Tuple<System.Byte, System.Byte, System.Byte>> GetNSegments()
+    public async Task<Arguments<System.Byte, System.Byte, System.Byte>> GetNSegments()
     {
       Parameters p;
       p = new Parameters();
@@ -3292,15 +3606,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Byte n;
         System.Byte minN;
         System.Byte maxN;
-        pos = OCP1.DecodeUInt8(p.data, pos, out n);
-        pos = OCP1.DecodeUInt8(p.data, pos, out minN);
-        pos = OCP1.DecodeUInt8(p.data, pos, out maxN);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Byte, System.Byte, System.Byte>(n, minN, maxN);
+          if (count == 0) break;
+          pos = OCP1.DecodeUInt8(p.data, pos, out n);
+          if (count == 1) break;
+          pos = OCP1.DecodeUInt8(p.data, pos, out minN);
+          if (count == 2) break;
+          pos = OCP1.DecodeUInt8(p.data, pos, out maxN);
+        } while (false);
+    
+        return new Arguments<System.Byte, System.Byte, System.Byte>(count, n, minN, maxN);
       }
     }
     
@@ -3333,7 +3656,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets the list of Threshold values. The return value indicates whether
     /// the data was successfully retrieved.
-    public async Task<Tuple<OcaDBr, System.Single, System.Single>> GetThreshold()
+    public async Task<Arguments<OcaDBr, System.Single, System.Single>> GetThreshold()
     {
       Parameters p;
       p = new Parameters();
@@ -3346,15 +3669,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         OcaDBr Threshold;
         System.Single minThreshold;
         System.Single maxThreshold;
-        pos = OcaDBr.OCP1Decode(p.data, pos, out Threshold);
-        pos = OCP1.DecodeSingle(p.data, pos, out minThreshold);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxThreshold);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<OcaDBr, System.Single, System.Single>(Threshold, minThreshold, maxThreshold);
+          if (count == 0) break;
+          pos = OcaDBr.OCP1Decode(p.data, pos, out Threshold);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minThreshold);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxThreshold);
+        } while (false);
+    
+        return new Arguments<OcaDBr, System.Single, System.Single>(count, Threshold, minThreshold, maxThreshold);
       }
     }
     
@@ -3385,7 +3717,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets the list of Slope values. The return value indicates whether the
     /// list was successfully retrieved.
-    public async Task<Tuple<System.Single[], System.Single[], System.Single[]>> GetSlope()
+    public async Task<Arguments<System.Single[], System.Single[], System.Single[]>> GetSlope()
     {
       Parameters p;
       p = new Parameters();
@@ -3398,15 +3730,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single[] slope;
         System.Single[] minSlope;
         System.Single[] maxSlope;
-        pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out slope);
-        pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out minSlope);
-        pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out maxSlope);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single[], System.Single[], System.Single[]>(slope, minSlope, maxSlope);
+          if (count == 0) break;
+          pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out slope);
+          if (count == 1) break;
+          pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out minSlope);
+          if (count == 2) break;
+          pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out maxSlope);
+        } while (false);
+    
+        return new Arguments<System.Single[], System.Single[], System.Single[]>(count, slope, minSlope, maxSlope);
       }
     }
     
@@ -3437,7 +3778,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets the list of KneeParameter valuess. The return value indicates
     /// whether the list was successfully retrieved.
-    public async Task<Tuple<System.Single[], System.Single[], System.Single[]>> GetKneeParameter()
+    public async Task<Arguments<System.Single[], System.Single[], System.Single[]>> GetKneeParameter()
     {
       Parameters p;
       p = new Parameters();
@@ -3450,15 +3791,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single[] parameter;
         System.Single[] minParameter;
         System.Single[] maxParameter;
-        pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out parameter);
-        pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out minParameter);
-        pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out maxParameter);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single[], System.Single[], System.Single[]>(parameter, minParameter, maxParameter);
+          if (count == 0) break;
+          pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out parameter);
+          if (count == 1) break;
+          pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out minParameter);
+          if (count == 2) break;
+          pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out maxParameter);
+        } while (false);
+    
+        return new Arguments<System.Single[], System.Single[], System.Single[]>(count, parameter, minParameter, maxParameter);
       }
     }
     
@@ -3489,7 +3839,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets the value of the DynamicGainCeiling property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetDynamicGainCeiling()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetDynamicGainCeiling()
     {
       Parameters p;
       p = new Parameters();
@@ -3502,15 +3852,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single gain;
         System.Single minGain;
         System.Single maxGain;
-        pos = OCP1.DecodeSingle(p.data, pos, out gain);
-        pos = OCP1.DecodeSingle(p.data, pos, out minGain);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxGain);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(gain, minGain, maxGain);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out gain);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minGain);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxGain);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, gain, minGain, maxGain);
       }
     }
     
@@ -3541,7 +3900,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets the value of the DynamicGainFloor property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetDynamicGainFloor()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetDynamicGainFloor()
     {
       Parameters p;
       p = new Parameters();
@@ -3554,15 +3913,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Gain;
         System.Single minGain;
         System.Single maxGain;
-        pos = OCP1.DecodeSingle(p.data, pos, out Gain);
-        pos = OCP1.DecodeSingle(p.data, pos, out minGain);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxGain);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Gain, minGain, maxGain);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Gain);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minGain);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxGain);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Gain, minGain, maxGain);
       }
     }
     
@@ -3615,7 +3983,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value of the Frequency1 property. The return value indicates
     /// whether the property was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetFrequency1()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetFrequency1()
     {
       Parameters p;
       p = new Parameters();
@@ -3628,15 +3996,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single frequency;
         System.Single minFrequency;
         System.Single maxFrequency;
-        pos = OCP1.DecodeSingle(p.data, pos, out frequency);
-        pos = OCP1.DecodeSingle(p.data, pos, out minFrequency);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxFrequency);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(frequency, minFrequency, maxFrequency);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out frequency);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minFrequency);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxFrequency);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, frequency, minFrequency, maxFrequency);
       }
     }
     
@@ -3667,7 +4044,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets the value of the Frequency2 property. The return value indicates
     /// whether the property was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetFrequency2()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetFrequency2()
     {
       Parameters p;
       p = new Parameters();
@@ -3680,15 +4057,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single frequency;
         System.Single minFrequency;
         System.Single maxFrequency;
-        pos = OCP1.DecodeSingle(p.data, pos, out frequency);
-        pos = OCP1.DecodeSingle(p.data, pos, out minFrequency);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxFrequency);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(frequency, minFrequency, maxFrequency);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out frequency);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minFrequency);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxFrequency);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, frequency, minFrequency, maxFrequency);
       }
     }
     
@@ -3719,7 +4105,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets the value of the Level property. The return value indicates
     /// whether the property was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetLevel()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetLevel()
     {
       Parameters p;
       p = new Parameters();
@@ -3732,15 +4118,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Level;
         System.Single minLevel;
         System.Single maxLevel;
-        pos = OCP1.DecodeSingle(p.data, pos, out Level);
-        pos = OCP1.DecodeSingle(p.data, pos, out minLevel);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxLevel);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Level, minLevel, maxLevel);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Level);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minLevel);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxLevel);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Level, minLevel, maxLevel);
       }
     }
     
@@ -3855,7 +4250,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets the value of the SweepTime property. The return value indicates
     /// whether the property was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetSweepTime()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetSweepTime()
     {
       Parameters p;
       p = new Parameters();
@@ -3868,15 +4263,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single sweepTime;
         System.Single minSweepTime;
         System.Single maxSweepTime;
-        pos = OCP1.DecodeSingle(p.data, pos, out sweepTime);
-        pos = OCP1.DecodeSingle(p.data, pos, out minSweepTime);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxSweepTime);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(sweepTime, minSweepTime, maxSweepTime);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out sweepTime);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minSweepTime);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxSweepTime);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, sweepTime, minSweepTime, maxSweepTime);
       }
     }
     
@@ -4068,7 +4472,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value of the Temperature property. The return value indicates
     /// whether the property was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetTemperature()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetTemperature()
     {
       Parameters p;
       p = new Parameters();
@@ -4081,15 +4485,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single temperature;
         System.Single minTemperature;
         System.Single maxTemperature;
-        pos = OCP1.DecodeSingle(p.data, pos, out temperature);
-        pos = OCP1.DecodeSingle(p.data, pos, out minTemperature);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxTemperature);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(temperature, minTemperature, maxTemperature);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out temperature);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minTemperature);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxTemperature);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, temperature, minTemperature, maxTemperature);
       }
     }
     
@@ -4315,7 +4728,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.SByte, System.SByte, System.SByte>> GetSetting()
+    public async Task<Arguments<System.SByte, System.SByte, System.SByte>> GetSetting()
     {
       Parameters p;
       p = new Parameters();
@@ -4328,15 +4741,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.SByte Setting;
         System.SByte minSetting;
         System.SByte maxSetting;
-        pos = OCP1.DecodeInt8(p.data, pos, out Setting);
-        pos = OCP1.DecodeInt8(p.data, pos, out minSetting);
-        pos = OCP1.DecodeInt8(p.data, pos, out maxSetting);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.SByte, System.SByte, System.SByte>(Setting, minSetting, maxSetting);
+          if (count == 0) break;
+          pos = OCP1.DecodeInt8(p.data, pos, out Setting);
+          if (count == 1) break;
+          pos = OCP1.DecodeInt8(p.data, pos, out minSetting);
+          if (count == 2) break;
+          pos = OCP1.DecodeInt8(p.data, pos, out maxSetting);
+        } while (false);
+    
+        return new Arguments<System.SByte, System.SByte, System.SByte>(count, Setting, minSetting, maxSetting);
       }
     }
     
@@ -4389,7 +4811,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.Int16, System.Int16, System.Int16>> GetSetting()
+    public async Task<Arguments<System.Int16, System.Int16, System.Int16>> GetSetting()
     {
       Parameters p;
       p = new Parameters();
@@ -4402,15 +4824,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Int16 Setting;
         System.Int16 minSetting;
         System.Int16 maxSetting;
-        pos = OCP1.DecodeInt16(p.data, pos, out Setting);
-        pos = OCP1.DecodeInt16(p.data, pos, out minSetting);
-        pos = OCP1.DecodeInt16(p.data, pos, out maxSetting);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Int16, System.Int16, System.Int16>(Setting, minSetting, maxSetting);
+          if (count == 0) break;
+          pos = OCP1.DecodeInt16(p.data, pos, out Setting);
+          if (count == 1) break;
+          pos = OCP1.DecodeInt16(p.data, pos, out minSetting);
+          if (count == 2) break;
+          pos = OCP1.DecodeInt16(p.data, pos, out maxSetting);
+        } while (false);
+    
+        return new Arguments<System.Int16, System.Int16, System.Int16>(count, Setting, minSetting, maxSetting);
       }
     }
     
@@ -4463,7 +4894,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.Int32, System.Int32, System.Int32>> GetSetting()
+    public async Task<Arguments<System.Int32, System.Int32, System.Int32>> GetSetting()
     {
       Parameters p;
       p = new Parameters();
@@ -4476,15 +4907,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Int32 Setting;
         System.Int32 minSetting;
         System.Int32 maxSetting;
-        pos = OCP1.DecodeInt32(p.data, pos, out Setting);
-        pos = OCP1.DecodeInt32(p.data, pos, out minSetting);
-        pos = OCP1.DecodeInt32(p.data, pos, out maxSetting);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Int32, System.Int32, System.Int32>(Setting, minSetting, maxSetting);
+          if (count == 0) break;
+          pos = OCP1.DecodeInt32(p.data, pos, out Setting);
+          if (count == 1) break;
+          pos = OCP1.DecodeInt32(p.data, pos, out minSetting);
+          if (count == 2) break;
+          pos = OCP1.DecodeInt32(p.data, pos, out maxSetting);
+        } while (false);
+    
+        return new Arguments<System.Int32, System.Int32, System.Int32>(count, Setting, minSetting, maxSetting);
       }
     }
     
@@ -4537,7 +4977,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.Int64, System.Int64, System.Int64>> GetSetting()
+    public async Task<Arguments<System.Int64, System.Int64, System.Int64>> GetSetting()
     {
       Parameters p;
       p = new Parameters();
@@ -4550,15 +4990,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Int64 Setting;
         System.Int64 minSetting;
         System.Int64 maxSetting;
-        pos = OCP1.DecodeInt64(p.data, pos, out Setting);
-        pos = OCP1.DecodeInt64(p.data, pos, out minSetting);
-        pos = OCP1.DecodeInt64(p.data, pos, out maxSetting);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Int64, System.Int64, System.Int64>(Setting, minSetting, maxSetting);
+          if (count == 0) break;
+          pos = OCP1.DecodeInt64(p.data, pos, out Setting);
+          if (count == 1) break;
+          pos = OCP1.DecodeInt64(p.data, pos, out minSetting);
+          if (count == 2) break;
+          pos = OCP1.DecodeInt64(p.data, pos, out maxSetting);
+        } while (false);
+    
+        return new Arguments<System.Int64, System.Int64, System.Int64>(count, Setting, minSetting, maxSetting);
       }
     }
     
@@ -4611,7 +5060,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.Byte, System.Byte, System.Byte>> GetSetting()
+    public async Task<Arguments<System.Byte, System.Byte, System.Byte>> GetSetting()
     {
       Parameters p;
       p = new Parameters();
@@ -4624,15 +5073,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Byte Setting;
         System.Byte minSetting;
         System.Byte maxSetting;
-        pos = OCP1.DecodeUInt8(p.data, pos, out Setting);
-        pos = OCP1.DecodeUInt8(p.data, pos, out minSetting);
-        pos = OCP1.DecodeUInt8(p.data, pos, out maxSetting);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Byte, System.Byte, System.Byte>(Setting, minSetting, maxSetting);
+          if (count == 0) break;
+          pos = OCP1.DecodeUInt8(p.data, pos, out Setting);
+          if (count == 1) break;
+          pos = OCP1.DecodeUInt8(p.data, pos, out minSetting);
+          if (count == 2) break;
+          pos = OCP1.DecodeUInt8(p.data, pos, out maxSetting);
+        } while (false);
+    
+        return new Arguments<System.Byte, System.Byte, System.Byte>(count, Setting, minSetting, maxSetting);
       }
     }
     
@@ -4685,7 +5143,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.UInt16, System.UInt16, System.UInt16>> GetSetting()
+    public async Task<Arguments<System.UInt16, System.UInt16, System.UInt16>> GetSetting()
     {
       Parameters p;
       p = new Parameters();
@@ -4698,15 +5156,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.UInt16 Setting;
         System.UInt16 minSetting;
         System.UInt16 maxSetting;
-        pos = OCP1.DecodeUInt16(p.data, pos, out Setting);
-        pos = OCP1.DecodeUInt16(p.data, pos, out minSetting);
-        pos = OCP1.DecodeUInt16(p.data, pos, out maxSetting);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.UInt16, System.UInt16, System.UInt16>(Setting, minSetting, maxSetting);
+          if (count == 0) break;
+          pos = OCP1.DecodeUInt16(p.data, pos, out Setting);
+          if (count == 1) break;
+          pos = OCP1.DecodeUInt16(p.data, pos, out minSetting);
+          if (count == 2) break;
+          pos = OCP1.DecodeUInt16(p.data, pos, out maxSetting);
+        } while (false);
+    
+        return new Arguments<System.UInt16, System.UInt16, System.UInt16>(count, Setting, minSetting, maxSetting);
       }
     }
     
@@ -4758,7 +5225,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.UInt32, System.UInt32, System.UInt32>> GetSetting()
+    public async Task<Arguments<System.UInt32, System.UInt32, System.UInt32>> GetSetting()
     {
       Parameters p;
       p = new Parameters();
@@ -4771,15 +5238,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.UInt32 Setting;
         System.UInt32 minSetting;
         System.UInt32 maxSetting;
-        pos = OCP1.DecodeUInt32(p.data, pos, out Setting);
-        pos = OCP1.DecodeUInt32(p.data, pos, out minSetting);
-        pos = OCP1.DecodeUInt32(p.data, pos, out maxSetting);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.UInt32, System.UInt32, System.UInt32>(Setting, minSetting, maxSetting);
+          if (count == 0) break;
+          pos = OCP1.DecodeUInt32(p.data, pos, out Setting);
+          if (count == 1) break;
+          pos = OCP1.DecodeUInt32(p.data, pos, out minSetting);
+          if (count == 2) break;
+          pos = OCP1.DecodeUInt32(p.data, pos, out maxSetting);
+        } while (false);
+    
+        return new Arguments<System.UInt32, System.UInt32, System.UInt32>(count, Setting, minSetting, maxSetting);
       }
     }
     
@@ -4832,7 +5308,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Gain property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.UInt64, System.UInt64, System.UInt64>> GetSetting()
+    public async Task<Arguments<System.UInt64, System.UInt64, System.UInt64>> GetSetting()
     {
       Parameters p;
       p = new Parameters();
@@ -4845,15 +5321,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.UInt64 Setting;
         System.UInt64 minSetting;
         System.UInt64 maxSetting;
-        pos = OCP1.DecodeUInt64(p.data, pos, out Setting);
-        pos = OCP1.DecodeUInt64(p.data, pos, out minSetting);
-        pos = OCP1.DecodeUInt64(p.data, pos, out maxSetting);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.UInt64, System.UInt64, System.UInt64>(Setting, minSetting, maxSetting);
+          if (count == 0) break;
+          pos = OCP1.DecodeUInt64(p.data, pos, out Setting);
+          if (count == 1) break;
+          pos = OCP1.DecodeUInt64(p.data, pos, out minSetting);
+          if (count == 2) break;
+          pos = OCP1.DecodeUInt64(p.data, pos, out maxSetting);
+        } while (false);
+    
+        return new Arguments<System.UInt64, System.UInt64, System.UInt64>(count, Setting, minSetting, maxSetting);
       }
     }
     
@@ -4906,7 +5391,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetSetting()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetSetting()
     {
       Parameters p;
       p = new Parameters();
@@ -4919,15 +5404,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Setting;
         System.Single minSetting;
         System.Single maxSetting;
-        pos = OCP1.DecodeSingle(p.data, pos, out Setting);
-        pos = OCP1.DecodeSingle(p.data, pos, out minSetting);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxSetting);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Setting, minSetting, maxSetting);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Setting);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minSetting);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxSetting);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Setting, minSetting, maxSetting);
       }
     }
     
@@ -4980,7 +5474,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.Double, System.Double, System.Double>> GetSetting()
+    public async Task<Arguments<System.Double, System.Double, System.Double>> GetSetting()
     {
       Parameters p;
       p = new Parameters();
@@ -4993,15 +5487,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Double Setting;
         System.Double minSetting;
         System.Double maxSetting;
-        pos = OCP1.DecodeDouble(p.data, pos, out Setting);
-        pos = OCP1.DecodeDouble(p.data, pos, out minSetting);
-        pos = OCP1.DecodeDouble(p.data, pos, out maxSetting);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Double, System.Double, System.Double>(Setting, minSetting, maxSetting);
+          if (count == 0) break;
+          pos = OCP1.DecodeDouble(p.data, pos, out Setting);
+          if (count == 1) break;
+          pos = OCP1.DecodeDouble(p.data, pos, out minSetting);
+          if (count == 2) break;
+          pos = OCP1.DecodeDouble(p.data, pos, out maxSetting);
+        } while (false);
+    
+        return new Arguments<System.Double, System.Double, System.Double>(count, Setting, minSetting, maxSetting);
       }
     }
     
@@ -5310,7 +5813,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetReading()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -5323,15 +5826,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Reading;
         System.Single minReading;
         System.Single maxReading;
-        pos = OCP1.DecodeSingle(p.data, pos, out Reading);
-        pos = OCP1.DecodeSingle(p.data, pos, out minReading);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxReading);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Reading, minReading, maxReading);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Reading);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minReading);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxReading);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Reading, minReading, maxReading);
       }
     }
     
@@ -5426,7 +5938,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetReading()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -5439,15 +5951,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Reading;
         System.Single minReading;
         System.Single maxReading;
-        pos = OCP1.DecodeSingle(p.data, pos, out Reading);
-        pos = OCP1.DecodeSingle(p.data, pos, out minReading);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxReading);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Reading, minReading, maxReading);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Reading);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minReading);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxReading);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Reading, minReading, maxReading);
       }
     }
     
@@ -5475,7 +5996,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetReading()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -5488,15 +6009,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Reading;
         System.Single minReading;
         System.Single maxReading;
-        pos = OCP1.DecodeSingle(p.data, pos, out Reading);
-        pos = OCP1.DecodeSingle(p.data, pos, out minReading);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxReading);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Reading, minReading, maxReading);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Reading);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minReading);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxReading);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Reading, minReading, maxReading);
       }
     }
     
@@ -5524,7 +6054,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetReading()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -5537,15 +6067,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Reading;
         System.Single minReading;
         System.Single maxReading;
-        pos = OCP1.DecodeSingle(p.data, pos, out Reading);
-        pos = OCP1.DecodeSingle(p.data, pos, out minReading);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxReading);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Reading, minReading, maxReading);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Reading);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minReading);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxReading);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Reading, minReading, maxReading);
       }
     }
     
@@ -5575,26 +6114,43 @@ namespace DeusO.AES70.Controller {
   
   
   
+    private readonly object IdentifyLock = new object();
+    private event EventHandler _Identify;
+    
+    private void _IdentifyHandler(object sender, Parameters p) {
+      Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
+      Console.WriteLine("{0}", BitConverter.ToString(p.data));
+    
+      lock (IdentifyLock) {
+        if (_Identify == null) return;
+        _Identify(this, null);
+      }
+    }
+    
     /// Event that is emitted when someone actuates the device identification
     /// control.
-    /*
-    private event EventHandler<OcaEvent> _Identify;
-    public event Identify
+    public event EventHandler Identify
     {
       add {
-        lock (Identify) {
-          Identify += value;
+        lock (IdentifyLock) {
+          if (_Identify == null) {
+            // subscribe
+            device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(4, 1)), this._IdentifyHandler);
+          }
+          _Identify += value;
         }
       }
       remove {
-        lock (Identify) {
-          Identify += value;
+        lock (IdentifyLock) {
+          _Identify -= value;
+          if (_Identify == null) {
+            device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(4, 1)), this._IdentifyHandler);
+          }
         }
       }
     }
   
   
-    */
   }
   
   
@@ -5618,7 +6174,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetReading()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -5631,15 +6187,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Reading;
         System.Single minReading;
         System.Single maxReading;
-        pos = OCP1.DecodeSingle(p.data, pos, out Reading);
-        pos = OCP1.DecodeSingle(p.data, pos, out minReading);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxReading);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Reading, minReading, maxReading);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Reading);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minReading);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxReading);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Reading, minReading, maxReading);
       }
     }
     
@@ -5667,7 +6232,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetReading()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -5680,15 +6245,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Reading;
         System.Single minReading;
         System.Single maxReading;
-        pos = OCP1.DecodeSingle(p.data, pos, out Reading);
-        pos = OCP1.DecodeSingle(p.data, pos, out minReading);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxReading);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Reading, minReading, maxReading);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Reading);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minReading);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxReading);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Reading, minReading, maxReading);
       }
     }
     
@@ -5716,7 +6290,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<OcaImpedance, OcaImpedance, OcaImpedance>> GetReading()
+    public async Task<Arguments<OcaImpedance, OcaImpedance, OcaImpedance>> GetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -5729,15 +6303,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         OcaImpedance Reading;
         OcaImpedance minReading;
         OcaImpedance maxReading;
-        pos = OcaImpedance.OCP1Decode(p.data, pos, out Reading);
-        pos = OcaImpedance.OCP1Decode(p.data, pos, out minReading);
-        pos = OcaImpedance.OCP1Decode(p.data, pos, out maxReading);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<OcaImpedance, OcaImpedance, OcaImpedance>(Reading, minReading, maxReading);
+          if (count == 0) break;
+          pos = OcaImpedance.OCP1Decode(p.data, pos, out Reading);
+          if (count == 1) break;
+          pos = OcaImpedance.OCP1Decode(p.data, pos, out minReading);
+          if (count == 2) break;
+          pos = OcaImpedance.OCP1Decode(p.data, pos, out maxReading);
+        } while (false);
+    
+        return new Arguments<OcaImpedance, OcaImpedance, OcaImpedance>(count, Reading, minReading, maxReading);
       }
     }
     
@@ -5826,7 +6409,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.SByte, System.SByte, System.SByte>> GetReading()
+    public async Task<Arguments<System.SByte, System.SByte, System.SByte>> GetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -5839,15 +6422,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.SByte Reading;
         System.SByte minReading;
         System.SByte maxReading;
-        pos = OCP1.DecodeInt8(p.data, pos, out Reading);
-        pos = OCP1.DecodeInt8(p.data, pos, out minReading);
-        pos = OCP1.DecodeInt8(p.data, pos, out maxReading);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.SByte, System.SByte, System.SByte>(Reading, minReading, maxReading);
+          if (count == 0) break;
+          pos = OCP1.DecodeInt8(p.data, pos, out Reading);
+          if (count == 1) break;
+          pos = OCP1.DecodeInt8(p.data, pos, out minReading);
+          if (count == 2) break;
+          pos = OCP1.DecodeInt8(p.data, pos, out maxReading);
+        } while (false);
+    
+        return new Arguments<System.SByte, System.SByte, System.SByte>(count, Reading, minReading, maxReading);
       }
     }
     
@@ -5875,7 +6467,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.Int16, System.Int16, System.Int16>> GetReading()
+    public async Task<Arguments<System.Int16, System.Int16, System.Int16>> GetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -5888,15 +6480,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Int16 Reading;
         System.Int16 minReading;
         System.Int16 maxReading;
-        pos = OCP1.DecodeInt16(p.data, pos, out Reading);
-        pos = OCP1.DecodeInt16(p.data, pos, out minReading);
-        pos = OCP1.DecodeInt16(p.data, pos, out maxReading);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Int16, System.Int16, System.Int16>(Reading, minReading, maxReading);
+          if (count == 0) break;
+          pos = OCP1.DecodeInt16(p.data, pos, out Reading);
+          if (count == 1) break;
+          pos = OCP1.DecodeInt16(p.data, pos, out minReading);
+          if (count == 2) break;
+          pos = OCP1.DecodeInt16(p.data, pos, out maxReading);
+        } while (false);
+    
+        return new Arguments<System.Int16, System.Int16, System.Int16>(count, Reading, minReading, maxReading);
       }
     }
     
@@ -5924,7 +6525,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.Int32, System.Int32, System.Int32>> GetReading()
+    public async Task<Arguments<System.Int32, System.Int32, System.Int32>> GetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -5937,15 +6538,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Int32 Reading;
         System.Int32 minReading;
         System.Int32 maxReading;
-        pos = OCP1.DecodeInt32(p.data, pos, out Reading);
-        pos = OCP1.DecodeInt32(p.data, pos, out minReading);
-        pos = OCP1.DecodeInt32(p.data, pos, out maxReading);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Int32, System.Int32, System.Int32>(Reading, minReading, maxReading);
+          if (count == 0) break;
+          pos = OCP1.DecodeInt32(p.data, pos, out Reading);
+          if (count == 1) break;
+          pos = OCP1.DecodeInt32(p.data, pos, out minReading);
+          if (count == 2) break;
+          pos = OCP1.DecodeInt32(p.data, pos, out maxReading);
+        } while (false);
+    
+        return new Arguments<System.Int32, System.Int32, System.Int32>(count, Reading, minReading, maxReading);
       }
     }
     
@@ -5973,7 +6583,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.Int64, System.Int64, System.Int64>> GetReading()
+    public async Task<Arguments<System.Int64, System.Int64, System.Int64>> GetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -5986,15 +6596,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Int64 Reading;
         System.Int64 minReading;
         System.Int64 maxReading;
-        pos = OCP1.DecodeInt64(p.data, pos, out Reading);
-        pos = OCP1.DecodeInt64(p.data, pos, out minReading);
-        pos = OCP1.DecodeInt64(p.data, pos, out maxReading);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Int64, System.Int64, System.Int64>(Reading, minReading, maxReading);
+          if (count == 0) break;
+          pos = OCP1.DecodeInt64(p.data, pos, out Reading);
+          if (count == 1) break;
+          pos = OCP1.DecodeInt64(p.data, pos, out minReading);
+          if (count == 2) break;
+          pos = OCP1.DecodeInt64(p.data, pos, out maxReading);
+        } while (false);
+    
+        return new Arguments<System.Int64, System.Int64, System.Int64>(count, Reading, minReading, maxReading);
       }
     }
     
@@ -6022,7 +6641,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.Byte, System.Byte, System.Byte>> GetReading()
+    public async Task<Arguments<System.Byte, System.Byte, System.Byte>> GetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -6035,15 +6654,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Byte Reading;
         System.Byte minReading;
         System.Byte maxReading;
-        pos = OCP1.DecodeUInt8(p.data, pos, out Reading);
-        pos = OCP1.DecodeUInt8(p.data, pos, out minReading);
-        pos = OCP1.DecodeUInt8(p.data, pos, out maxReading);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Byte, System.Byte, System.Byte>(Reading, minReading, maxReading);
+          if (count == 0) break;
+          pos = OCP1.DecodeUInt8(p.data, pos, out Reading);
+          if (count == 1) break;
+          pos = OCP1.DecodeUInt8(p.data, pos, out minReading);
+          if (count == 2) break;
+          pos = OCP1.DecodeUInt8(p.data, pos, out maxReading);
+        } while (false);
+    
+        return new Arguments<System.Byte, System.Byte, System.Byte>(count, Reading, minReading, maxReading);
       }
     }
     
@@ -6071,7 +6699,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.UInt16, System.UInt16, System.UInt16>> GetReading()
+    public async Task<Arguments<System.UInt16, System.UInt16, System.UInt16>> GetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -6084,15 +6712,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.UInt16 Reading;
         System.UInt16 minReading;
         System.UInt16 maxReading;
-        pos = OCP1.DecodeUInt16(p.data, pos, out Reading);
-        pos = OCP1.DecodeUInt16(p.data, pos, out minReading);
-        pos = OCP1.DecodeUInt16(p.data, pos, out maxReading);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.UInt16, System.UInt16, System.UInt16>(Reading, minReading, maxReading);
+          if (count == 0) break;
+          pos = OCP1.DecodeUInt16(p.data, pos, out Reading);
+          if (count == 1) break;
+          pos = OCP1.DecodeUInt16(p.data, pos, out minReading);
+          if (count == 2) break;
+          pos = OCP1.DecodeUInt16(p.data, pos, out maxReading);
+        } while (false);
+    
+        return new Arguments<System.UInt16, System.UInt16, System.UInt16>(count, Reading, minReading, maxReading);
       }
     }
     
@@ -6120,7 +6757,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.UInt32, System.UInt32, System.UInt32>> GetReading()
+    public async Task<Arguments<System.UInt32, System.UInt32, System.UInt32>> GetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -6133,15 +6770,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.UInt32 Reading;
         System.UInt32 minReading;
         System.UInt32 maxReading;
-        pos = OCP1.DecodeUInt32(p.data, pos, out Reading);
-        pos = OCP1.DecodeUInt32(p.data, pos, out minReading);
-        pos = OCP1.DecodeUInt32(p.data, pos, out maxReading);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.UInt32, System.UInt32, System.UInt32>(Reading, minReading, maxReading);
+          if (count == 0) break;
+          pos = OCP1.DecodeUInt32(p.data, pos, out Reading);
+          if (count == 1) break;
+          pos = OCP1.DecodeUInt32(p.data, pos, out minReading);
+          if (count == 2) break;
+          pos = OCP1.DecodeUInt32(p.data, pos, out maxReading);
+        } while (false);
+    
+        return new Arguments<System.UInt32, System.UInt32, System.UInt32>(count, Reading, minReading, maxReading);
       }
     }
     
@@ -6169,7 +6815,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.UInt64, System.UInt64, System.UInt64>> GetReading()
+    public async Task<Arguments<System.UInt64, System.UInt64, System.UInt64>> GetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -6182,15 +6828,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.UInt64 Reading;
         System.UInt64 minReading;
         System.UInt64 maxReading;
-        pos = OCP1.DecodeUInt64(p.data, pos, out Reading);
-        pos = OCP1.DecodeUInt64(p.data, pos, out minReading);
-        pos = OCP1.DecodeUInt64(p.data, pos, out maxReading);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.UInt64, System.UInt64, System.UInt64>(Reading, minReading, maxReading);
+          if (count == 0) break;
+          pos = OCP1.DecodeUInt64(p.data, pos, out Reading);
+          if (count == 1) break;
+          pos = OCP1.DecodeUInt64(p.data, pos, out minReading);
+          if (count == 2) break;
+          pos = OCP1.DecodeUInt64(p.data, pos, out maxReading);
+        } while (false);
+    
+        return new Arguments<System.UInt64, System.UInt64, System.UInt64>(count, Reading, minReading, maxReading);
       }
     }
     
@@ -6218,7 +6873,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetReading()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -6231,15 +6886,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Reading;
         System.Single minReading;
         System.Single maxReading;
-        pos = OCP1.DecodeSingle(p.data, pos, out Reading);
-        pos = OCP1.DecodeSingle(p.data, pos, out minReading);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxReading);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Reading, minReading, maxReading);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Reading);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minReading);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxReading);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Reading, minReading, maxReading);
       }
     }
     
@@ -6267,7 +6931,7 @@ namespace DeusO.AES70.Controller {
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
-    public async Task<Tuple<System.Double, System.Double, System.Double>> GetReading()
+    public async Task<Arguments<System.Double, System.Double, System.Double>> GetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -6280,15 +6944,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Double Reading;
         System.Double minReading;
         System.Double maxReading;
-        pos = OCP1.DecodeDouble(p.data, pos, out Reading);
-        pos = OCP1.DecodeDouble(p.data, pos, out minReading);
-        pos = OCP1.DecodeDouble(p.data, pos, out maxReading);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Double, System.Double, System.Double>(Reading, minReading, maxReading);
+          if (count == 0) break;
+          pos = OCP1.DecodeDouble(p.data, pos, out Reading);
+          if (count == 1) break;
+          pos = OCP1.DecodeDouble(p.data, pos, out minReading);
+          if (count == 2) break;
+          pos = OCP1.DecodeDouble(p.data, pos, out maxReading);
+        } while (false);
+    
+        return new Arguments<System.Double, System.Double, System.Double>(count, Reading, minReading, maxReading);
       }
     }
     
@@ -7297,7 +7970,7 @@ namespace DeusO.AES70.Controller {
     /// Gets coordinates of the currently active area (cell, row, column, or
     /// whole matrix). The returned status indicates whether the operation was
     /// successful.
-    public async Task<Tuple<System.UInt16, System.UInt16>> GetCurrentXY()
+    public async Task<Arguments<System.UInt16, System.UInt16>> GetCurrentXY()
     {
       Parameters p;
       p = new Parameters();
@@ -7310,13 +7983,21 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.UInt16 x;
         System.UInt16 y;
-        pos = OCP1.DecodeUInt16(p.data, pos, out x);
-        pos = OCP1.DecodeUInt16(p.data, pos, out y);
+        do {
+          if (count > 2)
+            count = 2;
     
-        return new Tuple<System.UInt16, System.UInt16>(x, y);
+          if (count == 0) break;
+          pos = OCP1.DecodeUInt16(p.data, pos, out x);
+          if (count == 1) break;
+          pos = OCP1.DecodeUInt16(p.data, pos, out y);
+        } while (false);
+    
+        return new Arguments<System.UInt16, System.UInt16>(count, x, y);
       }
     }
     
@@ -7349,7 +8030,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets the matrix size. The returned status indicates whether the
     /// operation was successful.
-    public async Task<Tuple<System.UInt16, System.UInt16, System.UInt16, System.UInt16, System.UInt16, System.UInt16>> GetSize()
+    public async Task<Arguments<System.UInt16, System.UInt16, System.UInt16, System.UInt16, System.UInt16, System.UInt16>> GetSize()
     {
       Parameters p;
       p = new Parameters();
@@ -7362,6 +8043,7 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.UInt16 xSize;
         System.UInt16 ySize;
@@ -7369,14 +8051,25 @@ namespace DeusO.AES70.Controller {
         System.UInt16 maxXSize;
         System.UInt16 minYSize;
         System.UInt16 maxYSize;
-        pos = OCP1.DecodeUInt16(p.data, pos, out xSize);
-        pos = OCP1.DecodeUInt16(p.data, pos, out ySize);
-        pos = OCP1.DecodeUInt16(p.data, pos, out minXSize);
-        pos = OCP1.DecodeUInt16(p.data, pos, out maxXSize);
-        pos = OCP1.DecodeUInt16(p.data, pos, out minYSize);
-        pos = OCP1.DecodeUInt16(p.data, pos, out maxYSize);
+        do {
+          if (count > 6)
+            count = 6;
     
-        return new Tuple<System.UInt16, System.UInt16, System.UInt16, System.UInt16, System.UInt16, System.UInt16>(xSize, ySize, minXSize, maxXSize, minYSize, maxYSize);
+          if (count == 0) break;
+          pos = OCP1.DecodeUInt16(p.data, pos, out xSize);
+          if (count == 1) break;
+          pos = OCP1.DecodeUInt16(p.data, pos, out ySize);
+          if (count == 2) break;
+          pos = OCP1.DecodeUInt16(p.data, pos, out minXSize);
+          if (count == 3) break;
+          pos = OCP1.DecodeUInt16(p.data, pos, out maxXSize);
+          if (count == 4) break;
+          pos = OCP1.DecodeUInt16(p.data, pos, out minYSize);
+          if (count == 5) break;
+          pos = OCP1.DecodeUInt16(p.data, pos, out maxYSize);
+        } while (false);
+    
+        return new Arguments<System.UInt16, System.UInt16, System.UInt16, System.UInt16, System.UInt16, System.UInt16>(count, xSize, ySize, minXSize, maxXSize, minYSize, maxYSize);
       }
     }
     
@@ -7759,7 +8452,7 @@ namespace DeusO.AES70.Controller {
     
     /// Returns path from the given object down to root. The return value
     /// indicates whether the operation succeeded. Added in version 2.
-    public async Task<Tuple<System.String[], System.UInt32[]>> GetPath()
+    public async Task<Arguments<System.String[], System.UInt32[]>> GetPath()
     {
       Parameters p;
       p = new Parameters();
@@ -7772,13 +8465,21 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.String[] NamePath;
         System.UInt32[] ONoPath;
-        pos = OCP1.DecoderArray<System.String>(OCP1.DecodeString)(p.data, pos, out NamePath);
-        pos = OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(p.data, pos, out ONoPath);
+        do {
+          if (count > 2)
+            count = 2;
     
-        return new Tuple<System.String[], System.UInt32[]>(NamePath, ONoPath);
+          if (count == 0) break;
+          pos = OCP1.DecoderArray<System.String>(OCP1.DecodeString)(p.data, pos, out NamePath);
+          if (count == 1) break;
+          pos = OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(p.data, pos, out ONoPath);
+        } while (false);
+    
+        return new Arguments<System.String[], System.UInt32[]>(count, NamePath, ONoPath);
       }
     }
     
@@ -7888,7 +8589,7 @@ namespace DeusO.AES70.Controller {
     /// Adds a group to the grouper and returns its object number. (The
     /// group's network address will be the same as the grouper's). The return
     /// value indicates whether the group was successfully added.
-    public async Task<Tuple<System.UInt16, System.UInt32>> AddGroup(System.String Name)
+    public async Task<Arguments<System.UInt16, System.UInt32>> AddGroup(System.String Name)
     {
       Parameters p;
       {
@@ -7912,13 +8613,21 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.UInt16 Index;
         System.UInt32 ProxyONo;
-        pos = OCP1.DecodeUInt16(p.data, pos, out Index);
-        pos = OCP1.DecodeUInt32(p.data, pos, out ProxyONo);
+        do {
+          if (count > 2)
+            count = 2;
     
-        return new Tuple<System.UInt16, System.UInt32>(Index, ProxyONo);
+          if (count == 0) break;
+          pos = OCP1.DecodeUInt16(p.data, pos, out Index);
+          if (count == 1) break;
+          pos = OCP1.DecodeUInt32(p.data, pos, out ProxyONo);
+        } while (false);
+    
+        return new Arguments<System.UInt16, System.UInt32>(count, Index, ProxyONo);
       }
     }
     
@@ -8242,29 +8951,55 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    private readonly object StatusChangeLock = new object();
+    private event EventHandler<Tuple<System.UInt16, System.UInt16, OcaGrouperStatusChangeType>> _StatusChange;
+    
+    private void _StatusChangeHandler(object sender, Parameters p) {
+      Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
+      Console.WriteLine("{0}", BitConverter.ToString(p.data));
+    
+      lock (StatusChangeLock) {
+        if (_StatusChange == null) return;
+        uint pos = 0;
+    
+        System.UInt16 groupIndex;
+        System.UInt16 citizenIndex;
+        OcaGrouperStatusChangeType changeType;
+        pos = OCP1.DecodeUInt16(p.data, pos, out groupIndex);
+        pos = OCP1.DecodeUInt16(p.data, pos, out citizenIndex);
+        pos = OCP1.DecoderEnum8<OcaGrouperStatusChangeType>(p.data, pos, out changeType);
+    
+        _StatusChange(this, new Tuple<System.UInt16, System.UInt16, OcaGrouperStatusChangeType>(groupIndex, citizenIndex, changeType));
+      }
+    }
+    
     /// Event that is emitted whenever key aspects of a group's status change.
     /// Status events include:  Citizen joins grouper Citizen leaves grouper
     /// Citizen fails to execute grouper value change request Connection to
     /// online citizen is lost Connection to offline citizen is reestablished
     /// Citizen enrolls in group Citizen de-enrolls from group 
-    /*
-    private event EventHandler<OcaGrouperStatusChangeEventData> _StatusChange;
-    public event StatusChange
+    public event EventHandler<Tuple<System.UInt16, System.UInt16, OcaGrouperStatusChangeType>> StatusChange
     {
       add {
-        lock (StatusChange) {
-          StatusChange += value;
+        lock (StatusChangeLock) {
+          if (_StatusChange == null) {
+            // subscribe
+            device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._StatusChangeHandler);
+          }
+          _StatusChange += value;
         }
       }
       remove {
-        lock (StatusChange) {
-          StatusChange += value;
+        lock (StatusChangeLock) {
+          _StatusChange -= value;
+          if (_StatusChange == null) {
+            device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._StatusChangeHandler);
+          }
         }
       }
     }
   
   
-    */
   }
   
   
@@ -8609,26 +9344,50 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    private readonly object ObservationLock = new object();
+    private event EventHandler<Tuple<OcaEvent, System.Double>> _Observation;
+    
+    private void _ObservationHandler(object sender, Parameters p) {
+      Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
+      Console.WriteLine("{0}", BitConverter.ToString(p.data));
+    
+      lock (ObservationLock) {
+        if (_Observation == null) return;
+        uint pos = 0;
+    
+        OcaEvent Event;
+        System.Double Reading;
+        pos = OcaEvent.OCP1Decode(p.data, pos, out Event);
+        pos = OCP1.DecodeDouble(p.data, pos, out Reading);
+    
+        _Observation(this, new Tuple<OcaEvent, System.Double>(Event, Reading));
+      }
+    }
+    
     /// Event emitted to signal an asynchronous, periodic, or
     /// conditional-periodic observation.
-    /*
-    private event EventHandler<OcaObservationEventData> _Observation;
-    public event Observation
+    public event EventHandler<Tuple<OcaEvent, System.Double>> Observation
     {
       add {
-        lock (Observation) {
-          Observation += value;
+        lock (ObservationLock) {
+          if (_Observation == null) {
+            // subscribe
+            device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._ObservationHandler);
+          }
+          _Observation += value;
         }
       }
       remove {
-        lock (Observation) {
-          Observation += value;
+        lock (ObservationLock) {
+          _Observation -= value;
+          if (_Observation == null) {
+            device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._ObservationHandler);
+          }
         }
       }
     }
   
   
-    */
   }
   
   
@@ -9417,6 +10176,26 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    private readonly object ObservationLock = new object();
+    private event EventHandler<Tuple<OcaEvent, System.Double[]>> _Observation;
+    
+    private void _ObservationHandler(object sender, Parameters p) {
+      Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
+      Console.WriteLine("{0}", BitConverter.ToString(p.data));
+    
+      lock (ObservationLock) {
+        if (_Observation == null) return;
+        uint pos = 0;
+    
+        OcaEvent Event;
+        System.Double[] Reading;
+        pos = OcaEvent.OCP1Decode(p.data, pos, out Event);
+        pos = OCP1.DecoderArray<System.Double>(OCP1.DecodeDouble)(p.data, pos, out Reading);
+    
+        _Observation(this, new Tuple<OcaEvent, System.Double[]>(Event, Reading));
+      }
+    }
+    
     /// Event emitted to signal an asynchronous, periodic, or
     /// conditional-periodic observation. This event returns the complete list
     /// of values being observed, regardless of which one(s) may have
@@ -9425,24 +10204,28 @@ namespace DeusO.AES70.Controller {
     /// SetObservedProperties, and is the same as the order of values returned
     /// by GetLastObservation, and the same as the order of object
     /// identifications returned by GetObservedProperties.
-    /*
-    private event EventHandler<OcaObservationListEventData> _Observation;
-    public event Observation
+    public event EventHandler<Tuple<OcaEvent, System.Double[]>> Observation
     {
       add {
-        lock (Observation) {
-          Observation += value;
+        lock (ObservationLock) {
+          if (_Observation == null) {
+            // subscribe
+            device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._ObservationHandler);
+          }
+          _Observation += value;
         }
       }
       remove {
-        lock (Observation) {
-          Observation += value;
+        lock (ObservationLock) {
+          _Observation -= value;
+          if (_Observation == null) {
+            device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._ObservationHandler);
+          }
         }
       }
     }
   
   
-    */
   }
   
   
@@ -9740,7 +10523,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets task duration. The return value indicates whether the duration
     /// was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetDuration()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetDuration()
     {
       Parameters p;
       p = new Parameters();
@@ -9753,15 +10536,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Duration;
         System.Single miinDuration;
         System.Single maxDuration;
-        pos = OCP1.DecodeSingle(p.data, pos, out Duration);
-        pos = OCP1.DecodeSingle(p.data, pos, out miinDuration);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxDuration);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Duration, miinDuration, maxDuration);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Duration);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out miinDuration);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxDuration);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Duration, miinDuration, maxDuration);
       }
     }
     
@@ -9981,7 +10773,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets task duration. The return value indicates whether the duration
     /// was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetDuration()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetDuration()
     {
       Parameters p;
       p = new Parameters();
@@ -9994,15 +10786,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Duration;
         System.Single miinDuration;
         System.Single maxDuration;
-        pos = OCP1.DecodeSingle(p.data, pos, out Duration);
-        pos = OCP1.DecodeSingle(p.data, pos, out miinDuration);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxDuration);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Duration, miinDuration, maxDuration);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Duration);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out miinDuration);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxDuration);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Duration, miinDuration, maxDuration);
       }
     }
     
@@ -10408,7 +11209,7 @@ namespace DeusO.AES70.Controller {
     /// Gets the current clock rate and the ONo of the associated
     /// OcaTimeSource object. The return value indicates whether the value was
     /// successfully retrieved.
-    public async Task<Tuple<OcaMediaClockRate, System.UInt32>> GetCurrentRate()
+    public async Task<Arguments<OcaMediaClockRate, System.UInt32>> GetCurrentRate()
     {
       Parameters p;
       p = new Parameters();
@@ -10421,13 +11222,21 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         OcaMediaClockRate Rate;
         System.UInt32 TimeSourceONo;
-        pos = OcaMediaClockRate.OCP1Decode(p.data, pos, out Rate);
-        pos = OCP1.DecodeUInt32(p.data, pos, out TimeSourceONo);
+        do {
+          if (count > 2)
+            count = 2;
     
-        return new Tuple<OcaMediaClockRate, System.UInt32>(Rate, TimeSourceONo);
+          if (count == 0) break;
+          pos = OcaMediaClockRate.OCP1Decode(p.data, pos, out Rate);
+          if (count == 1) break;
+          pos = OCP1.DecodeUInt32(p.data, pos, out TimeSourceONo);
+        } while (false);
+    
+        return new Arguments<OcaMediaClockRate, System.UInt32>(count, Rate, TimeSourceONo);
       }
     }
     
@@ -10781,7 +11590,7 @@ namespace DeusO.AES70.Controller {
   
     /// Retrieves value of property PositionAndRotation. Result indicates
     /// whether retrieval was successful.
-    public async Task<Tuple<System.Single[], System.Single[], System.Single[]>> GetPositionAndRotation()
+    public async Task<Arguments<System.Single[], System.Single[], System.Single[]>> GetPositionAndRotation()
     {
       Parameters p;
       p = new Parameters();
@@ -10794,15 +11603,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single[] PositionAndRotation;
         System.Single[] minPositionAndRotation;
         System.Single[] maxPositionAndRotation;
-        pos = OCP1.DecoderArrayFixedLen<System.Single>(6, OCP1.DecodeSingle)(p.data, pos, out PositionAndRotation);
-        pos = OCP1.DecoderArrayFixedLen<System.Single>(6, OCP1.DecodeSingle)(p.data, pos, out minPositionAndRotation);
-        pos = OCP1.DecoderArrayFixedLen<System.Single>(6, OCP1.DecodeSingle)(p.data, pos, out maxPositionAndRotation);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single[], System.Single[], System.Single[]>(PositionAndRotation, minPositionAndRotation, maxPositionAndRotation);
+          if (count == 0) break;
+          pos = OCP1.DecoderArrayFixedLen<System.Single>(6, OCP1.DecodeSingle)(p.data, pos, out PositionAndRotation);
+          if (count == 1) break;
+          pos = OCP1.DecoderArrayFixedLen<System.Single>(6, OCP1.DecodeSingle)(p.data, pos, out minPositionAndRotation);
+          if (count == 2) break;
+          pos = OCP1.DecoderArrayFixedLen<System.Single>(6, OCP1.DecodeSingle)(p.data, pos, out maxPositionAndRotation);
+        } while (false);
+    
+        return new Arguments<System.Single[], System.Single[], System.Single[]>(count, PositionAndRotation, minPositionAndRotation, maxPositionAndRotation);
       }
     }
     
@@ -11074,7 +11892,7 @@ namespace DeusO.AES70.Controller {
     
     /// Returns path from given object down to root. The return value
     /// indicates whether the operation succeeded.
-    public async Task<Tuple<System.String[], System.UInt32[]>> GetPath()
+    public async Task<Arguments<System.String[], System.UInt32[]>> GetPath()
     {
       Parameters p;
       p = new Parameters();
@@ -11087,13 +11905,21 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.String[] NamePath;
         System.UInt32[] ONoPath;
-        pos = OCP1.DecoderArray<System.String>(OCP1.DecodeString)(p.data, pos, out NamePath);
-        pos = OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(p.data, pos, out ONoPath);
+        do {
+          if (count > 2)
+            count = 2;
     
-        return new Tuple<System.String[], System.UInt32[]>(NamePath, ONoPath);
+          if (count == 0) break;
+          pos = OCP1.DecoderArray<System.String>(OCP1.DecodeString)(p.data, pos, out NamePath);
+          if (count == 1) break;
+          pos = OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(p.data, pos, out ONoPath);
+        } while (false);
+    
+        return new Arguments<System.String[], System.UInt32[]>(count, NamePath, ONoPath);
       }
     }
     
@@ -11675,7 +12501,7 @@ namespace DeusO.AES70.Controller {
     /// Gets the default, min, and max alignment levels for
     /// OcaMedia{Source|Sink}Connectors attached to this network. Return
     /// status indicates success of the operation.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetAlignmentLevel()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetAlignmentLevel()
     {
       Parameters p;
       p = new Parameters();
@@ -11688,22 +12514,31 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Level;
         System.Single MinLevel;
         System.Single MaxLevel;
-        pos = OCP1.DecodeSingle(p.data, pos, out Level);
-        pos = OCP1.DecodeSingle(p.data, pos, out MinLevel);
-        pos = OCP1.DecodeSingle(p.data, pos, out MaxLevel);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Level, MinLevel, MaxLevel);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Level);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out MinLevel);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out MaxLevel);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Level, MinLevel, MaxLevel);
       }
     }
     
     /// Gets the default, min, and max alignment gains for
     /// OcaMediaSinkConnectors attached to this network. Return status
     /// indicates success of the operation.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetAlignmentGain()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetAlignmentGain()
     {
       Parameters p;
       p = new Parameters();
@@ -11716,79 +12551,162 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Gain;
         System.Single minGain;
         System.Single maxGain;
-        pos = OCP1.DecodeSingle(p.data, pos, out Gain);
-        pos = OCP1.DecodeSingle(p.data, pos, out minGain);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxGain);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Gain, minGain, maxGain);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Gain);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minGain);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxGain);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Gain, minGain, maxGain);
       }
     }
     
   
+    private readonly object SourceConnectorChangedLock = new object();
+    private event EventHandler<Tuple<OcaMediaSourceConnector, OcaPropertyChangeType, OcaMediaConnectorElement>> _SourceConnectorChanged;
+    
+    private void _SourceConnectorChangedHandler(object sender, Parameters p) {
+      Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
+      Console.WriteLine("{0}", BitConverter.ToString(p.data));
+    
+      lock (SourceConnectorChangedLock) {
+        if (_SourceConnectorChanged == null) return;
+        uint pos = 0;
+    
+        OcaMediaSourceConnector SourceConnector;
+        OcaPropertyChangeType ChangeType;
+        OcaMediaConnectorElement ChangedElement;
+        pos = OcaMediaSourceConnector.OCP1Decode(p.data, pos, out SourceConnector);
+        pos = OCP1.DecoderEnum8<OcaPropertyChangeType>(p.data, pos, out ChangeType);
+        pos = OCP1.DecoderEnum16<OcaMediaConnectorElement>(p.data, pos, out ChangedElement);
+    
+        _SourceConnectorChanged(this, new Tuple<OcaMediaSourceConnector, OcaPropertyChangeType, OcaMediaConnectorElement>(SourceConnector, ChangeType, ChangedElement));
+      }
+    }
+    
     /// Event indicating that a media source connector has changed. The change
     /// type indicates if the connector was added, deleted or changed.
-    /*
-    private event EventHandler<OcaMediaSourceConnectorChangedEventData> _SourceConnectorChanged;
-    public event SourceConnectorChanged
+    public event EventHandler<Tuple<OcaMediaSourceConnector, OcaPropertyChangeType, OcaMediaConnectorElement>> SourceConnectorChanged
     {
       add {
-        lock (SourceConnectorChanged) {
-          SourceConnectorChanged += value;
+        lock (SourceConnectorChangedLock) {
+          if (_SourceConnectorChanged == null) {
+            // subscribe
+            device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._SourceConnectorChangedHandler);
+          }
+          _SourceConnectorChanged += value;
         }
       }
       remove {
-        lock (SourceConnectorChanged) {
-          SourceConnectorChanged += value;
+        lock (SourceConnectorChangedLock) {
+          _SourceConnectorChanged -= value;
+          if (_SourceConnectorChanged == null) {
+            device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._SourceConnectorChangedHandler);
+          }
         }
       }
     }
   
   
-    */
+    private readonly object SinkConnectorChangedLock = new object();
+    private event EventHandler<Tuple<OcaMediaSinkConnector, OcaPropertyChangeType, OcaMediaConnectorElement>> _SinkConnectorChanged;
+    
+    private void _SinkConnectorChangedHandler(object sender, Parameters p) {
+      Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
+      Console.WriteLine("{0}", BitConverter.ToString(p.data));
+    
+      lock (SinkConnectorChangedLock) {
+        if (_SinkConnectorChanged == null) return;
+        uint pos = 0;
+    
+        OcaMediaSinkConnector SinkConnector;
+        OcaPropertyChangeType ChangeType;
+        OcaMediaConnectorElement ChangedElement;
+        pos = OcaMediaSinkConnector.OCP1Decode(p.data, pos, out SinkConnector);
+        pos = OCP1.DecoderEnum8<OcaPropertyChangeType>(p.data, pos, out ChangeType);
+        pos = OCP1.DecoderEnum16<OcaMediaConnectorElement>(p.data, pos, out ChangedElement);
+    
+        _SinkConnectorChanged(this, new Tuple<OcaMediaSinkConnector, OcaPropertyChangeType, OcaMediaConnectorElement>(SinkConnector, ChangeType, ChangedElement));
+      }
+    }
+    
     /// Event indicating that a media sink connector has changed. The change
     /// type indicates if the connector was added, deleted or changed.
-    /*
-    private event EventHandler<OcaMediaSinkConnectorChangedEventData> _SinkConnectorChanged;
-    public event SinkConnectorChanged
+    public event EventHandler<Tuple<OcaMediaSinkConnector, OcaPropertyChangeType, OcaMediaConnectorElement>> SinkConnectorChanged
     {
       add {
-        lock (SinkConnectorChanged) {
-          SinkConnectorChanged += value;
+        lock (SinkConnectorChangedLock) {
+          if (_SinkConnectorChanged == null) {
+            // subscribe
+            device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 2)), this._SinkConnectorChangedHandler);
+          }
+          _SinkConnectorChanged += value;
         }
       }
       remove {
-        lock (SinkConnectorChanged) {
-          SinkConnectorChanged += value;
+        lock (SinkConnectorChangedLock) {
+          _SinkConnectorChanged -= value;
+          if (_SinkConnectorChanged == null) {
+            device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 2)), this._SinkConnectorChangedHandler);
+          }
         }
       }
     }
   
   
-    */
+    private readonly object ConnectorStatusChangedLock = new object();
+    private event EventHandler<Tuple<OcaMediaConnectorStatus>> _ConnectorStatusChanged;
+    
+    private void _ConnectorStatusChangedHandler(object sender, Parameters p) {
+      Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
+      Console.WriteLine("{0}", BitConverter.ToString(p.data));
+    
+      lock (ConnectorStatusChangedLock) {
+        if (_ConnectorStatusChanged == null) return;
+        uint pos = 0;
+    
+        OcaMediaConnectorStatus ConnectorStatus;
+        pos = OcaMediaConnectorStatus.OCP1Decode(p.data, pos, out ConnectorStatus);
+    
+        _ConnectorStatusChanged(this, new Tuple<OcaMediaConnectorStatus>(ConnectorStatus));
+      }
+    }
+    
     /// Event indicating that the status of a source or sink connector has
     /// changed.
-    /*
-    private event EventHandler<OcaMediaConnectorStatusChangedEventData> _ConnectorStatusChanged;
-    public event ConnectorStatusChanged
+    public event EventHandler<Tuple<OcaMediaConnectorStatus>> ConnectorStatusChanged
     {
       add {
-        lock (ConnectorStatusChanged) {
-          ConnectorStatusChanged += value;
+        lock (ConnectorStatusChangedLock) {
+          if (_ConnectorStatusChanged == null) {
+            // subscribe
+            device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 3)), this._ConnectorStatusChangedHandler);
+          }
+          _ConnectorStatusChanged += value;
         }
       }
       remove {
-        lock (ConnectorStatusChanged) {
-          ConnectorStatusChanged += value;
+        lock (ConnectorStatusChangedLock) {
+          _ConnectorStatusChanged -= value;
+          if (_ConnectorStatusChanged == null) {
+            device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 3)), this._ConnectorStatusChangedHandler);
+          }
         }
       }
     }
   
   
-    */
   }
   
   
@@ -12853,47 +13771,86 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    private readonly object NotificationsDisabledLock = new object();
+    private event EventHandler _NotificationsDisabled;
+    
+    private void _NotificationsDisabledHandler(object sender, Parameters p) {
+      Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
+      Console.WriteLine("{0}", BitConverter.ToString(p.data));
+    
+      lock (NotificationsDisabledLock) {
+        if (_NotificationsDisabled == null) return;
+        _NotificationsDisabled(this, null);
+      }
+    }
+    
     /// Event that is raised when the value of the State property changes from
     /// Normal to EventsDisabled.
-    /*
-    private event EventHandler<OcaEvent> _NotificationsDisabled;
-    public event NotificationsDisabled
+    public event EventHandler NotificationsDisabled
     {
       add {
-        lock (NotificationsDisabled) {
-          NotificationsDisabled += value;
+        lock (NotificationsDisabledLock) {
+          if (_NotificationsDisabled == null) {
+            // subscribe
+            device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._NotificationsDisabledHandler);
+          }
+          _NotificationsDisabled += value;
         }
       }
       remove {
-        lock (NotificationsDisabled) {
-          NotificationsDisabled += value;
+        lock (NotificationsDisabledLock) {
+          _NotificationsDisabled -= value;
+          if (_NotificationsDisabled == null) {
+            device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._NotificationsDisabledHandler);
+          }
         }
       }
     }
   
   
-    */
+    private readonly object SynchronizeStateLock = new object();
+    private event EventHandler<Tuple<System.UInt32[]>> _SynchronizeState;
+    
+    private void _SynchronizeStateHandler(object sender, Parameters p) {
+      Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
+      Console.WriteLine("{0}", BitConverter.ToString(p.data));
+    
+      lock (SynchronizeStateLock) {
+        if (_SynchronizeState == null) return;
+        uint pos = 0;
+    
+        System.UInt32[] objectList;
+        pos = OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(p.data, pos, out objectList);
+    
+        _SynchronizeState(this, new Tuple<System.UInt32[]>(objectList));
+      }
+    }
+    
     /// Event that is raised when the value of the State property changes from
     /// EventsDisabled to Normal. Event data includes a lists of which objects
     /// changed state during the period that notifications were disabled.
-    /*
-    private event EventHandler<OcaObjectListEventData> _SynchronizeState;
-    public event SynchronizeState
+    public event EventHandler<Tuple<System.UInt32[]>> SynchronizeState
     {
       add {
-        lock (SynchronizeState) {
-          SynchronizeState += value;
+        lock (SynchronizeStateLock) {
+          if (_SynchronizeState == null) {
+            // subscribe
+            device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 2)), this._SynchronizeStateHandler);
+          }
+          _SynchronizeState += value;
         }
       }
       remove {
-        lock (SynchronizeState) {
-          SynchronizeState += value;
+        lock (SynchronizeStateLock) {
+          _SynchronizeState -= value;
+          if (_SynchronizeState == null) {
+            device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 2)), this._SynchronizeStateHandler);
+          }
         }
       }
     }
   
   
-    */
   }
   
   
@@ -14564,7 +15521,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets ramp duration. The return value indicates whether the duration
     /// was successfully retrieved.
-    public async Task<Tuple<System.Single, System.Single, System.Single>> GetDuration()
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetDuration()
     {
       Parameters p;
       p = new Parameters();
@@ -14577,15 +15534,24 @@ namespace DeusO.AES70.Controller {
       {
         p = response.parameters;
         uint pos = 0;
+        byte count = p.count;
     
         System.Single Duration;
         System.Single miinDuration;
         System.Single maxDuration;
-        pos = OCP1.DecodeSingle(p.data, pos, out Duration);
-        pos = OCP1.DecodeSingle(p.data, pos, out miinDuration);
-        pos = OCP1.DecodeSingle(p.data, pos, out maxDuration);
+        do {
+          if (count > 3)
+            count = 3;
     
-        return new Tuple<System.Single, System.Single, System.Single>(Duration, miinDuration, maxDuration);
+          if (count == 0) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out Duration);
+          if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out miinDuration);
+          if (count == 2) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out maxDuration);
+        } while (false);
+    
+        return new Arguments<System.Single, System.Single, System.Single>(count, Duration, miinDuration, maxDuration);
       }
     }
     

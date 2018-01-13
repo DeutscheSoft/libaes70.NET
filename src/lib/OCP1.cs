@@ -173,10 +173,14 @@ namespace DeusO.AES70 {
                                   out byte[] v) {
       ushort n;
       pos = DecodeUInt16(buffer, pos, out n);
-      byte[] ret = new byte[n];
-      Array.Copy(buffer, pos, ret, 0, n);
-      pos += n;
-      v = ret;
+      if (n > 0) {
+        byte[] ret = new byte[n];
+        Array.Copy(buffer, pos, ret, 0, n);
+        pos += n;
+        v = ret;
+      } else {
+        v = null;
+      }
       return pos;
     }
 
@@ -394,7 +398,7 @@ namespace DeusO.AES70 {
     }
 
     public static uint EncodedLengthBlob(byte[] v) {
-      return 2 + (uint)v.Length;
+      return 2 + (uint)((v == null) ? 0 : v.Length);
     }
 
     public static uint EncodedLengthBitstring(BitArray v) {
@@ -594,10 +598,12 @@ namespace DeusO.AES70 {
                                   byte[] v)
     {
       /* FIXME: check length */
-      ushort n = (ushort)v.Length;
+      ushort n = (ushort)((v != null) ? v.Length : 0);
       pos = EncodeUInt16(buffer, pos, n);
-      Array.Copy(v, 0, buffer, pos, n);
-      pos += n;
+      if (n > 0) {
+        Array.Copy(v, 0, buffer, pos, n);
+        pos += n;
+      }
       return pos;
     }
 

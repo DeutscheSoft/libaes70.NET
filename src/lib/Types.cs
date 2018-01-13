@@ -256,6 +256,77 @@ namespace DeusO.AES70 {
   /// Internal handle of a stream.
   using OcaStreamIndex = System.UInt16;
   
+  /// Subclass of <see cref="System.Tuple" /> used
+  /// for representing optional arguments or parameters
+  /// in AES70 messages.
+  public class Arguments<T1> : Tuple<T1> {
+    public byte Count;
+    public Arguments(byte Count, T1 item1) : base(item1) {
+      this.Count = Count;
+    }
+  }
+  
+  /// Subclass of <see cref="System.Tuple" /> used
+  /// for representing optional arguments or parameters
+  /// in AES70 messages.
+  public class Arguments<T1, T2> : Tuple<T1, T2> {
+    public byte Count;
+    public Arguments(byte Count, T1 item1, T2 item2) : base(item1, item2) {
+      this.Count = Count;
+    }
+  }
+  
+  /// Subclass of <see cref="System.Tuple" /> used
+  /// for representing optional arguments or parameters
+  /// in AES70 messages.
+  public class Arguments<T1, T2, T3> : Tuple<T1, T2, T3> {
+    public byte Count;
+    public Arguments(byte Count, T1 item1, T2 item2, T3 item3) : base(item1, item2, item3) {
+      this.Count = Count;
+    }
+  }
+  
+  /// Subclass of <see cref="System.Tuple" /> used
+  /// for representing optional arguments or parameters
+  /// in AES70 messages.
+  public class Arguments<T1, T2, T3, T4> : Tuple<T1, T2, T3, T4> {
+    public byte Count;
+    public Arguments(byte Count, T1 item1, T2 item2, T3 item3, T4 item4) : base(item1, item2, item3, item4) {
+      this.Count = Count;
+    }
+  }
+  
+  /// Subclass of <see cref="System.Tuple" /> used
+  /// for representing optional arguments or parameters
+  /// in AES70 messages.
+  public class Arguments<T1, T2, T3, T4, T5> : Tuple<T1, T2, T3, T4, T5> {
+    public byte Count;
+    public Arguments(byte Count, T1 item1, T2 item2, T3 item3, T4 item4, T5 item5) : base(item1, item2, item3, item4, item5) {
+      this.Count = Count;
+    }
+  }
+  
+  /// Subclass of <see cref="System.Tuple" /> used
+  /// for representing optional arguments or parameters
+  /// in AES70 messages.
+  public class Arguments<T1, T2, T3, T4, T5, T6> : Tuple<T1, T2, T3, T4, T5, T6> {
+    public byte Count;
+    public Arguments(byte Count, T1 item1, T2 item2, T3 item3, T4 item4, T5 item5, T6 item6) : base(item1, item2, item3, item4, item5, item6) {
+      this.Count = Count;
+    }
+  }
+  
+  /// Subclass of <see cref="System.Tuple" /> used
+  /// for representing optional arguments or parameters
+  /// in AES70 messages.
+  public class Arguments<T1, T2, T3, T4, T5, T6, T7> : Tuple<T1, T2, T3, T4, T5, T6, T7> {
+    public byte Count;
+    public Arguments(byte Count, T1 item1, T2 item2, T3 item3, T4 item4, T5 item5, T6 item6, T7 item7) : base(item1, item2, item3, item4, item5, item6, item7) {
+      this.Count = Count;
+    }
+  }
+  
+  
   
   
   /// Enum that describes all available base datatypes.
@@ -277,6 +348,7 @@ namespace DeusO.AES70 {
       OcaBlob = 14,
       OcaBlobFixedLen = 15,
   };
+  
   
   
   /// Enumeration (16-bit) for of software &amp; firmware components in the
@@ -1269,54 +1341,6 @@ namespace DeusO.AES70 {
     }
   }
   
-  public class OcaMediaConnectorStatusChangedEventData : OCP1.DataType {
-    public OcaEvent Event;
-  
-    /// The status that has changed.
-    public OcaMediaConnectorStatus ConnectorStatus;
-  
-  
-    public OcaMediaConnectorStatusChangedEventData() {
-    }
-  
-    public OcaMediaConnectorStatusChangedEventData(OcaEvent Event, OcaMediaConnectorStatus ConnectorStatus) {
-      this.Event = Event;
-      this.ConnectorStatus = ConnectorStatus;
-    }
-  
-    public static uint OCP1Decode(System.Byte[] buffer, uint pos,
-                                  out OcaMediaConnectorStatusChangedEventData v) {
-      OcaEvent Event;
-      OcaMediaConnectorStatus ConnectorStatus;
-      pos = OcaEvent.OCP1Decode(buffer, pos, out Event);
-      pos = OcaMediaConnectorStatus.OCP1Decode(buffer, pos, out ConnectorStatus);
-      v = new OcaMediaConnectorStatusChangedEventData(Event, ConnectorStatus);
-      return pos;
-    }
-  
-    public override uint OCP1EncodedLength() {
-      return 13;
-    }
-  
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
-      pos = Event.OCP1Encode(buffer, pos);
-      pos = ConnectorStatus.OCP1Encode(buffer, pos);
-      return pos;
-    }
-  
-    public override bool Equals(Object o) {
-      if (o == null || GetType() != o.GetType())
-        return false;
-  
-      OcaMediaConnectorStatusChangedEventData tmp = (OcaMediaConnectorStatusChangedEventData)o;
-  
-      return Event.Equals(tmp.Event) && ConnectorStatus.Equals(tmp.ConnectorStatus);
-    }
-  
-    public override int GetHashCode() {
-      return Event.GetHashCode() ^ ConnectorStatus.GetHashCode();
-    }
-  }
   
   /// Enum that describes whether a port is for input or output.
   public enum OcaPortMode : byte {
@@ -1631,76 +1655,6 @@ namespace DeusO.AES70 {
     }
   }
   
-  public class OcaMediaSourceConnectorChangedEventData : OCP1.DataType {
-    public OcaEvent Event;
-  
-    /// The media source connector for which the changed event holds (i.e.
-    /// that is added, deleted or changed).
-    public OcaMediaSourceConnector SourceConnector;
-  
-    /// Indicates what type of change occurred. Only ItemAdded, ItemChanged
-    /// and ItemDeleted can be used in this event data.
-    public OcaPropertyChangeType ChangeType;
-  
-    /// Indicates which element(s) of the connector changed. If the connector
-    /// is added or deleted, all bits in this bitset shall be set.
-    public OcaMediaConnectorElement ChangedElement;
-  
-  
-    public OcaMediaSourceConnectorChangedEventData() {
-    }
-  
-    public OcaMediaSourceConnectorChangedEventData(OcaEvent Event, OcaMediaSourceConnector SourceConnector, OcaPropertyChangeType ChangeType, OcaMediaConnectorElement ChangedElement) {
-      this.Event = Event;
-      this.SourceConnector = SourceConnector;
-      this.ChangeType = ChangeType;
-      this.ChangedElement = ChangedElement;
-    }
-  
-    public static uint OCP1Decode(System.Byte[] buffer, uint pos,
-                                  out OcaMediaSourceConnectorChangedEventData v) {
-      OcaEvent Event;
-      OcaMediaSourceConnector SourceConnector;
-      OcaPropertyChangeType ChangeType;
-      OcaMediaConnectorElement ChangedElement;
-      pos = OcaEvent.OCP1Decode(buffer, pos, out Event);
-      pos = OcaMediaSourceConnector.OCP1Decode(buffer, pos, out SourceConnector);
-      pos = OCP1.DecoderEnum8<OcaPropertyChangeType>(buffer, pos, out ChangeType);
-      pos = OCP1.DecoderEnum16<OcaMediaConnectorElement>(buffer, pos, out ChangedElement);
-      v = new OcaMediaSourceConnectorChangedEventData(Event, SourceConnector, ChangeType, ChangedElement);
-      return pos;
-    }
-  
-    public override uint OCP1EncodedLength() {
-      uint bytes = 0;
-      bytes += 8;
-      bytes += SourceConnector.OCP1EncodedLength();
-      bytes += 1;
-      bytes += 2;
-      return bytes;
-    }
-  
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
-      pos = Event.OCP1Encode(buffer, pos);
-      pos = SourceConnector.OCP1Encode(buffer, pos);
-      pos = OCP1.EncoderEnum8<OcaPropertyChangeType>(buffer, pos, ChangeType);
-      pos = OCP1.EncoderEnum16<OcaMediaConnectorElement>(buffer, pos, ChangedElement);
-      return pos;
-    }
-  
-    public override bool Equals(Object o) {
-      if (o == null || GetType() != o.GetType())
-        return false;
-  
-      OcaMediaSourceConnectorChangedEventData tmp = (OcaMediaSourceConnectorChangedEventData)o;
-  
-      return Event.Equals(tmp.Event) && SourceConnector.Equals(tmp.SourceConnector) && ChangeType.Equals(tmp.ChangeType) && ChangedElement.Equals(tmp.ChangedElement);
-    }
-  
-    public override int GetHashCode() {
-      return Event.GetHashCode() ^ SourceConnector.GetHashCode() ^ ChangeType.GetHashCode() ^ ChangedElement.GetHashCode();
-    }
-  }
   
   /// Media sink (i.e. input) connector. Connects to an inbound stream.
   /// Collected by OcaMediaTransportNetwork.
@@ -1822,241 +1776,13 @@ namespace DeusO.AES70 {
     }
   }
   
-  public class OcaMediaSinkConnectorChangedEventData : OCP1.DataType {
-    public OcaEvent Event;
-  
-    /// The media source connector for which the changed event holds (i.e.
-    /// that is added, deleted or changed).
-    public OcaMediaSinkConnector SinkConnector;
-  
-    /// Indicates what type of change occurred. Only ItemAdded, ItemChanged
-    /// and ItemDeleted can be used in this event data.
-    public OcaPropertyChangeType ChangeType;
-  
-    /// Indicates which element(s) of the connector changed. If the connector
-    /// is added or deleted, all bits in this bitset shall be set.
-    public OcaMediaConnectorElement ChangedElement;
-  
-  
-    public OcaMediaSinkConnectorChangedEventData() {
-    }
-  
-    public OcaMediaSinkConnectorChangedEventData(OcaEvent Event, OcaMediaSinkConnector SinkConnector, OcaPropertyChangeType ChangeType, OcaMediaConnectorElement ChangedElement) {
-      this.Event = Event;
-      this.SinkConnector = SinkConnector;
-      this.ChangeType = ChangeType;
-      this.ChangedElement = ChangedElement;
-    }
-  
-    public static uint OCP1Decode(System.Byte[] buffer, uint pos,
-                                  out OcaMediaSinkConnectorChangedEventData v) {
-      OcaEvent Event;
-      OcaMediaSinkConnector SinkConnector;
-      OcaPropertyChangeType ChangeType;
-      OcaMediaConnectorElement ChangedElement;
-      pos = OcaEvent.OCP1Decode(buffer, pos, out Event);
-      pos = OcaMediaSinkConnector.OCP1Decode(buffer, pos, out SinkConnector);
-      pos = OCP1.DecoderEnum8<OcaPropertyChangeType>(buffer, pos, out ChangeType);
-      pos = OCP1.DecoderEnum16<OcaMediaConnectorElement>(buffer, pos, out ChangedElement);
-      v = new OcaMediaSinkConnectorChangedEventData(Event, SinkConnector, ChangeType, ChangedElement);
-      return pos;
-    }
-  
-    public override uint OCP1EncodedLength() {
-      uint bytes = 0;
-      bytes += 8;
-      bytes += SinkConnector.OCP1EncodedLength();
-      bytes += 1;
-      bytes += 2;
-      return bytes;
-    }
-  
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
-      pos = Event.OCP1Encode(buffer, pos);
-      pos = SinkConnector.OCP1Encode(buffer, pos);
-      pos = OCP1.EncoderEnum8<OcaPropertyChangeType>(buffer, pos, ChangeType);
-      pos = OCP1.EncoderEnum16<OcaMediaConnectorElement>(buffer, pos, ChangedElement);
-      return pos;
-    }
-  
-    public override bool Equals(Object o) {
-      if (o == null || GetType() != o.GetType())
-        return false;
-  
-      OcaMediaSinkConnectorChangedEventData tmp = (OcaMediaSinkConnectorChangedEventData)o;
-  
-      return Event.Equals(tmp.Event) && SinkConnector.Equals(tmp.SinkConnector) && ChangeType.Equals(tmp.ChangeType) && ChangedElement.Equals(tmp.ChangedElement);
-    }
-  
-    public override int GetHashCode() {
-      return Event.GetHashCode() ^ SinkConnector.GetHashCode() ^ ChangeType.GetHashCode() ^ ChangedElement.GetHashCode();
-    }
-  }
   
   /// Event data for events returning object lists, for example the
   /// SynchronizeState event defined in OcaSubscriptionManager.
-  public class OcaObjectListEventData : OCP1.DataType {
-    public OcaEvent Event;
-  
-    /// List of object numbers.
-    public System.UInt32[] objectList;
-  
-  
-    public OcaObjectListEventData() {
-    }
-  
-    public OcaObjectListEventData(OcaEvent Event, System.UInt32[] objectList) {
-      this.Event = Event;
-      this.objectList = objectList;
-    }
-  
-    public static uint OCP1Decode(System.Byte[] buffer, uint pos,
-                                  out OcaObjectListEventData v) {
-      OcaEvent Event;
-      System.UInt32[] objectList;
-      pos = OcaEvent.OCP1Decode(buffer, pos, out Event);
-      pos = OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(buffer, pos, out objectList);
-      v = new OcaObjectListEventData(Event, objectList);
-      return pos;
-    }
-  
-    public override uint OCP1EncodedLength() {
-      uint bytes = 0;
-      bytes += 8;
-      bytes += 2 + (uint)objectList.Length * 4;
-      return bytes;
-    }
-  
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
-      pos = Event.OCP1Encode(buffer, pos);
-      pos = OCP1.EncoderArray<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, objectList);
-      return pos;
-    }
-  
-    public override bool Equals(Object o) {
-      if (o == null || GetType() != o.GetType())
-        return false;
-  
-      OcaObjectListEventData tmp = (OcaObjectListEventData)o;
-  
-      return Event.Equals(tmp.Event) && objectList.Equals(tmp.objectList);
-    }
-  
-    public override int GetHashCode() {
-      return Event.GetHashCode() ^ objectList.GetHashCode();
-    }
-  }
   
   /// Event data for event OcaNumericObserver.Observation
-  public class OcaObservationEventData : OCP1.DataType {
-  
-    /// The event that was raised. This field is not normally part of event
-    /// data datatypes and was erroneously included this one; it is now
-    /// retained for forward compatibility.
-    public OcaEvent Event;
-  
-    /// The observed value that the event is reporting.
-    public System.Double Reading;
-  
-  
-    public OcaObservationEventData() {
-    }
-  
-    public OcaObservationEventData(OcaEvent Event, System.Double Reading) {
-      this.Event = Event;
-      this.Reading = Reading;
-    }
-  
-    public static uint OCP1Decode(System.Byte[] buffer, uint pos,
-                                  out OcaObservationEventData v) {
-      OcaEvent Event;
-      System.Double Reading;
-      pos = OcaEvent.OCP1Decode(buffer, pos, out Event);
-      pos = OCP1.DecodeDouble(buffer, pos, out Reading);
-      v = new OcaObservationEventData(Event, Reading);
-      return pos;
-    }
-  
-    public override uint OCP1EncodedLength() {
-      return 16;
-    }
-  
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
-      pos = Event.OCP1Encode(buffer, pos);
-      pos = OCP1.EncodeDouble(buffer, pos, Reading);
-      return pos;
-    }
-  
-    public override bool Equals(Object o) {
-      if (o == null || GetType() != o.GetType())
-        return false;
-  
-      OcaObservationEventData tmp = (OcaObservationEventData)o;
-  
-      return Event.Equals(tmp.Event) && Reading.Equals(tmp.Reading);
-    }
-  
-    public override int GetHashCode() {
-      return Event.GetHashCode() ^ Reading.GetHashCode();
-    }
-  }
   
   /// Event data for event OcaNumericObserver.Observation
-  public class OcaObservationListEventData : OCP1.DataType {
-  
-    /// The event that was raised. This field is not normally part of event
-    /// data datatypes and was erroneously included this one; it is now
-    /// retained for forward compatibility.
-    public OcaEvent Event;
-  
-    /// The list of observed values that the event is reporting.
-    public System.Double[] Reading;
-  
-  
-    public OcaObservationListEventData() {
-    }
-  
-    public OcaObservationListEventData(OcaEvent Event, System.Double[] Reading) {
-      this.Event = Event;
-      this.Reading = Reading;
-    }
-  
-    public static uint OCP1Decode(System.Byte[] buffer, uint pos,
-                                  out OcaObservationListEventData v) {
-      OcaEvent Event;
-      System.Double[] Reading;
-      pos = OcaEvent.OCP1Decode(buffer, pos, out Event);
-      pos = OCP1.DecoderArray<System.Double>(OCP1.DecodeDouble)(buffer, pos, out Reading);
-      v = new OcaObservationListEventData(Event, Reading);
-      return pos;
-    }
-  
-    public override uint OCP1EncodedLength() {
-      uint bytes = 0;
-      bytes += 8;
-      bytes += 2 + (uint)Reading.Length * 8;
-      return bytes;
-    }
-  
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
-      pos = Event.OCP1Encode(buffer, pos);
-      pos = OCP1.EncoderArray<System.Double>(OCP1.EncodeDouble)(buffer, pos, Reading);
-      return pos;
-    }
-  
-    public override bool Equals(Object o) {
-      if (o == null || GetType() != o.GetType())
-        return false;
-  
-      OcaObservationListEventData tmp = (OcaObservationListEventData)o;
-  
-      return Event.Equals(tmp.Event) && Reading.Equals(tmp.Reading);
-    }
-  
-    public override int GetHashCode() {
-      return Event.GetHashCode() ^ Reading.GetHashCode();
-    }
-  }
   
   /// Enum describing status change types, as used in OcaGrouper's
   /// StatusChange event.
@@ -2072,69 +1798,6 @@ namespace DeusO.AES70 {
   
   /// Class that defines the event data parameter for the StatusChange event
   /// defined in OcaGrouper.
-  public class OcaGrouperStatusChangeEventData : OCP1.DataType {
-    public OcaEvent Event;
-  
-    /// Index of relevant group, or zero if event is non-group-specific.
-    public System.UInt16 groupIndex;
-  
-    /// Index of citizen within given grouper, or zero if event is
-    /// non-citizen-specific.
-    public System.UInt16 citizenIndex;
-  
-    /// Type of change.
-    public OcaGrouperStatusChangeType changeType;
-  
-  
-    public OcaGrouperStatusChangeEventData() {
-    }
-  
-    public OcaGrouperStatusChangeEventData(OcaEvent Event, System.UInt16 groupIndex, System.UInt16 citizenIndex, OcaGrouperStatusChangeType changeType) {
-      this.Event = Event;
-      this.groupIndex = groupIndex;
-      this.citizenIndex = citizenIndex;
-      this.changeType = changeType;
-    }
-  
-    public static uint OCP1Decode(System.Byte[] buffer, uint pos,
-                                  out OcaGrouperStatusChangeEventData v) {
-      OcaEvent Event;
-      System.UInt16 groupIndex;
-      System.UInt16 citizenIndex;
-      OcaGrouperStatusChangeType changeType;
-      pos = OcaEvent.OCP1Decode(buffer, pos, out Event);
-      pos = OCP1.DecodeUInt16(buffer, pos, out groupIndex);
-      pos = OCP1.DecodeUInt16(buffer, pos, out citizenIndex);
-      pos = OCP1.DecoderEnum8<OcaGrouperStatusChangeType>(buffer, pos, out changeType);
-      v = new OcaGrouperStatusChangeEventData(Event, groupIndex, citizenIndex, changeType);
-      return pos;
-    }
-  
-    public override uint OCP1EncodedLength() {
-      return 13;
-    }
-  
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
-      pos = Event.OCP1Encode(buffer, pos);
-      pos = OCP1.EncodeUInt16(buffer, pos, groupIndex);
-      pos = OCP1.EncodeUInt16(buffer, pos, citizenIndex);
-      pos = OCP1.EncoderEnum8<OcaGrouperStatusChangeType>(buffer, pos, changeType);
-      return pos;
-    }
-  
-    public override bool Equals(Object o) {
-      if (o == null || GetType() != o.GetType())
-        return false;
-  
-      OcaGrouperStatusChangeEventData tmp = (OcaGrouperStatusChangeEventData)o;
-  
-      return Event.Equals(tmp.Event) && groupIndex.Equals(tmp.groupIndex) && citizenIndex.Equals(tmp.citizenIndex) && changeType.Equals(tmp.changeType);
-    }
-  
-    public override int GetHashCode() {
-      return Event.GetHashCode() ^ groupIndex.GetHashCode() ^ citizenIndex.GetHashCode() ^ changeType.GetHashCode();
-    }
-  }
   
   /// Enum for subscriptions that specifies whether its notification
   /// messages are to be delivered by reliable means (e.g. TCP) or fast
