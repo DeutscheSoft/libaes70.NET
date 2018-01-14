@@ -21,6 +21,10 @@ namespace DeusO.AES70.Controller {
       this.device = device;
       this.ObjectNumber = ObjectNumber;
     }
+  
+    public virtual string GetOcaPropertyName(OcaPropertyID id) {
+      return null;
+    }
   }
   
   public delegate ObjectBase FactoryFunc(ushort[] ClassID, Device device, uint ObjectNumber);
@@ -45,7 +49,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaRoot(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the class identification, a structure that contains the ClassID
     /// and ClassVersion. The return value indicates whether the property was
@@ -201,7 +204,23 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 1) return null;
+      if (id.DefLevel < 1) return base.GetOcaPropertyName(id);
   
+      if (id.PropertyIndex == 1)
+        return "ClassID";
+      if (id.PropertyIndex == 2)
+        return "ClassVersion";
+      if (id.PropertyIndex == 3)
+        return "ObjectNumber";
+      if (id.PropertyIndex == 4)
+        return "Lockable";
+      if (id.PropertyIndex == 5)
+        return "Role";
+  
+      return null;
+    }
   }
   
   
@@ -223,7 +242,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaWorker(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value of the Enabled property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -529,6 +547,23 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 2) return null;
+      if (id.DefLevel < 2) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Enabled";
+      if (id.PropertyIndex == 2)
+        return "Ports";
+      if (id.PropertyIndex == 3)
+        return "Label";
+      if (id.PropertyIndex == 4)
+        return "Owner";
+      if (id.PropertyIndex == 5)
+        return "Latency";
+  
+      return null;
+    }
   }
   
   
@@ -546,7 +581,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
   
   }
@@ -568,7 +602,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaMute(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the current mute state. The return value indicates whether the
     /// state was successfully retrieved.
@@ -613,6 +646,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "State";
+  
+      return null;
+    }
   }
   
   
@@ -632,7 +674,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaPolarity(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the current inverter state. The return value indicates whether
     /// the state was successfully retrieved.
@@ -677,6 +718,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "State";
+  
+      return null;
+    }
   }
   
   
@@ -696,7 +746,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaSwitch(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value of the Position property and, optionally, its
     /// implementation min and max. The return value indicates whether the
@@ -955,6 +1004,19 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Position";
+      if (id.PropertyIndex == 2)
+        return "PositionNames";
+      if (id.PropertyIndex == 3)
+        return "PositionEnable";
+  
+      return null;
+    }
   }
   
   
@@ -974,7 +1036,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaGain(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value and limits of the Gain property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -1038,6 +1099,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Gain";
+  
+      return null;
+    }
   }
   
   
@@ -1057,7 +1127,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaPanBalance(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value and limits of the Position property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -1182,6 +1251,17 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Position";
+      if (id.PropertyIndex == 2)
+        return "MidpointGain";
+  
+      return null;
+    }
   }
   
   
@@ -1201,7 +1281,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaDelay(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value of the DelayTime property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -1265,6 +1344,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "DelayTime";
+  
+      return null;
+    }
   }
   
   
@@ -1286,7 +1374,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaDelayExtended(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value of the DelayValue property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -1378,6 +1465,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "DelayValue";
+  
+      return null;
+    }
   }
   
   
@@ -1397,7 +1493,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaFrequencyActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value of the Frequency property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -1461,6 +1556,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Frequency";
+  
+      return null;
+    }
   }
   
   
@@ -1482,7 +1586,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaFilterClassical(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value of the Frequency property. The return value indicates
     /// if the property was successfully retrieved.
@@ -1752,6 +1855,23 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Frequency";
+      if (id.PropertyIndex == 2)
+        return "Passband";
+      if (id.PropertyIndex == 3)
+        return "Shape";
+      if (id.PropertyIndex == 4)
+        return "Order";
+      if (id.PropertyIndex == 5)
+        return "Parameter";
+  
+      return null;
+    }
   }
   
   
@@ -1771,7 +1891,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaFilterParametric(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the equalizer frequency setpoint. The return value indicates
     /// whether the data was successfully retrieved.
@@ -2060,6 +2179,23 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Frequency";
+      if (id.PropertyIndex == 2)
+        return "Shape";
+      if (id.PropertyIndex == 3)
+        return "WidthParameter";
+      if (id.PropertyIndex == 4)
+        return "InBandGain";
+      if (id.PropertyIndex == 5)
+        return "ShapeParameter";
+  
+      return null;
+    }
   }
   
   
@@ -2080,7 +2216,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaFilterPolynomial(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Returns the polynomial coefficients used.
     public async Task<Arguments<System.Single[], System.Single[]>> GetCoefficients()
@@ -2217,6 +2352,21 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "A";
+      if (id.PropertyIndex == 2)
+        return "B";
+      if (id.PropertyIndex == 3)
+        return "SampleRate";
+      if (id.PropertyIndex == 4)
+        return "MaxOrder";
+  
+      return null;
+    }
   }
   
   
@@ -2236,7 +2386,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaFilterFIR(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the length of the FIR filter. The return value indicates whether
     /// the value was successfully retrieved.
@@ -2378,6 +2527,19 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Length";
+      if (id.PropertyIndex == 2)
+        return "Coefficients";
+      if (id.PropertyIndex == 3)
+        return "SampleRate";
+  
+      return null;
+    }
   }
   
   
@@ -2398,7 +2560,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaFilterArbitraryCurve(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Returns the complex transfer function.
     public async Task<OcaTransferFunction> GetTransferFunction()
@@ -2538,6 +2699,21 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "TransferFunction";
+      if (id.PropertyIndex == 2)
+        return "SampleRate";
+      if (id.PropertyIndex == 3)
+        return "TFMinLength";
+      if (id.PropertyIndex == 4)
+        return "TFMaxLength";
+  
+      return null;
+    }
   }
   
   
@@ -2562,7 +2738,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaDynamics(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value of the Triggered property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -3276,6 +3451,41 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Triggered";
+      if (id.PropertyIndex == 2)
+        return "DynamicGain";
+      if (id.PropertyIndex == 3)
+        return "Function";
+      if (id.PropertyIndex == 4)
+        return "Ratio";
+      if (id.PropertyIndex == 5)
+        return "Threshold";
+      if (id.PropertyIndex == 6)
+        return "ThresholdPresentationUnits";
+      if (id.PropertyIndex == 7)
+        return "DetectorLaw";
+      if (id.PropertyIndex == 8)
+        return "AttackTime";
+      if (id.PropertyIndex == 9)
+        return "ReleaseTime";
+      if (id.PropertyIndex == 10)
+        return "HoldTime";
+      if (id.PropertyIndex == 11)
+        return "DynamicGainCeiling";
+      if (id.PropertyIndex == 12)
+        return "DynamicGainFloor";
+      if (id.PropertyIndex == 13)
+        return "KneeParameter";
+      if (id.PropertyIndex == 14)
+        return "Slope";
+  
+      return null;
+    }
   }
   
   
@@ -3295,7 +3505,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaDynamicsDetector(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value of the Law property. Return status indicates whether
     /// the value was successfully retrieved.
@@ -3531,6 +3740,21 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Law";
+      if (id.PropertyIndex == 2)
+        return "AttackTime";
+      if (id.PropertyIndex == 3)
+        return "ReleaseTime";
+      if (id.PropertyIndex == 4)
+        return "HoldTime";
+  
+      return null;
+    }
   }
   
   
@@ -3589,7 +3813,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaDynamicsCurve(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the number of curve segments. The return value indicates whether
     /// the value was successfully retrieved.
@@ -3960,6 +4183,25 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "nSegments";
+      if (id.PropertyIndex == 2)
+        return "Threshold";
+      if (id.PropertyIndex == 3)
+        return "Slope";
+      if (id.PropertyIndex == 4)
+        return "KneeParameter";
+      if (id.PropertyIndex == 5)
+        return "DynamicGainFloor";
+      if (id.PropertyIndex == 6)
+        return "DynamicGainCeiling";
+  
+      return null;
+    }
   }
   
   
@@ -3979,7 +4221,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaSignalGenerator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value of the Frequency1 property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -4397,6 +4638,29 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Frequency1";
+      if (id.PropertyIndex == 2)
+        return "Frequency2";
+      if (id.PropertyIndex == 3)
+        return "Level";
+      if (id.PropertyIndex == 4)
+        return "Waveform";
+      if (id.PropertyIndex == 5)
+        return "SweepType";
+      if (id.PropertyIndex == 6)
+        return "SweepTime";
+      if (id.PropertyIndex == 7)
+        return "SweepRepeat";
+      if (id.PropertyIndex == 8)
+        return "Generating";
+  
+      return null;
+    }
   }
   
   
@@ -4420,7 +4684,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaSignalInput(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
   
   }
@@ -4448,7 +4711,6 @@ namespace DeusO.AES70.Controller {
     public OcaSignalOutput(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
   
-  
   }
   
   
@@ -4468,7 +4730,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaTemperatureActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value of the Temperature property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -4532,6 +4793,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Temperature";
+  
+      return null;
+    }
   }
   
   
@@ -4555,7 +4825,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaIdentificationActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the current identification indicator activity state. The return
     /// value indicates whether the state was successfully retrieved.
@@ -4600,6 +4869,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "active";
+  
+      return null;
+    }
   }
   
   
@@ -4616,7 +4894,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaSummingPoint(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
   
   }
@@ -4640,7 +4917,6 @@ namespace DeusO.AES70.Controller {
     public OcaBasicActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
   
-  
   }
   
   
@@ -4660,7 +4936,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaBooleanActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the Setting property. The return value indicates whether the data
     /// was successfully retrieved.
@@ -4705,6 +4980,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Setting";
+  
+      return null;
+    }
   }
   
   
@@ -4724,7 +5008,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaInt8Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -4788,6 +5071,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Setting";
+  
+      return null;
+    }
   }
   
   
@@ -4807,7 +5099,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaInt16Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -4871,6 +5162,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Setting";
+  
+      return null;
+    }
   }
   
   
@@ -4890,7 +5190,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaInt32Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -4954,6 +5253,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Setting";
+  
+      return null;
+    }
   }
   
   
@@ -4973,7 +5281,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaInt64Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -5037,6 +5344,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Setting";
+  
+      return null;
+    }
   }
   
   
@@ -5056,7 +5372,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaUint8Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -5120,6 +5435,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Setting";
+  
+      return null;
+    }
   }
   
   
@@ -5139,7 +5463,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaUint16Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -5203,6 +5526,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Setting";
+  
+      return null;
+    }
   }
   
   
@@ -5221,7 +5553,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaUint32Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -5285,6 +5616,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Setting";
+  
+      return null;
+    }
   }
   
   
@@ -5304,7 +5644,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaUint64Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value and limits of the Gain property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -5368,6 +5707,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Setting";
+  
+      return null;
+    }
   }
   
   
@@ -5387,7 +5735,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaFloat32Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -5451,6 +5798,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Setting";
+  
+      return null;
+    }
   }
   
   
@@ -5470,7 +5826,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaFloat64Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -5534,6 +5889,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Setting";
+  
+      return null;
+    }
   }
   
   
@@ -5553,7 +5917,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaStringActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value and max length of the Value property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -5614,6 +5977,17 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Setting";
+      if (id.PropertyIndex == 2)
+        return "MaxLen";
+  
+      return null;
+    }
   }
   
   
@@ -5633,7 +6007,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaBitstringActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the number of bits in the string. The return value indicates
     /// whether the property was successfully gathered.
@@ -5750,6 +6123,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Bitstring";
+  
+      return null;
+    }
   }
   
   
@@ -5771,7 +6153,6 @@ namespace DeusO.AES70.Controller {
   
     public OcaSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
-  
     /// Gets the current reading state of the sensor. The return value
     /// indicates whether the state was successfully retrived.
     public async Task<OcaSensorReadingState> GetReadingState()
@@ -5790,6 +6171,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "ReadingState";
+  
+      return null;
+    }
   }
   
   
@@ -5809,7 +6199,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaLevelSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -5848,6 +6237,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Reading";
+  
+      return null;
+    }
   }
   
   
@@ -5869,7 +6267,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaAudioLevelSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value of the Law property. The return value indicates whether
     /// the property was successfully retrieved.
@@ -5915,6 +6312,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Law";
+  
+      return null;
+    }
   }
   
   
@@ -5935,7 +6341,6 @@ namespace DeusO.AES70.Controller {
   
     public OcaTimeIntervalSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
-  
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
@@ -5973,6 +6378,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Reading";
+  
+      return null;
+    }
   }
   
   
@@ -5993,7 +6407,6 @@ namespace DeusO.AES70.Controller {
   
     public OcaFrequencySensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
-  
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
@@ -6031,6 +6444,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Reading";
+  
+      return null;
+    }
   }
   
   
@@ -6051,7 +6473,6 @@ namespace DeusO.AES70.Controller {
   
     public OcaTemperatureSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
-  
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
@@ -6089,6 +6510,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Reading";
+  
+      return null;
+    }
   }
   
   
@@ -6111,7 +6541,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaIdentificationSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
   
     private readonly object IdentifyLock = new object();
@@ -6150,7 +6579,6 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-  
   }
   
   
@@ -6171,7 +6599,6 @@ namespace DeusO.AES70.Controller {
   
     public OcaVoltageSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
-  
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
@@ -6209,6 +6636,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Reading";
+  
+      return null;
+    }
   }
   
   
@@ -6229,7 +6665,6 @@ namespace DeusO.AES70.Controller {
   
     public OcaCurrentSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
-  
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
@@ -6267,6 +6702,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Reading";
+  
+      return null;
+    }
   }
   
   
@@ -6286,7 +6730,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaImpedanceSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -6325,6 +6768,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Reading";
+  
+      return null;
+    }
   }
   
   
@@ -6344,7 +6796,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaBasicSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
   
   }
@@ -6367,7 +6818,6 @@ namespace DeusO.AES70.Controller {
   
     public OcaBooleanSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
-  
     /// Gets the Reading property. The return value indicates whether the data
     /// was successfully retrieved.
     public async Task<System.Boolean> GetReading()
@@ -6386,6 +6836,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Reading";
+  
+      return null;
+    }
   }
   
   
@@ -6405,7 +6864,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaInt8Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -6444,6 +6902,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Reading";
+  
+      return null;
+    }
   }
   
   
@@ -6463,7 +6930,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaInt16Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -6502,6 +6968,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Reading";
+  
+      return null;
+    }
   }
   
   
@@ -6521,7 +6996,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaInt32Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -6560,6 +7034,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Reading";
+  
+      return null;
+    }
   }
   
   
@@ -6579,7 +7062,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaInt64Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -6618,6 +7100,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Reading";
+  
+      return null;
+    }
   }
   
   
@@ -6637,7 +7128,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaUint8Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -6676,6 +7166,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Reading";
+  
+      return null;
+    }
   }
   
   
@@ -6695,7 +7194,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaUint16Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -6734,6 +7232,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Reading";
+  
+      return null;
+    }
   }
   
   
@@ -6753,7 +7260,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaUint32Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -6792,6 +7298,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Reading";
+  
+      return null;
+    }
   }
   
   
@@ -6811,7 +7326,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaUint64Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -6850,6 +7364,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Reading";
+  
+      return null;
+    }
   }
   
   
@@ -6869,7 +7392,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaFloat32Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -6908,6 +7430,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Reading";
+  
+      return null;
+    }
   }
   
   
@@ -6927,7 +7458,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaFloat64Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -6966,6 +7496,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Reading";
+  
+      return null;
+    }
   }
   
   
@@ -6985,7 +7524,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaStringSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the entire string. Return status indicates success or failure of
     /// the retrieval.
@@ -7047,6 +7585,17 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "String";
+      if (id.PropertyIndex == 2)
+        return "MaxLen";
+  
+      return null;
+    }
   }
   
   
@@ -7066,7 +7615,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaBitstringSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the number of bits of the bitmask data. Returned status indicates
     /// success or failure of the retrieval.
@@ -7131,6 +7679,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 5) return null;
+      if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "BitString";
+  
+      return null;
+    }
   }
   
   
@@ -7158,7 +7715,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaBlock(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// This method is called 'GetType' in the OCA specification
     /// but was renamed here to not collide with the GetType() method
@@ -7609,6 +8165,25 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Type";
+      if (id.PropertyIndex == 2)
+        return "Members";
+      if (id.PropertyIndex == 3)
+        return "SignalPaths";
+      if (id.PropertyIndex == 4)
+        return "MostRecentParamSetIdentifier";
+      if (id.PropertyIndex == 5)
+        return "GlobalType";
+      if (id.PropertyIndex == 6)
+        return "ONoMap";
+  
+      return null;
+    }
   }
   
   
@@ -7649,7 +8224,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaBlockFactory(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Defines a proto-port in the factory. If proto-port already exists, it
     /// is replaced with the one from this call. The return value indicates
@@ -7905,6 +8479,21 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "ProtoPorts";
+      if (id.PropertyIndex == 2)
+        return "ProtoMembers";
+      if (id.PropertyIndex == 3)
+        return "ProtoSignalPaths";
+      if (id.PropertyIndex == 4)
+        return "GlobalType";
+  
+      return null;
+    }
   }
   
   
@@ -7965,7 +8554,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaMatrix(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets coordinates of the currently active area (cell, row, column, or
     /// whole matrix). The returned status indicates whether the operation was
@@ -8370,6 +8958,29 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "X";
+      if (id.PropertyIndex == 2)
+        return "Y";
+      if (id.PropertyIndex == 3)
+        return "xSize";
+      if (id.PropertyIndex == 4)
+        return "ySize";
+      if (id.PropertyIndex == 5)
+        return "Members";
+      if (id.PropertyIndex == 6)
+        return "Proxy";
+      if (id.PropertyIndex == 7)
+        return "PortsPerRow";
+      if (id.PropertyIndex == 8)
+        return "PortsPerColumn";
+  
+      return null;
+    }
   }
   
   
@@ -8389,7 +9000,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaAgent(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value of the Label property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -8484,6 +9094,17 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 2) return null;
+      if (id.DefLevel < 2) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Label";
+      if (id.PropertyIndex == 2)
+        return "Owner";
+  
+      return null;
+    }
   }
   
   
@@ -8584,7 +9205,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaGrouper(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Adds a group to the grouper and returns its object number. (The
     /// group's network address will be the same as the grouper's). The return
@@ -8999,7 +9619,23 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
   
+      if (id.PropertyIndex == 1)
+        return "ActuatorOrSensor";
+      if (id.PropertyIndex == 2)
+        return "Groups";
+      if (id.PropertyIndex == 3)
+        return "Citizens";
+      if (id.PropertyIndex == 4)
+        return "Enrollments";
+      if (id.PropertyIndex == 5)
+        return "Mode";
+  
+      return null;
+    }
   }
   
   
@@ -9050,7 +9686,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaNumericObserver(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value of the observed property that was reported by the most
     /// recently emitted Observation event. If the numeric observer has never
@@ -9387,7 +10022,27 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
   
+      if (id.PropertyIndex == 1)
+        return "State";
+      if (id.PropertyIndex == 2)
+        return "ObservedProperty";
+      if (id.PropertyIndex == 3)
+        return "Threshold";
+      if (id.PropertyIndex == 4)
+        return "Operator";
+      if (id.PropertyIndex == 5)
+        return "TwoWay";
+      if (id.PropertyIndex == 6)
+        return "Hysteresis";
+      if (id.PropertyIndex == 7)
+        return "Period";
+  
+      return null;
+    }
   }
   
   
@@ -9424,7 +10079,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaLibrary(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Adds a volume to the library and returns its volume ID. The return
     /// value indicates whether the volume was successfully added.
@@ -9601,6 +10255,19 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "DataType";
+      if (id.PropertyIndex == 2)
+        return "Access";
+      if (id.PropertyIndex == 3)
+        return "Volumes";
+  
+      return null;
+    }
   }
   
   
@@ -9620,7 +10287,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaPowerSupply(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// This method is called 'GetType' in the OCA specification
     /// but was renamed here to not collide with the GetType() method
@@ -9768,6 +10434,27 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Type";
+      if (id.PropertyIndex == 2)
+        return "ModelInfo";
+      if (id.PropertyIndex == 3)
+        return "State";
+      if (id.PropertyIndex == 4)
+        return "Charging";
+      if (id.PropertyIndex == 5)
+        return "LoadFractionAvailable";
+      if (id.PropertyIndex == 6)
+        return "StorageFractionAvailable";
+      if (id.PropertyIndex == 7)
+        return "Location";
+  
+      return null;
+    }
   }
   
   
@@ -9789,7 +10476,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaEventHandler(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Generic empty callback method for events. Application developers can
     /// override this method in a derived class to add behavior.
@@ -9872,7 +10558,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaNumericObserverList(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the values of the observed property that were reported by the
     /// most recently emitted Observation event. If the numeric observer has
@@ -10225,7 +10910,27 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
   
+      if (id.PropertyIndex == 1)
+        return "State";
+      if (id.PropertyIndex == 2)
+        return "ObservedProperties";
+      if (id.PropertyIndex == 3)
+        return "Threshold";
+      if (id.PropertyIndex == 4)
+        return "Operator";
+      if (id.PropertyIndex == 5)
+        return "TwoWay";
+      if (id.PropertyIndex == 6)
+        return "Hysteresis";
+      if (id.PropertyIndex == 7)
+        return "Period";
+  
+      return null;
+    }
   }
   
   
@@ -10257,7 +10962,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaTask(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Executes the given command. The return value indicates whether the
     /// command was successfully executed.
@@ -10583,6 +11287,27 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Status";
+      if (id.PropertyIndex == 2)
+        return "Slot";
+      if (id.PropertyIndex == 3)
+        return "TimeMode";
+      if (id.PropertyIndex == 4)
+        return "TimeUnits";
+      if (id.PropertyIndex == 5)
+        return "ClockONo";
+      if (id.PropertyIndex == 6)
+        return "StartTime";
+      if (id.PropertyIndex == 7)
+        return "Duration";
+  
+      return null;
+    }
   }
   
   
@@ -10599,7 +11324,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaTaskFactory(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Executes the given command. The return value indicates whether the
     /// command was successfully executed.
@@ -10833,6 +11557,21 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Slot";
+      if (id.PropertyIndex == 2)
+        return "TimeMode";
+      if (id.PropertyIndex == 3)
+        return "StartTime";
+      if (id.PropertyIndex == 4)
+        return "Duration";
+  
+      return null;
+    }
   }
   
   
@@ -10847,7 +11586,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaTaskGroup(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Performs the requested command. The return value indicates whether the
     /// operation was successful.
@@ -10990,6 +11728,17 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "ID";
+      if (id.PropertyIndex == 2)
+        return "Tasks";
+  
+      return null;
+    }
   }
   
   
@@ -11017,7 +11766,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaRamperTask(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets definition of ramped property. The return value indicates whether
     /// the object number was successfully retrieved.
@@ -11146,6 +11894,19 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 4) return null;
+      if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "RampedProperty";
+      if (id.PropertyIndex == 2)
+        return "InterpolationLaw";
+      if (id.PropertyIndex == 3)
+        return "Goal";
+  
+      return null;
+    }
   }
   
   
@@ -11161,7 +11922,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaMediaClock3(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value of the Availability property. The return value
     /// indicates whether the value was successfully retrieved.
@@ -11332,6 +12092,21 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Availability";
+      if (id.PropertyIndex == 2)
+        return "TimeSourceONo";
+      if (id.PropertyIndex == 3)
+        return "Offset";
+      if (id.PropertyIndex == 4)
+        return "CurrentRate";
+  
+      return null;
+    }
   }
   
   
@@ -11347,7 +12122,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaTimeSource(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value of the Availability property. The return value
     /// indicates whether the value was successfully retrieved.
@@ -11571,6 +12345,25 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Availability";
+      if (id.PropertyIndex == 2)
+        return "Protocol";
+      if (id.PropertyIndex == 3)
+        return "Parameters";
+      if (id.PropertyIndex == 4)
+        return "ReferenceType";
+      if (id.PropertyIndex == 5)
+        return "ReferenceID";
+      if (id.PropertyIndex == 6)
+        return "SyncStatus";
+  
+      return null;
+    }
   }
   
   
@@ -11586,7 +12379,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaPhysicalPosition(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Retrieves value of property PositionAndRotation. Result indicates
     /// whether retrieval was successful.
@@ -11694,6 +12486,17 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "PositionAndRotation";
+      if (id.PropertyIndex == 2)
+        return "PositionAndRotationFlags";
+  
+      return null;
+    }
   }
   
   
@@ -11710,7 +12513,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaApplicationNetwork(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the network's user-specified label. Return status indicates
     /// whether the operation was successful.
@@ -11924,6 +12726,25 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 2) return null;
+      if (id.DefLevel < 2) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Label";
+      if (id.PropertyIndex == 2)
+        return "Owner";
+      if (id.PropertyIndex == 3)
+        return "ServiceID";
+      if (id.PropertyIndex == 4)
+        return "SystemInterfaces";
+      if (id.PropertyIndex == 5)
+        return "State";
+      if (id.PropertyIndex == 6)
+        return "ErrorCode";
+  
+      return null;
+    }
   }
   
   
@@ -11938,7 +12759,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaControlNetwork(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the network's Protocol property. Return status indicates whether
     /// the operation was successful.
@@ -11958,6 +12778,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Protocol";
+  
+      return null;
+    }
   }
   
   
@@ -11972,7 +12801,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaMediaTransportNetwork(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the network's Protocol property. Return status indicates whether
     /// the operation was successful.
@@ -12618,7 +13446,6 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-  
     private readonly object SinkConnectorChangedLock = new object();
     private event EventHandler<Tuple<OcaMediaSinkConnector, OcaPropertyChangeType, OcaMediaConnectorElement>> _SinkConnectorChanged;
     
@@ -12664,7 +13491,6 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-  
     private readonly object ConnectorStatusChangedLock = new object();
     private event EventHandler<Tuple<OcaMediaConnectorStatus>> _ConnectorStatusChanged;
     
@@ -12706,7 +13532,29 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
   
+      if (id.PropertyIndex == 1)
+        return "Protocol";
+      if (id.PropertyIndex == 2)
+        return "Ports";
+      if (id.PropertyIndex == 3)
+        return "MaxSourceConnectors";
+      if (id.PropertyIndex == 4)
+        return "MaxSinkConnectors";
+      if (id.PropertyIndex == 5)
+        return "MaxPinsPerConnector";
+      if (id.PropertyIndex == 6)
+        return "MaxPortsPerPin";
+      if (id.PropertyIndex == 7)
+        return "AlignmentLevel";
+      if (id.PropertyIndex == 8)
+        return "AlignmentGain";
+  
+      return null;
+    }
   }
   
   
@@ -12731,7 +13579,6 @@ namespace DeusO.AES70.Controller {
     public OcaManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
   
-  
   }
   
   
@@ -12753,7 +13600,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaDeviceManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value of the <see cref="DeusO.AES70.OcaVersion" /> property.
     /// The return value indicates whether the property was successfully
@@ -13154,6 +14000,41 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "ModelGUID";
+      if (id.PropertyIndex == 2)
+        return "SerialNumber";
+      if (id.PropertyIndex == 3)
+        return "ModelDescription";
+      if (id.PropertyIndex == 4)
+        return "DeviceName";
+      if (id.PropertyIndex == 5)
+        return "OcaVersion";
+      if (id.PropertyIndex == 6)
+        return "Role";
+      if (id.PropertyIndex == 7)
+        return "UserInventoryCode";
+      if (id.PropertyIndex == 8)
+        return "Enabled";
+      if (id.PropertyIndex == 9)
+        return "State";
+      if (id.PropertyIndex == 10)
+        return "Busy";
+      if (id.PropertyIndex == 11)
+        return "ResetCause";
+      if (id.PropertyIndex == 12)
+        return "Message";
+      if (id.PropertyIndex == 13)
+        return "Managers";
+      if (id.PropertyIndex == 14)
+        return "DeviceRevisionID";
+  
+      return null;
+    }
   }
   
   
@@ -13177,7 +14058,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaSecurityManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Adds a pre-shared key (identified by the passed identity) to the
     /// device. By having multiple PSKs the device is able to participate in
@@ -13301,6 +14181,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "secureControlData";
+  
+      return null;
+    }
   }
   
   
@@ -13338,7 +14227,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaFirmwareManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the value of the ComponentVersions property. The return value
     /// indicates whether the property was successfully retrieved.
@@ -13538,6 +14426,15 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "ComponentVersions";
+  
+      return null;
+    }
   }
   
   
@@ -13562,7 +14459,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaSubscriptionManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Removes all subscriptions to the given event with the given OcaMethod.
     /// The return value indicates whether the subscription(s) was (were)
@@ -13807,7 +14703,6 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-  
     private readonly object SynchronizeStateLock = new object();
     private event EventHandler<Tuple<System.UInt32[]>> _SynchronizeState;
     
@@ -13850,7 +14745,15 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
   
+      if (id.PropertyIndex == 1)
+        return "State";
+  
+      return null;
+    }
   }
   
   
@@ -13872,7 +14775,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaPowerManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Retrieve the value of property 03p01 State, the current power state of
     /// the device. Return value indicates whether the value was successfully
@@ -14001,6 +14903,23 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "State";
+      if (id.PropertyIndex == 2)
+        return "PowerSupplies";
+      if (id.PropertyIndex == 3)
+        return "ActivePowerSupplies";
+      if (id.PropertyIndex == 4)
+        return "AutoState";
+      if (id.PropertyIndex == 5)
+        return "TargetState";
+  
+      return null;
+    }
   }
   
   
@@ -14026,7 +14945,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaNetworkManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the list of object numbers of OcaNetwork instances in this
     /// device. Return value indicates whether the list was successfully
@@ -14101,6 +15019,21 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Networks";
+      if (id.PropertyIndex == 2)
+        return "StreamNetworks";
+      if (id.PropertyIndex == 3)
+        return "ControlNetworks";
+      if (id.PropertyIndex == 4)
+        return "MediaTransportNetworks";
+  
+      return null;
+    }
   }
   
   
@@ -14124,7 +15057,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaMediaClockManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the list of object numbers of OcaMediaClock instances in this
     /// device. Return value indicates whether list was successfully
@@ -14182,6 +15114,19 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "ClockSourceTypesSupported";
+      if (id.PropertyIndex == 2)
+        return "Clocks";
+      if (id.PropertyIndex == 3)
+        return "Clock3s";
+  
+      return null;
+    }
   }
   
   
@@ -14203,7 +15148,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaLibraryManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Adds a library to the device. Return value indicates whether the
     /// library was successfully added.
@@ -14355,6 +15299,19 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "PatchLibraries";
+      if (id.PropertyIndex == 2)
+        return "ParsetLibraries";
+      if (id.PropertyIndex == 3)
+        return "CurrentPatch";
+  
+      return null;
+    }
   }
   
   
@@ -14377,7 +15334,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaAudioProcessingManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
   
   }
@@ -14407,7 +15363,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaDeviceTimeManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Get current value of device time-of-day clock. Return value indicates
     /// whether value was successfully retrieved.
@@ -14513,6 +15468,17 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "TimeSources";
+      if (id.PropertyIndex == 1)
+        return "CurrentDeviceTimeSource";
+  
+      return null;
+    }
   }
   
   
@@ -14547,7 +15513,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaTaskManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Controls all tasks in device. Return value indicates whether tasks
     /// were successfully controlled.
@@ -14694,6 +15659,21 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "State";
+      if (id.PropertyIndex == 2)
+        return "Tasks";
+      if (id.PropertyIndex == 3)
+        return "TaskGroups";
+      if (id.PropertyIndex == 4)
+        return "Slots";
+  
+      return null;
+    }
   }
   
   
@@ -14716,7 +15696,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaCodingManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Retrieves the map of available encoding schemes, indexed by scheme ID.
     /// Return value indicates success of the retrieval.
@@ -14753,6 +15732,17 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "AvailableEncodingSchemes";
+      if (id.PropertyIndex == 2)
+        return "AvailableDecodingSchemes";
+  
+      return null;
+    }
   }
   
   
@@ -14776,7 +15766,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaDiagnosticManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Retrieves a text description of the given object's lock status. Return
     /// value indicates success of the retrieval.
@@ -14831,7 +15820,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaNetworkSignalChannel(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Adds the object number of the stream connector object to which this
     /// media port belongs, and specifies on what index of the stream
@@ -15072,6 +16060,25 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 3)
+        return "ConnectorPins";
+      if (id.PropertyIndex == 1)
+        return "IDAdvertised";
+      if (id.PropertyIndex == 2)
+        return "Network";
+      if (id.PropertyIndex == 4)
+        return "RemoteChannelID";
+      if (id.PropertyIndex == 5)
+        return "SourceOrSink";
+      if (id.PropertyIndex == 6)
+        return "Status";
+  
+      return null;
+    }
   }
   
   
@@ -15092,7 +16099,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaNetwork(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the network's link type (wired Ethernet, USB, etc.). Return
     /// status indicates whether the operation was successful.
@@ -15322,6 +16328,29 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "LinkType";
+      if (id.PropertyIndex == 2)
+        return "IDAdvertised";
+      if (id.PropertyIndex == 3)
+        return "ControlProtocol";
+      if (id.PropertyIndex == 4)
+        return "MediaProtocol";
+      if (id.PropertyIndex == 5)
+        return "Status";
+      if (id.PropertyIndex == 6)
+        return "SystemInterfaces";
+      if (id.PropertyIndex == 7)
+        return "MediaPorts";
+      if (id.PropertyIndex == 8)
+        return "Statistics";
+  
+      return null;
+    }
   }
   
   
@@ -15349,7 +16378,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaRamper(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Executes the given ramper command. The return value indicates whether
     /// the command was successfully executed.
@@ -15665,6 +16693,27 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "State";
+      if (id.PropertyIndex == 2)
+        return "RampedProperty";
+      if (id.PropertyIndex == 3)
+        return "TimeMode";
+      if (id.PropertyIndex == 4)
+        return "StartTime";
+      if (id.PropertyIndex == 5)
+        return "Duration";
+      if (id.PropertyIndex == 6)
+        return "InterpolationLaw";
+      if (id.PropertyIndex == 7)
+        return "Goal";
+  
+      return null;
+    }
   }
   
   
@@ -15680,7 +16729,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaMediaClock(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     
     /// This method is called 'GetType' in the OCA specification
@@ -15847,6 +16895,23 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 1)
+        return "Type";
+      if (id.PropertyIndex == 2)
+        return "DomainID";
+      if (id.PropertyIndex == 3)
+        return "RatesSupported";
+      if (id.PropertyIndex == 4)
+        return "CurrentRate";
+      if (id.PropertyIndex == 5)
+        return "LockState";
+  
+      return null;
+    }
   }
   
   
@@ -15868,7 +16933,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaStreamNetwork(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Gets the network's link type (wired Ethernet, USB, etc.). Return
     /// status indicates whether the operation was successful.
@@ -16297,6 +17361,35 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 3)
+        return "ControlProtocol";
+      if (id.PropertyIndex == 2)
+        return "IDAdvertised";
+      if (id.PropertyIndex == 1)
+        return "LinkType";
+      if (id.PropertyIndex == 4)
+        return "MediaProtocol";
+      if (id.PropertyIndex == 10)
+        return "SignalChannelsSink";
+      if (id.PropertyIndex == 9)
+        return "SignalChannelsSource";
+      if (id.PropertyIndex == 11)
+        return "Statistics";
+      if (id.PropertyIndex == 5)
+        return "Status";
+      if (id.PropertyIndex == 8)
+        return "StreamConnectorsSink";
+      if (id.PropertyIndex == 7)
+        return "StreamConnectorsSource";
+      if (id.PropertyIndex == 6)
+        return "SystemInterfaces";
+  
+      return null;
+    }
   }
   
   
@@ -16338,7 +17431,6 @@ namespace DeusO.AES70.Controller {
   
   
     public OcaStreamConnector(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
   
     /// Connects a stream to this connector. Return status indicates success
     /// of operation.
@@ -16575,6 +17667,25 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    public override string GetOcaPropertyName(OcaPropertyID id) {
+      if (id.DefLevel > 3) return null;
+      if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
+  
+      if (id.PropertyIndex == 2)
+        return "IDAdvertised";
+      if (id.PropertyIndex == 1)
+        return "OwnerNetwork";
+      if (id.PropertyIndex == 5)
+        return "Pins";
+      if (id.PropertyIndex == 3)
+        return "SourceOrSink";
+      if (id.PropertyIndex == 6)
+        return "Status";
+      if (id.PropertyIndex == 4)
+        return "Streams";
+  
+      return null;
+    }
   }
   
   
