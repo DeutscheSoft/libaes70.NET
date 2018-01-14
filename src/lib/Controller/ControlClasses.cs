@@ -573,7 +573,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Abstract base class for all actuators (i.e. devices that affect the
   /// routing and/or content of the audio signal, or provide ancillary
   /// functions such as power).
@@ -591,7 +590,6 @@ namespace DeusO.AES70.Controller {
   
   
   }
-  
   
   /// Signal mute.
   public class OcaMute : OcaActuator
@@ -664,7 +662,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Signal inverter
   public class OcaPolarity : OcaActuator
   {
@@ -735,7 +732,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// (n)-position single-pole switch.
   public class OcaSwitch : OcaActuator
@@ -1026,7 +1022,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Gain (or attenuation) element.
   public class OcaGain : OcaActuator
   {
@@ -1116,7 +1111,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Pan or Balance control.
   public class OcaPanBalance : OcaActuator
@@ -1271,7 +1265,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Signal delay - basic version.
   public class OcaDelay : OcaActuator
   {
@@ -1361,7 +1354,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Signal delay - extended version. Allows setting delay value in various
   /// units. Note that the inherited property 04p01 DelayTime is also
@@ -1483,7 +1475,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Simple frequency actuator.
   public class OcaFrequencyActuator : OcaActuator
   {
@@ -1573,7 +1564,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// A classical analog-style filter - highpass, lowpass, bandpass, etc.,
   /// with shape characteristics such as Butterworth, Chebyshev, Bessel, and
@@ -1880,7 +1870,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// A parametric equalizer section with various shape options.
   public class OcaFilterParametric : OcaActuator
@@ -2205,7 +2194,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// A generic Z-domain rational polynomial filter section: A(0) + A(1)z +
   /// A(2)z^2 + A(3)z^3 + ... B(0) + B(1)z + B(2)z^2 + B(3)z^3 + ...
   public class OcaFilterPolynomial : OcaActuator
@@ -2375,7 +2363,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// A finite impulse response (FIR) filter.
   public class OcaFilterFIR : OcaActuator
@@ -2549,7 +2536,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// An arbitrary-curve filter, with transfer function specified as
   /// amplitude and phase versus frequency.
   public class OcaFilterArbitraryCurve : OcaActuator
@@ -2722,7 +2708,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// A multipurpose dynamics processor. Can be configured as compressor,
   /// limiter, expander, or gate. This class is expected to handle the
@@ -3495,7 +3480,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Dynamics element : side-chain detector.
   public class OcaDynamicsDetector : OcaActuator
   {
@@ -3763,7 +3747,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Dynamic compression / expansion curve. Curve means a function that
   /// expresses the relationship of output level to input level. The
@@ -4210,7 +4193,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Multiwaveform signal generator with optional sweep capability.
   public class OcaSignalGenerator : OcaActuator
@@ -4670,7 +4652,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// A set of one or more non-network signal inputs. Number of channels is
   /// set at construction time. This class has no native properties or
   /// methods - they are all inherited from OcaWorker and above. It is
@@ -4695,7 +4676,6 @@ namespace DeusO.AES70.Controller {
   
   }
   
-  
   /// A set of one or more non-network signal outputs. Number of channels is
   /// set at construction time. This class has no native properties or
   /// methods - they are all inherited from OcaWorker and above. It is
@@ -4719,7 +4699,6 @@ namespace DeusO.AES70.Controller {
   
   
   }
-  
   
   /// A temperature actuator. Works in Celsius.
   public class OcaTemperatureActuator : OcaActuator
@@ -4811,7 +4790,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Represents a function that turns on some kind of human-detectable
   /// indicator for purposes of device identification during network setup.
   /// Physical form of indicator is not defined by OCA, so it could be
@@ -4887,7 +4865,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Actuator with no control parameters, used as a simple node to
   /// represent summations in block signal flows.
   public class OcaSummingPoint : OcaActuator
@@ -4904,7 +4881,6 @@ namespace DeusO.AES70.Controller {
   
   
   }
-  
   
   /// Abstract base class for weakly typed actuators.
   public class OcaBasicActuator : OcaActuator
@@ -4925,7 +4901,6 @@ namespace DeusO.AES70.Controller {
   
   
   }
-  
   
   /// Basic boolean actuator.
   public class OcaBooleanActuator : OcaBasicActuator
@@ -4997,7 +4972,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Basic int8 actuator.
   public class OcaInt8Actuator : OcaBasicActuator
@@ -5089,7 +5063,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Basic int16 actuator.
   public class OcaInt16Actuator : OcaBasicActuator
   {
@@ -5179,7 +5152,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Basic int32 actuator.
   public class OcaInt32Actuator : OcaBasicActuator
@@ -5271,7 +5243,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Basic int64 actuator.
   public class OcaInt64Actuator : OcaBasicActuator
   {
@@ -5361,7 +5332,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Basic uint8 actuator.
   public class OcaUint8Actuator : OcaBasicActuator
@@ -5453,7 +5423,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Basic uint16 actuator.
   public class OcaUint16Actuator : OcaBasicActuator
   {
@@ -5544,7 +5513,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Basic uint32 actuator.
   public class OcaUint32Actuator : OcaBasicActuator
   {
@@ -5633,7 +5601,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Basic Uint64 actuator.
   public class OcaUint64Actuator : OcaBasicActuator
@@ -5725,7 +5692,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Basic float32 actuator.
   public class OcaFloat32Actuator : OcaBasicActuator
   {
@@ -5815,7 +5781,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Basic Float64 actuator.
   public class OcaFloat64Actuator : OcaBasicActuator
@@ -5907,7 +5872,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// String actuator.
   public class OcaStringActuator : OcaBasicActuator
   {
@@ -5996,7 +5960,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Bitstring actuator. Maximum bitstring length is 65,536 bits.
   public class OcaBitstringActuator : OcaBasicActuator
@@ -6141,7 +6104,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Abstract base class for all sensor classes.
   public class OcaSensor : OcaWorker
   {
@@ -6188,7 +6150,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Signal level sensor.
   public class OcaLevelSensor : OcaSensor
@@ -6254,7 +6215,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Child of OcaLevelSensor that returns an audio meter reading in dB
   /// relative to a known reference level, and whose value has been
@@ -6330,7 +6290,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Time interval sensor.
   public class OcaTimeIntervalSensor : OcaSensor
   {
@@ -6395,7 +6354,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Frequency sensor.
   public class OcaFrequencySensor : OcaSensor
@@ -6462,7 +6420,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Basic temperature sensor.
   public class OcaTemperatureSensor : OcaSensor
   {
@@ -6528,7 +6485,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Sensor for device identification mechanism. The idea of this mechanism
   /// is that there is some kind of control -- a pushbutton, for instance --
   /// that the user depresses to send a device identification event to the
@@ -6588,7 +6544,6 @@ namespace DeusO.AES70.Controller {
     }
   
   }
-  
   
   /// Basic voltage sensor.
   public class OcaVoltageSensor : OcaSensor
@@ -6655,7 +6610,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Basic current sensor.
   public class OcaCurrentSensor : OcaSensor
   {
@@ -6720,7 +6674,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Basic impedance sensor. Value is complex (magnitude and phase).
   public class OcaImpedanceSensor : OcaSensor
@@ -6787,7 +6740,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Abstract base class for weakly typed sensors.
   public class OcaBasicSensor : OcaSensor
   {
@@ -6807,7 +6759,6 @@ namespace DeusO.AES70.Controller {
   
   
   }
-  
   
   /// Basic boolean sensor.
   public class OcaBooleanSensor : OcaBasicSensor
@@ -6854,7 +6805,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Basic int8 sensor.
   public class OcaInt8Sensor : OcaBasicSensor
@@ -6921,7 +6871,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Basic int16 sensor.
   public class OcaInt16Sensor : OcaBasicSensor
   {
@@ -6986,7 +6935,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Basic int32 sensor.
   public class OcaInt32Sensor : OcaBasicSensor
@@ -7053,7 +7001,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Basic int64 sensor.
   public class OcaInt64Sensor : OcaBasicSensor
   {
@@ -7118,7 +7065,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Basic uint8 sensor.
   public class OcaUint8Sensor : OcaBasicSensor
@@ -7185,7 +7131,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Basic uint16 sensor.
   public class OcaUint16Sensor : OcaBasicSensor
   {
@@ -7250,7 +7195,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Basic uint32 sensor.
   public class OcaUint32Sensor : OcaBasicSensor
@@ -7317,7 +7261,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Basic Uint64 sensor.
   public class OcaUint64Sensor : OcaBasicSensor
   {
@@ -7382,7 +7325,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Basic float32 sensor.
   public class OcaFloat32Sensor : OcaBasicSensor
@@ -7449,7 +7391,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Basic Float64 sensor.
   public class OcaFloat64Sensor : OcaBasicSensor
   {
@@ -7514,7 +7455,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Text string sensor.
   public class OcaStringSensor : OcaBasicSensor
@@ -7606,7 +7546,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Bit string sensor.
   public class OcaBitstringSensor : OcaBasicSensor
   {
@@ -7697,7 +7636,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// A block is an object with three aspects: - It can contain other
   /// blocks. - It can contain workers. - It can contain agents. - It can
@@ -8194,7 +8132,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Factory to create custom block instances. Used only in reconfigurable
   /// devices. The idea is that you instantiate a factory once, populate it
   /// with proto-objects and proto-signal paths, then use it subsequently to
@@ -8503,7 +8440,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// A matrix is a rectangular array of identical objects ("members") that
   /// is coordinate addressable and has sets of common input and output
@@ -8991,7 +8927,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Abstract base class for defining agents.
   public class OcaAgent : OcaRoot
   {
@@ -9114,7 +9049,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Concept  A grouper is an object responsible for aggregating property
   /// values. An actuator grouper allows control of many actuator objects
@@ -9647,7 +9581,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Observer of a scalar numeric or boolean property ("target property")
   /// of a specified object. Does not work for array, list, map, struct, or
   /// string properties. OcaNumericObserver emits an Observation event under
@@ -10055,7 +9988,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// A library is an agent that holds a collection of datasets. We refer to
   /// each dataset as a Volume. There are two kinds of volumes: ParamSet
   /// (parameter set). A ParamSet is a collection of operating parameter
@@ -10280,7 +10212,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// A power supply.
   public class OcaPowerSupply : OcaAgent
   {
@@ -10467,7 +10398,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Base class for event handler objects. Application developers can
   /// derive from this class and add specific callback methods that perform
   /// processing and/or have specific event data structures.
@@ -10516,7 +10446,6 @@ namespace DeusO.AES70.Controller {
     
   
   }
-  
   
   /// Observer of a scalar numeric or boolean property ("target property")
   /// of a set of specified objects. This class is a subclass of
@@ -10944,7 +10873,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   ///  Device action that starts, executes, and (normally) stops Use cases  
   /// Ramper Show control cues MIDI notes Paging system calls Cue-oriented
   /// mixer actions (maybe only rampers, maybe not)   Simple tasks   Simple
@@ -11321,7 +11249,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Base class for constructors of OcaTask objects. Used by the OcaBlock
   /// method ConstructMemberUsingFactory(...) to create tasks.
   public class OcaTaskFactory : OcaAgent
@@ -11585,7 +11512,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// A group of tasks that may be started and stopped as a unit.
   public class OcaTaskGroup : OcaAgent
   {
@@ -11751,7 +11677,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Agent that gradually changes a property setting from one value to
   /// another. Works on a scalar numeric or boolean property of a specified
@@ -11919,7 +11844,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// A media clock, internal or external. OCA Connection Management 3
   /// (OCA-CM3) version.
@@ -12119,7 +12043,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// A time source, internal or external. See RFC 7273 for a detailed
   /// discussion of time sources.
@@ -12377,7 +12300,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Physical position of device or an element of it. Three position
   /// coordinates, three rotation coordinates.
   public class OcaPhysicalPosition : OcaAgent
@@ -12509,7 +12431,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Abstract base class from which the application network classes
   /// inherit.
@@ -12758,7 +12679,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   public class OcaControlNetwork : OcaApplicationNetwork
   {
     /// This property is an override of the OcaRoot property.
@@ -12799,7 +12719,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   public class OcaMediaTransportNetwork : OcaApplicationNetwork
   {
@@ -13571,7 +13490,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Abstract base class for classes that represent non-audio (i.e. control
   /// and monitoring) functions. All concrete manager objects are lockable
   /// (the constructor of this class initializes the Root object with
@@ -13594,7 +13512,6 @@ namespace DeusO.AES70.Controller {
   
   
   }
-  
   
   /// Mandatory manager that contains information relevant to the whole
   /// device.  Must be instantiated once in every device.  Must have object
@@ -14051,7 +13968,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Manager that collects and controls security settings (including
   /// security keys).  Must be instantiated in every device that supports
   /// secure control and monitoring; otherwise, is optional.  May be
@@ -14205,7 +14121,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Optional manager that manages versions of the different firmware and
   /// software images of the device.  May be instantiated at most once in
@@ -14450,7 +14365,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Manager that collects and controls the event subscriptions of the
   /// device.  Must be instantiated once in every device that supports
@@ -14772,7 +14686,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Optional manager that manages power settings and state.  May be
   /// instantiated once in any device.  If instantiated, object number must
   /// be 5. 
@@ -14938,7 +14851,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Optional manager that collects all media transport and control
   /// networks to which the device belongs.  Must be instantiated once in
   /// every device that has more than one network object. In this context,
@@ -15052,7 +14964,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Optional manager that collects all media clocks the device uses.  Must
   /// be instantiated once for every device that has more than one media
   /// clock object. In this context, "media clock" means an instance of
@@ -15144,7 +15055,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Optional manager for handling device presets -- patch and parset
   /// libraries.  May be instantiated once in any device.    If
@@ -15330,7 +15240,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Placeholder for optional manager that in future versions of the
   /// standard will hold various global audio processing parameters.  May be
   /// instantiated once in any device.    If instantiated, object number
@@ -15353,7 +15262,6 @@ namespace DeusO.AES70.Controller {
   
   
   }
-  
   
   /// Manager that allows controlling and monitoring a device's time-of-day
   /// clock, and that collects the device's time source objects.  Must be
@@ -15496,7 +15404,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// Optional manager that collects OcaTask and OcaTaskGroup objects. Tasks
   /// are device actions that start, execute, and (normally) stop.  May be
@@ -15692,7 +15599,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Optional manager that collects all media decoders/encoders (Codecs)
   /// which the device owns.  Must be instantiated in every device that
   /// implements more than one media encoding scheme and/or more than one
@@ -15761,7 +15667,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// Optional manager that provides application diagnostic aids. Unlike
   /// other manager classes, OcaDiagnosticManager may be subclassed to
   /// provide proprietary application diagnostic enhancements.  May be
@@ -15813,7 +15718,6 @@ namespace DeusO.AES70.Controller {
     
   
   }
-  
   
   /// DEPRECATED CLASS Replaced by features of the
   /// <see cref="DeusO.AES70.OcaMediaSinkConnector" /> and
@@ -16097,7 +16001,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// DEPRECATED CLASS Replaced by class OcaControlNetwork in version 3 of
   /// Connection Management (CM3) Abstract base class for defining network
   /// classes to which this device belongs. This class is to be used for
@@ -16368,7 +16271,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// DEPRECATED CLASS Replaced by OcaRamperTask Agent that gradually
   /// changes a property setting from one value to another. Works on a
@@ -16732,7 +16634,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// DEPRECATED CLASS Replaced by OcaMediaClock3 A media clock, internal or
   /// external.
   public class OcaMediaClock : OcaAgent
@@ -16929,7 +16830,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   /// DEPRECATED CLASS Replaced by class OcaMediaTransportNetwork in version
   /// 3 of Connection Management (CM3) Abstract base class for defining
@@ -17408,7 +17308,6 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  
   /// DEPRECATED CLASS Replaced by the
   /// <see cref="DeusO.AES70.OcaMediaSinkConnector" /> and
   /// <see cref="DeusO.AES70.OcaMediaSourceConnector" /> datatypes in
@@ -17703,7 +17602,6 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   }
-  
   
   public class OCC {
     public static ObjectBase CreateObject(ushort[] ClassID, Device device, uint ObjectNumber) {
