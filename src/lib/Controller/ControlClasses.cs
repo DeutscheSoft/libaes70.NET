@@ -7,6 +7,7 @@
  */
 
 using System;
+using System.ComponentModel;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -155,50 +156,51 @@ namespace DeusO.AES70.Controller {
     }
     
   
-    private readonly object PropertyChangedLock = new object();
-    private event EventHandler<Tuple<OcaPropertyID, System.Byte[], OcaPropertyChangeType>> _PropertyChanged;
+    private readonly object OcaPropertyChangedLock = new object();
+    private event EventHandler<Tuple<OcaPropertyID, System.Byte[], OcaPropertyChangeType>> _OcaPropertyChanged;
     
-    private void _PropertyChangedHandler(object sender, Parameters p) {
+    private void _OcaPropertyChangedHandler(object sender, Parameters p) {
       Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
       Console.WriteLine("{0}", BitConverter.ToString(p.data));
     
-      lock (PropertyChangedLock) {
-        if (_PropertyChanged == null) return;
-        uint pos = 0;
+      var handler = _OcaPropertyChanged;
     
-        OcaPropertyID PropertyID;
-        System.Byte[] PropertyValue;
-        OcaPropertyChangeType ChangeType;
-          pos = OcaPropertyID.OCP1Decode(p.data, pos, out PropertyID);
-          int len = p.data.Length - (int)pos - 1;
-          PropertyValue = new byte[len];
-          Buffer.BlockCopy(p.data, (int)pos, PropertyValue, 0, len);
-          pos += (uint)len;
-          pos = OCP1.DecoderEnum8<OcaPropertyChangeType>(p.data, pos, out ChangeType);
+      if (handler == null) return;
     
-        _PropertyChanged(this, new Tuple<OcaPropertyID, System.Byte[], OcaPropertyChangeType>(PropertyID, PropertyValue, ChangeType));
-      }
+      uint pos = 0;
+    
+      OcaPropertyID PropertyID;
+      System.Byte[] PropertyValue;
+      OcaPropertyChangeType ChangeType;
+      pos = OcaPropertyID.OCP1Decode(p.data, pos, out PropertyID);
+      int len = p.data.Length - (int)pos - 1;
+      PropertyValue = new byte[len];
+      Buffer.BlockCopy(p.data, (int)pos, PropertyValue, 0, len);
+      pos += (uint)len;
+      pos = OCP1.DecoderEnum8<OcaPropertyChangeType>(p.data, pos, out ChangeType);
+    
+      handler(this, new Tuple<OcaPropertyID, System.Byte[], OcaPropertyChangeType>(PropertyID, PropertyValue, ChangeType));
     }
     
     /// General event that is emitted when a property changes. In each setter
     /// method (of derived classes) this event must be raised with the proper
     /// derived event data structure.
-    public event EventHandler<Tuple<OcaPropertyID, System.Byte[], OcaPropertyChangeType>> PropertyChanged
+    public event EventHandler<Tuple<OcaPropertyID, System.Byte[], OcaPropertyChangeType>> OcaPropertyChanged
     {
       add {
-        lock (PropertyChangedLock) {
-          if (_PropertyChanged == null) {
+        lock (OcaPropertyChangedLock) {
+          if (_OcaPropertyChanged == null) {
             // subscribe
-            device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(1, 1)), this._PropertyChangedHandler);
+            device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(1, 1)), this._OcaPropertyChangedHandler);
           }
-          _PropertyChanged += value;
+          _OcaPropertyChanged += value;
         }
       }
       remove {
-        lock (PropertyChangedLock) {
-          _PropertyChanged -= value;
-          if (_PropertyChanged == null) {
-            device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(1, 1)), this._PropertyChangedHandler);
+        lock (OcaPropertyChangedLock) {
+          _OcaPropertyChanged -= value;
+          if (_OcaPropertyChanged == null) {
+            device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(1, 1)), this._OcaPropertyChangedHandler);
           }
         }
       }
@@ -221,8 +223,13 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+    // hello
+    public event PropertyChangedEventHandler PropertyChanged;
+    private void OnPropertyChanged(string propertyName = null) {
+      PropertyChangedEventHandler handler = PropertyChanged;
+      if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
+    }
   }
-  
   
   /// Abstract base class for classes that represent the device's
   /// application and support functions.
@@ -6550,10 +6557,11 @@ namespace DeusO.AES70.Controller {
       Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
       Console.WriteLine("{0}", BitConverter.ToString(p.data));
     
-      lock (IdentifyLock) {
-        if (_Identify == null) return;
-        _Identify(this, null);
-      }
+      var handler = _Identify;
+    
+      if (handler == null) return;
+    
+      handler(this, null);
     }
     
     /// Event that is emitted when someone actuates the device identification
@@ -9578,19 +9586,20 @@ namespace DeusO.AES70.Controller {
       Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
       Console.WriteLine("{0}", BitConverter.ToString(p.data));
     
-      lock (StatusChangeLock) {
-        if (_StatusChange == null) return;
-        uint pos = 0;
+      var handler = _StatusChange;
     
-        System.UInt16 groupIndex;
-        System.UInt16 citizenIndex;
-        OcaGrouperStatusChangeType changeType;
-        pos = OCP1.DecodeUInt16(p.data, pos, out groupIndex);
-        pos = OCP1.DecodeUInt16(p.data, pos, out citizenIndex);
-        pos = OCP1.DecoderEnum8<OcaGrouperStatusChangeType>(p.data, pos, out changeType);
+      if (handler == null) return;
     
-        _StatusChange(this, new Tuple<System.UInt16, System.UInt16, OcaGrouperStatusChangeType>(groupIndex, citizenIndex, changeType));
-      }
+      uint pos = 0;
+    
+      System.UInt16 groupIndex;
+      System.UInt16 citizenIndex;
+      OcaGrouperStatusChangeType changeType;
+      pos = OCP1.DecodeUInt16(p.data, pos, out groupIndex);
+      pos = OCP1.DecodeUInt16(p.data, pos, out citizenIndex);
+      pos = OCP1.DecoderEnum8<OcaGrouperStatusChangeType>(p.data, pos, out changeType);
+    
+      handler(this, new Tuple<System.UInt16, System.UInt16, OcaGrouperStatusChangeType>(groupIndex, citizenIndex, changeType));
     }
     
     /// Event that is emitted whenever key aspects of a group's status change.
@@ -9986,17 +9995,18 @@ namespace DeusO.AES70.Controller {
       Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
       Console.WriteLine("{0}", BitConverter.ToString(p.data));
     
-      lock (ObservationLock) {
-        if (_Observation == null) return;
-        uint pos = 0;
+      var handler = _Observation;
     
-        OcaEvent Event;
-        System.Double Reading;
-        pos = OcaEvent.OCP1Decode(p.data, pos, out Event);
-        pos = OCP1.DecodeDouble(p.data, pos, out Reading);
+      if (handler == null) return;
     
-        _Observation(this, new Tuple<OcaEvent, System.Double>(Event, Reading));
-      }
+      uint pos = 0;
+    
+      OcaEvent Event;
+      System.Double Reading;
+      pos = OcaEvent.OCP1Decode(p.data, pos, out Event);
+      pos = OCP1.DecodeDouble(p.data, pos, out Reading);
+    
+      handler(this, new Tuple<OcaEvent, System.Double>(Event, Reading));
     }
     
     /// Event emitted to signal an asynchronous, periodic, or
@@ -10868,17 +10878,18 @@ namespace DeusO.AES70.Controller {
       Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
       Console.WriteLine("{0}", BitConverter.ToString(p.data));
     
-      lock (ObservationLock) {
-        if (_Observation == null) return;
-        uint pos = 0;
+      var handler = _Observation;
     
-        OcaEvent Event;
-        System.Double[] Reading;
-        pos = OcaEvent.OCP1Decode(p.data, pos, out Event);
-        pos = OCP1.DecoderArray<System.Double>(OCP1.DecodeDouble)(p.data, pos, out Reading);
+      if (handler == null) return;
     
-        _Observation(this, new Tuple<OcaEvent, System.Double[]>(Event, Reading));
-      }
+      uint pos = 0;
+    
+      OcaEvent Event;
+      System.Double[] Reading;
+      pos = OcaEvent.OCP1Decode(p.data, pos, out Event);
+      pos = OCP1.DecoderArray<System.Double>(OCP1.DecodeDouble)(p.data, pos, out Reading);
+    
+      handler(this, new Tuple<OcaEvent, System.Double[]>(Event, Reading));
     }
     
     /// Event emitted to signal an asynchronous, periodic, or
@@ -13408,19 +13419,20 @@ namespace DeusO.AES70.Controller {
       Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
       Console.WriteLine("{0}", BitConverter.ToString(p.data));
     
-      lock (SourceConnectorChangedLock) {
-        if (_SourceConnectorChanged == null) return;
-        uint pos = 0;
+      var handler = _SourceConnectorChanged;
     
-        OcaMediaSourceConnector SourceConnector;
-        OcaPropertyChangeType ChangeType;
-        OcaMediaConnectorElement ChangedElement;
-        pos = OcaMediaSourceConnector.OCP1Decode(p.data, pos, out SourceConnector);
-        pos = OCP1.DecoderEnum8<OcaPropertyChangeType>(p.data, pos, out ChangeType);
-        pos = OCP1.DecoderEnum16<OcaMediaConnectorElement>(p.data, pos, out ChangedElement);
+      if (handler == null) return;
     
-        _SourceConnectorChanged(this, new Tuple<OcaMediaSourceConnector, OcaPropertyChangeType, OcaMediaConnectorElement>(SourceConnector, ChangeType, ChangedElement));
-      }
+      uint pos = 0;
+    
+      OcaMediaSourceConnector SourceConnector;
+      OcaPropertyChangeType ChangeType;
+      OcaMediaConnectorElement ChangedElement;
+      pos = OcaMediaSourceConnector.OCP1Decode(p.data, pos, out SourceConnector);
+      pos = OCP1.DecoderEnum8<OcaPropertyChangeType>(p.data, pos, out ChangeType);
+      pos = OCP1.DecoderEnum16<OcaMediaConnectorElement>(p.data, pos, out ChangedElement);
+    
+      handler(this, new Tuple<OcaMediaSourceConnector, OcaPropertyChangeType, OcaMediaConnectorElement>(SourceConnector, ChangeType, ChangedElement));
     }
     
     /// Event indicating that a media source connector has changed. The change
@@ -13453,19 +13465,20 @@ namespace DeusO.AES70.Controller {
       Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
       Console.WriteLine("{0}", BitConverter.ToString(p.data));
     
-      lock (SinkConnectorChangedLock) {
-        if (_SinkConnectorChanged == null) return;
-        uint pos = 0;
+      var handler = _SinkConnectorChanged;
     
-        OcaMediaSinkConnector SinkConnector;
-        OcaPropertyChangeType ChangeType;
-        OcaMediaConnectorElement ChangedElement;
-        pos = OcaMediaSinkConnector.OCP1Decode(p.data, pos, out SinkConnector);
-        pos = OCP1.DecoderEnum8<OcaPropertyChangeType>(p.data, pos, out ChangeType);
-        pos = OCP1.DecoderEnum16<OcaMediaConnectorElement>(p.data, pos, out ChangedElement);
+      if (handler == null) return;
     
-        _SinkConnectorChanged(this, new Tuple<OcaMediaSinkConnector, OcaPropertyChangeType, OcaMediaConnectorElement>(SinkConnector, ChangeType, ChangedElement));
-      }
+      uint pos = 0;
+    
+      OcaMediaSinkConnector SinkConnector;
+      OcaPropertyChangeType ChangeType;
+      OcaMediaConnectorElement ChangedElement;
+      pos = OcaMediaSinkConnector.OCP1Decode(p.data, pos, out SinkConnector);
+      pos = OCP1.DecoderEnum8<OcaPropertyChangeType>(p.data, pos, out ChangeType);
+      pos = OCP1.DecoderEnum16<OcaMediaConnectorElement>(p.data, pos, out ChangedElement);
+    
+      handler(this, new Tuple<OcaMediaSinkConnector, OcaPropertyChangeType, OcaMediaConnectorElement>(SinkConnector, ChangeType, ChangedElement));
     }
     
     /// Event indicating that a media sink connector has changed. The change
@@ -13498,15 +13511,16 @@ namespace DeusO.AES70.Controller {
       Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
       Console.WriteLine("{0}", BitConverter.ToString(p.data));
     
-      lock (ConnectorStatusChangedLock) {
-        if (_ConnectorStatusChanged == null) return;
-        uint pos = 0;
+      var handler = _ConnectorStatusChanged;
     
-        OcaMediaConnectorStatus ConnectorStatus;
-        pos = OcaMediaConnectorStatus.OCP1Decode(p.data, pos, out ConnectorStatus);
+      if (handler == null) return;
     
-        _ConnectorStatusChanged(this, new Tuple<OcaMediaConnectorStatus>(ConnectorStatus));
-      }
+      uint pos = 0;
+    
+      OcaMediaConnectorStatus ConnectorStatus;
+      pos = OcaMediaConnectorStatus.OCP1Decode(p.data, pos, out ConnectorStatus);
+    
+      handler(this, new Tuple<OcaMediaConnectorStatus>(ConnectorStatus));
     }
     
     /// Event indicating that the status of a source or sink connector has
@@ -14674,10 +14688,11 @@ namespace DeusO.AES70.Controller {
       Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
       Console.WriteLine("{0}", BitConverter.ToString(p.data));
     
-      lock (NotificationsDisabledLock) {
-        if (_NotificationsDisabled == null) return;
-        _NotificationsDisabled(this, null);
-      }
+      var handler = _NotificationsDisabled;
+    
+      if (handler == null) return;
+    
+      handler(this, null);
     }
     
     /// Event that is raised when the value of the State property changes from
@@ -14710,15 +14725,16 @@ namespace DeusO.AES70.Controller {
       Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
       Console.WriteLine("{0}", BitConverter.ToString(p.data));
     
-      lock (SynchronizeStateLock) {
-        if (_SynchronizeState == null) return;
-        uint pos = 0;
+      var handler = _SynchronizeState;
     
-        System.UInt32[] objectList;
-        pos = OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(p.data, pos, out objectList);
+      if (handler == null) return;
     
-        _SynchronizeState(this, new Tuple<System.UInt32[]>(objectList));
-      }
+      uint pos = 0;
+    
+      System.UInt32[] objectList;
+      pos = OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(p.data, pos, out objectList);
+    
+      handler(this, new Tuple<System.UInt32[]>(objectList));
     }
     
     /// Event that is raised when the value of the State property changes from
