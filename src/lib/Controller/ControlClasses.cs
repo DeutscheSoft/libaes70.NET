@@ -14,7 +14,7 @@ using System.Threading.Tasks;
 using DeusO.AES70;
 
 namespace DeusO.AES70.Controller {
-  public class ObjectBase {
+  public class ObjectBase : INotifyPropertyChanged {
     public uint ObjectNumber;
     public Device device;
   
@@ -25,6 +25,43 @@ namespace DeusO.AES70.Controller {
   
     public virtual string GetOcaPropertyName(OcaPropertyID id) {
       return null;
+    }
+  
+    /// When using property setters to change a OCA properties the setter will
+    /// return immediately. If the corresponding asynchronous task generates
+    /// an exception, it will be emitted by this event.
+    public event EventHandler<Exception> AsyncError;
+  
+    protected void OnAsyncError(Exception e) {
+      var handler = AsyncError;
+      if (handler != null) handler(this, e);
+    }
+  
+    private static void OcaPropertyChangedHandler(object sender, Tuple<OcaPropertyID, System.Byte[], OcaPropertyChangeType> data) {
+      // Warn here?
+      (sender as ObjectBase).SynchronizeAllPropertiesHandler(data.Item1, data.Item2, data.Item3);
+    }
+  
+    public virtual void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+  
+    }
+  
+    public virtual List<Task> FetchAllProperties() {
+      return new List<Task>();
+    }
+  
+    public virtual List<Task> SynchronizeAllProperties() {
+      if (this is OcaRoot) {
+        ((OcaRoot)this).OcaPropertyChanged += OcaPropertyChangedHandler;
+      }
+      return FetchAllProperties();
+    }
+  
+    public event PropertyChangedEventHandler PropertyChanged;
+  
+    protected void OnPropertyChanged(string propertyName = null) {
+      PropertyChangedEventHandler handler = PropertyChanged;
+      if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
     }
   }
   
@@ -46,6 +83,55 @@ namespace DeusO.AES70.Controller {
     /// overridden by each descendant class, in order to specify that class's
     /// ClassVersion.
     public static readonly System.UInt16 ClassVersion = 2;
+  
+    private System.Boolean? _Lockable;
+  
+    public async Task FetchLockable() {
+      try {
+        var tmp = await GetLockable();
+  
+        _Lockable = tmp;
+        OnPropertyChanged("Lockable");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Read-only property that indicates whether the object is lockable or
+    /// non-lockable. The property value must be set during construction of
+    /// the object.
+    public System.Boolean? Lockable {
+      get {
+        return _Lockable;
+      }
+    }
+  
+    private System.String _Role;
+  
+    public async Task FetchRole() {
+      try {
+        var tmp = await GetRole();
+  
+        _Role = tmp;
+        OnPropertyChanged("Role");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Read-only text property that describes object's role in the device.
+    /// Particularly useful for workers, e.g. "Input 1 Gain".
+    public System.String Role {
+      get {
+        return _Role;
+      }
+    }
   
   
   
@@ -223,12 +309,60 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
-    // hello
-    public event PropertyChangedEventHandler PropertyChanged;
-    private void OnPropertyChanged(string propertyName = null) {
-      PropertyChangedEventHandler handler = PropertyChanged;
-      if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 1) return;
+      if (ID.DefLevel < 1)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 4) {
+        System.Boolean tmp;
+        OCP1.DecodeBoolean(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Lockable = tmp;
+          OnPropertyChanged("Lockable");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 5) {
+        System.String tmp;
+        OCP1.DecodeString(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Role = tmp;
+          OnPropertyChanged("Role");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
     }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchLockable());
+      ret.Add(FetchRole());
+  
+      return ret;
+    }
+  
   }
   
   /// Abstract base class for classes that represent the device's
@@ -245,6 +379,130 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Boolean? _Enabled;
+  
+    public async Task FetchEnabled() {
+      try {
+        var tmp = await GetEnabled();
+  
+        _Enabled = tmp;
+        OnPropertyChanged("Enabled");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Read/write property that indicates whether the worker object is
+    /// enabled in the device. If an object is disabled it cannot be used by
+    /// the application. Note that the behavior of a disabled object depends
+    /// on the object itself (e.g. a disabled chime generator is silent, a
+    /// disabled equalizer is flat, etc.).
+    public System.Boolean? Enabled {
+      get {
+        return _Enabled;
+      }
+    }
+  
+    private OcaPort[] _Ports;
+  
+    public async Task FetchPorts() {
+      try {
+        var tmp = await GetPorts();
+  
+        _Ports = tmp;
+        OnPropertyChanged("Ports");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// The list of (input and output) OCA ports the worker object has. Note
+    /// that a worker object can have no ports (in which case the list is
+    /// empty).
+    public OcaPort[] Ports {
+      get {
+        return _Ports;
+      }
+    }
+  
+    private System.String _Label;
+  
+    public async Task FetchLabel() {
+      try {
+        var tmp = await GetLabel();
+  
+        _Label = tmp;
+        OnPropertyChanged("Label");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Specific label of the worker. Can be used to provide human readable
+    /// information about the worker. The label can be get and set over the
+    /// network.
+    public System.String Label {
+      get {
+        return _Label;
+      }
+    }
+  
+    private System.UInt32? _Owner;
+  
+    public async Task FetchOwner() {
+      try {
+        var tmp = await GetOwner();
+  
+        _Owner = tmp;
+        OnPropertyChanged("Owner");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Object number of block that contains this worker.
+    public System.UInt32? Owner {
+      get {
+        return _Owner;
+      }
+    }
+  
+    private System.Single? _Latency;
+  
+    public async Task FetchLatency() {
+      try {
+        var tmp = await GetLatency();
+  
+        _Latency = tmp;
+        OnPropertyChanged("Latency");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Processing latency of this object. Optional. Readonly or readwrite,
+    /// depending on implementation.
+    public System.Single? Latency {
+      get {
+        return _Latency;
+      }
+    }
   
   
   
@@ -571,6 +829,111 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 2) return;
+      if (ID.DefLevel < 2)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Boolean tmp;
+        OCP1.DecodeBoolean(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Enabled = tmp;
+          OnPropertyChanged("Enabled");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        OcaPort[] tmp;
+        OCP1.DecoderArray<OcaPort>(OcaPort.OCP1Decode)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Ports = tmp;
+          OnPropertyChanged("Ports");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        System.String tmp;
+        OCP1.DecodeString(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Label = tmp;
+          OnPropertyChanged("Label");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        System.UInt32 tmp;
+        OCP1.DecodeUInt32(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Owner = tmp;
+          OnPropertyChanged("Owner");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 5) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Latency = tmp;
+          OnPropertyChanged("Latency");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchEnabled());
+      ret.Add(FetchPorts());
+      ret.Add(FetchLabel());
+      ret.Add(FetchOwner());
+      ret.Add(FetchLatency());
+  
+      return ret;
+    }
+  
   }
   
   /// Abstract base class for all actuators (i.e. devices that affect the
@@ -603,6 +966,29 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private OcaMuteState _State;
+  
+    public async Task FetchState() {
+      try {
+        var tmp = await GetState();
+  
+        _State = tmp;
+        OnPropertyChanged("State");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Current state of the mute.
+    public OcaMuteState State {
+      get {
+        return _State;
+      }
+    }
   
   
   
@@ -660,6 +1046,43 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        OcaMuteState tmp;
+        OCP1.DecoderEnum8<OcaMuteState>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _State = tmp;
+          OnPropertyChanged("State");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchState());
+  
+      return ret;
+    }
+  
   }
   
   /// Signal inverter
@@ -674,6 +1097,29 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private OcaPolarityState _State;
+  
+    public async Task FetchState() {
+      try {
+        var tmp = await GetState();
+  
+        _State = tmp;
+        OnPropertyChanged("State");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Current state of the inverter - {noninverted, inverted].
+    public OcaPolarityState State {
+      get {
+        return _State;
+      }
+    }
   
   
   
@@ -731,6 +1177,43 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        OcaPolarityState tmp;
+        OCP1.DecoderEnum8<OcaPolarityState>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _State = tmp;
+          OnPropertyChanged("State");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchState());
+  
+      return ret;
+    }
+  
   }
   
   /// (n)-position single-pole switch.
@@ -745,6 +1228,60 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.UInt16? _Position;
+    public System.UInt16? MinPosition;
+    public System.UInt16? MaxPosition;
+  
+    public async Task FetchPosition() {
+      try {
+        var tmp = await GetPosition();
+  
+        _Position = tmp.Item1;
+        if (tmp.Count > 1)
+          MinPosition = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxPosition = tmp.Item3;
+        OnPropertyChanged("Position");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// The current position of the switch. Positions shall be numbered from 1
+    /// to n.
+    public System.UInt16? Position {
+      get {
+        return _Position;
+      }
+    }
+  
+    private System.String[] _PositionNames;
+  
+    public async Task FetchPositionNames() {
+      try {
+        var tmp = await GetPositionNames();
+  
+        _PositionNames = tmp;
+        OnPropertyChanged("PositionNames");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Vector of switch position names. Supplied by controller.
+    public System.String[] PositionNames {
+      get {
+        return _PositionNames;
+      }
+    }
+  
   
   
   
@@ -1020,6 +1557,72 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.UInt16 tmp;
+        OCP1.DecodeUInt16(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Position = tmp;
+          OnPropertyChanged("Position");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinPosition = tmp;
+          OnPropertyChanged("MinPosition");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxPosition = tmp;
+          OnPropertyChanged("MaxPosition");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        System.String[] tmp;
+        OCP1.DecoderArray<System.String>(OCP1.DecodeString)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _PositionNames = tmp;
+          OnPropertyChanged("PositionNames");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchPosition());
+      ret.Add(FetchPositionNames());
+  
+      return ret;
+    }
+  
   }
   
   /// Gain (or attenuation) element.
@@ -1034,6 +1637,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Single? _Gain;
+    public System.Single? MinGain;
+    public System.Single? MaxGain;
+  
+    public async Task FetchGain() {
+      try {
+        var tmp = await GetGain();
+  
+        _Gain = tmp.Item1;
+        if (tmp.Count > 1)
+          MinGain = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxGain = tmp.Item3;
+        OnPropertyChanged("Gain");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Gain in dB.
+    public System.Single? Gain {
+      get {
+        return _Gain;
+      }
+    }
   
   
   
@@ -1110,6 +1742,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Gain = tmp;
+          OnPropertyChanged("Gain");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinGain = tmp;
+          OnPropertyChanged("MinGain");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxGain = tmp;
+          OnPropertyChanged("MaxGain");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchGain());
+  
+      return ret;
+    }
+  
   }
   
   /// Pan or Balance control.
@@ -1124,6 +1805,66 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Single? _Position;
+    public System.Single? MinPosition;
+    public System.Single? MaxPosition;
+  
+    public async Task FetchPosition() {
+      try {
+        var tmp = await GetPosition();
+  
+        _Position = tmp.Item1;
+        if (tmp.Count > 1)
+          MinPosition = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxPosition = tmp.Item3;
+        OnPropertyChanged("Position");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Pan position. Range = -1.0 to +1.0. -1.0 is 100% left, +1.0 is 100%
+    /// right.
+    public System.Single? Position {
+      get {
+        return _Position;
+      }
+    }
+  
+    private System.Single? _MidpointGain;
+    public System.Single? MinMidpointGain;
+    public System.Single? MaxMidpointGain;
+  
+    public async Task FetchMidpointGain() {
+      try {
+        var tmp = await GetMidpointGain();
+  
+        _MidpointGain = tmp.Item1;
+        if (tmp.Count > 1)
+          MinMidpointGain = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxMidpointGain = tmp.Item3;
+        OnPropertyChanged("MidpointGain");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Midpoint gain. Normally, max=0dB, min=-6dB. May be readonly for
+    /// pan/balance objects with fixed midpoint gains.
+    public System.Single? MidpointGain {
+      get {
+        return _MidpointGain;
+      }
+    }
   
   
   
@@ -1263,6 +2004,84 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Position = tmp;
+          OnPropertyChanged("Position");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinPosition = tmp;
+          OnPropertyChanged("MinPosition");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxPosition = tmp;
+          OnPropertyChanged("MaxPosition");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _MidpointGain = tmp;
+          OnPropertyChanged("MidpointGain");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinMidpointGain = tmp;
+          OnPropertyChanged("MinMidpointGain");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxMidpointGain = tmp;
+          OnPropertyChanged("MaxMidpointGain");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchPosition());
+      ret.Add(FetchMidpointGain());
+  
+      return ret;
+    }
+  
   }
   
   /// Signal delay - basic version.
@@ -1277,6 +2096,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Single? _DelayTime;
+    public System.Single? MinDelayTime;
+    public System.Single? MaxDelayTime;
+  
+    public async Task FetchDelayTime() {
+      try {
+        var tmp = await GetDelayTime();
+  
+        _DelayTime = tmp.Item1;
+        if (tmp.Count > 1)
+          MinDelayTime = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxDelayTime = tmp.Item3;
+        OnPropertyChanged("DelayTime");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Delay in seconds.
+    public System.Single? DelayTime {
+      get {
+        return _DelayTime;
+      }
+    }
   
   
   
@@ -1353,6 +2201,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _DelayTime = tmp;
+          OnPropertyChanged("DelayTime");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinDelayTime = tmp;
+          OnPropertyChanged("MinDelayTime");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxDelayTime = tmp;
+          OnPropertyChanged("MaxDelayTime");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchDelayTime());
+  
+      return ret;
+    }
+  
   }
   
   /// Signal delay - extended version. Allows setting delay value in various
@@ -1369,6 +2266,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private OcaDelayValue _DelayValue;
+    public OcaDelayValue MinDelayValue;
+    public OcaDelayValue MaxDelayValue;
+  
+    public async Task FetchDelayValue() {
+      try {
+        var tmp = await GetDelayValue();
+  
+        _DelayValue = tmp.Item1;
+        if (tmp.Count > 1)
+          MinDelayValue = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxDelayValue = tmp.Item3;
+        OnPropertyChanged("DelayValue");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Delay value.
+    public OcaDelayValue DelayValue {
+      get {
+        return _DelayValue;
+      }
+    }
   
   
   
@@ -1473,6 +2399,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        OcaDelayValue tmp;
+        OcaDelayValue.OCP1Decode(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _DelayValue = tmp;
+          OnPropertyChanged("DelayValue");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinDelayValue = tmp;
+          OnPropertyChanged("MinDelayValue");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxDelayValue = tmp;
+          OnPropertyChanged("MaxDelayValue");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchDelayValue());
+  
+      return ret;
+    }
+  
   }
   
   /// Simple frequency actuator.
@@ -1487,6 +2462,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Single? _Frequency;
+    public System.Single? MinFrequency;
+    public System.Single? MaxFrequency;
+  
+    public async Task FetchFrequency() {
+      try {
+        var tmp = await GetFrequency();
+  
+        _Frequency = tmp.Item1;
+        if (tmp.Count > 1)
+          MinFrequency = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxFrequency = tmp.Item3;
+        OnPropertyChanged("Frequency");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Frequency in Hertz.
+    public System.Single? Frequency {
+      get {
+        return _Frequency;
+      }
+    }
   
   
   
@@ -1563,6 +2567,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Frequency = tmp;
+          OnPropertyChanged("Frequency");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinFrequency = tmp;
+          OnPropertyChanged("MinFrequency");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxFrequency = tmp;
+          OnPropertyChanged("MaxFrequency");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchFrequency());
+  
+      return ret;
+    }
+  
   }
   
   /// A classical analog-style filter - highpass, lowpass, bandpass, etc.,
@@ -1579,6 +2632,140 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Single? _Frequency;
+    public System.Single? MinFrequency;
+    public System.Single? MaxFrequency;
+  
+    public async Task FetchFrequency() {
+      try {
+        var tmp = await GetFrequency();
+  
+        _Frequency = tmp.Item1;
+        if (tmp.Count > 1)
+          MinFrequency = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxFrequency = tmp.Item3;
+        OnPropertyChanged("Frequency");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// The frequency of the filter.
+    public System.Single? Frequency {
+      get {
+        return _Frequency;
+      }
+    }
+  
+    private OcaFilterPassband _Passband;
+  
+    public async Task FetchPassband() {
+      try {
+        var tmp = await GetPassband();
+  
+        _Passband = tmp;
+        OnPropertyChanged("Passband");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Lowpass, highpass, bandpass, bandreject
+    public OcaFilterPassband Passband {
+      get {
+        return _Passband;
+      }
+    }
+  
+    private OcaClassicalFilterShape _Shape;
+  
+    public async Task FetchShape() {
+      try {
+        var tmp = await GetShape();
+  
+        _Shape = tmp;
+        OnPropertyChanged("Shape");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Shape family - Butterworth, Bessell, etc.
+    public OcaClassicalFilterShape Shape {
+      get {
+        return _Shape;
+      }
+    }
+  
+    private System.UInt16? _Order;
+    public System.UInt16? MinOrder;
+    public System.UInt16? MaxOrder;
+  
+    public async Task FetchOrder() {
+      try {
+        var tmp = await GetOrder();
+  
+        _Order = tmp.Item1;
+        if (tmp.Count > 1)
+          MinOrder = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxOrder = tmp.Item3;
+        OnPropertyChanged("Order");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Filter order
+    public System.UInt16? Order {
+      get {
+        return _Order;
+      }
+    }
+  
+    private System.Single? _Parameter;
+    public System.Single? MinParameter;
+    public System.Single? MaxParameter;
+  
+    public async Task FetchParameter() {
+      try {
+        var tmp = await GetParameter();
+  
+        _Parameter = tmp.Item1;
+        if (tmp.Count > 1)
+          MinParameter = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxParameter = tmp.Item3;
+        OnPropertyChanged("Parameter");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Ripple or other filter parameter, depending on shape. Not used by some
+    /// shapes.
+    public System.Single? Parameter {
+      get {
+        return _Parameter;
+      }
+    }
   
   
   
@@ -1869,6 +3056,147 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Frequency = tmp;
+          OnPropertyChanged("Frequency");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinFrequency = tmp;
+          OnPropertyChanged("MinFrequency");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxFrequency = tmp;
+          OnPropertyChanged("MaxFrequency");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        OcaFilterPassband tmp;
+        OCP1.DecoderEnum8<OcaFilterPassband>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Passband = tmp;
+          OnPropertyChanged("Passband");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        OcaClassicalFilterShape tmp;
+        OCP1.DecoderEnum8<OcaClassicalFilterShape>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Shape = tmp;
+          OnPropertyChanged("Shape");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        System.UInt16 tmp;
+        OCP1.DecodeUInt16(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Order = tmp;
+          OnPropertyChanged("Order");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinOrder = tmp;
+          OnPropertyChanged("MinOrder");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxOrder = tmp;
+          OnPropertyChanged("MaxOrder");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 5) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Parameter = tmp;
+          OnPropertyChanged("Parameter");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinParameter = tmp;
+          OnPropertyChanged("MinParameter");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxParameter = tmp;
+          OnPropertyChanged("MaxParameter");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchFrequency());
+      ret.Add(FetchPassband());
+      ret.Add(FetchShape());
+      ret.Add(FetchOrder());
+      ret.Add(FetchParameter());
+  
+      return ret;
+    }
+  
   }
   
   /// A parametric equalizer section with various shape options.
@@ -1883,6 +3211,148 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Single? _Frequency;
+    public System.Single? MinFrequency;
+    public System.Single? MaxFrequency;
+  
+    public async Task FetchFrequency() {
+      try {
+        var tmp = await GetFrequency();
+  
+        _Frequency = tmp.Item1;
+        if (tmp.Count > 1)
+          MinFrequency = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxFrequency = tmp.Item3;
+        OnPropertyChanged("Frequency");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// The frequency setpoint of the parametric filter.
+    public System.Single? Frequency {
+      get {
+        return _Frequency;
+      }
+    }
+  
+    private OcaParametricEQShape _Shape;
+  
+    public async Task FetchShape() {
+      try {
+        var tmp = await GetShape();
+  
+        _Shape = tmp;
+        OnPropertyChanged("Shape");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// The shape of the parametric filter - peak, shelf, etc.
+    public OcaParametricEQShape Shape {
+      get {
+        return _Shape;
+      }
+    }
+  
+    private System.Single? _WidthParameter;
+    public System.Single? MinWidthParameter;
+    public System.Single? MaxWidthParameter;
+  
+    public async Task FetchWidthParameter() {
+      try {
+        var tmp = await GetWidthParameter();
+  
+        _WidthParameter = tmp.Item1;
+        if (tmp.Count > 1)
+          MinWidthParameter = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxWidthParameter = tmp.Item3;
+        OnPropertyChanged("WidthParameter");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Width parameter. For normal parametric implementations, this is the Q
+    /// of the filter.
+    public System.Single? WidthParameter {
+      get {
+        return _WidthParameter;
+      }
+    }
+  
+    private System.Single? _InBandGain;
+    public System.Single? MinInBandGain;
+    public System.Single? MaxInBandGain;
+  
+    public async Task FetchInBandGain() {
+      try {
+        var tmp = await GetInbandGain();
+  
+        _InBandGain = tmp.Item1;
+        if (tmp.Count > 1)
+          MinInBandGain = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxInBandGain = tmp.Item3;
+        OnPropertyChanged("InBandGain");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// In-band gain of the parametric filter.
+    public System.Single? InBandGain {
+      get {
+        return _InBandGain;
+      }
+    }
+  
+    private System.Single? _ShapeParameter;
+    public System.Single? MinShapeParameter;
+    public System.Single? MaxShapeParameter;
+  
+    public async Task FetchShapeParameter() {
+      try {
+        var tmp = await GetShapeParameter();
+  
+        _ShapeParameter = tmp.Item1;
+        if (tmp.Count > 1)
+          MinShapeParameter = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxShapeParameter = tmp.Item3;
+        OnPropertyChanged("ShapeParameter");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Width parameter. For certain filter types, this parameter may be used
+    /// to represent extra information about the shape of the transfer
+    /// function.
+    public System.Single? ShapeParameter {
+      get {
+        return _ShapeParameter;
+      }
+    }
   
   
   
@@ -2192,6 +3662,159 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Frequency = tmp;
+          OnPropertyChanged("Frequency");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinFrequency = tmp;
+          OnPropertyChanged("MinFrequency");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxFrequency = tmp;
+          OnPropertyChanged("MaxFrequency");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        OcaParametricEQShape tmp;
+        OCP1.DecoderEnum8<OcaParametricEQShape>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Shape = tmp;
+          OnPropertyChanged("Shape");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _WidthParameter = tmp;
+          OnPropertyChanged("WidthParameter");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinWidthParameter = tmp;
+          OnPropertyChanged("MinWidthParameter");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxWidthParameter = tmp;
+          OnPropertyChanged("MaxWidthParameter");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _InBandGain = tmp;
+          OnPropertyChanged("InBandGain");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinInBandGain = tmp;
+          OnPropertyChanged("MinInBandGain");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxInBandGain = tmp;
+          OnPropertyChanged("MaxInBandGain");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 5) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ShapeParameter = tmp;
+          OnPropertyChanged("ShapeParameter");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinShapeParameter = tmp;
+          OnPropertyChanged("MinShapeParameter");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxShapeParameter = tmp;
+          OnPropertyChanged("MaxShapeParameter");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchFrequency());
+      ret.Add(FetchShape());
+      ret.Add(FetchWidthParameter());
+      ret.Add(FetchInBandGain());
+      ret.Add(FetchShapeParameter());
+  
+      return ret;
+    }
+  
   }
   
   /// A generic Z-domain rational polynomial filter section: A(0) + A(1)z +
@@ -2207,6 +3830,62 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+  
+  
+    private System.Single? _SampleRate;
+    public System.Single? MinSampleRate;
+    public System.Single? MaxSampleRate;
+  
+    public async Task FetchSampleRate() {
+      try {
+        var tmp = await GetSampleRate();
+  
+        _SampleRate = tmp.Item1;
+        if (tmp.Count > 1)
+          MinSampleRate = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxSampleRate = tmp.Item3;
+        OnPropertyChanged("SampleRate");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Sample rate inside the filter. We can't assume it's the same as the
+    /// device input or output rate.
+    public System.Single? SampleRate {
+      get {
+        return _SampleRate;
+      }
+    }
+  
+    private System.Byte? _MaxOrder;
+  
+    public async Task FetchMaxOrder() {
+      try {
+        var tmp = await GetMaxOrder();
+  
+        _MaxOrder = tmp;
+        OnPropertyChanged("MaxOrder");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Maximum order of A[] and B[], i.e. the maximum size of the A[] and B[]
+    /// arrays. Readonly.
+    public System.Byte? MaxOrder {
+      get {
+        return _MaxOrder;
+      }
+    }
   
   
   
@@ -2362,6 +4041,72 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 3) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _SampleRate = tmp;
+          OnPropertyChanged("SampleRate");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinSampleRate = tmp;
+          OnPropertyChanged("MinSampleRate");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxSampleRate = tmp;
+          OnPropertyChanged("MaxSampleRate");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        System.Byte tmp;
+        OCP1.DecodeUInt8(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _MaxOrder = tmp;
+          OnPropertyChanged("MaxOrder");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchSampleRate());
+      ret.Add(FetchMaxOrder());
+  
+      return ret;
+    }
+  
   }
   
   /// A finite impulse response (FIR) filter.
@@ -2376,6 +4121,90 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.UInt32? _Length;
+    public System.UInt32? MinLength;
+    public System.UInt32? MaxLength;
+  
+    public async Task FetchLength() {
+      try {
+        var tmp = await GetLength();
+  
+        _Length = tmp.Item1;
+        if (tmp.Count > 1)
+          MinLength = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxLength = tmp.Item3;
+        OnPropertyChanged("Length");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Length of the filter, in samples. Readonly. Value is set when
+    /// SetCoefficients(...) method executes.
+    public System.UInt32? Length {
+      get {
+        return _Length;
+      }
+    }
+  
+    private System.Single[] _Coefficients;
+  
+    public async Task FetchCoefficients() {
+      try {
+        var tmp = await GetCoefficients();
+  
+        _Coefficients = tmp;
+        OnPropertyChanged("Coefficients");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Array of FIR Coefficients. The size of the array (number of entries)
+    /// is equal to the Order property plus 1.
+    public System.Single[] Coefficients {
+      get {
+        return _Coefficients;
+      }
+    }
+  
+    private System.Single? _SampleRate;
+    public System.Single? MinSampleRate;
+    public System.Single? MaxSampleRate;
+  
+    public async Task FetchSampleRate() {
+      try {
+        var tmp = await GetSampleRate();
+  
+        _SampleRate = tmp.Item1;
+        if (tmp.Count > 1)
+          MinSampleRate = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxSampleRate = tmp.Item3;
+        OnPropertyChanged("SampleRate");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Sample rate inside the filter. We can't assume it's the same as the
+    /// device input or output rate.
+    public System.Single? SampleRate {
+      get {
+        return _SampleRate;
+      }
+    }
   
   
   
@@ -2534,6 +4363,101 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.UInt32 tmp;
+        OCP1.DecodeUInt32(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Length = tmp;
+          OnPropertyChanged("Length");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinLength = tmp;
+          OnPropertyChanged("MinLength");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxLength = tmp;
+          OnPropertyChanged("MaxLength");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        System.Single[] tmp;
+        OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Coefficients = tmp;
+          OnPropertyChanged("Coefficients");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _SampleRate = tmp;
+          OnPropertyChanged("SampleRate");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinSampleRate = tmp;
+          OnPropertyChanged("MinSampleRate");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxSampleRate = tmp;
+          OnPropertyChanged("MaxSampleRate");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchLength());
+      ret.Add(FetchCoefficients());
+      ret.Add(FetchSampleRate());
+  
+      return ret;
+    }
+  
   }
   
   /// An arbitrary-curve filter, with transfer function specified as
@@ -2549,6 +4473,105 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private OcaTransferFunction _TransferFunction;
+  
+    public async Task FetchTransferFunction() {
+      try {
+        var tmp = await GetTransferFunction();
+  
+        _TransferFunction = tmp;
+        OnPropertyChanged("TransferFunction");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Transfer function of the filter.
+    public OcaTransferFunction TransferFunction {
+      get {
+        return _TransferFunction;
+      }
+    }
+  
+    private System.Single? _SampleRate;
+    public System.Single? MinSampleRate;
+    public System.Single? MaxSampleRate;
+  
+    public async Task FetchSampleRate() {
+      try {
+        var tmp = await GetSampleRate();
+  
+        _SampleRate = tmp.Item1;
+        if (tmp.Count > 1)
+          MinSampleRate = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxSampleRate = tmp.Item3;
+        OnPropertyChanged("SampleRate");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Sample rate inside the filter. We can't assume it's the same as the
+    /// device input or output rate.
+    public System.Single? SampleRate {
+      get {
+        return _SampleRate;
+      }
+    }
+  
+    private System.UInt32? _TFMinLength;
+  
+    public async Task FetchTFMinLength() {
+      try {
+        var tmp = await GetTFMinLength();
+  
+        _TFMinLength = tmp;
+        OnPropertyChanged("TFMinLength");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Minimum number of points that transfer function must specify
+    public System.UInt32? TFMinLength {
+      get {
+        return _TFMinLength;
+      }
+    }
+  
+    private System.UInt32? _TFMaxLength;
+  
+    public async Task FetchTFMaxLength() {
+      try {
+        var tmp = await GetTFMaxLength();
+  
+        _TFMaxLength = tmp;
+        OnPropertyChanged("TFMaxLength");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Maximum number of points that transfer function may specify
+    public System.UInt32? TFMaxLength {
+      get {
+        return _TFMaxLength;
+      }
+    }
   
   
   
@@ -2571,24 +4594,20 @@ namespace DeusO.AES70.Controller {
     }
     
     /// Sets the complex transfer function.
-    public async Task SetTransferFunction(System.Single[] Frequency, System.Single[] Amplitude, System.Single[] Phase)
+    public async Task SetTransferFunction(OcaTransferFunction TransferFunction)
     {
       Parameters p;
       {
         uint bytes = 0;
     
-        bytes += 2 + (uint)Frequency.Length * 4;
-        bytes += 2 + (uint)Amplitude.Length * 4;
-        bytes += 2 + (uint)Phase.Length * 4;
+        bytes += TransferFunction.OCP1EncodedLength();
     
         byte[] buffer = new byte[bytes];
         uint pos = 0;
     
-        pos = OCP1.EncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, Frequency);
-        pos = OCP1.EncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, Amplitude);
-        pos = OCP1.EncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, Phase);
+        pos = OCP1.EncodeClass<OcaTransferFunction>()(buffer, pos, TransferFunction);
       
-        p = new Parameters(3, buffer);
+        p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
     
@@ -2707,6 +4726,106 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        OcaTransferFunction tmp;
+        OcaTransferFunction.OCP1Decode(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _TransferFunction = tmp;
+          OnPropertyChanged("TransferFunction");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _SampleRate = tmp;
+          OnPropertyChanged("SampleRate");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinSampleRate = tmp;
+          OnPropertyChanged("MinSampleRate");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxSampleRate = tmp;
+          OnPropertyChanged("MaxSampleRate");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        System.UInt32 tmp;
+        OCP1.DecodeUInt32(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _TFMinLength = tmp;
+          OnPropertyChanged("TFMinLength");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        System.UInt32 tmp;
+        OCP1.DecodeUInt32(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _TFMaxLength = tmp;
+          OnPropertyChanged("TFMaxLength");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchTransferFunction());
+      ret.Add(FetchSampleRate());
+      ret.Add(FetchTFMinLength());
+      ret.Add(FetchTFMaxLength());
+  
+      return ret;
+    }
+  
   }
   
   /// A multipurpose dynamics processor. Can be configured as compressor,
@@ -2726,6 +4845,390 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Boolean? _Triggered;
+  
+    public async Task FetchTriggered() {
+      try {
+        var tmp = await GetTriggered();
+  
+        _Triggered = tmp;
+        OnPropertyChanged("Triggered");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Read-only property that indicates whether the dynamics processor is
+    /// currently triggered (i.e. the signal level is above upper threshold or
+    /// below lower threshold). This property can be monitored via a periodic
+    /// event subscription.
+    public System.Boolean? Triggered {
+      get {
+        return _Triggered;
+      }
+    }
+  
+    private System.Single? _DynamicGain;
+  
+    public async Task FetchDynamicGain() {
+      try {
+        var tmp = await GetDynamicGain();
+  
+        _DynamicGain = tmp;
+        OnPropertyChanged("DynamicGain");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Current instantaneous gain of dynamics object. Readonly.
+    public System.Single? DynamicGain {
+      get {
+        return _DynamicGain;
+      }
+    }
+  
+    private OcaDynamicsFunction _Function;
+  
+    public async Task FetchFunction() {
+      try {
+        var tmp = await GetFunction();
+  
+        _Function = tmp;
+        OnPropertyChanged("Function");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Dynamics element function - compressor, limiter, expander, etc.
+    public OcaDynamicsFunction Function {
+      get {
+        return _Function;
+      }
+    }
+  
+    private System.Single? _Ratio;
+    public System.Single? MinRatio;
+    public System.Single? MaxRatio;
+  
+    public async Task FetchRatio() {
+      try {
+        var tmp = await GetRatio();
+  
+        _Ratio = tmp.Item1;
+        if (tmp.Count > 1)
+          MinRatio = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxRatio = tmp.Item3;
+        OnPropertyChanged("Ratio");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// DEPRECATED PROPERTY - please use property Slope instead. Compression
+    /// or expansion ratio. For Function = Compress or Limit, value is d(input
+    /// amplitude)/d(output amplitude). For Function = Expand or Gate, value
+    /// is d(output amplitude)/d(input amplitude).
+    public System.Single? Ratio {
+      get {
+        return _Ratio;
+      }
+    }
+  
+    private OcaDBr _Threshold;
+    public System.Single? MinThreshold;
+    public System.Single? MaxThreshold;
+  
+    public async Task FetchThreshold() {
+      try {
+        var tmp = await GetThreshold();
+  
+        _Threshold = tmp.Item1;
+        if (tmp.Count > 1)
+          MinThreshold = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxThreshold = tmp.Item3;
+        OnPropertyChanged("Threshold");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Compression or expansion threshold.
+    public OcaDBr Threshold {
+      get {
+        return _Threshold;
+      }
+    }
+  
+    private OcaPresentationUnit _ThresholdPresentationUnits;
+  
+    public async Task FetchThresholdPresentationUnits() {
+      try {
+        var tmp = await GetThresholdPresentationUnits();
+  
+        _ThresholdPresentationUnits = tmp;
+        OnPropertyChanged("ThresholdPresentationUnits");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Compression or expansion threshold presentation units.
+    public OcaPresentationUnit ThresholdPresentationUnits {
+      get {
+        return _ThresholdPresentationUnits;
+      }
+    }
+  
+    private OcaLevelDetectionLaw _DetectorLaw;
+  
+    public async Task FetchDetectorLaw() {
+      try {
+        var tmp = await GetDetectorLaw();
+  
+        _DetectorLaw = tmp;
+        OnPropertyChanged("DetectorLaw");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    public OcaLevelDetectionLaw DetectorLaw {
+      get {
+        return _DetectorLaw;
+      }
+    }
+  
+    private System.Single? _AttackTime;
+    public System.Single? MinAttackTime;
+    public System.Single? MaxAttackTime;
+  
+    public async Task FetchAttackTime() {
+      try {
+        var tmp = await GetAttackTime();
+  
+        _AttackTime = tmp.Item1;
+        if (tmp.Count > 1)
+          MinAttackTime = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxAttackTime = tmp.Item3;
+        OnPropertyChanged("AttackTime");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Attack time in seconds.
+    public System.Single? AttackTime {
+      get {
+        return _AttackTime;
+      }
+    }
+  
+    private System.Single? _ReleaseTime;
+    public System.Single? MinReleaseTime;
+    public System.Single? MaxReleaseTime;
+  
+    public async Task FetchReleaseTime() {
+      try {
+        var tmp = await GetReleaseTime();
+  
+        _ReleaseTime = tmp.Item1;
+        if (tmp.Count > 1)
+          MinReleaseTime = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxReleaseTime = tmp.Item3;
+        OnPropertyChanged("ReleaseTime");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Release time in seconds.
+    public System.Single? ReleaseTime {
+      get {
+        return _ReleaseTime;
+      }
+    }
+  
+    private System.Single? _HoldTime;
+    public System.Single? MinHoldTime;
+    public System.Single? MaxHoldTime;
+  
+    public async Task FetchHoldTime() {
+      try {
+        var tmp = await GetHoldTime();
+  
+        _HoldTime = tmp.Item1;
+        if (tmp.Count > 1)
+          MinHoldTime = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxHoldTime = tmp.Item3;
+        OnPropertyChanged("HoldTime");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Hold time in seconds.
+    public System.Single? HoldTime {
+      get {
+        return _HoldTime;
+      }
+    }
+  
+    private System.Single? _DynamicGainCeiling;
+    public System.Single? MinDynamicGainCeiling;
+    public System.Single? MaxDynamicGainCeiling;
+  
+    public async Task FetchDynamicGainCeiling() {
+      try {
+        var tmp = await GetDynamicGainCeiling();
+  
+        _DynamicGainCeiling = tmp.Item1;
+        if (tmp.Count > 1)
+          MinDynamicGainCeiling = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxDynamicGainCeiling = tmp.Item3;
+        OnPropertyChanged("DynamicGainCeiling");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Upper limit for DynamicGain
+    public System.Single? DynamicGainCeiling {
+      get {
+        return _DynamicGainCeiling;
+      }
+    }
+  
+    private System.Single? _DynamicGainFloor;
+    public System.Single? MinDynamicGainFloor;
+    public System.Single? MaxDynamicGainFloor;
+  
+    public async Task FetchDynamicGainFloor() {
+      try {
+        var tmp = await GetDynamicGainFloor();
+  
+        _DynamicGainFloor = tmp.Item1;
+        if (tmp.Count > 1)
+          MinDynamicGainFloor = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxDynamicGainFloor = tmp.Item3;
+        OnPropertyChanged("DynamicGainFloor");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Lower limit for for DynamicGain
+    public System.Single? DynamicGainFloor {
+      get {
+        return _DynamicGainFloor;
+      }
+    }
+  
+    private System.Single? _KneeParameter;
+    public System.Single? MinKneeParameter;
+    public System.Single? MaxKneeParameter;
+  
+    public async Task FetchKneeParameter() {
+      try {
+        var tmp = await GetKneeParameter();
+  
+        _KneeParameter = tmp.Item1;
+        if (tmp.Count > 1)
+          MinKneeParameter = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxKneeParameter = tmp.Item3;
+        OnPropertyChanged("KneeParameter");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Soft knee parameter. Interpretation is device-dependent.
+    public System.Single? KneeParameter {
+      get {
+        return _KneeParameter;
+      }
+    }
+  
+    private System.Single? _Slope;
+    public System.Single? MinSlope;
+    public System.Single? MaxSlope;
+  
+    public async Task FetchSlope() {
+      try {
+        var tmp = await GetSlope();
+  
+        _Slope = tmp.Item1;
+        if (tmp.Count > 1)
+          MinSlope = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxSlope = tmp.Item3;
+        OnPropertyChanged("Slope");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Slope of transfer function = d(output amplitude) / d(input amplitude).
+    /// See notes for class OcaDynamicsCurve for further detail. Note that the
+    /// definition of this value does not depend on the value of property
+    /// Function.
+    public System.Single? Slope {
+      get {
+        return _Slope;
+      }
+    }
   
   
   
@@ -3478,6 +5981,372 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Boolean tmp;
+        OCP1.DecodeBoolean(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Triggered = tmp;
+          OnPropertyChanged("Triggered");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _DynamicGain = tmp;
+          OnPropertyChanged("DynamicGain");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        OcaDynamicsFunction tmp;
+        OCP1.DecoderEnum8<OcaDynamicsFunction>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Function = tmp;
+          OnPropertyChanged("Function");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Ratio = tmp;
+          OnPropertyChanged("Ratio");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinRatio = tmp;
+          OnPropertyChanged("MinRatio");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxRatio = tmp;
+          OnPropertyChanged("MaxRatio");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 5) {
+        OcaDBr tmp;
+        OcaDBr.OCP1Decode(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Threshold = tmp;
+          OnPropertyChanged("Threshold");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinThreshold = tmp;
+          OnPropertyChanged("MinThreshold");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxThreshold = tmp;
+          OnPropertyChanged("MaxThreshold");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 6) {
+        OcaPresentationUnit tmp;
+        OCP1.DecoderEnum8<OcaPresentationUnit>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ThresholdPresentationUnits = tmp;
+          OnPropertyChanged("ThresholdPresentationUnits");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 7) {
+        OcaLevelDetectionLaw tmp;
+        OCP1.DecoderEnum8<OcaLevelDetectionLaw>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _DetectorLaw = tmp;
+          OnPropertyChanged("DetectorLaw");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 8) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _AttackTime = tmp;
+          OnPropertyChanged("AttackTime");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinAttackTime = tmp;
+          OnPropertyChanged("MinAttackTime");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxAttackTime = tmp;
+          OnPropertyChanged("MaxAttackTime");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 9) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ReleaseTime = tmp;
+          OnPropertyChanged("ReleaseTime");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinReleaseTime = tmp;
+          OnPropertyChanged("MinReleaseTime");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxReleaseTime = tmp;
+          OnPropertyChanged("MaxReleaseTime");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 10) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _HoldTime = tmp;
+          OnPropertyChanged("HoldTime");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinHoldTime = tmp;
+          OnPropertyChanged("MinHoldTime");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxHoldTime = tmp;
+          OnPropertyChanged("MaxHoldTime");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 11) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _DynamicGainCeiling = tmp;
+          OnPropertyChanged("DynamicGainCeiling");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinDynamicGainCeiling = tmp;
+          OnPropertyChanged("MinDynamicGainCeiling");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxDynamicGainCeiling = tmp;
+          OnPropertyChanged("MaxDynamicGainCeiling");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 12) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _DynamicGainFloor = tmp;
+          OnPropertyChanged("DynamicGainFloor");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinDynamicGainFloor = tmp;
+          OnPropertyChanged("MinDynamicGainFloor");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxDynamicGainFloor = tmp;
+          OnPropertyChanged("MaxDynamicGainFloor");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 13) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _KneeParameter = tmp;
+          OnPropertyChanged("KneeParameter");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinKneeParameter = tmp;
+          OnPropertyChanged("MinKneeParameter");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxKneeParameter = tmp;
+          OnPropertyChanged("MaxKneeParameter");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 14) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Slope = tmp;
+          OnPropertyChanged("Slope");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinSlope = tmp;
+          OnPropertyChanged("MinSlope");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxSlope = tmp;
+          OnPropertyChanged("MaxSlope");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchTriggered());
+      ret.Add(FetchDynamicGain());
+      ret.Add(FetchFunction());
+      ret.Add(FetchRatio());
+      ret.Add(FetchThreshold());
+      ret.Add(FetchThresholdPresentationUnits());
+      ret.Add(FetchDetectorLaw());
+      ret.Add(FetchAttackTime());
+      ret.Add(FetchReleaseTime());
+      ret.Add(FetchHoldTime());
+      ret.Add(FetchDynamicGainCeiling());
+      ret.Add(FetchDynamicGainFloor());
+      ret.Add(FetchKneeParameter());
+      ret.Add(FetchSlope());
+  
+      return ret;
+    }
+  
   }
   
   /// Dynamics element : side-chain detector.
@@ -3492,6 +6361,116 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private OcaLevelDetectionLaw _Law;
+  
+    public async Task FetchLaw() {
+      try {
+        var tmp = await GetLaw();
+  
+        _Law = tmp;
+        OnPropertyChanged("Law");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Level detection law: RMS, Peak, possibly others
+    public OcaLevelDetectionLaw Law {
+      get {
+        return _Law;
+      }
+    }
+  
+    private System.Single? _AttackTime;
+    public System.Single? MinAttackTime;
+    public System.Single? MaxAttackTime;
+  
+    public async Task FetchAttackTime() {
+      try {
+        var tmp = await GetAttackTime();
+  
+        _AttackTime = tmp.Item1;
+        if (tmp.Count > 1)
+          MinAttackTime = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxAttackTime = tmp.Item3;
+        OnPropertyChanged("AttackTime");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Detector attack time in seconds.
+    public System.Single? AttackTime {
+      get {
+        return _AttackTime;
+      }
+    }
+  
+    private System.Single? _ReleaseTime;
+    public System.Single? MinReleaseTime;
+    public System.Single? MaxReleaseTime;
+  
+    public async Task FetchReleaseTime() {
+      try {
+        var tmp = await GetReleaseTime();
+  
+        _ReleaseTime = tmp.Item1;
+        if (tmp.Count > 1)
+          MinReleaseTime = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxReleaseTime = tmp.Item3;
+        OnPropertyChanged("ReleaseTime");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Detector release time in seconds.
+    public System.Single? ReleaseTime {
+      get {
+        return _ReleaseTime;
+      }
+    }
+  
+    private System.Single? _HoldTime;
+    public System.Single? MinHoldTime;
+    public System.Single? MaxHoldTime;
+  
+    public async Task FetchHoldTime() {
+      try {
+        var tmp = await GetHoldTime();
+  
+        _HoldTime = tmp.Item1;
+        if (tmp.Count > 1)
+          MinHoldTime = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxHoldTime = tmp.Item3;
+        OnPropertyChanged("HoldTime");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Detector hold time in seconds.
+    public System.Single? HoldTime {
+      get {
+        return _HoldTime;
+      }
+    }
   
   
   
@@ -3602,21 +6581,10 @@ namespace DeusO.AES70.Controller {
     
     /// Gets the value of the ReleaseTime property. The return value indicates
     /// if the value was successfully retrieved.
-    public async Task<Arguments<System.Single, System.Single>> GetReleaseTime(System.Single Time)
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReleaseTime()
     {
       Parameters p;
-      {
-        uint bytes = 0;
-    
-        bytes += 4;
-    
-        byte[] buffer = new byte[bytes];
-        uint pos = 0;
-    
-        pos = OCP1.EncodeSingle(buffer, pos, Time);
-      
-        p = new Parameters(1, buffer);
-      }
+      p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
     
       if (response.status != OcaStatus.OK) {
@@ -3628,19 +6596,22 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
+        System.Single Time;
         System.Single minTime;
         System.Single maxTime;
         do {
-          if (count > 2)
-            count = 2;
+          if (count > 3)
+            count = 3;
     
           if (count == 0) break;
-          pos = OCP1.DecodeSingle(p.data, pos, out minTime);
+          pos = OCP1.DecodeSingle(p.data, pos, out Time);
           if (count == 1) break;
+          pos = OCP1.DecodeSingle(p.data, pos, out minTime);
+          if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxTime);
         } while (false);
     
-        return new Arguments<System.Single, System.Single>(count, minTime, maxTime);
+        return new Arguments<System.Single, System.Single, System.Single>(count, Time, minTime, maxTime);
       }
     }
     
@@ -3746,6 +6717,130 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        OcaLevelDetectionLaw tmp;
+        OCP1.DecoderEnum8<OcaLevelDetectionLaw>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Law = tmp;
+          OnPropertyChanged("Law");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _AttackTime = tmp;
+          OnPropertyChanged("AttackTime");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinAttackTime = tmp;
+          OnPropertyChanged("MinAttackTime");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxAttackTime = tmp;
+          OnPropertyChanged("MaxAttackTime");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ReleaseTime = tmp;
+          OnPropertyChanged("ReleaseTime");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinReleaseTime = tmp;
+          OnPropertyChanged("MinReleaseTime");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxReleaseTime = tmp;
+          OnPropertyChanged("MaxReleaseTime");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _HoldTime = tmp;
+          OnPropertyChanged("HoldTime");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinHoldTime = tmp;
+          OnPropertyChanged("MinHoldTime");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxHoldTime = tmp;
+          OnPropertyChanged("MaxHoldTime");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchLaw());
+      ret.Add(FetchAttackTime());
+      ret.Add(FetchReleaseTime());
+      ret.Add(FetchHoldTime());
+  
+      return ret;
+    }
+  
   }
   
   /// Dynamic compression / expansion curve. Curve means a function that
@@ -3799,6 +6894,180 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Byte? _nSegments;
+    public System.Byte? MinnSegments;
+    public System.Byte? MaxnSegments;
+  
+    public async Task FetchnSegments() {
+      try {
+        var tmp = await GetNSegments();
+  
+        _nSegments = tmp.Item1;
+        if (tmp.Count > 1)
+          MinnSegments = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxnSegments = tmp.Item3;
+        OnPropertyChanged("nSegments");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Number of curve segments.
+    public System.Byte? nSegments {
+      get {
+        return _nSegments;
+      }
+    }
+  
+    private OcaDBr[] _Threshold;
+    public System.Single? MinThreshold;
+    public System.Single? MaxThreshold;
+  
+    public async Task FetchThreshold() {
+      try {
+        var tmp = await GetThreshold();
+  
+        _Threshold = tmp.Item1;
+        if (tmp.Count > 1)
+          MinThreshold = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxThreshold = tmp.Item3;
+        OnPropertyChanged("Threshold");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// T[1..n-1]. See class description for details.
+    public OcaDBr[] Threshold {
+      get {
+        return _Threshold;
+      }
+    }
+  
+    private System.Single[] _Slope;
+    public System.Single[] MinSlope;
+    public System.Single[] MaxSlope;
+  
+    public async Task FetchSlope() {
+      try {
+        var tmp = await GetSlope();
+  
+        _Slope = tmp.Item1;
+        if (tmp.Count > 1)
+          MinSlope = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxSlope = tmp.Item3;
+        OnPropertyChanged("Slope");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// S[1..n]. See class description for details.
+    public System.Single[] Slope {
+      get {
+        return _Slope;
+      }
+    }
+  
+    private System.Single[] _KneeParameter;
+    public System.Single[] MinKneeParameter;
+    public System.Single[] MaxKneeParameter;
+  
+    public async Task FetchKneeParameter() {
+      try {
+        var tmp = await GetKneeParameter();
+  
+        _KneeParameter = tmp.Item1;
+        if (tmp.Count > 1)
+          MinKneeParameter = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxKneeParameter = tmp.Item3;
+        OnPropertyChanged("KneeParameter");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// K[1..n]. See class description for details.
+    public System.Single[] KneeParameter {
+      get {
+        return _KneeParameter;
+      }
+    }
+  
+    private System.Single? _DynamicGainFloor;
+    public System.Single? MinDynamicGainFloor;
+    public System.Single? MaxDynamicGainFloor;
+  
+    public async Task FetchDynamicGainFloor() {
+      try {
+        var tmp = await GetDynamicGainFloor();
+  
+        _DynamicGainFloor = tmp.Item1;
+        if (tmp.Count > 1)
+          MinDynamicGainFloor = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxDynamicGainFloor = tmp.Item3;
+        OnPropertyChanged("DynamicGainFloor");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Lowest allowed dynamic gain value. See class description for details.
+    public System.Single? DynamicGainFloor {
+      get {
+        return _DynamicGainFloor;
+      }
+    }
+  
+    private System.Single? _DynamicGainCeiling;
+    public System.Single? MinDynamicGainCeiling;
+    public System.Single? MaxDynamicGainCeiling;
+  
+    public async Task FetchDynamicGainCeiling() {
+      try {
+        var tmp = await GetDynamicGainCeiling();
+  
+        _DynamicGainCeiling = tmp.Item1;
+        if (tmp.Count > 1)
+          MinDynamicGainCeiling = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxDynamicGainCeiling = tmp.Item3;
+        OnPropertyChanged("DynamicGainCeiling");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Highest allowed dynamic gain value. See class description for details.
+    public System.Single? DynamicGainCeiling {
+      get {
+        return _DynamicGainCeiling;
+      }
+    }
   
   
   
@@ -3869,7 +7138,7 @@ namespace DeusO.AES70.Controller {
     
     /// Gets the list of Threshold values. The return value indicates whether
     /// the data was successfully retrieved.
-    public async Task<Arguments<OcaDBr, System.Single, System.Single>> GetThreshold()
+    public async Task<Arguments<OcaDBr[], System.Single, System.Single>> GetThreshold()
     {
       Parameters p;
       p = new Parameters();
@@ -3884,7 +7153,7 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        OcaDBr Threshold;
+        OcaDBr[] Threshold;
         System.Single minThreshold;
         System.Single maxThreshold;
         do {
@@ -3892,14 +7161,14 @@ namespace DeusO.AES70.Controller {
             count = 3;
     
           if (count == 0) break;
-          pos = OcaDBr.OCP1Decode(p.data, pos, out Threshold);
+          pos = OCP1.DecoderArray<OcaDBr>(OcaDBr.OCP1Decode)(p.data, pos, out Threshold);
           if (count == 1) break;
           pos = OCP1.DecodeSingle(p.data, pos, out minThreshold);
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxThreshold);
         } while (false);
     
-        return new Arguments<OcaDBr, System.Single, System.Single>(count, Threshold, minThreshold, maxThreshold);
+        return new Arguments<OcaDBr[], System.Single, System.Single>(count, Threshold, minThreshold, maxThreshold);
       }
     }
     
@@ -4192,6 +7461,200 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Byte tmp;
+        OCP1.DecodeUInt8(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _nSegments = tmp;
+          OnPropertyChanged("nSegments");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinnSegments = tmp;
+          OnPropertyChanged("MinnSegments");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxnSegments = tmp;
+          OnPropertyChanged("MaxnSegments");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        OcaDBr[] tmp;
+        OCP1.DecoderArray<OcaDBr>(OcaDBr.OCP1Decode)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Threshold = tmp;
+          OnPropertyChanged("Threshold");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinThreshold = tmp;
+          OnPropertyChanged("MinThreshold");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxThreshold = tmp;
+          OnPropertyChanged("MaxThreshold");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        System.Single[] tmp;
+        OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Slope = tmp;
+          OnPropertyChanged("Slope");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinSlope = tmp;
+          OnPropertyChanged("MinSlope");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxSlope = tmp;
+          OnPropertyChanged("MaxSlope");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        System.Single[] tmp;
+        OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _KneeParameter = tmp;
+          OnPropertyChanged("KneeParameter");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinKneeParameter = tmp;
+          OnPropertyChanged("MinKneeParameter");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxKneeParameter = tmp;
+          OnPropertyChanged("MaxKneeParameter");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 5) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _DynamicGainFloor = tmp;
+          OnPropertyChanged("DynamicGainFloor");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinDynamicGainFloor = tmp;
+          OnPropertyChanged("MinDynamicGainFloor");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxDynamicGainFloor = tmp;
+          OnPropertyChanged("MaxDynamicGainFloor");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 6) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _DynamicGainCeiling = tmp;
+          OnPropertyChanged("DynamicGainCeiling");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinDynamicGainCeiling = tmp;
+          OnPropertyChanged("MinDynamicGainCeiling");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxDynamicGainCeiling = tmp;
+          OnPropertyChanged("MaxDynamicGainCeiling");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchnSegments());
+      ret.Add(FetchThreshold());
+      ret.Add(FetchSlope());
+      ret.Add(FetchKneeParameter());
+      ret.Add(FetchDynamicGainFloor());
+      ret.Add(FetchDynamicGainCeiling());
+  
+      return ret;
+    }
+  
   }
   
   /// Multiwaveform signal generator with optional sweep capability.
@@ -4206,6 +7669,217 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Single? _Frequency1;
+    public System.Single? MinFrequency1;
+    public System.Single? MaxFrequency1;
+  
+    public async Task FetchFrequency1() {
+      try {
+        var tmp = await GetFrequency1();
+  
+        _Frequency1 = tmp.Item1;
+        if (tmp.Count > 1)
+          MinFrequency1 = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxFrequency1 = tmp.Item3;
+        OnPropertyChanged("Frequency1");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Center frequency or sweep start frequency.
+    public System.Single? Frequency1 {
+      get {
+        return _Frequency1;
+      }
+    }
+  
+    private System.Single? _Frequency2;
+    public System.Single? MinFrequency2;
+    public System.Single? MaxFrequency2;
+  
+    public async Task FetchFrequency2() {
+      try {
+        var tmp = await GetFrequency2();
+  
+        _Frequency2 = tmp.Item1;
+        if (tmp.Count > 1)
+          MinFrequency2 = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxFrequency2 = tmp.Item3;
+        OnPropertyChanged("Frequency2");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Sweep end frequency.
+    public System.Single? Frequency2 {
+      get {
+        return _Frequency2;
+      }
+    }
+  
+    private System.Single? _Level;
+    public System.Single? MinLevel;
+    public System.Single? MaxLevel;
+  
+    public async Task FetchLevel() {
+      try {
+        var tmp = await GetLevel();
+  
+        _Level = tmp.Item1;
+        if (tmp.Count > 1)
+          MinLevel = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxLevel = tmp.Item3;
+        OnPropertyChanged("Level");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Output level in dB relative to device-defined zero level.
+    public System.Single? Level {
+      get {
+        return _Level;
+      }
+    }
+  
+    private OcaWaveformType _Waveform;
+  
+    public async Task FetchWaveform() {
+      try {
+        var tmp = await GetWaveform();
+  
+        _Waveform = tmp;
+        OnPropertyChanged("Waveform");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// The waveform type this generator generates (e.g. sine, square, noise,
+    /// etc.).
+    public OcaWaveformType Waveform {
+      get {
+        return _Waveform;
+      }
+    }
+  
+    private OcaSweepType _SweepType;
+  
+    public async Task FetchSweepType() {
+      try {
+        var tmp = await GetSweepType();
+  
+        _SweepType = tmp;
+        OnPropertyChanged("SweepType");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// The sweep type of the signal generator: None for no sweep, linear or
+    /// logarithmic if sweep is generated.
+    public OcaSweepType SweepType {
+      get {
+        return _SweepType;
+      }
+    }
+  
+    private System.Single? _SweepTime;
+    public System.Single? MinSweepTime;
+    public System.Single? MaxSweepTime;
+  
+    public async Task FetchSweepTime() {
+      try {
+        var tmp = await GetSweepTime();
+  
+        _SweepTime = tmp.Item1;
+        if (tmp.Count > 1)
+          MinSweepTime = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxSweepTime = tmp.Item3;
+        OnPropertyChanged("SweepTime");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Duration of sweep in seconds.
+    public System.Single? SweepTime {
+      get {
+        return _SweepTime;
+      }
+    }
+  
+    private System.Boolean? _SweepRepeat;
+  
+    public async Task FetchSweepRepeat() {
+      try {
+        var tmp = await GetSweepRepeat();
+  
+        _SweepRepeat = tmp;
+        OnPropertyChanged("SweepRepeat");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Indicates whether the sweep is repeated (true) or is one-shot (false).
+    public System.Boolean? SweepRepeat {
+      get {
+        return _SweepRepeat;
+      }
+    }
+  
+    private System.Boolean? _Generating;
+  
+    public async Task FetchGenerating() {
+      try {
+        var tmp = await GetGenerating();
+  
+        _Generating = tmp;
+        OnPropertyChanged("Generating");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Read-only property that indicates whether the generator is producing
+    /// output (true) or not (false).
+    public System.Boolean? Generating {
+      get {
+        return _Generating;
+      }
+    }
   
   
   
@@ -4650,6 +8324,210 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Frequency1 = tmp;
+          OnPropertyChanged("Frequency1");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinFrequency1 = tmp;
+          OnPropertyChanged("MinFrequency1");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxFrequency1 = tmp;
+          OnPropertyChanged("MaxFrequency1");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Frequency2 = tmp;
+          OnPropertyChanged("Frequency2");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinFrequency2 = tmp;
+          OnPropertyChanged("MinFrequency2");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxFrequency2 = tmp;
+          OnPropertyChanged("MaxFrequency2");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Level = tmp;
+          OnPropertyChanged("Level");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinLevel = tmp;
+          OnPropertyChanged("MinLevel");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxLevel = tmp;
+          OnPropertyChanged("MaxLevel");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        OcaWaveformType tmp;
+        OCP1.DecoderEnum8<OcaWaveformType>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Waveform = tmp;
+          OnPropertyChanged("Waveform");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 5) {
+        OcaSweepType tmp;
+        OCP1.DecoderEnum8<OcaSweepType>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _SweepType = tmp;
+          OnPropertyChanged("SweepType");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 6) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _SweepTime = tmp;
+          OnPropertyChanged("SweepTime");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinSweepTime = tmp;
+          OnPropertyChanged("MinSweepTime");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxSweepTime = tmp;
+          OnPropertyChanged("MaxSweepTime");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 7) {
+        System.Boolean tmp;
+        OCP1.DecodeBoolean(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _SweepRepeat = tmp;
+          OnPropertyChanged("SweepRepeat");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 8) {
+        System.Boolean tmp;
+        OCP1.DecodeBoolean(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Generating = tmp;
+          OnPropertyChanged("Generating");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchFrequency1());
+      ret.Add(FetchFrequency2());
+      ret.Add(FetchLevel());
+      ret.Add(FetchWaveform());
+      ret.Add(FetchSweepType());
+      ret.Add(FetchSweepTime());
+      ret.Add(FetchSweepRepeat());
+      ret.Add(FetchGenerating());
+  
+      return ret;
+    }
+  
   }
   
   /// A set of one or more non-network signal inputs. Number of channels is
@@ -4712,6 +8590,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Single? _Temperature;
+    public System.Single? MinTemperature;
+    public System.Single? MaxTemperature;
+  
+    public async Task FetchTemperature() {
+      try {
+        var tmp = await GetTemperature();
+  
+        _Temperature = tmp.Item1;
+        if (tmp.Count > 1)
+          MinTemperature = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxTemperature = tmp.Item3;
+        OnPropertyChanged("Temperature");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// The temperature.
+    public System.Single? Temperature {
+      get {
+        return _Temperature;
+      }
+    }
   
   
   
@@ -4788,6 +8695,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Temperature = tmp;
+          OnPropertyChanged("Temperature");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinTemperature = tmp;
+          OnPropertyChanged("MinTemperature");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxTemperature = tmp;
+          OnPropertyChanged("MaxTemperature");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchTemperature());
+  
+      return ret;
+    }
+  
   }
   
   /// Represents a function that turns on some kind of human-detectable
@@ -4806,6 +8762,29 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Boolean? _active;
+  
+    public async Task Fetchactive() {
+      try {
+        var tmp = await GetActive();
+  
+        _active = tmp;
+        OnPropertyChanged("active");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// True iff indicator is active.
+    public System.Boolean? active {
+      get {
+        return _active;
+      }
+    }
   
   
   
@@ -4863,6 +8842,43 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Boolean tmp;
+        OCP1.DecodeBoolean(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _active = tmp;
+          OnPropertyChanged("active");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(Fetchactive());
+  
+      return ret;
+    }
+  
   }
   
   /// Actuator with no control parameters, used as a simple node to
@@ -4914,6 +8930,29 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Boolean? _Setting;
+  
+    public async Task FetchSetting() {
+      try {
+        var tmp = await GetSetting();
+  
+        _Setting = tmp;
+        OnPropertyChanged("Setting");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Boolean setting.
+    public System.Boolean? Setting {
+      get {
+        return _Setting;
+      }
+    }
   
   
   
@@ -4971,6 +9010,43 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Boolean tmp;
+        OCP1.DecodeBoolean(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Setting = tmp;
+          OnPropertyChanged("Setting");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchSetting());
+  
+      return ret;
+    }
+  
   }
   
   /// Basic int8 actuator.
@@ -4985,6 +9061,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.SByte? _Setting;
+    public System.SByte? MinSetting;
+    public System.SByte? MaxSetting;
+  
+    public async Task FetchSetting() {
+      try {
+        var tmp = await GetSetting();
+  
+        _Setting = tmp.Item1;
+        if (tmp.Count > 1)
+          MinSetting = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxSetting = tmp.Item3;
+        OnPropertyChanged("Setting");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Int8 setting.
+    public System.SByte? Setting {
+      get {
+        return _Setting;
+      }
+    }
   
   
   
@@ -5061,6 +9166,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.SByte tmp;
+        OCP1.DecodeInt8(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Setting = tmp;
+          OnPropertyChanged("Setting");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinSetting = tmp;
+          OnPropertyChanged("MinSetting");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxSetting = tmp;
+          OnPropertyChanged("MaxSetting");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchSetting());
+  
+      return ret;
+    }
+  
   }
   
   /// Basic int16 actuator.
@@ -5075,6 +9229,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Int16? _Setting;
+    public System.Int16? MinSetting;
+    public System.Int16? MaxSetting;
+  
+    public async Task FetchSetting() {
+      try {
+        var tmp = await GetSetting();
+  
+        _Setting = tmp.Item1;
+        if (tmp.Count > 1)
+          MinSetting = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxSetting = tmp.Item3;
+        OnPropertyChanged("Setting");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Int16 setting.
+    public System.Int16? Setting {
+      get {
+        return _Setting;
+      }
+    }
   
   
   
@@ -5151,6 +9334,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Int16 tmp;
+        OCP1.DecodeInt16(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Setting = tmp;
+          OnPropertyChanged("Setting");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinSetting = tmp;
+          OnPropertyChanged("MinSetting");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxSetting = tmp;
+          OnPropertyChanged("MaxSetting");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchSetting());
+  
+      return ret;
+    }
+  
   }
   
   /// Basic int32 actuator.
@@ -5165,6 +9397,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Int32? _Setting;
+    public System.Int32? MinSetting;
+    public System.Int32? MaxSetting;
+  
+    public async Task FetchSetting() {
+      try {
+        var tmp = await GetSetting();
+  
+        _Setting = tmp.Item1;
+        if (tmp.Count > 1)
+          MinSetting = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxSetting = tmp.Item3;
+        OnPropertyChanged("Setting");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Int32 setting.
+    public System.Int32? Setting {
+      get {
+        return _Setting;
+      }
+    }
   
   
   
@@ -5241,6 +9502,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Int32 tmp;
+        OCP1.DecodeInt32(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Setting = tmp;
+          OnPropertyChanged("Setting");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinSetting = tmp;
+          OnPropertyChanged("MinSetting");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxSetting = tmp;
+          OnPropertyChanged("MaxSetting");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchSetting());
+  
+      return ret;
+    }
+  
   }
   
   /// Basic int64 actuator.
@@ -5255,6 +9565,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Int64? _Setting;
+    public System.Int64? MinSetting;
+    public System.Int64? MaxSetting;
+  
+    public async Task FetchSetting() {
+      try {
+        var tmp = await GetSetting();
+  
+        _Setting = tmp.Item1;
+        if (tmp.Count > 1)
+          MinSetting = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxSetting = tmp.Item3;
+        OnPropertyChanged("Setting");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Int64 setting.
+    public System.Int64? Setting {
+      get {
+        return _Setting;
+      }
+    }
   
   
   
@@ -5331,6 +9670,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Int64 tmp;
+        OCP1.DecodeInt64(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Setting = tmp;
+          OnPropertyChanged("Setting");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinSetting = tmp;
+          OnPropertyChanged("MinSetting");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxSetting = tmp;
+          OnPropertyChanged("MaxSetting");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchSetting());
+  
+      return ret;
+    }
+  
   }
   
   /// Basic uint8 actuator.
@@ -5345,6 +9733,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Byte? _Setting;
+    public System.Byte? MinSetting;
+    public System.Byte? MaxSetting;
+  
+    public async Task FetchSetting() {
+      try {
+        var tmp = await GetSetting();
+  
+        _Setting = tmp.Item1;
+        if (tmp.Count > 1)
+          MinSetting = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxSetting = tmp.Item3;
+        OnPropertyChanged("Setting");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Uint8 setting.
+    public System.Byte? Setting {
+      get {
+        return _Setting;
+      }
+    }
   
   
   
@@ -5421,6 +9838,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Byte tmp;
+        OCP1.DecodeUInt8(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Setting = tmp;
+          OnPropertyChanged("Setting");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinSetting = tmp;
+          OnPropertyChanged("MinSetting");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxSetting = tmp;
+          OnPropertyChanged("MaxSetting");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchSetting());
+  
+      return ret;
+    }
+  
   }
   
   /// Basic uint16 actuator.
@@ -5435,6 +9901,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.UInt16? _Setting;
+    public System.UInt16? MinSetting;
+    public System.UInt16? MaxSetting;
+  
+    public async Task FetchSetting() {
+      try {
+        var tmp = await GetSetting();
+  
+        _Setting = tmp.Item1;
+        if (tmp.Count > 1)
+          MinSetting = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxSetting = tmp.Item3;
+        OnPropertyChanged("Setting");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Uint16 setting.
+    public System.UInt16? Setting {
+      get {
+        return _Setting;
+      }
+    }
   
   
   
@@ -5511,6 +10006,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.UInt16 tmp;
+        OCP1.DecodeUInt16(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Setting = tmp;
+          OnPropertyChanged("Setting");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinSetting = tmp;
+          OnPropertyChanged("MinSetting");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxSetting = tmp;
+          OnPropertyChanged("MaxSetting");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchSetting());
+  
+      return ret;
+    }
+  
   }
   
   /// Basic uint32 actuator.
@@ -5524,6 +10068,35 @@ namespace DeusO.AES70.Controller {
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.UInt32? _Setting;
+    public System.UInt32? MinSetting;
+    public System.UInt32? MaxSetting;
+  
+    public async Task FetchSetting() {
+      try {
+        var tmp = await GetSetting();
+  
+        _Setting = tmp.Item1;
+        if (tmp.Count > 1)
+          MinSetting = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxSetting = tmp.Item3;
+        OnPropertyChanged("Setting");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Uint32 setting.
+    public System.UInt32? Setting {
+      get {
+        return _Setting;
+      }
+    }
   
   
   
@@ -5600,6 +10173,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.UInt32 tmp;
+        OCP1.DecodeUInt32(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Setting = tmp;
+          OnPropertyChanged("Setting");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinSetting = tmp;
+          OnPropertyChanged("MinSetting");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxSetting = tmp;
+          OnPropertyChanged("MaxSetting");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchSetting());
+  
+      return ret;
+    }
+  
   }
   
   /// Basic Uint64 actuator.
@@ -5614,6 +10236,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.UInt64? _Setting;
+    public System.UInt64? MinSetting;
+    public System.UInt64? MaxSetting;
+  
+    public async Task FetchSetting() {
+      try {
+        var tmp = await GetSetting();
+  
+        _Setting = tmp.Item1;
+        if (tmp.Count > 1)
+          MinSetting = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxSetting = tmp.Item3;
+        OnPropertyChanged("Setting");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Uint64 setting.
+    public System.UInt64? Setting {
+      get {
+        return _Setting;
+      }
+    }
   
   
   
@@ -5690,6 +10341,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.UInt64 tmp;
+        OCP1.DecodeUInt64(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Setting = tmp;
+          OnPropertyChanged("Setting");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinSetting = tmp;
+          OnPropertyChanged("MinSetting");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxSetting = tmp;
+          OnPropertyChanged("MaxSetting");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchSetting());
+  
+      return ret;
+    }
+  
   }
   
   /// Basic float32 actuator.
@@ -5704,6 +10404,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Single? _Setting;
+    public System.Single? MinSetting;
+    public System.Single? MaxSetting;
+  
+    public async Task FetchSetting() {
+      try {
+        var tmp = await GetSetting();
+  
+        _Setting = tmp.Item1;
+        if (tmp.Count > 1)
+          MinSetting = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxSetting = tmp.Item3;
+        OnPropertyChanged("Setting");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Float32 setting.
+    public System.Single? Setting {
+      get {
+        return _Setting;
+      }
+    }
   
   
   
@@ -5780,6 +10509,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Setting = tmp;
+          OnPropertyChanged("Setting");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinSetting = tmp;
+          OnPropertyChanged("MinSetting");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxSetting = tmp;
+          OnPropertyChanged("MaxSetting");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchSetting());
+  
+      return ret;
+    }
+  
   }
   
   /// Basic Float64 actuator.
@@ -5794,6 +10572,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Double? _Setting;
+    public System.Double? MinSetting;
+    public System.Double? MaxSetting;
+  
+    public async Task FetchSetting() {
+      try {
+        var tmp = await GetSetting();
+  
+        _Setting = tmp.Item1;
+        if (tmp.Count > 1)
+          MinSetting = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxSetting = tmp.Item3;
+        OnPropertyChanged("Setting");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Float64 value.
+    public System.Double? Setting {
+      get {
+        return _Setting;
+      }
+    }
   
   
   
@@ -5870,6 +10677,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Double tmp;
+        OCP1.DecodeDouble(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Setting = tmp;
+          OnPropertyChanged("Setting");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinSetting = tmp;
+          OnPropertyChanged("MinSetting");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxSetting = tmp;
+          OnPropertyChanged("MaxSetting");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchSetting());
+  
+      return ret;
+    }
+  
   }
   
   /// String actuator.
@@ -5884,6 +10740,30 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+  
+    private System.UInt16? _MaxLen;
+  
+    public async Task FetchMaxLen() {
+      try {
+        var tmp = await GetMaxLen();
+  
+        _MaxLen = tmp;
+        OnPropertyChanged("MaxLen");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Maximum string length that this object can accept.
+    public System.UInt16? MaxLen {
+      get {
+        return _MaxLen;
+      }
+    }
   
   
   
@@ -5959,6 +10839,43 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 2) {
+        System.UInt16 tmp;
+        OCP1.DecodeUInt16(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _MaxLen = tmp;
+          OnPropertyChanged("MaxLen");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchMaxLen());
+  
+      return ret;
+    }
+  
   }
   
   /// Bitstring actuator. Maximum bitstring length is 65,536 bits.
@@ -5973,6 +10890,29 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private BitArray _Bitstring;
+  
+    public async Task FetchBitstring() {
+      try {
+        var tmp = await GetBitstring();
+  
+        _Bitstring = tmp;
+        OnPropertyChanged("Bitstring");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// The bitstring data.
+    public BitArray Bitstring {
+      get {
+        return _Bitstring;
+      }
+    }
   
   
   
@@ -6102,6 +11042,43 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        BitArray tmp;
+        OCP1.DecodeBitstring(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Bitstring = tmp;
+          OnPropertyChanged("Bitstring");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchBitstring());
+  
+      return ret;
+    }
+  
   }
   
   /// Abstract base class for all sensor classes.
@@ -6117,6 +11094,30 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private OcaSensorReadingState _ReadingState;
+  
+    public async Task FetchReadingState() {
+      try {
+        var tmp = await GetReadingState();
+  
+        _ReadingState = tmp;
+        OnPropertyChanged("ReadingState");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Enum that describes whether current reading value is valid and if not,
+    /// why not. Readonly.
+    public OcaSensorReadingState ReadingState {
+      get {
+        return _ReadingState;
+      }
+    }
   
   
   
@@ -6149,6 +11150,43 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        OcaSensorReadingState tmp;
+        OCP1.DecoderEnum8<OcaSensorReadingState>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ReadingState = tmp;
+          OnPropertyChanged("ReadingState");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchReadingState());
+  
+      return ret;
+    }
+  
   }
   
   /// Signal level sensor.
@@ -6163,6 +11201,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Single? _Reading;
+    public System.Single? MinReading;
+    public System.Single? MaxReading;
+  
+    public async Task FetchReading() {
+      try {
+        var tmp = await GetReading();
+  
+        _Reading = tmp.Item1;
+        if (tmp.Count > 1)
+          MinReading = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxReading = tmp.Item3;
+        OnPropertyChanged("Reading");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// dB reading.
+    public System.Single? Reading {
+      get {
+        return _Reading;
+      }
+    }
   
   
   
@@ -6214,6 +11281,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Reading = tmp;
+          OnPropertyChanged("Reading");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinReading = tmp;
+          OnPropertyChanged("MinReading");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxReading = tmp;
+          OnPropertyChanged("MaxReading");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchReading());
+  
+      return ret;
+    }
+  
   }
   
   /// Child of OcaLevelSensor that returns an audio meter reading in dB
@@ -6230,6 +11346,31 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private OcaLevelMeterLaw _Law;
+  
+    public async Task FetchLaw() {
+      try {
+        var tmp = await GetLaw();
+  
+        _Law = tmp;
+        OnPropertyChanged("Law");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Enum that defines metering algorithm, including averaging
+    /// characteristics and, in some cases, reference level. Readonly in some
+    /// objects.
+    public OcaLevelMeterLaw Law {
+      get {
+        return _Law;
+      }
+    }
   
   
   
@@ -6288,6 +11429,43 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        OcaLevelMeterLaw tmp;
+        OCP1.DecoderEnum8<OcaLevelMeterLaw>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Law = tmp;
+          OnPropertyChanged("Law");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchLaw());
+  
+      return ret;
+    }
+  
   }
   
   /// Time interval sensor.
@@ -6302,6 +11480,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Single? _Reading;
+    public System.Single? MinReading;
+    public System.Single? MaxReading;
+  
+    public async Task FetchReading() {
+      try {
+        var tmp = await GetReading();
+  
+        _Reading = tmp.Item1;
+        if (tmp.Count > 1)
+          MinReading = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxReading = tmp.Item3;
+        OnPropertyChanged("Reading");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Time interval reading.
+    public System.Single? Reading {
+      get {
+        return _Reading;
+      }
+    }
   
   
   
@@ -6353,6 +11560,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Reading = tmp;
+          OnPropertyChanged("Reading");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinReading = tmp;
+          OnPropertyChanged("MinReading");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxReading = tmp;
+          OnPropertyChanged("MaxReading");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchReading());
+  
+      return ret;
+    }
+  
   }
   
   /// Frequency sensor.
@@ -6367,6 +11623,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Single? _Reading;
+    public System.Single? MinReading;
+    public System.Single? MaxReading;
+  
+    public async Task FetchReading() {
+      try {
+        var tmp = await GetReading();
+  
+        _Reading = tmp.Item1;
+        if (tmp.Count > 1)
+          MinReading = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxReading = tmp.Item3;
+        OnPropertyChanged("Reading");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Frequency value.
+    public System.Single? Reading {
+      get {
+        return _Reading;
+      }
+    }
   
   
   
@@ -6418,6 +11703,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Reading = tmp;
+          OnPropertyChanged("Reading");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinReading = tmp;
+          OnPropertyChanged("MinReading");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxReading = tmp;
+          OnPropertyChanged("MaxReading");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchReading());
+  
+      return ret;
+    }
+  
   }
   
   /// Basic temperature sensor.
@@ -6432,6 +11766,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Single? _Reading;
+    public System.Single? MinReading;
+    public System.Single? MaxReading;
+  
+    public async Task FetchReading() {
+      try {
+        var tmp = await GetReading();
+  
+        _Reading = tmp.Item1;
+        if (tmp.Count > 1)
+          MinReading = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxReading = tmp.Item3;
+        OnPropertyChanged("Reading");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Temperature value (Celsius).
+    public System.Single? Reading {
+      get {
+        return _Reading;
+      }
+    }
   
   
   
@@ -6483,6 +11846,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Reading = tmp;
+          OnPropertyChanged("Reading");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinReading = tmp;
+          OnPropertyChanged("MinReading");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxReading = tmp;
+          OnPropertyChanged("MaxReading");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchReading());
+  
+      return ret;
+    }
+  
   }
   
   /// Sensor for device identification mechanism. The idea of this mechanism
@@ -6558,6 +11970,35 @@ namespace DeusO.AES70.Controller {
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 1;
   
+    private System.Single? _Reading;
+    public System.Single? MinReading;
+    public System.Single? MaxReading;
+  
+    public async Task FetchReading() {
+      try {
+        var tmp = await GetReading();
+  
+        _Reading = tmp.Item1;
+        if (tmp.Count > 1)
+          MinReading = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxReading = tmp.Item3;
+        OnPropertyChanged("Reading");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Voltage value (volts).
+    public System.Single? Reading {
+      get {
+        return _Reading;
+      }
+    }
+  
   
   
     public OcaVoltageSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
@@ -6608,6 +12049,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Reading = tmp;
+          OnPropertyChanged("Reading");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinReading = tmp;
+          OnPropertyChanged("MinReading");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxReading = tmp;
+          OnPropertyChanged("MaxReading");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchReading());
+  
+      return ret;
+    }
+  
   }
   
   /// Basic current sensor.
@@ -6622,6 +12112,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 1;
+  
+    private System.Single? _Reading;
+    public System.Single? MinReading;
+    public System.Single? MaxReading;
+  
+    public async Task FetchReading() {
+      try {
+        var tmp = await GetReading();
+  
+        _Reading = tmp.Item1;
+        if (tmp.Count > 1)
+          MinReading = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxReading = tmp.Item3;
+        OnPropertyChanged("Reading");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Current value (amperes).
+    public System.Single? Reading {
+      get {
+        return _Reading;
+      }
+    }
   
   
   
@@ -6673,6 +12192,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Reading = tmp;
+          OnPropertyChanged("Reading");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinReading = tmp;
+          OnPropertyChanged("MinReading");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxReading = tmp;
+          OnPropertyChanged("MaxReading");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchReading());
+  
+      return ret;
+    }
+  
   }
   
   /// Basic impedance sensor. Value is complex (magnitude and phase).
@@ -6687,6 +12255,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 1;
+  
+    private OcaImpedance _Reading;
+    public OcaImpedance MinReading;
+    public OcaImpedance MaxReading;
+  
+    public async Task FetchReading() {
+      try {
+        var tmp = await GetReading();
+  
+        _Reading = tmp.Item1;
+        if (tmp.Count > 1)
+          MinReading = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxReading = tmp.Item3;
+        OnPropertyChanged("Reading");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Impedance value (magnitude and phase).
+    public OcaImpedance Reading {
+      get {
+        return _Reading;
+      }
+    }
   
   
   
@@ -6738,6 +12335,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        OcaImpedance tmp;
+        OcaImpedance.OCP1Decode(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Reading = tmp;
+          OnPropertyChanged("Reading");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinReading = tmp;
+          OnPropertyChanged("MinReading");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxReading = tmp;
+          OnPropertyChanged("MaxReading");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchReading());
+  
+      return ret;
+    }
+  
   }
   
   /// Abstract base class for weakly typed sensors.
@@ -6773,6 +12419,29 @@ namespace DeusO.AES70.Controller {
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    private System.Boolean? _Reading;
+  
+    public async Task FetchReading() {
+      try {
+        var tmp = await GetReading();
+  
+        _Reading = tmp;
+        OnPropertyChanged("Reading");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Boolean reading.
+    public System.Boolean? Reading {
+      get {
+        return _Reading;
+      }
+    }
+  
   
   
     public OcaBooleanSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
@@ -6804,6 +12473,43 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Boolean tmp;
+        OCP1.DecodeBoolean(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Reading = tmp;
+          OnPropertyChanged("Reading");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchReading());
+  
+      return ret;
+    }
+  
   }
   
   /// Basic int8 sensor.
@@ -6818,6 +12524,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.SByte? _Reading;
+    public System.SByte? MinReading;
+    public System.SByte? MaxReading;
+  
+    public async Task FetchReading() {
+      try {
+        var tmp = await GetReading();
+  
+        _Reading = tmp.Item1;
+        if (tmp.Count > 1)
+          MinReading = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxReading = tmp.Item3;
+        OnPropertyChanged("Reading");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Int8 reading.
+    public System.SByte? Reading {
+      get {
+        return _Reading;
+      }
+    }
   
   
   
@@ -6869,6 +12604,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.SByte tmp;
+        OCP1.DecodeInt8(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Reading = tmp;
+          OnPropertyChanged("Reading");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinReading = tmp;
+          OnPropertyChanged("MinReading");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxReading = tmp;
+          OnPropertyChanged("MaxReading");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchReading());
+  
+      return ret;
+    }
+  
   }
   
   /// Basic int16 sensor.
@@ -6883,6 +12667,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Int16? _Reading;
+    public System.Int16? MinReading;
+    public System.Int16? MaxReading;
+  
+    public async Task FetchReading() {
+      try {
+        var tmp = await GetReading();
+  
+        _Reading = tmp.Item1;
+        if (tmp.Count > 1)
+          MinReading = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxReading = tmp.Item3;
+        OnPropertyChanged("Reading");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Int16 reading.
+    public System.Int16? Reading {
+      get {
+        return _Reading;
+      }
+    }
   
   
   
@@ -6934,6 +12747,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Int16 tmp;
+        OCP1.DecodeInt16(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Reading = tmp;
+          OnPropertyChanged("Reading");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinReading = tmp;
+          OnPropertyChanged("MinReading");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxReading = tmp;
+          OnPropertyChanged("MaxReading");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchReading());
+  
+      return ret;
+    }
+  
   }
   
   /// Basic int32 sensor.
@@ -6948,6 +12810,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Int32? _Reading;
+    public System.Int32? MinReading;
+    public System.Int32? MaxReading;
+  
+    public async Task FetchReading() {
+      try {
+        var tmp = await GetReading();
+  
+        _Reading = tmp.Item1;
+        if (tmp.Count > 1)
+          MinReading = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxReading = tmp.Item3;
+        OnPropertyChanged("Reading");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Int32 reading.
+    public System.Int32? Reading {
+      get {
+        return _Reading;
+      }
+    }
   
   
   
@@ -6999,6 +12890,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Int32 tmp;
+        OCP1.DecodeInt32(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Reading = tmp;
+          OnPropertyChanged("Reading");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinReading = tmp;
+          OnPropertyChanged("MinReading");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxReading = tmp;
+          OnPropertyChanged("MaxReading");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchReading());
+  
+      return ret;
+    }
+  
   }
   
   /// Basic int64 sensor.
@@ -7013,6 +12953,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Int64? _Reading;
+    public System.Int64? MinReading;
+    public System.Int64? MaxReading;
+  
+    public async Task FetchReading() {
+      try {
+        var tmp = await GetReading();
+  
+        _Reading = tmp.Item1;
+        if (tmp.Count > 1)
+          MinReading = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxReading = tmp.Item3;
+        OnPropertyChanged("Reading");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Int64 reading.
+    public System.Int64? Reading {
+      get {
+        return _Reading;
+      }
+    }
   
   
   
@@ -7064,6 +13033,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Int64 tmp;
+        OCP1.DecodeInt64(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Reading = tmp;
+          OnPropertyChanged("Reading");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinReading = tmp;
+          OnPropertyChanged("MinReading");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxReading = tmp;
+          OnPropertyChanged("MaxReading");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchReading());
+  
+      return ret;
+    }
+  
   }
   
   /// Basic uint8 sensor.
@@ -7078,6 +13096,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Byte? _Reading;
+    public System.Byte? MinReading;
+    public System.Byte? MaxReading;
+  
+    public async Task FetchReading() {
+      try {
+        var tmp = await GetReading();
+  
+        _Reading = tmp.Item1;
+        if (tmp.Count > 1)
+          MinReading = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxReading = tmp.Item3;
+        OnPropertyChanged("Reading");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Uint8 reading.
+    public System.Byte? Reading {
+      get {
+        return _Reading;
+      }
+    }
   
   
   
@@ -7129,6 +13176,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Byte tmp;
+        OCP1.DecodeUInt8(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Reading = tmp;
+          OnPropertyChanged("Reading");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinReading = tmp;
+          OnPropertyChanged("MinReading");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxReading = tmp;
+          OnPropertyChanged("MaxReading");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchReading());
+  
+      return ret;
+    }
+  
   }
   
   /// Basic uint16 sensor.
@@ -7143,6 +13239,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.UInt16? _Reading;
+    public System.UInt16? MinReading;
+    public System.UInt16? MaxReading;
+  
+    public async Task FetchReading() {
+      try {
+        var tmp = await GetReading();
+  
+        _Reading = tmp.Item1;
+        if (tmp.Count > 1)
+          MinReading = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxReading = tmp.Item3;
+        OnPropertyChanged("Reading");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Uint16 reading.
+    public System.UInt16? Reading {
+      get {
+        return _Reading;
+      }
+    }
   
   
   
@@ -7194,6 +13319,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.UInt16 tmp;
+        OCP1.DecodeUInt16(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Reading = tmp;
+          OnPropertyChanged("Reading");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinReading = tmp;
+          OnPropertyChanged("MinReading");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxReading = tmp;
+          OnPropertyChanged("MaxReading");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchReading());
+  
+      return ret;
+    }
+  
   }
   
   /// Basic uint32 sensor.
@@ -7208,6 +13382,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.UInt32? _Reading;
+    public System.UInt32? MinReading;
+    public System.UInt32? MaxReading;
+  
+    public async Task FetchReading() {
+      try {
+        var tmp = await GetReading();
+  
+        _Reading = tmp.Item1;
+        if (tmp.Count > 1)
+          MinReading = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxReading = tmp.Item3;
+        OnPropertyChanged("Reading");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Uint32 reading.
+    public System.UInt32? Reading {
+      get {
+        return _Reading;
+      }
+    }
   
   
   
@@ -7259,6 +13462,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.UInt32 tmp;
+        OCP1.DecodeUInt32(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Reading = tmp;
+          OnPropertyChanged("Reading");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinReading = tmp;
+          OnPropertyChanged("MinReading");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxReading = tmp;
+          OnPropertyChanged("MaxReading");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchReading());
+  
+      return ret;
+    }
+  
   }
   
   /// Basic Uint64 sensor.
@@ -7273,6 +13525,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.UInt64? _Reading;
+    public System.UInt64? MinReading;
+    public System.UInt64? MaxReading;
+  
+    public async Task FetchReading() {
+      try {
+        var tmp = await GetReading();
+  
+        _Reading = tmp.Item1;
+        if (tmp.Count > 1)
+          MinReading = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxReading = tmp.Item3;
+        OnPropertyChanged("Reading");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Uint64 reading.
+    public System.UInt64? Reading {
+      get {
+        return _Reading;
+      }
+    }
   
   
   
@@ -7324,6 +13605,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.UInt64 tmp;
+        OCP1.DecodeUInt64(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Reading = tmp;
+          OnPropertyChanged("Reading");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinReading = tmp;
+          OnPropertyChanged("MinReading");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxReading = tmp;
+          OnPropertyChanged("MaxReading");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchReading());
+  
+      return ret;
+    }
+  
   }
   
   /// Basic float32 sensor.
@@ -7338,6 +13668,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Single? _Reading;
+    public System.Single? MinReading;
+    public System.Single? MaxReading;
+  
+    public async Task FetchReading() {
+      try {
+        var tmp = await GetReading();
+  
+        _Reading = tmp.Item1;
+        if (tmp.Count > 1)
+          MinReading = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxReading = tmp.Item3;
+        OnPropertyChanged("Reading");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Float32 reading.
+    public System.Single? Reading {
+      get {
+        return _Reading;
+      }
+    }
   
   
   
@@ -7389,6 +13748,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Reading = tmp;
+          OnPropertyChanged("Reading");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinReading = tmp;
+          OnPropertyChanged("MinReading");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxReading = tmp;
+          OnPropertyChanged("MaxReading");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchReading());
+  
+      return ret;
+    }
+  
   }
   
   /// Basic Float64 sensor.
@@ -7403,6 +13811,35 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Double? _Reading;
+    public System.Double? MinReading;
+    public System.Double? MaxReading;
+  
+    public async Task FetchReading() {
+      try {
+        var tmp = await GetReading();
+  
+        _Reading = tmp.Item1;
+        if (tmp.Count > 1)
+          MinReading = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxReading = tmp.Item3;
+        OnPropertyChanged("Reading");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Uint64 reading.
+    public System.Double? Reading {
+      get {
+        return _Reading;
+      }
+    }
   
   
   
@@ -7454,6 +13891,55 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Double tmp;
+        OCP1.DecodeDouble(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Reading = tmp;
+          OnPropertyChanged("Reading");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinReading = tmp;
+          OnPropertyChanged("MinReading");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxReading = tmp;
+          OnPropertyChanged("MaxReading");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchReading());
+  
+      return ret;
+    }
+  
   }
   
   /// Text string sensor.
@@ -7468,6 +13954,53 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.String _String;
+  
+    public async Task FetchString() {
+      try {
+        var tmp = await GetString();
+  
+        _String = tmp;
+        OnPropertyChanged("String");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// The string.
+    public System.String String {
+      get {
+        return _String;
+      }
+    }
+  
+    private System.UInt16? _MaxLen;
+  
+    public async Task FetchMaxLen() {
+      try {
+        var tmp = await GetMaxLen();
+  
+        _MaxLen = tmp;
+        OnPropertyChanged("MaxLen");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Maximum length of the returned string. May be readonly in some
+    /// implementations.
+    public System.UInt16? MaxLen {
+      get {
+        return _MaxLen;
+      }
+    }
   
   
   
@@ -7544,6 +14077,60 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.String tmp;
+        OCP1.DecodeString(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _String = tmp;
+          OnPropertyChanged("String");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        System.UInt16 tmp;
+        OCP1.DecodeUInt16(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _MaxLen = tmp;
+          OnPropertyChanged("MaxLen");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchString());
+      ret.Add(FetchMaxLen());
+  
+      return ret;
+    }
+  
   }
   
   /// Bit string sensor.
@@ -7558,6 +14145,29 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private BitArray _BitString;
+  
+    public async Task FetchBitString() {
+      try {
+        var tmp = await GetBitString();
+  
+        _BitString = tmp;
+        OnPropertyChanged("BitString");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// The bitstring.
+    public BitArray BitString {
+      get {
+        return _BitString;
+      }
+    }
   
   
   
@@ -7635,6 +14245,43 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        BitArray tmp;
+        OCP1.DecodeBitstring(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _BitString = tmp;
+          OnPropertyChanged("BitString");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchBitString());
+  
+      return ret;
+    }
+  
   }
   
   /// A block is an object with three aspects: - It can contain other
@@ -7658,18 +14305,167 @@ namespace DeusO.AES70.Controller {
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    private System.UInt32? _Type;
+  
+    public async Task FetchType() {
+      try {
+        var tmp = await GetBlockType();
+  
+        _Type = tmp;
+        OnPropertyChanged("Type");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Readonly block type. For statically-defined blocks, this value is a
+    /// Uint32 with a value corresponding to the unique configuration of this
+    /// block. For dynamically-defined blocks, this value is the object number
+    /// of the block's factory. For the root block, the value of this property
+    /// is 1.
+    public System.UInt32? Type {
+      get {
+        return _Type;
+      }
+    }
+  
+    private OcaObjectIdentification[] _Members;
+  
+    public async Task FetchMembers() {
+      try {
+        var tmp = await GetMembers();
+  
+        _Members = tmp;
+        OnPropertyChanged("Members");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// List of members in the block.
+    public OcaObjectIdentification[] Members {
+      get {
+        return _Members;
+      }
+    }
+  
+    private Dictionary<System.UInt16, OcaSignalPath> _SignalPaths;
+  
+    public async Task FetchSignalPaths() {
+      try {
+        var tmp = await GetSignalPaths();
+  
+        _SignalPaths = tmp;
+        OnPropertyChanged("SignalPaths");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// List of signal paths in the block.
+    public Dictionary<System.UInt16, OcaSignalPath> SignalPaths {
+      get {
+        return _SignalPaths;
+      }
+    }
+  
+    private System.UInt16? _MostRecentParamSetIdentifier;
+  
+    public async Task FetchMostRecentParamSetIdentifier() {
+      try {
+        var tmp = await GetMostRecentParamSetIdentifier();
+  
+        _MostRecentParamSetIdentifier = tmp;
+        OnPropertyChanged("MostRecentParamSetIdentifier");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Library volume identifier of the paramset most recently applied to
+    /// this block.
+    public System.UInt16? MostRecentParamSetIdentifier {
+      get {
+        return _MostRecentParamSetIdentifier;
+      }
+    }
+  
+    private OcaGlobalBlockTypeIdentifier _GlobalType;
+  
+    public async Task FetchGlobalType() {
+      try {
+        var tmp = await GetGlobalType();
+  
+        _GlobalType = tmp;
+        OnPropertyChanged("GlobalType");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Global block type identifier for reusable blocks. Added in version 2
+    /// of this class.
+    public OcaGlobalBlockTypeIdentifier GlobalType {
+      get {
+        return _GlobalType;
+      }
+    }
+  
+    private Dictionary<System.UInt32, System.UInt32> _ONoMap;
+  
+    public async Task FetchONoMap() {
+      try {
+        var tmp = await GetONoMap();
+  
+        _ONoMap = tmp;
+        OnPropertyChanged("ONoMap");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// For blocks constructed by factories. Map that indicates the actual
+    /// ONos allocated to the constructing OcaBlockFactory's prototype ONos.
+    /// Key is prototype ONo, value is actual ONo. Added in version 2 of this
+    /// class.
+    public Dictionary<System.UInt32, System.UInt32> ONoMap {
+      get {
+        return _ONoMap;
+      }
+    }
+  
   
   
     public OcaBlock(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
-    /// This method is called 'GetType' in the OCA specification
-    /// but was renamed here to not collide with the GetType() method
-    /// defined in object.
+    /// Gets the block type. For statically-defined blocks, the block type is
+    /// a Uint32 with a value corresponding to the unique configuration of
+    /// this block. For dynamically-defined blocks, the block type is the
+    /// object number of the block's factory. For the root block, the value of
+    /// this property is 1.
     public async Task<System.UInt32> GetBlockType()
     {
       Parameters p;
       p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(0, 1), p);
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
@@ -8130,6 +14926,128 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.UInt32 tmp;
+        OCP1.DecodeUInt32(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Type = tmp;
+          OnPropertyChanged("Type");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        OcaObjectIdentification[] tmp;
+        OCP1.DecoderArray<OcaObjectIdentification>(OcaObjectIdentification.OCP1Decode)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Members = tmp;
+          OnPropertyChanged("Members");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        Dictionary<System.UInt16, OcaSignalPath> tmp;
+        OCP1.DecoderMap<System.UInt16, OcaSignalPath>(OCP1.DecodeUInt16, OcaSignalPath.OCP1Decode)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _SignalPaths = tmp;
+          OnPropertyChanged("SignalPaths");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        System.UInt16 tmp;
+        OCP1.DecodeUInt16(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _MostRecentParamSetIdentifier = tmp;
+          OnPropertyChanged("MostRecentParamSetIdentifier");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 5) {
+        OcaGlobalBlockTypeIdentifier tmp;
+        OcaGlobalBlockTypeIdentifier.OCP1Decode(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _GlobalType = tmp;
+          OnPropertyChanged("GlobalType");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 6) {
+        Dictionary<System.UInt32, System.UInt32> tmp;
+        OCP1.DecoderMap<System.UInt32, System.UInt32>(OCP1.DecodeUInt32, OCP1.DecodeUInt32)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ONoMap = tmp;
+          OnPropertyChanged("ONoMap");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchType());
+      ret.Add(FetchMembers());
+      ret.Add(FetchSignalPaths());
+      ret.Add(FetchMostRecentParamSetIdentifier());
+      ret.Add(FetchGlobalType());
+      ret.Add(FetchONoMap());
+  
+      return ret;
+    }
+  
   }
   
   /// Factory to create custom block instances. Used only in reconfigurable
@@ -8165,6 +15083,100 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16[] ClassID = { 1, 1, 4 };
   
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private OcaProtoPort[] _ProtoPorts;
+  
+    public async Task FetchProtoPorts() {
+      try {
+        var tmp = await GetProtoPorts();
+  
+        _ProtoPorts = tmp;
+        OnPropertyChanged("ProtoPorts");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// List of proto-ports for built objects. The factory itself has no
+    /// ports.
+    public OcaProtoPort[] ProtoPorts {
+      get {
+        return _ProtoPorts;
+      }
+    }
+  
+    private OcaProtoObjectIdentification[] _ProtoMembers;
+  
+    public async Task FetchProtoMembers() {
+      try {
+        var tmp = await GetProtoMembers();
+  
+        _ProtoMembers = tmp;
+        OnPropertyChanged("ProtoMembers");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// List of prot-object identifiers of proto-members in the block.
+    public OcaProtoObjectIdentification[] ProtoMembers {
+      get {
+        return _ProtoMembers;
+      }
+    }
+  
+    private Dictionary<System.UInt16, OcaProtoSignalPath> _ProtoSignalPaths;
+  
+    public async Task FetchProtoSignalPaths() {
+      try {
+        var tmp = await GetProtoSignalPaths();
+  
+        _ProtoSignalPaths = tmp;
+        OnPropertyChanged("ProtoSignalPaths");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// List of proto-signal paths in the block.
+    public Dictionary<System.UInt16, OcaProtoSignalPath> ProtoSignalPaths {
+      get {
+        return _ProtoSignalPaths;
+      }
+    }
+  
+    private OcaGlobalBlockTypeIdentifier _GlobalType;
+  
+    public async Task FetchGlobalType() {
+      try {
+        var tmp = await GetGlobalType();
+  
+        _GlobalType = tmp;
+        OnPropertyChanged("GlobalType");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Global block type identifier for reusable blocks. Added in version 2
+    /// of this class.
+    public OcaGlobalBlockTypeIdentifier GlobalType {
+      get {
+        return _GlobalType;
+      }
+    }
   
   
   
@@ -8439,6 +15451,94 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        OcaProtoPort[] tmp;
+        OCP1.DecoderArray<OcaProtoPort>(OcaProtoPort.OCP1Decode)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ProtoPorts = tmp;
+          OnPropertyChanged("ProtoPorts");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        OcaProtoObjectIdentification[] tmp;
+        OCP1.DecoderArray<OcaProtoObjectIdentification>(OcaProtoObjectIdentification.OCP1Decode)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ProtoMembers = tmp;
+          OnPropertyChanged("ProtoMembers");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        Dictionary<System.UInt16, OcaProtoSignalPath> tmp;
+        OCP1.DecoderMap<System.UInt16, OcaProtoSignalPath>(OCP1.DecodeUInt16, OcaProtoSignalPath.OCP1Decode)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ProtoSignalPaths = tmp;
+          OnPropertyChanged("ProtoSignalPaths");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        OcaGlobalBlockTypeIdentifier tmp;
+        OcaGlobalBlockTypeIdentifier.OCP1Decode(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _GlobalType = tmp;
+          OnPropertyChanged("GlobalType");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchProtoPorts());
+      ret.Add(FetchProtoMembers());
+      ret.Add(FetchProtoSignalPaths());
+      ret.Add(FetchGlobalType());
+  
+      return ret;
+    }
+  
   }
   
   /// A matrix is a rectangular array of identical objects ("members") that
@@ -8494,6 +15594,104 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+  
+  
+  
+  
+    private System.UInt32[,] _Members;
+  
+    public async Task FetchMembers() {
+      try {
+        var tmp = await GetMembers();
+  
+        _Members = tmp;
+        OnPropertyChanged("Members");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// 2D array of member object numbers.
+    public System.UInt32[,] Members {
+      get {
+        return _Members;
+      }
+    }
+  
+    private System.UInt32? _Proxy;
+  
+    public async Task FetchProxy() {
+      try {
+        var tmp = await GetProxy();
+  
+        _Proxy = tmp;
+        OnPropertyChanged("Proxy");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Object number of the matrix proxy.
+    public System.UInt32? Proxy {
+      get {
+        return _Proxy;
+      }
+    }
+  
+    private System.Byte? _PortsPerRow;
+  
+    public async Task FetchPortsPerRow() {
+      try {
+        var tmp = await GetPortsPerRow();
+  
+        _PortsPerRow = tmp;
+        OnPropertyChanged("PortsPerRow");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Number of input ports per row- e.g. for a stereo matrix, the value
+    /// would be 2.
+    public System.Byte? PortsPerRow {
+      get {
+        return _PortsPerRow;
+      }
+    }
+  
+    private System.Byte? _PortsPerColumn;
+  
+    public async Task FetchPortsPerColumn() {
+      try {
+        var tmp = await GetPortsPerColumn();
+  
+        _PortsPerColumn = tmp;
+        OnPropertyChanged("PortsPerColumn");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Number of output ports per column - e.g. for a stereo matrix, the
+    /// value would be 2.
+    public System.Byte? PortsPerColumn {
+      get {
+        return _PortsPerColumn;
+      }
+    }
   
   
   
@@ -8925,6 +16123,94 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 5) {
+        System.UInt32[,] tmp;
+        OCP1.DecoderMatrix<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Members = tmp;
+          OnPropertyChanged("Members");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 6) {
+        System.UInt32 tmp;
+        OCP1.DecodeUInt32(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Proxy = tmp;
+          OnPropertyChanged("Proxy");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 7) {
+        System.Byte tmp;
+        OCP1.DecodeUInt8(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _PortsPerRow = tmp;
+          OnPropertyChanged("PortsPerRow");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 8) {
+        System.Byte tmp;
+        OCP1.DecodeUInt8(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _PortsPerColumn = tmp;
+          OnPropertyChanged("PortsPerColumn");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchMembers());
+      ret.Add(FetchProxy());
+      ret.Add(FetchPortsPerRow());
+      ret.Add(FetchPortsPerColumn());
+  
+      return ret;
+    }
+  
   }
   
   /// Abstract base class for defining agents.
@@ -8939,6 +16225,52 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.String _Label;
+  
+    public async Task FetchLabel() {
+      try {
+        var tmp = await GetLabel();
+  
+        _Label = tmp;
+        OnPropertyChanged("Label");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// User-specified label.
+    public System.String Label {
+      get {
+        return _Label;
+      }
+    }
+  
+    private System.UInt32? _Owner;
+  
+    public async Task FetchOwner() {
+      try {
+        var tmp = await GetOwner();
+  
+        _Owner = tmp;
+        OnPropertyChanged("Owner");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Object number of block that contains this agent.
+    public System.UInt32? Owner {
+      get {
+        return _Owner;
+      }
+    }
   
   
   
@@ -9048,6 +16380,60 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 2) return;
+      if (ID.DefLevel < 2)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.String tmp;
+        OCP1.DecodeString(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Label = tmp;
+          OnPropertyChanged("Label");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        System.UInt32 tmp;
+        OCP1.DecodeUInt32(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Owner = tmp;
+          OnPropertyChanged("Owner");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchLabel());
+      ret.Add(FetchOwner());
+  
+      return ret;
+    }
+  
   }
   
   /// Concept  A grouper is an object responsible for aggregating property
@@ -9143,6 +16529,56 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Boolean? _ActuatorOrSensor;
+  
+    public async Task FetchActuatorOrSensor() {
+      try {
+        var tmp = await GetActuatorOrSensor();
+  
+        _ActuatorOrSensor = tmp;
+        OnPropertyChanged("ActuatorOrSensor");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// True if Grouper is actuator grouper, false if sensor grouper.
+    public System.Boolean? ActuatorOrSensor {
+      get {
+        return _ActuatorOrSensor;
+      }
+    }
+  
+  
+  
+  
+    private OcaGrouperMode _Mode;
+  
+    public async Task FetchMode() {
+      try {
+        var tmp = await GetMode();
+  
+        _Mode = tmp;
+        OnPropertyChanged("Mode");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Switch that determines whether grouper is in master-slave mode or
+    /// peer-to-peer mode.
+    public OcaGrouperMode Mode {
+      get {
+        return _Mode;
+      }
+    }
   
   
   
@@ -9579,6 +17015,60 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Boolean tmp;
+        OCP1.DecodeBoolean(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ActuatorOrSensor = tmp;
+          OnPropertyChanged("ActuatorOrSensor");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 5) {
+        OcaGrouperMode tmp;
+        OCP1.DecoderEnum8<OcaGrouperMode>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Mode = tmp;
+          OnPropertyChanged("Mode");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchActuatorOrSensor());
+      ret.Add(FetchMode());
+  
+      return ret;
+    }
+  
   }
   
   /// Observer of a scalar numeric or boolean property ("target property")
@@ -9624,6 +17114,179 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private OcaObserverState _State;
+  
+    public async Task FetchState() {
+      try {
+        var tmp = await GetState();
+  
+        _State = tmp;
+        OnPropertyChanged("State");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// State: triggered, not triggered
+    public OcaObserverState State {
+      get {
+        return _State;
+      }
+    }
+  
+    private OcaProperty _ObservedProperty;
+  
+    public async Task FetchObservedProperty() {
+      try {
+        var tmp = await GetObservedProperty();
+  
+        _ObservedProperty = tmp;
+        OnPropertyChanged("ObservedProperty");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Identification of the property being observed.
+    public OcaProperty ObservedProperty {
+      get {
+        return _ObservedProperty;
+      }
+    }
+  
+    private System.Double? _Threshold;
+  
+    public async Task FetchThreshold() {
+      try {
+        var tmp = await GetThreshold();
+  
+        _Threshold = tmp;
+        OnPropertyChanged("Threshold");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Comparison value for raising the Triggered event.
+    public System.Double? Threshold {
+      get {
+        return _Threshold;
+      }
+    }
+  
+    private OcaRelationalOperator _Operator;
+  
+    public async Task FetchOperator() {
+      try {
+        var tmp = await GetOperator();
+  
+        _Operator = tmp;
+        OnPropertyChanged("Operator");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Relational operator used when comparing the value of the observed
+    /// property to the threshold value.
+    public OcaRelationalOperator Operator {
+      get {
+        return _Operator;
+      }
+    }
+  
+    private System.Boolean? _TwoWay;
+  
+    public async Task FetchTwoWay() {
+      try {
+        var tmp = await GetTwoWay();
+  
+        _TwoWay = tmp;
+        OnPropertyChanged("TwoWay");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// True to emit a Triggered event upon crossing the threshold in either
+    /// direction; false to emit only upon crossing in the primary direction
+    /// (i.e. rising when Operator is set to GreaterThan or
+    /// GreaterThanOrEqual; falling when Operator is set to LessThan or
+    /// LessThanOrEqual; equality when Operator is set to Equality; inequality
+    /// when Operator is set to Inequality).
+    public System.Boolean? TwoWay {
+      get {
+        return _TwoWay;
+      }
+    }
+  
+    private System.Double? _Hysteresis;
+  
+    public async Task FetchHysteresis() {
+      try {
+        var tmp = await GetHysteresis();
+  
+        _Hysteresis = tmp;
+        OnPropertyChanged("Hysteresis");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Hysteresis that is used when observing the property value. This
+    /// indicates which amount must be added/subtracted from the Threshold
+    /// value to raise or re-enable the Triggered event of this OcaObserver
+    /// object. The rules for hysteresis handling depend upon the configured
+    /// Operator and TwoWay properties. The Hysteresis property is ignored if
+    /// the Operator property is 'Inequality'.
+    public System.Double? Hysteresis {
+      get {
+        return _Hysteresis;
+      }
+    }
+  
+    private System.Single? _Period;
+  
+    public async Task FetchPeriod() {
+      try {
+        var tmp = await GetPeriod();
+  
+        _Period = tmp;
+        OnPropertyChanged("Period");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Repetition period or zero. If nonzero, the observer will retrieve the
+    /// value and emit
+    public System.Single? Period {
+      get {
+        return _Period;
+      }
+    }
   
   
   
@@ -9986,6 +17649,145 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        OcaObserverState tmp;
+        OCP1.DecoderEnum8<OcaObserverState>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _State = tmp;
+          OnPropertyChanged("State");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        OcaProperty tmp;
+        OcaProperty.OCP1Decode(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ObservedProperty = tmp;
+          OnPropertyChanged("ObservedProperty");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        System.Double tmp;
+        OCP1.DecodeDouble(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Threshold = tmp;
+          OnPropertyChanged("Threshold");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        OcaRelationalOperator tmp;
+        OCP1.DecoderEnum8<OcaRelationalOperator>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Operator = tmp;
+          OnPropertyChanged("Operator");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 5) {
+        System.Boolean tmp;
+        OCP1.DecodeBoolean(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _TwoWay = tmp;
+          OnPropertyChanged("TwoWay");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 6) {
+        System.Double tmp;
+        OCP1.DecodeDouble(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Hysteresis = tmp;
+          OnPropertyChanged("Hysteresis");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 7) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Period = tmp;
+          OnPropertyChanged("Period");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchState());
+      ret.Add(FetchObservedProperty());
+      ret.Add(FetchThreshold());
+      ret.Add(FetchOperator());
+      ret.Add(FetchTwoWay());
+      ret.Add(FetchHysteresis());
+      ret.Add(FetchPeriod());
+  
+      return ret;
+    }
+  
   }
   
   /// A library is an agent that holds a collection of datasets. We refer to
@@ -10017,6 +17819,53 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+  
+    private OcaLibAccess _Access;
+  
+    public async Task FetchAccess() {
+      try {
+        var tmp = await GetAccess();
+  
+        _Access = tmp;
+        OnPropertyChanged("Access");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Readonly, read-expand, or full.
+    public OcaLibAccess Access {
+      get {
+        return _Access;
+      }
+    }
+  
+    private Dictionary<System.UInt32, OcaLibVol> _Volumes;
+  
+    public async Task FetchVolumes() {
+      try {
+        var tmp = await GetVolumes();
+  
+        _Volumes = tmp;
+        OnPropertyChanged("Volumes");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Map of volumes held in the Library.
+    public Dictionary<System.UInt32, OcaLibVol> Volumes {
+      get {
+        return _Volumes;
+      }
+    }
   
   
   
@@ -10210,6 +18059,60 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 2) {
+        OcaLibAccess tmp;
+        OCP1.DecoderEnum8<OcaLibAccess>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Access = tmp;
+          OnPropertyChanged("Access");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        Dictionary<System.UInt32, OcaLibVol> tmp;
+        OCP1.DecoderMap<System.UInt32, OcaLibVol>(OCP1.DecodeUInt32, OcaLibVol.OCP1Decode)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Volumes = tmp;
+          OnPropertyChanged("Volumes");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchAccess());
+      ret.Add(FetchVolumes());
+  
+      return ret;
+    }
+  
   }
   
   /// A power supply.
@@ -10225,18 +18128,183 @@ namespace DeusO.AES70.Controller {
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 3;
   
+    private OcaPowerSupplyType _Type;
+  
+    public async Task FetchType() {
+      try {
+        var tmp = await GetPowerSupplyType();
+  
+        _Type = tmp;
+        OnPropertyChanged("Type");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Type of power supply.
+    public OcaPowerSupplyType Type {
+      get {
+        return _Type;
+      }
+    }
+  
+    private System.String _ModelInfo;
+  
+    public async Task FetchModelInfo() {
+      try {
+        var tmp = await GetModelInfo();
+  
+        _ModelInfo = tmp;
+        OnPropertyChanged("ModelInfo");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Model information for power supply. Text; content is
+    /// implementation-dependent.
+    public System.String ModelInfo {
+      get {
+        return _ModelInfo;
+      }
+    }
+  
+    private OcaPowerSupplyState _State;
+  
+    public async Task FetchState() {
+      try {
+        var tmp = await GetState();
+  
+        _State = tmp;
+        OnPropertyChanged("State");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// State of power supply: off, unavailable, available, active.
+    public OcaPowerSupplyState State {
+      get {
+        return _State;
+      }
+    }
+  
+    private System.Boolean? _Charging;
+  
+    public async Task FetchCharging() {
+      try {
+        var tmp = await GetCharging();
+  
+        _Charging = tmp;
+        OnPropertyChanged("Charging");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// True iff charging. For rechargable supplies (obviously).
+    public System.Boolean? Charging {
+      get {
+        return _Charging;
+      }
+    }
+  
+    private System.Single? _LoadFractionAvailable;
+  
+    public async Task FetchLoadFractionAvailable() {
+      try {
+        var tmp = await GetLoadFractionAvailable();
+  
+        _LoadFractionAvailable = tmp;
+        OnPropertyChanged("LoadFractionAvailable");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Fraction of power supply's load capacity that is currently not being
+    /// used. Readonly. Normal value range 0...1. A negative value indicates
+    /// this data is not available.
+    public System.Single? LoadFractionAvailable {
+      get {
+        return _LoadFractionAvailable;
+      }
+    }
+  
+    private System.Single? _StorageFractionAvailable;
+  
+    public async Task FetchStorageFractionAvailable() {
+      try {
+        var tmp = await GetStorageFractionAvailable();
+  
+        _StorageFractionAvailable = tmp;
+        OnPropertyChanged("StorageFractionAvailable");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Fraction of power supply's energy storage that remains available. For
+    /// battery supplies. Readonly. Normal value range 0...1. A negative value
+    /// indicates this data is not available.
+    public System.Single? StorageFractionAvailable {
+      get {
+        return _StorageFractionAvailable;
+      }
+    }
+  
+    private OcaPowerSupplyLocation _Location;
+  
+    public async Task FetchLocation() {
+      try {
+        var tmp = await GetLocation();
+  
+        _Location = tmp;
+        OnPropertyChanged("Location");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Physical location of power supply - internal or external.
+    public OcaPowerSupplyLocation Location {
+      get {
+        return _Location;
+      }
+    }
+  
   
   
     public OcaPowerSupply(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
-    /// This method is called 'GetType' in the OCA specification
-    /// but was renamed here to not collide with the GetType() method
-    /// defined in object.
+    /// Gets the type of the power supply. Return value indicates whether the
+    /// data was successfully retrieved.
     public async Task<OcaPowerSupplyType> GetPowerSupplyType()
     {
       Parameters p;
       p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(0, 1), p);
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
@@ -10396,6 +18464,145 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        OcaPowerSupplyType tmp;
+        OCP1.DecoderEnum8<OcaPowerSupplyType>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Type = tmp;
+          OnPropertyChanged("Type");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        System.String tmp;
+        OCP1.DecodeString(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ModelInfo = tmp;
+          OnPropertyChanged("ModelInfo");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        OcaPowerSupplyState tmp;
+        OCP1.DecoderEnum8<OcaPowerSupplyState>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _State = tmp;
+          OnPropertyChanged("State");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        System.Boolean tmp;
+        OCP1.DecodeBoolean(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Charging = tmp;
+          OnPropertyChanged("Charging");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 5) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _LoadFractionAvailable = tmp;
+          OnPropertyChanged("LoadFractionAvailable");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 6) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _StorageFractionAvailable = tmp;
+          OnPropertyChanged("StorageFractionAvailable");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 7) {
+        OcaPowerSupplyLocation tmp;
+        OCP1.DecoderEnum8<OcaPowerSupplyLocation>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Location = tmp;
+          OnPropertyChanged("Location");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchType());
+      ret.Add(FetchModelInfo());
+      ret.Add(FetchState());
+      ret.Add(FetchCharging());
+      ret.Add(FetchLoadFractionAvailable());
+      ret.Add(FetchStorageFractionAvailable());
+      ret.Add(FetchLocation());
+  
+      return ret;
+    }
+  
   }
   
   /// Base class for event handler objects. Application developers can
@@ -10493,6 +18700,183 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private OcaObserverState _State;
+  
+    public async Task FetchState() {
+      try {
+        var tmp = await GetState();
+  
+        _State = tmp;
+        OnPropertyChanged("State");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// State: triggered, not triggered
+    public OcaObserverState State {
+      get {
+        return _State;
+      }
+    }
+  
+    private OcaProperty[] _ObservedProperties;
+  
+    public async Task FetchObservedProperties() {
+      try {
+        var tmp = await GetObservedProperties();
+  
+        _ObservedProperties = tmp;
+        OnPropertyChanged("ObservedProperties");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// List of identifiers of the properties are being observed.
+    public OcaProperty[] ObservedProperties {
+      get {
+        return _ObservedProperties;
+      }
+    }
+  
+    private System.Double? _Threshold;
+  
+    public async Task FetchThreshold() {
+      try {
+        var tmp = await GetThreshold();
+  
+        _Threshold = tmp;
+        OnPropertyChanged("Threshold");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Comparison value for raising the Triggered event.
+    public System.Double? Threshold {
+      get {
+        return _Threshold;
+      }
+    }
+  
+    private OcaRelationalOperator _Operator;
+  
+    public async Task FetchOperator() {
+      try {
+        var tmp = await GetOperator();
+  
+        _Operator = tmp;
+        OnPropertyChanged("Operator");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Relational operator used when comparing the value of the observed
+    /// property to the threshold value.
+    public OcaRelationalOperator Operator {
+      get {
+        return _Operator;
+      }
+    }
+  
+    private System.Boolean? _TwoWay;
+  
+    public async Task FetchTwoWay() {
+      try {
+        var tmp = await GetTwoWay();
+  
+        _TwoWay = tmp;
+        OnPropertyChanged("TwoWay");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// True to emit a Triggered event upon crossing the threshold in either
+    /// direction; false to emit only upon crossing in the primary direction
+    /// (i.e. rising when Operator is set to GreaterThan or
+    /// GreaterThanOrEqual; falling when Operator is set to LessThan or
+    /// LessThanOrEqual; equality when Operator is set to Equality; inequality
+    /// when Operator is set to Inequality).
+    public System.Boolean? TwoWay {
+      get {
+        return _TwoWay;
+      }
+    }
+  
+    private System.Double? _Hysteresis;
+  
+    public async Task FetchHysteresis() {
+      try {
+        var tmp = await GetHysteresis();
+  
+        _Hysteresis = tmp;
+        OnPropertyChanged("Hysteresis");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Hysteresis that is used when observing the property value. This
+    /// indicates which amount must be added/subtracted from the Threshold
+    /// value to raise or re-enable the Triggered event of this OcaObserver
+    /// object. The rules for hysteresis handling depend upon the configured
+    /// Operator and TwoWay properties. The Hysteresis property is ignored if
+    /// the Operator property is 'Inequality'. If the State is Not Triggered
+    /// it changes to Triggered if any of the ObservedProperties reaches the
+    /// Threshold. If the State is Triggered it changes to Not Triggered only
+    /// if all of the ObservedProperties no longer meet the ‘Threshold
+    /// including Hysteresis’ .
+    public System.Double? Hysteresis {
+      get {
+        return _Hysteresis;
+      }
+    }
+  
+    private System.Single? _Period;
+  
+    public async Task FetchPeriod() {
+      try {
+        var tmp = await GetPeriod();
+  
+        _Period = tmp;
+        OnPropertyChanged("Period");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Repetition period or zero. If nonzero, the observer will retrieve the
+    /// value and emit
+    public System.Single? Period {
+      get {
+        return _Period;
+      }
+    }
   
   
   
@@ -10871,6 +19255,145 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        OcaObserverState tmp;
+        OCP1.DecoderEnum8<OcaObserverState>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _State = tmp;
+          OnPropertyChanged("State");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        OcaProperty[] tmp;
+        OCP1.DecoderArray<OcaProperty>(OcaProperty.OCP1Decode)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ObservedProperties = tmp;
+          OnPropertyChanged("ObservedProperties");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        System.Double tmp;
+        OCP1.DecodeDouble(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Threshold = tmp;
+          OnPropertyChanged("Threshold");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        OcaRelationalOperator tmp;
+        OCP1.DecoderEnum8<OcaRelationalOperator>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Operator = tmp;
+          OnPropertyChanged("Operator");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 5) {
+        System.Boolean tmp;
+        OCP1.DecodeBoolean(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _TwoWay = tmp;
+          OnPropertyChanged("TwoWay");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 6) {
+        System.Double tmp;
+        OCP1.DecodeDouble(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Hysteresis = tmp;
+          OnPropertyChanged("Hysteresis");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 7) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Period = tmp;
+          OnPropertyChanged("Period");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchState());
+      ret.Add(FetchObservedProperties());
+      ret.Add(FetchThreshold());
+      ret.Add(FetchOperator());
+      ret.Add(FetchTwoWay());
+      ret.Add(FetchHysteresis());
+      ret.Add(FetchPeriod());
+  
+      return ret;
+    }
+  
   }
   
   ///  Device action that starts, executes, and (normally) stops Use cases  
@@ -10897,6 +19420,181 @@ namespace DeusO.AES70.Controller {
   
     /// This property is an override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 1;
+  
+    private OcaTaskStatus _Status;
+  
+    public async Task FetchStatus() {
+      try {
+        var tmp = await GetStatus();
+  
+        _Status = tmp;
+        OnPropertyChanged("Status");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Status of the task = task state + task state parameter
+    public OcaTaskStatus Status {
+      get {
+        return _Status;
+      }
+    }
+  
+    private System.UInt16? _Slot;
+  
+    public async Task FetchSlot() {
+      try {
+        var tmp = await GetSlot();
+  
+        _Slot = tmp;
+        OnPropertyChanged("Slot");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// ID of the task slot in which this task executes, or zero if device
+    /// doesn't use task slots.
+    public System.UInt16? Slot {
+      get {
+        return _Slot;
+      }
+    }
+  
+    private OcaTimeMode _TimeMode;
+  
+    public async Task FetchTimeMode() {
+      try {
+        var tmp = await GetTimeMode();
+  
+        _TimeMode = tmp;
+        OnPropertyChanged("TimeMode");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Absolute or Relative time.
+    public OcaTimeMode TimeMode {
+      get {
+        return _TimeMode;
+      }
+    }
+  
+    private OcaTimeUnits _TimeUnits;
+  
+    public async Task FetchTimeUnits() {
+      try {
+        var tmp = await GetTimeUnits();
+  
+        _TimeUnits = tmp;
+        OnPropertyChanged("TimeUnits");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Seconds or samples
+    public OcaTimeUnits TimeUnits {
+      get {
+        return _TimeUnits;
+      }
+    }
+  
+    private System.UInt32? _ClockONo;
+  
+    public async Task FetchClockONo() {
+      try {
+        var tmp = await GetClockONo();
+  
+        _ClockONo = tmp;
+        OnPropertyChanged("ClockONo");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// ONo of relevant OcaTimeSource object, if TimeUnits=seconds, or ONo of
+    /// relevant OcaMediaClock3 object, if TimeUnits=seconds, or Zero, if the
+    /// device has no such objects.
+    public System.UInt32? ClockONo {
+      get {
+        return _ClockONo;
+      }
+    }
+  
+    private System.UInt64? _StartTime;
+  
+    public async Task FetchStartTime() {
+      try {
+        var tmp = await GetStartTime();
+  
+        _StartTime = tmp;
+        OnPropertyChanged("StartTime");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Time at which to start task, or zero if task will be manually started.
+    /// If TimeMode=Relative, the actual event start time equals the value of
+    /// StartTime plus the absolute time that StartTime was most recently set.
+    /// If TimeMode=Absolute, the actual event start time equals the value of
+    /// StartTime
+    public System.UInt64? StartTime {
+      get {
+        return _StartTime;
+      }
+    }
+  
+    private System.Single? _Duration;
+    public System.Single? MinDuration;
+    public System.Single? MaxDuration;
+  
+    public async Task FetchDuration() {
+      try {
+        var tmp = await GetDuration();
+  
+        _Duration = tmp.Item1;
+        if (tmp.Count > 1)
+          MinDuration = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxDuration = tmp.Item3;
+        OnPropertyChanged("Duration");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Duration of task execution, or zero to run until complete or
+    /// explicitly stopped.
+    public System.Single? Duration {
+      get {
+        return _Duration;
+      }
+    }
   
   
   
@@ -11247,6 +19945,157 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        OcaTaskStatus tmp;
+        OcaTaskStatus.OCP1Decode(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Status = tmp;
+          OnPropertyChanged("Status");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        System.UInt16 tmp;
+        OCP1.DecodeUInt16(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Slot = tmp;
+          OnPropertyChanged("Slot");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        OcaTimeMode tmp;
+        OCP1.DecoderEnum8<OcaTimeMode>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _TimeMode = tmp;
+          OnPropertyChanged("TimeMode");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        OcaTimeUnits tmp;
+        OCP1.DecoderEnum8<OcaTimeUnits>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _TimeUnits = tmp;
+          OnPropertyChanged("TimeUnits");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 5) {
+        System.UInt32 tmp;
+        OCP1.DecodeUInt32(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ClockONo = tmp;
+          OnPropertyChanged("ClockONo");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 6) {
+        System.UInt64 tmp;
+        OCP1.DecodeUInt64(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _StartTime = tmp;
+          OnPropertyChanged("StartTime");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 7) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Duration = tmp;
+          OnPropertyChanged("Duration");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinDuration = tmp;
+          OnPropertyChanged("MinDuration");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxDuration = tmp;
+          OnPropertyChanged("MaxDuration");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchStatus());
+      ret.Add(FetchSlot());
+      ret.Add(FetchTimeMode());
+      ret.Add(FetchTimeUnits());
+      ret.Add(FetchClockONo());
+      ret.Add(FetchStartTime());
+      ret.Add(FetchDuration());
+  
+      return ret;
+    }
+  
   }
   
   /// Base class for constructors of OcaTask objects. Used by the OcaBlock
@@ -11258,6 +20107,110 @@ namespace DeusO.AES70.Controller {
   
     /// This property is an override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 1;
+  
+    private System.UInt16? _Slot;
+  
+    public async Task FetchSlot() {
+      try {
+        var tmp = await GetSlot();
+  
+        _Slot = tmp;
+        OnPropertyChanged("Slot");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Index of the task slot in which this task being constructed will
+    /// execute, or zero if device doesn't use task slots.
+    public System.UInt16? Slot {
+      get {
+        return _Slot;
+      }
+    }
+  
+    private OcaTimeMode _TimeMode;
+  
+    public async Task FetchTimeMode() {
+      try {
+        var tmp = await GetTimeMode();
+  
+        _TimeMode = tmp;
+        OnPropertyChanged("TimeMode");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Absolute or Relative time constructed task will use.
+    public OcaTimeMode TimeMode {
+      get {
+        return _TimeMode;
+      }
+    }
+  
+    private System.UInt64? _StartTime;
+  
+    public async Task FetchStartTime() {
+      try {
+        var tmp = await GetStartTime();
+  
+        _StartTime = tmp;
+        OnPropertyChanged("StartTime");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Time at which task being constructed will start, or zero if task will
+    /// be started manually. If TimeMode=Relative, the actual event start time
+    /// equals the value of StartTime plus the absolute time that StartTime
+    /// was most recently set. If TimeMode=Absolute, the actual event start
+    /// time equals the value of StartTime
+    public System.UInt64? StartTime {
+      get {
+        return _StartTime;
+      }
+    }
+  
+    private System.Single? _Duration;
+    public System.Single? MinDuration;
+    public System.Single? MaxDuration;
+  
+    public async Task FetchDuration() {
+      try {
+        var tmp = await GetDuration();
+  
+        _Duration = tmp.Item1;
+        if (tmp.Count > 1)
+          MinDuration = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxDuration = tmp.Item3;
+        OnPropertyChanged("Duration");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Duration of execution of task being constructed, or zero if it will
+    /// run until complete or explicitly stopped.
+    public System.Single? Duration {
+      get {
+        return _Duration;
+      }
+    }
   
   
   
@@ -11510,6 +20463,106 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.UInt16 tmp;
+        OCP1.DecodeUInt16(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Slot = tmp;
+          OnPropertyChanged("Slot");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        OcaTimeMode tmp;
+        OCP1.DecoderEnum8<OcaTimeMode>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _TimeMode = tmp;
+          OnPropertyChanged("TimeMode");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        System.UInt64 tmp;
+        OCP1.DecodeUInt64(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _StartTime = tmp;
+          OnPropertyChanged("StartTime");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Duration = tmp;
+          OnPropertyChanged("Duration");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinDuration = tmp;
+          OnPropertyChanged("MinDuration");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxDuration = tmp;
+          OnPropertyChanged("MaxDuration");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchSlot());
+      ret.Add(FetchTimeMode());
+      ret.Add(FetchStartTime());
+      ret.Add(FetchDuration());
+  
+      return ret;
+    }
+  
   }
   
   /// A group of tasks that may be started and stopped as a unit.
@@ -11519,6 +20572,52 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16[] ClassID = { 1, 2, 14 };
   
     public static readonly new System.UInt16 ClassVersion = 1;
+  
+    private System.UInt16? _ID;
+  
+    public async Task FetchID() {
+      try {
+        var tmp = await GetID();
+  
+        _ID = tmp;
+        OnPropertyChanged("ID");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Arbitrary ID of task group.
+    public System.UInt16? ID {
+      get {
+        return _ID;
+      }
+    }
+  
+    private System.UInt32[] _Tasks;
+  
+    public async Task FetchTasks() {
+      try {
+        var tmp = await GetTasks();
+  
+        _Tasks = tmp;
+        OnPropertyChanged("Tasks");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// List of ONos of tasks in group.
+    public System.UInt32[] Tasks {
+      get {
+        return _Tasks;
+      }
+    }
   
   
   
@@ -11676,6 +20775,60 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.UInt16 tmp;
+        OCP1.DecodeUInt16(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ID = tmp;
+          OnPropertyChanged("ID");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        System.UInt32[] tmp;
+        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Tasks = tmp;
+          OnPropertyChanged("Tasks");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchID());
+      ret.Add(FetchTasks());
+  
+      return ret;
+    }
+  
   }
   
   /// Agent that gradually changes a property setting from one value to
@@ -11698,6 +20851,75 @@ namespace DeusO.AES70.Controller {
   
     /// This property is an override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 1;
+  
+    private OcaProperty _RampedProperty;
+  
+    public async Task FetchRampedProperty() {
+      try {
+        var tmp = await GetRampedProperty();
+  
+        _RampedProperty = tmp;
+        OnPropertyChanged("RampedProperty");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Identification of the property being ramped.
+    public OcaProperty RampedProperty {
+      get {
+        return _RampedProperty;
+      }
+    }
+  
+    private OcaRamperInterpolationLaw _InterpolationLaw;
+  
+    public async Task FetchInterpolationLaw() {
+      try {
+        var tmp = await GetInterpolationLaw();
+  
+        _InterpolationLaw = tmp;
+        OnPropertyChanged("InterpolationLaw");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Ramper interpolation law
+    public OcaRamperInterpolationLaw InterpolationLaw {
+      get {
+        return _InterpolationLaw;
+      }
+    }
+  
+    private System.Double? _Goal;
+  
+    public async Task FetchGoal() {
+      try {
+        var tmp = await GetGoal();
+  
+        _Goal = tmp;
+        OnPropertyChanged("Goal");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Final value of ramp. Datatype is target property's datatype.
+    public System.Double? Goal {
+      get {
+        return _Goal;
+      }
+    }
   
   
   
@@ -11843,6 +21065,77 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        OcaProperty tmp;
+        OcaProperty.OCP1Decode(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _RampedProperty = tmp;
+          OnPropertyChanged("RampedProperty");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        OcaRamperInterpolationLaw tmp;
+        OCP1.DecoderEnum8<OcaRamperInterpolationLaw>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _InterpolationLaw = tmp;
+          OnPropertyChanged("InterpolationLaw");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        System.Double tmp;
+        OCP1.DecodeDouble(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Goal = tmp;
+          OnPropertyChanged("Goal");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchRampedProperty());
+      ret.Add(FetchInterpolationLaw());
+      ret.Add(FetchGoal());
+  
+      return ret;
+    }
+  
   }
   
   /// A media clock, internal or external. OCA Connection Management 3
@@ -11853,6 +21146,103 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16[] ClassID = { 1, 2, 15 };
   
     public static readonly new System.UInt16 ClassVersion = 1;
+  
+    private OcaMediaClockAvailability _Availability;
+  
+    public async Task FetchAvailability() {
+      try {
+        var tmp = await GetAvailability();
+  
+        _Availability = tmp;
+        OnPropertyChanged("Availability");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Availability of media clock.
+    public OcaMediaClockAvailability Availability {
+      get {
+        return _Availability;
+      }
+    }
+  
+  
+    private System.UInt64? _Offset;
+  
+    public async Task FetchOffset() {
+      try {
+        var tmp = await GetOffset();
+  
+        _Offset = tmp;
+        OnPropertyChanged("Offset");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Offset of media clock time from reference time. MediaClockTime =
+    /// ReferenceTime + Offset .
+    public System.UInt64? Offset {
+      get {
+        return _Offset;
+      }
+    }
+  
+    private OcaMediaClockRate _CurrentRate;
+  
+    public async Task FetchCurrentRate() {
+      try {
+        var tmp = await GetCurrentRate();
+  
+        _CurrentRate = tmp;
+        OnPropertyChanged("CurrentRate");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Current clock rate
+    public OcaMediaClockRate CurrentRate {
+      get {
+        return _CurrentRate;
+      }
+    }
+  
+    private Dictionary<System.UInt32, OcaMediaClockRate[]> _SupportedRates;
+  
+    public async Task FetchSupportedRates() {
+      try {
+        var tmp = await GetSupportedRates();
+  
+        _SupportedRates = tmp;
+        OnPropertyChanged("SupportedRates");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Map of supported rates for each supported time source. Key of map is
+    /// ONo of supported time source; value is list of supported clock rates
+    /// for the given time source. Private parameter, does not generate
+    /// property-change events.
+    public Dictionary<System.UInt32, OcaMediaClockRate[]> SupportedRates {
+      get {
+        return _SupportedRates;
+      }
+    }
   
   
   
@@ -12042,6 +21432,78 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        OcaMediaClockAvailability tmp;
+        OCP1.DecoderEnum8<OcaMediaClockAvailability>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Availability = tmp;
+          OnPropertyChanged("Availability");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        System.UInt64 tmp;
+        OCP1.DecodeUInt64(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Offset = tmp;
+          OnPropertyChanged("Offset");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        OcaMediaClockRate tmp;
+        OcaMediaClockRate.OCP1Decode(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _CurrentRate = tmp;
+          OnPropertyChanged("CurrentRate");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchAvailability());
+      ret.Add(FetchOffset());
+      ret.Add(FetchCurrentRate());
+      ret.Add(FetchSupportedRates());
+  
+      return ret;
+    }
+  
   }
   
   /// A time source, internal or external. See RFC 7273 for a detailed
@@ -12052,6 +21514,147 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16[] ClassID = { 1, 2, 16 };
   
     public static readonly new System.UInt16 ClassVersion = 1;
+  
+    private OcaTimeSourceAvailability _Availability;
+  
+    public async Task FetchAvailability() {
+      try {
+        var tmp = await GetAvailability();
+  
+        _Availability = tmp;
+        OnPropertyChanged("Availability");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Availability of this time source.
+    public OcaTimeSourceAvailability Availability {
+      get {
+        return _Availability;
+      }
+    }
+  
+    private OcaTimeProtocol _Protocol;
+  
+    public async Task FetchProtocol() {
+      try {
+        var tmp = await GetProtocol();
+  
+        _Protocol = tmp;
+        OnPropertyChanged("Protocol");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Time transport protocol used by this time source
+    public OcaTimeProtocol Protocol {
+      get {
+        return _Protocol;
+      }
+    }
+  
+    private System.String _Parameters;
+  
+    public async Task FetchParameters() {
+      try {
+        var tmp = await GetParameters();
+  
+        _Parameters = tmp;
+        OnPropertyChanged("Parameters");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Parameters (identifiers, modifiers, etc.) for this time source .
+    /// Content is an SDP timestamp reference specification as defined in
+    /// RFC7273, section 4.8.
+    public System.String Parameters {
+      get {
+        return _Parameters;
+      }
+    }
+  
+    private OcaTimeReferenceType _ReferenceType;
+  
+    public async Task FetchReferenceType() {
+      try {
+        var tmp = await GetReferenceType();
+  
+        _ReferenceType = tmp;
+        OnPropertyChanged("ReferenceType");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Type of time reference to which this time source is synced, if any.
+    public OcaTimeReferenceType ReferenceType {
+      get {
+        return _ReferenceType;
+      }
+    }
+  
+    private System.String _ReferenceID;
+  
+    public async Task FetchReferenceID() {
+      try {
+        var tmp = await GetReferenceID();
+  
+        _ReferenceID = tmp;
+        OnPropertyChanged("ReferenceID");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Identifier of reference to which this time source is synced, if any.
+    /// Not needed for all reference types.
+    public System.String ReferenceID {
+      get {
+        return _ReferenceID;
+      }
+    }
+  
+    private OcaTimeSourceSyncStatus _SyncStatus;
+  
+    public async Task FetchSyncStatus() {
+      try {
+        var tmp = await GetSyncStatus();
+  
+        _SyncStatus = tmp;
+        OnPropertyChanged("SyncStatus");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Synchronization status of this time source.
+    public OcaTimeSourceSyncStatus SyncStatus {
+      get {
+        return _SyncStatus;
+      }
+    }
   
   
   
@@ -12298,6 +21901,128 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        OcaTimeSourceAvailability tmp;
+        OCP1.DecoderEnum8<OcaTimeSourceAvailability>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Availability = tmp;
+          OnPropertyChanged("Availability");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        OcaTimeProtocol tmp;
+        OCP1.DecoderEnum8<OcaTimeProtocol>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Protocol = tmp;
+          OnPropertyChanged("Protocol");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        System.String tmp;
+        OCP1.DecodeString(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Parameters = tmp;
+          OnPropertyChanged("Parameters");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        OcaTimeReferenceType tmp;
+        OCP1.DecoderEnum8<OcaTimeReferenceType>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ReferenceType = tmp;
+          OnPropertyChanged("ReferenceType");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 5) {
+        System.String tmp;
+        OCP1.DecodeString(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ReferenceID = tmp;
+          OnPropertyChanged("ReferenceID");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 6) {
+        OcaTimeSourceSyncStatus tmp;
+        OCP1.DecoderEnum8<OcaTimeSourceSyncStatus>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _SyncStatus = tmp;
+          OnPropertyChanged("SyncStatus");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchAvailability());
+      ret.Add(FetchProtocol());
+      ret.Add(FetchParameters());
+      ret.Add(FetchReferenceType());
+      ret.Add(FetchReferenceID());
+      ret.Add(FetchSyncStatus());
+  
+      return ret;
+    }
+  
   }
   
   /// Physical position of device or an element of it. Three position
@@ -12308,6 +22033,58 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16[] ClassID = { 1, 2, 17 };
   
     public static readonly new System.UInt16 ClassVersion = 1;
+  
+    private System.Single[] _PositionAndRotation;
+    public System.Single[] MinPositionAndRotation;
+    public System.Single[] MaxPositionAndRotation;
+  
+    public async Task FetchPositionAndRotation() {
+      try {
+        var tmp = await GetPositionAndRotation();
+  
+        _PositionAndRotation = tmp.Item1;
+        if (tmp.Count > 1)
+          MinPositionAndRotation = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxPositionAndRotation = tmp.Item3;
+        OnPropertyChanged("PositionAndRotation");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// X, Y, Z rX, rY, rZ. See datatype definition for more definitions.
+    public System.Single[] PositionAndRotation {
+      get {
+        return _PositionAndRotation;
+      }
+    }
+  
+    private OcaPositionAndRotationFlags _PositionAndRotationFlags;
+  
+    public async Task FetchPositionAndRotationFlags() {
+      try {
+        var tmp = await GetPositionAndRotationFlags();
+  
+        _PositionAndRotationFlags = tmp;
+        OnPropertyChanged("PositionAndRotationFlags");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Flags indicating which of the six coordinates are used.
+    public OcaPositionAndRotationFlags PositionAndRotationFlags {
+      get {
+        return _PositionAndRotationFlags;
+      }
+    }
   
   
   
@@ -12430,6 +22207,72 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.Single[] tmp;
+        OCP1.DecoderArrayFixedLen<System.Single>(6, OCP1.DecodeSingle)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _PositionAndRotation = tmp;
+          OnPropertyChanged("PositionAndRotation");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinPositionAndRotation = tmp;
+          OnPropertyChanged("MinPositionAndRotation");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxPositionAndRotation = tmp;
+          OnPropertyChanged("MaxPositionAndRotation");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        OcaPositionAndRotationFlags tmp;
+        OCP1.DecoderEnum16<OcaPositionAndRotationFlags>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _PositionAndRotationFlags = tmp;
+          OnPropertyChanged("PositionAndRotationFlags");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchPositionAndRotation());
+      ret.Add(FetchPositionAndRotationFlags());
+  
+      return ret;
+    }
+  
   }
   
   /// Abstract base class from which the application network classes
@@ -12441,6 +22284,156 @@ namespace DeusO.AES70.Controller {
   
     /// This property is an override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 1;
+  
+    private System.String _Label;
+  
+    public async Task FetchLabel() {
+      try {
+        var tmp = await GetLabel();
+  
+        _Label = tmp;
+        OnPropertyChanged("Label");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Specific label of the network. Can be used to provide human readable
+    /// information about the network. The label can be get and set over any
+    /// network.
+    public System.String Label {
+      get {
+        return _Label;
+      }
+    }
+  
+    private System.UInt32? _Owner;
+  
+    public async Task FetchOwner() {
+      try {
+        var tmp = await GetOwner();
+  
+        _Owner = tmp;
+        OnPropertyChanged("Owner");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Object number of block that contains this network.
+    public System.UInt32? Owner {
+      get {
+        return _Owner;
+      }
+    }
+  
+    private System.Byte[] _ServiceID;
+  
+    public async Task FetchServiceID() {
+      try {
+        var tmp = await GetServiceID();
+  
+        _ServiceID = tmp;
+        OnPropertyChanged("ServiceID");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Name or GUID that this device publishes in the network's
+    /// directory/discovery system to designate the services offered via this
+    /// application network object. This may or may not be the same as the
+    /// device's host name, if any. For data network types that have host
+    /// names (e.g. IP networks), the authoritative copy of the host name is
+    /// in the system interface ID.
+    public System.Byte[] ServiceID {
+      get {
+        return _ServiceID;
+      }
+    }
+  
+    private OcaNetworkSystemInterfaceDescriptor[] _SystemInterfaces;
+  
+    public async Task FetchSystemInterfaces() {
+      try {
+        var tmp = await GetSystemInterfaces();
+  
+        _SystemInterfaces = tmp;
+        OnPropertyChanged("SystemInterfaces");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Collection of identifiers of system interface descriptor(s) used by
+    /// the network. A "system interface" is the system service through which
+    /// network traffic passes into and out of the device -- e.g. a socket.
+    /// The descriptor format is system and network dependent; for OCA
+    /// purposes, it is maintained as a variable-length blob which the
+    /// protocol does not inspect.
+    public OcaNetworkSystemInterfaceDescriptor[] SystemInterfaces {
+      get {
+        return _SystemInterfaces;
+      }
+    }
+  
+    private OcaApplicationNetworkState _State;
+  
+    public async Task FetchState() {
+      try {
+        var tmp = await GetState();
+  
+        _State = tmp;
+        OnPropertyChanged("State");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Operational state of the network.
+    public OcaApplicationNetworkState State {
+      get {
+        return _State;
+      }
+    }
+  
+    private System.UInt16? _ErrorCode;
+  
+    public async Task FetchErrorCode() {
+      try {
+        var tmp = await GetErrorCode();
+  
+        _ErrorCode = tmp;
+        OnPropertyChanged("ErrorCode");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Most recent error code. 0=no error.
+    public System.UInt16? ErrorCode {
+      get {
+        return _ErrorCode;
+      }
+    }
   
   
   
@@ -12677,6 +22670,128 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 2) return;
+      if (ID.DefLevel < 2)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.String tmp;
+        OCP1.DecodeString(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Label = tmp;
+          OnPropertyChanged("Label");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        System.UInt32 tmp;
+        OCP1.DecodeUInt32(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Owner = tmp;
+          OnPropertyChanged("Owner");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        System.Byte[] tmp;
+        OCP1.DecodeBlob(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ServiceID = tmp;
+          OnPropertyChanged("ServiceID");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        OcaNetworkSystemInterfaceDescriptor[] tmp;
+        OCP1.DecoderArray<OcaNetworkSystemInterfaceDescriptor>(OcaNetworkSystemInterfaceDescriptor.OCP1Decode)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _SystemInterfaces = tmp;
+          OnPropertyChanged("SystemInterfaces");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 5) {
+        OcaApplicationNetworkState tmp;
+        OCP1.DecoderEnum8<OcaApplicationNetworkState>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _State = tmp;
+          OnPropertyChanged("State");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 6) {
+        System.UInt16 tmp;
+        OCP1.DecodeUInt16(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ErrorCode = tmp;
+          OnPropertyChanged("ErrorCode");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchLabel());
+      ret.Add(FetchOwner());
+      ret.Add(FetchServiceID());
+      ret.Add(FetchSystemInterfaces());
+      ret.Add(FetchState());
+      ret.Add(FetchErrorCode());
+  
+      return ret;
+    }
+  
   }
   
   public class OcaControlNetwork : OcaApplicationNetwork
@@ -12686,6 +22801,7 @@ namespace DeusO.AES70.Controller {
   
     /// This property is an override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 1;
+  
   
   
   
@@ -12718,6 +22834,15 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+  
+      return ret;
+    }
+  
   }
   
   public class OcaMediaTransportNetwork : OcaApplicationNetwork
@@ -12727,6 +22852,247 @@ namespace DeusO.AES70.Controller {
   
     /// This property is an override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 1;
+  
+  
+    private OcaPort[] _Ports;
+  
+    public async Task FetchPorts() {
+      try {
+        var tmp = await GetPorts();
+  
+        _Ports = tmp;
+        OnPropertyChanged("Ports");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// The list of ports this network has. Note that these represent network
+    /// channels of the media transport network. Each input port represents a
+    /// source (transmit) network channel, each output port represents a sink
+    /// (receive) network channel. Such network channels are directly linked
+    /// to the ports, so the first input port represents the first source
+    /// network channel, etc.
+    public OcaPort[] Ports {
+      get {
+        return _Ports;
+      }
+    }
+  
+    private System.UInt16? _MaxSourceConnectors;
+  
+    public async Task FetchMaxSourceConnectors() {
+      try {
+        var tmp = await GetMaxSourceConnectors();
+  
+        _MaxSourceConnectors = tmp;
+        OnPropertyChanged("MaxSourceConnectors");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// The maximum number of source connectors this media transport network
+    /// can have (read-only property).
+    public System.UInt16? MaxSourceConnectors {
+      get {
+        return _MaxSourceConnectors;
+      }
+    }
+  
+    private System.UInt16? _MaxSinkConnectors;
+  
+    public async Task FetchMaxSinkConnectors() {
+      try {
+        var tmp = await GetMaxSinkConnectors();
+  
+        _MaxSinkConnectors = tmp;
+        OnPropertyChanged("MaxSinkConnectors");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// The maximum number of sink connectors this media transport network can
+    /// have (read-only property).
+    public System.UInt16? MaxSinkConnectors {
+      get {
+        return _MaxSinkConnectors;
+      }
+    }
+  
+    private System.UInt16? _MaxPinsPerConnector;
+  
+    public async Task FetchMaxPinsPerConnector() {
+      try {
+        var tmp = await GetMaxPinsPerConnector();
+  
+        _MaxPinsPerConnector = tmp;
+        OnPropertyChanged("MaxPinsPerConnector");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// The maximum number of pins (channels) in a connector that this network
+    /// will support.
+    public System.UInt16? MaxPinsPerConnector {
+      get {
+        return _MaxPinsPerConnector;
+      }
+    }
+  
+    private System.UInt16? _MaxPortsPerPin;
+  
+    public async Task FetchMaxPortsPerPin() {
+      try {
+        var tmp = await GetMaxPortsPerPin();
+  
+        _MaxPortsPerPin = tmp;
+        OnPropertyChanged("MaxPortsPerPin");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// The maximum number of ports per pin that this network will support.
+    /// Value of zero indicates there is no specific limit.
+    public System.UInt16? MaxPortsPerPin {
+      get {
+        return _MaxPortsPerPin;
+      }
+    }
+  
+    private System.Single? _AlignmentLevel;
+    public System.Single? MinAlignmentLevel;
+    public System.Single? MaxAlignmentLevel;
+  
+    public async Task FetchAlignmentLevel() {
+      try {
+        var tmp = await GetAlignmentLevel();
+  
+        _AlignmentLevel = tmp.Item1;
+        if (tmp.Count > 1)
+          MinAlignmentLevel = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxAlignmentLevel = tmp.Item3;
+        OnPropertyChanged("AlignmentLevel");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Default alignment level value for newly-created
+    /// OcaMedia{Source|Sink}Connector elements. The min and max values of
+    /// this property define respectively the lowest and highest alignment
+    /// level values that may be specified when adding connectors to this
+    /// network.
+    public System.Single? AlignmentLevel {
+      get {
+        return _AlignmentLevel;
+      }
+    }
+  
+    private System.Single? _AlignmentGain;
+    public System.Single? MinAlignmentGain;
+    public System.Single? MaxAlignmentGain;
+  
+    public async Task FetchAlignmentGain() {
+      try {
+        var tmp = await GetAlignmentGain();
+  
+        _AlignmentGain = tmp.Item1;
+        if (tmp.Count > 1)
+          MinAlignmentGain = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxAlignmentGain = tmp.Item3;
+        OnPropertyChanged("AlignmentGain");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Default value of AlignmentGain for newly-created
+    /// OcaMediaSinkConnectors attached to this network. The min and max
+    /// values of this property define respectively the lowest and highest
+    /// alignment level values that may be specified when adding sink
+    /// connectors to this network.
+    public System.Single? AlignmentGain {
+      get {
+        return _AlignmentGain;
+      }
+    }
+  
+    private OcaMediaSinkConnector[] _SinkConnectors;
+  
+    public async Task FetchSinkConnectors() {
+      try {
+        var tmp = await GetSinkConnectors();
+  
+        _SinkConnectors = tmp;
+        OnPropertyChanged("SinkConnectors");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// The list of sink connectors this network has. This is a private
+    /// property, so it does not generate property-change events. It may be
+    /// accessed by the relevant methods.
+    public OcaMediaSinkConnector[] SinkConnectors {
+      get {
+        return _SinkConnectors;
+      }
+    }
+  
+    private OcaMediaSourceConnector[] _SourceConnectors;
+  
+    public async Task FetchSourceConnectors() {
+      try {
+        var tmp = await GetSourceConnectors();
+  
+        _SourceConnectors = tmp;
+        OnPropertyChanged("SourceConnectors");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// The list of source connectors this network has. This is a private
+    /// property, so it does not generate property-change events. It may be
+    /// accessed by the relevant methods.
+    public OcaMediaSourceConnector[] SourceConnectors {
+      get {
+        return _SourceConnectors;
+      }
+    }
   
   
   
@@ -13488,6 +23854,171 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 2) {
+        OcaPort[] tmp;
+        OCP1.DecoderArray<OcaPort>(OcaPort.OCP1Decode)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Ports = tmp;
+          OnPropertyChanged("Ports");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        System.UInt16 tmp;
+        OCP1.DecodeUInt16(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _MaxSourceConnectors = tmp;
+          OnPropertyChanged("MaxSourceConnectors");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        System.UInt16 tmp;
+        OCP1.DecodeUInt16(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _MaxSinkConnectors = tmp;
+          OnPropertyChanged("MaxSinkConnectors");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 5) {
+        System.UInt16 tmp;
+        OCP1.DecodeUInt16(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _MaxPinsPerConnector = tmp;
+          OnPropertyChanged("MaxPinsPerConnector");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 6) {
+        System.UInt16 tmp;
+        OCP1.DecodeUInt16(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _MaxPortsPerPin = tmp;
+          OnPropertyChanged("MaxPortsPerPin");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 7) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _AlignmentLevel = tmp;
+          OnPropertyChanged("AlignmentLevel");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinAlignmentLevel = tmp;
+          OnPropertyChanged("MinAlignmentLevel");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxAlignmentLevel = tmp;
+          OnPropertyChanged("MaxAlignmentLevel");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 8) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _AlignmentGain = tmp;
+          OnPropertyChanged("AlignmentGain");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinAlignmentGain = tmp;
+          OnPropertyChanged("MinAlignmentGain");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxAlignmentGain = tmp;
+          OnPropertyChanged("MaxAlignmentGain");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchPorts());
+      ret.Add(FetchMaxSourceConnectors());
+      ret.Add(FetchMaxSinkConnectors());
+      ret.Add(FetchMaxPinsPerConnector());
+      ret.Add(FetchMaxPortsPerPin());
+      ret.Add(FetchAlignmentLevel());
+      ret.Add(FetchAlignmentGain());
+      ret.Add(FetchSinkConnectors());
+      ret.Add(FetchSourceConnectors());
+  
+      return ret;
+    }
+  
   }
   
   /// Abstract base class for classes that represent non-audio (i.e. control
@@ -13527,6 +24058,294 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private OcaModelGUID _ModelGUID;
+  
+    public async Task FetchModelGUID() {
+      try {
+        var tmp = await GetModelGUID();
+  
+        _ModelGUID = tmp;
+        OnPropertyChanged("ModelGUID");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Read-only property that identifies the model of the device. Note this
+    /// property is not equivalent to a MAC address, because (a) MAC addresses
+    /// identify individual devices, not models, and (b) MAC addresses are
+    /// Ethernet-specific, but an OCA device need not have an Ethernet port.
+    public OcaModelGUID ModelGUID {
+      get {
+        return _ModelGUID;
+      }
+    }
+  
+    private System.String _SerialNumber;
+  
+    public async Task FetchSerialNumber() {
+      try {
+        var tmp = await GetSerialNumber();
+  
+        _SerialNumber = tmp;
+        OnPropertyChanged("SerialNumber");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Read-only property that identifies the serial number of the CAP
+    /// device.
+    public System.String SerialNumber {
+      get {
+        return _SerialNumber;
+      }
+    }
+  
+    private OcaModelDescription _ModelDescription;
+  
+    public async Task FetchModelDescription() {
+      try {
+        var tmp = await GetModelDescription();
+  
+        _ModelDescription = tmp;
+        OnPropertyChanged("ModelDescription");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Read-only property that contains text names for this model, its
+    /// manufacturer, and its version.
+    public OcaModelDescription ModelDescription {
+      get {
+        return _ModelDescription;
+      }
+    }
+  
+    private System.String _DeviceName;
+  
+    public async Task FetchDeviceName() {
+      try {
+        var tmp = await GetDeviceName();
+  
+        _DeviceName = tmp;
+        OnPropertyChanged("DeviceName");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Name of the device. Should be unique manufacturer-qualified
+    /// identifier.
+    public System.String DeviceName {
+      get {
+        return _DeviceName;
+      }
+    }
+  
+    private System.UInt16? _OcaVersion;
+  
+    public async Task FetchOcaVersion() {
+      try {
+        var tmp = await GetOcaVersion();
+  
+        _OcaVersion = tmp;
+        OnPropertyChanged("OcaVersion");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Read-only property that indicates the AES70 version number used by the
+    /// device.
+    public System.UInt16? OcaVersion {
+      get {
+        return _OcaVersion;
+      }
+    }
+  
+  
+    private System.String _UserInventoryCode;
+  
+    public async Task FetchUserInventoryCode() {
+      try {
+        var tmp = await GetUserInventoryCode();
+  
+        _UserInventoryCode = tmp;
+        OnPropertyChanged("UserInventoryCode");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Code used for equipment tracking.
+    public System.String UserInventoryCode {
+      get {
+        return _UserInventoryCode;
+      }
+    }
+  
+    private System.Boolean? _Enabled;
+  
+    public async Task FetchEnabled() {
+      try {
+        var tmp = await GetEnabled();
+  
+        _Enabled = tmp;
+        OnPropertyChanged("Enabled");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Indicates whether the device is enabled (and therefore operational).
+    public System.Boolean? Enabled {
+      get {
+        return _Enabled;
+      }
+    }
+  
+    private OcaDeviceState _State;
+  
+    public async Task FetchState() {
+      try {
+        var tmp = await GetState();
+  
+        _State = tmp;
+        OnPropertyChanged("State");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Read-only property that indicates the current state of the device.
+    public OcaDeviceState State {
+      get {
+        return _State;
+      }
+    }
+  
+  
+    private OcaResetCause _ResetCause;
+  
+    public async Task FetchResetCause() {
+      try {
+        var tmp = await GetResetCause();
+  
+        _ResetCause = tmp;
+        OnPropertyChanged("ResetCause");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Read-only attribute that indicates the reset cause of the last reset.
+    public OcaResetCause ResetCause {
+      get {
+        return _ResetCause;
+      }
+    }
+  
+    private System.String _Message;
+  
+    public async Task FetchMessage() {
+      try {
+        var tmp = await GetMessage();
+  
+        _Message = tmp;
+        OnPropertyChanged("Message");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Arbitrary text message provided by controller. Display and handling of
+    /// the text is device-dependent and not defined by OCA.
+    public System.String Message {
+      get {
+        return _Message;
+      }
+    }
+  
+    private OcaManagerDescriptor[] _Managers;
+  
+    public async Task FetchManagers() {
+      try {
+        var tmp = await GetManagers();
+  
+        _Managers = tmp;
+        OnPropertyChanged("Managers");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// List of all manager objects instantiated in this device.
+    public OcaManagerDescriptor[] Managers {
+      get {
+        return _Managers;
+      }
+    }
+  
+    private System.String _DeviceRevisionID;
+  
+    public async Task FetchDeviceRevisionID() {
+      try {
+        var tmp = await GetDeviceRevisionID();
+  
+        _DeviceRevisionID = tmp;
+        OnPropertyChanged("DeviceRevisionID");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Overall device revision identifier. Format of string is
+    /// manufacturer-specific. Readonly. May be changed by proprietery
+    /// functions of firmware upload processes.
+    public System.String DeviceRevisionID {
+      get {
+        return _DeviceRevisionID;
+      }
+    }
   
   
   
@@ -13946,7 +24765,7 @@ namespace DeusO.AES70.Controller {
       if (id.PropertyIndex == 5)
         return "OcaVersion";
       if (id.PropertyIndex == 6)
-        return "Role";
+        return "DeviceRole";
       if (id.PropertyIndex == 7)
         return "UserInventoryCode";
       if (id.PropertyIndex == 8)
@@ -13966,6 +24785,230 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        OcaModelGUID tmp;
+        OcaModelGUID.OCP1Decode(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ModelGUID = tmp;
+          OnPropertyChanged("ModelGUID");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        System.String tmp;
+        OCP1.DecodeString(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _SerialNumber = tmp;
+          OnPropertyChanged("SerialNumber");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        OcaModelDescription tmp;
+        OcaModelDescription.OCP1Decode(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ModelDescription = tmp;
+          OnPropertyChanged("ModelDescription");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        System.String tmp;
+        OCP1.DecodeString(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _DeviceName = tmp;
+          OnPropertyChanged("DeviceName");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 5) {
+        System.UInt16 tmp;
+        OCP1.DecodeUInt16(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _OcaVersion = tmp;
+          OnPropertyChanged("OcaVersion");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 7) {
+        System.String tmp;
+        OCP1.DecodeString(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _UserInventoryCode = tmp;
+          OnPropertyChanged("UserInventoryCode");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 8) {
+        System.Boolean tmp;
+        OCP1.DecodeBoolean(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Enabled = tmp;
+          OnPropertyChanged("Enabled");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 9) {
+        OcaDeviceState tmp;
+        OCP1.DecoderEnum16<OcaDeviceState>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _State = tmp;
+          OnPropertyChanged("State");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 11) {
+        OcaResetCause tmp;
+        OCP1.DecoderEnum8<OcaResetCause>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ResetCause = tmp;
+          OnPropertyChanged("ResetCause");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 12) {
+        System.String tmp;
+        OCP1.DecodeString(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Message = tmp;
+          OnPropertyChanged("Message");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 13) {
+        OcaManagerDescriptor[] tmp;
+        OCP1.DecoderArray<OcaManagerDescriptor>(OcaManagerDescriptor.OCP1Decode)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Managers = tmp;
+          OnPropertyChanged("Managers");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 14) {
+        System.String tmp;
+        OCP1.DecodeString(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _DeviceRevisionID = tmp;
+          OnPropertyChanged("DeviceRevisionID");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchModelGUID());
+      ret.Add(FetchSerialNumber());
+      ret.Add(FetchModelDescription());
+      ret.Add(FetchDeviceName());
+      ret.Add(FetchOcaVersion());
+      ret.Add(FetchUserInventoryCode());
+      ret.Add(FetchEnabled());
+      ret.Add(FetchState());
+      ret.Add(FetchResetCause());
+      ret.Add(FetchMessage());
+      ret.Add(FetchManagers());
+      ret.Add(FetchDeviceRevisionID());
+  
+      return ret;
+    }
+  
   }
   
   /// Manager that collects and controls security settings (including
@@ -13984,6 +25027,7 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
   
   
   
@@ -14120,6 +25164,15 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+  
+      return ret;
+    }
+  
   }
   
   /// Optional manager that manages versions of the different firmware and
@@ -14152,6 +25205,31 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private OcaVersion[] _ComponentVersions;
+  
+    public async Task FetchComponentVersions() {
+      try {
+        var tmp = await GetComponentVersions();
+  
+        _ComponentVersions = tmp;
+        OnPropertyChanged("ComponentVersions");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// List of the versions of the components of the device. As of version 2
+    /// of this class, component numbers are of datatype OcaEnum, rather than
+    /// the previous OcaUint16.
+    public OcaVersion[] ComponentVersions {
+      get {
+        return _ComponentVersions;
+      }
+    }
   
   
   
@@ -14364,6 +25442,43 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        OcaVersion[] tmp;
+        OCP1.DecoderArray<OcaVersion>(OcaVersion.OCP1Decode)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ComponentVersions = tmp;
+          OnPropertyChanged("ComponentVersions");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchComponentVersions());
+  
+      return ret;
+    }
+  
   }
   
   /// Manager that collects and controls the event subscriptions of the
@@ -14383,6 +25498,7 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
   
   
   
@@ -14684,6 +25800,15 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+  
+      return ret;
+    }
+  
   }
   
   /// Optional manager that manages power settings and state.  May be
@@ -14700,6 +25825,100 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private OcaPowerState _State;
+  
+    public async Task FetchState() {
+      try {
+        var tmp = await GetState();
+  
+        _State = tmp;
+        OnPropertyChanged("State");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Current power state of device. Readonly.
+    public OcaPowerState State {
+      get {
+        return _State;
+      }
+    }
+  
+    private System.UInt32[] _PowerSupplies;
+  
+    public async Task FetchPowerSupplies() {
+      try {
+        var tmp = await GetPowerSupplies();
+  
+        _PowerSupplies = tmp;
+        OnPropertyChanged("PowerSupplies");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// List of object numbers of available power supplies.
+    public System.UInt32[] PowerSupplies {
+      get {
+        return _PowerSupplies;
+      }
+    }
+  
+    private System.UInt32[] _ActivePowerSupplies;
+  
+    public async Task FetchActivePowerSupplies() {
+      try {
+        var tmp = await GetActivePowerSupplies();
+  
+        _ActivePowerSupplies = tmp;
+        OnPropertyChanged("ActivePowerSupplies");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Object number(s) of power suppl(ies) currently in use.
+    public System.UInt32[] ActivePowerSupplies {
+      get {
+        return _ActivePowerSupplies;
+      }
+    }
+  
+    private System.Boolean? _AutoState;
+  
+    public async Task FetchAutoState() {
+      try {
+        var tmp = await GetAutoState();
+  
+        _AutoState = tmp;
+        OnPropertyChanged("AutoState");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// True if current state was invoked automatically, not by a controller
+    /// action.
+    public System.Boolean? AutoState {
+      get {
+        return _AutoState;
+      }
+    }
+  
   
   
   
@@ -14849,6 +26068,94 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        OcaPowerState tmp;
+        OCP1.DecoderEnum8<OcaPowerState>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _State = tmp;
+          OnPropertyChanged("State");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        System.UInt32[] tmp;
+        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _PowerSupplies = tmp;
+          OnPropertyChanged("PowerSupplies");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        System.UInt32[] tmp;
+        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ActivePowerSupplies = tmp;
+          OnPropertyChanged("ActivePowerSupplies");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        System.Boolean tmp;
+        OCP1.DecodeBoolean(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _AutoState = tmp;
+          OnPropertyChanged("AutoState");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchState());
+      ret.Add(FetchPowerSupplies());
+      ret.Add(FetchActivePowerSupplies());
+      ret.Add(FetchAutoState());
+  
+      return ret;
+    }
+  
   }
   
   /// Optional manager that collects all media transport and control
@@ -14869,6 +26176,102 @@ namespace DeusO.AES70.Controller {
     /// override of the OcaRoot property. Version 2 adds the control and media
     /// transport network properties and methods.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.UInt32[] _Networks;
+  
+    public async Task FetchNetworks() {
+      try {
+        var tmp = await GetNetworks();
+  
+        _Networks = tmp;
+        OnPropertyChanged("Networks");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Object numbers of OcaNetwork objects, one for each network to which
+    /// this device belongs. Deprecated as of OCA 1.2.
+    public System.UInt32[] Networks {
+      get {
+        return _Networks;
+      }
+    }
+  
+    private System.UInt32[] _StreamNetworks;
+  
+    public async Task FetchStreamNetworks() {
+      try {
+        var tmp = await GetStreamNetworks();
+  
+        _StreamNetworks = tmp;
+        OnPropertyChanged("StreamNetworks");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Object numbers of OcaStreamNetwork objects, one for each network to
+    /// which this device belongs. Deprecated as of OCA 1.4.
+    public System.UInt32[] StreamNetworks {
+      get {
+        return _StreamNetworks;
+      }
+    }
+  
+    private System.UInt32[] _ControlNetworks;
+  
+    public async Task FetchControlNetworks() {
+      try {
+        var tmp = await GetControlNetworks();
+  
+        _ControlNetworks = tmp;
+        OnPropertyChanged("ControlNetworks");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Object numbers of OcaControlNetwork objects, one for each control
+    /// network to which this device belongs. Added in version 2.
+    public System.UInt32[] ControlNetworks {
+      get {
+        return _ControlNetworks;
+      }
+    }
+  
+    private System.UInt32[] _MediaTransportNetworks;
+  
+    public async Task FetchMediaTransportNetworks() {
+      try {
+        var tmp = await GetMediaTransportNetworks();
+  
+        _MediaTransportNetworks = tmp;
+        OnPropertyChanged("MediaTransportNetworks");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Object numbers of OcaMediaTransportNetwork objects, one for each media
+    /// transport network to which this device belongs. Added in version 2.
+    public System.UInt32[] MediaTransportNetworks {
+      get {
+        return _MediaTransportNetworks;
+      }
+    }
   
   
   
@@ -14962,6 +26365,94 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.UInt32[] tmp;
+        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Networks = tmp;
+          OnPropertyChanged("Networks");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        System.UInt32[] tmp;
+        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _StreamNetworks = tmp;
+          OnPropertyChanged("StreamNetworks");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        System.UInt32[] tmp;
+        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ControlNetworks = tmp;
+          OnPropertyChanged("ControlNetworks");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        System.UInt32[] tmp;
+        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _MediaTransportNetworks = tmp;
+          OnPropertyChanged("MediaTransportNetworks");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchNetworks());
+      ret.Add(FetchStreamNetworks());
+      ret.Add(FetchControlNetworks());
+      ret.Add(FetchMediaTransportNetworks());
+  
+      return ret;
+    }
+  
   }
   
   /// Optional manager that collects all media clocks the device uses.  Must
@@ -14980,6 +26471,56 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+  
+    private System.UInt32[] _Clocks;
+  
+    public async Task FetchClocks() {
+      try {
+        var tmp = await GetClocks();
+  
+        _Clocks = tmp;
+        OnPropertyChanged("Clocks");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Object numbers of OcaMediaClock objects, one for each clock which this
+    /// device uses and/or sources. Note: In AES70-2017, this property is
+    /// deprecated.
+    public System.UInt32[] Clocks {
+      get {
+        return _Clocks;
+      }
+    }
+  
+    private System.UInt32[] _Clock3s;
+  
+    public async Task FetchClock3s() {
+      try {
+        var tmp = await GetClock3s();
+  
+        _Clock3s = tmp;
+        OnPropertyChanged("Clock3s");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Object numbers of OcaMediaClock3 objects, one for each clock which
+    /// this device uses and/or sources.
+    public System.UInt32[] Clock3s {
+      get {
+        return _Clock3s;
+      }
+    }
   
   
   
@@ -15054,6 +26595,60 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 2) {
+        System.UInt32[] tmp;
+        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Clocks = tmp;
+          OnPropertyChanged("Clocks");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        System.UInt32[] tmp;
+        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Clock3s = tmp;
+          OnPropertyChanged("Clock3s");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchClocks());
+      ret.Add(FetchClock3s());
+  
+      return ret;
+    }
+  
   }
   
   /// Optional manager for handling device presets -- patch and parset
@@ -15070,6 +26665,33 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+  
+  
+    private System.UInt16? _CurrentPatch;
+  
+    public async Task FetchCurrentPatch() {
+      try {
+        var tmp = await GetCurrentPatch();
+  
+        _CurrentPatch = tmp;
+        OnPropertyChanged("CurrentPatch");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Library volume identifier of the most-recently applied patch in this
+    /// device. Changing the value of this property applies the patch
+    /// represented by the new value.
+    public System.UInt16? CurrentPatch {
+      get {
+        return _CurrentPatch;
+      }
+    }
   
   
   
@@ -15238,6 +26860,43 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 3) {
+        System.UInt16 tmp;
+        OCP1.DecodeUInt16(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _CurrentPatch = tmp;
+          OnPropertyChanged("CurrentPatch");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchCurrentPatch());
+  
+      return ret;
+    }
+  
   }
   
   /// Placeholder for optional manager that in future versions of the
@@ -15283,6 +26942,53 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.UInt32[] _TimeSources;
+  
+    public async Task FetchTimeSources() {
+      try {
+        var tmp = await GetTimeSources();
+  
+        _TimeSources = tmp;
+        OnPropertyChanged("TimeSources");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// The list of ONos of OcaTimeSource objects in this device
+    public System.UInt32[] TimeSources {
+      get {
+        return _TimeSources;
+      }
+    }
+  
+    private System.UInt32? _CurrentDeviceTimeSource;
+  
+    public async Task FetchCurrentDeviceTimeSource() {
+      try {
+        var tmp = await GetCurrentDeviceTimeSource();
+  
+        _CurrentDeviceTimeSource = tmp;
+        OnPropertyChanged("CurrentDeviceTimeSource");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// The current time source for this device's device time, or zero if
+    /// none.
+    public System.UInt32? CurrentDeviceTimeSource {
+      get {
+        return _CurrentDeviceTimeSource;
+      }
+    }
   
   
   
@@ -15403,6 +27109,60 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        System.UInt32[] tmp;
+        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _TimeSources = tmp;
+          OnPropertyChanged("TimeSources");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 1) {
+        System.UInt32 tmp;
+        OCP1.DecodeUInt32(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _CurrentDeviceTimeSource = tmp;
+          OnPropertyChanged("CurrentDeviceTimeSource");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchTimeSources());
+      ret.Add(FetchCurrentDeviceTimeSource());
+  
+      return ret;
+    }
+  
   }
   
   /// Optional manager that collects OcaTask and OcaTaskGroup objects. Tasks
@@ -15432,6 +27192,100 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 1;
+  
+    private OcaTaskManagerState _State;
+  
+    public async Task FetchState() {
+      try {
+        var tmp = await GetState();
+  
+        _State = tmp;
+        OnPropertyChanged("State");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Current state of task processing. State is Disabled after a Disable
+    /// command has been received, Enabled otherwise.
+    public OcaTaskManagerState State {
+      get {
+        return _State;
+      }
+    }
+  
+    private Dictionary<System.UInt32, System.UInt32> _Tasks;
+  
+    public async Task FetchTasks() {
+      try {
+        var tmp = await GetTasks();
+  
+        _Tasks = tmp;
+        OnPropertyChanged("Tasks");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Map of OcaTask object numbers to OcaTaskGroup object numbers. If a
+    /// task does not belong to a group, its object number is zero.
+    public Dictionary<System.UInt32, System.UInt32> Tasks {
+      get {
+        return _Tasks;
+      }
+    }
+  
+    private Dictionary<System.UInt16, System.UInt32> _TaskGroups;
+  
+    public async Task FetchTaskGroups() {
+      try {
+        var tmp = await GetTaskGroups();
+  
+        _TaskGroups = tmp;
+        OnPropertyChanged("TaskGroups");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Map of OcaTaskGroup IDs to OcaTaskGroup object numbers.
+    public Dictionary<System.UInt16, System.UInt32> TaskGroups {
+      get {
+        return _TaskGroups;
+      }
+    }
+  
+    private Dictionary<System.UInt16, System.UInt16> _Slots;
+  
+    public async Task FetchSlots() {
+      try {
+        var tmp = await GetSlots();
+  
+        _Slots = tmp;
+        OnPropertyChanged("Slots");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Map of OcaSlot IDs to count of tasks defined in each slot.
+    public Dictionary<System.UInt16, System.UInt16> Slots {
+      get {
+        return _Slots;
+      }
+    }
   
   
   
@@ -15597,6 +27451,94 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        OcaTaskManagerState tmp;
+        OCP1.DecoderEnum8<OcaTaskManagerState>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _State = tmp;
+          OnPropertyChanged("State");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        Dictionary<System.UInt32, System.UInt32> tmp;
+        OCP1.DecoderMap<System.UInt32, System.UInt32>(OCP1.DecodeUInt32, OCP1.DecodeUInt32)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Tasks = tmp;
+          OnPropertyChanged("Tasks");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        Dictionary<System.UInt16, System.UInt32> tmp;
+        OCP1.DecoderMap<System.UInt16, System.UInt32>(OCP1.DecodeUInt16, OCP1.DecodeUInt32)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _TaskGroups = tmp;
+          OnPropertyChanged("TaskGroups");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        Dictionary<System.UInt16, System.UInt16> tmp;
+        OCP1.DecoderMap<System.UInt16, System.UInt16>(OCP1.DecodeUInt16, OCP1.DecodeUInt16)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Slots = tmp;
+          OnPropertyChanged("Slots");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchState());
+      ret.Add(FetchTasks());
+      ret.Add(FetchTaskGroups());
+      ret.Add(FetchSlots());
+  
+      return ret;
+    }
+  
   }
   
   /// Optional manager that collects all media decoders/encoders (Codecs)
@@ -15614,6 +27556,8 @@ namespace DeusO.AES70.Controller {
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 1;
+  
+  
   
   
   
@@ -15665,6 +27609,15 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+  
+      return ret;
+    }
+  
   }
   
   /// Optional manager that provides application diagnostic aids. Unlike
@@ -15736,6 +27689,161 @@ namespace DeusO.AES70.Controller {
   
     /// Version number of this class
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private Dictionary<System.UInt32, System.UInt16> _ConnectorPins;
+  
+    public async Task FetchConnectorPins() {
+      try {
+        var tmp = await GetConnectorPins();
+  
+        _ConnectorPins = tmp;
+        OnPropertyChanged("ConnectorPins");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Map of object numbers of OcaStreamConnector objects to
+    /// <see cref="DeusO.AES70.OcaStreamConnectorPinIndex" /> of these
+    /// connectors. This map identifies which OcaStreamConnector objects
+    /// contain this network signal channel, and indicates at what pin of the
+    /// connector this channel is found. If the OcaNetworkSignalChannel object
+    /// is not part of any OcaStreamConnector this map is empty. Note that
+    /// OcaNetworkSignalChannel objects of type Sink cannot have more than one
+    /// entry in the map, else it would implicitly perform mixing.
+    /// OcaNetworkSignalChannel objects of type Source can have multiple
+    /// entries in the map.
+    public Dictionary<System.UInt32, System.UInt16> ConnectorPins {
+      get {
+        return _ConnectorPins;
+      }
+    }
+  
+    private System.Byte[] _IDAdvertised;
+  
+    public async Task FetchIDAdvertised() {
+      try {
+        var tmp = await GetIDAdvertised();
+  
+        _IDAdvertised = tmp;
+        OnPropertyChanged("IDAdvertised");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Character name or binary identifier of the port that is advertised on
+    /// the network to be found by other devices' discovery processes.
+    /// Depending on the media transport architecture being used, this ID may
+    /// be globally unique throughout the network, or only unique within the
+    /// scope of the specific Network instance to which the port is attached.
+    public System.Byte[] IDAdvertised {
+      get {
+        return _IDAdvertised;
+      }
+    }
+  
+    private System.UInt32? _Network;
+  
+    public async Task FetchNetwork() {
+      try {
+        var tmp = await GetNetwork();
+  
+        _Network = tmp;
+        OnPropertyChanged("Network");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Object number of stream network object (OcaStreamNetwork or one of its
+    /// subclasses) to which this signal channel belongs.
+    public System.UInt32? Network {
+      get {
+        return _Network;
+      }
+    }
+  
+    private System.Byte[] _RemoteChannelID;
+  
+    public async Task FetchRemoteChannelID() {
+      try {
+        var tmp = await GetRemoteChannelID();
+  
+        _RemoteChannelID = tmp;
+        OnPropertyChanged("RemoteChannelID");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// External ID of ultimate source or destination of signal.
+    public System.Byte[] RemoteChannelID {
+      get {
+        return _RemoteChannelID;
+      }
+    }
+  
+    private OcaNetworkMediaSourceOrSink _SourceOrSink;
+  
+    public async Task FetchSourceOrSink() {
+      try {
+        var tmp = await GetSourceOrSink();
+  
+        _SourceOrSink = tmp;
+        OnPropertyChanged("SourceOrSink");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Describes whether this signal channel is source (emits signals into
+    /// the network) or sink (receives signals from the network). Sources are
+    /// sometimes called "talkers", and sinks are sometimes called
+    /// "listeners".
+    public OcaNetworkMediaSourceOrSink SourceOrSink {
+      get {
+        return _SourceOrSink;
+      }
+    }
+  
+    private OcaNetworkSignalChannelStatus _Status;
+  
+    public async Task FetchStatus() {
+      try {
+        var tmp = await GetStatus();
+  
+        _Status = tmp;
+        OnPropertyChanged("Status");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Status of the port
+    public OcaNetworkSignalChannelStatus Status {
+      get {
+        return _Status;
+      }
+    }
   
   
   
@@ -15999,6 +28107,128 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 3) {
+        Dictionary<System.UInt32, System.UInt16> tmp;
+        OCP1.DecoderMap<System.UInt32, System.UInt16>(OCP1.DecodeUInt32, OCP1.DecodeUInt16)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ConnectorPins = tmp;
+          OnPropertyChanged("ConnectorPins");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 1) {
+        System.Byte[] tmp;
+        OCP1.DecodeBlob(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _IDAdvertised = tmp;
+          OnPropertyChanged("IDAdvertised");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        System.UInt32 tmp;
+        OCP1.DecodeUInt32(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Network = tmp;
+          OnPropertyChanged("Network");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        System.Byte[] tmp;
+        OCP1.DecodeBlob(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _RemoteChannelID = tmp;
+          OnPropertyChanged("RemoteChannelID");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 5) {
+        OcaNetworkMediaSourceOrSink tmp;
+        OCP1.DecoderEnum8<OcaNetworkMediaSourceOrSink>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _SourceOrSink = tmp;
+          OnPropertyChanged("SourceOrSink");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 6) {
+        OcaNetworkSignalChannelStatus tmp;
+        OCP1.DecoderEnum8<OcaNetworkSignalChannelStatus>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Status = tmp;
+          OnPropertyChanged("Status");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchConnectorPins());
+      ret.Add(FetchIDAdvertised());
+      ret.Add(FetchNetwork());
+      ret.Add(FetchRemoteChannelID());
+      ret.Add(FetchSourceOrSink());
+      ret.Add(FetchStatus());
+  
+      return ret;
+    }
+  
   }
   
   /// DEPRECATED CLASS Replaced by class OcaControlNetwork in version 3 of
@@ -16014,6 +28244,207 @@ namespace DeusO.AES70.Controller {
   
     /// This property is an override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private OcaNetworkLinkType _LinkType;
+  
+    public async Task FetchLinkType() {
+      try {
+        var tmp = await GetLinkType();
+  
+        _LinkType = tmp;
+        OnPropertyChanged("LinkType");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Network link type - e.g. wired Ethernet, USB, ... See the
+    /// OcaNetworkType enum for details. This is a read-only property whose
+    /// value is fixed to the class that is inherited from OcaNetwork to
+    /// implement each specific type of network.
+    public OcaNetworkLinkType LinkType {
+      get {
+        return _LinkType;
+      }
+    }
+  
+    private System.Byte[] _IDAdvertised;
+  
+    public async Task FetchIDAdvertised() {
+      try {
+        var tmp = await GetIDAdvertised();
+  
+        _IDAdvertised = tmp;
+        OnPropertyChanged("IDAdvertised");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// ID by which this network object is known on the network, i.e. the name
+    /// or GUID that this network object publishes in the network's
+    /// directory/discovery system. As of OCA 1.4, this description has been
+    /// clarified to indicate this property is the registered service name,
+    /// which may or may not be the same as the device's host name, if any.
+    /// For data network types that have host names (e.g. IP networks), the
+    /// authoritative copy of the host name is in the system interface ID.
+    public System.Byte[] IDAdvertised {
+      get {
+        return _IDAdvertised;
+      }
+    }
+  
+    private OcaNetworkControlProtocol _ControlProtocol;
+  
+    public async Task FetchControlProtocol() {
+      try {
+        var tmp = await GetControlProtocol();
+  
+        _ControlProtocol = tmp;
+        OnPropertyChanged("ControlProtocol");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Type of control protocol used by the network (OCAnn) or NONE if this
+    /// network is not used for control.
+    public OcaNetworkControlProtocol ControlProtocol {
+      get {
+        return _ControlProtocol;
+      }
+    }
+  
+    private OcaNetworkMediaProtocol _MediaProtocol;
+  
+    public async Task FetchMediaProtocol() {
+      try {
+        var tmp = await GetMediaProtocol();
+  
+        _MediaProtocol = tmp;
+        OnPropertyChanged("MediaProtocol");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Deprecated property. Always has value NONE. Media transport is managed
+    /// by the OcaStreamNetwork class.
+    public OcaNetworkMediaProtocol MediaProtocol {
+      get {
+        return _MediaProtocol;
+      }
+    }
+  
+    private OcaNetworkStatus _Status;
+  
+    public async Task FetchStatus() {
+      try {
+        var tmp = await GetStatus();
+  
+        _Status = tmp;
+        OnPropertyChanged("Status");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Operational status of the network.
+    public OcaNetworkStatus Status {
+      get {
+        return _Status;
+      }
+    }
+  
+    private OcaNetworkSystemInterfaceID[] _SystemInterfaces;
+  
+    public async Task FetchSystemInterfaces() {
+      try {
+        var tmp = await GetSystemInterfaces();
+  
+        _SystemInterfaces = tmp;
+        OnPropertyChanged("SystemInterfaces");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Collection of identifiers of system interface(s) used by the network.
+    /// A "system interface" is the system service through which network
+    /// traffic passes into and out of the device -- e.g. a socket. The
+    /// identifier format is system and network dependent; for OCA purposes,
+    /// it is maintained as a variable-length blob which the protocol does not
+    /// inspect.
+    public OcaNetworkSystemInterfaceID[] SystemInterfaces {
+      get {
+        return _SystemInterfaces;
+      }
+    }
+  
+    private System.UInt32[] _MediaPorts;
+  
+    public async Task FetchMediaPorts() {
+      try {
+        var tmp = await GetMediaPorts();
+  
+        _MediaPorts = tmp;
+        OnPropertyChanged("MediaPorts");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Deprecated property. Always is empty. Media transport is now managed
+    /// by the class OcaStreamNetwork.
+    public System.UInt32[] MediaPorts {
+      get {
+        return _MediaPorts;
+      }
+    }
+  
+    private OcaNetworkStatistics _Statistics;
+  
+    public async Task FetchStatistics() {
+      try {
+        var tmp = await GetStatistics();
+  
+        _Statistics = tmp;
+        OnPropertyChanged("Statistics");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Error statistics for this network
+    public OcaNetworkStatistics Statistics {
+      get {
+        return _Statistics;
+      }
+    }
   
   
   
@@ -16270,6 +28701,162 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        OcaNetworkLinkType tmp;
+        OCP1.DecoderEnum8<OcaNetworkLinkType>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _LinkType = tmp;
+          OnPropertyChanged("LinkType");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        System.Byte[] tmp;
+        OCP1.DecodeBlob(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _IDAdvertised = tmp;
+          OnPropertyChanged("IDAdvertised");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        OcaNetworkControlProtocol tmp;
+        OCP1.DecoderEnum8<OcaNetworkControlProtocol>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ControlProtocol = tmp;
+          OnPropertyChanged("ControlProtocol");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        OcaNetworkMediaProtocol tmp;
+        OCP1.DecoderEnum8<OcaNetworkMediaProtocol>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _MediaProtocol = tmp;
+          OnPropertyChanged("MediaProtocol");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 5) {
+        OcaNetworkStatus tmp;
+        OCP1.DecoderEnum8<OcaNetworkStatus>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Status = tmp;
+          OnPropertyChanged("Status");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 6) {
+        OcaNetworkSystemInterfaceID[] tmp;
+        OCP1.DecoderArray<OcaNetworkSystemInterfaceID>(OcaNetworkSystemInterfaceID.OCP1Decode)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _SystemInterfaces = tmp;
+          OnPropertyChanged("SystemInterfaces");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 7) {
+        System.UInt32[] tmp;
+        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _MediaPorts = tmp;
+          OnPropertyChanged("MediaPorts");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 8) {
+        OcaNetworkStatistics tmp;
+        OcaNetworkStatistics.OCP1Decode(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Statistics = tmp;
+          OnPropertyChanged("Statistics");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchLinkType());
+      ret.Add(FetchIDAdvertised());
+      ret.Add(FetchControlProtocol());
+      ret.Add(FetchMediaProtocol());
+      ret.Add(FetchStatus());
+      ret.Add(FetchSystemInterfaces());
+      ret.Add(FetchMediaPorts());
+      ret.Add(FetchStatistics());
+  
+      return ret;
+    }
+  
   }
   
   /// DEPRECATED CLASS Replaced by OcaRamperTask Agent that gradually
@@ -16292,6 +28879,176 @@ namespace DeusO.AES70.Controller {
   
     /// This property is an override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private OcaRamperState _State;
+  
+    public async Task FetchState() {
+      try {
+        var tmp = await GetState();
+  
+        _State = tmp;
+        OnPropertyChanged("State");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// {Ready, Ramping, Paused, Completed, Disabled} Readonly.
+    public OcaRamperState State {
+      get {
+        return _State;
+      }
+    }
+  
+    private OcaProperty _RampedProperty;
+  
+    public async Task FetchRampedProperty() {
+      try {
+        var tmp = await GetRampedProperty();
+  
+        _RampedProperty = tmp;
+        OnPropertyChanged("RampedProperty");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Identification of the property being ramped.
+    public OcaProperty RampedProperty {
+      get {
+        return _RampedProperty;
+      }
+    }
+  
+    private OcaTimeMode _TimeMode;
+  
+    public async Task FetchTimeMode() {
+      try {
+        var tmp = await GetTimeMode();
+  
+        _TimeMode = tmp;
+        OnPropertyChanged("TimeMode");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Absolute or Relative time.
+    public OcaTimeMode TimeMode {
+      get {
+        return _TimeMode;
+      }
+    }
+  
+    private System.UInt64? _StartTime;
+  
+    public async Task FetchStartTime() {
+      try {
+        var tmp = await GetStartTime();
+  
+        _StartTime = tmp;
+        OnPropertyChanged("StartTime");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Time at which to start ramp. If TimeMode=Relative, the actual event
+    /// start time equals the value of StartTime plus the absolute time that
+    /// StartTime was most recently set. If TimeMode=Absolute, the actual
+    /// event start time equals the value of StartTime
+    public System.UInt64? StartTime {
+      get {
+        return _StartTime;
+      }
+    }
+  
+    private System.Single? _Duration;
+    public System.Single? MinDuration;
+    public System.Single? MaxDuration;
+  
+    public async Task FetchDuration() {
+      try {
+        var tmp = await GetDuration();
+  
+        _Duration = tmp.Item1;
+        if (tmp.Count > 1)
+          MinDuration = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxDuration = tmp.Item3;
+        OnPropertyChanged("Duration");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Duration of ramp period.
+    public System.Single? Duration {
+      get {
+        return _Duration;
+      }
+    }
+  
+    private OcaRamperInterpolationLaw _InterpolationLaw;
+  
+    public async Task FetchInterpolationLaw() {
+      try {
+        var tmp = await GetInterpolationLaw();
+  
+        _InterpolationLaw = tmp;
+        OnPropertyChanged("InterpolationLaw");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Ramper interpolation law
+    public OcaRamperInterpolationLaw InterpolationLaw {
+      get {
+        return _InterpolationLaw;
+      }
+    }
+  
+    private System.Double? _Goal;
+  
+    public async Task FetchGoal() {
+      try {
+        var tmp = await GetGoal();
+  
+        _Goal = tmp;
+        OnPropertyChanged("Goal");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Final value of ramp. Datatype is target property's datatype.
+    public System.Double? Goal {
+      get {
+        return _Goal;
+      }
+    }
   
   
   
@@ -16632,6 +29389,157 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        OcaRamperState tmp;
+        OCP1.DecoderEnum8<OcaRamperState>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _State = tmp;
+          OnPropertyChanged("State");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        OcaProperty tmp;
+        OcaProperty.OCP1Decode(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _RampedProperty = tmp;
+          OnPropertyChanged("RampedProperty");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        OcaTimeMode tmp;
+        OCP1.DecoderEnum8<OcaTimeMode>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _TimeMode = tmp;
+          OnPropertyChanged("TimeMode");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        System.UInt64 tmp;
+        OCP1.DecodeUInt64(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _StartTime = tmp;
+          OnPropertyChanged("StartTime");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 5) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Duration = tmp;
+          OnPropertyChanged("Duration");
+        }
+        /*
+        else if (type == OcaPropertyChangeType.MinChanged)
+        {
+          MinDuration = tmp;
+          OnPropertyChanged("MinDuration");
+        }
+        else if (type == OcaPropertyChangeType.MaxChanged)
+        {
+          MaxDuration = tmp;
+          OnPropertyChanged("MaxDuration");
+        }
+        */
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 6) {
+        OcaRamperInterpolationLaw tmp;
+        OCP1.DecoderEnum8<OcaRamperInterpolationLaw>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _InterpolationLaw = tmp;
+          OnPropertyChanged("InterpolationLaw");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 7) {
+        System.Double tmp;
+        OCP1.DecodeDouble(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Goal = tmp;
+          OnPropertyChanged("Goal");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchState());
+      ret.Add(FetchRampedProperty());
+      ret.Add(FetchTimeMode());
+      ret.Add(FetchStartTime());
+      ret.Add(FetchDuration());
+      ret.Add(FetchInterpolationLaw());
+      ret.Add(FetchGoal());
+  
+      return ret;
+    }
+  
   }
   
   /// DEPRECATED CLASS Replaced by OcaMediaClock3 A media clock, internal or
@@ -16643,19 +29551,88 @@ namespace DeusO.AES70.Controller {
   
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    private OcaMediaClockType _Type;
+  
+    public async Task FetchType() {
+      try {
+        var tmp = await GetMediaClockType();
+  
+        _Type = tmp;
+        OnPropertyChanged("Type");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Type of clock.
+    public OcaMediaClockType Type {
+      get {
+        return _Type;
+      }
+    }
+  
+    private System.UInt16? _DomainID;
+  
+    public async Task FetchDomainID() {
+      try {
+        var tmp = await GetDomainID();
+  
+        _DomainID = tmp;
+        OnPropertyChanged("DomainID");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Clock domain ID. Arbitrary value.
+    public System.UInt16? DomainID {
+      get {
+        return _DomainID;
+      }
+    }
+  
+  
+  
+    private OcaMediaClockLockState _LockState;
+  
+    public async Task FetchLockState() {
+      try {
+        var tmp = await GetLockState();
+  
+        _LockState = tmp;
+        OnPropertyChanged("LockState");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Lock state of clock.
+    public OcaMediaClockLockState LockState {
+      get {
+        return _LockState;
+      }
+    }
+  
   
   
     public OcaMediaClock(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
-    
-    /// This method is called 'GetType' in the OCA specification
-    /// but was renamed here to not collide with the GetType() method
-    /// defined in object.
+    /// Gets the value of the Type property. The return value indicates
+    /// whether the value was successfully retrieved.
     public async Task<OcaMediaClockType> GetMediaClockType()
     {
       Parameters p;
       p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(0, 1), p);
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
     
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
@@ -16829,6 +29806,77 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        OcaMediaClockType tmp;
+        OCP1.DecoderEnum8<OcaMediaClockType>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Type = tmp;
+          OnPropertyChanged("Type");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        System.UInt16 tmp;
+        OCP1.DecodeUInt16(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _DomainID = tmp;
+          OnPropertyChanged("DomainID");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 5) {
+        OcaMediaClockLockState tmp;
+        OCP1.DecoderEnum8<OcaMediaClockLockState>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _LockState = tmp;
+          OnPropertyChanged("LockState");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchType());
+      ret.Add(FetchDomainID());
+      ret.Add(FetchLockState());
+  
+      return ret;
+    }
+  
   }
   
   /// DEPRECATED CLASS Replaced by class OcaMediaTransportNetwork in version
@@ -16845,6 +29893,275 @@ namespace DeusO.AES70.Controller {
   
     /// This property is an override of the OcaRoot property.
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private OcaNetworkControlProtocol _ControlProtocol;
+  
+    public async Task FetchControlProtocol() {
+      try {
+        var tmp = await GetControlProtocol();
+  
+        _ControlProtocol = tmp;
+        OnPropertyChanged("ControlProtocol");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Type of control protocol used by the network (OCAnn) or NONE if this
+    /// network is not used for control.
+    public OcaNetworkControlProtocol ControlProtocol {
+      get {
+        return _ControlProtocol;
+      }
+    }
+  
+    private System.Byte[] _IDAdvertised;
+  
+    public async Task FetchIDAdvertised() {
+      try {
+        var tmp = await GetIDAdvertised();
+  
+        _IDAdvertised = tmp;
+        OnPropertyChanged("IDAdvertised");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// ID by which this device is known on the network, i.e. the host name or
+    /// GUID that this device publishes in the network's directory/discovery
+    /// system.
+    public System.Byte[] IDAdvertised {
+      get {
+        return _IDAdvertised;
+      }
+    }
+  
+    private OcaNetworkLinkType _LinkType;
+  
+    public async Task FetchLinkType() {
+      try {
+        var tmp = await GetLinkType();
+  
+        _LinkType = tmp;
+        OnPropertyChanged("LinkType");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Network link type - e.g. wired Ethernet, USB, ... See the
+    /// OcaNetworkType enum for details. This is a read-only property whose
+    /// value is fixed to the class that is inherited from OcaNetwork to
+    /// implement each specific type of network.
+    public OcaNetworkLinkType LinkType {
+      get {
+        return _LinkType;
+      }
+    }
+  
+    private OcaNetworkMediaProtocol _MediaProtocol;
+  
+    public async Task FetchMediaProtocol() {
+      try {
+        var tmp = await GetMediaProtocol();
+  
+        _MediaProtocol = tmp;
+        OnPropertyChanged("MediaProtocol");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Type of media transport protocol used by the network, or NONE if this
+    /// network is not used for media transport.
+    public OcaNetworkMediaProtocol MediaProtocol {
+      get {
+        return _MediaProtocol;
+      }
+    }
+  
+    private System.UInt32[] _SignalChannelsSink;
+  
+    public async Task FetchSignalChannelsSink() {
+      try {
+        var tmp = await GetSignalChannelsSink();
+  
+        _SignalChannelsSink = tmp;
+        OnPropertyChanged("SignalChannelsSink");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// List of object numbers of sink OcaNetworkSignalChannel objects
+    /// collected by this network.
+    public System.UInt32[] SignalChannelsSink {
+      get {
+        return _SignalChannelsSink;
+      }
+    }
+  
+    private System.UInt32[] _SignalChannelsSource;
+  
+    public async Task FetchSignalChannelsSource() {
+      try {
+        var tmp = await GetSignalChannelsSource();
+  
+        _SignalChannelsSource = tmp;
+        OnPropertyChanged("SignalChannelsSource");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// List of object numbers of source OcaNetworkSignalChannel objects
+    /// collected by this network.
+    public System.UInt32[] SignalChannelsSource {
+      get {
+        return _SignalChannelsSource;
+      }
+    }
+  
+    private OcaNetworkStatistics _Statistics;
+  
+    public async Task FetchStatistics() {
+      try {
+        var tmp = await GetStatistics();
+  
+        _Statistics = tmp;
+        OnPropertyChanged("Statistics");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Error statistics for this network
+    public OcaNetworkStatistics Statistics {
+      get {
+        return _Statistics;
+      }
+    }
+  
+    private OcaNetworkStatus _Status;
+  
+    public async Task FetchStatus() {
+      try {
+        var tmp = await GetStatus();
+  
+        _Status = tmp;
+        OnPropertyChanged("Status");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Operational status of the network.
+    public OcaNetworkStatus Status {
+      get {
+        return _Status;
+      }
+    }
+  
+    private System.UInt32[] _StreamConnectorsSink;
+  
+    public async Task FetchStreamConnectorsSink() {
+      try {
+        var tmp = await GetStreamConnectorsSink();
+  
+        _StreamConnectorsSink = tmp;
+        OnPropertyChanged("StreamConnectorsSink");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// List of object numbers of sink OcaStreamConnector objects collected by
+    /// this network.
+    public System.UInt32[] StreamConnectorsSink {
+      get {
+        return _StreamConnectorsSink;
+      }
+    }
+  
+    private System.UInt32[] _StreamConnectorsSource;
+  
+    public async Task FetchStreamConnectorsSource() {
+      try {
+        var tmp = await GetStreamConnectorsSource();
+  
+        _StreamConnectorsSource = tmp;
+        OnPropertyChanged("StreamConnectorsSource");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// List of object numbers of source OcaStreamConnector objects collected
+    /// by this network.
+    public System.UInt32[] StreamConnectorsSource {
+      get {
+        return _StreamConnectorsSource;
+      }
+    }
+  
+    private OcaNetworkSystemInterfaceID[] _SystemInterfaces;
+  
+    public async Task FetchSystemInterfaces() {
+      try {
+        var tmp = await GetSystemInterfaces();
+  
+        _SystemInterfaces = tmp;
+        OnPropertyChanged("SystemInterfaces");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Collection of identifiers of system interface(s) used by the network.
+    /// A "system interface" is the system service through which network
+    /// traffic passes into and out of the device -- e.g. a socket. The
+    /// identifier format is system and network dependent; for OCA purposes,
+    /// it is maintained as a variable-length blob which the protocol does not
+    /// inspect.
+    public OcaNetworkSystemInterfaceID[] SystemInterfaces {
+      get {
+        return _SystemInterfaces;
+      }
+    }
   
   
   
@@ -17306,6 +30623,213 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 3) {
+        OcaNetworkControlProtocol tmp;
+        OCP1.DecoderEnum8<OcaNetworkControlProtocol>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ControlProtocol = tmp;
+          OnPropertyChanged("ControlProtocol");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        System.Byte[] tmp;
+        OCP1.DecodeBlob(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _IDAdvertised = tmp;
+          OnPropertyChanged("IDAdvertised");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 1) {
+        OcaNetworkLinkType tmp;
+        OCP1.DecoderEnum8<OcaNetworkLinkType>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _LinkType = tmp;
+          OnPropertyChanged("LinkType");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        OcaNetworkMediaProtocol tmp;
+        OCP1.DecoderEnum8<OcaNetworkMediaProtocol>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _MediaProtocol = tmp;
+          OnPropertyChanged("MediaProtocol");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 10) {
+        System.UInt32[] tmp;
+        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _SignalChannelsSink = tmp;
+          OnPropertyChanged("SignalChannelsSink");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 9) {
+        System.UInt32[] tmp;
+        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _SignalChannelsSource = tmp;
+          OnPropertyChanged("SignalChannelsSource");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 11) {
+        OcaNetworkStatistics tmp;
+        OcaNetworkStatistics.OCP1Decode(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Statistics = tmp;
+          OnPropertyChanged("Statistics");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 5) {
+        OcaNetworkStatus tmp;
+        OCP1.DecoderEnum8<OcaNetworkStatus>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Status = tmp;
+          OnPropertyChanged("Status");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 8) {
+        System.UInt32[] tmp;
+        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _StreamConnectorsSink = tmp;
+          OnPropertyChanged("StreamConnectorsSink");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 7) {
+        System.UInt32[] tmp;
+        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _StreamConnectorsSource = tmp;
+          OnPropertyChanged("StreamConnectorsSource");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 6) {
+        OcaNetworkSystemInterfaceID[] tmp;
+        OCP1.DecoderArray<OcaNetworkSystemInterfaceID>(OcaNetworkSystemInterfaceID.OCP1Decode)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _SystemInterfaces = tmp;
+          OnPropertyChanged("SystemInterfaces");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchControlProtocol());
+      ret.Add(FetchIDAdvertised());
+      ret.Add(FetchLinkType());
+      ret.Add(FetchMediaProtocol());
+      ret.Add(FetchSignalChannelsSink());
+      ret.Add(FetchSignalChannelsSource());
+      ret.Add(FetchStatistics());
+      ret.Add(FetchStatus());
+      ret.Add(FetchStreamConnectorsSink());
+      ret.Add(FetchStreamConnectorsSource());
+      ret.Add(FetchSystemInterfaces());
+  
+      return ret;
+    }
+  
   }
   
   /// DEPRECATED CLASS Replaced by the
@@ -17342,6 +30866,159 @@ namespace DeusO.AES70.Controller {
   
     /// Version number of this class
     public static readonly new System.UInt16 ClassVersion = 2;
+  
+    private System.Byte[] _IDAdvertised;
+  
+    public async Task FetchIDAdvertised() {
+      try {
+        var tmp = await GetIDAdvertised();
+  
+        _IDAdvertised = tmp;
+        OnPropertyChanged("IDAdvertised");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Character name or binary identifier of this connector. This ID is
+    /// advertised on the network to be found by other devices' discovery
+    /// processes.
+    public System.Byte[] IDAdvertised {
+      get {
+        return _IDAdvertised;
+      }
+    }
+  
+    private System.UInt32? _OwnerNetwork;
+  
+    public async Task FetchOwnerNetwork() {
+      try {
+        var tmp = await GetOwnerNetwork();
+  
+        _OwnerNetwork = tmp;
+        OnPropertyChanged("OwnerNetwork");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Object number of stream network object (OcaStreamNetwork or one of its
+    /// subclasses) to which this connector belongs. In reconfigurable
+    /// devices, a controller that creates an OcaStreamConnector object must
+    /// store the appropriate stream network object number into this property.
+    /// It is assumed that, upon receiving a value into its Owner property,
+    /// the terminus object will by internal means register itself with the
+    /// identified stream network.
+    public System.UInt32? OwnerNetwork {
+      get {
+        return _OwnerNetwork;
+      }
+    }
+  
+    private Dictionary<System.UInt16, System.UInt32> _Pins;
+  
+    public async Task FetchPins() {
+      try {
+        var tmp = await GetPins();
+  
+        _Pins = tmp;
+        OnPropertyChanged("Pins");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// The map of connector pin indexes to
+    /// OcaNetworkSignalChannel[Source|Sink] objects collected by this
+    /// connector. The pin indexes are fixed indexes 1 to n, where n is the
+    /// number of channels the connector accommodates (determined when the
+    /// connector is created). If a certain pin in the connector is currently
+    /// not attached the <see cref="DeusO.AES70.OcaONo" /> of that index is 0.
+    public Dictionary<System.UInt16, System.UInt32> Pins {
+      get {
+        return _Pins;
+      }
+    }
+  
+    private OcaNetworkMediaSourceOrSink _SourceOrSink;
+  
+    public async Task FetchSourceOrSink() {
+      try {
+        var tmp = await GetSourceOrSink();
+  
+        _SourceOrSink = tmp;
+        OnPropertyChanged("SourceOrSink");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Specifies whether this connector is for output (source) or input
+    /// (sink) signal channels.
+    public OcaNetworkMediaSourceOrSink SourceOrSink {
+      get {
+        return _SourceOrSink;
+      }
+    }
+  
+    private OcaStreamConnectorStatus _Status;
+  
+    public async Task FetchStatus() {
+      try {
+        var tmp = await GetStatus();
+  
+        _Status = tmp;
+        OnPropertyChanged("Status");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// Status of this terminus.
+    public OcaStreamConnectorStatus Status {
+      get {
+        return _Status;
+      }
+    }
+  
+    private Dictionary<System.UInt16, OcaStream> _Streams;
+  
+    public async Task FetchStreams() {
+      try {
+        var tmp = await GetStreams();
+  
+        _Streams = tmp;
+        OnPropertyChanged("Streams");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// The list of <see cref="DeusO.AES70.OcaStream" /> data objects
+    /// contained in (i.e. connected to) this connector.
+    public Dictionary<System.UInt16, OcaStream> Streams {
+      get {
+        return _Streams;
+      }
+    }
   
   
   
@@ -17601,6 +31278,128 @@ namespace DeusO.AES70.Controller {
   
       return null;
     }
+  
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 2) {
+        System.Byte[] tmp;
+        OCP1.DecodeBlob(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _IDAdvertised = tmp;
+          OnPropertyChanged("IDAdvertised");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 1) {
+        System.UInt32 tmp;
+        OCP1.DecodeUInt32(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _OwnerNetwork = tmp;
+          OnPropertyChanged("OwnerNetwork");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 5) {
+        Dictionary<System.UInt16, System.UInt32> tmp;
+        OCP1.DecoderMap<System.UInt16, System.UInt32>(OCP1.DecodeUInt16, OCP1.DecodeUInt32)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Pins = tmp;
+          OnPropertyChanged("Pins");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        OcaNetworkMediaSourceOrSink tmp;
+        OCP1.DecoderEnum8<OcaNetworkMediaSourceOrSink>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _SourceOrSink = tmp;
+          OnPropertyChanged("SourceOrSink");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 6) {
+        OcaStreamConnectorStatus tmp;
+        OCP1.DecoderEnum8<OcaStreamConnectorStatus>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Status = tmp;
+          OnPropertyChanged("Status");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+      if (index == 4) {
+        Dictionary<System.UInt16, OcaStream> tmp;
+        OCP1.DecoderMap<System.UInt16, OcaStream>(OCP1.DecodeUInt16, OcaStream.OCP1Decode)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Streams = tmp;
+          OnPropertyChanged("Streams");
+        }
+        else
+        {
+          /// Warning
+        }
+  
+        return;
+      }
+  
+    }
+  
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+  
+      ret.Add(FetchIDAdvertised());
+      ret.Add(FetchOwnerNetwork());
+      ret.Add(FetchPins());
+      ret.Add(FetchSourceOrSink());
+      ret.Add(FetchStatus());
+      ret.Add(FetchStreams());
+  
+      return ret;
+    }
+  
   }
   
   public class OCC {
