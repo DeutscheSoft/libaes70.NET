@@ -104,7 +104,6 @@ namespace DeusO.AES70.Controller {
           _event_handlers[handle] = handler;
         }
         if (do_subscribe) {
-          Console.WriteLine("Subscribing to {0}", handle);
           // NOTE: setting the full method to zero
           // should be legal, but some devices do not like
           // that.
@@ -114,7 +113,6 @@ namespace DeusO.AES70.Controller {
               null,
               OcaNotificationDeliveryMode.Reliable,
               null);
-          Console.WriteLine("Done", handle);
         }
       }
     }
@@ -171,8 +169,6 @@ namespace DeusO.AES70.Controller {
             Response rsp = (Response)message[i];
             TaskCompletionSource<Response> source;
 
-            Console.WriteLine("Response: {0}", rsp.status);
-
             if (pending_calls.TryGetValue(rsp.handle, out source)) {
               pending_calls.Remove(rsp.handle);
               source.SetResult(rsp);
@@ -190,8 +186,6 @@ namespace DeusO.AES70.Controller {
             ulong handle = ((ulong)ev.EventID.DefLevel << 16) | 
                            ((ulong)ev.EventID.EventIndex) |
                            ((ulong)ev.EmitterONo << 32);
-
-            Console.WriteLine("Received NTF.");
 
             EventHandler<Parameters> handler;
 
@@ -213,13 +207,9 @@ namespace DeusO.AES70.Controller {
     {
       TaskCompletionSource<Response> source;
 
-      Console.WriteLine("SendCommand");
-
       CommandRrq cmd = new CommandRrq(GetHandle(out source), target, method, parameters);
 
       connection.SendMessage(cmd);
-
-      Console.WriteLine("Done");
       
       return source.Task;
     }

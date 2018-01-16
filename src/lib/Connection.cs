@@ -86,7 +86,6 @@ namespace DeusO.AES70 {
     }
 
     private void BeginReceive() {
-      Console.WriteLine("BeginReceive started");
       parser.BeginReceive(client.Client, SocketFlags.None,
                           new AsyncCallback(BeginReceiveCallback),
                           this);
@@ -94,8 +93,6 @@ namespace DeusO.AES70 {
 
     static private void BeginReceiveCallback(IAsyncResult result) {
       TCPConnection con = (TCPConnection)result.AsyncState;
-
-      Console.WriteLine("BeginReceive done");
 
       con.EndReceive(result);
     }
@@ -105,7 +102,6 @@ namespace DeusO.AES70 {
       PDUType[] message = parser.EndReceive(client.Client, result, out err);
 
       while (message != null) {
-        Console.WriteLine("Received message {0}", message);
         OnMessage(message, CallbackState);
         message = parser.Parse();
       }
@@ -136,8 +132,6 @@ namespace DeusO.AES70 {
         OnClose(CallbackState);
         throw;
       }
-
-      Console.WriteLine("Sender done. {0} data in buffer.", writer.GetLength());
     }
 
     public void SendMessage(PDUType[] message) {
@@ -150,7 +144,6 @@ namespace DeusO.AES70 {
 
         sending = true;
       }
-      Console.WriteLine("Starting sender.");
       Task.Run(Sender);
     }
 

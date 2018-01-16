@@ -491,7 +491,7 @@ namespace DeusO.AES70 {
     }
 
     public async Task<uint> WriteAsync(System.IO.Stream stream) {
-      Console.WriteLine("Writing {0} bytes of data.", GetLength());
+      //Console.WriteLine("Writing {0} bytes of data.", GetLength());
       await stream.WriteAsync(buffer, (int)pos, (int)GetLength());
       return GetLength();
     }
@@ -574,8 +574,6 @@ namespace DeusO.AES70 {
       if (count == 0) {
         throw new ProtocolError("Received an empty message.");
       }
-
-      Console.WriteLine("Received {0} if type {1}", count, type);
 
       PDUType[] ret = new PDUType[count];
 
@@ -701,7 +699,7 @@ namespace DeusO.AES70 {
 
         // If one of the encoders generates an error, we do not want to keep
         // the Writer in a broken state.
-        uint pos = this.buffer.pos;
+        uint pos = this.buffer.end;
         byte[] buffer = this.buffer.buffer;
 
         buffer[pos++] = 0x3b;
@@ -715,6 +713,7 @@ namespace DeusO.AES70 {
           pos = pdu.OCP1Encode(buffer, pos);
         }
 
+        //Console.WriteLine("Creating message of length {0}.", pos - this.buffer.end);
         this.buffer.end = pos;
       }
     }
