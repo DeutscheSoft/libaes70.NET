@@ -264,6 +264,10 @@ namespace DeusO.AES70 {
     public Arguments(byte Count, T1 item1) : base(item1) {
       this.Count = Count;
     }
+  
+    static public implicit operator T1(Arguments<T1> args) {
+      return args.Item1;
+    }
   }
   
   /// Subclass of <see cref="System.Tuple" /> used
@@ -273,6 +277,10 @@ namespace DeusO.AES70 {
     public byte Count;
     public Arguments(byte Count, T1 item1, T2 item2) : base(item1, item2) {
       this.Count = Count;
+    }
+  
+    static public implicit operator T1(Arguments<T1, T2> args) {
+      return args.Item1;
     }
   }
   
@@ -284,6 +292,10 @@ namespace DeusO.AES70 {
     public Arguments(byte Count, T1 item1, T2 item2, T3 item3) : base(item1, item2, item3) {
       this.Count = Count;
     }
+  
+    static public implicit operator T1(Arguments<T1, T2, T3> args) {
+      return args.Item1;
+    }
   }
   
   /// Subclass of <see cref="System.Tuple" /> used
@@ -293,6 +305,10 @@ namespace DeusO.AES70 {
     public byte Count;
     public Arguments(byte Count, T1 item1, T2 item2, T3 item3, T4 item4) : base(item1, item2, item3, item4) {
       this.Count = Count;
+    }
+  
+    static public implicit operator T1(Arguments<T1, T2, T3, T4> args) {
+      return args.Item1;
     }
   }
   
@@ -304,6 +320,10 @@ namespace DeusO.AES70 {
     public Arguments(byte Count, T1 item1, T2 item2, T3 item3, T4 item4, T5 item5) : base(item1, item2, item3, item4, item5) {
       this.Count = Count;
     }
+  
+    static public implicit operator T1(Arguments<T1, T2, T3, T4, T5> args) {
+      return args.Item1;
+    }
   }
   
   /// Subclass of <see cref="System.Tuple" /> used
@@ -314,6 +334,10 @@ namespace DeusO.AES70 {
     public Arguments(byte Count, T1 item1, T2 item2, T3 item3, T4 item4, T5 item5, T6 item6) : base(item1, item2, item3, item4, item5, item6) {
       this.Count = Count;
     }
+  
+    static public implicit operator T1(Arguments<T1, T2, T3, T4, T5, T6> args) {
+      return args.Item1;
+    }
   }
   
   /// Subclass of <see cref="System.Tuple" /> used
@@ -323,6 +347,10 @@ namespace DeusO.AES70 {
     public byte Count;
     public Arguments(byte Count, T1 item1, T2 item2, T3 item3, T4 item4, T5 item5, T6 item6, T7 item7) : base(item1, item2, item3, item4, item5, item6, item7) {
       this.Count = Count;
+    }
+  
+    static public implicit operator T1(Arguments<T1, T2, T3, T4, T5, T6, T7> args) {
+      return args.Item1;
     }
   }
   
@@ -424,6 +452,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Major.GetHashCode() ^ Minor.GetHashCode() ^ Build.GetHashCode() ^ Component.GetHashCode();
     }
+  
   }
   
   public class OcaClassIdentification : OCP1.DataType {
@@ -477,6 +506,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return ClassID.GetHashCode() ^ ClassVersion.GetHashCode();
     }
+  
   }
   
   /// Object address. Composite of network address in which object resides,
@@ -533,6 +563,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return HostID.GetHashCode() ^ ONo.GetHashCode();
     }
+  
   }
   
   /// Object identification. Composite of object number and object's class.
@@ -589,6 +620,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return ONo.GetHashCode() ^ ClassIdentification.GetHashCode();
     }
+  
   }
   
   /// Representation of an OCA method ID. A class may define at most 255
@@ -643,6 +675,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return DefLevel.GetHashCode() ^ MethodIndex.GetHashCode();
     }
+  
   }
   
   /// Representation of an OCA property ID. A class may define at most 255
@@ -697,6 +730,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return DefLevel.GetHashCode() ^ PropertyIndex.GetHashCode();
     }
+  
   }
   
   /// Representation of an OCA event ID. A class may define at most 255
@@ -751,6 +785,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return DefLevel.GetHashCode() ^ EventIndex.GetHashCode();
     }
+  
   }
   
   /// Description of an OCA property, including property ID, Get and Set
@@ -818,6 +853,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return PropertyID.GetHashCode() ^ BaseDataType.GetHashCode() ^ GetterMethodID.GetHashCode() ^ SetterMethodID.GetHashCode();
     }
+  
   }
   
   /// Template for complete identification of an OCA property instance,
@@ -872,6 +908,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return ONo.GetHashCode() ^ Descriptor.GetHashCode();
     }
+  
   }
   
   /// Standard status codes returned from method calls.
@@ -972,6 +1009,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return ObjectNumber.GetHashCode() ^ Name.GetHashCode() ^ ClassID.GetHashCode() ^ ClassVersion.GetHashCode();
     }
+  
   }
   
   public static class OcaManagerDefaultObjectNumbers {
@@ -1065,6 +1103,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Reserved.GetHashCode() ^ MfrCode.GetHashCode() ^ ModelCode.GetHashCode();
     }
+  
   }
   
   /// Friendly description of this particular product model.
@@ -1128,6 +1167,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Manufacturer.GetHashCode() ^ Name.GetHashCode() ^ Version.GetHashCode();
     }
+  
   }
   
   /// Enumeration of reasons for device reset.
@@ -1198,6 +1238,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return EmitterONo.GetHashCode() ^ EventID.GetHashCode();
     }
+  
   }
   
   /// Representation of an OCA method, i.e. the unique combination of an ONo
@@ -1251,6 +1292,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return ONo.GetHashCode() ^ MethodID.GetHashCode();
     }
+  
   }
   
   /// Enum describing property change type.
@@ -1339,6 +1381,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return ConnectorID.GetHashCode() ^ State.GetHashCode() ^ ErrorCode.GetHashCode();
     }
+  
   }
   
   
@@ -1400,6 +1443,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Mode.GetHashCode() ^ Index.GetHashCode();
     }
+  
   }
   
   /// Type of media endpoint: unicast or multicast.
@@ -1483,6 +1527,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Secure.GetHashCode() ^ StreamParameters.GetHashCode() ^ StreamCastMode.GetHashCode();
     }
+  
   }
   
   /// Codec ID + Coding parameters
@@ -1547,6 +1592,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return CodingSchemeID.GetHashCode() ^ CodecParameters.GetHashCode() ^ ClockONo.GetHashCode();
     }
+  
   }
   
   /// Media source (i.e. output) connector. Connects to an outbound stream.
@@ -1653,6 +1699,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return IDInternal.GetHashCode() ^ IDExternal.GetHashCode() ^ Connection.GetHashCode() ^ Coding.GetHashCode() ^ PinCount.GetHashCode() ^ ChannelPinMap.GetHashCode() ^ AlignmentLevel.GetHashCode();
     }
+  
   }
   
   
@@ -1774,6 +1821,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return IDInternal.GetHashCode() ^ IDExternal.GetHashCode() ^ Connection.GetHashCode() ^ Coding.GetHashCode() ^ PinCount.GetHashCode() ^ ChannelPinMap.GetHashCode() ^ AlignmentLevel.GetHashCode() ^ AlignmentGain.GetHashCode();
     }
+  
   }
   
   
@@ -1865,6 +1913,11 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Value.GetHashCode() ^ Ref.GetHashCode();
     }
+  
+    static public implicit operator float(OcaDBr v)
+    {
+      return v.Value;
+    }
   }
   
   /// Complex impedance. Expressed as a magnitude and phase.
@@ -1917,6 +1970,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Magnitude.GetHashCode() ^ Phase.GetHashCode();
     }
+  
   }
   
   /// Mute states
@@ -1993,6 +2047,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return DelayValue.GetHashCode() ^ DelayUnit.GetHashCode();
     }
+  
   }
   
   /// A complex (i.e. magnitude + phase) transfer function.
@@ -2056,6 +2111,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Frequency.GetHashCode() ^ Amplitude.GetHashCode() ^ Phase.GetHashCode();
     }
+  
   }
   
   /// Enumeration of classicalr filter types that can be used by OCA
@@ -2160,6 +2216,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Threshold.GetHashCode() ^ Frequency.GetHashCode() ^ PollInterval.GetHashCode();
     }
+  
   }
   
   /// Enumeration of waveform types that can be used by OCA objects.
@@ -2293,6 +2350,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return MemberObjectIdentification.GetHashCode() ^ ContainerObjectNumber.GetHashCode();
     }
+  
   }
   
   /// Unique identifier of type of reusable block.
@@ -2350,6 +2408,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Authority.GetHashCode() ^ ID.GetHashCode();
     }
+  
   }
   
   /// Representation of an OCA (input or output) port that is used in the
@@ -2414,6 +2473,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Owner.GetHashCode() ^ ID.GetHashCode() ^ Name.GetHashCode();
     }
+  
   }
   
   /// Signal path between two object ports in the same device.
@@ -2469,6 +2529,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return SourcePort.GetHashCode() ^ SinkPort.GetHashCode();
     }
+  
   }
   
   /// Prototype object identification. Composite of prototype object number
@@ -2525,6 +2586,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return POno.GetHashCode() ^ ClassIdentification.GetHashCode();
     }
+  
   }
   
   /// Unique identifier of prototype input or output port within a block
@@ -2580,6 +2642,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Mode.GetHashCode() ^ Index.GetHashCode();
     }
+  
   }
   
   /// Representation of an OCA (input or output) proto-port that is used in
@@ -2646,6 +2709,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Owner.GetHashCode() ^ ProtoID.GetHashCode() ^ Name.GetHashCode();
     }
+  
   }
   
   /// Proto-signal path between two proto-member ports in a factory.
@@ -2701,6 +2765,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return SourceProtoPort.GetHashCode() ^ SinkProtoPort.GetHashCode();
     }
+  
   }
   
   /// Result of object search via the Find...() methods of OcaBlock. Dynamic
@@ -2783,6 +2848,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return ONo.GetHashCode() ^ ClassIdentification.GetHashCode() ^ ContainerPath.GetHashCode() ^ Role.GetHashCode() ^ Label.GetHashCode();
     }
+  
   }
   
   /// Bitset that describes the contents of an OcaSearchResult
@@ -2856,6 +2922,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Index.GetHashCode() ^ Name.GetHashCode() ^ ProxyONo.GetHashCode();
     }
+  
   }
   
   /// Describes a citizen of a grouper. Refers to a specific worker object
@@ -2921,6 +2988,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Index.GetHashCode() ^ ObjectPath.GetHashCode() ^ Online.GetHashCode();
     }
+  
   }
   
   /// Describes the enrollment of a citizen into a group.
@@ -2975,6 +3043,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return GroupIndex.GetHashCode() ^ CitizenIndex.GetHashCode();
     }
+  
   }
   
   /// BItset that specifies which fields in OcaPositionAndOrientation are
@@ -3109,6 +3178,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return State.GetHashCode() ^ Parameter.GetHashCode();
     }
+  
   }
   
   /// Commands controllers can send to OcaTasks to change their states
@@ -3204,6 +3274,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Library.GetHashCode() ^ ID.GetHashCode();
     }
+  
   }
   
   /// Library volume access modes
@@ -3298,6 +3369,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Name.GetHashCode() ^ Type.GetHashCode() ^ Access.GetHashCode() ^ Version.GetHashCode() ^ Creator.GetHashCode() ^ UpDate.GetHashCode();
     }
+  
   }
   
   /// Library volume. template. Template parameter is datatype of the
@@ -3354,6 +3426,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Metadata.GetHashCode() ^ Data.GetHashCode();
     }
+  
   }
   
   /// Library volume data for a Parset (short for Parameter Set) volume. A
@@ -3417,6 +3490,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return TargetBlockType.GetHashCode() ^ ParData.GetHashCode();
     }
+  
   }
   
   /// A ParamSet assigment is the description of a binding of a ParamSet to
@@ -3470,6 +3544,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return ParamSetIdentifier.GetHashCode() ^ TargetBlockONo.GetHashCode();
     }
+  
   }
   
   /// Types of layer 2 networks.
@@ -3536,6 +3611,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return SystemInterfaceParameters.GetHashCode() ^ MyNetworkAddress.GetHashCode();
     }
+  
   }
   
   /// Network states.
@@ -3662,6 +3738,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return NominalRate.GetHashCode() ^ PullRange.GetHashCode() ^ Accuracy.GetHashCode() ^ JitterMax.GetHashCode();
     }
+  
   }
   
   /// Types of time references.
@@ -3768,6 +3845,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return SystemInterfaceHandle.GetHashCode() ^ MyNetworkAddress.GetHashCode();
     }
+  
   }
   
   /// Historical statistics of the network.
@@ -3820,6 +3898,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return rxPacketErrors.GetHashCode() ^ txPacketErrors.GetHashCode();
     }
+  
   }
   
   /// A signal source or sink connector at the far end of a stream -
@@ -3905,6 +3984,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return HostID.GetHashCode() ^ NetworkAddress.GetHashCode() ^ NodeID.GetHashCode() ^ StreamConnectorID.GetHashCode();
     }
+  
   }
   
   /// Type of media endpoint: unicast or multicast.
@@ -4060,6 +4140,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return ErrorNumber.GetHashCode() ^ IDAdvertised.GetHashCode() ^ Index.GetHashCode() ^ Label.GetHashCode() ^ LocalConnectorONo.GetHashCode() ^ Priority.GetHashCode() ^ RemoteConnectorIdentification.GetHashCode() ^ Secure.GetHashCode() ^ Status.GetHashCode() ^ StreamParameters.GetHashCode() ^ StreamType.GetHashCode();
     }
+  
   }
   
   /// Lock states of media clocks.
