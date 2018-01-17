@@ -814,8 +814,8 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.String[] NamePath;
-        System.UInt32[] ONoPath;
+        System.String[] NamePath = default(System.String[]);
+        System.UInt32[] ONoPath = default(System.UInt32[]);
         do {
           if (count > 2)
             count = 2;
@@ -1344,9 +1344,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.UInt16 position;
-        System.UInt16 minPosition;
-        System.UInt16 maxPosition;
+        System.UInt16 position = default(System.UInt16);
+        System.UInt16 minPosition = default(System.UInt16);
+        System.UInt16 maxPosition = default(System.UInt16);
         do {
           if (count > 3)
             count = 3;
@@ -1735,9 +1735,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Gain;
-        System.Single minGain;
-        System.Single maxGain;
+        System.Single Gain = default(System.Single);
+        System.Single minGain = default(System.Single);
+        System.Single maxGain = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -1950,9 +1950,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Position;
-        System.Single minPosition;
-        System.Single maxPosition;
+        System.Single Position = default(System.Single);
+        System.Single minPosition = default(System.Single);
+        System.Single maxPosition = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -2011,9 +2011,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Gain;
-        System.Single minGain;
-        System.Single maxGain;
+        System.Single Gain = default(System.Single);
+        System.Single minGain = default(System.Single);
+        System.Single maxGain = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -2218,9 +2218,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Time;
-        System.Single minTime;
-        System.Single maxTime;
+        System.Single Time = default(System.Single);
+        System.Single minTime = default(System.Single);
+        System.Single maxTime = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -2394,9 +2394,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        OcaDelayValue Value;
-        OcaDelayValue minValue;
-        OcaDelayValue maxValue;
+        OcaDelayValue Value = default(OcaDelayValue);
+        OcaDelayValue minValue = default(OcaDelayValue);
+        OcaDelayValue maxValue = default(OcaDelayValue);
         do {
           if (count > 3)
             count = 3;
@@ -2598,9 +2598,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Frequency;
-        System.Single minFrequency;
-        System.Single maxFrequency;
+        System.Single Frequency = default(System.Single);
+        System.Single minFrequency = default(System.Single);
+        System.Single maxFrequency = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -2909,9 +2909,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Frequency;
-        System.Single minFrequency;
-        System.Single maxFrequency;
+        System.Single Frequency = default(System.Single);
+        System.Single minFrequency = default(System.Single);
+        System.Single maxFrequency = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -3054,9 +3054,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.UInt16 Order;
-        System.UInt16 minOrder;
-        System.UInt16 maxOrder;
+        System.UInt16 Order = default(System.UInt16);
+        System.UInt16 minOrder = default(System.UInt16);
+        System.UInt16 maxOrder = default(System.UInt16);
         do {
           if (count > 3)
             count = 3;
@@ -3115,9 +3115,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Parameter;
-        System.Single minParameter;
-        System.Single maxParameter;
+        System.Single Parameter = default(System.Single);
+        System.Single minParameter = default(System.Single);
+        System.Single maxParameter = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -3534,9 +3534,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Frequency;
-        System.Single minFrequency;
-        System.Single maxFrequency;
+        System.Single Frequency = default(System.Single);
+        System.Single minFrequency = default(System.Single);
+        System.Single maxFrequency = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -3637,9 +3637,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Width;
-        System.Single minWidth;
-        System.Single maxWidth;
+        System.Single Width = default(System.Single);
+        System.Single minWidth = default(System.Single);
+        System.Single maxWidth = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -3698,9 +3698,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single gain;
-        System.Single minGain;
-        System.Single maxGain;
+        System.Single gain = default(System.Single);
+        System.Single minGain = default(System.Single);
+        System.Single maxGain = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -3759,9 +3759,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single shape;
-        System.Single minShape;
-        System.Single maxShape;
+        System.Single shape = default(System.Single);
+        System.Single minShape = default(System.Single);
+        System.Single maxShape = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -4074,8 +4074,8 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single[] A;
-        System.Single[] B;
+        System.Single[] A = default(System.Single[]);
+        System.Single[] B = default(System.Single[]);
         do {
           if (count > 2)
             count = 2;
@@ -4132,9 +4132,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Rate;
-        System.Single minRate;
-        System.Single maxRate;
+        System.Single Rate = default(System.Single);
+        System.Single minRate = default(System.Single);
+        System.Single maxRate = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -4402,9 +4402,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.UInt32 Length;
-        System.UInt32 minLength;
-        System.UInt32 maxLength;
+        System.UInt32 Length = default(System.UInt32);
+        System.UInt32 minLength = default(System.UInt32);
+        System.UInt32 maxLength = default(System.UInt32);
         do {
           if (count > 3)
             count = 3;
@@ -4480,9 +4480,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Rate;
-        System.Single minRate;
-        System.Single maxRate;
+        System.Single Rate = default(System.Single);
+        System.Single minRate = default(System.Single);
+        System.Single maxRate = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -4822,9 +4822,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Rate;
-        System.Single minRate;
-        System.Single maxRate;
+        System.Single Rate = default(System.Single);
+        System.Single minRate = default(System.Single);
+        System.Single maxRate = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -5605,9 +5605,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Ratio;
-        System.Single minRatio;
-        System.Single maxRatio;
+        System.Single Ratio = default(System.Single);
+        System.Single minRatio = default(System.Single);
+        System.Single maxRatio = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -5667,9 +5667,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        OcaDBr Threshold;
-        System.Single minThreshold;
-        System.Single maxThreshold;
+        OcaDBr Threshold = default(OcaDBr);
+        System.Single minThreshold = default(System.Single);
+        System.Single maxThreshold = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -5812,9 +5812,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Time;
-        System.Single minTime;
-        System.Single maxTime;
+        System.Single Time = default(System.Single);
+        System.Single minTime = default(System.Single);
+        System.Single maxTime = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -5873,9 +5873,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Time;
-        System.Single minTime;
-        System.Single maxTime;
+        System.Single Time = default(System.Single);
+        System.Single minTime = default(System.Single);
+        System.Single maxTime = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -5934,9 +5934,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Time;
-        System.Single minTime;
-        System.Single maxTime;
+        System.Single Time = default(System.Single);
+        System.Single minTime = default(System.Single);
+        System.Single maxTime = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -5995,9 +5995,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Limit;
-        System.Single minLimit;
-        System.Single maxLimit;
+        System.Single Limit = default(System.Single);
+        System.Single minLimit = default(System.Single);
+        System.Single maxLimit = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -6056,9 +6056,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Limit;
-        System.Single minLimit;
-        System.Single maxLimit;
+        System.Single Limit = default(System.Single);
+        System.Single minLimit = default(System.Single);
+        System.Single maxLimit = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -6117,9 +6117,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Parameter;
-        System.Single minParameter;
-        System.Single maxParameter;
+        System.Single Parameter = default(System.Single);
+        System.Single minParameter = default(System.Single);
+        System.Single maxParameter = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -6178,9 +6178,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Slope;
-        System.Single minSlope;
-        System.Single maxSlope;
+        System.Single Slope = default(System.Single);
+        System.Single minSlope = default(System.Single);
+        System.Single maxSlope = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -6842,9 +6842,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Time;
-        System.Single minTime;
-        System.Single maxTime;
+        System.Single Time = default(System.Single);
+        System.Single minTime = default(System.Single);
+        System.Single maxTime = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -6903,9 +6903,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Time;
-        System.Single minTime;
-        System.Single maxTime;
+        System.Single Time = default(System.Single);
+        System.Single minTime = default(System.Single);
+        System.Single maxTime = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -6964,9 +6964,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Time;
-        System.Single minTime;
-        System.Single maxTime;
+        System.Single Time = default(System.Single);
+        System.Single minTime = default(System.Single);
+        System.Single maxTime = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -7427,9 +7427,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Byte n;
-        System.Byte minN;
-        System.Byte maxN;
+        System.Byte n = default(System.Byte);
+        System.Byte minN = default(System.Byte);
+        System.Byte maxN = default(System.Byte);
         do {
           if (count > 3)
             count = 3;
@@ -7490,9 +7490,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        OcaDBr[] Threshold;
-        System.Single minThreshold;
-        System.Single maxThreshold;
+        OcaDBr[] Threshold = default(OcaDBr[]);
+        System.Single minThreshold = default(System.Single);
+        System.Single maxThreshold = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -7551,9 +7551,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single[] slope;
-        System.Single[] minSlope;
-        System.Single[] maxSlope;
+        System.Single[] slope = default(System.Single[]);
+        System.Single[] minSlope = default(System.Single[]);
+        System.Single[] maxSlope = default(System.Single[]);
         do {
           if (count > 3)
             count = 3;
@@ -7612,9 +7612,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single[] parameter;
-        System.Single[] minParameter;
-        System.Single[] maxParameter;
+        System.Single[] parameter = default(System.Single[]);
+        System.Single[] minParameter = default(System.Single[]);
+        System.Single[] maxParameter = default(System.Single[]);
         do {
           if (count > 3)
             count = 3;
@@ -7673,9 +7673,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single gain;
-        System.Single minGain;
-        System.Single maxGain;
+        System.Single gain = default(System.Single);
+        System.Single minGain = default(System.Single);
+        System.Single maxGain = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -7734,9 +7734,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Gain;
-        System.Single minGain;
-        System.Single maxGain;
+        System.Single Gain = default(System.Single);
+        System.Single minGain = default(System.Single);
+        System.Single maxGain = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -8291,9 +8291,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single frequency;
-        System.Single minFrequency;
-        System.Single maxFrequency;
+        System.Single frequency = default(System.Single);
+        System.Single minFrequency = default(System.Single);
+        System.Single maxFrequency = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -8352,9 +8352,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single frequency;
-        System.Single minFrequency;
-        System.Single maxFrequency;
+        System.Single frequency = default(System.Single);
+        System.Single minFrequency = default(System.Single);
+        System.Single maxFrequency = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -8413,9 +8413,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Level;
-        System.Single minLevel;
-        System.Single maxLevel;
+        System.Single Level = default(System.Single);
+        System.Single minLevel = default(System.Single);
+        System.Single maxLevel = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -8558,9 +8558,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single sweepTime;
-        System.Single minSweepTime;
-        System.Single maxSweepTime;
+        System.Single sweepTime = default(System.Single);
+        System.Single minSweepTime = default(System.Single);
+        System.Single maxSweepTime = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -9038,9 +9038,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single temperature;
-        System.Single minTemperature;
-        System.Single maxTemperature;
+        System.Single temperature = default(System.Single);
+        System.Single minTemperature = default(System.Single);
+        System.Single maxTemperature = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -9533,9 +9533,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.SByte Setting;
-        System.SByte minSetting;
-        System.SByte maxSetting;
+        System.SByte Setting = default(System.SByte);
+        System.SByte minSetting = default(System.SByte);
+        System.SByte maxSetting = default(System.SByte);
         do {
           if (count > 3)
             count = 3;
@@ -9709,9 +9709,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Int16 Setting;
-        System.Int16 minSetting;
-        System.Int16 maxSetting;
+        System.Int16 Setting = default(System.Int16);
+        System.Int16 minSetting = default(System.Int16);
+        System.Int16 maxSetting = default(System.Int16);
         do {
           if (count > 3)
             count = 3;
@@ -9885,9 +9885,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Int32 Setting;
-        System.Int32 minSetting;
-        System.Int32 maxSetting;
+        System.Int32 Setting = default(System.Int32);
+        System.Int32 minSetting = default(System.Int32);
+        System.Int32 maxSetting = default(System.Int32);
         do {
           if (count > 3)
             count = 3;
@@ -10061,9 +10061,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Int64 Setting;
-        System.Int64 minSetting;
-        System.Int64 maxSetting;
+        System.Int64 Setting = default(System.Int64);
+        System.Int64 minSetting = default(System.Int64);
+        System.Int64 maxSetting = default(System.Int64);
         do {
           if (count > 3)
             count = 3;
@@ -10237,9 +10237,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Byte Setting;
-        System.Byte minSetting;
-        System.Byte maxSetting;
+        System.Byte Setting = default(System.Byte);
+        System.Byte minSetting = default(System.Byte);
+        System.Byte maxSetting = default(System.Byte);
         do {
           if (count > 3)
             count = 3;
@@ -10413,9 +10413,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.UInt16 Setting;
-        System.UInt16 minSetting;
-        System.UInt16 maxSetting;
+        System.UInt16 Setting = default(System.UInt16);
+        System.UInt16 minSetting = default(System.UInt16);
+        System.UInt16 maxSetting = default(System.UInt16);
         do {
           if (count > 3)
             count = 3;
@@ -10588,9 +10588,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.UInt32 Setting;
-        System.UInt32 minSetting;
-        System.UInt32 maxSetting;
+        System.UInt32 Setting = default(System.UInt32);
+        System.UInt32 minSetting = default(System.UInt32);
+        System.UInt32 maxSetting = default(System.UInt32);
         do {
           if (count > 3)
             count = 3;
@@ -10764,9 +10764,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.UInt64 Setting;
-        System.UInt64 minSetting;
-        System.UInt64 maxSetting;
+        System.UInt64 Setting = default(System.UInt64);
+        System.UInt64 minSetting = default(System.UInt64);
+        System.UInt64 maxSetting = default(System.UInt64);
         do {
           if (count > 3)
             count = 3;
@@ -10940,9 +10940,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Setting;
-        System.Single minSetting;
-        System.Single maxSetting;
+        System.Single Setting = default(System.Single);
+        System.Single minSetting = default(System.Single);
+        System.Single maxSetting = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -11116,9 +11116,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Double Setting;
-        System.Double minSetting;
-        System.Double maxSetting;
+        System.Double Setting = default(System.Double);
+        System.Double minSetting = default(System.Double);
+        System.Double maxSetting = default(System.Double);
         do {
           if (count > 3)
             count = 3;
@@ -11745,9 +11745,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Reading;
-        System.Single minReading;
-        System.Single maxReading;
+        System.Single Reading = default(System.Single);
+        System.Single minReading = default(System.Single);
+        System.Single maxReading = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -12030,9 +12030,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Reading;
-        System.Single minReading;
-        System.Single maxReading;
+        System.Single Reading = default(System.Single);
+        System.Single minReading = default(System.Single);
+        System.Single maxReading = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -12173,9 +12173,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Reading;
-        System.Single minReading;
-        System.Single maxReading;
+        System.Single Reading = default(System.Single);
+        System.Single minReading = default(System.Single);
+        System.Single maxReading = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -12316,9 +12316,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Reading;
-        System.Single minReading;
-        System.Single maxReading;
+        System.Single Reading = default(System.Single);
+        System.Single minReading = default(System.Single);
+        System.Single maxReading = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -12516,9 +12516,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Reading;
-        System.Single minReading;
-        System.Single maxReading;
+        System.Single Reading = default(System.Single);
+        System.Single minReading = default(System.Single);
+        System.Single maxReading = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -12659,9 +12659,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Reading;
-        System.Single minReading;
-        System.Single maxReading;
+        System.Single Reading = default(System.Single);
+        System.Single minReading = default(System.Single);
+        System.Single maxReading = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -12802,9 +12802,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        OcaImpedance Reading;
-        OcaImpedance minReading;
-        OcaImpedance maxReading;
+        OcaImpedance Reading = default(OcaImpedance);
+        OcaImpedance minReading = default(OcaImpedance);
+        OcaImpedance maxReading = default(OcaImpedance);
         do {
           if (count > 3)
             count = 3;
@@ -13071,9 +13071,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.SByte Reading;
-        System.SByte minReading;
-        System.SByte maxReading;
+        System.SByte Reading = default(System.SByte);
+        System.SByte minReading = default(System.SByte);
+        System.SByte maxReading = default(System.SByte);
         do {
           if (count > 3)
             count = 3;
@@ -13214,9 +13214,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Int16 Reading;
-        System.Int16 minReading;
-        System.Int16 maxReading;
+        System.Int16 Reading = default(System.Int16);
+        System.Int16 minReading = default(System.Int16);
+        System.Int16 maxReading = default(System.Int16);
         do {
           if (count > 3)
             count = 3;
@@ -13357,9 +13357,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Int32 Reading;
-        System.Int32 minReading;
-        System.Int32 maxReading;
+        System.Int32 Reading = default(System.Int32);
+        System.Int32 minReading = default(System.Int32);
+        System.Int32 maxReading = default(System.Int32);
         do {
           if (count > 3)
             count = 3;
@@ -13500,9 +13500,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Int64 Reading;
-        System.Int64 minReading;
-        System.Int64 maxReading;
+        System.Int64 Reading = default(System.Int64);
+        System.Int64 minReading = default(System.Int64);
+        System.Int64 maxReading = default(System.Int64);
         do {
           if (count > 3)
             count = 3;
@@ -13643,9 +13643,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Byte Reading;
-        System.Byte minReading;
-        System.Byte maxReading;
+        System.Byte Reading = default(System.Byte);
+        System.Byte minReading = default(System.Byte);
+        System.Byte maxReading = default(System.Byte);
         do {
           if (count > 3)
             count = 3;
@@ -13786,9 +13786,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.UInt16 Reading;
-        System.UInt16 minReading;
-        System.UInt16 maxReading;
+        System.UInt16 Reading = default(System.UInt16);
+        System.UInt16 minReading = default(System.UInt16);
+        System.UInt16 maxReading = default(System.UInt16);
         do {
           if (count > 3)
             count = 3;
@@ -13929,9 +13929,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.UInt32 Reading;
-        System.UInt32 minReading;
-        System.UInt32 maxReading;
+        System.UInt32 Reading = default(System.UInt32);
+        System.UInt32 minReading = default(System.UInt32);
+        System.UInt32 maxReading = default(System.UInt32);
         do {
           if (count > 3)
             count = 3;
@@ -14072,9 +14072,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.UInt64 Reading;
-        System.UInt64 minReading;
-        System.UInt64 maxReading;
+        System.UInt64 Reading = default(System.UInt64);
+        System.UInt64 minReading = default(System.UInt64);
+        System.UInt64 maxReading = default(System.UInt64);
         do {
           if (count > 3)
             count = 3;
@@ -14215,9 +14215,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Reading;
-        System.Single minReading;
-        System.Single maxReading;
+        System.Single Reading = default(System.Single);
+        System.Single minReading = default(System.Single);
+        System.Single maxReading = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -14358,9 +14358,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Double Reading;
-        System.Double minReading;
-        System.Double maxReading;
+        System.Double Reading = default(System.Double);
+        System.Double minReading = default(System.Double);
+        System.Double maxReading = default(System.Double);
         do {
           if (count > 3)
             count = 3;
@@ -16255,8 +16255,8 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.UInt16 x;
-        System.UInt16 y;
+        System.UInt16 x = default(System.UInt16);
+        System.UInt16 y = default(System.UInt16);
         do {
           if (count > 2)
             count = 2;
@@ -16315,12 +16315,12 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.UInt16 xSize;
-        System.UInt16 ySize;
-        System.UInt16 minXSize;
-        System.UInt16 maxXSize;
-        System.UInt16 minYSize;
-        System.UInt16 maxYSize;
+        System.UInt16 xSize = default(System.UInt16);
+        System.UInt16 ySize = default(System.UInt16);
+        System.UInt16 minXSize = default(System.UInt16);
+        System.UInt16 maxXSize = default(System.UInt16);
+        System.UInt16 minYSize = default(System.UInt16);
+        System.UInt16 maxYSize = default(System.UInt16);
         do {
           if (count > 6)
             count = 6;
@@ -16898,8 +16898,8 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.String[] NamePath;
-        System.UInt32[] ONoPath;
+        System.String[] NamePath = default(System.String[]);
+        System.UInt32[] ONoPath = default(System.UInt32[]);
         do {
           if (count > 2)
             count = 2;
@@ -17173,8 +17173,8 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.UInt16 Index;
-        System.UInt32 ProxyONo;
+        System.UInt16 Index = default(System.UInt16);
+        System.UInt32 ProxyONo = default(System.UInt32);
         do {
           if (count > 2)
             count = 2;
@@ -20574,9 +20574,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Duration;
-        System.Single miinDuration;
-        System.Single maxDuration;
+        System.Single Duration = default(System.Single);
+        System.Single miinDuration = default(System.Single);
+        System.Single maxDuration = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -21128,9 +21128,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Duration;
-        System.Single miinDuration;
-        System.Single maxDuration;
+        System.Single Duration = default(System.Single);
+        System.Single miinDuration = default(System.Single);
+        System.Single maxDuration = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -22076,8 +22076,8 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        OcaMediaClockRate Rate;
-        System.UInt32 TimeSourceONo;
+        OcaMediaClockRate Rate = default(OcaMediaClockRate);
+        System.UInt32 TimeSourceONo = default(System.UInt32);
         do {
           if (count > 2)
             count = 2;
@@ -22910,9 +22910,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single[] PositionAndRotation;
-        System.Single[] minPositionAndRotation;
-        System.Single[] maxPositionAndRotation;
+        System.Single[] PositionAndRotation = default(System.Single[]);
+        System.Single[] minPositionAndRotation = default(System.Single[]);
+        System.Single[] maxPositionAndRotation = default(System.Single[]);
         do {
           if (count > 3)
             count = 3;
@@ -23449,8 +23449,8 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.String[] NamePath;
-        System.UInt32[] ONoPath;
+        System.String[] NamePath = default(System.String[]);
+        System.UInt32[] ONoPath = default(System.UInt32[]);
         do {
           if (count > 2)
             count = 2;
@@ -24455,9 +24455,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Level;
-        System.Single MinLevel;
-        System.Single MaxLevel;
+        System.Single Level = default(System.Single);
+        System.Single MinLevel = default(System.Single);
+        System.Single MaxLevel = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -24492,9 +24492,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Gain;
-        System.Single minGain;
-        System.Single maxGain;
+        System.Single Gain = default(System.Single);
+        System.Single minGain = default(System.Single);
+        System.Single maxGain = default(System.Single);
         do {
           if (count > 3)
             count = 3;
@@ -30161,9 +30161,9 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
         byte count = p.count;
     
-        System.Single Duration;
-        System.Single miinDuration;
-        System.Single maxDuration;
+        System.Single Duration = default(System.Single);
+        System.Single miinDuration = default(System.Single);
+        System.Single maxDuration = default(System.Single);
         do {
           if (count > 3)
             count = 3;
