@@ -246,9 +246,6 @@ namespace DeusO.AES70.Controller {
     private event EventHandler<Tuple<OcaPropertyID, System.Byte[], OcaPropertyChangeType>> _OcaPropertyChanged;
     
     private void _OcaPropertyChangedHandler(object sender, Parameters p) {
-      Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
-      Console.WriteLine("{0}", BitConverter.ToString(p.data));
-    
       var handler = _OcaPropertyChanged;
     
       if (handler == null) return;
@@ -12424,9 +12421,6 @@ namespace DeusO.AES70.Controller {
     private event EventHandler _Identify;
     
     private void _IdentifyHandler(object sender, Parameters p) {
-      Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
-      Console.WriteLine("{0}", BitConverter.ToString(p.data));
-    
       var handler = _Identify;
     
       if (handler == null) return;
@@ -17519,9 +17513,6 @@ namespace DeusO.AES70.Controller {
     private event EventHandler<Tuple<System.UInt16, System.UInt16, OcaGrouperStatusChangeType>> _StatusChange;
     
     private void _StatusChangeHandler(object sender, Parameters p) {
-      Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
-      Console.WriteLine("{0}", BitConverter.ToString(p.data));
-    
       var handler = _StatusChange;
     
       if (handler == null) return;
@@ -18198,9 +18189,6 @@ namespace DeusO.AES70.Controller {
     private event EventHandler<Tuple<OcaEvent, System.Double>> _Observation;
     
     private void _ObservationHandler(object sender, Parameters p) {
-      Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
-      Console.WriteLine("{0}", BitConverter.ToString(p.data));
-    
       var handler = _Observation;
     
       if (handler == null) return;
@@ -19854,9 +19842,6 @@ namespace DeusO.AES70.Controller {
     private event EventHandler<Tuple<OcaEvent, System.Double[]>> _Observation;
     
     private void _ObservationHandler(object sender, Parameters p) {
-      Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
-      Console.WriteLine("{0}", BitConverter.ToString(p.data));
-    
       var handler = _Observation;
     
       if (handler == null) return;
@@ -24531,9 +24516,6 @@ namespace DeusO.AES70.Controller {
     private event EventHandler<Tuple<OcaMediaSourceConnector, OcaPropertyChangeType, OcaMediaConnectorElement>> _SourceConnectorChanged;
     
     private void _SourceConnectorChangedHandler(object sender, Parameters p) {
-      Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
-      Console.WriteLine("{0}", BitConverter.ToString(p.data));
-    
       var handler = _SourceConnectorChanged;
     
       if (handler == null) return;
@@ -24577,9 +24559,6 @@ namespace DeusO.AES70.Controller {
     private event EventHandler<Tuple<OcaMediaSinkConnector, OcaPropertyChangeType, OcaMediaConnectorElement>> _SinkConnectorChanged;
     
     private void _SinkConnectorChangedHandler(object sender, Parameters p) {
-      Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
-      Console.WriteLine("{0}", BitConverter.ToString(p.data));
-    
       var handler = _SinkConnectorChanged;
     
       if (handler == null) return;
@@ -24623,9 +24602,6 @@ namespace DeusO.AES70.Controller {
     private event EventHandler<Tuple<OcaMediaConnectorStatus>> _ConnectorStatusChanged;
     
     private void _ConnectorStatusChangedHandler(object sender, Parameters p) {
-      Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
-      Console.WriteLine("{0}", BitConverter.ToString(p.data));
-    
       var handler = _ConnectorStatusChanged;
     
       if (handler == null) return;
@@ -26571,9 +26547,6 @@ namespace DeusO.AES70.Controller {
     private event EventHandler _NotificationsDisabled;
     
     private void _NotificationsDisabledHandler(object sender, Parameters p) {
-      Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
-      Console.WriteLine("{0}", BitConverter.ToString(p.data));
-    
       var handler = _NotificationsDisabled;
     
       if (handler == null) return;
@@ -26608,9 +26581,6 @@ namespace DeusO.AES70.Controller {
     private event EventHandler<Tuple<System.UInt32[]>> _SynchronizeState;
     
     private void _SynchronizeStateHandler(object sender, Parameters p) {
-      Console.WriteLine("Received some data: {0} {1}", p.count, p.data); 
-      Console.WriteLine("{0}", BitConverter.ToString(p.data));
-    
       var handler = _SynchronizeState;
     
       if (handler == null) return;
