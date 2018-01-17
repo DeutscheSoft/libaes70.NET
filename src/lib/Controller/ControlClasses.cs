@@ -405,6 +405,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _Enabled;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetEnabled(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private OcaPort[] _Ports;
@@ -455,6 +463,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _Label;
       }
+      set {
+        SetLabel(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.UInt32? _Owner;
@@ -501,6 +515,14 @@ namespace DeusO.AES70.Controller {
     public System.Single? Latency {
       get {
         return _Latency;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetLatency(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -988,6 +1010,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _State;
       }
+      set {
+        SetState(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
   
@@ -1118,6 +1146,12 @@ namespace DeusO.AES70.Controller {
     public OcaPolarityState State {
       get {
         return _State;
+      }
+      set {
+        SetState(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -1256,6 +1290,14 @@ namespace DeusO.AES70.Controller {
     public System.UInt16? Position {
       get {
         return _Position;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetPosition(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -1665,6 +1707,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _Gain;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetGain(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
   
@@ -1834,6 +1884,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _Position;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetPosition(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.Single? _MidpointGain;
@@ -1863,6 +1921,14 @@ namespace DeusO.AES70.Controller {
     public System.Single? MidpointGain {
       get {
         return _MidpointGain;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetMidpointGain(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -2124,6 +2190,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _DelayTime;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetDelayTime(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
   
@@ -2293,6 +2367,12 @@ namespace DeusO.AES70.Controller {
     public OcaDelayValue DelayValue {
       get {
         return _DelayValue;
+      }
+      set {
+        SetDelayValue(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -2490,6 +2570,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _Frequency;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetFrequency(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
   
@@ -2660,6 +2748,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _Frequency;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetFrequency(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private OcaFilterPassband _Passband;
@@ -2683,6 +2779,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _Passband;
       }
+      set {
+        SetPassband(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private OcaClassicalFilterShape _Shape;
@@ -2705,6 +2807,12 @@ namespace DeusO.AES70.Controller {
     public OcaClassicalFilterShape Shape {
       get {
         return _Shape;
+      }
+      set {
+        SetShape(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -2735,6 +2843,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _Order;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetOrder(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.Single? _Parameter;
@@ -2764,6 +2880,14 @@ namespace DeusO.AES70.Controller {
     public System.Single? Parameter {
       get {
         return _Parameter;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetParameter(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -3239,6 +3363,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _Frequency;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetFrequency(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private OcaParametricEQShape _Shape;
@@ -3261,6 +3393,12 @@ namespace DeusO.AES70.Controller {
     public OcaParametricEQShape Shape {
       get {
         return _Shape;
+      }
+      set {
+        SetShape(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -3292,6 +3430,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _WidthParameter;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetWidthParameter(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.Single? _InBandGain;
@@ -3320,6 +3466,14 @@ namespace DeusO.AES70.Controller {
     public System.Single? InBandGain {
       get {
         return _InBandGain;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetInbandgain(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -3351,6 +3505,14 @@ namespace DeusO.AES70.Controller {
     public System.Single? ShapeParameter {
       get {
         return _ShapeParameter;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetShapeParameter(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -3861,6 +4023,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _SampleRate;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetSampleRate(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.Byte? _MaxOrder;
@@ -4204,6 +4374,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _SampleRate;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetSampleRate(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
   
@@ -4495,6 +4673,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _TransferFunction;
       }
+      set {
+        SetTransferFunction(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.Single? _SampleRate;
@@ -4524,6 +4708,14 @@ namespace DeusO.AES70.Controller {
     public System.Single? SampleRate {
       get {
         return _SampleRate;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetSampleRate(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -4916,6 +5108,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _Function;
       }
+      set {
+        SetFunction(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.Single? _Ratio;
@@ -4948,6 +5146,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _Ratio;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetRatio(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private OcaDBr _Threshold;
@@ -4977,6 +5183,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _Threshold;
       }
+      set {
+        SetThreshold(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private OcaPresentationUnit _ThresholdPresentationUnits;
@@ -5000,6 +5212,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _ThresholdPresentationUnits;
       }
+      set {
+        SetThresholdPresentationUnits(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private OcaLevelDetectionLaw _DetectorLaw;
@@ -5021,6 +5239,12 @@ namespace DeusO.AES70.Controller {
     public OcaLevelDetectionLaw DetectorLaw {
       get {
         return _DetectorLaw;
+      }
+      set {
+        SetDetectorLaw(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -5051,6 +5275,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _AttackTime;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetAttackTime(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.Single? _ReleaseTime;
@@ -5079,6 +5311,14 @@ namespace DeusO.AES70.Controller {
     public System.Single? ReleaseTime {
       get {
         return _ReleaseTime;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetReleaseTime(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -5109,6 +5349,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _HoldTime;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetHoldTime(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.Single? _DynamicGainCeiling;
@@ -5137,6 +5385,14 @@ namespace DeusO.AES70.Controller {
     public System.Single? DynamicGainCeiling {
       get {
         return _DynamicGainCeiling;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetDynamicGainCeiling(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -5167,6 +5423,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _DynamicGainFloor;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetDynamicGainFloor(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.Single? _KneeParameter;
@@ -5195,6 +5459,14 @@ namespace DeusO.AES70.Controller {
     public System.Single? KneeParameter {
       get {
         return _KneeParameter;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetKneeParameter(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -5227,6 +5499,14 @@ namespace DeusO.AES70.Controller {
     public System.Single? Slope {
       get {
         return _Slope;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetSlope(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -6383,6 +6663,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _Law;
       }
+      set {
+        SetLaw(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.Single? _AttackTime;
@@ -6411,6 +6697,14 @@ namespace DeusO.AES70.Controller {
     public System.Single? AttackTime {
       get {
         return _AttackTime;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetAttackTime(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -6441,6 +6735,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _ReleaseTime;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetReleaseTime(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.Single? _HoldTime;
@@ -6469,6 +6771,14 @@ namespace DeusO.AES70.Controller {
     public System.Single? HoldTime {
       get {
         return _HoldTime;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetHoldTime(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -6922,6 +7232,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _nSegments;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetNSegments(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private OcaDBr[] _Threshold;
@@ -7009,6 +7327,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _KneeParameter;
       }
+      set {
+        SetKneeParameter(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.Single? _DynamicGainFloor;
@@ -7038,6 +7362,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _DynamicGainFloor;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetDynamicGainFloor(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.Single? _DynamicGainCeiling;
@@ -7066,6 +7398,14 @@ namespace DeusO.AES70.Controller {
     public System.Single? DynamicGainCeiling {
       get {
         return _DynamicGainCeiling;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetDynamicGainCeiling(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -7697,6 +8037,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _Frequency1;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetFrequency1(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.Single? _Frequency2;
@@ -7725,6 +8073,14 @@ namespace DeusO.AES70.Controller {
     public System.Single? Frequency2 {
       get {
         return _Frequency2;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetFrequency2(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -7755,6 +8111,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _Level;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetLevel(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private OcaWaveformType _Waveform;
@@ -7779,6 +8143,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _Waveform;
       }
+      set {
+        SetWaveform(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private OcaSweepType _SweepType;
@@ -7802,6 +8172,12 @@ namespace DeusO.AES70.Controller {
     public OcaSweepType SweepType {
       get {
         return _SweepType;
+      }
+      set {
+        SetSweepType(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -7832,6 +8208,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _SweepTime;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetSweepTime(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.Boolean? _SweepRepeat;
@@ -7854,6 +8238,14 @@ namespace DeusO.AES70.Controller {
     public System.Boolean? SweepRepeat {
       get {
         return _SweepRepeat;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetSweepRepeat(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -8618,6 +9010,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _Temperature;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetTemperature(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
   
@@ -8783,6 +9183,14 @@ namespace DeusO.AES70.Controller {
     public System.Boolean? active {
       get {
         return _active;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetActive(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -8952,6 +9360,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _Setting;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetSetting(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
   
@@ -9088,6 +9504,14 @@ namespace DeusO.AES70.Controller {
     public System.SByte? Setting {
       get {
         return _Setting;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetSetting(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -9257,6 +9681,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _Setting;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetSetting(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
   
@@ -9424,6 +9856,14 @@ namespace DeusO.AES70.Controller {
     public System.Int32? Setting {
       get {
         return _Setting;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetSetting(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -9593,6 +10033,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _Setting;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetSetting(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
   
@@ -9760,6 +10208,14 @@ namespace DeusO.AES70.Controller {
     public System.Byte? Setting {
       get {
         return _Setting;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetSetting(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -9929,6 +10385,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _Setting;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetSetting(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
   
@@ -10095,6 +10559,14 @@ namespace DeusO.AES70.Controller {
     public System.UInt32? Setting {
       get {
         return _Setting;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetSetting(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -10264,6 +10736,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _Setting;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetSetting(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
   
@@ -10432,6 +10912,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _Setting;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetSetting(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
   
@@ -10599,6 +11087,14 @@ namespace DeusO.AES70.Controller {
     public System.Double? Setting {
       get {
         return _Setting;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetSetting(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -11369,6 +11865,12 @@ namespace DeusO.AES70.Controller {
     public OcaLevelMeterLaw Law {
       get {
         return _Law;
+      }
+      set {
+        SetLaw(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -14000,6 +14502,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _MaxLen;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetMaxLen(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
   
@@ -15176,6 +15686,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _GlobalType;
       }
+      set {
+        SetGlobalType(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
   
@@ -15620,6 +16136,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _Members;
       }
+      set {
+        SetMembers(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.UInt32? _Proxy;
@@ -15642,6 +16164,14 @@ namespace DeusO.AES70.Controller {
     public System.UInt32? Proxy {
       get {
         return _Proxy;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetProxy(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -15667,6 +16197,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _PortsPerRow;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetPortsPerRow(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.Byte? _PortsPerColumn;
@@ -15690,6 +16228,14 @@ namespace DeusO.AES70.Controller {
     public System.Byte? PortsPerColumn {
       get {
         return _PortsPerColumn;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetPortsPerColumn(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -16247,6 +16793,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _Label;
       }
+      set {
+        SetLabel(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.UInt32? _Owner;
@@ -16551,6 +17103,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _ActuatorOrSensor;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetActuatorOrSensor(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
   
@@ -16577,6 +17137,12 @@ namespace DeusO.AES70.Controller {
     public OcaGrouperMode Mode {
       get {
         return _Mode;
+      }
+      set {
+        SetMode(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -17159,6 +17725,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _ObservedProperty;
       }
+      set {
+        SetObservedProperty(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.Double? _Threshold;
@@ -17181,6 +17753,14 @@ namespace DeusO.AES70.Controller {
     public System.Double? Threshold {
       get {
         return _Threshold;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetThreshold(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -17205,6 +17785,12 @@ namespace DeusO.AES70.Controller {
     public OcaRelationalOperator Operator {
       get {
         return _Operator;
+      }
+      set {
+        SetOperator(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -17234,6 +17820,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _TwoWay;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetTwoWay(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.Double? _Hysteresis;
@@ -17262,6 +17856,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _Hysteresis;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetHysteresis(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.Single? _Period;
@@ -17285,6 +17887,14 @@ namespace DeusO.AES70.Controller {
     public System.Single? Period {
       get {
         return _Period;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetPeriod(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -17842,6 +18452,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _Access;
       }
+      set {
+        SetAccess(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private Dictionary<System.UInt32, OcaLibVol> _Volumes;
@@ -18195,6 +18811,12 @@ namespace DeusO.AES70.Controller {
     public OcaPowerSupplyState State {
       get {
         return _State;
+      }
+      set {
+        SetState(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -18745,6 +19367,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _ObservedProperties;
       }
+      set {
+        SetObservedProperties(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.Double? _Threshold;
@@ -18767,6 +19395,14 @@ namespace DeusO.AES70.Controller {
     public System.Double? Threshold {
       get {
         return _Threshold;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetThreshold(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -18791,6 +19427,12 @@ namespace DeusO.AES70.Controller {
     public OcaRelationalOperator Operator {
       get {
         return _Operator;
+      }
+      set {
+        SetOperator(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -18819,6 +19461,14 @@ namespace DeusO.AES70.Controller {
     public System.Boolean? TwoWay {
       get {
         return _TwoWay;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetTwoWay(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -18852,6 +19502,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _Hysteresis;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetHysteresis(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.Single? _Period;
@@ -18875,6 +19533,14 @@ namespace DeusO.AES70.Controller {
     public System.Single? Period {
       get {
         return _Period;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetPeriod(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -19466,6 +20132,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _Slot;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetSlot(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private OcaTimeMode _TimeMode;
@@ -19489,6 +20163,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _TimeMode;
       }
+      set {
+        SetTimeMode(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private OcaTimeUnits _TimeUnits;
@@ -19511,6 +20191,12 @@ namespace DeusO.AES70.Controller {
     public OcaTimeUnits TimeUnits {
       get {
         return _TimeUnits;
+      }
+      set {
+        SetTimeUnits(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -19536,6 +20222,14 @@ namespace DeusO.AES70.Controller {
     public System.UInt32? ClockONo {
       get {
         return _ClockONo;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetClockONo(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -19563,6 +20257,14 @@ namespace DeusO.AES70.Controller {
     public System.UInt64? StartTime {
       get {
         return _StartTime;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetStartTime(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -19593,6 +20295,14 @@ namespace DeusO.AES70.Controller {
     public System.Single? Duration {
       get {
         return _Duration;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetDuration(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -20130,6 +20840,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _Slot;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetSlot(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private OcaTimeMode _TimeMode;
@@ -20152,6 +20870,12 @@ namespace DeusO.AES70.Controller {
     public OcaTimeMode TimeMode {
       get {
         return _TimeMode;
+      }
+      set {
+        SetTimeMode(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -20179,6 +20903,14 @@ namespace DeusO.AES70.Controller {
     public System.UInt64? StartTime {
       get {
         return _StartTime;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetStartTime(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -20209,6 +20941,14 @@ namespace DeusO.AES70.Controller {
     public System.Single? Duration {
       get {
         return _Duration;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetDuration(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -20594,6 +21334,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _ID;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetID(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.UInt32[] _Tasks;
@@ -20873,6 +21621,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _RampedProperty;
       }
+      set {
+        SetRampedProperty(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private OcaRamperInterpolationLaw _InterpolationLaw;
@@ -20896,6 +21650,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _InterpolationLaw;
       }
+      set {
+        SetInterpolationLaw(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.Double? _Goal;
@@ -20918,6 +21678,14 @@ namespace DeusO.AES70.Controller {
     public System.Double? Goal {
       get {
         return _Goal;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetGoal(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -21168,6 +21936,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _Availability;
       }
+      set {
+        SetAvailability(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
   
@@ -21192,6 +21966,14 @@ namespace DeusO.AES70.Controller {
     public System.UInt64? Offset {
       get {
         return _Offset;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetOffset(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -21559,6 +22341,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _Protocol;
       }
+      set {
+        SetProtocol(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.String _Parameters;
@@ -21584,6 +22372,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _Parameters;
       }
+      set {
+        SetParameters(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private OcaTimeReferenceType _ReferenceType;
@@ -21606,6 +22400,12 @@ namespace DeusO.AES70.Controller {
     public OcaTimeReferenceType ReferenceType {
       get {
         return _ReferenceType;
+      }
+      set {
+        SetReferenceType(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -21630,6 +22430,12 @@ namespace DeusO.AES70.Controller {
     public System.String ReferenceID {
       get {
         return _ReferenceID;
+      }
+      set {
+        SetReferenceID(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -22061,6 +22867,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _PositionAndRotation;
       }
+      set {
+        SetPositionAndRotation(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private OcaPositionAndRotationFlags _PositionAndRotationFlags;
@@ -22083,6 +22895,12 @@ namespace DeusO.AES70.Controller {
     public OcaPositionAndRotationFlags PositionAndRotationFlags {
       get {
         return _PositionAndRotationFlags;
+      }
+      set {
+        SetPositionAndRotationFlags(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -22308,6 +23126,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _Label;
       }
+      set {
+        SetLabel(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.UInt32? _Owner;
@@ -22358,6 +23182,12 @@ namespace DeusO.AES70.Controller {
     public System.Byte[] ServiceID {
       get {
         return _ServiceID;
+      }
+      set {
+        SetServiceID(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -24155,6 +24985,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _DeviceName;
       }
+      set {
+        SetDeviceName(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.UInt16? _OcaVersion;
@@ -24203,6 +25039,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _UserInventoryCode;
       }
+      set {
+        SetUserInventoryCode(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.Boolean? _Enabled;
@@ -24225,6 +25067,14 @@ namespace DeusO.AES70.Controller {
     public System.Boolean? Enabled {
       get {
         return _Enabled;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetEnabled(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -24296,6 +25146,12 @@ namespace DeusO.AES70.Controller {
     public System.String Message {
       get {
         return _Message;
+      }
+      set {
+        SetMessage(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -25847,6 +26703,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _State;
       }
+      set {
+        SetState(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.UInt32[] _PowerSupplies;
@@ -26691,6 +27553,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _CurrentPatch;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetCurrentPatch(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
   
@@ -26987,6 +27857,14 @@ namespace DeusO.AES70.Controller {
     public System.UInt32? CurrentDeviceTimeSource {
       get {
         return _CurrentDeviceTimeSource;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetCurrentDeviceTimeSource(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -27747,6 +28625,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _IDAdvertised;
       }
+      set {
+        SetIDAdvertised(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.UInt32? _Network;
@@ -27771,6 +28655,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _Network;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetNetwork(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.Byte[] _RemoteChannelID;
@@ -27793,6 +28685,12 @@ namespace DeusO.AES70.Controller {
     public System.Byte[] RemoteChannelID {
       get {
         return _RemoteChannelID;
+      }
+      set {
+        SetRemoteChannelID(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -28298,6 +29196,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _IDAdvertised;
       }
+      set {
+        SetIDAdvertised(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private OcaNetworkControlProtocol _ControlProtocol;
@@ -28396,6 +29300,12 @@ namespace DeusO.AES70.Controller {
     public OcaNetworkSystemInterfaceID[] SystemInterfaces {
       get {
         return _SystemInterfaces;
+      }
+      set {
+        SetSystemInterfaces(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -28924,6 +29834,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _RampedProperty;
       }
+      set {
+        SetRampedProperty(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private OcaTimeMode _TimeMode;
@@ -28946,6 +29862,12 @@ namespace DeusO.AES70.Controller {
     public OcaTimeMode TimeMode {
       get {
         return _TimeMode;
+      }
+      set {
+        SetTimeMode(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -28972,6 +29894,14 @@ namespace DeusO.AES70.Controller {
     public System.UInt64? StartTime {
       get {
         return _StartTime;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetStartTime(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -29002,6 +29932,14 @@ namespace DeusO.AES70.Controller {
       get {
         return _Duration;
       }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetDuration(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private OcaRamperInterpolationLaw _InterpolationLaw;
@@ -29025,6 +29963,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _InterpolationLaw;
       }
+      set {
+        SetInterpolationLaw(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.Double? _Goal;
@@ -29047,6 +29991,14 @@ namespace DeusO.AES70.Controller {
     public System.Double? Goal {
       get {
         return _Goal;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetGoal(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -29572,6 +30524,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _Type;
       }
+      set {
+        SetType(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.UInt16? _DomainID;
@@ -29594,6 +30552,14 @@ namespace DeusO.AES70.Controller {
     public System.UInt16? DomainID {
       get {
         return _DomainID;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetDomainID(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -29941,6 +30907,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _IDAdvertised;
       }
+      set {
+        SetIDAdvertised(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private OcaNetworkLinkType _LinkType;
@@ -30015,6 +30987,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _SignalChannelsSink;
       }
+      set {
+        SetSignalChannelsSink(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.UInt32[] _SignalChannelsSource;
@@ -30038,6 +31016,12 @@ namespace DeusO.AES70.Controller {
     public System.UInt32[] SignalChannelsSource {
       get {
         return _SignalChannelsSource;
+      }
+      set {
+        SetSignalChannelsSource(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -30109,6 +31093,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _StreamConnectorsSink;
       }
+      set {
+        SetStreamConnectorsSink(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.UInt32[] _StreamConnectorsSource;
@@ -30132,6 +31122,12 @@ namespace DeusO.AES70.Controller {
     public System.UInt32[] StreamConnectorsSource {
       get {
         return _StreamConnectorsSource;
+      }
+      set {
+        SetStreamConnectorsSource(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -30160,6 +31156,12 @@ namespace DeusO.AES70.Controller {
     public OcaNetworkSystemInterfaceID[] SystemInterfaces {
       get {
         return _SystemInterfaces;
+      }
+      set {
+        SetSystemInterfaces(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -30890,6 +31892,12 @@ namespace DeusO.AES70.Controller {
       get {
         return _IDAdvertised;
       }
+      set {
+        SetIDAdvertised(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
+      }
     }
   
     private System.UInt32? _OwnerNetwork;
@@ -30918,6 +31926,14 @@ namespace DeusO.AES70.Controller {
     public System.UInt32? OwnerNetwork {
       get {
         return _OwnerNetwork;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        SetOwnerNetwork(value.Value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
@@ -30970,6 +31986,12 @@ namespace DeusO.AES70.Controller {
     public OcaNetworkMediaSourceOrSink SourceOrSink {
       get {
         return _SourceOrSink;
+      }
+      set {
+        SetSourceOrSink(value)
+          .ContinueWith(
+            t => OnAsyncError(t.Exception),
+            TaskContinuationOptions.OnlyOnFaulted);
       }
     }
   
