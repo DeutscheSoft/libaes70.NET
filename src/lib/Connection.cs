@@ -44,7 +44,7 @@ namespace DeusO.AES70 {
     }
   }
 
-  public class TCPConnection : StreamConnection,IDisposable {
+  public class TCPConnection : StreamConnection {
     TcpClient client;
 
     public TCPConnection(TcpClient client) : base(client.GetStream()) {
@@ -57,10 +57,6 @@ namespace DeusO.AES70 {
       await client.ConnectAsync(address, port);
 
       return new TCPConnection(client);
-    }
-
-    public void Dispose() {
-      client.Dispose();
     }
 
     public delegate void MessageCallback(PDUType[] message, object state);
@@ -128,9 +124,9 @@ namespace DeusO.AES70 {
           }
           written += await writer.WriteAsync(client.GetStream());
         } while (true);
-      } catch (ObjectDisposedException e) {
+      } catch (ObjectDisposedException) {
         OnClose(CallbackState);
-        throw;
+        return;
       }
     }
 
@@ -144,7 +140,7 @@ namespace DeusO.AES70 {
 
         sending = true;
       }
-      Task.Run(Sender);
+      Task.Run((Action)Sender);
     }
 
     public void SendMessage(PDUType message) {
