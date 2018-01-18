@@ -30,14 +30,21 @@ namespace DeusO.AES70.Controller {
       return null;
     }
 
+    /// <summary>
     /// When using property setters to change a OCA properties the setter will
     /// return immediately. If the corresponding asynchronous task generates
     /// an exception, it will be emitted by this event.
+    /// </summary>
     public event EventHandler<Exception> AsyncError;
 
     protected void OnAsyncError(Exception e) {
       var handler = AsyncError;
       if (handler != null) handler(this, e);
+    }
+
+    protected void HandleAsyncError(Task task) {
+      task.ContinueWith(t => OnAsyncError(t.Exception),
+                        TaskContinuationOptions.OnlyOnFaulted);
     }
 
     private static void OcaPropertyChangedHandler(object sender, Tuple<OcaPropertyID, System.Byte[], OcaPropertyChangeType> data) {

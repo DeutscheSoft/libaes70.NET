@@ -40,6 +40,9 @@ namespace DeusO.AES70.Controller {
   
     private System.Boolean? _Lockable;
   
+    /// <summary>
+    /// Fetches <see cref="Lockable" /> from the remote device.
+    /// </summary>
     public async Task FetchLockable() {
       try {
         var tmp = await GetLockable();
@@ -67,6 +70,9 @@ namespace DeusO.AES70.Controller {
   
     private System.String _Role;
   
+    /// <summary>
+    /// Fetches <see cref="Role" /> from the remote device.
+    /// </summary>
     public async Task FetchRole() {
       try {
         var tmp = await GetRole();
@@ -246,7 +252,8 @@ namespace DeusO.AES70.Controller {
         lock (OcaPropertyChangedLock) {
           if (_OcaPropertyChanged == null) {
             // subscribe
-            device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(1, 1)), this._OcaPropertyChangedHandler);
+            HandleAsyncError(
+              device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(1, 1)), this._OcaPropertyChangedHandler));
           }
           _OcaPropertyChanged += value;
         }
@@ -255,7 +262,8 @@ namespace DeusO.AES70.Controller {
         lock (OcaPropertyChangedLock) {
           _OcaPropertyChanged -= value;
           if (_OcaPropertyChanged == null) {
-            device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(1, 1)), this._OcaPropertyChangedHandler);
+            HandleAsyncError(
+              device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(1, 1)), this._OcaPropertyChangedHandler));
           }
         }
       }
@@ -297,10 +305,6 @@ namespace DeusO.AES70.Controller {
           _Lockable = tmp;
           OnPropertyChanged("Lockable");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -313,16 +317,16 @@ namespace DeusO.AES70.Controller {
           _Role = tmp;
           OnPropertyChanged("Role");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Lockable" />, <see cref="Role" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -357,6 +361,9 @@ namespace DeusO.AES70.Controller {
   
     private System.Boolean? _Enabled;
   
+    /// <summary>
+    /// Fetches <see cref="Enabled" /> from the remote device.
+    /// </summary>
     public async Task FetchEnabled() {
       try {
         var tmp = await GetEnabled();
@@ -385,15 +392,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetEnabled(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetEnabled(value.Value));
       }
     }
   
     private OcaPort[] _Ports;
   
+    /// <summary>
+    /// Fetches <see cref="Ports" /> from the remote device.
+    /// </summary>
     public async Task FetchPorts() {
       try {
         var tmp = await GetPorts();
@@ -421,6 +428,9 @@ namespace DeusO.AES70.Controller {
   
     private System.String _Label;
   
+    /// <summary>
+    /// Fetches <see cref="Label" /> from the remote device.
+    /// </summary>
     public async Task FetchLabel() {
       try {
         var tmp = await GetLabel();
@@ -445,15 +455,15 @@ namespace DeusO.AES70.Controller {
         return _Label;
       }
       set {
-        SetLabel(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetLabel(value));
       }
     }
   
     private System.UInt32? _Owner;
   
+    /// <summary>
+    /// Fetches <see cref="Owner" /> from the remote device.
+    /// </summary>
     public async Task FetchOwner() {
       try {
         var tmp = await GetOwner();
@@ -479,6 +489,9 @@ namespace DeusO.AES70.Controller {
   
     private System.Single? _Latency;
   
+    /// <summary>
+    /// Fetches <see cref="Latency" /> from the remote device.
+    /// </summary>
     public async Task FetchLatency() {
       try {
         var tmp = await GetLatency();
@@ -504,10 +517,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetLatency(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetLatency(value.Value));
       }
     }
   
@@ -881,10 +891,6 @@ namespace DeusO.AES70.Controller {
           _Enabled = tmp;
           OnPropertyChanged("Enabled");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -896,10 +902,6 @@ namespace DeusO.AES70.Controller {
         {
           _Ports = tmp;
           OnPropertyChanged("Ports");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -913,10 +915,6 @@ namespace DeusO.AES70.Controller {
           _Label = tmp;
           OnPropertyChanged("Label");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -928,10 +926,6 @@ namespace DeusO.AES70.Controller {
         {
           _Owner = tmp;
           OnPropertyChanged("Owner");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -945,16 +939,16 @@ namespace DeusO.AES70.Controller {
           _Latency = tmp;
           OnPropertyChanged("Latency");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Enabled" />, <see cref="Ports" />, <see cref="Label" />, <see cref="Owner" />, <see cref="Latency" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -1014,6 +1008,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaMuteState _State;
   
+    /// <summary>
+    /// Fetches <see cref="State" /> from the remote device.
+    /// </summary>
     public async Task FetchState() {
       try {
         var tmp = await GetState();
@@ -1036,10 +1033,7 @@ namespace DeusO.AES70.Controller {
         return _State;
       }
       set {
-        SetState(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetState(value));
       }
     }
   
@@ -1122,16 +1116,16 @@ namespace DeusO.AES70.Controller {
           _State = tmp;
           OnPropertyChanged("State");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="State" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -1163,6 +1157,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaPolarityState _State;
   
+    /// <summary>
+    /// Fetches <see cref="State" /> from the remote device.
+    /// </summary>
     public async Task FetchState() {
       try {
         var tmp = await GetState();
@@ -1185,10 +1182,7 @@ namespace DeusO.AES70.Controller {
         return _State;
       }
       set {
-        SetState(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetState(value));
       }
     }
   
@@ -1271,16 +1265,16 @@ namespace DeusO.AES70.Controller {
           _State = tmp;
           OnPropertyChanged("State");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="State" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -1311,9 +1305,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.UInt16? _Position;
+  
+    /// <summary>Minimum value of <see cref="Position" /></summary>
     public System.UInt16? MinPosition;
+  
+    /// <summary>Maximum value of <see cref="Position" /></summary>
     public System.UInt16? MaxPosition;
   
+    /// <summary>
+    /// Fetches <see cref="Position" /> from the remote device.
+    /// </summary>
     public async Task FetchPosition() {
       try {
         var tmp = await GetPosition();
@@ -1343,15 +1344,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetPosition(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetPosition(value.Value));
       }
     }
   
     private System.String[] _PositionNames;
   
+    /// <summary>
+    /// Fetches <see cref="PositionNames" /> from the remote device.
+    /// </summary>
     public async Task FetchPositionNames() {
       try {
         var tmp = await GetPositionNames();
@@ -1701,10 +1702,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxPosition");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -1717,16 +1714,16 @@ namespace DeusO.AES70.Controller {
           _PositionNames = tmp;
           OnPropertyChanged("PositionNames");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Position" />, <see cref="PositionNames" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -1758,9 +1755,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Gain;
+  
+    /// <summary>Minimum value of <see cref="Gain" /></summary>
     public System.Single? MinGain;
+  
+    /// <summary>Maximum value of <see cref="Gain" /></summary>
     public System.Single? MaxGain;
   
+    /// <summary>
+    /// Fetches <see cref="Gain" /> from the remote device.
+    /// </summary>
     public async Task FetchGain() {
       try {
         var tmp = await GetGain();
@@ -1789,10 +1793,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetGain(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetGain(value.Value));
       }
     }
   
@@ -1906,16 +1907,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxGain");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Gain" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -1946,9 +1947,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Position;
+  
+    /// <summary>Minimum value of <see cref="Position" /></summary>
     public System.Single? MinPosition;
+  
+    /// <summary>Maximum value of <see cref="Position" /></summary>
     public System.Single? MaxPosition;
   
+    /// <summary>
+    /// Fetches <see cref="Position" /> from the remote device.
+    /// </summary>
     public async Task FetchPosition() {
       try {
         var tmp = await GetPosition();
@@ -1978,17 +1986,21 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetPosition(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetPosition(value.Value));
       }
     }
   
     private System.Single? _MidpointGain;
+  
+    /// <summary>Minimum value of <see cref="MidpointGain" /></summary>
     public System.Single? MinMidpointGain;
+  
+    /// <summary>Maximum value of <see cref="MidpointGain" /></summary>
     public System.Single? MaxMidpointGain;
   
+    /// <summary>
+    /// Fetches <see cref="MidpointGain" /> from the remote device.
+    /// </summary>
     public async Task FetchMidpointGain() {
       try {
         var tmp = await GetMidpointGain();
@@ -2018,10 +2030,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetMidpointGain(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetMidpointGain(value.Value));
       }
     }
   
@@ -2202,10 +2211,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxPosition");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -2230,16 +2235,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxMidpointGain");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Position" />, <see cref="MidpointGain" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -2271,9 +2276,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _DelayTime;
+  
+    /// <summary>Minimum value of <see cref="DelayTime" /></summary>
     public System.Single? MinDelayTime;
+  
+    /// <summary>Maximum value of <see cref="DelayTime" /></summary>
     public System.Single? MaxDelayTime;
   
+    /// <summary>
+    /// Fetches <see cref="DelayTime" /> from the remote device.
+    /// </summary>
     public async Task FetchDelayTime() {
       try {
         var tmp = await GetDelayTime();
@@ -2302,10 +2314,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetDelayTime(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetDelayTime(value.Value));
       }
     }
   
@@ -2419,16 +2428,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxDelayTime");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="DelayTime" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -2461,9 +2470,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private OcaDelayValue _DelayValue;
+  
+    /// <summary>Minimum value of <see cref="DelayValue" /></summary>
     public OcaDelayValue MinDelayValue;
+  
+    /// <summary>Maximum value of <see cref="DelayValue" /></summary>
     public OcaDelayValue MaxDelayValue;
   
+    /// <summary>
+    /// Fetches <see cref="DelayValue" /> from the remote device.
+    /// </summary>
     public async Task FetchDelayValue() {
       try {
         var tmp = await GetDelayValue();
@@ -2490,10 +2506,7 @@ namespace DeusO.AES70.Controller {
         return _DelayValue;
       }
       set {
-        SetDelayValue(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetDelayValue(value));
       }
     }
   
@@ -2637,16 +2650,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxDelayValue");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="DelayValue" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -2677,9 +2690,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Frequency;
+  
+    /// <summary>Minimum value of <see cref="Frequency" /></summary>
     public System.Single? MinFrequency;
+  
+    /// <summary>Maximum value of <see cref="Frequency" /></summary>
     public System.Single? MaxFrequency;
   
+    /// <summary>
+    /// Fetches <see cref="Frequency" /> from the remote device.
+    /// </summary>
     public async Task FetchFrequency() {
       try {
         var tmp = await GetFrequency();
@@ -2708,10 +2728,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetFrequency(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetFrequency(value.Value));
       }
     }
   
@@ -2825,16 +2842,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxFrequency");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Frequency" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -2867,9 +2884,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Frequency;
+  
+    /// <summary>Minimum value of <see cref="Frequency" /></summary>
     public System.Single? MinFrequency;
+  
+    /// <summary>Maximum value of <see cref="Frequency" /></summary>
     public System.Single? MaxFrequency;
   
+    /// <summary>
+    /// Fetches <see cref="Frequency" /> from the remote device.
+    /// </summary>
     public async Task FetchFrequency() {
       try {
         var tmp = await GetFrequency();
@@ -2898,15 +2922,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetFrequency(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetFrequency(value.Value));
       }
     }
   
     private OcaFilterPassband _Passband;
   
+    /// <summary>
+    /// Fetches <see cref="Passband" /> from the remote device.
+    /// </summary>
     public async Task FetchPassband() {
       try {
         var tmp = await GetPassband();
@@ -2929,15 +2953,15 @@ namespace DeusO.AES70.Controller {
         return _Passband;
       }
       set {
-        SetPassband(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetPassband(value));
       }
     }
   
     private OcaClassicalFilterShape _Shape;
   
+    /// <summary>
+    /// Fetches <see cref="Shape" /> from the remote device.
+    /// </summary>
     public async Task FetchShape() {
       try {
         var tmp = await GetShape();
@@ -2960,17 +2984,21 @@ namespace DeusO.AES70.Controller {
         return _Shape;
       }
       set {
-        SetShape(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetShape(value));
       }
     }
   
     private System.UInt16? _Order;
+  
+    /// <summary>Minimum value of <see cref="Order" /></summary>
     public System.UInt16? MinOrder;
+  
+    /// <summary>Maximum value of <see cref="Order" /></summary>
     public System.UInt16? MaxOrder;
   
+    /// <summary>
+    /// Fetches <see cref="Order" /> from the remote device.
+    /// </summary>
     public async Task FetchOrder() {
       try {
         var tmp = await GetOrder();
@@ -2999,17 +3027,21 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetOrder(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetOrder(value.Value));
       }
     }
   
     private System.Single? _Parameter;
+  
+    /// <summary>Minimum value of <see cref="Parameter" /></summary>
     public System.Single? MinParameter;
+  
+    /// <summary>Maximum value of <see cref="Parameter" /></summary>
     public System.Single? MaxParameter;
   
+    /// <summary>
+    /// Fetches <see cref="Parameter" /> from the remote device.
+    /// </summary>
     public async Task FetchParameter() {
       try {
         var tmp = await GetParameter();
@@ -3039,10 +3071,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetParameter(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetParameter(value.Value));
       }
     }
   
@@ -3386,10 +3415,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxFrequency");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -3402,10 +3427,6 @@ namespace DeusO.AES70.Controller {
           _Passband = tmp;
           OnPropertyChanged("Passband");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -3417,10 +3438,6 @@ namespace DeusO.AES70.Controller {
         {
           _Shape = tmp;
           OnPropertyChanged("Shape");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -3446,10 +3463,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxOrder");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -3474,16 +3487,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxParameter");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Frequency" />, <see cref="Passband" />, <see cref="Shape" />, <see cref="Order" />, <see cref="Parameter" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -3518,9 +3531,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Frequency;
+  
+    /// <summary>Minimum value of <see cref="Frequency" /></summary>
     public System.Single? MinFrequency;
+  
+    /// <summary>Maximum value of <see cref="Frequency" /></summary>
     public System.Single? MaxFrequency;
   
+    /// <summary>
+    /// Fetches <see cref="Frequency" /> from the remote device.
+    /// </summary>
     public async Task FetchFrequency() {
       try {
         var tmp = await GetFrequency();
@@ -3549,15 +3569,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetFrequency(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetFrequency(value.Value));
       }
     }
   
     private OcaParametricEQShape _Shape;
   
+    /// <summary>
+    /// Fetches <see cref="Shape" /> from the remote device.
+    /// </summary>
     public async Task FetchShape() {
       try {
         var tmp = await GetShape();
@@ -3580,17 +3600,21 @@ namespace DeusO.AES70.Controller {
         return _Shape;
       }
       set {
-        SetShape(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetShape(value));
       }
     }
   
     private System.Single? _WidthParameter;
+  
+    /// <summary>Minimum value of <see cref="WidthParameter" /></summary>
     public System.Single? MinWidthParameter;
+  
+    /// <summary>Maximum value of <see cref="WidthParameter" /></summary>
     public System.Single? MaxWidthParameter;
   
+    /// <summary>
+    /// Fetches <see cref="WidthParameter" /> from the remote device.
+    /// </summary>
     public async Task FetchWidthParameter() {
       try {
         var tmp = await GetWidthParameter();
@@ -3620,17 +3644,21 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetWidthParameter(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetWidthParameter(value.Value));
       }
     }
   
     private System.Single? _InBandGain;
+  
+    /// <summary>Minimum value of <see cref="InBandGain" /></summary>
     public System.Single? MinInBandGain;
+  
+    /// <summary>Maximum value of <see cref="InBandGain" /></summary>
     public System.Single? MaxInBandGain;
   
+    /// <summary>
+    /// Fetches <see cref="InBandGain" /> from the remote device.
+    /// </summary>
     public async Task FetchInBandGain() {
       try {
         var tmp = await GetInbandGain();
@@ -3659,17 +3687,21 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetInbandgain(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetInbandgain(value.Value));
       }
     }
   
     private System.Single? _ShapeParameter;
+  
+    /// <summary>Minimum value of <see cref="ShapeParameter" /></summary>
     public System.Single? MinShapeParameter;
+  
+    /// <summary>Maximum value of <see cref="ShapeParameter" /></summary>
     public System.Single? MaxShapeParameter;
   
+    /// <summary>
+    /// Fetches <see cref="ShapeParameter" /> from the remote device.
+    /// </summary>
     public async Task FetchShapeParameter() {
       try {
         var tmp = await GetShapeParameter();
@@ -3700,10 +3732,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetShapeParameter(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetShapeParameter(value.Value));
       }
     }
   
@@ -4066,10 +4095,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxFrequency");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -4081,10 +4106,6 @@ namespace DeusO.AES70.Controller {
         {
           _Shape = tmp;
           OnPropertyChanged("Shape");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -4110,10 +4131,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxWidthParameter");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -4138,10 +4155,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxInBandGain");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -4166,16 +4179,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxShapeParameter");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Frequency" />, <see cref="Shape" />, <see cref="WidthParameter" />, <see cref="InBandGain" />, <see cref="ShapeParameter" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -4213,9 +4226,16 @@ namespace DeusO.AES70.Controller {
   
   
     private System.Single? _SampleRate;
+  
+    /// <summary>Minimum value of <see cref="SampleRate" /></summary>
     public System.Single? MinSampleRate;
+  
+    /// <summary>Maximum value of <see cref="SampleRate" /></summary>
     public System.Single? MaxSampleRate;
   
+    /// <summary>
+    /// Fetches <see cref="SampleRate" /> from the remote device.
+    /// </summary>
     public async Task FetchSampleRate() {
       try {
         var tmp = await GetSampleRate();
@@ -4245,15 +4265,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetSampleRate(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetSampleRate(value.Value));
       }
     }
   
     private System.Byte? _MaxOrder;
   
+    /// <summary>
+    /// Fetches <see cref="MaxOrder" /> from the remote device.
+    /// </summary>
     public async Task FetchMaxOrder() {
       try {
         var tmp = await GetMaxOrder();
@@ -4473,10 +4493,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxSampleRate");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -4489,16 +4505,16 @@ namespace DeusO.AES70.Controller {
           _MaxOrder = tmp;
           OnPropertyChanged("MaxOrder");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="SampleRate" />, <see cref="MaxOrder" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -4530,9 +4546,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.UInt32? _Length;
+  
+    /// <summary>Minimum value of <see cref="Length" /></summary>
     public System.UInt32? MinLength;
+  
+    /// <summary>Maximum value of <see cref="Length" /></summary>
     public System.UInt32? MaxLength;
   
+    /// <summary>
+    /// Fetches <see cref="Length" /> from the remote device.
+    /// </summary>
     public async Task FetchLength() {
       try {
         var tmp = await GetLength();
@@ -4563,6 +4586,9 @@ namespace DeusO.AES70.Controller {
   
     private System.Single[] _Coefficients;
   
+    /// <summary>
+    /// Fetches <see cref="Coefficients" /> from the remote device.
+    /// </summary>
     public async Task FetchCoefficients() {
       try {
         var tmp = await GetCoefficients();
@@ -4588,9 +4614,16 @@ namespace DeusO.AES70.Controller {
     }
   
     private System.Single? _SampleRate;
+  
+    /// <summary>Minimum value of <see cref="SampleRate" /></summary>
     public System.Single? MinSampleRate;
+  
+    /// <summary>Maximum value of <see cref="SampleRate" /></summary>
     public System.Single? MaxSampleRate;
   
+    /// <summary>
+    /// Fetches <see cref="SampleRate" /> from the remote device.
+    /// </summary>
     public async Task FetchSampleRate() {
       try {
         var tmp = await GetSampleRate();
@@ -4620,10 +4653,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetSampleRate(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetSampleRate(value.Value));
       }
     }
   
@@ -4825,10 +4855,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxLength");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -4840,10 +4866,6 @@ namespace DeusO.AES70.Controller {
         {
           _Coefficients = tmp;
           OnPropertyChanged("Coefficients");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -4869,16 +4891,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxSampleRate");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Length" />, <see cref="Coefficients" />, <see cref="SampleRate" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -4913,6 +4935,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaTransferFunction _TransferFunction;
   
+    /// <summary>
+    /// Fetches <see cref="TransferFunction" /> from the remote device.
+    /// </summary>
     public async Task FetchTransferFunction() {
       try {
         var tmp = await GetTransferFunction();
@@ -4935,17 +4960,21 @@ namespace DeusO.AES70.Controller {
         return _TransferFunction;
       }
       set {
-        SetTransferFunction(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetTransferFunction(value));
       }
     }
   
     private System.Single? _SampleRate;
+  
+    /// <summary>Minimum value of <see cref="SampleRate" /></summary>
     public System.Single? MinSampleRate;
+  
+    /// <summary>Maximum value of <see cref="SampleRate" /></summary>
     public System.Single? MaxSampleRate;
   
+    /// <summary>
+    /// Fetches <see cref="SampleRate" /> from the remote device.
+    /// </summary>
     public async Task FetchSampleRate() {
       try {
         var tmp = await GetSampleRate();
@@ -4975,15 +5004,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetSampleRate(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetSampleRate(value.Value));
       }
     }
   
     private System.UInt32? _TFMinLength;
   
+    /// <summary>
+    /// Fetches <see cref="TFMinLength" /> from the remote device.
+    /// </summary>
     public async Task FetchTFMinLength() {
       try {
         var tmp = await GetTFMinLength();
@@ -5009,6 +5038,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32? _TFMaxLength;
   
+    /// <summary>
+    /// Fetches <see cref="TFMaxLength" /> from the remote device.
+    /// </summary>
     public async Task FetchTFMaxLength() {
       try {
         var tmp = await GetTFMaxLength();
@@ -5216,10 +5248,6 @@ namespace DeusO.AES70.Controller {
           _TransferFunction = tmp;
           OnPropertyChanged("TransferFunction");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -5244,10 +5272,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxSampleRate");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -5259,10 +5283,6 @@ namespace DeusO.AES70.Controller {
         {
           _TFMinLength = tmp;
           OnPropertyChanged("TFMinLength");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -5276,16 +5296,16 @@ namespace DeusO.AES70.Controller {
           _TFMaxLength = tmp;
           OnPropertyChanged("TFMaxLength");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="TransferFunction" />, <see cref="SampleRate" />, <see cref="TFMinLength" />, <see cref="TFMaxLength" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -5325,6 +5345,9 @@ namespace DeusO.AES70.Controller {
   
     private System.Boolean? _Triggered;
   
+    /// <summary>
+    /// Fetches <see cref="Triggered" /> from the remote device.
+    /// </summary>
     public async Task FetchTriggered() {
       try {
         var tmp = await GetTriggered();
@@ -5353,6 +5376,9 @@ namespace DeusO.AES70.Controller {
   
     private System.Single? _DynamicGain;
   
+    /// <summary>
+    /// Fetches <see cref="DynamicGain" /> from the remote device.
+    /// </summary>
     public async Task FetchDynamicGain() {
       try {
         var tmp = await GetDynamicGain();
@@ -5378,6 +5404,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaDynamicsFunction _Function;
   
+    /// <summary>
+    /// Fetches <see cref="Function" /> from the remote device.
+    /// </summary>
     public async Task FetchFunction() {
       try {
         var tmp = await GetFunction();
@@ -5400,17 +5429,21 @@ namespace DeusO.AES70.Controller {
         return _Function;
       }
       set {
-        SetFunction(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetFunction(value));
       }
     }
   
     private System.Single? _Ratio;
+  
+    /// <summary>Minimum value of <see cref="Ratio" /></summary>
     public System.Single? MinRatio;
+  
+    /// <summary>Maximum value of <see cref="Ratio" /></summary>
     public System.Single? MaxRatio;
   
+    /// <summary>
+    /// Fetches <see cref="Ratio" /> from the remote device.
+    /// </summary>
     public async Task FetchRatio() {
       try {
         var tmp = await GetRatio();
@@ -5442,17 +5475,21 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetRatio(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetRatio(value.Value));
       }
     }
   
     private OcaDBr _Threshold;
+  
+    /// <summary>Minimum value of <see cref="Threshold" /></summary>
     public System.Single? MinThreshold;
+  
+    /// <summary>Maximum value of <see cref="Threshold" /></summary>
     public System.Single? MaxThreshold;
   
+    /// <summary>
+    /// Fetches <see cref="Threshold" /> from the remote device.
+    /// </summary>
     public async Task FetchThreshold() {
       try {
         var tmp = await GetThreshold();
@@ -5479,15 +5516,15 @@ namespace DeusO.AES70.Controller {
         return _Threshold;
       }
       set {
-        SetThreshold(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetThreshold(value));
       }
     }
   
     private OcaPresentationUnit _ThresholdPresentationUnits;
   
+    /// <summary>
+    /// Fetches <see cref="ThresholdPresentationUnits" /> from the remote device.
+    /// </summary>
     public async Task FetchThresholdPresentationUnits() {
       try {
         var tmp = await GetThresholdPresentationUnits();
@@ -5510,15 +5547,15 @@ namespace DeusO.AES70.Controller {
         return _ThresholdPresentationUnits;
       }
       set {
-        SetThresholdPresentationUnits(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetThresholdPresentationUnits(value));
       }
     }
   
     private OcaLevelDetectionLaw _DetectorLaw;
   
+    /// <summary>
+    /// Fetches <see cref="DetectorLaw" /> from the remote device.
+    /// </summary>
     public async Task FetchDetectorLaw() {
       try {
         var tmp = await GetDetectorLaw();
@@ -5538,17 +5575,21 @@ namespace DeusO.AES70.Controller {
         return _DetectorLaw;
       }
       set {
-        SetDetectorLaw(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetDetectorLaw(value));
       }
     }
   
     private System.Single? _AttackTime;
+  
+    /// <summary>Minimum value of <see cref="AttackTime" /></summary>
     public System.Single? MinAttackTime;
+  
+    /// <summary>Maximum value of <see cref="AttackTime" /></summary>
     public System.Single? MaxAttackTime;
   
+    /// <summary>
+    /// Fetches <see cref="AttackTime" /> from the remote device.
+    /// </summary>
     public async Task FetchAttackTime() {
       try {
         var tmp = await GetAttackTime();
@@ -5577,17 +5618,21 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetAttackTime(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetAttackTime(value.Value));
       }
     }
   
     private System.Single? _ReleaseTime;
+  
+    /// <summary>Minimum value of <see cref="ReleaseTime" /></summary>
     public System.Single? MinReleaseTime;
+  
+    /// <summary>Maximum value of <see cref="ReleaseTime" /></summary>
     public System.Single? MaxReleaseTime;
   
+    /// <summary>
+    /// Fetches <see cref="ReleaseTime" /> from the remote device.
+    /// </summary>
     public async Task FetchReleaseTime() {
       try {
         var tmp = await GetReleaseTime();
@@ -5616,17 +5661,21 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetReleaseTime(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetReleaseTime(value.Value));
       }
     }
   
     private System.Single? _HoldTime;
+  
+    /// <summary>Minimum value of <see cref="HoldTime" /></summary>
     public System.Single? MinHoldTime;
+  
+    /// <summary>Maximum value of <see cref="HoldTime" /></summary>
     public System.Single? MaxHoldTime;
   
+    /// <summary>
+    /// Fetches <see cref="HoldTime" /> from the remote device.
+    /// </summary>
     public async Task FetchHoldTime() {
       try {
         var tmp = await GetHoldTime();
@@ -5655,17 +5704,21 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetHoldTime(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetHoldTime(value.Value));
       }
     }
   
     private System.Single? _DynamicGainCeiling;
+  
+    /// <summary>Minimum value of <see cref="DynamicGainCeiling" /></summary>
     public System.Single? MinDynamicGainCeiling;
+  
+    /// <summary>Maximum value of <see cref="DynamicGainCeiling" /></summary>
     public System.Single? MaxDynamicGainCeiling;
   
+    /// <summary>
+    /// Fetches <see cref="DynamicGainCeiling" /> from the remote device.
+    /// </summary>
     public async Task FetchDynamicGainCeiling() {
       try {
         var tmp = await GetDynamicGainCeiling();
@@ -5694,17 +5747,21 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetDynamicGainCeiling(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetDynamicGainCeiling(value.Value));
       }
     }
   
     private System.Single? _DynamicGainFloor;
+  
+    /// <summary>Minimum value of <see cref="DynamicGainFloor" /></summary>
     public System.Single? MinDynamicGainFloor;
+  
+    /// <summary>Maximum value of <see cref="DynamicGainFloor" /></summary>
     public System.Single? MaxDynamicGainFloor;
   
+    /// <summary>
+    /// Fetches <see cref="DynamicGainFloor" /> from the remote device.
+    /// </summary>
     public async Task FetchDynamicGainFloor() {
       try {
         var tmp = await GetDynamicGainFloor();
@@ -5733,17 +5790,21 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetDynamicGainFloor(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetDynamicGainFloor(value.Value));
       }
     }
   
     private System.Single? _KneeParameter;
+  
+    /// <summary>Minimum value of <see cref="KneeParameter" /></summary>
     public System.Single? MinKneeParameter;
+  
+    /// <summary>Maximum value of <see cref="KneeParameter" /></summary>
     public System.Single? MaxKneeParameter;
   
+    /// <summary>
+    /// Fetches <see cref="KneeParameter" /> from the remote device.
+    /// </summary>
     public async Task FetchKneeParameter() {
       try {
         var tmp = await GetKneeParameter();
@@ -5772,17 +5833,21 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetKneeParameter(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetKneeParameter(value.Value));
       }
     }
   
     private System.Single? _Slope;
+  
+    /// <summary>Minimum value of <see cref="Slope" /></summary>
     public System.Single? MinSlope;
+  
+    /// <summary>Maximum value of <see cref="Slope" /></summary>
     public System.Single? MaxSlope;
   
+    /// <summary>
+    /// Fetches <see cref="Slope" /> from the remote device.
+    /// </summary>
     public async Task FetchSlope() {
       try {
         var tmp = await GetSlope();
@@ -5814,10 +5879,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetSlope(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetSlope(value.Value));
       }
     }
   
@@ -6643,10 +6705,6 @@ namespace DeusO.AES70.Controller {
           _Triggered = tmp;
           OnPropertyChanged("Triggered");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -6659,10 +6717,6 @@ namespace DeusO.AES70.Controller {
           _DynamicGain = tmp;
           OnPropertyChanged("DynamicGain");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -6674,10 +6728,6 @@ namespace DeusO.AES70.Controller {
         {
           _Function = tmp;
           OnPropertyChanged("Function");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -6703,10 +6753,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxRatio");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -6731,10 +6777,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxThreshold");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -6747,10 +6789,6 @@ namespace DeusO.AES70.Controller {
           _ThresholdPresentationUnits = tmp;
           OnPropertyChanged("ThresholdPresentationUnits");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -6762,10 +6800,6 @@ namespace DeusO.AES70.Controller {
         {
           _DetectorLaw = tmp;
           OnPropertyChanged("DetectorLaw");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -6791,10 +6825,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxAttackTime");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -6819,10 +6849,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxReleaseTime");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -6847,10 +6873,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxHoldTime");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -6875,10 +6897,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxDynamicGainCeiling");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -6903,10 +6921,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxDynamicGainFloor");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -6931,10 +6945,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxKneeParameter");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -6959,16 +6969,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxSlope");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Triggered" />, <see cref="DynamicGain" />, <see cref="Function" />, <see cref="Ratio" />, <see cref="Threshold" />, <see cref="ThresholdPresentationUnits" />, <see cref="DetectorLaw" />, <see cref="AttackTime" />, <see cref="ReleaseTime" />, <see cref="HoldTime" />, <see cref="DynamicGainCeiling" />, <see cref="DynamicGainFloor" />, <see cref="KneeParameter" />, <see cref="Slope" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -7013,6 +7023,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaLevelDetectionLaw _Law;
   
+    /// <summary>
+    /// Fetches <see cref="Law" /> from the remote device.
+    /// </summary>
     public async Task FetchLaw() {
       try {
         var tmp = await GetLaw();
@@ -7035,17 +7048,21 @@ namespace DeusO.AES70.Controller {
         return _Law;
       }
       set {
-        SetLaw(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetLaw(value));
       }
     }
   
     private System.Single? _AttackTime;
+  
+    /// <summary>Minimum value of <see cref="AttackTime" /></summary>
     public System.Single? MinAttackTime;
+  
+    /// <summary>Maximum value of <see cref="AttackTime" /></summary>
     public System.Single? MaxAttackTime;
   
+    /// <summary>
+    /// Fetches <see cref="AttackTime" /> from the remote device.
+    /// </summary>
     public async Task FetchAttackTime() {
       try {
         var tmp = await GetAttackTime();
@@ -7074,17 +7091,21 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetAttackTime(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetAttackTime(value.Value));
       }
     }
   
     private System.Single? _ReleaseTime;
+  
+    /// <summary>Minimum value of <see cref="ReleaseTime" /></summary>
     public System.Single? MinReleaseTime;
+  
+    /// <summary>Maximum value of <see cref="ReleaseTime" /></summary>
     public System.Single? MaxReleaseTime;
   
+    /// <summary>
+    /// Fetches <see cref="ReleaseTime" /> from the remote device.
+    /// </summary>
     public async Task FetchReleaseTime() {
       try {
         var tmp = await GetReleaseTime();
@@ -7113,17 +7134,21 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetReleaseTime(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetReleaseTime(value.Value));
       }
     }
   
     private System.Single? _HoldTime;
+  
+    /// <summary>Minimum value of <see cref="HoldTime" /></summary>
     public System.Single? MinHoldTime;
+  
+    /// <summary>Maximum value of <see cref="HoldTime" /></summary>
     public System.Single? MaxHoldTime;
   
+    /// <summary>
+    /// Fetches <see cref="HoldTime" /> from the remote device.
+    /// </summary>
     public async Task FetchHoldTime() {
       try {
         var tmp = await GetHoldTime();
@@ -7152,10 +7177,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetHoldTime(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetHoldTime(value.Value));
       }
     }
   
@@ -7439,10 +7461,6 @@ namespace DeusO.AES70.Controller {
           _Law = tmp;
           OnPropertyChanged("Law");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -7467,10 +7485,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxAttackTime");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -7495,10 +7509,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxReleaseTime");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -7523,16 +7533,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxHoldTime");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Law" />, <see cref="AttackTime" />, <see cref="ReleaseTime" />, <see cref="HoldTime" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -7605,9 +7615,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Byte? _nSegments;
+  
+    /// <summary>Minimum value of <see cref="nSegments" /></summary>
     public System.Byte? MinnSegments;
+  
+    /// <summary>Maximum value of <see cref="nSegments" /></summary>
     public System.Byte? MaxnSegments;
   
+    /// <summary>
+    /// Fetches <see cref="nSegments" /> from the remote device.
+    /// </summary>
     public async Task FetchnSegments() {
       try {
         var tmp = await GetNSegments();
@@ -7636,17 +7653,21 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetNSegments(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetNSegments(value.Value));
       }
     }
   
     private OcaDBr[] _Threshold;
+  
+    /// <summary>Minimum value of <see cref="Threshold" /></summary>
     public System.Single? MinThreshold;
+  
+    /// <summary>Maximum value of <see cref="Threshold" /></summary>
     public System.Single? MaxThreshold;
   
+    /// <summary>
+    /// Fetches <see cref="Threshold" /> from the remote device.
+    /// </summary>
     public async Task FetchThreshold() {
       try {
         var tmp = await GetThreshold();
@@ -7675,9 +7696,16 @@ namespace DeusO.AES70.Controller {
     }
   
     private System.Single[] _Slope;
+  
+    /// <summary>Minimum value of <see cref="Slope" /></summary>
     public System.Single[] MinSlope;
+  
+    /// <summary>Maximum value of <see cref="Slope" /></summary>
     public System.Single[] MaxSlope;
   
+    /// <summary>
+    /// Fetches <see cref="Slope" /> from the remote device.
+    /// </summary>
     public async Task FetchSlope() {
       try {
         var tmp = await GetSlope();
@@ -7706,9 +7734,16 @@ namespace DeusO.AES70.Controller {
     }
   
     private System.Single[] _KneeParameter;
+  
+    /// <summary>Minimum value of <see cref="KneeParameter" /></summary>
     public System.Single[] MinKneeParameter;
+  
+    /// <summary>Maximum value of <see cref="KneeParameter" /></summary>
     public System.Single[] MaxKneeParameter;
   
+    /// <summary>
+    /// Fetches <see cref="KneeParameter" /> from the remote device.
+    /// </summary>
     public async Task FetchKneeParameter() {
       try {
         var tmp = await GetKneeParameter();
@@ -7735,17 +7770,21 @@ namespace DeusO.AES70.Controller {
         return _KneeParameter;
       }
       set {
-        SetKneeParameter(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetKneeParameter(value));
       }
     }
   
     private System.Single? _DynamicGainFloor;
+  
+    /// <summary>Minimum value of <see cref="DynamicGainFloor" /></summary>
     public System.Single? MinDynamicGainFloor;
+  
+    /// <summary>Maximum value of <see cref="DynamicGainFloor" /></summary>
     public System.Single? MaxDynamicGainFloor;
   
+    /// <summary>
+    /// Fetches <see cref="DynamicGainFloor" /> from the remote device.
+    /// </summary>
     public async Task FetchDynamicGainFloor() {
       try {
         var tmp = await GetDynamicGainFloor();
@@ -7774,17 +7813,21 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetDynamicGainFloor(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetDynamicGainFloor(value.Value));
       }
     }
   
     private System.Single? _DynamicGainCeiling;
+  
+    /// <summary>Minimum value of <see cref="DynamicGainCeiling" /></summary>
     public System.Single? MinDynamicGainCeiling;
+  
+    /// <summary>Maximum value of <see cref="DynamicGainCeiling" /></summary>
     public System.Single? MaxDynamicGainCeiling;
   
+    /// <summary>
+    /// Fetches <see cref="DynamicGainCeiling" /> from the remote device.
+    /// </summary>
     public async Task FetchDynamicGainCeiling() {
       try {
         var tmp = await GetDynamicGainCeiling();
@@ -7813,10 +7856,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetDynamicGainCeiling(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetDynamicGainCeiling(value.Value));
       }
     }
   
@@ -8267,10 +8307,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxnSegments");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -8295,10 +8331,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxThreshold");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -8323,10 +8355,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxSlope");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -8351,10 +8379,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxKneeParameter");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -8379,10 +8403,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxDynamicGainFloor");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -8407,16 +8427,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxDynamicGainCeiling");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="nSegments" />, <see cref="Threshold" />, <see cref="Slope" />, <see cref="KneeParameter" />, <see cref="DynamicGainFloor" />, <see cref="DynamicGainCeiling" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -8452,9 +8472,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Frequency1;
+  
+    /// <summary>Minimum value of <see cref="Frequency1" /></summary>
     public System.Single? MinFrequency1;
+  
+    /// <summary>Maximum value of <see cref="Frequency1" /></summary>
     public System.Single? MaxFrequency1;
   
+    /// <summary>
+    /// Fetches <see cref="Frequency1" /> from the remote device.
+    /// </summary>
     public async Task FetchFrequency1() {
       try {
         var tmp = await GetFrequency1();
@@ -8483,17 +8510,21 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetFrequency1(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetFrequency1(value.Value));
       }
     }
   
     private System.Single? _Frequency2;
+  
+    /// <summary>Minimum value of <see cref="Frequency2" /></summary>
     public System.Single? MinFrequency2;
+  
+    /// <summary>Maximum value of <see cref="Frequency2" /></summary>
     public System.Single? MaxFrequency2;
   
+    /// <summary>
+    /// Fetches <see cref="Frequency2" /> from the remote device.
+    /// </summary>
     public async Task FetchFrequency2() {
       try {
         var tmp = await GetFrequency2();
@@ -8522,17 +8553,21 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetFrequency2(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetFrequency2(value.Value));
       }
     }
   
     private System.Single? _Level;
+  
+    /// <summary>Minimum value of <see cref="Level" /></summary>
     public System.Single? MinLevel;
+  
+    /// <summary>Maximum value of <see cref="Level" /></summary>
     public System.Single? MaxLevel;
   
+    /// <summary>
+    /// Fetches <see cref="Level" /> from the remote device.
+    /// </summary>
     public async Task FetchLevel() {
       try {
         var tmp = await GetLevel();
@@ -8561,15 +8596,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetLevel(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetLevel(value.Value));
       }
     }
   
     private OcaWaveformType _Waveform;
   
+    /// <summary>
+    /// Fetches <see cref="Waveform" /> from the remote device.
+    /// </summary>
     public async Task FetchWaveform() {
       try {
         var tmp = await GetWaveform();
@@ -8593,15 +8628,15 @@ namespace DeusO.AES70.Controller {
         return _Waveform;
       }
       set {
-        SetWaveform(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetWaveform(value));
       }
     }
   
     private OcaSweepType _SweepType;
   
+    /// <summary>
+    /// Fetches <see cref="SweepType" /> from the remote device.
+    /// </summary>
     public async Task FetchSweepType() {
       try {
         var tmp = await GetSweepType();
@@ -8625,17 +8660,21 @@ namespace DeusO.AES70.Controller {
         return _SweepType;
       }
       set {
-        SetSweepType(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetSweepType(value));
       }
     }
   
     private System.Single? _SweepTime;
+  
+    /// <summary>Minimum value of <see cref="SweepTime" /></summary>
     public System.Single? MinSweepTime;
+  
+    /// <summary>Maximum value of <see cref="SweepTime" /></summary>
     public System.Single? MaxSweepTime;
   
+    /// <summary>
+    /// Fetches <see cref="SweepTime" /> from the remote device.
+    /// </summary>
     public async Task FetchSweepTime() {
       try {
         var tmp = await GetSweepTime();
@@ -8664,15 +8703,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetSweepTime(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetSweepTime(value.Value));
       }
     }
   
     private System.Boolean? _SweepRepeat;
   
+    /// <summary>
+    /// Fetches <see cref="SweepRepeat" /> from the remote device.
+    /// </summary>
     public async Task FetchSweepRepeat() {
       try {
         var tmp = await GetSweepRepeat();
@@ -8697,15 +8736,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetSweepRepeat(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetSweepRepeat(value.Value));
       }
     }
   
     private System.Boolean? _Generating;
   
+    /// <summary>
+    /// Fetches <see cref="Generating" /> from the remote device.
+    /// </summary>
     public async Task FetchGenerating() {
       try {
         var tmp = await GetGenerating();
@@ -9238,10 +9277,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxFrequency1");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -9266,10 +9301,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxFrequency2");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -9294,10 +9325,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxLevel");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -9310,10 +9337,6 @@ namespace DeusO.AES70.Controller {
           _Waveform = tmp;
           OnPropertyChanged("Waveform");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -9325,10 +9348,6 @@ namespace DeusO.AES70.Controller {
         {
           _SweepType = tmp;
           OnPropertyChanged("SweepType");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -9354,10 +9373,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxSweepTime");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -9369,10 +9384,6 @@ namespace DeusO.AES70.Controller {
         {
           _SweepRepeat = tmp;
           OnPropertyChanged("SweepRepeat");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -9386,16 +9397,16 @@ namespace DeusO.AES70.Controller {
           _Generating = tmp;
           OnPropertyChanged("Generating");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Frequency1" />, <see cref="Frequency2" />, <see cref="Level" />, <see cref="Waveform" />, <see cref="SweepType" />, <see cref="SweepTime" />, <see cref="SweepRepeat" />, <see cref="Generating" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -9493,9 +9504,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Temperature;
+  
+    /// <summary>Minimum value of <see cref="Temperature" /></summary>
     public System.Single? MinTemperature;
+  
+    /// <summary>Maximum value of <see cref="Temperature" /></summary>
     public System.Single? MaxTemperature;
   
+    /// <summary>
+    /// Fetches <see cref="Temperature" /> from the remote device.
+    /// </summary>
     public async Task FetchTemperature() {
       try {
         var tmp = await GetTemperature();
@@ -9524,10 +9542,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetTemperature(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetTemperature(value.Value));
       }
     }
   
@@ -9641,16 +9656,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxTemperature");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Temperature" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -9686,6 +9701,9 @@ namespace DeusO.AES70.Controller {
   
     private System.Boolean? _active;
   
+    /// <summary>
+    /// Fetches <see cref="active" /> from the remote device.
+    /// </summary>
     public async Task Fetchactive() {
       try {
         var tmp = await GetActive();
@@ -9710,10 +9728,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetActive(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetActive(value.Value));
       }
     }
   
@@ -9796,16 +9811,16 @@ namespace DeusO.AES70.Controller {
           _active = tmp;
           OnPropertyChanged("active");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="active" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -9886,6 +9901,9 @@ namespace DeusO.AES70.Controller {
   
     private System.Boolean? _Setting;
   
+    /// <summary>
+    /// Fetches <see cref="Setting" /> from the remote device.
+    /// </summary>
     public async Task FetchSetting() {
       try {
         var tmp = await GetSetting();
@@ -9910,10 +9928,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetSetting(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetSetting(value.Value));
       }
     }
   
@@ -9996,16 +10011,16 @@ namespace DeusO.AES70.Controller {
           _Setting = tmp;
           OnPropertyChanged("Setting");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Setting" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -10036,9 +10051,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.SByte? _Setting;
+  
+    /// <summary>Minimum value of <see cref="Setting" /></summary>
     public System.SByte? MinSetting;
+  
+    /// <summary>Maximum value of <see cref="Setting" /></summary>
     public System.SByte? MaxSetting;
   
+    /// <summary>
+    /// Fetches <see cref="Setting" /> from the remote device.
+    /// </summary>
     public async Task FetchSetting() {
       try {
         var tmp = await GetSetting();
@@ -10067,10 +10089,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetSetting(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetSetting(value.Value));
       }
     }
   
@@ -10184,16 +10203,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxSetting");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Setting" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -10224,9 +10243,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Int16? _Setting;
+  
+    /// <summary>Minimum value of <see cref="Setting" /></summary>
     public System.Int16? MinSetting;
+  
+    /// <summary>Maximum value of <see cref="Setting" /></summary>
     public System.Int16? MaxSetting;
   
+    /// <summary>
+    /// Fetches <see cref="Setting" /> from the remote device.
+    /// </summary>
     public async Task FetchSetting() {
       try {
         var tmp = await GetSetting();
@@ -10255,10 +10281,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetSetting(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetSetting(value.Value));
       }
     }
   
@@ -10372,16 +10395,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxSetting");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Setting" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -10412,9 +10435,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Int32? _Setting;
+  
+    /// <summary>Minimum value of <see cref="Setting" /></summary>
     public System.Int32? MinSetting;
+  
+    /// <summary>Maximum value of <see cref="Setting" /></summary>
     public System.Int32? MaxSetting;
   
+    /// <summary>
+    /// Fetches <see cref="Setting" /> from the remote device.
+    /// </summary>
     public async Task FetchSetting() {
       try {
         var tmp = await GetSetting();
@@ -10443,10 +10473,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetSetting(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetSetting(value.Value));
       }
     }
   
@@ -10560,16 +10587,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxSetting");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Setting" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -10600,9 +10627,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Int64? _Setting;
+  
+    /// <summary>Minimum value of <see cref="Setting" /></summary>
     public System.Int64? MinSetting;
+  
+    /// <summary>Maximum value of <see cref="Setting" /></summary>
     public System.Int64? MaxSetting;
   
+    /// <summary>
+    /// Fetches <see cref="Setting" /> from the remote device.
+    /// </summary>
     public async Task FetchSetting() {
       try {
         var tmp = await GetSetting();
@@ -10631,10 +10665,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetSetting(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetSetting(value.Value));
       }
     }
   
@@ -10748,16 +10779,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxSetting");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Setting" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -10788,9 +10819,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Byte? _Setting;
+  
+    /// <summary>Minimum value of <see cref="Setting" /></summary>
     public System.Byte? MinSetting;
+  
+    /// <summary>Maximum value of <see cref="Setting" /></summary>
     public System.Byte? MaxSetting;
   
+    /// <summary>
+    /// Fetches <see cref="Setting" /> from the remote device.
+    /// </summary>
     public async Task FetchSetting() {
       try {
         var tmp = await GetSetting();
@@ -10819,10 +10857,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetSetting(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetSetting(value.Value));
       }
     }
   
@@ -10936,16 +10971,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxSetting");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Setting" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -10976,9 +11011,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.UInt16? _Setting;
+  
+    /// <summary>Minimum value of <see cref="Setting" /></summary>
     public System.UInt16? MinSetting;
+  
+    /// <summary>Maximum value of <see cref="Setting" /></summary>
     public System.UInt16? MaxSetting;
   
+    /// <summary>
+    /// Fetches <see cref="Setting" /> from the remote device.
+    /// </summary>
     public async Task FetchSetting() {
       try {
         var tmp = await GetSetting();
@@ -11007,10 +11049,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetSetting(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetSetting(value.Value));
       }
     }
   
@@ -11124,16 +11163,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxSetting");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Setting" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -11163,9 +11202,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.UInt32? _Setting;
+  
+    /// <summary>Minimum value of <see cref="Setting" /></summary>
     public System.UInt32? MinSetting;
+  
+    /// <summary>Maximum value of <see cref="Setting" /></summary>
     public System.UInt32? MaxSetting;
   
+    /// <summary>
+    /// Fetches <see cref="Setting" /> from the remote device.
+    /// </summary>
     public async Task FetchSetting() {
       try {
         var tmp = await GetSetting();
@@ -11194,10 +11240,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetSetting(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetSetting(value.Value));
       }
     }
   
@@ -11311,16 +11354,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxSetting");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Setting" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -11351,9 +11394,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.UInt64? _Setting;
+  
+    /// <summary>Minimum value of <see cref="Setting" /></summary>
     public System.UInt64? MinSetting;
+  
+    /// <summary>Maximum value of <see cref="Setting" /></summary>
     public System.UInt64? MaxSetting;
   
+    /// <summary>
+    /// Fetches <see cref="Setting" /> from the remote device.
+    /// </summary>
     public async Task FetchSetting() {
       try {
         var tmp = await GetSetting();
@@ -11382,10 +11432,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetSetting(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetSetting(value.Value));
       }
     }
   
@@ -11499,16 +11546,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxSetting");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Setting" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -11539,9 +11586,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Setting;
+  
+    /// <summary>Minimum value of <see cref="Setting" /></summary>
     public System.Single? MinSetting;
+  
+    /// <summary>Maximum value of <see cref="Setting" /></summary>
     public System.Single? MaxSetting;
   
+    /// <summary>
+    /// Fetches <see cref="Setting" /> from the remote device.
+    /// </summary>
     public async Task FetchSetting() {
       try {
         var tmp = await GetSetting();
@@ -11570,10 +11624,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetSetting(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetSetting(value.Value));
       }
     }
   
@@ -11687,16 +11738,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxSetting");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Setting" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -11727,9 +11778,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Double? _Setting;
+  
+    /// <summary>Minimum value of <see cref="Setting" /></summary>
     public System.Double? MinSetting;
+  
+    /// <summary>Maximum value of <see cref="Setting" /></summary>
     public System.Double? MaxSetting;
   
+    /// <summary>
+    /// Fetches <see cref="Setting" /> from the remote device.
+    /// </summary>
     public async Task FetchSetting() {
       try {
         var tmp = await GetSetting();
@@ -11758,10 +11816,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetSetting(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetSetting(value.Value));
       }
     }
   
@@ -11875,16 +11930,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxSetting");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Setting" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -11917,6 +11972,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt16? _MaxLen;
   
+    /// <summary>
+    /// Fetches <see cref="MaxLen" /> from the remote device.
+    /// </summary>
     public async Task FetchMaxLen() {
       try {
         var tmp = await GetMaxLen();
@@ -12039,16 +12097,16 @@ namespace DeusO.AES70.Controller {
           _MaxLen = tmp;
           OnPropertyChanged("MaxLen");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="MaxLen" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -12080,6 +12138,9 @@ namespace DeusO.AES70.Controller {
   
     private BitArray _Bitstring;
   
+    /// <summary>
+    /// Fetches <see cref="Bitstring" /> from the remote device.
+    /// </summary>
     public async Task FetchBitstring() {
       try {
         var tmp = await GetBitstring();
@@ -12260,16 +12321,16 @@ namespace DeusO.AES70.Controller {
           _Bitstring = tmp;
           OnPropertyChanged("Bitstring");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Bitstring" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -12302,6 +12363,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaSensorReadingState _ReadingState;
   
+    /// <summary>
+    /// Fetches <see cref="ReadingState" /> from the remote device.
+    /// </summary>
     public async Task FetchReadingState() {
       try {
         var tmp = await GetReadingState();
@@ -12378,16 +12442,16 @@ namespace DeusO.AES70.Controller {
           _ReadingState = tmp;
           OnPropertyChanged("ReadingState");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="ReadingState" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -12418,9 +12482,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Reading;
+  
+    /// <summary>Minimum value of <see cref="Reading" /></summary>
     public System.Single? MinReading;
+  
+    /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.Single? MaxReading;
   
+    /// <summary>
+    /// Fetches <see cref="Reading" /> from the remote device.
+    /// </summary>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
@@ -12531,16 +12602,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxReading");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Reading" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -12574,6 +12645,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaLevelMeterLaw _Law;
   
+    /// <summary>
+    /// Fetches <see cref="Law" /> from the remote device.
+    /// </summary>
     public async Task FetchLaw() {
       try {
         var tmp = await GetLaw();
@@ -12598,10 +12672,7 @@ namespace DeusO.AES70.Controller {
         return _Law;
       }
       set {
-        SetLaw(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetLaw(value));
       }
     }
   
@@ -12685,16 +12756,16 @@ namespace DeusO.AES70.Controller {
           _Law = tmp;
           OnPropertyChanged("Law");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Law" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -12725,9 +12796,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Reading;
+  
+    /// <summary>Minimum value of <see cref="Reading" /></summary>
     public System.Single? MinReading;
+  
+    /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.Single? MaxReading;
   
+    /// <summary>
+    /// Fetches <see cref="Reading" /> from the remote device.
+    /// </summary>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
@@ -12838,16 +12916,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxReading");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Reading" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -12878,9 +12956,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Reading;
+  
+    /// <summary>Minimum value of <see cref="Reading" /></summary>
     public System.Single? MinReading;
+  
+    /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.Single? MaxReading;
   
+    /// <summary>
+    /// Fetches <see cref="Reading" /> from the remote device.
+    /// </summary>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
@@ -12991,16 +13076,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxReading");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Reading" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -13031,9 +13116,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Reading;
+  
+    /// <summary>Minimum value of <see cref="Reading" /></summary>
     public System.Single? MinReading;
+  
+    /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.Single? MaxReading;
   
+    /// <summary>
+    /// Fetches <see cref="Reading" /> from the remote device.
+    /// </summary>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
@@ -13144,16 +13236,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxReading");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Reading" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -13212,7 +13304,8 @@ namespace DeusO.AES70.Controller {
         lock (IdentifyLock) {
           if (_Identify == null) {
             // subscribe
-            device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(4, 1)), this._IdentifyHandler);
+            HandleAsyncError(
+              device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(4, 1)), this._IdentifyHandler));
           }
           _Identify += value;
         }
@@ -13221,7 +13314,8 @@ namespace DeusO.AES70.Controller {
         lock (IdentifyLock) {
           _Identify -= value;
           if (_Identify == null) {
-            device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(4, 1)), this._IdentifyHandler);
+            HandleAsyncError(
+              device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(4, 1)), this._IdentifyHandler));
           }
         }
       }
@@ -13249,9 +13343,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 1;
   
     private System.Single? _Reading;
+  
+    /// <summary>Minimum value of <see cref="Reading" /></summary>
     public System.Single? MinReading;
+  
+    /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.Single? MaxReading;
   
+    /// <summary>
+    /// Fetches <see cref="Reading" /> from the remote device.
+    /// </summary>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
@@ -13362,16 +13463,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxReading");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Reading" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -13402,9 +13503,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 1;
   
     private System.Single? _Reading;
+  
+    /// <summary>Minimum value of <see cref="Reading" /></summary>
     public System.Single? MinReading;
+  
+    /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.Single? MaxReading;
   
+    /// <summary>
+    /// Fetches <see cref="Reading" /> from the remote device.
+    /// </summary>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
@@ -13515,16 +13623,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxReading");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Reading" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -13555,9 +13663,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 1;
   
     private OcaImpedance _Reading;
+  
+    /// <summary>Minimum value of <see cref="Reading" /></summary>
     public OcaImpedance MinReading;
+  
+    /// <summary>Maximum value of <see cref="Reading" /></summary>
     public OcaImpedance MaxReading;
   
+    /// <summary>
+    /// Fetches <see cref="Reading" /> from the remote device.
+    /// </summary>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
@@ -13668,16 +13783,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxReading");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Reading" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -13735,6 +13850,9 @@ namespace DeusO.AES70.Controller {
   
     private System.Boolean? _Reading;
   
+    /// <summary>
+    /// Fetches <see cref="Reading" /> from the remote device.
+    /// </summary>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
@@ -13810,16 +13928,16 @@ namespace DeusO.AES70.Controller {
           _Reading = tmp;
           OnPropertyChanged("Reading");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Reading" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -13850,9 +13968,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.SByte? _Reading;
+  
+    /// <summary>Minimum value of <see cref="Reading" /></summary>
     public System.SByte? MinReading;
+  
+    /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.SByte? MaxReading;
   
+    /// <summary>
+    /// Fetches <see cref="Reading" /> from the remote device.
+    /// </summary>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
@@ -13963,16 +14088,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxReading");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Reading" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -14003,9 +14128,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Int16? _Reading;
+  
+    /// <summary>Minimum value of <see cref="Reading" /></summary>
     public System.Int16? MinReading;
+  
+    /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.Int16? MaxReading;
   
+    /// <summary>
+    /// Fetches <see cref="Reading" /> from the remote device.
+    /// </summary>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
@@ -14116,16 +14248,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxReading");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Reading" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -14156,9 +14288,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Int32? _Reading;
+  
+    /// <summary>Minimum value of <see cref="Reading" /></summary>
     public System.Int32? MinReading;
+  
+    /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.Int32? MaxReading;
   
+    /// <summary>
+    /// Fetches <see cref="Reading" /> from the remote device.
+    /// </summary>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
@@ -14269,16 +14408,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxReading");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Reading" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -14309,9 +14448,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Int64? _Reading;
+  
+    /// <summary>Minimum value of <see cref="Reading" /></summary>
     public System.Int64? MinReading;
+  
+    /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.Int64? MaxReading;
   
+    /// <summary>
+    /// Fetches <see cref="Reading" /> from the remote device.
+    /// </summary>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
@@ -14422,16 +14568,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxReading");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Reading" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -14462,9 +14608,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Byte? _Reading;
+  
+    /// <summary>Minimum value of <see cref="Reading" /></summary>
     public System.Byte? MinReading;
+  
+    /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.Byte? MaxReading;
   
+    /// <summary>
+    /// Fetches <see cref="Reading" /> from the remote device.
+    /// </summary>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
@@ -14575,16 +14728,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxReading");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Reading" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -14615,9 +14768,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.UInt16? _Reading;
+  
+    /// <summary>Minimum value of <see cref="Reading" /></summary>
     public System.UInt16? MinReading;
+  
+    /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.UInt16? MaxReading;
   
+    /// <summary>
+    /// Fetches <see cref="Reading" /> from the remote device.
+    /// </summary>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
@@ -14728,16 +14888,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxReading");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Reading" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -14768,9 +14928,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.UInt32? _Reading;
+  
+    /// <summary>Minimum value of <see cref="Reading" /></summary>
     public System.UInt32? MinReading;
+  
+    /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.UInt32? MaxReading;
   
+    /// <summary>
+    /// Fetches <see cref="Reading" /> from the remote device.
+    /// </summary>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
@@ -14881,16 +15048,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxReading");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Reading" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -14921,9 +15088,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.UInt64? _Reading;
+  
+    /// <summary>Minimum value of <see cref="Reading" /></summary>
     public System.UInt64? MinReading;
+  
+    /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.UInt64? MaxReading;
   
+    /// <summary>
+    /// Fetches <see cref="Reading" /> from the remote device.
+    /// </summary>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
@@ -15034,16 +15208,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxReading");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Reading" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -15074,9 +15248,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Reading;
+  
+    /// <summary>Minimum value of <see cref="Reading" /></summary>
     public System.Single? MinReading;
+  
+    /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.Single? MaxReading;
   
+    /// <summary>
+    /// Fetches <see cref="Reading" /> from the remote device.
+    /// </summary>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
@@ -15187,16 +15368,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxReading");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Reading" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -15227,9 +15408,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Double? _Reading;
+  
+    /// <summary>Minimum value of <see cref="Reading" /></summary>
     public System.Double? MinReading;
+  
+    /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.Double? MaxReading;
   
+    /// <summary>
+    /// Fetches <see cref="Reading" /> from the remote device.
+    /// </summary>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
@@ -15340,16 +15528,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxReading");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Reading" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -15381,6 +15569,9 @@ namespace DeusO.AES70.Controller {
   
     private System.String _String;
   
+    /// <summary>
+    /// Fetches <see cref="String" /> from the remote device.
+    /// </summary>
     public async Task FetchString() {
       try {
         var tmp = await GetString();
@@ -15406,6 +15597,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt16? _MaxLen;
   
+    /// <summary>
+    /// Fetches <see cref="MaxLen" /> from the remote device.
+    /// </summary>
     public async Task FetchMaxLen() {
       try {
         var tmp = await GetMaxLen();
@@ -15431,10 +15625,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetMaxLen(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetMaxLen(value.Value));
       }
     }
   
@@ -15538,10 +15729,6 @@ namespace DeusO.AES70.Controller {
           _String = tmp;
           OnPropertyChanged("String");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -15554,16 +15741,16 @@ namespace DeusO.AES70.Controller {
           _MaxLen = tmp;
           OnPropertyChanged("MaxLen");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="String" />, <see cref="MaxLen" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -15596,6 +15783,9 @@ namespace DeusO.AES70.Controller {
   
     private BitArray _BitString;
   
+    /// <summary>
+    /// Fetches <see cref="BitString" /> from the remote device.
+    /// </summary>
     public async Task FetchBitString() {
       try {
         var tmp = await GetBitString();
@@ -15720,16 +15910,16 @@ namespace DeusO.AES70.Controller {
           _BitString = tmp;
           OnPropertyChanged("BitString");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="BitString" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -15769,6 +15959,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32? _Type;
   
+    /// <summary>
+    /// Fetches <see cref="Type" /> from the remote device.
+    /// </summary>
     public async Task FetchType() {
       try {
         var tmp = await GetBlockType();
@@ -15798,6 +15991,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaObjectIdentification[] _Members;
   
+    /// <summary>
+    /// Fetches <see cref="Members" /> from the remote device.
+    /// </summary>
     public async Task FetchMembers() {
       try {
         var tmp = await GetMembers();
@@ -15823,6 +16019,9 @@ namespace DeusO.AES70.Controller {
   
     private Dictionary<System.UInt16, OcaSignalPath> _SignalPaths;
   
+    /// <summary>
+    /// Fetches <see cref="SignalPaths" /> from the remote device.
+    /// </summary>
     public async Task FetchSignalPaths() {
       try {
         var tmp = await GetSignalPaths();
@@ -15848,6 +16047,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt16? _MostRecentParamSetIdentifier;
   
+    /// <summary>
+    /// Fetches <see cref="MostRecentParamSetIdentifier" /> from the remote device.
+    /// </summary>
     public async Task FetchMostRecentParamSetIdentifier() {
       try {
         var tmp = await GetMostRecentParamSetIdentifier();
@@ -15874,6 +16076,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaGlobalBlockTypeIdentifier _GlobalType;
   
+    /// <summary>
+    /// Fetches <see cref="GlobalType" /> from the remote device.
+    /// </summary>
     public async Task FetchGlobalType() {
       try {
         var tmp = await GetGlobalType();
@@ -15900,6 +16105,9 @@ namespace DeusO.AES70.Controller {
   
     private Dictionary<System.UInt32, System.UInt32> _ONoMap;
   
+    /// <summary>
+    /// Fetches <see cref="ONoMap" /> from the remote device.
+    /// </summary>
     public async Task FetchONoMap() {
       try {
         var tmp = await GetONoMap();
@@ -16457,10 +16665,6 @@ namespace DeusO.AES70.Controller {
           _Type = tmp;
           OnPropertyChanged("Type");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -16472,10 +16676,6 @@ namespace DeusO.AES70.Controller {
         {
           _Members = tmp;
           OnPropertyChanged("Members");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -16489,10 +16689,6 @@ namespace DeusO.AES70.Controller {
           _SignalPaths = tmp;
           OnPropertyChanged("SignalPaths");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -16504,10 +16700,6 @@ namespace DeusO.AES70.Controller {
         {
           _MostRecentParamSetIdentifier = tmp;
           OnPropertyChanged("MostRecentParamSetIdentifier");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -16521,10 +16713,6 @@ namespace DeusO.AES70.Controller {
           _GlobalType = tmp;
           OnPropertyChanged("GlobalType");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -16537,16 +16725,16 @@ namespace DeusO.AES70.Controller {
           _ONoMap = tmp;
           OnPropertyChanged("ONoMap");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Type" />, <see cref="Members" />, <see cref="SignalPaths" />, <see cref="MostRecentParamSetIdentifier" />, <see cref="GlobalType" />, <see cref="ONoMap" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -16602,6 +16790,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaProtoPort[] _ProtoPorts;
   
+    /// <summary>
+    /// Fetches <see cref="ProtoPorts" /> from the remote device.
+    /// </summary>
     public async Task FetchProtoPorts() {
       try {
         var tmp = await GetProtoPorts();
@@ -16628,6 +16819,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaProtoObjectIdentification[] _ProtoMembers;
   
+    /// <summary>
+    /// Fetches <see cref="ProtoMembers" /> from the remote device.
+    /// </summary>
     public async Task FetchProtoMembers() {
       try {
         var tmp = await GetProtoMembers();
@@ -16653,6 +16847,9 @@ namespace DeusO.AES70.Controller {
   
     private Dictionary<System.UInt16, OcaProtoSignalPath> _ProtoSignalPaths;
   
+    /// <summary>
+    /// Fetches <see cref="ProtoSignalPaths" /> from the remote device.
+    /// </summary>
     public async Task FetchProtoSignalPaths() {
       try {
         var tmp = await GetProtoSignalPaths();
@@ -16678,6 +16875,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaGlobalBlockTypeIdentifier _GlobalType;
   
+    /// <summary>
+    /// Fetches <see cref="GlobalType" /> from the remote device.
+    /// </summary>
     public async Task FetchGlobalType() {
       try {
         var tmp = await GetGlobalType();
@@ -16701,10 +16901,7 @@ namespace DeusO.AES70.Controller {
         return _GlobalType;
       }
       set {
-        SetGlobalType(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetGlobalType(value));
       }
     }
   
@@ -17022,10 +17219,6 @@ namespace DeusO.AES70.Controller {
           _ProtoPorts = tmp;
           OnPropertyChanged("ProtoPorts");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -17037,10 +17230,6 @@ namespace DeusO.AES70.Controller {
         {
           _ProtoMembers = tmp;
           OnPropertyChanged("ProtoMembers");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -17054,10 +17243,6 @@ namespace DeusO.AES70.Controller {
           _ProtoSignalPaths = tmp;
           OnPropertyChanged("ProtoSignalPaths");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -17070,16 +17255,16 @@ namespace DeusO.AES70.Controller {
           _GlobalType = tmp;
           OnPropertyChanged("GlobalType");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="ProtoPorts" />, <see cref="ProtoMembers" />, <see cref="ProtoSignalPaths" />, <see cref="GlobalType" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -17159,6 +17344,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[,] _Members;
   
+    /// <summary>
+    /// Fetches <see cref="Members" /> from the remote device.
+    /// </summary>
     public async Task FetchMembers() {
       try {
         var tmp = await GetMembers();
@@ -17181,15 +17369,15 @@ namespace DeusO.AES70.Controller {
         return _Members;
       }
       set {
-        SetMembers(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetMembers(value));
       }
     }
   
     private System.UInt32? _Proxy;
   
+    /// <summary>
+    /// Fetches <see cref="Proxy" /> from the remote device.
+    /// </summary>
     public async Task FetchProxy() {
       try {
         var tmp = await GetProxy();
@@ -17214,15 +17402,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetProxy(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetProxy(value.Value));
       }
     }
   
     private System.Byte? _PortsPerRow;
   
+    /// <summary>
+    /// Fetches <see cref="PortsPerRow" /> from the remote device.
+    /// </summary>
     public async Task FetchPortsPerRow() {
       try {
         var tmp = await GetPortsPerRow();
@@ -17248,15 +17436,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetPortsPerRow(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetPortsPerRow(value.Value));
       }
     }
   
     private System.Byte? _PortsPerColumn;
   
+    /// <summary>
+    /// Fetches <see cref="PortsPerColumn" /> from the remote device.
+    /// </summary>
     public async Task FetchPortsPerColumn() {
       try {
         var tmp = await GetPortsPerColumn();
@@ -17282,10 +17470,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetPortsPerColumn(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetPortsPerColumn(value.Value));
       }
     }
   
@@ -17770,10 +17955,6 @@ namespace DeusO.AES70.Controller {
           _Members = tmp;
           OnPropertyChanged("Members");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -17785,10 +17966,6 @@ namespace DeusO.AES70.Controller {
         {
           _Proxy = tmp;
           OnPropertyChanged("Proxy");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -17802,10 +17979,6 @@ namespace DeusO.AES70.Controller {
           _PortsPerRow = tmp;
           OnPropertyChanged("PortsPerRow");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -17818,16 +17991,16 @@ namespace DeusO.AES70.Controller {
           _PortsPerColumn = tmp;
           OnPropertyChanged("PortsPerColumn");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Members" />, <see cref="Proxy" />, <see cref="PortsPerRow" />, <see cref="PortsPerColumn" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -17862,6 +18035,9 @@ namespace DeusO.AES70.Controller {
   
     private System.String _Label;
   
+    /// <summary>
+    /// Fetches <see cref="Label" /> from the remote device.
+    /// </summary>
     public async Task FetchLabel() {
       try {
         var tmp = await GetLabel();
@@ -17884,15 +18060,15 @@ namespace DeusO.AES70.Controller {
         return _Label;
       }
       set {
-        SetLabel(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetLabel(value));
       }
     }
   
     private System.UInt32? _Owner;
   
+    /// <summary>
+    /// Fetches <see cref="Owner" /> from the remote device.
+    /// </summary>
     public async Task FetchOwner() {
       try {
         var tmp = await GetOwner();
@@ -18051,10 +18227,6 @@ namespace DeusO.AES70.Controller {
           _Label = tmp;
           OnPropertyChanged("Label");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -18067,16 +18239,16 @@ namespace DeusO.AES70.Controller {
           _Owner = tmp;
           OnPropertyChanged("Owner");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Label" />, <see cref="Owner" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -18190,6 +18362,9 @@ namespace DeusO.AES70.Controller {
   
     private System.Boolean? _ActuatorOrSensor;
   
+    /// <summary>
+    /// Fetches <see cref="ActuatorOrSensor" /> from the remote device.
+    /// </summary>
     public async Task FetchActuatorOrSensor() {
       try {
         var tmp = await GetActuatorOrSensor();
@@ -18214,10 +18389,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetActuatorOrSensor(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetActuatorOrSensor(value.Value));
       }
     }
   
@@ -18226,6 +18398,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaGrouperMode _Mode;
   
+    /// <summary>
+    /// Fetches <see cref="Mode" /> from the remote device.
+    /// </summary>
     public async Task FetchMode() {
       try {
         var tmp = await GetMode();
@@ -18249,10 +18424,7 @@ namespace DeusO.AES70.Controller {
         return _Mode;
       }
       set {
-        SetMode(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetMode(value));
       }
     }
   
@@ -18688,7 +18860,8 @@ namespace DeusO.AES70.Controller {
         lock (StatusChangeLock) {
           if (_StatusChange == null) {
             // subscribe
-            device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._StatusChangeHandler);
+            HandleAsyncError(
+              device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._StatusChangeHandler));
           }
           _StatusChange += value;
         }
@@ -18697,7 +18870,8 @@ namespace DeusO.AES70.Controller {
         lock (StatusChangeLock) {
           _StatusChange -= value;
           if (_StatusChange == null) {
-            device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._StatusChangeHandler);
+            HandleAsyncError(
+              device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._StatusChangeHandler));
           }
         }
       }
@@ -18739,10 +18913,6 @@ namespace DeusO.AES70.Controller {
           _ActuatorOrSensor = tmp;
           OnPropertyChanged("ActuatorOrSensor");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -18755,16 +18925,16 @@ namespace DeusO.AES70.Controller {
           _Mode = tmp;
           OnPropertyChanged("Mode");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="ActuatorOrSensor" />, <see cref="Mode" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -18828,6 +18998,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaObserverState _State;
   
+    /// <summary>
+    /// Fetches <see cref="State" /> from the remote device.
+    /// </summary>
     public async Task FetchState() {
       try {
         var tmp = await GetState();
@@ -18853,6 +19026,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaProperty _ObservedProperty;
   
+    /// <summary>
+    /// Fetches <see cref="ObservedProperty" /> from the remote device.
+    /// </summary>
     public async Task FetchObservedProperty() {
       try {
         var tmp = await GetObservedProperty();
@@ -18875,15 +19051,15 @@ namespace DeusO.AES70.Controller {
         return _ObservedProperty;
       }
       set {
-        SetObservedProperty(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetObservedProperty(value));
       }
     }
   
     private System.Double? _Threshold;
   
+    /// <summary>
+    /// Fetches <see cref="Threshold" /> from the remote device.
+    /// </summary>
     public async Task FetchThreshold() {
       try {
         var tmp = await GetThreshold();
@@ -18908,15 +19084,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetThreshold(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetThreshold(value.Value));
       }
     }
   
     private OcaRelationalOperator _Operator;
   
+    /// <summary>
+    /// Fetches <see cref="Operator" /> from the remote device.
+    /// </summary>
     public async Task FetchOperator() {
       try {
         var tmp = await GetOperator();
@@ -18940,15 +19116,15 @@ namespace DeusO.AES70.Controller {
         return _Operator;
       }
       set {
-        SetOperator(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetOperator(value));
       }
     }
   
     private System.Boolean? _TwoWay;
   
+    /// <summary>
+    /// Fetches <see cref="TwoWay" /> from the remote device.
+    /// </summary>
     public async Task FetchTwoWay() {
       try {
         var tmp = await GetTwoWay();
@@ -18978,15 +19154,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetTwoWay(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetTwoWay(value.Value));
       }
     }
   
     private System.Double? _Hysteresis;
   
+    /// <summary>
+    /// Fetches <see cref="Hysteresis" /> from the remote device.
+    /// </summary>
     public async Task FetchHysteresis() {
       try {
         var tmp = await GetHysteresis();
@@ -19016,15 +19192,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetHysteresis(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetHysteresis(value.Value));
       }
     }
   
     private System.Single? _Period;
   
+    /// <summary>
+    /// Fetches <see cref="Period" /> from the remote device.
+    /// </summary>
     public async Task FetchPeriod() {
       try {
         var tmp = await GetPeriod();
@@ -19050,10 +19226,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetPeriod(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetPeriod(value.Value));
       }
     }
   
@@ -19409,7 +19582,8 @@ namespace DeusO.AES70.Controller {
         lock (ObservationLock) {
           if (_Observation == null) {
             // subscribe
-            device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._ObservationHandler);
+            HandleAsyncError(
+              device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._ObservationHandler));
           }
           _Observation += value;
         }
@@ -19418,7 +19592,8 @@ namespace DeusO.AES70.Controller {
         lock (ObservationLock) {
           _Observation -= value;
           if (_Observation == null) {
-            device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._ObservationHandler);
+            HandleAsyncError(
+              device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._ObservationHandler));
           }
         }
       }
@@ -19464,10 +19639,6 @@ namespace DeusO.AES70.Controller {
           _State = tmp;
           OnPropertyChanged("State");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -19479,10 +19650,6 @@ namespace DeusO.AES70.Controller {
         {
           _ObservedProperty = tmp;
           OnPropertyChanged("ObservedProperty");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -19496,10 +19663,6 @@ namespace DeusO.AES70.Controller {
           _Threshold = tmp;
           OnPropertyChanged("Threshold");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -19511,10 +19674,6 @@ namespace DeusO.AES70.Controller {
         {
           _Operator = tmp;
           OnPropertyChanged("Operator");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -19528,10 +19687,6 @@ namespace DeusO.AES70.Controller {
           _TwoWay = tmp;
           OnPropertyChanged("TwoWay");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -19543,10 +19698,6 @@ namespace DeusO.AES70.Controller {
         {
           _Hysteresis = tmp;
           OnPropertyChanged("Hysteresis");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -19560,16 +19711,16 @@ namespace DeusO.AES70.Controller {
           _Period = tmp;
           OnPropertyChanged("Period");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="State" />, <see cref="ObservedProperty" />, <see cref="Threshold" />, <see cref="Operator" />, <see cref="TwoWay" />, <see cref="Hysteresis" />, <see cref="Period" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -19625,6 +19776,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaLibAccess _Access;
   
+    /// <summary>
+    /// Fetches <see cref="Access" /> from the remote device.
+    /// </summary>
     public async Task FetchAccess() {
       try {
         var tmp = await GetAccess();
@@ -19647,15 +19801,15 @@ namespace DeusO.AES70.Controller {
         return _Access;
       }
       set {
-        SetAccess(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetAccess(value));
       }
     }
   
     private Dictionary<System.UInt32, OcaLibVol> _Volumes;
   
+    /// <summary>
+    /// Fetches <see cref="Volumes" /> from the remote device.
+    /// </summary>
     public async Task FetchVolumes() {
       try {
         var tmp = await GetVolumes();
@@ -19906,10 +20060,6 @@ namespace DeusO.AES70.Controller {
           _Access = tmp;
           OnPropertyChanged("Access");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -19922,16 +20072,16 @@ namespace DeusO.AES70.Controller {
           _Volumes = tmp;
           OnPropertyChanged("Volumes");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Access" />, <see cref="Volumes" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -19964,6 +20114,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaPowerSupplyType _Type;
   
+    /// <summary>
+    /// Fetches <see cref="Type" /> from the remote device.
+    /// </summary>
     public async Task FetchType() {
       try {
         var tmp = await GetPowerSupplyType();
@@ -19989,6 +20142,9 @@ namespace DeusO.AES70.Controller {
   
     private System.String _ModelInfo;
   
+    /// <summary>
+    /// Fetches <see cref="ModelInfo" /> from the remote device.
+    /// </summary>
     public async Task FetchModelInfo() {
       try {
         var tmp = await GetModelInfo();
@@ -20015,6 +20171,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaPowerSupplyState _State;
   
+    /// <summary>
+    /// Fetches <see cref="State" /> from the remote device.
+    /// </summary>
     public async Task FetchState() {
       try {
         var tmp = await GetState();
@@ -20037,15 +20196,15 @@ namespace DeusO.AES70.Controller {
         return _State;
       }
       set {
-        SetState(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetState(value));
       }
     }
   
     private System.Boolean? _Charging;
   
+    /// <summary>
+    /// Fetches <see cref="Charging" /> from the remote device.
+    /// </summary>
     public async Task FetchCharging() {
       try {
         var tmp = await GetCharging();
@@ -20071,6 +20230,9 @@ namespace DeusO.AES70.Controller {
   
     private System.Single? _LoadFractionAvailable;
   
+    /// <summary>
+    /// Fetches <see cref="LoadFractionAvailable" /> from the remote device.
+    /// </summary>
     public async Task FetchLoadFractionAvailable() {
       try {
         var tmp = await GetLoadFractionAvailable();
@@ -20098,6 +20260,9 @@ namespace DeusO.AES70.Controller {
   
     private System.Single? _StorageFractionAvailable;
   
+    /// <summary>
+    /// Fetches <see cref="StorageFractionAvailable" /> from the remote device.
+    /// </summary>
     public async Task FetchStorageFractionAvailable() {
       try {
         var tmp = await GetStorageFractionAvailable();
@@ -20125,6 +20290,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaPowerSupplyLocation _Location;
   
+    /// <summary>
+    /// Fetches <see cref="Location" /> from the remote device.
+    /// </summary>
     public async Task FetchLocation() {
       try {
         var tmp = await GetLocation();
@@ -20353,10 +20521,6 @@ namespace DeusO.AES70.Controller {
           _Type = tmp;
           OnPropertyChanged("Type");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -20368,10 +20532,6 @@ namespace DeusO.AES70.Controller {
         {
           _ModelInfo = tmp;
           OnPropertyChanged("ModelInfo");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -20385,10 +20545,6 @@ namespace DeusO.AES70.Controller {
           _State = tmp;
           OnPropertyChanged("State");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -20400,10 +20556,6 @@ namespace DeusO.AES70.Controller {
         {
           _Charging = tmp;
           OnPropertyChanged("Charging");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -20417,10 +20569,6 @@ namespace DeusO.AES70.Controller {
           _LoadFractionAvailable = tmp;
           OnPropertyChanged("LoadFractionAvailable");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -20432,10 +20580,6 @@ namespace DeusO.AES70.Controller {
         {
           _StorageFractionAvailable = tmp;
           OnPropertyChanged("StorageFractionAvailable");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -20449,16 +20593,16 @@ namespace DeusO.AES70.Controller {
           _Location = tmp;
           OnPropertyChanged("Location");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Type" />, <see cref="ModelInfo" />, <see cref="State" />, <see cref="Charging" />, <see cref="LoadFractionAvailable" />, <see cref="StorageFractionAvailable" />, <see cref="Location" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -20587,6 +20731,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaObserverState _State;
   
+    /// <summary>
+    /// Fetches <see cref="State" /> from the remote device.
+    /// </summary>
     public async Task FetchState() {
       try {
         var tmp = await GetState();
@@ -20612,6 +20759,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaProperty[] _ObservedProperties;
   
+    /// <summary>
+    /// Fetches <see cref="ObservedProperties" /> from the remote device.
+    /// </summary>
     public async Task FetchObservedProperties() {
       try {
         var tmp = await GetObservedProperties();
@@ -20634,15 +20784,15 @@ namespace DeusO.AES70.Controller {
         return _ObservedProperties;
       }
       set {
-        SetObservedProperties(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetObservedProperties(value));
       }
     }
   
     private System.Double? _Threshold;
   
+    /// <summary>
+    /// Fetches <see cref="Threshold" /> from the remote device.
+    /// </summary>
     public async Task FetchThreshold() {
       try {
         var tmp = await GetThreshold();
@@ -20667,15 +20817,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetThreshold(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetThreshold(value.Value));
       }
     }
   
     private OcaRelationalOperator _Operator;
   
+    /// <summary>
+    /// Fetches <see cref="Operator" /> from the remote device.
+    /// </summary>
     public async Task FetchOperator() {
       try {
         var tmp = await GetOperator();
@@ -20699,15 +20849,15 @@ namespace DeusO.AES70.Controller {
         return _Operator;
       }
       set {
-        SetOperator(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetOperator(value));
       }
     }
   
     private System.Boolean? _TwoWay;
   
+    /// <summary>
+    /// Fetches <see cref="TwoWay" /> from the remote device.
+    /// </summary>
     public async Task FetchTwoWay() {
       try {
         var tmp = await GetTwoWay();
@@ -20737,15 +20887,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetTwoWay(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetTwoWay(value.Value));
       }
     }
   
     private System.Double? _Hysteresis;
   
+    /// <summary>
+    /// Fetches <see cref="Hysteresis" /> from the remote device.
+    /// </summary>
     public async Task FetchHysteresis() {
       try {
         var tmp = await GetHysteresis();
@@ -20779,15 +20929,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetHysteresis(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetHysteresis(value.Value));
       }
     }
   
     private System.Single? _Period;
   
+    /// <summary>
+    /// Fetches <see cref="Period" /> from the remote device.
+    /// </summary>
     public async Task FetchPeriod() {
       try {
         var tmp = await GetPeriod();
@@ -20813,10 +20963,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetPeriod(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetPeriod(value.Value));
       }
     }
   
@@ -21188,7 +21335,8 @@ namespace DeusO.AES70.Controller {
         lock (ObservationLock) {
           if (_Observation == null) {
             // subscribe
-            device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._ObservationHandler);
+            HandleAsyncError(
+              device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._ObservationHandler));
           }
           _Observation += value;
         }
@@ -21197,7 +21345,8 @@ namespace DeusO.AES70.Controller {
         lock (ObservationLock) {
           _Observation -= value;
           if (_Observation == null) {
-            device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._ObservationHandler);
+            HandleAsyncError(
+              device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._ObservationHandler));
           }
         }
       }
@@ -21243,10 +21392,6 @@ namespace DeusO.AES70.Controller {
           _State = tmp;
           OnPropertyChanged("State");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -21258,10 +21403,6 @@ namespace DeusO.AES70.Controller {
         {
           _ObservedProperties = tmp;
           OnPropertyChanged("ObservedProperties");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -21275,10 +21416,6 @@ namespace DeusO.AES70.Controller {
           _Threshold = tmp;
           OnPropertyChanged("Threshold");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -21290,10 +21427,6 @@ namespace DeusO.AES70.Controller {
         {
           _Operator = tmp;
           OnPropertyChanged("Operator");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -21307,10 +21440,6 @@ namespace DeusO.AES70.Controller {
           _TwoWay = tmp;
           OnPropertyChanged("TwoWay");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -21322,10 +21451,6 @@ namespace DeusO.AES70.Controller {
         {
           _Hysteresis = tmp;
           OnPropertyChanged("Hysteresis");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -21339,16 +21464,16 @@ namespace DeusO.AES70.Controller {
           _Period = tmp;
           OnPropertyChanged("Period");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="State" />, <see cref="ObservedProperties" />, <see cref="Threshold" />, <see cref="Operator" />, <see cref="TwoWay" />, <see cref="Hysteresis" />, <see cref="Period" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -21398,6 +21523,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaTaskStatus _Status;
   
+    /// <summary>
+    /// Fetches <see cref="Status" /> from the remote device.
+    /// </summary>
     public async Task FetchStatus() {
       try {
         var tmp = await GetStatus();
@@ -21423,6 +21551,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt16? _Slot;
   
+    /// <summary>
+    /// Fetches <see cref="Slot" /> from the remote device.
+    /// </summary>
     public async Task FetchSlot() {
       try {
         var tmp = await GetSlot();
@@ -21448,15 +21579,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetSlot(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetSlot(value.Value));
       }
     }
   
     private OcaTimeMode _TimeMode;
   
+    /// <summary>
+    /// Fetches <see cref="TimeMode" /> from the remote device.
+    /// </summary>
     public async Task FetchTimeMode() {
       try {
         var tmp = await GetTimeMode();
@@ -21479,15 +21610,15 @@ namespace DeusO.AES70.Controller {
         return _TimeMode;
       }
       set {
-        SetTimeMode(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetTimeMode(value));
       }
     }
   
     private OcaTimeUnits _TimeUnits;
   
+    /// <summary>
+    /// Fetches <see cref="TimeUnits" /> from the remote device.
+    /// </summary>
     public async Task FetchTimeUnits() {
       try {
         var tmp = await GetTimeUnits();
@@ -21510,15 +21641,15 @@ namespace DeusO.AES70.Controller {
         return _TimeUnits;
       }
       set {
-        SetTimeUnits(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetTimeUnits(value));
       }
     }
   
     private System.UInt32? _ClockONo;
   
+    /// <summary>
+    /// Fetches <see cref="ClockONo" /> from the remote device.
+    /// </summary>
     public async Task FetchClockONo() {
       try {
         var tmp = await GetClockONo();
@@ -21545,15 +21676,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetClockONo(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetClockONo(value.Value));
       }
     }
   
     private System.UInt64? _StartTime;
   
+    /// <summary>
+    /// Fetches <see cref="StartTime" /> from the remote device.
+    /// </summary>
     public async Task FetchStartTime() {
       try {
         var tmp = await GetStartTime();
@@ -21582,17 +21713,21 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetStartTime(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetStartTime(value.Value));
       }
     }
   
     private System.Single? _Duration;
+  
+    /// <summary>Minimum value of <see cref="Duration" /></summary>
     public System.Single? MinDuration;
+  
+    /// <summary>Maximum value of <see cref="Duration" /></summary>
     public System.Single? MaxDuration;
   
+    /// <summary>
+    /// Fetches <see cref="Duration" /> from the remote device.
+    /// </summary>
     public async Task FetchDuration() {
       try {
         var tmp = await GetDuration();
@@ -21622,10 +21757,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetDuration(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetDuration(value.Value));
       }
     }
   
@@ -22025,10 +22157,6 @@ namespace DeusO.AES70.Controller {
           _Status = tmp;
           OnPropertyChanged("Status");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -22040,10 +22168,6 @@ namespace DeusO.AES70.Controller {
         {
           _Slot = tmp;
           OnPropertyChanged("Slot");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -22057,10 +22181,6 @@ namespace DeusO.AES70.Controller {
           _TimeMode = tmp;
           OnPropertyChanged("TimeMode");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -22072,10 +22192,6 @@ namespace DeusO.AES70.Controller {
         {
           _TimeUnits = tmp;
           OnPropertyChanged("TimeUnits");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -22089,10 +22205,6 @@ namespace DeusO.AES70.Controller {
           _ClockONo = tmp;
           OnPropertyChanged("ClockONo");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -22104,10 +22216,6 @@ namespace DeusO.AES70.Controller {
         {
           _StartTime = tmp;
           OnPropertyChanged("StartTime");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -22133,16 +22241,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxDuration");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Status" />, <see cref="Slot" />, <see cref="TimeMode" />, <see cref="TimeUnits" />, <see cref="ClockONo" />, <see cref="StartTime" />, <see cref="Duration" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -22177,6 +22285,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt16? _Slot;
   
+    /// <summary>
+    /// Fetches <see cref="Slot" /> from the remote device.
+    /// </summary>
     public async Task FetchSlot() {
       try {
         var tmp = await GetSlot();
@@ -22202,15 +22313,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetSlot(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetSlot(value.Value));
       }
     }
   
     private OcaTimeMode _TimeMode;
   
+    /// <summary>
+    /// Fetches <see cref="TimeMode" /> from the remote device.
+    /// </summary>
     public async Task FetchTimeMode() {
       try {
         var tmp = await GetTimeMode();
@@ -22233,15 +22344,15 @@ namespace DeusO.AES70.Controller {
         return _TimeMode;
       }
       set {
-        SetTimeMode(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetTimeMode(value));
       }
     }
   
     private System.UInt64? _StartTime;
   
+    /// <summary>
+    /// Fetches <see cref="StartTime" /> from the remote device.
+    /// </summary>
     public async Task FetchStartTime() {
       try {
         var tmp = await GetStartTime();
@@ -22270,17 +22381,21 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetStartTime(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetStartTime(value.Value));
       }
     }
   
     private System.Single? _Duration;
+  
+    /// <summary>Minimum value of <see cref="Duration" /></summary>
     public System.Single? MinDuration;
+  
+    /// <summary>Maximum value of <see cref="Duration" /></summary>
     public System.Single? MaxDuration;
   
+    /// <summary>
+    /// Fetches <see cref="Duration" /> from the remote device.
+    /// </summary>
     public async Task FetchDuration() {
       try {
         var tmp = await GetDuration();
@@ -22310,10 +22425,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetDuration(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetDuration(value.Value));
       }
     }
   
@@ -22607,10 +22719,6 @@ namespace DeusO.AES70.Controller {
           _Slot = tmp;
           OnPropertyChanged("Slot");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -22623,10 +22731,6 @@ namespace DeusO.AES70.Controller {
           _TimeMode = tmp;
           OnPropertyChanged("TimeMode");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -22638,10 +22742,6 @@ namespace DeusO.AES70.Controller {
         {
           _StartTime = tmp;
           OnPropertyChanged("StartTime");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -22667,16 +22767,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxDuration");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Slot" />, <see cref="TimeMode" />, <see cref="StartTime" />, <see cref="Duration" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -22704,6 +22804,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt16? _ID;
   
+    /// <summary>
+    /// Fetches <see cref="ID" /> from the remote device.
+    /// </summary>
     public async Task FetchID() {
       try {
         var tmp = await GetID();
@@ -22728,15 +22831,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetID(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetID(value.Value));
       }
     }
   
     private System.UInt32[] _Tasks;
   
+    /// <summary>
+    /// Fetches <see cref="Tasks" /> from the remote device.
+    /// </summary>
     public async Task FetchTasks() {
       try {
         var tmp = await GetTasks();
@@ -22947,10 +23050,6 @@ namespace DeusO.AES70.Controller {
           _ID = tmp;
           OnPropertyChanged("ID");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -22963,16 +23062,16 @@ namespace DeusO.AES70.Controller {
           _Tasks = tmp;
           OnPropertyChanged("Tasks");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="ID" />, <see cref="Tasks" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -23013,6 +23112,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaProperty _RampedProperty;
   
+    /// <summary>
+    /// Fetches <see cref="RampedProperty" /> from the remote device.
+    /// </summary>
     public async Task FetchRampedProperty() {
       try {
         var tmp = await GetRampedProperty();
@@ -23035,15 +23137,15 @@ namespace DeusO.AES70.Controller {
         return _RampedProperty;
       }
       set {
-        SetRampedProperty(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetRampedProperty(value));
       }
     }
   
     private OcaRamperInterpolationLaw _InterpolationLaw;
   
+    /// <summary>
+    /// Fetches <see cref="InterpolationLaw" /> from the remote device.
+    /// </summary>
     public async Task FetchInterpolationLaw() {
       try {
         var tmp = await GetInterpolationLaw();
@@ -23066,15 +23168,15 @@ namespace DeusO.AES70.Controller {
         return _InterpolationLaw;
       }
       set {
-        SetInterpolationLaw(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetInterpolationLaw(value));
       }
     }
   
     private System.Double? _Goal;
   
+    /// <summary>
+    /// Fetches <see cref="Goal" /> from the remote device.
+    /// </summary>
     public async Task FetchGoal() {
       try {
         var tmp = await GetGoal();
@@ -23099,10 +23201,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetGoal(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetGoal(value.Value));
       }
     }
   
@@ -23281,10 +23380,6 @@ namespace DeusO.AES70.Controller {
           _RampedProperty = tmp;
           OnPropertyChanged("RampedProperty");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -23296,10 +23391,6 @@ namespace DeusO.AES70.Controller {
         {
           _InterpolationLaw = tmp;
           OnPropertyChanged("InterpolationLaw");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -23313,16 +23404,16 @@ namespace DeusO.AES70.Controller {
           _Goal = tmp;
           OnPropertyChanged("Goal");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="RampedProperty" />, <see cref="InterpolationLaw" />, <see cref="Goal" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -23350,6 +23441,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaMediaClockAvailability _Availability;
   
+    /// <summary>
+    /// Fetches <see cref="Availability" /> from the remote device.
+    /// </summary>
     public async Task FetchAvailability() {
       try {
         var tmp = await GetAvailability();
@@ -23372,16 +23466,16 @@ namespace DeusO.AES70.Controller {
         return _Availability;
       }
       set {
-        SetAvailability(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetAvailability(value));
       }
     }
   
   
     private System.UInt64? _Offset;
   
+    /// <summary>
+    /// Fetches <see cref="Offset" /> from the remote device.
+    /// </summary>
     public async Task FetchOffset() {
       try {
         var tmp = await GetOffset();
@@ -23407,15 +23501,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetOffset(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetOffset(value.Value));
       }
     }
   
     private OcaMediaClockRate _CurrentRate;
   
+    /// <summary>
+    /// Fetches <see cref="CurrentRate" /> from the remote device.
+    /// </summary>
     public async Task FetchCurrentRate() {
       try {
         var tmp = await GetCurrentRate();
@@ -23441,6 +23535,9 @@ namespace DeusO.AES70.Controller {
   
     private Dictionary<System.UInt32, OcaMediaClockRate[]> _SupportedRates;
   
+    /// <summary>
+    /// Fetches <see cref="SupportedRates" /> from the remote device.
+    /// </summary>
     public async Task FetchSupportedRates() {
       try {
         var tmp = await GetSupportedRates();
@@ -23688,10 +23785,6 @@ namespace DeusO.AES70.Controller {
           _Availability = tmp;
           OnPropertyChanged("Availability");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -23703,10 +23796,6 @@ namespace DeusO.AES70.Controller {
         {
           _Offset = tmp;
           OnPropertyChanged("Offset");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -23720,16 +23809,16 @@ namespace DeusO.AES70.Controller {
           _CurrentRate = tmp;
           OnPropertyChanged("CurrentRate");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Availability" />, <see cref="Offset" />, <see cref="CurrentRate" />, <see cref="SupportedRates" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -23758,6 +23847,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaTimeSourceAvailability _Availability;
   
+    /// <summary>
+    /// Fetches <see cref="Availability" /> from the remote device.
+    /// </summary>
     public async Task FetchAvailability() {
       try {
         var tmp = await GetAvailability();
@@ -23783,6 +23875,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaTimeProtocol _Protocol;
   
+    /// <summary>
+    /// Fetches <see cref="Protocol" /> from the remote device.
+    /// </summary>
     public async Task FetchProtocol() {
       try {
         var tmp = await GetProtocol();
@@ -23805,15 +23900,15 @@ namespace DeusO.AES70.Controller {
         return _Protocol;
       }
       set {
-        SetProtocol(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetProtocol(value));
       }
     }
   
     private System.String _Parameters;
   
+    /// <summary>
+    /// Fetches <see cref="Parameters" /> from the remote device.
+    /// </summary>
     public async Task FetchParameters() {
       try {
         var tmp = await GetParameters();
@@ -23838,15 +23933,15 @@ namespace DeusO.AES70.Controller {
         return _Parameters;
       }
       set {
-        SetParameters(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetParameters(value));
       }
     }
   
     private OcaTimeReferenceType _ReferenceType;
   
+    /// <summary>
+    /// Fetches <see cref="ReferenceType" /> from the remote device.
+    /// </summary>
     public async Task FetchReferenceType() {
       try {
         var tmp = await GetReferenceType();
@@ -23869,15 +23964,15 @@ namespace DeusO.AES70.Controller {
         return _ReferenceType;
       }
       set {
-        SetReferenceType(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetReferenceType(value));
       }
     }
   
     private System.String _ReferenceID;
   
+    /// <summary>
+    /// Fetches <see cref="ReferenceID" /> from the remote device.
+    /// </summary>
     public async Task FetchReferenceID() {
       try {
         var tmp = await GetReferenceID();
@@ -23901,15 +23996,15 @@ namespace DeusO.AES70.Controller {
         return _ReferenceID;
       }
       set {
-        SetReferenceID(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetReferenceID(value));
       }
     }
   
     private OcaTimeSourceSyncStatus _SyncStatus;
   
+    /// <summary>
+    /// Fetches <see cref="SyncStatus" /> from the remote device.
+    /// </summary>
     public async Task FetchSyncStatus() {
       try {
         var tmp = await GetSyncStatus();
@@ -24219,10 +24314,6 @@ namespace DeusO.AES70.Controller {
           _Availability = tmp;
           OnPropertyChanged("Availability");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -24234,10 +24325,6 @@ namespace DeusO.AES70.Controller {
         {
           _Protocol = tmp;
           OnPropertyChanged("Protocol");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -24251,10 +24338,6 @@ namespace DeusO.AES70.Controller {
           _Parameters = tmp;
           OnPropertyChanged("Parameters");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -24266,10 +24349,6 @@ namespace DeusO.AES70.Controller {
         {
           _ReferenceType = tmp;
           OnPropertyChanged("ReferenceType");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -24283,10 +24362,6 @@ namespace DeusO.AES70.Controller {
           _ReferenceID = tmp;
           OnPropertyChanged("ReferenceID");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -24299,16 +24374,16 @@ namespace DeusO.AES70.Controller {
           _SyncStatus = tmp;
           OnPropertyChanged("SyncStatus");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Availability" />, <see cref="Protocol" />, <see cref="Parameters" />, <see cref="ReferenceType" />, <see cref="ReferenceID" />, <see cref="SyncStatus" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -24338,9 +24413,16 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16 ClassVersion = 1;
   
     private System.Single[] _PositionAndRotation;
+  
+    /// <summary>Minimum value of <see cref="PositionAndRotation" /></summary>
     public System.Single[] MinPositionAndRotation;
+  
+    /// <summary>Maximum value of <see cref="PositionAndRotation" /></summary>
     public System.Single[] MaxPositionAndRotation;
   
+    /// <summary>
+    /// Fetches <see cref="PositionAndRotation" /> from the remote device.
+    /// </summary>
     public async Task FetchPositionAndRotation() {
       try {
         var tmp = await GetPositionAndRotation();
@@ -24367,15 +24449,15 @@ namespace DeusO.AES70.Controller {
         return _PositionAndRotation;
       }
       set {
-        SetPositionAndRotation(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetPositionAndRotation(value));
       }
     }
   
     private OcaPositionAndRotationFlags _PositionAndRotationFlags;
   
+    /// <summary>
+    /// Fetches <see cref="PositionAndRotationFlags" /> from the remote device.
+    /// </summary>
     public async Task FetchPositionAndRotationFlags() {
       try {
         var tmp = await GetPositionAndRotationFlags();
@@ -24398,10 +24480,7 @@ namespace DeusO.AES70.Controller {
         return _PositionAndRotationFlags;
       }
       set {
-        SetPositionAndRotationFlags(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetPositionAndRotationFlags(value));
       }
     }
   
@@ -24565,10 +24644,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxPositionAndRotation");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -24581,16 +24656,16 @@ namespace DeusO.AES70.Controller {
           _PositionAndRotationFlags = tmp;
           OnPropertyChanged("PositionAndRotationFlags");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="PositionAndRotation" />, <see cref="PositionAndRotationFlags" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -24620,6 +24695,9 @@ namespace DeusO.AES70.Controller {
   
     private System.String _Label;
   
+    /// <summary>
+    /// Fetches <see cref="Label" /> from the remote device.
+    /// </summary>
     public async Task FetchLabel() {
       try {
         var tmp = await GetLabel();
@@ -24644,15 +24722,15 @@ namespace DeusO.AES70.Controller {
         return _Label;
       }
       set {
-        SetLabel(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetLabel(value));
       }
     }
   
     private System.UInt32? _Owner;
   
+    /// <summary>
+    /// Fetches <see cref="Owner" /> from the remote device.
+    /// </summary>
     public async Task FetchOwner() {
       try {
         var tmp = await GetOwner();
@@ -24678,6 +24756,9 @@ namespace DeusO.AES70.Controller {
   
     private System.Byte[] _ServiceID;
   
+    /// <summary>
+    /// Fetches <see cref="ServiceID" /> from the remote device.
+    /// </summary>
     public async Task FetchServiceID() {
       try {
         var tmp = await GetServiceID();
@@ -24705,15 +24786,15 @@ namespace DeusO.AES70.Controller {
         return _ServiceID;
       }
       set {
-        SetServiceID(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetServiceID(value));
       }
     }
   
     private OcaNetworkSystemInterfaceDescriptor[] _SystemInterfaces;
   
+    /// <summary>
+    /// Fetches <see cref="SystemInterfaces" /> from the remote device.
+    /// </summary>
     public async Task FetchSystemInterfaces() {
       try {
         var tmp = await GetSystemInterfaces();
@@ -24744,6 +24825,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaApplicationNetworkState _State;
   
+    /// <summary>
+    /// Fetches <see cref="State" /> from the remote device.
+    /// </summary>
     public async Task FetchState() {
       try {
         var tmp = await GetState();
@@ -24769,6 +24853,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt16? _ErrorCode;
   
+    /// <summary>
+    /// Fetches <see cref="ErrorCode" /> from the remote device.
+    /// </summary>
     public async Task FetchErrorCode() {
       try {
         var tmp = await GetErrorCode();
@@ -25066,10 +25153,6 @@ namespace DeusO.AES70.Controller {
           _Label = tmp;
           OnPropertyChanged("Label");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -25081,10 +25164,6 @@ namespace DeusO.AES70.Controller {
         {
           _Owner = tmp;
           OnPropertyChanged("Owner");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -25098,10 +25177,6 @@ namespace DeusO.AES70.Controller {
           _ServiceID = tmp;
           OnPropertyChanged("ServiceID");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -25113,10 +25188,6 @@ namespace DeusO.AES70.Controller {
         {
           _SystemInterfaces = tmp;
           OnPropertyChanged("SystemInterfaces");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -25130,10 +25201,6 @@ namespace DeusO.AES70.Controller {
           _State = tmp;
           OnPropertyChanged("State");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -25146,16 +25213,16 @@ namespace DeusO.AES70.Controller {
           _ErrorCode = tmp;
           OnPropertyChanged("ErrorCode");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Label" />, <see cref="Owner" />, <see cref="ServiceID" />, <see cref="SystemInterfaces" />, <see cref="State" />, <see cref="ErrorCode" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -25219,6 +25286,10 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Fetch all properties, i.e. 
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -25243,6 +25314,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaPort[] _Ports;
   
+    /// <summary>
+    /// Fetches <see cref="Ports" /> from the remote device.
+    /// </summary>
     public async Task FetchPorts() {
       try {
         var tmp = await GetPorts();
@@ -25273,6 +25347,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt16? _MaxSourceConnectors;
   
+    /// <summary>
+    /// Fetches <see cref="MaxSourceConnectors" /> from the remote device.
+    /// </summary>
     public async Task FetchMaxSourceConnectors() {
       try {
         var tmp = await GetMaxSourceConnectors();
@@ -25299,6 +25376,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt16? _MaxSinkConnectors;
   
+    /// <summary>
+    /// Fetches <see cref="MaxSinkConnectors" /> from the remote device.
+    /// </summary>
     public async Task FetchMaxSinkConnectors() {
       try {
         var tmp = await GetMaxSinkConnectors();
@@ -25325,6 +25405,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt16? _MaxPinsPerConnector;
   
+    /// <summary>
+    /// Fetches <see cref="MaxPinsPerConnector" /> from the remote device.
+    /// </summary>
     public async Task FetchMaxPinsPerConnector() {
       try {
         var tmp = await GetMaxPinsPerConnector();
@@ -25351,6 +25434,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt16? _MaxPortsPerPin;
   
+    /// <summary>
+    /// Fetches <see cref="MaxPortsPerPin" /> from the remote device.
+    /// </summary>
     public async Task FetchMaxPortsPerPin() {
       try {
         var tmp = await GetMaxPortsPerPin();
@@ -25376,9 +25462,16 @@ namespace DeusO.AES70.Controller {
     }
   
     private System.Single? _AlignmentLevel;
+  
+    /// <summary>Minimum value of <see cref="AlignmentLevel" /></summary>
     public System.Single? MinAlignmentLevel;
+  
+    /// <summary>Maximum value of <see cref="AlignmentLevel" /></summary>
     public System.Single? MaxAlignmentLevel;
   
+    /// <summary>
+    /// Fetches <see cref="AlignmentLevel" /> from the remote device.
+    /// </summary>
     public async Task FetchAlignmentLevel() {
       try {
         var tmp = await GetAlignmentLevel();
@@ -25411,9 +25504,16 @@ namespace DeusO.AES70.Controller {
     }
   
     private System.Single? _AlignmentGain;
+  
+    /// <summary>Minimum value of <see cref="AlignmentGain" /></summary>
     public System.Single? MinAlignmentGain;
+  
+    /// <summary>Maximum value of <see cref="AlignmentGain" /></summary>
     public System.Single? MaxAlignmentGain;
   
+    /// <summary>
+    /// Fetches <see cref="AlignmentGain" /> from the remote device.
+    /// </summary>
     public async Task FetchAlignmentGain() {
       try {
         var tmp = await GetAlignmentGain();
@@ -25447,6 +25547,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaMediaSinkConnector[] _SinkConnectors;
   
+    /// <summary>
+    /// Fetches <see cref="SinkConnectors" /> from the remote device.
+    /// </summary>
     public async Task FetchSinkConnectors() {
       try {
         var tmp = await GetSinkConnectors();
@@ -25474,6 +25577,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaMediaSourceConnector[] _SourceConnectors;
   
+    /// <summary>
+    /// Fetches <see cref="SourceConnectors" /> from the remote device.
+    /// </summary>
     public async Task FetchSourceConnectors() {
       try {
         var tmp = await GetSourceConnectors();
@@ -26180,7 +26286,8 @@ namespace DeusO.AES70.Controller {
         lock (SourceConnectorChangedLock) {
           if (_SourceConnectorChanged == null) {
             // subscribe
-            device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._SourceConnectorChangedHandler);
+            HandleAsyncError(
+              device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._SourceConnectorChangedHandler));
           }
           _SourceConnectorChanged += value;
         }
@@ -26189,7 +26296,8 @@ namespace DeusO.AES70.Controller {
         lock (SourceConnectorChangedLock) {
           _SourceConnectorChanged -= value;
           if (_SourceConnectorChanged == null) {
-            device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._SourceConnectorChangedHandler);
+            HandleAsyncError(
+              device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._SourceConnectorChangedHandler));
           }
         }
       }
@@ -26225,7 +26333,8 @@ namespace DeusO.AES70.Controller {
         lock (SinkConnectorChangedLock) {
           if (_SinkConnectorChanged == null) {
             // subscribe
-            device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 2)), this._SinkConnectorChangedHandler);
+            HandleAsyncError(
+              device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 2)), this._SinkConnectorChangedHandler));
           }
           _SinkConnectorChanged += value;
         }
@@ -26234,7 +26343,8 @@ namespace DeusO.AES70.Controller {
         lock (SinkConnectorChangedLock) {
           _SinkConnectorChanged -= value;
           if (_SinkConnectorChanged == null) {
-            device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 2)), this._SinkConnectorChangedHandler);
+            HandleAsyncError(
+              device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 2)), this._SinkConnectorChangedHandler));
           }
         }
       }
@@ -26266,7 +26376,8 @@ namespace DeusO.AES70.Controller {
         lock (ConnectorStatusChangedLock) {
           if (_ConnectorStatusChanged == null) {
             // subscribe
-            device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 3)), this._ConnectorStatusChangedHandler);
+            HandleAsyncError(
+              device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 3)), this._ConnectorStatusChangedHandler));
           }
           _ConnectorStatusChanged += value;
         }
@@ -26275,7 +26386,8 @@ namespace DeusO.AES70.Controller {
         lock (ConnectorStatusChangedLock) {
           _ConnectorStatusChanged -= value;
           if (_ConnectorStatusChanged == null) {
-            device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 3)), this._ConnectorStatusChangedHandler);
+            HandleAsyncError(
+              device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 3)), this._ConnectorStatusChangedHandler));
           }
         }
       }
@@ -26323,10 +26435,6 @@ namespace DeusO.AES70.Controller {
           _Ports = tmp;
           OnPropertyChanged("Ports");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -26338,10 +26446,6 @@ namespace DeusO.AES70.Controller {
         {
           _MaxSourceConnectors = tmp;
           OnPropertyChanged("MaxSourceConnectors");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -26355,10 +26459,6 @@ namespace DeusO.AES70.Controller {
           _MaxSinkConnectors = tmp;
           OnPropertyChanged("MaxSinkConnectors");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -26371,10 +26471,6 @@ namespace DeusO.AES70.Controller {
           _MaxPinsPerConnector = tmp;
           OnPropertyChanged("MaxPinsPerConnector");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -26386,10 +26482,6 @@ namespace DeusO.AES70.Controller {
         {
           _MaxPortsPerPin = tmp;
           OnPropertyChanged("MaxPortsPerPin");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -26415,10 +26507,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxAlignmentLevel");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -26443,16 +26531,16 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxAlignmentGain");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Ports" />, <see cref="MaxSourceConnectors" />, <see cref="MaxSinkConnectors" />, <see cref="MaxPinsPerConnector" />, <see cref="MaxPortsPerPin" />, <see cref="AlignmentLevel" />, <see cref="AlignmentGain" />, <see cref="SinkConnectors" />, <see cref="SourceConnectors" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -26523,6 +26611,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaModelGUID _ModelGUID;
   
+    /// <summary>
+    /// Fetches <see cref="ModelGUID" /> from the remote device.
+    /// </summary>
     public async Task FetchModelGUID() {
       try {
         var tmp = await GetModelGUID();
@@ -26551,6 +26642,9 @@ namespace DeusO.AES70.Controller {
   
     private System.String _SerialNumber;
   
+    /// <summary>
+    /// Fetches <see cref="SerialNumber" /> from the remote device.
+    /// </summary>
     public async Task FetchSerialNumber() {
       try {
         var tmp = await GetSerialNumber();
@@ -26577,6 +26671,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaModelDescription _ModelDescription;
   
+    /// <summary>
+    /// Fetches <see cref="ModelDescription" /> from the remote device.
+    /// </summary>
     public async Task FetchModelDescription() {
       try {
         var tmp = await GetModelDescription();
@@ -26603,6 +26700,9 @@ namespace DeusO.AES70.Controller {
   
     private System.String _DeviceName;
   
+    /// <summary>
+    /// Fetches <see cref="DeviceName" /> from the remote device.
+    /// </summary>
     public async Task FetchDeviceName() {
       try {
         var tmp = await GetDeviceName();
@@ -26626,15 +26726,15 @@ namespace DeusO.AES70.Controller {
         return _DeviceName;
       }
       set {
-        SetDeviceName(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetDeviceName(value));
       }
     }
   
     private System.UInt16? _OcaVersion;
   
+    /// <summary>
+    /// Fetches <see cref="OcaVersion" /> from the remote device.
+    /// </summary>
     public async Task FetchOcaVersion() {
       try {
         var tmp = await GetOcaVersion();
@@ -26662,6 +26762,9 @@ namespace DeusO.AES70.Controller {
   
     private System.String _UserInventoryCode;
   
+    /// <summary>
+    /// Fetches <see cref="UserInventoryCode" /> from the remote device.
+    /// </summary>
     public async Task FetchUserInventoryCode() {
       try {
         var tmp = await GetUserInventoryCode();
@@ -26684,15 +26787,15 @@ namespace DeusO.AES70.Controller {
         return _UserInventoryCode;
       }
       set {
-        SetUserInventoryCode(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetUserInventoryCode(value));
       }
     }
   
     private System.Boolean? _Enabled;
   
+    /// <summary>
+    /// Fetches <see cref="Enabled" /> from the remote device.
+    /// </summary>
     public async Task FetchEnabled() {
       try {
         var tmp = await GetEnabled();
@@ -26717,15 +26820,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetEnabled(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetEnabled(value.Value));
       }
     }
   
     private OcaDeviceState _State;
   
+    /// <summary>
+    /// Fetches <see cref="State" /> from the remote device.
+    /// </summary>
     public async Task FetchState() {
       try {
         var tmp = await GetState();
@@ -26752,6 +26855,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaResetCause _ResetCause;
   
+    /// <summary>
+    /// Fetches <see cref="ResetCause" /> from the remote device.
+    /// </summary>
     public async Task FetchResetCause() {
       try {
         var tmp = await GetResetCause();
@@ -26777,6 +26883,9 @@ namespace DeusO.AES70.Controller {
   
     private System.String _Message;
   
+    /// <summary>
+    /// Fetches <see cref="Message" /> from the remote device.
+    /// </summary>
     public async Task FetchMessage() {
       try {
         var tmp = await GetMessage();
@@ -26800,15 +26909,15 @@ namespace DeusO.AES70.Controller {
         return _Message;
       }
       set {
-        SetMessage(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetMessage(value));
       }
     }
   
     private OcaManagerDescriptor[] _Managers;
   
+    /// <summary>
+    /// Fetches <see cref="Managers" /> from the remote device.
+    /// </summary>
     public async Task FetchManagers() {
       try {
         var tmp = await GetManagers();
@@ -26834,6 +26943,9 @@ namespace DeusO.AES70.Controller {
   
     private System.String _DeviceRevisionID;
   
+    /// <summary>
+    /// Fetches <see cref="DeviceRevisionID" /> from the remote device.
+    /// </summary>
     public async Task FetchDeviceRevisionID() {
       try {
         var tmp = await GetDeviceRevisionID();
@@ -27356,10 +27468,6 @@ namespace DeusO.AES70.Controller {
           _ModelGUID = tmp;
           OnPropertyChanged("ModelGUID");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -27371,10 +27479,6 @@ namespace DeusO.AES70.Controller {
         {
           _SerialNumber = tmp;
           OnPropertyChanged("SerialNumber");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -27388,10 +27492,6 @@ namespace DeusO.AES70.Controller {
           _ModelDescription = tmp;
           OnPropertyChanged("ModelDescription");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -27403,10 +27503,6 @@ namespace DeusO.AES70.Controller {
         {
           _DeviceName = tmp;
           OnPropertyChanged("DeviceName");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -27420,10 +27516,6 @@ namespace DeusO.AES70.Controller {
           _OcaVersion = tmp;
           OnPropertyChanged("OcaVersion");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -27435,10 +27527,6 @@ namespace DeusO.AES70.Controller {
         {
           _UserInventoryCode = tmp;
           OnPropertyChanged("UserInventoryCode");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -27452,10 +27540,6 @@ namespace DeusO.AES70.Controller {
           _Enabled = tmp;
           OnPropertyChanged("Enabled");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -27467,10 +27551,6 @@ namespace DeusO.AES70.Controller {
         {
           _State = tmp;
           OnPropertyChanged("State");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -27484,10 +27564,6 @@ namespace DeusO.AES70.Controller {
           _ResetCause = tmp;
           OnPropertyChanged("ResetCause");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -27499,10 +27575,6 @@ namespace DeusO.AES70.Controller {
         {
           _Message = tmp;
           OnPropertyChanged("Message");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -27516,10 +27588,6 @@ namespace DeusO.AES70.Controller {
           _Managers = tmp;
           OnPropertyChanged("Managers");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -27532,16 +27600,16 @@ namespace DeusO.AES70.Controller {
           _DeviceRevisionID = tmp;
           OnPropertyChanged("DeviceRevisionID");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="ModelGUID" />, <see cref="SerialNumber" />, <see cref="ModelDescription" />, <see cref="DeviceName" />, <see cref="OcaVersion" />, <see cref="UserInventoryCode" />, <see cref="Enabled" />, <see cref="State" />, <see cref="ResetCause" />, <see cref="Message" />, <see cref="Managers" />, <see cref="DeviceRevisionID" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -27734,6 +27802,10 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Fetch all properties, i.e. 
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -27782,6 +27854,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaVersion[] _ComponentVersions;
   
+    /// <summary>
+    /// Fetches <see cref="ComponentVersions" /> from the remote device.
+    /// </summary>
     public async Task FetchComponentVersions() {
       try {
         var tmp = await GetComponentVersions();
@@ -28053,16 +28128,16 @@ namespace DeusO.AES70.Controller {
           _ComponentVersions = tmp;
           OnPropertyChanged("ComponentVersions");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="ComponentVersions" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -28344,7 +28419,8 @@ namespace DeusO.AES70.Controller {
         lock (NotificationsDisabledLock) {
           if (_NotificationsDisabled == null) {
             // subscribe
-            device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._NotificationsDisabledHandler);
+            HandleAsyncError(
+              device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._NotificationsDisabledHandler));
           }
           _NotificationsDisabled += value;
         }
@@ -28353,7 +28429,8 @@ namespace DeusO.AES70.Controller {
         lock (NotificationsDisabledLock) {
           _NotificationsDisabled -= value;
           if (_NotificationsDisabled == null) {
-            device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._NotificationsDisabledHandler);
+            HandleAsyncError(
+              device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._NotificationsDisabledHandler));
           }
         }
       }
@@ -28386,7 +28463,8 @@ namespace DeusO.AES70.Controller {
         lock (SynchronizeStateLock) {
           if (_SynchronizeState == null) {
             // subscribe
-            device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 2)), this._SynchronizeStateHandler);
+            HandleAsyncError(
+              device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 2)), this._SynchronizeStateHandler));
           }
           _SynchronizeState += value;
         }
@@ -28395,7 +28473,8 @@ namespace DeusO.AES70.Controller {
         lock (SynchronizeStateLock) {
           _SynchronizeState -= value;
           if (_SynchronizeState == null) {
-            device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 2)), this._SynchronizeStateHandler);
+            HandleAsyncError(
+              device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 2)), this._SynchronizeStateHandler));
           }
         }
       }
@@ -28412,6 +28491,10 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Fetch all properties, i.e. 
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -28444,6 +28527,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaPowerState _State;
   
+    /// <summary>
+    /// Fetches <see cref="State" /> from the remote device.
+    /// </summary>
     public async Task FetchState() {
       try {
         var tmp = await GetState();
@@ -28466,15 +28552,15 @@ namespace DeusO.AES70.Controller {
         return _State;
       }
       set {
-        SetState(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetState(value));
       }
     }
   
     private System.UInt32[] _PowerSupplies;
   
+    /// <summary>
+    /// Fetches <see cref="PowerSupplies" /> from the remote device.
+    /// </summary>
     public async Task FetchPowerSupplies() {
       try {
         var tmp = await GetPowerSupplies();
@@ -28500,6 +28586,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[] _ActivePowerSupplies;
   
+    /// <summary>
+    /// Fetches <see cref="ActivePowerSupplies" /> from the remote device.
+    /// </summary>
     public async Task FetchActivePowerSupplies() {
       try {
         var tmp = await GetActivePowerSupplies();
@@ -28525,6 +28614,9 @@ namespace DeusO.AES70.Controller {
   
     private System.Boolean? _AutoState;
   
+    /// <summary>
+    /// Fetches <see cref="AutoState" /> from the remote device.
+    /// </summary>
     public async Task FetchAutoState() {
       try {
         var tmp = await GetAutoState();
@@ -28729,10 +28821,6 @@ namespace DeusO.AES70.Controller {
           _State = tmp;
           OnPropertyChanged("State");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -28744,10 +28832,6 @@ namespace DeusO.AES70.Controller {
         {
           _PowerSupplies = tmp;
           OnPropertyChanged("PowerSupplies");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -28761,10 +28845,6 @@ namespace DeusO.AES70.Controller {
           _ActivePowerSupplies = tmp;
           OnPropertyChanged("ActivePowerSupplies");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -28777,16 +28857,16 @@ namespace DeusO.AES70.Controller {
           _AutoState = tmp;
           OnPropertyChanged("AutoState");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="State" />, <see cref="PowerSupplies" />, <see cref="ActivePowerSupplies" />, <see cref="AutoState" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -28827,6 +28907,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[] _Networks;
   
+    /// <summary>
+    /// Fetches <see cref="Networks" /> from the remote device.
+    /// </summary>
     public async Task FetchNetworks() {
       try {
         var tmp = await GetNetworks();
@@ -28853,6 +28936,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[] _StreamNetworks;
   
+    /// <summary>
+    /// Fetches <see cref="StreamNetworks" /> from the remote device.
+    /// </summary>
     public async Task FetchStreamNetworks() {
       try {
         var tmp = await GetStreamNetworks();
@@ -28879,6 +28965,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[] _ControlNetworks;
   
+    /// <summary>
+    /// Fetches <see cref="ControlNetworks" /> from the remote device.
+    /// </summary>
     public async Task FetchControlNetworks() {
       try {
         var tmp = await GetControlNetworks();
@@ -28905,6 +28994,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[] _MediaTransportNetworks;
   
+    /// <summary>
+    /// Fetches <see cref="MediaTransportNetworks" /> from the remote device.
+    /// </summary>
     public async Task FetchMediaTransportNetworks() {
       try {
         var tmp = await GetMediaTransportNetworks();
@@ -29048,10 +29140,6 @@ namespace DeusO.AES70.Controller {
           _Networks = tmp;
           OnPropertyChanged("Networks");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -29063,10 +29151,6 @@ namespace DeusO.AES70.Controller {
         {
           _StreamNetworks = tmp;
           OnPropertyChanged("StreamNetworks");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -29080,10 +29164,6 @@ namespace DeusO.AES70.Controller {
           _ControlNetworks = tmp;
           OnPropertyChanged("ControlNetworks");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -29096,16 +29176,16 @@ namespace DeusO.AES70.Controller {
           _MediaTransportNetworks = tmp;
           OnPropertyChanged("MediaTransportNetworks");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Networks" />, <see cref="StreamNetworks" />, <see cref="ControlNetworks" />, <see cref="MediaTransportNetworks" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -29145,6 +29225,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[] _Clocks;
   
+    /// <summary>
+    /// Fetches <see cref="Clocks" /> from the remote device.
+    /// </summary>
     public async Task FetchClocks() {
       try {
         var tmp = await GetClocks();
@@ -29172,6 +29255,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[] _Clock3s;
   
+    /// <summary>
+    /// Fetches <see cref="Clock3s" /> from the remote device.
+    /// </summary>
     public async Task FetchClock3s() {
       try {
         var tmp = await GetClock3s();
@@ -29294,10 +29380,6 @@ namespace DeusO.AES70.Controller {
           _Clocks = tmp;
           OnPropertyChanged("Clocks");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -29310,16 +29392,16 @@ namespace DeusO.AES70.Controller {
           _Clock3s = tmp;
           OnPropertyChanged("Clock3s");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Clocks" />, <see cref="Clock3s" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -29356,6 +29438,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt16? _CurrentPatch;
   
+    /// <summary>
+    /// Fetches <see cref="CurrentPatch" /> from the remote device.
+    /// </summary>
     public async Task FetchCurrentPatch() {
       try {
         var tmp = await GetCurrentPatch();
@@ -29382,10 +29467,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetCurrentPatch(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetCurrentPatch(value.Value));
       }
     }
   
@@ -29587,16 +29669,16 @@ namespace DeusO.AES70.Controller {
           _CurrentPatch = tmp;
           OnPropertyChanged("CurrentPatch");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="CurrentPatch" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -29665,6 +29747,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[] _TimeSources;
   
+    /// <summary>
+    /// Fetches <see cref="TimeSources" /> from the remote device.
+    /// </summary>
     public async Task FetchTimeSources() {
       try {
         var tmp = await GetTimeSources();
@@ -29690,6 +29775,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32? _CurrentDeviceTimeSource;
   
+    /// <summary>
+    /// Fetches <see cref="CurrentDeviceTimeSource" /> from the remote device.
+    /// </summary>
     public async Task FetchCurrentDeviceTimeSource() {
       try {
         var tmp = await GetCurrentDeviceTimeSource();
@@ -29715,10 +29803,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetCurrentDeviceTimeSource(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetCurrentDeviceTimeSource(value.Value));
       }
     }
   
@@ -29870,10 +29955,6 @@ namespace DeusO.AES70.Controller {
           _TimeSources = tmp;
           OnPropertyChanged("TimeSources");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -29886,16 +29967,16 @@ namespace DeusO.AES70.Controller {
           _CurrentDeviceTimeSource = tmp;
           OnPropertyChanged("CurrentDeviceTimeSource");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="TimeSources" />, <see cref="CurrentDeviceTimeSource" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -29943,6 +30024,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaTaskManagerState _State;
   
+    /// <summary>
+    /// Fetches <see cref="State" /> from the remote device.
+    /// </summary>
     public async Task FetchState() {
       try {
         var tmp = await GetState();
@@ -29969,6 +30053,9 @@ namespace DeusO.AES70.Controller {
   
     private Dictionary<System.UInt32, System.UInt32> _Tasks;
   
+    /// <summary>
+    /// Fetches <see cref="Tasks" /> from the remote device.
+    /// </summary>
     public async Task FetchTasks() {
       try {
         var tmp = await GetTasks();
@@ -29995,6 +30082,9 @@ namespace DeusO.AES70.Controller {
   
     private Dictionary<System.UInt16, System.UInt32> _TaskGroups;
   
+    /// <summary>
+    /// Fetches <see cref="TaskGroups" /> from the remote device.
+    /// </summary>
     public async Task FetchTaskGroups() {
       try {
         var tmp = await GetTaskGroups();
@@ -30020,6 +30110,9 @@ namespace DeusO.AES70.Controller {
   
     private Dictionary<System.UInt16, System.UInt16> _Slots;
   
+    /// <summary>
+    /// Fetches <see cref="Slots" /> from the remote device.
+    /// </summary>
     public async Task FetchSlots() {
       try {
         var tmp = await GetSlots();
@@ -30240,10 +30333,6 @@ namespace DeusO.AES70.Controller {
           _State = tmp;
           OnPropertyChanged("State");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -30255,10 +30344,6 @@ namespace DeusO.AES70.Controller {
         {
           _Tasks = tmp;
           OnPropertyChanged("Tasks");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -30272,10 +30357,6 @@ namespace DeusO.AES70.Controller {
           _TaskGroups = tmp;
           OnPropertyChanged("TaskGroups");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -30288,16 +30369,16 @@ namespace DeusO.AES70.Controller {
           _Slots = tmp;
           OnPropertyChanged("Slots");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="State" />, <see cref="Tasks" />, <see cref="TaskGroups" />, <see cref="Slots" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -30391,6 +30472,10 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Fetch all properties, i.e. 
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -30486,6 +30571,9 @@ namespace DeusO.AES70.Controller {
   
     private Dictionary<System.UInt32, System.UInt16> _ConnectorPins;
   
+    /// <summary>
+    /// Fetches <see cref="ConnectorPins" /> from the remote device.
+    /// </summary>
     public async Task FetchConnectorPins() {
       try {
         var tmp = await GetConnectorPins();
@@ -30520,6 +30608,9 @@ namespace DeusO.AES70.Controller {
   
     private System.Byte[] _IDAdvertised;
   
+    /// <summary>
+    /// Fetches <see cref="IDAdvertised" /> from the remote device.
+    /// </summary>
     public async Task FetchIDAdvertised() {
       try {
         var tmp = await GetIDAdvertised();
@@ -30546,15 +30637,15 @@ namespace DeusO.AES70.Controller {
         return _IDAdvertised;
       }
       set {
-        SetIDAdvertised(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetIDAdvertised(value));
       }
     }
   
     private System.UInt32? _Network;
   
+    /// <summary>
+    /// Fetches <see cref="Network" /> from the remote device.
+    /// </summary>
     public async Task FetchNetwork() {
       try {
         var tmp = await GetNetwork();
@@ -30580,15 +30671,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetNetwork(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetNetwork(value.Value));
       }
     }
   
     private System.Byte[] _RemoteChannelID;
   
+    /// <summary>
+    /// Fetches <see cref="RemoteChannelID" /> from the remote device.
+    /// </summary>
     public async Task FetchRemoteChannelID() {
       try {
         var tmp = await GetRemoteChannelID();
@@ -30611,15 +30702,15 @@ namespace DeusO.AES70.Controller {
         return _RemoteChannelID;
       }
       set {
-        SetRemoteChannelID(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetRemoteChannelID(value));
       }
     }
   
     private OcaNetworkMediaSourceOrSink _SourceOrSink;
   
+    /// <summary>
+    /// Fetches <see cref="SourceOrSink" /> from the remote device.
+    /// </summary>
     public async Task FetchSourceOrSink() {
       try {
         var tmp = await GetSourceOrSink();
@@ -30648,6 +30739,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkSignalChannelStatus _Status;
   
+    /// <summary>
+    /// Fetches <see cref="Status" /> from the remote device.
+    /// </summary>
     public async Task FetchStatus() {
       try {
         var tmp = await GetStatus();
@@ -30974,10 +31068,6 @@ namespace DeusO.AES70.Controller {
           _ConnectorPins = tmp;
           OnPropertyChanged("ConnectorPins");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -30989,10 +31079,6 @@ namespace DeusO.AES70.Controller {
         {
           _IDAdvertised = tmp;
           OnPropertyChanged("IDAdvertised");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -31006,10 +31092,6 @@ namespace DeusO.AES70.Controller {
           _Network = tmp;
           OnPropertyChanged("Network");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -31021,10 +31103,6 @@ namespace DeusO.AES70.Controller {
         {
           _RemoteChannelID = tmp;
           OnPropertyChanged("RemoteChannelID");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -31038,10 +31116,6 @@ namespace DeusO.AES70.Controller {
           _SourceOrSink = tmp;
           OnPropertyChanged("SourceOrSink");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -31054,16 +31128,16 @@ namespace DeusO.AES70.Controller {
           _Status = tmp;
           OnPropertyChanged("Status");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="ConnectorPins" />, <see cref="IDAdvertised" />, <see cref="Network" />, <see cref="RemoteChannelID" />, <see cref="SourceOrSink" />, <see cref="Status" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -31101,6 +31175,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkLinkType _LinkType;
   
+    /// <summary>
+    /// Fetches <see cref="LinkType" /> from the remote device.
+    /// </summary>
     public async Task FetchLinkType() {
       try {
         var tmp = await GetLinkType();
@@ -31129,6 +31206,9 @@ namespace DeusO.AES70.Controller {
   
     private System.Byte[] _IDAdvertised;
   
+    /// <summary>
+    /// Fetches <see cref="IDAdvertised" /> from the remote device.
+    /// </summary>
     public async Task FetchIDAdvertised() {
       try {
         var tmp = await GetIDAdvertised();
@@ -31157,15 +31237,15 @@ namespace DeusO.AES70.Controller {
         return _IDAdvertised;
       }
       set {
-        SetIDAdvertised(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetIDAdvertised(value));
       }
     }
   
     private OcaNetworkControlProtocol _ControlProtocol;
   
+    /// <summary>
+    /// Fetches <see cref="ControlProtocol" /> from the remote device.
+    /// </summary>
     public async Task FetchControlProtocol() {
       try {
         var tmp = await GetControlProtocol();
@@ -31192,6 +31272,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkMediaProtocol _MediaProtocol;
   
+    /// <summary>
+    /// Fetches <see cref="MediaProtocol" /> from the remote device.
+    /// </summary>
     public async Task FetchMediaProtocol() {
       try {
         var tmp = await GetMediaProtocol();
@@ -31218,6 +31301,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkStatus _Status;
   
+    /// <summary>
+    /// Fetches <see cref="Status" /> from the remote device.
+    /// </summary>
     public async Task FetchStatus() {
       try {
         var tmp = await GetStatus();
@@ -31243,6 +31329,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkSystemInterfaceID[] _SystemInterfaces;
   
+    /// <summary>
+    /// Fetches <see cref="SystemInterfaces" /> from the remote device.
+    /// </summary>
     public async Task FetchSystemInterfaces() {
       try {
         var tmp = await GetSystemInterfaces();
@@ -31270,15 +31359,15 @@ namespace DeusO.AES70.Controller {
         return _SystemInterfaces;
       }
       set {
-        SetSystemInterfaces(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetSystemInterfaces(value));
       }
     }
   
     private System.UInt32[] _MediaPorts;
   
+    /// <summary>
+    /// Fetches <see cref="MediaPorts" /> from the remote device.
+    /// </summary>
     public async Task FetchMediaPorts() {
       try {
         var tmp = await GetMediaPorts();
@@ -31305,6 +31394,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkStatistics _Statistics;
   
+    /// <summary>
+    /// Fetches <see cref="Statistics" /> from the remote device.
+    /// </summary>
     public async Task FetchStatistics() {
       try {
         var tmp = await GetStatistics();
@@ -31628,10 +31720,6 @@ namespace DeusO.AES70.Controller {
           _LinkType = tmp;
           OnPropertyChanged("LinkType");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -31643,10 +31731,6 @@ namespace DeusO.AES70.Controller {
         {
           _IDAdvertised = tmp;
           OnPropertyChanged("IDAdvertised");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -31660,10 +31744,6 @@ namespace DeusO.AES70.Controller {
           _ControlProtocol = tmp;
           OnPropertyChanged("ControlProtocol");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -31675,10 +31755,6 @@ namespace DeusO.AES70.Controller {
         {
           _MediaProtocol = tmp;
           OnPropertyChanged("MediaProtocol");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -31692,10 +31768,6 @@ namespace DeusO.AES70.Controller {
           _Status = tmp;
           OnPropertyChanged("Status");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -31707,10 +31779,6 @@ namespace DeusO.AES70.Controller {
         {
           _SystemInterfaces = tmp;
           OnPropertyChanged("SystemInterfaces");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -31724,10 +31792,6 @@ namespace DeusO.AES70.Controller {
           _MediaPorts = tmp;
           OnPropertyChanged("MediaPorts");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -31740,16 +31804,16 @@ namespace DeusO.AES70.Controller {
           _Statistics = tmp;
           OnPropertyChanged("Statistics");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="LinkType" />, <see cref="IDAdvertised" />, <see cref="ControlProtocol" />, <see cref="MediaProtocol" />, <see cref="Status" />, <see cref="SystemInterfaces" />, <see cref="MediaPorts" />, <see cref="Statistics" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -31796,6 +31860,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaRamperState _State;
   
+    /// <summary>
+    /// Fetches <see cref="State" /> from the remote device.
+    /// </summary>
     public async Task FetchState() {
       try {
         var tmp = await GetState();
@@ -31821,6 +31888,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaProperty _RampedProperty;
   
+    /// <summary>
+    /// Fetches <see cref="RampedProperty" /> from the remote device.
+    /// </summary>
     public async Task FetchRampedProperty() {
       try {
         var tmp = await GetRampedProperty();
@@ -31843,15 +31913,15 @@ namespace DeusO.AES70.Controller {
         return _RampedProperty;
       }
       set {
-        SetRampedProperty(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetRampedProperty(value));
       }
     }
   
     private OcaTimeMode _TimeMode;
   
+    /// <summary>
+    /// Fetches <see cref="TimeMode" /> from the remote device.
+    /// </summary>
     public async Task FetchTimeMode() {
       try {
         var tmp = await GetTimeMode();
@@ -31874,15 +31944,15 @@ namespace DeusO.AES70.Controller {
         return _TimeMode;
       }
       set {
-        SetTimeMode(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetTimeMode(value));
       }
     }
   
     private System.UInt64? _StartTime;
   
+    /// <summary>
+    /// Fetches <see cref="StartTime" /> from the remote device.
+    /// </summary>
     public async Task FetchStartTime() {
       try {
         var tmp = await GetStartTime();
@@ -31910,17 +31980,21 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetStartTime(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetStartTime(value.Value));
       }
     }
   
     private System.Single? _Duration;
+  
+    /// <summary>Minimum value of <see cref="Duration" /></summary>
     public System.Single? MinDuration;
+  
+    /// <summary>Maximum value of <see cref="Duration" /></summary>
     public System.Single? MaxDuration;
   
+    /// <summary>
+    /// Fetches <see cref="Duration" /> from the remote device.
+    /// </summary>
     public async Task FetchDuration() {
       try {
         var tmp = await GetDuration();
@@ -31949,15 +32023,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetDuration(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetDuration(value.Value));
       }
     }
   
     private OcaRamperInterpolationLaw _InterpolationLaw;
   
+    /// <summary>
+    /// Fetches <see cref="InterpolationLaw" /> from the remote device.
+    /// </summary>
     public async Task FetchInterpolationLaw() {
       try {
         var tmp = await GetInterpolationLaw();
@@ -31980,15 +32054,15 @@ namespace DeusO.AES70.Controller {
         return _InterpolationLaw;
       }
       set {
-        SetInterpolationLaw(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetInterpolationLaw(value));
       }
     }
   
     private System.Double? _Goal;
   
+    /// <summary>
+    /// Fetches <see cref="Goal" /> from the remote device.
+    /// </summary>
     public async Task FetchGoal() {
       try {
         var tmp = await GetGoal();
@@ -32013,10 +32087,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetGoal(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetGoal(value.Value));
       }
     }
   
@@ -32406,10 +32477,6 @@ namespace DeusO.AES70.Controller {
           _State = tmp;
           OnPropertyChanged("State");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -32421,10 +32488,6 @@ namespace DeusO.AES70.Controller {
         {
           _RampedProperty = tmp;
           OnPropertyChanged("RampedProperty");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -32438,10 +32501,6 @@ namespace DeusO.AES70.Controller {
           _TimeMode = tmp;
           OnPropertyChanged("TimeMode");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -32453,10 +32512,6 @@ namespace DeusO.AES70.Controller {
         {
           _StartTime = tmp;
           OnPropertyChanged("StartTime");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -32482,10 +32537,6 @@ namespace DeusO.AES70.Controller {
           OnPropertyChanged("MaxDuration");
         }
         */
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -32497,10 +32548,6 @@ namespace DeusO.AES70.Controller {
         {
           _InterpolationLaw = tmp;
           OnPropertyChanged("InterpolationLaw");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -32514,16 +32561,16 @@ namespace DeusO.AES70.Controller {
           _Goal = tmp;
           OnPropertyChanged("Goal");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="State" />, <see cref="RampedProperty" />, <see cref="TimeMode" />, <see cref="StartTime" />, <see cref="Duration" />, <see cref="InterpolationLaw" />, <see cref="Goal" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -32555,6 +32602,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaMediaClockType _Type;
   
+    /// <summary>
+    /// Fetches <see cref="Type" /> from the remote device.
+    /// </summary>
     public async Task FetchType() {
       try {
         var tmp = await GetMediaClockType();
@@ -32577,15 +32627,15 @@ namespace DeusO.AES70.Controller {
         return _Type;
       }
       set {
-        SetType(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetType(value));
       }
     }
   
     private System.UInt16? _DomainID;
   
+    /// <summary>
+    /// Fetches <see cref="DomainID" /> from the remote device.
+    /// </summary>
     public async Task FetchDomainID() {
       try {
         var tmp = await GetDomainID();
@@ -32610,10 +32660,7 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetDomainID(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetDomainID(value.Value));
       }
     }
   
@@ -32621,6 +32668,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaMediaClockLockState _LockState;
   
+    /// <summary>
+    /// Fetches <see cref="LockState" /> from the remote device.
+    /// </summary>
     public async Task FetchLockState() {
       try {
         var tmp = await GetLockState();
@@ -32863,10 +32913,6 @@ namespace DeusO.AES70.Controller {
           _Type = tmp;
           OnPropertyChanged("Type");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -32878,10 +32924,6 @@ namespace DeusO.AES70.Controller {
         {
           _DomainID = tmp;
           OnPropertyChanged("DomainID");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -32895,16 +32937,16 @@ namespace DeusO.AES70.Controller {
           _LockState = tmp;
           OnPropertyChanged("LockState");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Type" />, <see cref="DomainID" />, <see cref="LockState" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -32940,6 +32982,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkControlProtocol _ControlProtocol;
   
+    /// <summary>
+    /// Fetches <see cref="ControlProtocol" /> from the remote device.
+    /// </summary>
     public async Task FetchControlProtocol() {
       try {
         var tmp = await GetControlProtocol();
@@ -32966,6 +33011,9 @@ namespace DeusO.AES70.Controller {
   
     private System.Byte[] _IDAdvertised;
   
+    /// <summary>
+    /// Fetches <see cref="IDAdvertised" /> from the remote device.
+    /// </summary>
     public async Task FetchIDAdvertised() {
       try {
         var tmp = await GetIDAdvertised();
@@ -32990,15 +33038,15 @@ namespace DeusO.AES70.Controller {
         return _IDAdvertised;
       }
       set {
-        SetIDAdvertised(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetIDAdvertised(value));
       }
     }
   
     private OcaNetworkLinkType _LinkType;
   
+    /// <summary>
+    /// Fetches <see cref="LinkType" /> from the remote device.
+    /// </summary>
     public async Task FetchLinkType() {
       try {
         var tmp = await GetLinkType();
@@ -33027,6 +33075,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkMediaProtocol _MediaProtocol;
   
+    /// <summary>
+    /// Fetches <see cref="MediaProtocol" /> from the remote device.
+    /// </summary>
     public async Task FetchMediaProtocol() {
       try {
         var tmp = await GetMediaProtocol();
@@ -33053,6 +33104,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[] _SignalChannelsSink;
   
+    /// <summary>
+    /// Fetches <see cref="SignalChannelsSink" /> from the remote device.
+    /// </summary>
     public async Task FetchSignalChannelsSink() {
       try {
         var tmp = await GetSignalChannelsSink();
@@ -33076,15 +33130,15 @@ namespace DeusO.AES70.Controller {
         return _SignalChannelsSink;
       }
       set {
-        SetSignalChannelsSink(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetSignalChannelsSink(value));
       }
     }
   
     private System.UInt32[] _SignalChannelsSource;
   
+    /// <summary>
+    /// Fetches <see cref="SignalChannelsSource" /> from the remote device.
+    /// </summary>
     public async Task FetchSignalChannelsSource() {
       try {
         var tmp = await GetSignalChannelsSource();
@@ -33108,15 +33162,15 @@ namespace DeusO.AES70.Controller {
         return _SignalChannelsSource;
       }
       set {
-        SetSignalChannelsSource(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetSignalChannelsSource(value));
       }
     }
   
     private OcaNetworkStatistics _Statistics;
   
+    /// <summary>
+    /// Fetches <see cref="Statistics" /> from the remote device.
+    /// </summary>
     public async Task FetchStatistics() {
       try {
         var tmp = await GetStatistics();
@@ -33142,6 +33196,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkStatus _Status;
   
+    /// <summary>
+    /// Fetches <see cref="Status" /> from the remote device.
+    /// </summary>
     public async Task FetchStatus() {
       try {
         var tmp = await GetStatus();
@@ -33167,6 +33224,9 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[] _StreamConnectorsSink;
   
+    /// <summary>
+    /// Fetches <see cref="StreamConnectorsSink" /> from the remote device.
+    /// </summary>
     public async Task FetchStreamConnectorsSink() {
       try {
         var tmp = await GetStreamConnectorsSink();
@@ -33190,15 +33250,15 @@ namespace DeusO.AES70.Controller {
         return _StreamConnectorsSink;
       }
       set {
-        SetStreamConnectorsSink(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetStreamConnectorsSink(value));
       }
     }
   
     private System.UInt32[] _StreamConnectorsSource;
   
+    /// <summary>
+    /// Fetches <see cref="StreamConnectorsSource" /> from the remote device.
+    /// </summary>
     public async Task FetchStreamConnectorsSource() {
       try {
         var tmp = await GetStreamConnectorsSource();
@@ -33222,15 +33282,15 @@ namespace DeusO.AES70.Controller {
         return _StreamConnectorsSource;
       }
       set {
-        SetStreamConnectorsSource(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetStreamConnectorsSource(value));
       }
     }
   
     private OcaNetworkSystemInterfaceID[] _SystemInterfaces;
   
+    /// <summary>
+    /// Fetches <see cref="SystemInterfaces" /> from the remote device.
+    /// </summary>
     public async Task FetchSystemInterfaces() {
       try {
         var tmp = await GetSystemInterfaces();
@@ -33258,10 +33318,7 @@ namespace DeusO.AES70.Controller {
         return _SystemInterfaces;
       }
       set {
-        SetSystemInterfaces(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetSystemInterfaces(value));
       }
     }
   
@@ -33784,10 +33841,6 @@ namespace DeusO.AES70.Controller {
           _ControlProtocol = tmp;
           OnPropertyChanged("ControlProtocol");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -33799,10 +33852,6 @@ namespace DeusO.AES70.Controller {
         {
           _IDAdvertised = tmp;
           OnPropertyChanged("IDAdvertised");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -33816,10 +33865,6 @@ namespace DeusO.AES70.Controller {
           _LinkType = tmp;
           OnPropertyChanged("LinkType");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -33831,10 +33876,6 @@ namespace DeusO.AES70.Controller {
         {
           _MediaProtocol = tmp;
           OnPropertyChanged("MediaProtocol");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -33848,10 +33889,6 @@ namespace DeusO.AES70.Controller {
           _SignalChannelsSink = tmp;
           OnPropertyChanged("SignalChannelsSink");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -33863,10 +33900,6 @@ namespace DeusO.AES70.Controller {
         {
           _SignalChannelsSource = tmp;
           OnPropertyChanged("SignalChannelsSource");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -33880,10 +33913,6 @@ namespace DeusO.AES70.Controller {
           _Statistics = tmp;
           OnPropertyChanged("Statistics");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -33895,10 +33924,6 @@ namespace DeusO.AES70.Controller {
         {
           _Status = tmp;
           OnPropertyChanged("Status");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -33912,10 +33937,6 @@ namespace DeusO.AES70.Controller {
           _StreamConnectorsSink = tmp;
           OnPropertyChanged("StreamConnectorsSink");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -33927,10 +33948,6 @@ namespace DeusO.AES70.Controller {
         {
           _StreamConnectorsSource = tmp;
           OnPropertyChanged("StreamConnectorsSource");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -33944,16 +33961,16 @@ namespace DeusO.AES70.Controller {
           _SystemInterfaces = tmp;
           OnPropertyChanged("SystemInterfaces");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="ControlProtocol" />, <see cref="IDAdvertised" />, <see cref="LinkType" />, <see cref="MediaProtocol" />, <see cref="SignalChannelsSink" />, <see cref="SignalChannelsSource" />, <see cref="Statistics" />, <see cref="Status" />, <see cref="StreamConnectorsSink" />, <see cref="StreamConnectorsSource" />, <see cref="SystemInterfaces" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
@@ -34017,6 +34034,9 @@ namespace DeusO.AES70.Controller {
   
     private System.Byte[] _IDAdvertised;
   
+    /// <summary>
+    /// Fetches <see cref="IDAdvertised" /> from the remote device.
+    /// </summary>
     public async Task FetchIDAdvertised() {
       try {
         var tmp = await GetIDAdvertised();
@@ -34041,15 +34061,15 @@ namespace DeusO.AES70.Controller {
         return _IDAdvertised;
       }
       set {
-        SetIDAdvertised(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetIDAdvertised(value));
       }
     }
   
     private System.UInt32? _OwnerNetwork;
   
+    /// <summary>
+    /// Fetches <see cref="OwnerNetwork" /> from the remote device.
+    /// </summary>
     public async Task FetchOwnerNetwork() {
       try {
         var tmp = await GetOwnerNetwork();
@@ -34080,15 +34100,15 @@ namespace DeusO.AES70.Controller {
       set {
         if (!value.HasValue)
           throw new ArgumentException("Argument cannot be null.");
-        SetOwnerNetwork(value.Value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetOwnerNetwork(value.Value));
       }
     }
   
     private Dictionary<System.UInt16, System.UInt32> _Pins;
   
+    /// <summary>
+    /// Fetches <see cref="Pins" /> from the remote device.
+    /// </summary>
     public async Task FetchPins() {
       try {
         var tmp = await GetPins();
@@ -34119,6 +34139,9 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkMediaSourceOrSink _SourceOrSink;
   
+    /// <summary>
+    /// Fetches <see cref="SourceOrSink" /> from the remote device.
+    /// </summary>
     public async Task FetchSourceOrSink() {
       try {
         var tmp = await GetSourceOrSink();
@@ -34142,15 +34165,15 @@ namespace DeusO.AES70.Controller {
         return _SourceOrSink;
       }
       set {
-        SetSourceOrSink(value)
-          .ContinueWith(
-            t => OnAsyncError(t.Exception),
-            TaskContinuationOptions.OnlyOnFaulted);
+        HandleAsyncError(SetSourceOrSink(value));
       }
     }
   
     private OcaStreamConnectorStatus _Status;
   
+    /// <summary>
+    /// Fetches <see cref="Status" /> from the remote device.
+    /// </summary>
     public async Task FetchStatus() {
       try {
         var tmp = await GetStatus();
@@ -34176,6 +34199,9 @@ namespace DeusO.AES70.Controller {
   
     private Dictionary<System.UInt16, OcaStream> _Streams;
   
+    /// <summary>
+    /// Fetches <see cref="Streams" /> from the remote device.
+    /// </summary>
     public async Task FetchStreams() {
       try {
         var tmp = await GetStreams();
@@ -34499,10 +34525,6 @@ namespace DeusO.AES70.Controller {
           _IDAdvertised = tmp;
           OnPropertyChanged("IDAdvertised");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -34514,10 +34536,6 @@ namespace DeusO.AES70.Controller {
         {
           _OwnerNetwork = tmp;
           OnPropertyChanged("OwnerNetwork");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -34531,10 +34549,6 @@ namespace DeusO.AES70.Controller {
           _Pins = tmp;
           OnPropertyChanged("Pins");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -34546,10 +34560,6 @@ namespace DeusO.AES70.Controller {
         {
           _SourceOrSink = tmp;
           OnPropertyChanged("SourceOrSink");
-        }
-        else
-        {
-          /// Warning
         }
   
         return;
@@ -34563,10 +34573,6 @@ namespace DeusO.AES70.Controller {
           _Status = tmp;
           OnPropertyChanged("Status");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
@@ -34579,16 +34585,16 @@ namespace DeusO.AES70.Controller {
           _Streams = tmp;
           OnPropertyChanged("Streams");
         }
-        else
-        {
-          /// Warning
-        }
   
         return;
       }
   
     }
   
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="IDAdvertised" />, <see cref="OwnerNetwork" />, <see cref="Pins" />, <see cref="SourceOrSink" />, <see cref="Status" />, <see cref="Streams" />
+    /// and those defined in the base class.
+    /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
