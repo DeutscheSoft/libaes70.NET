@@ -14,58 +14,6 @@ using System.Threading.Tasks;
 using DeusO.AES70;
 
 namespace DeusO.AES70.Controller {
-  public class ObjectBase : INotifyPropertyChanged {
-    public uint ObjectNumber;
-    public Device device;
-  
-    public ObjectBase(Device device, uint ObjectNumber) {
-      this.device = device;
-      this.ObjectNumber = ObjectNumber;
-    }
-  
-    public virtual string GetOcaPropertyName(OcaPropertyID id) {
-      return null;
-    }
-  
-    /// When using property setters to change a OCA properties the setter will
-    /// return immediately. If the corresponding asynchronous task generates
-    /// an exception, it will be emitted by this event.
-    public event EventHandler<Exception> AsyncError;
-  
-    protected void OnAsyncError(Exception e) {
-      var handler = AsyncError;
-      if (handler != null) handler(this, e);
-    }
-  
-    private static void OcaPropertyChangedHandler(object sender, Tuple<OcaPropertyID, System.Byte[], OcaPropertyChangeType> data) {
-      // Warn here?
-      (sender as ObjectBase).SynchronizeAllPropertiesHandler(data.Item1, data.Item2, data.Item3);
-    }
-  
-    public virtual void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
-  
-    }
-  
-    public virtual List<Task> FetchAllProperties() {
-      return new List<Task>();
-    }
-  
-    public virtual List<Task> SynchronizeAllProperties() {
-      if (this is OcaRoot) {
-        ((OcaRoot)this).OcaPropertyChanged += OcaPropertyChangedHandler;
-      }
-      return FetchAllProperties();
-    }
-  
-    public event PropertyChangedEventHandler PropertyChanged;
-  
-    protected void OnPropertyChanged(string propertyName = null) {
-      PropertyChangedEventHandler handler = PropertyChanged;
-      if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
-    }
-  }
-  
-  public delegate ObjectBase FactoryFunc(ushort[] ClassID, Device device, uint ObjectNumber);
   /// The abstract root class of which all OCA classes derive. It offers
   /// basic OCA functionality such as locking an object and generalized data
   /// access.

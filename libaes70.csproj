@@ -44,6 +44,7 @@
     <Compile Include="src\lib\Types.cs" />
     <Compile Include="src\lib\Connection.cs" />
     <Compile Include="src\lib\ProtocolDataUnits.cs" />
+    <Compile Include="src\lib\Controller\Base.cs" />
     <Compile Include="src\lib\Controller\Device.cs" />
     <Compile Include="src\lib\Controller\ControlClasses.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

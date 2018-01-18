@@ -2,6 +2,7 @@ LIBRARY_FILES = src/lib/OCP1.cs\
 		src/lib/ProtocolDataUnits.cs\
 		src/lib/Connection.cs\
 		src/lib/Types.cs\
+		src/lib/Controller/Base.cs\
 		src/lib/Controller/Device.cs\
 		src/lib/Controller/ControlClasses.cs
 TEST_LIBRARY_FILES = src/lib/TestHelpers.cs
