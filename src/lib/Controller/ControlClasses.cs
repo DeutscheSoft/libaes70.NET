@@ -14,22 +14,28 @@ using System.Threading.Tasks;
 using DeusO.AES70;
 
 namespace DeusO.AES70.Controller {
+  /// <summary>
   /// The abstract root class of which all OCA classes derive. It offers
   /// basic OCA functionality such as locking an object and generalized data
   /// access.
+  /// </summary>
   public class OcaRoot : ObjectBase
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This is a
     /// class property instead of an object property. This property will be
     /// overridden by each descendant class, in order to specify that class's
     /// ClassID.
+    /// </summary>
     public static readonly System.UInt16[] ClassID = { 1 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property will be
     /// overridden by each descendant class, in order to specify that class's
     /// ClassVersion.
+    /// </summary>
     public static readonly System.UInt16 ClassVersion = 2;
   
     private System.Boolean? _Lockable;
@@ -48,9 +54,11 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Read-only property that indicates whether the object is lockable or
     /// non-lockable. The property value must be set during construction of
     /// the object.
+    /// </summary>
     public System.Boolean? Lockable {
       get {
         return _Lockable;
@@ -73,8 +81,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Read-only text property that describes object's role in the device.
     /// Particularly useful for workers, e.g. "Input 1 Gain".
+    /// </summary>
     public System.String Role {
       get {
         return _Role;
@@ -85,9 +95,11 @@ namespace DeusO.AES70.Controller {
   
     public OcaRoot(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the class identification, a structure that contains the ClassID
     /// and ClassVersion. The return value indicates whether the property was
     /// successfully retrieved.
+    /// </summary>
     public async Task<OcaClassIdentification> GetClassIdentification()
     {
       Parameters p;
@@ -103,8 +115,10 @@ namespace DeusO.AES70.Controller {
       return ClassIdentification;
     }
     
+    /// <summary>
     /// Gets the value of the Lockable property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<System.Boolean> GetLockable()
     {
       Parameters p;
@@ -120,12 +134,14 @@ namespace DeusO.AES70.Controller {
       return lockable;
     }
     
+    /// <summary>
     /// Locks the object totally, so that it can only be accessed for reading
     /// or writing by the lockholder. If the device is read-only locked (by a
     /// prior call to LockReadonly()) when Lock() is called by the same
     /// lockholder, the lock state is upgraded to total. If the call is from a
     /// session other than the lockholder's, the call fails. The return value
     /// indicates whether the operation succeeded.
+    /// </summary>
     public async Task Lock()
     {
       Parameters p;
@@ -138,9 +154,11 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Unlocks the object so that it can be freely accessed again. This
     /// method can only succeed if it is called by the lockholder. The return
     /// value indicates whether the operation succeeded.
+    /// </summary>
     public async Task Unlock()
     {
       Parameters p;
@@ -153,8 +171,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Returns value of Role property. The return value indicates whether the
     /// operation succeeded.
+    /// </summary>
     public async Task<System.String> GetRole()
     {
       Parameters p;
@@ -170,6 +190,7 @@ namespace DeusO.AES70.Controller {
       return Role;
     }
     
+    /// <summary>
     /// Locks the object so that its objects only be modified by the
     /// lockholder, but others can still retrieve property values. If the
     /// device is locked (by a prior call to Lock() or LockReadonly()) when
@@ -177,6 +198,7 @@ namespace DeusO.AES70.Controller {
     /// to read-only. If the call is from a session other than the
     /// lockholder's, the call fails. The return value indicates whether the
     /// operation succeeded.
+    /// </summary>
     public async Task LockReadonly()
     {
       Parameters p;
@@ -213,9 +235,11 @@ namespace DeusO.AES70.Controller {
       handler(this, new Tuple<OcaPropertyID, System.Byte[], OcaPropertyChangeType>(PropertyID, PropertyValue, ChangeType));
     }
     
+    /// <summary>
     /// General event that is emitted when a property changes. In each setter
     /// method (of derived classes) this event must be raised with the proper
     /// derived event data structure.
+    /// </summary>
     public event EventHandler<Tuple<OcaPropertyID, System.Byte[], OcaPropertyChangeType>> OcaPropertyChanged
     {
       add {
@@ -310,19 +334,25 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Abstract base class for classes that represent the device's
   /// application and support functions.
+  /// </summary>
   public class OcaWorker : OcaRoot
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This is a
     /// class property instead of an object property. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Boolean? _Enabled;
@@ -341,11 +371,13 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Read/write property that indicates whether the worker object is
     /// enabled in the device. If an object is disabled it cannot be used by
     /// the application. Note that the behavior of a disabled object depends
     /// on the object itself (e.g. a disabled chime generator is silent, a
     /// disabled equalizer is flat, etc.).
+    /// </summary>
     public System.Boolean? Enabled {
       get {
         return _Enabled;
@@ -376,9 +408,11 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// The list of (input and output) OCA ports the worker object has. Note
     /// that a worker object can have no ports (in which case the list is
     /// empty).
+    /// </summary>
     public OcaPort[] Ports {
       get {
         return _Ports;
@@ -401,9 +435,11 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Specific label of the worker. Can be used to provide human readable
     /// information about the worker. The label can be get and set over the
     /// network.
+    /// </summary>
     public System.String Label {
       get {
         return _Label;
@@ -432,7 +468,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Object number of block that contains this worker.
+    /// </summary>
     public System.UInt32? Owner {
       get {
         return _Owner;
@@ -455,8 +493,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Processing latency of this object. Optional. Readonly or readwrite,
     /// depending on implementation.
+    /// </summary>
     public System.Single? Latency {
       get {
         return _Latency;
@@ -475,8 +515,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaWorker(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value of the Enabled property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<System.Boolean> GetEnabled()
     {
       Parameters p;
@@ -492,8 +534,10 @@ namespace DeusO.AES70.Controller {
       return enabled;
     }
     
+    /// <summary>
     /// Sets the value of the Enabled property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetEnabled(System.Boolean enabled)
     {
       Parameters p;
@@ -517,8 +561,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Adds an input or output port.. The return value indicates whether the
     /// port was successfully added.
+    /// </summary>
     public async Task<OcaPortID> AddPort(System.String Label, OcaPortMode Mode)
     {
       Parameters p;
@@ -547,8 +593,10 @@ namespace DeusO.AES70.Controller {
       return ID;
     }
     
+    /// <summary>
     /// Deletes an input or output port.. The return value indicates whether
     /// the port was successfully deleted.
+    /// </summary>
     public async Task DeletePort(OcaPortID ID)
     {
       Parameters p;
@@ -572,8 +620,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the list of ports owned by the Worker object. The return value
     /// indicates whether the list was successfully retrieved.
+    /// </summary>
     public async Task<OcaPort[]> GetPorts()
     {
       Parameters p;
@@ -589,8 +639,10 @@ namespace DeusO.AES70.Controller {
       return OcaPorts;
     }
     
+    /// <summary>
     /// Gets the name of the designated port. The return value indicates
     /// whether the name was successfully retrieved.
+    /// </summary>
     public async Task<System.String> GetPortName(OcaPortID PortID)
     {
       Parameters p;
@@ -617,8 +669,10 @@ namespace DeusO.AES70.Controller {
       return Name;
     }
     
+    /// <summary>
     /// Sets the name of the designated port. The return value indicates
     /// whether the name was successfully set.
+    /// </summary>
     public async Task SetPortName(OcaPortID PortID, System.String Name)
     {
       Parameters p;
@@ -644,8 +698,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the Label property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<System.String> GetLabel()
     {
       Parameters p;
@@ -661,8 +717,10 @@ namespace DeusO.AES70.Controller {
       return label;
     }
     
+    /// <summary>
     /// Sets the value of the Label property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetLabel(System.String label)
     {
       Parameters p;
@@ -686,8 +744,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the Owner property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<System.UInt32> GetOwner()
     {
       Parameters p;
@@ -703,8 +763,10 @@ namespace DeusO.AES70.Controller {
       return owner;
     }
     
+    /// <summary>
     /// Gets the value of the Latency property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<System.Single> GetLatency()
     {
       Parameters p;
@@ -720,8 +782,10 @@ namespace DeusO.AES70.Controller {
       return latency;
     }
     
+    /// <summary>
     /// Sets the value of the Latency property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetLatency(System.Single latency)
     {
       Parameters p;
@@ -745,8 +809,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Returns path from the given object down to root. The return value
     /// indicates whether the operation succeeded. Added in version 2.
+    /// </summary>
     public async Task<Arguments<System.String[], System.UInt32[]>> GetPath()
     {
       Parameters p;
@@ -903,15 +969,21 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Abstract base class for all actuators (i.e. devices that affect the
   /// routing and/or content of the audio signal, or provide ancillary
   /// functions such as power).
+  /// </summary>
   public class OcaActuator : OcaWorker
   {
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1 };
   
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
   
@@ -921,17 +993,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Signal mute.
+  /// </summary>
   public class OcaMute : OcaActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 2 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private OcaMuteState _State;
@@ -950,7 +1028,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Current state of the mute.
+    /// </summary>
     public OcaMuteState State {
       get {
         return _State;
@@ -967,8 +1047,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaMute(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the current mute state. The return value indicates whether the
     /// state was successfully retrieved.
+    /// </summary>
     public async Task<OcaMuteState> GetState()
     {
       Parameters p;
@@ -984,8 +1066,10 @@ namespace DeusO.AES70.Controller {
       return state;
     }
     
+    /// <summary>
     /// Sets the mute state (i.e. value of the State property). The return
     /// value indicates whether the state was successfully set.
+    /// </summary>
     public async Task SetState(OcaMuteState state)
     {
       Parameters p;
@@ -1058,17 +1142,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Signal inverter
+  /// </summary>
   public class OcaPolarity : OcaActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 3 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private OcaPolarityState _State;
@@ -1087,7 +1177,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Current state of the inverter - {noninverted, inverted].
+    /// </summary>
     public OcaPolarityState State {
       get {
         return _State;
@@ -1104,8 +1196,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaPolarity(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the current inverter state. The return value indicates whether
     /// the state was successfully retrieved.
+    /// </summary>
     public async Task<OcaPolarityState> GetState()
     {
       Parameters p;
@@ -1121,8 +1215,10 @@ namespace DeusO.AES70.Controller {
       return state;
     }
     
+    /// <summary>
     /// Sets the inversion state (i.e. value of the State property). The
     /// return value indicates whether the state was successfully set.
+    /// </summary>
     public async Task SetState(OcaPolarityState state)
     {
       Parameters p;
@@ -1195,17 +1291,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// (n)-position single-pole switch.
+  /// </summary>
   public class OcaSwitch : OcaActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 4 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.UInt16? _Position;
@@ -1230,8 +1332,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// The current position of the switch. Positions shall be numbered from 1
     /// to n.
+    /// </summary>
     public System.UInt16? Position {
       get {
         return _Position;
@@ -1262,7 +1366,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Vector of switch position names. Supplied by controller.
+    /// </summary>
     public System.String[] PositionNames {
       get {
         return _PositionNames;
@@ -1274,9 +1380,11 @@ namespace DeusO.AES70.Controller {
   
     public OcaSwitch(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value of the Position property and, optionally, its
     /// implementation min and max. The return value indicates whether the
     /// data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.UInt16, System.UInt16, System.UInt16>> GetPosition()
     {
       Parameters p;
@@ -1311,8 +1419,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the Position property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetPosition(System.UInt16 position)
     {
       Parameters p;
@@ -1336,8 +1446,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the name assigned to a given switch position. The return value
     /// indicates whether the name was successfully retrieved.
+    /// </summary>
     public async Task<System.String> GetPositionName(System.UInt16 Index)
     {
       Parameters p;
@@ -1364,8 +1476,10 @@ namespace DeusO.AES70.Controller {
       return Name;
     }
     
+    /// <summary>
     /// Assigns a name to a given switch position. The return value indicates
     /// whether the name was successfully assigned.
+    /// </summary>
     public async Task SetPositionName(System.UInt16 Index, System.String Name)
     {
       Parameters p;
@@ -1391,8 +1505,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets list of names assigned to the switch's positions. The return
     /// value indicates whether the names were successfully retrieved.
+    /// </summary>
     public async Task<System.String[]> GetPositionNames()
     {
       Parameters p;
@@ -1408,8 +1524,10 @@ namespace DeusO.AES70.Controller {
       return Names;
     }
     
+    /// <summary>
     /// Assigns names to the switch's positions. The return value indicates
     /// whether the names were successfully assigned.
+    /// </summary>
     public async Task SetPositionNames(System.String[] Names)
     {
       Parameters p;
@@ -1433,8 +1551,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the Enabled flag assigned to a given switch position. The return
     /// value indicates whether the flag was successfully retrieved.
+    /// </summary>
     public async Task<System.Boolean> GetPositionEnabled(System.UInt16 Index)
     {
       Parameters p;
@@ -1461,8 +1581,10 @@ namespace DeusO.AES70.Controller {
       return enabled;
     }
     
+    /// <summary>
     /// Sets the Enabled flag assigned to a given switch position. The return
     /// value indicates whether the flag was successfully set.
+    /// </summary>
     public async Task SetPositionEnabled(System.UInt16 Index, System.Boolean enabled)
     {
       Parameters p;
@@ -1488,8 +1610,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets list of Enabled flags assigned to the switch's positions. The
     /// return value indicates whether the flags were successfully retrieved.
+    /// </summary>
     public async Task<System.Boolean[]> GetPositionEnableds()
     {
       Parameters p;
@@ -1505,8 +1629,10 @@ namespace DeusO.AES70.Controller {
       return enableds;
     }
     
+    /// <summary>
     /// Sets list of Enabled flags for the switch's positions. The return
     /// value indicates whether the flags were successfully set.
+    /// </summary>
     public async Task SetPositionEnableds(System.Boolean[] enableds)
     {
       Parameters p;
@@ -1612,17 +1738,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Gain (or attenuation) element.
+  /// </summary>
   public class OcaGain : OcaActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 5 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Gain;
@@ -1647,7 +1779,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Gain in dB.
+    /// </summary>
     public System.Single? Gain {
       get {
         return _Gain;
@@ -1666,8 +1800,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaGain(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Gain property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetGain()
     {
       Parameters p;
@@ -1702,8 +1838,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the Gain property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetGain(System.Single Gain)
     {
       Parameters p;
@@ -1788,17 +1926,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Pan or Balance control.
+  /// </summary>
   public class OcaPanBalance : OcaActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 6 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Position;
@@ -1823,8 +1967,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Pan position. Range = -1.0 to +1.0. -1.0 is 100% left, +1.0 is 100%
     /// right.
+    /// </summary>
     public System.Single? Position {
       get {
         return _Position;
@@ -1861,8 +2007,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Midpoint gain. Normally, max=0dB, min=-6dB. May be readonly for
     /// pan/balance objects with fixed midpoint gains.
+    /// </summary>
     public System.Single? MidpointGain {
       get {
         return _MidpointGain;
@@ -1881,8 +2029,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaPanBalance(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Position property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetPosition()
     {
       Parameters p;
@@ -1917,8 +2067,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the Position property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetPosition(System.Single Position)
     {
       Parameters p;
@@ -1942,8 +2094,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value and limits of the MidpointGain property. The return
     /// value indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetMidpointGain()
     {
       Parameters p;
@@ -1978,8 +2132,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the MidpointGain property. The return value
     /// indicates whether the property was successfully set.
+    /// </summary>
     public async Task SetMidpointGain(System.Single Gain)
     {
       Parameters p;
@@ -2095,17 +2251,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Signal delay - basic version.
+  /// </summary>
   public class OcaDelay : OcaActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 7 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _DelayTime;
@@ -2130,7 +2292,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Delay in seconds.
+    /// </summary>
     public System.Single? DelayTime {
       get {
         return _DelayTime;
@@ -2149,8 +2313,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaDelay(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value of the DelayTime property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetDelayTime()
     {
       Parameters p;
@@ -2185,8 +2351,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the DelayTime property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetDelayTime(System.Single delayTime)
     {
       Parameters p;
@@ -2271,19 +2439,25 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Signal delay - extended version. Allows setting delay value in various
   /// units. Note that the inherited property 04p01 DelayTime is also
   /// supported by this class and reflects actual achieved delay in seconds.
+  /// </summary>
   public class OcaDelayExtended : OcaDelay
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 7, 1 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private OcaDelayValue _DelayValue;
@@ -2308,7 +2482,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Delay value.
+    /// </summary>
     public OcaDelayValue DelayValue {
       get {
         return _DelayValue;
@@ -2325,8 +2501,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaDelayExtended(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value of the DelayValue property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<OcaDelayValue, OcaDelayValue, OcaDelayValue>> GetDelayValue()
     {
       Parameters p;
@@ -2361,8 +2539,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the DelayValue property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetDelayValue(OcaDelayValue Value)
     {
       Parameters p;
@@ -2386,8 +2566,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Return current delay setting, converted to given units. The return
     /// value indicates whether the method has succeeded.
+    /// </summary>
     public async Task<OcaDelayValue> GetDelayValueConverted(OcaDelayUnit UoM)
     {
       Parameters p;
@@ -2475,17 +2657,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Simple frequency actuator.
+  /// </summary>
   public class OcaFrequencyActuator : OcaActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 8 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Frequency;
@@ -2510,7 +2698,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Frequency in Hertz.
+    /// </summary>
     public System.Single? Frequency {
       get {
         return _Frequency;
@@ -2529,8 +2719,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaFrequencyActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value of the Frequency property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetFrequency()
     {
       Parameters p;
@@ -2565,8 +2757,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the Frequency property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetFrequency(System.Single Frequency)
     {
       Parameters p;
@@ -2651,19 +2845,25 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// A classical analog-style filter - highpass, lowpass, bandpass, etc.,
   /// with shape characteristics such as Butterworth, Chebyshev, Bessel, and
   /// Linkwitz-Riley. Frequently used in loudspeaker crossover networks.
+  /// </summary>
   public class OcaFilterClassical : OcaActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 9 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Frequency;
@@ -2688,7 +2888,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// The frequency of the filter.
+    /// </summary>
     public System.Single? Frequency {
       get {
         return _Frequency;
@@ -2719,7 +2921,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Lowpass, highpass, bandpass, bandreject
+    /// </summary>
     public OcaFilterPassband Passband {
       get {
         return _Passband;
@@ -2748,7 +2952,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Shape family - Butterworth, Bessell, etc.
+    /// </summary>
     public OcaClassicalFilterShape Shape {
       get {
         return _Shape;
@@ -2783,7 +2989,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Filter order
+    /// </summary>
     public System.UInt16? Order {
       get {
         return _Order;
@@ -2820,8 +3028,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Ripple or other filter parameter, depending on shape. Not used by some
     /// shapes.
+    /// </summary>
     public System.Single? Parameter {
       get {
         return _Parameter;
@@ -2840,8 +3050,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaFilterClassical(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value of the Frequency property. The return value indicates
     /// if the property was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetFrequency()
     {
       Parameters p;
@@ -2876,8 +3088,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the Frequency property. The return value indicates
     /// if the property was successfully set.
+    /// </summary>
     public async Task SetFrequency(System.Single frequency)
     {
       Parameters p;
@@ -2901,8 +3115,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Returns the passband specification of the filter object. The return
     /// value indicates if the specification was successfully retrieved.
+    /// </summary>
     public async Task<OcaFilterPassband> GetPassband()
     {
       Parameters p;
@@ -2918,8 +3134,10 @@ namespace DeusO.AES70.Controller {
       return Passband;
     }
     
+    /// <summary>
     /// Sets the passband specification of the filter object. The return value
     /// indicates if the specification was successfully set.
+    /// </summary>
     public async Task SetPassband(OcaFilterPassband Passband)
     {
       Parameters p;
@@ -2943,8 +3161,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Returns the Shape property of the filter. The return value indicates
     /// if the property was successfully retrieved.
+    /// </summary>
     public async Task<OcaClassicalFilterShape> GetShape()
     {
       Parameters p;
@@ -2960,8 +3180,10 @@ namespace DeusO.AES70.Controller {
       return Shape;
     }
     
+    /// <summary>
     /// Sets the Shape property of the filter. The return value indicates if
     /// the property was successfully set.
+    /// </summary>
     public async Task SetShape(OcaClassicalFilterShape Shape)
     {
       Parameters p;
@@ -2985,8 +3207,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Returns the order of the filter. The return value indicates if the
     /// property was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.UInt16, System.UInt16, System.UInt16>> GetOrder()
     {
       Parameters p;
@@ -3021,8 +3245,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the order of the filter. The return value indicates if the
     /// property was successfully set.
+    /// </summary>
     public async Task SetOrder(System.UInt16 Order)
     {
       Parameters p;
@@ -3046,8 +3272,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Returns the filter parameter. The return value indicates if the
     /// property was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetParameter()
     {
       Parameters p;
@@ -3082,8 +3310,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the filter parameter. The return value indicates if the parameter
     /// was successfully set.
+    /// </summary>
     public async Task SetParameter(System.Single Parameter)
     {
       Parameters p;
@@ -3268,17 +3498,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// A parametric equalizer section with various shape options.
+  /// </summary>
   public class OcaFilterParametric : OcaActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 10 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Frequency;
@@ -3303,7 +3539,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// The frequency setpoint of the parametric filter.
+    /// </summary>
     public System.Single? Frequency {
       get {
         return _Frequency;
@@ -3334,7 +3572,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// The shape of the parametric filter - peak, shelf, etc.
+    /// </summary>
     public OcaParametricEQShape Shape {
       get {
         return _Shape;
@@ -3369,8 +3609,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Width parameter. For normal parametric implementations, this is the Q
     /// of the filter.
+    /// </summary>
     public System.Single? WidthParameter {
       get {
         return _WidthParameter;
@@ -3407,7 +3649,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// In-band gain of the parametric filter.
+    /// </summary>
     public System.Single? InBandGain {
       get {
         return _InBandGain;
@@ -3444,9 +3688,11 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Width parameter. For certain filter types, this parameter may be used
     /// to represent extra information about the shape of the transfer
     /// function.
+    /// </summary>
     public System.Single? ShapeParameter {
       get {
         return _ShapeParameter;
@@ -3465,8 +3711,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaFilterParametric(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the equalizer frequency setpoint. The return value indicates
     /// whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetFrequency()
     {
       Parameters p;
@@ -3501,8 +3749,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the equalizer frequency. The return value indicates whether the
     /// value was successfully set.
+    /// </summary>
     public async Task SetFrequency(System.Single Frequency)
     {
       Parameters p;
@@ -3526,8 +3776,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the curve shape of the equalizer. The return value indicates
     /// whether the data was successfully retrieved.
+    /// </summary>
     public async Task<OcaParametricEQShape> GetShape()
     {
       Parameters p;
@@ -3543,8 +3795,10 @@ namespace DeusO.AES70.Controller {
       return type;
     }
     
+    /// <summary>
     /// Sets the curve shape shape of the equalizer. The return value
     /// indicates whether the shape was successfully set.
+    /// </summary>
     public async Task SetShape(OcaParametricEQShape type)
     {
       Parameters p;
@@ -3568,8 +3822,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the width parameter property of the equalizer. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetWidthParameter()
     {
       Parameters p;
@@ -3604,8 +3860,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the width parameter property of the equalizer. The return value
     /// indicates whether the Q was successfully set.
+    /// </summary>
     public async Task SetWidthParameter(System.Single Width)
     {
       Parameters p;
@@ -3629,8 +3887,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Returns the in-band gain of the equalizer. The return value indicates
     /// whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetInbandGain()
     {
       Parameters p;
@@ -3665,8 +3925,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the in-band gain of the equalizer. The return value indicates
     /// whether the gain was successfully set.
+    /// </summary>
     public async Task SetInbandgain(System.Single gain)
     {
       Parameters p;
@@ -3690,8 +3952,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Returns the shape parameter of the equalizer. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetShapeParameter()
     {
       Parameters p;
@@ -3726,8 +3990,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the shape parameter of the equalizer. The return value indicates
     /// whether the parameter was successfully set.
+    /// </summary>
     public async Task SetShapeParameter(System.Single shape)
     {
       Parameters p;
@@ -3924,18 +4190,24 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// A generic Z-domain rational polynomial filter section: A(0) + A(1)z +
   /// A(2)z^2 + A(3)z^3 + ... B(0) + B(1)z + B(2)z^2 + B(3)z^3 + ...
+  /// </summary>
   public class OcaFilterPolynomial : OcaActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 11 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
   
@@ -3962,8 +4234,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Sample rate inside the filter. We can't assume it's the same as the
     /// device input or output rate.
+    /// </summary>
     public System.Single? SampleRate {
       get {
         return _SampleRate;
@@ -3994,8 +4268,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Maximum order of A[] and B[], i.e. the maximum size of the A[] and B[]
     /// arrays. Readonly.
+    /// </summary>
     public System.Byte? MaxOrder {
       get {
         return _MaxOrder;
@@ -4006,7 +4282,9 @@ namespace DeusO.AES70.Controller {
   
     public OcaFilterPolynomial(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Returns the polynomial coefficients used.
+    /// </summary>
     public async Task<Arguments<System.Single[], System.Single[]>> GetCoefficients()
     {
       Parameters p;
@@ -4038,7 +4316,9 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the polynomial coefficients.
+    /// </summary>
     public async Task SetCoefficients(System.Single[] A, System.Single[] B)
     {
       Parameters p;
@@ -4064,7 +4344,9 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the filter sampling rate.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetSampleRate()
     {
       Parameters p;
@@ -4099,7 +4381,9 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the filter sampling rate.
+    /// </summary>
     public async Task SetSampleRate(System.Single Rate)
     {
       Parameters p;
@@ -4123,8 +4407,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the maximum allowable order (= max number of array elements in
     /// numerator and for denominator arrays)
+    /// </summary>
     public async Task<System.Byte> GetMaxOrder()
     {
       Parameters p;
@@ -4224,17 +4510,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// A finite impulse response (FIR) filter.
+  /// </summary>
   public class OcaFilterFIR : OcaActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 12 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.UInt32? _Length;
@@ -4259,8 +4551,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Length of the filter, in samples. Readonly. Value is set when
     /// SetCoefficients(...) method executes.
+    /// </summary>
     public System.UInt32? Length {
       get {
         return _Length;
@@ -4283,8 +4577,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Array of FIR Coefficients. The size of the array (number of entries)
     /// is equal to the Order property plus 1.
+    /// </summary>
     public System.Single[] Coefficients {
       get {
         return _Coefficients;
@@ -4313,8 +4609,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Sample rate inside the filter. We can't assume it's the same as the
     /// device input or output rate.
+    /// </summary>
     public System.Single? SampleRate {
       get {
         return _SampleRate;
@@ -4333,8 +4631,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaFilterFIR(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the length of the FIR filter. The return value indicates whether
     /// the value was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.UInt32, System.UInt32, System.UInt32>> GetLength()
     {
       Parameters p;
@@ -4369,8 +4669,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Gets the coefficients of the FIR filter. The return value indicates
     /// whether the coefficients were successfully retrieved.
+    /// </summary>
     public async Task<System.Single[]> GetCoefficients()
     {
       Parameters p;
@@ -4386,8 +4688,10 @@ namespace DeusO.AES70.Controller {
       return Coefficients;
     }
     
+    /// <summary>
     /// Sets the value of the properties of the FIR filter. The return value
     /// indicates whether the properties were successfully set.
+    /// </summary>
     public async Task SetCoefficients(System.Single[] Coefficients)
     {
       Parameters p;
@@ -4411,8 +4715,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the sample rate of the FIR filter. The return value indicates
     /// whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetSampleRate()
     {
       Parameters p;
@@ -4447,8 +4753,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the sample rate of the FIR filter. The return value indicates
     /// whether the rate was successfully set.
+    /// </summary>
     public async Task SetSampleRate(System.Single Rate)
     {
       Parameters p;
@@ -4583,18 +4891,24 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// An arbitrary-curve filter, with transfer function specified as
   /// amplitude and phase versus frequency.
+  /// </summary>
   public class OcaFilterArbitraryCurve : OcaActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 13 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private OcaTransferFunction _TransferFunction;
@@ -4613,7 +4927,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Transfer function of the filter.
+    /// </summary>
     public OcaTransferFunction TransferFunction {
       get {
         return _TransferFunction;
@@ -4648,8 +4964,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Sample rate inside the filter. We can't assume it's the same as the
     /// device input or output rate.
+    /// </summary>
     public System.Single? SampleRate {
       get {
         return _SampleRate;
@@ -4680,7 +4998,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Minimum number of points that transfer function must specify
+    /// </summary>
     public System.UInt32? TFMinLength {
       get {
         return _TFMinLength;
@@ -4703,7 +5023,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Maximum number of points that transfer function may specify
+    /// </summary>
     public System.UInt32? TFMaxLength {
       get {
         return _TFMaxLength;
@@ -4714,7 +5036,9 @@ namespace DeusO.AES70.Controller {
   
     public OcaFilterArbitraryCurve(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Returns the complex transfer function.
+    /// </summary>
     public async Task<OcaTransferFunction> GetTransferFunction()
     {
       Parameters p;
@@ -4730,7 +5054,9 @@ namespace DeusO.AES70.Controller {
       return TransferFunction;
     }
     
+    /// <summary>
     /// Sets the complex transfer function.
+    /// </summary>
     public async Task SetTransferFunction(OcaTransferFunction TransferFunction)
     {
       Parameters p;
@@ -4754,7 +5080,9 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the filter sampling rate.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetSampleRate()
     {
       Parameters p;
@@ -4789,7 +5117,9 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the filter sampling rate.
+    /// </summary>
     public async Task SetSampleRate(System.Single Rate)
     {
       Parameters p;
@@ -4813,8 +5143,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Returns the minimum number of required points in the specified
     /// transfer function.
+    /// </summary>
     public async Task<System.UInt32> GetTFMaxLength()
     {
       Parameters p;
@@ -4830,8 +5162,10 @@ namespace DeusO.AES70.Controller {
       return Min;
     }
     
+    /// <summary>
     /// Returns the maximum number of allowed points in the specified transfer
     /// function.
+    /// </summary>
     public async Task<System.UInt32> GetTFMinLength()
     {
       Parameters p;
@@ -4965,22 +5299,28 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// A multipurpose dynamics processor. Can be configured as compressor,
   /// limiter, expander, or gate. This class is expected to handle the
   /// majority of the basic cases. More complex devices may be described in
   /// a different manner, using one or more OcaDynamicsDetector and
   /// OcaDynamicsCurve objects, in conjunction with other Worker objects as
   /// needed.
+  /// </summary>
   public class OcaDynamics : OcaActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 14 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Boolean? _Triggered;
@@ -4999,10 +5339,12 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Read-only property that indicates whether the dynamics processor is
     /// currently triggered (i.e. the signal level is above upper threshold or
     /// below lower threshold). This property can be monitored via a periodic
     /// event subscription.
+    /// </summary>
     public System.Boolean? Triggered {
       get {
         return _Triggered;
@@ -5025,7 +5367,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Current instantaneous gain of dynamics object. Readonly.
+    /// </summary>
     public System.Single? DynamicGain {
       get {
         return _DynamicGain;
@@ -5048,7 +5392,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Dynamics element function - compressor, limiter, expander, etc.
+    /// </summary>
     public OcaDynamicsFunction Function {
       get {
         return _Function;
@@ -5083,10 +5429,12 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// DEPRECATED PROPERTY - please use property Slope instead. Compression
     /// or expansion ratio. For Function = Compress or Limit, value is d(input
     /// amplitude)/d(output amplitude). For Function = Expand or Gate, value
     /// is d(output amplitude)/d(input amplitude).
+    /// </summary>
     public System.Single? Ratio {
       get {
         return _Ratio;
@@ -5123,7 +5471,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Compression or expansion threshold.
+    /// </summary>
     public OcaDBr Threshold {
       get {
         return _Threshold;
@@ -5152,7 +5502,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Compression or expansion threshold presentation units.
+    /// </summary>
     public OcaPresentationUnit ThresholdPresentationUnits {
       get {
         return _ThresholdPresentationUnits;
@@ -5215,7 +5567,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Attack time in seconds.
+    /// </summary>
     public System.Single? AttackTime {
       get {
         return _AttackTime;
@@ -5252,7 +5606,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Release time in seconds.
+    /// </summary>
     public System.Single? ReleaseTime {
       get {
         return _ReleaseTime;
@@ -5289,7 +5645,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Hold time in seconds.
+    /// </summary>
     public System.Single? HoldTime {
       get {
         return _HoldTime;
@@ -5326,7 +5684,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Upper limit for DynamicGain
+    /// </summary>
     public System.Single? DynamicGainCeiling {
       get {
         return _DynamicGainCeiling;
@@ -5363,7 +5723,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Lower limit for for DynamicGain
+    /// </summary>
     public System.Single? DynamicGainFloor {
       get {
         return _DynamicGainFloor;
@@ -5400,7 +5762,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Soft knee parameter. Interpretation is device-dependent.
+    /// </summary>
     public System.Single? KneeParameter {
       get {
         return _KneeParameter;
@@ -5437,10 +5801,12 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Slope of transfer function = d(output amplitude) / d(input amplitude).
     /// See notes for class OcaDynamicsCurve for further detail. Note that the
     /// definition of this value does not depend on the value of property
     /// Function.
+    /// </summary>
     public System.Single? Slope {
       get {
         return _Slope;
@@ -5459,8 +5825,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaDynamics(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value of the Triggered property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<System.Boolean> GetTriggered()
     {
       Parameters p;
@@ -5476,8 +5844,10 @@ namespace DeusO.AES70.Controller {
       return triggered;
     }
     
+    /// <summary>
     /// Gets the value of the DynamicGain property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<System.Single> GetDynamicGain()
     {
       Parameters p;
@@ -5493,8 +5863,10 @@ namespace DeusO.AES70.Controller {
       return Gain;
     }
     
+    /// <summary>
     /// Sets the value of the Function property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<OcaDynamicsFunction> GetFunction()
     {
       Parameters p;
@@ -5510,8 +5882,10 @@ namespace DeusO.AES70.Controller {
       return Func;
     }
     
+    /// <summary>
     /// Sets the value of the Function property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetFunction(OcaDynamicsFunction Func)
     {
       Parameters p;
@@ -5535,9 +5909,11 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the Ratio property. The return value indicates
     /// whether the property was successfully retrieved. GetRatio() is a
     /// DEPRECATED method. Please use GetSlope() instead.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetRatio()
     {
       Parameters p;
@@ -5572,9 +5948,11 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the Ratio property. The return value indicates
     /// whether the property was successfully set. SetRatio() is a DEPRECATED
     /// method. Please use SetSlope() instead.
+    /// </summary>
     public async Task SetRatio(System.Single Ratio)
     {
       Parameters p;
@@ -5598,8 +5976,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the Threshold property. The return value indicates
     /// if the value was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<OcaDBr, System.Single, System.Single>> GetThreshold()
     {
       Parameters p;
@@ -5634,8 +6014,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the Threshold property. The return value indicates
     /// if the value was successfully set.
+    /// </summary>
     public async Task SetThreshold(OcaDBr threshold)
     {
       Parameters p;
@@ -5659,8 +6041,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the ThresholdPresentationUnits property. The return
     /// value indicates if the value was successfully retrieved.
+    /// </summary>
     public async Task<OcaPresentationUnit> GetThresholdPresentationUnits()
     {
       Parameters p;
@@ -5676,8 +6060,10 @@ namespace DeusO.AES70.Controller {
       return Units;
     }
     
+    /// <summary>
     /// Sets the value of the ThresholdPresentationUnits property. The return
     /// value indicates if the value was successfully set.
+    /// </summary>
     public async Task SetThresholdPresentationUnits(OcaPresentationUnit Units)
     {
       Parameters p;
@@ -5701,8 +6087,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Sets the value of the DetectorLaw property. The return value indicates
     /// if the value was successfully set.
+    /// </summary>
     public async Task<OcaLevelDetectionLaw> GetDetectorLaw()
     {
       Parameters p;
@@ -5718,8 +6106,10 @@ namespace DeusO.AES70.Controller {
       return Law;
     }
     
+    /// <summary>
     /// Sets the value of the DetectorLaw property. The return value indicates
     /// if the value was successfully set.
+    /// </summary>
     public async Task SetDetectorLaw(OcaLevelDetectionLaw Law)
     {
       Parameters p;
@@ -5743,8 +6133,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the AttackTime property. The return value indicates
     /// if the value was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetAttackTime()
     {
       Parameters p;
@@ -5779,8 +6171,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the AttackTime property. The return value indicates
     /// if the value was successfully set.
+    /// </summary>
     public async Task SetAttackTime(System.Single Time)
     {
       Parameters p;
@@ -5804,8 +6198,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the ReleaseTime property. The return value indicates
     /// if the value was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetReleaseTime()
     {
       Parameters p;
@@ -5840,8 +6236,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the ReleaseTime property. The return value indicates
     /// if the value was successfully set.
+    /// </summary>
     public async Task SetReleaseTime(System.Single Time)
     {
       Parameters p;
@@ -5865,8 +6263,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the HoldTime property. The return value indicates if
     /// the value was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetHoldTime()
     {
       Parameters p;
@@ -5901,8 +6301,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the HoldTime property. The return value indicates if
     /// the value was successfully set.
+    /// </summary>
     public async Task SetHoldTime(System.Single Time)
     {
       Parameters p;
@@ -5926,8 +6328,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the DynamicGainFLoor property. The return value
     /// indicates if the value was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetDynamicGainFloor()
     {
       Parameters p;
@@ -5962,8 +6366,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the DynamicGainFloor property. The return value
     /// indicates if the value was successfully set.
+    /// </summary>
     public async Task SetDynamicGainFloor(System.Single Limit)
     {
       Parameters p;
@@ -5987,8 +6393,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the DynamicGainCeiling property. The return value
     /// indicates if the value was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetDynamicGainCeiling()
     {
       Parameters p;
@@ -6023,8 +6431,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the DynamicGainCeiling property. The return value
     /// indicates if the value was successfully set.
+    /// </summary>
     public async Task SetDynamicGainCeiling(System.Single Limit)
     {
       Parameters p;
@@ -6048,8 +6458,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the KneeParameter property. The return value
     /// indicates if the value was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetKneeParameter()
     {
       Parameters p;
@@ -6084,8 +6496,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the KneeParameter property. The return value
     /// indicates if the value was successfully set.
+    /// </summary>
     public async Task SetKneeParameter(System.Single Parameter)
     {
       Parameters p;
@@ -6109,8 +6523,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the Slope property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetSlope()
     {
       Parameters p;
@@ -6145,8 +6561,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the Slope property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetSlope(System.Single Slope)
     {
       Parameters p;
@@ -6574,17 +6992,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Dynamics element : side-chain detector.
+  /// </summary>
   public class OcaDynamicsDetector : OcaActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 15 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private OcaLevelDetectionLaw _Law;
@@ -6603,7 +7027,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Level detection law: RMS, Peak, possibly others
+    /// </summary>
     public OcaLevelDetectionLaw Law {
       get {
         return _Law;
@@ -6638,7 +7064,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Detector attack time in seconds.
+    /// </summary>
     public System.Single? AttackTime {
       get {
         return _AttackTime;
@@ -6675,7 +7103,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Detector release time in seconds.
+    /// </summary>
     public System.Single? ReleaseTime {
       get {
         return _ReleaseTime;
@@ -6712,7 +7142,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Detector hold time in seconds.
+    /// </summary>
     public System.Single? HoldTime {
       get {
         return _HoldTime;
@@ -6731,8 +7163,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaDynamicsDetector(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value of the Law property. Return status indicates whether
     /// the value was successfully retrieved.
+    /// </summary>
     public async Task<OcaLevelDetectionLaw> GetLaw()
     {
       Parameters p;
@@ -6748,8 +7182,10 @@ namespace DeusO.AES70.Controller {
       return Law;
     }
     
+    /// <summary>
     /// Sets the value of the Law property. Return status indicates whether
     /// the value was successfully set.
+    /// </summary>
     public async Task SetLaw(OcaLevelDetectionLaw Law)
     {
       Parameters p;
@@ -6773,8 +7209,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the AttackTime property. The return value indicates
     /// if the value was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetAttackTime()
     {
       Parameters p;
@@ -6809,8 +7247,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the AttackTime property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetAttackTime(System.Single Time)
     {
       Parameters p;
@@ -6834,8 +7274,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the ReleaseTime property. The return value indicates
     /// if the value was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetReleaseTime()
     {
       Parameters p;
@@ -6870,8 +7312,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the ReleaseTime property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetReleaseTime(System.Single Time)
     {
       Parameters p;
@@ -6895,8 +7339,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the HoldTime property. The return value indicates if
     /// the value was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetHoldTime()
     {
       Parameters p;
@@ -6931,8 +7377,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the HoldTime property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetHoldTime(System.Single Time)
     {
       Parameters p;
@@ -7098,6 +7546,7 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Dynamic compression / expansion curve. Curve means a function that
   /// expresses the relationship of output level to input level. The
   /// dependent variable (Y) of the curve is output level; the independent
@@ -7138,16 +7587,21 @@ namespace DeusO.AES70.Controller {
   /// -12dBr, and max gain boost of 4dB:  n = 2 T[1] = -12 S[1] = 1 S[2] =
   /// 1.5 Floor = 0 Ceiling = 4.0 More complex dynamics curves can be
   /// modeled by using more segments (n &gt; 2).
+  /// </summary>
   public class OcaDynamicsCurve : OcaActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 16 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Byte? _nSegments;
@@ -7172,7 +7626,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Number of curve segments.
+    /// </summary>
     public System.Byte? nSegments {
       get {
         return _nSegments;
@@ -7209,7 +7665,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// T[1..n-1]. See class description for details.
+    /// </summary>
     public OcaDBr[] Threshold {
       get {
         return _Threshold;
@@ -7238,7 +7696,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// S[1..n]. See class description for details.
+    /// </summary>
     public System.Single[] Slope {
       get {
         return _Slope;
@@ -7267,7 +7727,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// K[1..n]. See class description for details.
+    /// </summary>
     public System.Single[] KneeParameter {
       get {
         return _KneeParameter;
@@ -7302,7 +7764,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Lowest allowed dynamic gain value. See class description for details.
+    /// </summary>
     public System.Single? DynamicGainFloor {
       get {
         return _DynamicGainFloor;
@@ -7339,7 +7803,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Highest allowed dynamic gain value. See class description for details.
+    /// </summary>
     public System.Single? DynamicGainCeiling {
       get {
         return _DynamicGainCeiling;
@@ -7358,8 +7824,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaDynamicsCurve(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the number of curve segments. The return value indicates whether
     /// the value was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Byte, System.Byte, System.Byte>> GetNSegments()
     {
       Parameters p;
@@ -7394,10 +7862,12 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the number of curve segments. The return value indicates whether
     /// the data was successfully set. If this method increases the value of
     /// n, the data in properties Threshold, Slope, and KneeParameter of the
     /// new segment are by default set to the values of the previous segment.
+    /// </summary>
     public async Task SetNSegments(System.Byte Slope)
     {
       Parameters p;
@@ -7421,8 +7891,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the list of Threshold values. The return value indicates whether
     /// the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<OcaDBr[], System.Single, System.Single>> GetThreshold()
     {
       Parameters p;
@@ -7457,8 +7929,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the list of Threshold values. The return value indicates whether
     /// the values were successfully set.
+    /// </summary>
     public async Task SetThreshold(OcaDBr[] Threshold)
     {
       Parameters p;
@@ -7482,8 +7956,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the list of Slope values. The return value indicates whether the
     /// list was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single[], System.Single[], System.Single[]>> GetSlope()
     {
       Parameters p;
@@ -7518,8 +7994,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the list of Slope values. The return value indicates whether the
     /// values were successfully set.
+    /// </summary>
     public async Task SetSlope(System.Single[] slope)
     {
       Parameters p;
@@ -7543,8 +8021,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the list of KneeParameter valuess. The return value indicates
     /// whether the list was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single[], System.Single[], System.Single[]>> GetKneeParameter()
     {
       Parameters p;
@@ -7579,8 +8059,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the list of KneeParameter values. The return value indicates
     /// whether the values were successfully set.
+    /// </summary>
     public async Task SetKneeParameter(System.Single[] parameter)
     {
       Parameters p;
@@ -7604,8 +8086,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the DynamicGainCeiling property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetDynamicGainCeiling()
     {
       Parameters p;
@@ -7640,8 +8124,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the DynamicGainCeiling property. The return value
     /// indicates whether the data was successfully set.
+    /// </summary>
     public async Task SetDynamicGainCeiling(System.Single gain)
     {
       Parameters p;
@@ -7665,8 +8151,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the DynamicGainFloor property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetDynamicGainFloor()
     {
       Parameters p;
@@ -7701,8 +8189,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the DynamicGainFloor property. The return value
     /// indicates whether the data was successfully set.
+    /// </summary>
     public async Task SetDynamicGainFloor(System.Single Gain)
     {
       Parameters p;
@@ -7942,17 +8432,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Multiwaveform signal generator with optional sweep capability.
+  /// </summary>
   public class OcaSignalGenerator : OcaActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 17 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Frequency1;
@@ -7977,7 +8473,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Center frequency or sweep start frequency.
+    /// </summary>
     public System.Single? Frequency1 {
       get {
         return _Frequency1;
@@ -8014,7 +8512,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Sweep end frequency.
+    /// </summary>
     public System.Single? Frequency2 {
       get {
         return _Frequency2;
@@ -8051,7 +8551,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Output level in dB relative to device-defined zero level.
+    /// </summary>
     public System.Single? Level {
       get {
         return _Level;
@@ -8082,8 +8584,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// The waveform type this generator generates (e.g. sine, square, noise,
     /// etc.).
+    /// </summary>
     public OcaWaveformType Waveform {
       get {
         return _Waveform;
@@ -8112,8 +8616,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// The sweep type of the signal generator: None for no sweep, linear or
     /// logarithmic if sweep is generated.
+    /// </summary>
     public OcaSweepType SweepType {
       get {
         return _SweepType;
@@ -8148,7 +8654,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Duration of sweep in seconds.
+    /// </summary>
     public System.Single? SweepTime {
       get {
         return _SweepTime;
@@ -8179,7 +8687,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Indicates whether the sweep is repeated (true) or is one-shot (false).
+    /// </summary>
     public System.Boolean? SweepRepeat {
       get {
         return _SweepRepeat;
@@ -8210,8 +8720,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Read-only property that indicates whether the generator is producing
     /// output (true) or not (false).
+    /// </summary>
     public System.Boolean? Generating {
       get {
         return _Generating;
@@ -8222,8 +8734,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaSignalGenerator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value of the Frequency1 property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetFrequency1()
     {
       Parameters p;
@@ -8258,8 +8772,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the Frequency1 property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetFrequency1(System.Single frequency)
     {
       Parameters p;
@@ -8283,8 +8799,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the Frequency2 property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetFrequency2()
     {
       Parameters p;
@@ -8319,8 +8837,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the Frequency2 property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetFrequency2(System.Single frequency)
     {
       Parameters p;
@@ -8344,8 +8864,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the Level property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetLevel()
     {
       Parameters p;
@@ -8380,8 +8902,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the Level property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetLevel(System.Single Level)
     {
       Parameters p;
@@ -8405,8 +8929,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the Waveform property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<OcaWaveformType> GetWaveform()
     {
       Parameters p;
@@ -8422,8 +8948,10 @@ namespace DeusO.AES70.Controller {
       return waveform;
     }
     
+    /// <summary>
     /// Sets the value of the Waveform property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetWaveform(OcaWaveformType waveform)
     {
       Parameters p;
@@ -8447,8 +8975,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the SweepType property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<OcaSweepType> GetSweepType()
     {
       Parameters p;
@@ -8464,8 +8994,10 @@ namespace DeusO.AES70.Controller {
       return sweepType;
     }
     
+    /// <summary>
     /// Sets the value of the SweepType property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetSweepType(OcaSweepType sweepType)
     {
       Parameters p;
@@ -8489,8 +9021,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the SweepTime property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetSweepTime()
     {
       Parameters p;
@@ -8525,8 +9059,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the SweepTime property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetSweepTime(System.Single sweepTime)
     {
       Parameters p;
@@ -8550,8 +9086,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the SweepRepeat property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<System.Boolean> GetSweepRepeat()
     {
       Parameters p;
@@ -8567,8 +9105,10 @@ namespace DeusO.AES70.Controller {
       return sweepRepeat;
     }
     
+    /// <summary>
     /// Sets the value of the SweepRepeat property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetSweepRepeat(System.Boolean sweepRepeat)
     {
       Parameters p;
@@ -8592,8 +9132,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the Generating property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<System.Boolean> GetGenerating()
     {
       Parameters p;
@@ -8609,8 +9151,10 @@ namespace DeusO.AES70.Controller {
       return generating;
     }
     
+    /// <summary>
     /// Starts the signal generator. The return value indicates whether the
     /// signal generator was successfully started.
+    /// </summary>
     public async Task Start()
     {
       Parameters p;
@@ -8623,8 +9167,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Stops the signal generator. The return value indicates whether the
     /// signal generator was successfully stopped.
+    /// </summary>
     public async Task Stop()
     {
       Parameters p;
@@ -8867,21 +9413,27 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// A set of one or more non-network signal inputs. Number of channels is
   /// set at construction time. This class has no native properties or
   /// methods - they are all inherited from OcaWorker and above. It is
   /// defined as a separate class as an aid to enumeration and signal flow
   /// definition.
+  /// </summary>
   public class OcaSignalInput : OcaActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 18 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
   
@@ -8891,21 +9443,27 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// A set of one or more non-network signal outputs. Number of channels is
   /// set at construction time. This class has no native properties or
   /// methods - they are all inherited from OcaWorker and above. It is
   /// defined as a separate class as an aid to enumeration and signal flow
   /// definition.
+  /// </summary>
   public class OcaSignalOutput : OcaActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 19 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
   
@@ -8915,17 +9473,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// A temperature actuator. Works in Celsius.
+  /// </summary>
   public class OcaTemperatureActuator : OcaActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 20 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Temperature;
@@ -8950,7 +9514,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// The temperature.
+    /// </summary>
     public System.Single? Temperature {
       get {
         return _Temperature;
@@ -8969,8 +9535,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaTemperatureActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value of the Temperature property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetTemperature()
     {
       Parameters p;
@@ -9005,8 +9573,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the Temperature property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetTemperature(System.Single temperature)
     {
       Parameters p;
@@ -9091,21 +9661,27 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Represents a function that turns on some kind of human-detectable
   /// indicator for purposes of device identification during network setup.
   /// Physical form of indicator is not defined by OCA, so it could be
   /// anything, e.g.  LED Foghorn Smoke emitter Little waving robot hand
   /// wearing white glove Jack-in-the-box popout et cetera 
+  /// </summary>
   public class OcaIdentificationActuator : OcaActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 21 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Boolean? _active;
@@ -9124,7 +9700,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// True iff indicator is active.
+    /// </summary>
     public System.Boolean? active {
       get {
         return _active;
@@ -9143,8 +9721,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaIdentificationActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the current identification indicator activity state. The return
     /// value indicates whether the state was successfully retrieved.
+    /// </summary>
     public async Task<System.Boolean> GetActive()
     {
       Parameters p;
@@ -9160,8 +9740,10 @@ namespace DeusO.AES70.Controller {
       return active;
     }
     
+    /// <summary>
     /// Sets the Active state (i.e. value of the Active property). The return
     /// value indicates whether the state was successfully set.
+    /// </summary>
     public async Task SetActive(System.Boolean active)
     {
       Parameters p;
@@ -9234,14 +9816,20 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Actuator with no control parameters, used as a simple node to
   /// represent summations in block signal flows.
+  /// </summary>
   public class OcaSummingPoint : OcaActuator
   {
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 22 };
   
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
   
@@ -9251,17 +9839,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Abstract base class for weakly typed actuators.
+  /// </summary>
   public class OcaBasicActuator : OcaActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
   
@@ -9271,17 +9865,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic boolean actuator.
+  /// </summary>
   public class OcaBooleanActuator : OcaBasicActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 1 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Boolean? _Setting;
@@ -9300,7 +9900,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Boolean setting.
+    /// </summary>
     public System.Boolean? Setting {
       get {
         return _Setting;
@@ -9319,8 +9921,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaBooleanActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the Setting property. The return value indicates whether the data
     /// was successfully retrieved.
+    /// </summary>
     public async Task<System.Boolean> GetSetting()
     {
       Parameters p;
@@ -9336,8 +9940,10 @@ namespace DeusO.AES70.Controller {
       return Setting;
     }
     
+    /// <summary>
     /// Sets the Setting property. The return value indicates whether the
     /// property was successfully set.
+    /// </summary>
     public async Task SetSetting(System.Boolean Setting)
     {
       Parameters p;
@@ -9410,17 +10016,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic int8 actuator.
+  /// </summary>
   public class OcaInt8Actuator : OcaBasicActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 2 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.SByte? _Setting;
@@ -9445,7 +10057,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Int8 setting.
+    /// </summary>
     public System.SByte? Setting {
       get {
         return _Setting;
@@ -9464,8 +10078,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaInt8Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.SByte, System.SByte, System.SByte>> GetSetting()
     {
       Parameters p;
@@ -9500,8 +10116,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the Setting property. The return value indicates whether the
     /// property was successfully set.
+    /// </summary>
     public async Task SetSetting(System.SByte Setting)
     {
       Parameters p;
@@ -9586,17 +10204,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic int16 actuator.
+  /// </summary>
   public class OcaInt16Actuator : OcaBasicActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 3 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Int16? _Setting;
@@ -9621,7 +10245,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Int16 setting.
+    /// </summary>
     public System.Int16? Setting {
       get {
         return _Setting;
@@ -9640,8 +10266,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaInt16Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Int16, System.Int16, System.Int16>> GetSetting()
     {
       Parameters p;
@@ -9676,8 +10304,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the Setting property. The return value indicates whether the
     /// property was successfully set.
+    /// </summary>
     public async Task SetSetting(System.Int16 Setting)
     {
       Parameters p;
@@ -9762,17 +10392,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic int32 actuator.
+  /// </summary>
   public class OcaInt32Actuator : OcaBasicActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 4 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Int32? _Setting;
@@ -9797,7 +10433,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Int32 setting.
+    /// </summary>
     public System.Int32? Setting {
       get {
         return _Setting;
@@ -9816,8 +10454,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaInt32Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Int32, System.Int32, System.Int32>> GetSetting()
     {
       Parameters p;
@@ -9852,8 +10492,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the Setting property. The return value indicates whether the
     /// property was successfully set.
+    /// </summary>
     public async Task SetSetting(System.Int32 Setting)
     {
       Parameters p;
@@ -9938,17 +10580,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic int64 actuator.
+  /// </summary>
   public class OcaInt64Actuator : OcaBasicActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 5 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Int64? _Setting;
@@ -9973,7 +10621,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Int64 setting.
+    /// </summary>
     public System.Int64? Setting {
       get {
         return _Setting;
@@ -9992,8 +10642,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaInt64Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Int64, System.Int64, System.Int64>> GetSetting()
     {
       Parameters p;
@@ -10028,8 +10680,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the Setting property. The return value indicates whether the
     /// property was successfully set.
+    /// </summary>
     public async Task SetSetting(System.Int64 Value)
     {
       Parameters p;
@@ -10114,17 +10768,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic uint8 actuator.
+  /// </summary>
   public class OcaUint8Actuator : OcaBasicActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 6 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Byte? _Setting;
@@ -10149,7 +10809,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Uint8 setting.
+    /// </summary>
     public System.Byte? Setting {
       get {
         return _Setting;
@@ -10168,8 +10830,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaUint8Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Byte, System.Byte, System.Byte>> GetSetting()
     {
       Parameters p;
@@ -10204,8 +10868,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the Setting property. The return value indicates whether the
     /// property was successfully set.
+    /// </summary>
     public async Task SetSetting(System.Byte Setting)
     {
       Parameters p;
@@ -10290,17 +10956,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic uint16 actuator.
+  /// </summary>
   public class OcaUint16Actuator : OcaBasicActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 7 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.UInt16? _Setting;
@@ -10325,7 +10997,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Uint16 setting.
+    /// </summary>
     public System.UInt16? Setting {
       get {
         return _Setting;
@@ -10344,8 +11018,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaUint16Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.UInt16, System.UInt16, System.UInt16>> GetSetting()
     {
       Parameters p;
@@ -10380,8 +11056,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the Setting property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetSetting(System.UInt16 Setting)
     {
       Parameters p;
@@ -10466,16 +11144,22 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic uint32 actuator.
+  /// </summary>
   public class OcaUint32Actuator : OcaBasicActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 8 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.UInt32? _Setting;
@@ -10500,7 +11184,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Uint32 setting.
+    /// </summary>
     public System.UInt32? Setting {
       get {
         return _Setting;
@@ -10519,8 +11205,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaUint32Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.UInt32, System.UInt32, System.UInt32>> GetSetting()
     {
       Parameters p;
@@ -10555,8 +11243,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the Setting property. The return value indicates whether the
     /// property was successfully set.
+    /// </summary>
     public async Task SetSetting(System.UInt32 Setting)
     {
       Parameters p;
@@ -10641,17 +11331,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic Uint64 actuator.
+  /// </summary>
   public class OcaUint64Actuator : OcaBasicActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 9 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.UInt64? _Setting;
@@ -10676,7 +11372,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Uint64 setting.
+    /// </summary>
     public System.UInt64? Setting {
       get {
         return _Setting;
@@ -10695,8 +11393,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaUint64Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Gain property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.UInt64, System.UInt64, System.UInt64>> GetSetting()
     {
       Parameters p;
@@ -10731,8 +11431,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the Level property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetSetting(System.UInt64 Setting)
     {
       Parameters p;
@@ -10817,17 +11519,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic float32 actuator.
+  /// </summary>
   public class OcaFloat32Actuator : OcaBasicActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 10 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Setting;
@@ -10852,7 +11560,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Float32 setting.
+    /// </summary>
     public System.Single? Setting {
       get {
         return _Setting;
@@ -10871,8 +11581,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaFloat32Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetSetting()
     {
       Parameters p;
@@ -10907,8 +11619,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the Setting property. The return value indicates whether the
     /// property was successfully set.
+    /// </summary>
     public async Task SetSetting(System.Single Setting)
     {
       Parameters p;
@@ -10993,17 +11707,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic Float64 actuator.
+  /// </summary>
   public class OcaFloat64Actuator : OcaBasicActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 11 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Double? _Setting;
@@ -11028,7 +11748,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Float64 value.
+    /// </summary>
     public System.Double? Setting {
       get {
         return _Setting;
@@ -11047,8 +11769,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaFloat64Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Double, System.Double, System.Double>> GetSetting()
     {
       Parameters p;
@@ -11083,8 +11807,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the value of the Level property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetSetting(System.Double Setting)
     {
       Parameters p;
@@ -11169,17 +11895,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// String actuator.
+  /// </summary>
   public class OcaStringActuator : OcaBasicActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 12 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
   
@@ -11199,7 +11931,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Maximum string length that this object can accept.
+    /// </summary>
     public System.UInt16? MaxLen {
       get {
         return _MaxLen;
@@ -11210,8 +11944,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaStringActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and max length of the Value property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<System.String> GetValue()
     {
       Parameters p;
@@ -11227,8 +11963,10 @@ namespace DeusO.AES70.Controller {
       return Value;
     }
     
+    /// <summary>
     /// Sets the value of the Value property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetValue(System.String Value)
     {
       Parameters p;
@@ -11252,7 +11990,9 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the maximum string length that this object can handle.
+    /// </summary>
     public async Task<System.UInt16> GetMaxLen()
     {
       Parameters p;
@@ -11319,17 +12059,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Bitstring actuator. Maximum bitstring length is 65,536 bits.
+  /// </summary>
   public class OcaBitstringActuator : OcaBasicActuator
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 13 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private BitArray _Bitstring;
@@ -11348,7 +12094,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// The bitstring data.
+    /// </summary>
     public BitArray Bitstring {
       get {
         return _Bitstring;
@@ -11359,8 +12107,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaBitstringActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the number of bits in the string. The return value indicates
     /// whether the property was successfully gathered.
+    /// </summary>
     public async Task<System.UInt16> GetNrBits()
     {
       Parameters p;
@@ -11376,8 +12126,10 @@ namespace DeusO.AES70.Controller {
       return nrBits;
     }
     
+    /// <summary>
     /// Gets the bit value of the given bit. The return value indicates
     /// whether the property was successfully gathered.
+    /// </summary>
     public async Task<System.Boolean> GetBit(System.UInt16 bitNr)
     {
       Parameters p;
@@ -11404,8 +12156,10 @@ namespace DeusO.AES70.Controller {
       return Value;
     }
     
+    /// <summary>
     /// Sets the bit value of the given bit. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetBit(System.UInt16 bitNr, System.Boolean Value)
     {
       Parameters p;
@@ -11431,8 +12185,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the entire bitstring.The return value indicates whether the
     /// property was successfully gathered.
+    /// </summary>
     public async Task<BitArray> GetBitstring()
     {
       Parameters p;
@@ -11448,8 +12204,10 @@ namespace DeusO.AES70.Controller {
       return BitString;
     }
     
+    /// <summary>
     /// Sets the entire bitstring. The return value indicates whether the
     /// property was successfully set.
+    /// </summary>
     public async Task SetBitstring(BitArray BitString)
     {
       Parameters p;
@@ -11522,18 +12280,24 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Abstract base class for all sensor classes.
+  /// </summary>
   public class OcaSensor : OcaWorker
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This is a
     /// class property instead of an object property. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private OcaSensorReadingState _ReadingState;
@@ -11552,8 +12316,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Enum that describes whether current reading value is valid and if not,
     /// why not. Readonly.
+    /// </summary>
     public OcaSensorReadingState ReadingState {
       get {
         return _ReadingState;
@@ -11564,8 +12330,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the current reading state of the sensor. The return value
     /// indicates whether the state was successfully retrived.
+    /// </summary>
     public async Task<OcaSensorReadingState> GetReadingState()
     {
       Parameters p;
@@ -11630,17 +12398,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Signal level sensor.
+  /// </summary>
   public class OcaLevelSensor : OcaSensor
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 2 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Reading;
@@ -11665,7 +12439,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// dB reading.
+    /// </summary>
     public System.Single? Reading {
       get {
         return _Reading;
@@ -11676,8 +12452,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaLevelSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
     {
       Parameters p;
@@ -11773,19 +12551,25 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Child of OcaLevelSensor that returns an audio meter reading in dB
   /// relative to a known reference level, and whose value has been
   /// calculated by the selected averaging algorithm.
+  /// </summary>
   public class OcaAudioLevelSensor : OcaLevelSensor
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 2, 1 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private OcaLevelMeterLaw _Law;
@@ -11804,9 +12588,11 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Enum that defines metering algorithm, including averaging
     /// characteristics and, in some cases, reference level. Readonly in some
     /// objects.
+    /// </summary>
     public OcaLevelMeterLaw Law {
       get {
         return _Law;
@@ -11823,8 +12609,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaAudioLevelSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value of the Law property. The return value indicates whether
     /// the property was successfully retrieved.
+    /// </summary>
     public async Task<OcaLevelMeterLaw> GetLaw()
     {
       Parameters p;
@@ -11840,9 +12628,11 @@ namespace DeusO.AES70.Controller {
       return law;
     }
     
+    /// <summary>
     /// Sets the value of the Law property. The return value indicates whether
     /// the property was successfully set. Only implemented for objects whose
     /// Law property is read/write.
+    /// </summary>
     public async Task SetLaw(OcaLevelMeterLaw law)
     {
       Parameters p;
@@ -11915,17 +12705,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Time interval sensor.
+  /// </summary>
   public class OcaTimeIntervalSensor : OcaSensor
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 3 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Reading;
@@ -11950,7 +12746,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Time interval reading.
+    /// </summary>
     public System.Single? Reading {
       get {
         return _Reading;
@@ -11961,8 +12759,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaTimeIntervalSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
     {
       Parameters p;
@@ -12058,17 +12858,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Frequency sensor.
+  /// </summary>
   public class OcaFrequencySensor : OcaSensor
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 4 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Reading;
@@ -12093,7 +12899,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Frequency value.
+    /// </summary>
     public System.Single? Reading {
       get {
         return _Reading;
@@ -12104,8 +12912,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaFrequencySensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
     {
       Parameters p;
@@ -12201,17 +13011,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic temperature sensor.
+  /// </summary>
   public class OcaTemperatureSensor : OcaSensor
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 5 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Reading;
@@ -12236,7 +13052,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Temperature value (Celsius).
+    /// </summary>
     public System.Single? Reading {
       get {
         return _Reading;
@@ -12247,8 +13065,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaTemperatureSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
     {
       Parameters p;
@@ -12344,20 +13164,26 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Sensor for device identification mechanism. The idea of this mechanism
   /// is that there is some kind of control -- a pushbutton, for instance --
   /// that the user depresses to send a device identification event to the
   /// controller. Such mechanisms aid in the setup of networks.
+  /// </summary>
   public class OcaIdentificationSensor : OcaSensor
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 6 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
   
@@ -12376,8 +13202,10 @@ namespace DeusO.AES70.Controller {
       handler(this, null);
     }
     
+    /// <summary>
     /// Event that is emitted when someone actuates the device identification
     /// control.
+    /// </summary>
     public event EventHandler Identify
     {
       add {
@@ -12401,17 +13229,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic voltage sensor.
+  /// </summary>
   public class OcaVoltageSensor : OcaSensor
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 7 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
     private System.Single? _Reading;
@@ -12436,7 +13270,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Voltage value (volts).
+    /// </summary>
     public System.Single? Reading {
       get {
         return _Reading;
@@ -12447,8 +13283,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaVoltageSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
     {
       Parameters p;
@@ -12544,17 +13382,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic current sensor.
+  /// </summary>
   public class OcaCurrentSensor : OcaSensor
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 8 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
     private System.Single? _Reading;
@@ -12579,7 +13423,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Current value (amperes).
+    /// </summary>
     public System.Single? Reading {
       get {
         return _Reading;
@@ -12590,8 +13436,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaCurrentSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
     {
       Parameters p;
@@ -12687,17 +13535,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic impedance sensor. Value is complex (magnitude and phase).
+  /// </summary>
   public class OcaImpedanceSensor : OcaSensor
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 10 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
     private OcaImpedance _Reading;
@@ -12722,7 +13576,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Impedance value (magnitude and phase).
+    /// </summary>
     public OcaImpedance Reading {
       get {
         return _Reading;
@@ -12733,8 +13589,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaImpedanceSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<OcaImpedance, OcaImpedance, OcaImpedance>> GetReading()
     {
       Parameters p;
@@ -12830,17 +13688,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Abstract base class for weakly typed sensors.
+  /// </summary>
   public class OcaBasicSensor : OcaSensor
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
   
@@ -12850,17 +13714,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic boolean sensor.
+  /// </summary>
   public class OcaBooleanSensor : OcaBasicSensor
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 1 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Boolean? _Reading;
@@ -12879,7 +13749,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Boolean reading.
+    /// </summary>
     public System.Boolean? Reading {
       get {
         return _Reading;
@@ -12890,8 +13762,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaBooleanSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the Reading property. The return value indicates whether the data
     /// was successfully retrieved.
+    /// </summary>
     public async Task<System.Boolean> GetReading()
     {
       Parameters p;
@@ -12956,17 +13830,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic int8 sensor.
+  /// </summary>
   public class OcaInt8Sensor : OcaBasicSensor
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 2 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.SByte? _Reading;
@@ -12991,7 +13871,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Int8 reading.
+    /// </summary>
     public System.SByte? Reading {
       get {
         return _Reading;
@@ -13002,8 +13884,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaInt8Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.SByte, System.SByte, System.SByte>> GetReading()
     {
       Parameters p;
@@ -13099,17 +13983,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic int16 sensor.
+  /// </summary>
   public class OcaInt16Sensor : OcaBasicSensor
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 3 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Int16? _Reading;
@@ -13134,7 +14024,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Int16 reading.
+    /// </summary>
     public System.Int16? Reading {
       get {
         return _Reading;
@@ -13145,8 +14037,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaInt16Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Int16, System.Int16, System.Int16>> GetReading()
     {
       Parameters p;
@@ -13242,17 +14136,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic int32 sensor.
+  /// </summary>
   public class OcaInt32Sensor : OcaBasicSensor
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 4 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Int32? _Reading;
@@ -13277,7 +14177,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Int32 reading.
+    /// </summary>
     public System.Int32? Reading {
       get {
         return _Reading;
@@ -13288,8 +14190,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaInt32Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Int32, System.Int32, System.Int32>> GetReading()
     {
       Parameters p;
@@ -13385,17 +14289,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic int64 sensor.
+  /// </summary>
   public class OcaInt64Sensor : OcaBasicSensor
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 5 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Int64? _Reading;
@@ -13420,7 +14330,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Int64 reading.
+    /// </summary>
     public System.Int64? Reading {
       get {
         return _Reading;
@@ -13431,8 +14343,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaInt64Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Int64, System.Int64, System.Int64>> GetReading()
     {
       Parameters p;
@@ -13528,17 +14442,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic uint8 sensor.
+  /// </summary>
   public class OcaUint8Sensor : OcaBasicSensor
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 6 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Byte? _Reading;
@@ -13563,7 +14483,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Uint8 reading.
+    /// </summary>
     public System.Byte? Reading {
       get {
         return _Reading;
@@ -13574,8 +14496,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaUint8Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Byte, System.Byte, System.Byte>> GetReading()
     {
       Parameters p;
@@ -13671,17 +14595,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic uint16 sensor.
+  /// </summary>
   public class OcaUint16Sensor : OcaBasicSensor
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 7 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.UInt16? _Reading;
@@ -13706,7 +14636,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Uint16 reading.
+    /// </summary>
     public System.UInt16? Reading {
       get {
         return _Reading;
@@ -13717,8 +14649,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaUint16Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.UInt16, System.UInt16, System.UInt16>> GetReading()
     {
       Parameters p;
@@ -13814,17 +14748,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic uint32 sensor.
+  /// </summary>
   public class OcaUint32Sensor : OcaBasicSensor
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 8 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.UInt32? _Reading;
@@ -13849,7 +14789,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Uint32 reading.
+    /// </summary>
     public System.UInt32? Reading {
       get {
         return _Reading;
@@ -13860,8 +14802,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaUint32Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.UInt32, System.UInt32, System.UInt32>> GetReading()
     {
       Parameters p;
@@ -13957,17 +14901,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic Uint64 sensor.
+  /// </summary>
   public class OcaUint64Sensor : OcaBasicSensor
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 9 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.UInt64? _Reading;
@@ -13992,7 +14942,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Uint64 reading.
+    /// </summary>
     public System.UInt64? Reading {
       get {
         return _Reading;
@@ -14003,8 +14955,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaUint64Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.UInt64, System.UInt64, System.UInt64>> GetReading()
     {
       Parameters p;
@@ -14100,17 +15054,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic float32 sensor.
+  /// </summary>
   public class OcaFloat32Sensor : OcaBasicSensor
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 10 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Single? _Reading;
@@ -14135,7 +15095,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Float32 reading.
+    /// </summary>
     public System.Single? Reading {
       get {
         return _Reading;
@@ -14146,8 +15108,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaFloat32Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
     {
       Parameters p;
@@ -14243,17 +15207,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Basic Float64 sensor.
+  /// </summary>
   public class OcaFloat64Sensor : OcaBasicSensor
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 11 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Double? _Reading;
@@ -14278,7 +15248,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Uint64 reading.
+    /// </summary>
     public System.Double? Reading {
       get {
         return _Reading;
@@ -14289,8 +15261,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaFloat64Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Double, System.Double, System.Double>> GetReading()
     {
       Parameters p;
@@ -14386,17 +15360,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Text string sensor.
+  /// </summary>
   public class OcaStringSensor : OcaBasicSensor
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 12 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.String _String;
@@ -14415,7 +15395,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// The string.
+    /// </summary>
     public System.String String {
       get {
         return _String;
@@ -14438,8 +15420,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Maximum length of the returned string. May be readonly in some
     /// implementations.
+    /// </summary>
     public System.UInt16? MaxLen {
       get {
         return _MaxLen;
@@ -14458,8 +15442,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaStringSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the entire string. Return status indicates success or failure of
     /// the retrieval.
+    /// </summary>
     public async Task<System.String> GetString()
     {
       Parameters p;
@@ -14475,8 +15461,10 @@ namespace DeusO.AES70.Controller {
       return String;
     }
     
+    /// <summary>
     /// Gets the maximum number of bytes that may be returned. Returned status
     /// indicates success or failure of the retrieval.
+    /// </summary>
     public async Task<System.UInt16> GetMaxLen()
     {
       Parameters p;
@@ -14492,8 +15480,10 @@ namespace DeusO.AES70.Controller {
       return maxLen;
     }
     
+    /// <summary>
     /// Sets the maximum number of bytes that the object may return. Returned
     /// status indicates success or failure of the set.
+    /// </summary>
     public async Task SetMaxLen(System.UInt16 maxLen)
     {
       Parameters p;
@@ -14585,17 +15575,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Bit string sensor.
+  /// </summary>
   public class OcaBitstringSensor : OcaBasicSensor
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 13 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private BitArray _BitString;
@@ -14614,7 +15610,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// The bitstring.
+    /// </summary>
     public BitArray BitString {
       get {
         return _BitString;
@@ -14625,8 +15623,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaBitstringSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the number of bits of the bitmask data. Returned status indicates
     /// success or failure of the retrieval.
+    /// </summary>
     public async Task<System.UInt16> GetNrBits()
     {
       Parameters p;
@@ -14642,8 +15642,10 @@ namespace DeusO.AES70.Controller {
       return NrBits;
     }
     
+    /// <summary>
     /// Gets the value of the given bit. Return status indicates success or
     /// failure of the retrieval.
+    /// </summary>
     public async Task<System.Byte> GetBit(System.UInt16 bitNr)
     {
       Parameters p;
@@ -14670,8 +15672,10 @@ namespace DeusO.AES70.Controller {
       return bit;
     }
     
+    /// <summary>
     /// Gets the entire bitstring. Return status indicates success or failure
     /// of the retrieval.
+    /// </summary>
     public async Task<BitArray> GetBitString()
     {
       Parameters p;
@@ -14736,6 +15740,7 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// A block is an object with three aspects: - It can contain other
   /// blocks. - It can contain workers. - It can contain agents. - It can
   /// contain data networks. - It can contain application networks. - It has
@@ -14744,17 +15749,22 @@ namespace DeusO.AES70.Controller {
   /// as the object's container.1 Normally, a block contains a set of
   /// members that together function as a processing unit -- for example, a
   /// crossover channel or mixer strip.
+  /// </summary>
   public class OcaBlock : OcaWorker
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This is a
     /// class property instead of an object property. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 3 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.UInt32? _Type;
@@ -14773,11 +15783,13 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Readonly block type. For statically-defined blocks, this value is a
     /// Uint32 with a value corresponding to the unique configuration of this
     /// block. For dynamically-defined blocks, this value is the object number
     /// of the block's factory. For the root block, the value of this property
     /// is 1.
+    /// </summary>
     public System.UInt32? Type {
       get {
         return _Type;
@@ -14800,7 +15812,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// List of members in the block.
+    /// </summary>
     public OcaObjectIdentification[] Members {
       get {
         return _Members;
@@ -14823,7 +15837,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// List of signal paths in the block.
+    /// </summary>
     public Dictionary<System.UInt16, OcaSignalPath> SignalPaths {
       get {
         return _SignalPaths;
@@ -14846,8 +15862,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Library volume identifier of the paramset most recently applied to
     /// this block.
+    /// </summary>
     public System.UInt16? MostRecentParamSetIdentifier {
       get {
         return _MostRecentParamSetIdentifier;
@@ -14870,8 +15888,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Global block type identifier for reusable blocks. Added in version 2
     /// of this class.
+    /// </summary>
     public OcaGlobalBlockTypeIdentifier GlobalType {
       get {
         return _GlobalType;
@@ -14894,10 +15914,12 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// For blocks constructed by factories. Map that indicates the actual
     /// ONos allocated to the constructing OcaBlockFactory's prototype ONos.
     /// Key is prototype ONo, value is actual ONo. Added in version 2 of this
     /// class.
+    /// </summary>
     public Dictionary<System.UInt32, System.UInt32> ONoMap {
       get {
         return _ONoMap;
@@ -14908,11 +15930,13 @@ namespace DeusO.AES70.Controller {
   
     public OcaBlock(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the block type. For statically-defined blocks, the block type is
     /// a Uint32 with a value corresponding to the unique configuration of
     /// this block. For dynamically-defined blocks, the block type is the
     /// object number of the block's factory. For the root block, the value of
     /// this property is 1.
+    /// </summary>
     public async Task<System.UInt32> GetBlockType()
     {
       Parameters p;
@@ -14928,9 +15952,11 @@ namespace DeusO.AES70.Controller {
       return Type;
     }
     
+    /// <summary>
     /// Invokes a factory to construct an instance of the given class, then
     /// adds it to the block. The return value indicates whether the member
     /// was successfully created and added.
+    /// </summary>
     public async Task<System.UInt32> ConstructMemberUsingFactory(System.UInt32 FactoryONo)
     {
       Parameters p;
@@ -14957,9 +15983,11 @@ namespace DeusO.AES70.Controller {
       return ObjectNumber;
     }
     
+    /// <summary>
     /// Removes a member from the block and destroys the object. . Deletes all
     /// signal paths attached to its ports. The return value indicates whether
     /// the member was successfully removed and destroyed.
+    /// </summary>
     public async Task DeleteMember(System.UInt32 ObjectNumber)
     {
       Parameters p;
@@ -14983,10 +16011,12 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the list of block members. Does not recurse inner blocks. Each
     /// inner block is included in the returned list as a single object -- its
     /// contents are not enumerated. The return value indicates whether the
     /// list was successfully retrieved.
+    /// </summary>
     public async Task<OcaObjectIdentification[]> GetMembers()
     {
       Parameters p;
@@ -15002,10 +16032,12 @@ namespace DeusO.AES70.Controller {
       return Members;
     }
     
+    /// <summary>
     /// Gets the list of block members. Recurses inner blocks. Each inner
     /// block is included in the returned list as a single object, amd its
     /// contents are enumerated. The return value indicates whether the list
     /// was successfully retrieved.
+    /// </summary>
     public async Task<OcaBlockMember[]> GetMembersRecursive()
     {
       Parameters p;
@@ -15021,8 +16053,10 @@ namespace DeusO.AES70.Controller {
       return Members;
     }
     
+    /// <summary>
     /// Adds a signal path to the block. The return value indicates whether
     /// the signal path was successfully added.
+    /// </summary>
     public async Task<System.UInt16> AddSignalPath(OcaSignalPath Path)
     {
       Parameters p;
@@ -15049,8 +16083,10 @@ namespace DeusO.AES70.Controller {
       return Index;
     }
     
+    /// <summary>
     /// Deletes a signal path from the block. The return value indicates
     /// whether the signal path was successfully added.
+    /// </summary>
     public async Task DeleteSignalPath(System.UInt16 Index)
     {
       Parameters p;
@@ -15074,9 +16110,11 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the map of signal paths in the block. Does not recurse inner
     /// blocks. The return value indicates whether the list was successfully
     /// retrieved.
+    /// </summary>
     public async Task<Dictionary<System.UInt16, OcaSignalPath>> GetSignalPaths()
     {
       Parameters p;
@@ -15092,8 +16130,10 @@ namespace DeusO.AES70.Controller {
       return Members;
     }
     
+    /// <summary>
     /// Gets the mapof signal paths in the block. Recurses inner blocks. The
     /// return value indicates whether the list was successfully retrieved.
+    /// </summary>
     public async Task<Dictionary<System.UInt16, OcaSignalPath>> GetSignalPathsRecursive()
     {
       Parameters p;
@@ -15109,8 +16149,10 @@ namespace DeusO.AES70.Controller {
       return Members;
     }
     
+    /// <summary>
     /// Gets the identifier of the paramset most recently applied to this
     /// block.
+    /// </summary>
     public async Task<System.UInt16> GetMostRecentParamSetIdentifier()
     {
       Parameters p;
@@ -15126,9 +16168,11 @@ namespace DeusO.AES70.Controller {
       return Identifier;
     }
     
+    /// <summary>
     /// Applies the referenced paramset to this block, and sets the
     /// MostRecentParamSet property. The return value indicates whether the
     /// paramset was successfully applied.
+    /// </summary>
     public async Task<System.UInt16> ApplyParamSet()
     {
       Parameters p;
@@ -15144,8 +16188,10 @@ namespace DeusO.AES70.Controller {
       return Identifier;
     }
     
+    /// <summary>
     /// Returns a paramset library volume data block which represents the
     /// current state of the block -- i.e. a "snapshot".
+    /// </summary>
     public async Task<OcaLibVolData_ParamSet> GetCurrentParamSetData()
     {
       Parameters p;
@@ -15161,9 +16207,11 @@ namespace DeusO.AES70.Controller {
       return Data;
     }
     
+    /// <summary>
     /// Stores a paramset library volume data block which represents the
     /// current state of the block ("snapshot") in the given library. Replaces
     /// the library volume at the specified LibVolIdentifier.
+    /// </summary>
     public async Task StoreCurrentParamSetData(System.UInt16 LibVolIdentifier)
     {
       Parameters p;
@@ -15187,10 +16235,12 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the global blocktype. The return value indicates whether the type
     /// was successfully retrieved. If this block has no global blocktype, the
     /// Authority field of the returned GlobalType parameter will be zero.
     /// Added in version 2 of this class.
+    /// </summary>
     public async Task<OcaGlobalBlockTypeIdentifier> GetGlobalType()
     {
       Parameters p;
@@ -15206,8 +16256,10 @@ namespace DeusO.AES70.Controller {
       return GlobalType;
     }
     
+    /// <summary>
     /// Gets the block's ONo map. The return value indicates whether the map
     /// was successfully retrieved. Added in version 2 of this class.
+    /// </summary>
     public async Task<Dictionary<System.UInt32, System.UInt32>> GetONoMap()
     {
       Parameters p;
@@ -15223,9 +16275,11 @@ namespace DeusO.AES70.Controller {
       return ONoMap;
     }
     
+    /// <summary>
     /// Returns object identifications of all objects in the block that match
     /// the given Role search string and Class ID. Return value indicates
     /// whether the method succeeded. Added in version 2 of this class.
+    /// </summary>
     public async Task<OcaObjectSearchResult[]> FindObjectsByRole(System.String SearchName, OcaStringComparisonType NameComparisonType, System.UInt16[] SearchClassID, OcaObjectSearchResultFlags ResultFlags)
     {
       Parameters p;
@@ -15258,9 +16312,11 @@ namespace DeusO.AES70.Controller {
       return Result;
     }
     
+    /// <summary>
     /// Returns block member descriptors of all objects in the block and all
     /// contained blocks that match the given Role search string and Class ID.
     /// Added in version 2 of this class.
+    /// </summary>
     public async Task<OcaObjectSearchResult[]> FindObjectsByRoleRecursive(System.String SearchName, OcaStringComparisonType NameComparisonType, System.UInt16[] SearchClassID, OcaObjectSearchResultFlags ResultFlags)
     {
       Parameters p;
@@ -15293,8 +16349,10 @@ namespace DeusO.AES70.Controller {
       return Result;
     }
     
+    /// <summary>
     /// Returns object identifications of all objects with the given name
     /// path. Added in version 2 of this class.
+    /// </summary>
     public async Task<OcaObjectSearchResult[]> FindObjectsByPath(System.String[] SearchPath, OcaObjectSearchResultFlags ResultFlags)
     {
       Parameters p;
@@ -15323,9 +16381,11 @@ namespace DeusO.AES70.Controller {
       return Result;
     }
     
+    /// <summary>
     /// Returns block member descriptors of all objects in the block and all
     /// contained blocks that match the given Label search string and Class
     /// ID. Added in version 2 of this class.
+    /// </summary>
     public async Task<OcaObjectSearchResult[]> FindObjectsByLabelRecursive(System.String SearchName, OcaStringComparisonType NameComparisonType, System.UInt16[] SearchClassID, OcaObjectSearchResultFlags ResultFlags)
     {
       Parameters p;
@@ -15502,6 +16562,7 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Factory to create custom block instances. Used only in reconfigurable
   /// devices. The idea is that you instantiate a factory once, populate it
   /// with proto-objects and proto-signal paths, then use it subsequently to
@@ -15529,9 +16590,12 @@ namespace DeusO.AES70.Controller {
   /// block factory, the controller calls the factory's
   /// DefineProtoMember(...), DefineProtoPort(...), and
   /// DefineProtoSignalPath(...) methods, respectively.
+  /// </summary>
   public class OcaBlockFactory : OcaWorker
   {
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 4 };
   
     public static readonly new System.UInt16 ClassVersion = 2;
@@ -15552,8 +16616,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// List of proto-ports for built objects. The factory itself has no
     /// ports.
+    /// </summary>
     public OcaProtoPort[] ProtoPorts {
       get {
         return _ProtoPorts;
@@ -15576,7 +16642,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// List of prot-object identifiers of proto-members in the block.
+    /// </summary>
     public OcaProtoObjectIdentification[] ProtoMembers {
       get {
         return _ProtoMembers;
@@ -15599,7 +16667,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// List of proto-signal paths in the block.
+    /// </summary>
     public Dictionary<System.UInt16, OcaProtoSignalPath> ProtoSignalPaths {
       get {
         return _ProtoSignalPaths;
@@ -15622,8 +16692,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Global block type identifier for reusable blocks. Added in version 2
     /// of this class.
+    /// </summary>
     public OcaGlobalBlockTypeIdentifier GlobalType {
       get {
         return _GlobalType;
@@ -15640,9 +16712,11 @@ namespace DeusO.AES70.Controller {
   
     public OcaBlockFactory(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Defines a proto-port in the factory. If proto-port already exists, it
     /// is replaced with the one from this call. The return value indicates
     /// whether the proto-port was successfully added.
+    /// </summary>
     public async Task<OcaProtoPortID> DefineProtoPort(System.String name, OcaPortMode portmode)
     {
       Parameters p;
@@ -15671,8 +16745,10 @@ namespace DeusO.AES70.Controller {
       return id;
     }
     
+    /// <summary>
     /// Deletes a proto-port from the factory. The return value indicates
     /// whether the proto-port was successfully deleted.
+    /// </summary>
     public async Task UndefineProtoPort(OcaProtoPortID ProtoPortID)
     {
       Parameters p;
@@ -15696,8 +16772,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the factory's list of proto-ports. The return value indicates
     /// whether the list was successfully retrieved.
+    /// </summary>
     public async Task<OcaProtoPort[]> GetProtoPorts()
     {
       Parameters p;
@@ -15713,9 +16791,11 @@ namespace DeusO.AES70.Controller {
       return Ports;
     }
     
+    /// <summary>
     /// Defines a proto-member which will be instantiated by a specified
     /// factory when the block is built. The return value indicates whether
     /// the proto-member was successfully defined.
+    /// </summary>
     public async Task<System.UInt32> DefineProtoMemberUsingFactory(System.UInt32 FactoryONo)
     {
       Parameters p;
@@ -15742,9 +16822,11 @@ namespace DeusO.AES70.Controller {
       return ProtoObjectNumber;
     }
     
+    /// <summary>
     /// Deletes a proto-member from the factory. Deletes all proto-signal
     /// paths attached to its ports. The return value indicates whether the
     /// member was successfully deleted.
+    /// </summary>
     public async Task UndefineProtoMember(System.UInt32 ProtoObjectNumber)
     {
       Parameters p;
@@ -15768,9 +16850,11 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the factory's list of proto-members. Does not recurse inner
     /// proto-blocks. The return value indicates whether the list was
     /// successfully retrieved.
+    /// </summary>
     public async Task<OcaProtoObjectIdentification[]> GetProtoMembers()
     {
       Parameters p;
@@ -15786,8 +16870,10 @@ namespace DeusO.AES70.Controller {
       return Members;
     }
     
+    /// <summary>
     /// Defines a proto-signal path in the factory. The return value indicates
     /// whether the proto-signal path was successfully defined.
+    /// </summary>
     public async Task<System.UInt16> DefineProtoSignalPath(OcaProtoSignalPath Path)
     {
       Parameters p;
@@ -15814,8 +16900,10 @@ namespace DeusO.AES70.Controller {
       return Index;
     }
     
+    /// <summary>
     /// Deletes a proto-signal path from the factory. The return value
     /// indicates whether the signal path was successfully added.
+    /// </summary>
     public async Task<System.UInt16> UndefineProtoSignalPath()
     {
       Parameters p;
@@ -15831,9 +16919,11 @@ namespace DeusO.AES70.Controller {
       return Index;
     }
     
+    /// <summary>
     /// Gets the factory's list of proto-signal paths. Map key is proto-signal
     /// path ID. Does not recurse inner proto-blocks. The return value
     /// indicates whether the list was successfully retrieved.
+    /// </summary>
     public async Task<Dictionary<System.UInt16, OcaProtoSignalPath>> GetProtoSignalPaths()
     {
       Parameters p;
@@ -15849,9 +16939,11 @@ namespace DeusO.AES70.Controller {
       return Members;
     }
     
+    /// <summary>
     /// Gets the global type identifier for blocks created by this factory.
     /// The return value indicates whether the identifier was successfully
     /// retrieved. Added in version 2 of this class.
+    /// </summary>
     public async Task<OcaGlobalBlockTypeIdentifier> GetGlobalType()
     {
       Parameters p;
@@ -15867,9 +16959,11 @@ namespace DeusO.AES70.Controller {
       return GlobalType;
     }
     
+    /// <summary>
     /// Sets the global type identifier for blocks created by this factory.
     /// The return value indicates whether the identifier was successfully
     /// set. Added in version 2 of this class.
+    /// </summary>
     public async Task SetGlobalType(OcaGlobalBlockTypeIdentifier GlobalType)
     {
       Parameters p;
@@ -15999,6 +17093,7 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// A matrix is a rectangular array of identical objects ("members") that
   /// is coordinate addressable and has sets of common input and output
   /// ports. The matrix host does not instantiate these objects, but instead
@@ -16041,16 +17136,21 @@ namespace DeusO.AES70.Controller {
   /// for each target member in the ONo list. - aggregate the OcaResult from
   /// each Set call into a consolidated OcaResult. - unlock the OcaMatrix
   /// instance.
+  /// </summary>
   public class OcaMatrix : OcaWorker
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 5 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
   
@@ -16073,7 +17173,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// 2D array of member object numbers.
+    /// </summary>
     public System.UInt32[,] Members {
       get {
         return _Members;
@@ -16102,7 +17204,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Object number of the matrix proxy.
+    /// </summary>
     public System.UInt32? Proxy {
       get {
         return _Proxy;
@@ -16133,8 +17237,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Number of input ports per row- e.g. for a stereo matrix, the value
     /// would be 2.
+    /// </summary>
     public System.Byte? PortsPerRow {
       get {
         return _PortsPerRow;
@@ -16165,8 +17271,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Number of output ports per column - e.g. for a stereo matrix, the
     /// value would be 2.
+    /// </summary>
     public System.Byte? PortsPerColumn {
       get {
         return _PortsPerColumn;
@@ -16185,9 +17293,11 @@ namespace DeusO.AES70.Controller {
   
     public OcaMatrix(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets coordinates of the currently active area (cell, row, column, or
     /// whole matrix). The returned status indicates whether the operation was
     /// successful.
+    /// </summary>
     public async Task<Arguments<System.UInt16, System.UInt16>> GetCurrentXY()
     {
       Parameters p;
@@ -16219,8 +17329,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the currently active area (cell, row, column, or whole matrix).
     /// The returned status indicates whether the operation was successful.
+    /// </summary>
     public async Task SetCurrentXY(System.UInt16 x, System.UInt16 y)
     {
       Parameters p;
@@ -16246,8 +17358,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the matrix size. The returned status indicates whether the
     /// operation was successful.
+    /// </summary>
     public async Task<Arguments<System.UInt16, System.UInt16, System.UInt16, System.UInt16, System.UInt16, System.UInt16>> GetSize()
     {
       Parameters p;
@@ -16291,9 +17405,11 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the matrix size. The returned status indicates whether the
     /// operation was successful. This method will not be available for
     /// fixed-size matrices.
+    /// </summary>
     public async Task SetSize(System.UInt16 xSize, System.UInt16 ySize)
     {
       Parameters p;
@@ -16319,8 +17435,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Retrieves the 2D array of member object numbers. Cells for which no
     /// member has been defined will return Zero as the object number.
+    /// </summary>
     public async Task<System.UInt32[,]> GetMembers()
     {
       Parameters p;
@@ -16336,9 +17454,11 @@ namespace DeusO.AES70.Controller {
       return members;
     }
     
+    /// <summary>
     /// Sets the entire 2D array of member object numbers. Row and column size
     /// of the members parameter must be equal to the current size of the
     /// matrix.
+    /// </summary>
     public async Task SetMembers(System.UInt32[,] members)
     {
       Parameters p;
@@ -16362,9 +17482,11 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Retrieves the object number of the member at position (x,y). If no
     /// member is defined at this position, returns an object number value of
     /// Zero.
+    /// </summary>
     public async Task<System.UInt32> GetMember(System.UInt16 x, System.UInt16 y)
     {
       Parameters p;
@@ -16393,8 +17515,10 @@ namespace DeusO.AES70.Controller {
       return memberONo;
     }
     
+    /// <summary>
     /// Installs a particular object as a member at position (x,y). If another
     /// object was at this position, it is removed.
+    /// </summary>
     public async Task SetMember(System.UInt16 x, System.UInt16 y, System.UInt32 memberONo)
     {
       Parameters p;
@@ -16422,7 +17546,9 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the object number of the matrix proxy.
+    /// </summary>
     public async Task<System.UInt32> GetProxy()
     {
       Parameters p;
@@ -16438,7 +17564,9 @@ namespace DeusO.AES70.Controller {
       return ONo;
     }
     
+    /// <summary>
     /// Sets the object number of the matrix proxy.
+    /// </summary>
     public async Task SetProxy(System.UInt32 ONo)
     {
       Parameters p;
@@ -16462,7 +17590,9 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the number of ports per row. These are input ports.
+    /// </summary>
     public async Task<System.Byte> GetPortsPerRow()
     {
       Parameters p;
@@ -16478,7 +17608,9 @@ namespace DeusO.AES70.Controller {
       return Ports;
     }
     
+    /// <summary>
     /// Sets the number of ports per row. These must be input ports.
+    /// </summary>
     public async Task SetPortsPerRow(System.Byte Ports)
     {
       Parameters p;
@@ -16502,7 +17634,9 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the number of ports per output channel. These are output ports.
+    /// </summary>
     public async Task<System.Byte> GetPortsPerColumn()
     {
       Parameters p;
@@ -16518,7 +17652,9 @@ namespace DeusO.AES70.Controller {
       return Ports;
     }
     
+    /// <summary>
     /// Sets the number of ports per column. These must be output ports.
+    /// </summary>
     public async Task SetPortsPerColumn(System.Byte Ports)
     {
       Parameters p;
@@ -16542,9 +17678,11 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Sets the currently active area (cell, row, column, or whole matrix)
     /// and locks it. Fails if the referenced members cannot all be locked.
     /// The returned status indicates whether the operation was successful.
+    /// </summary>
     public async Task SetCurrentXYLock(System.UInt16 x, System.UInt16 y)
     {
       Parameters p;
@@ -16570,11 +17708,13 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Unlocks the currently active area of the matrix. Fails if all the
     /// members of the currently active area cannot be unlocked. Failure is
     /// not triggered if one or more members of the currently active area are
     /// already unlocked at the time Unlock() is called. The returned status
     /// indicates whether the operation was successful.
+    /// </summary>
     public async Task UnlockCurrent()
     {
       Parameters p;
@@ -16701,17 +17841,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Abstract base class for defining agents.
+  /// </summary>
   public class OcaAgent : OcaRoot
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.String _Label;
@@ -16730,7 +17876,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// User-specified label.
+    /// </summary>
     public System.String Label {
       get {
         return _Label;
@@ -16759,7 +17907,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Object number of block that contains this agent.
+    /// </summary>
     public System.UInt32? Owner {
       get {
         return _Owner;
@@ -16770,8 +17920,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaAgent(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value of the Label property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<System.String> GetLabel()
     {
       Parameters p;
@@ -16787,8 +17939,10 @@ namespace DeusO.AES70.Controller {
       return Label;
     }
     
+    /// <summary>
     /// Sets the value of the Label property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetLabel(System.String Label)
     {
       Parameters p;
@@ -16812,8 +17966,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the Owner property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<System.UInt32> GetOwner()
     {
       Parameters p;
@@ -16829,8 +17985,10 @@ namespace DeusO.AES70.Controller {
       return owner;
     }
     
+    /// <summary>
     /// Returns path from the given object down to root. The return value
     /// indicates whether the operation succeeded. Added in version 2.
+    /// </summary>
     public async Task<Arguments<System.String[], System.UInt32[]>> GetPath()
     {
       Parameters p;
@@ -16930,6 +18088,7 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Concept  A grouper is an object responsible for aggregating property
   /// values. An actuator grouper allows control of many actuator objects
   /// from a single input value; a sensor grouper allows observing many
@@ -17012,16 +18171,21 @@ namespace DeusO.AES70.Controller {
   /// least):  Saturation rules Aggregation rules Error-handling mechanisms
   /// (e.g. what happens when a grouper loses its connection to a citizen,
   /// and what happens when it later re-attaches) 
+  /// </summary>
   public class OcaGrouper : OcaAgent
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 2 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Boolean? _ActuatorOrSensor;
@@ -17040,7 +18204,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// True if Grouper is actuator grouper, false if sensor grouper.
+    /// </summary>
     public System.Boolean? ActuatorOrSensor {
       get {
         return _ActuatorOrSensor;
@@ -17074,8 +18240,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Switch that determines whether grouper is in master-slave mode or
     /// peer-to-peer mode.
+    /// </summary>
     public OcaGrouperMode Mode {
       get {
         return _Mode;
@@ -17092,9 +18260,11 @@ namespace DeusO.AES70.Controller {
   
     public OcaGrouper(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Adds a group to the grouper and returns its object number. (The
     /// group's network address will be the same as the grouper's). The return
     /// value indicates whether the group was successfully added.
+    /// </summary>
     public async Task<Arguments<System.UInt16, System.UInt32>> AddGroup(System.String Name)
     {
       Parameters p;
@@ -17137,9 +18307,11 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Deletes a group from the grouper. The return value indicates whether
     /// the group was successfully deleted. Note: index values of deleted
     /// groups are not reused during the lifetime of the grouper instance.
+    /// </summary>
     public async Task DeleteGroup(System.UInt16 Index)
     {
       Parameters p;
@@ -17163,8 +18335,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the count of groups owned by this grouper. The return value
     /// indicates whether the count was successfully retrieved.
+    /// </summary>
     public async Task<System.UInt16> GetGroupCount()
     {
       Parameters p;
@@ -17180,8 +18354,10 @@ namespace DeusO.AES70.Controller {
       return Count;
     }
     
+    /// <summary>
     /// Gets the list of groups owned by this grouper. The return value
     /// indicates whether the list was successfully retrieved.
+    /// </summary>
     public async Task<OcaGrouperGroup[]> GetGroupList()
     {
       Parameters p;
@@ -17197,11 +18373,13 @@ namespace DeusO.AES70.Controller {
       return GroupList;
     }
     
+    /// <summary>
     /// Adds a target to the group. The return value indicates whether the
     /// target was successfully added. This method does not enroll the new
     /// target in any of the grouper's groups -- it merely makes the target
     /// available for enrollment. Group membership is controlled by the
     /// SetEnrollment method, q.v.
+    /// </summary>
     public async Task<System.UInt16> AddCitizen(OcaGrouperCitizen Citizen)
     {
       Parameters p;
@@ -17228,10 +18406,12 @@ namespace DeusO.AES70.Controller {
       return CitizenIndex;
     }
     
+    /// <summary>
     /// Delete a citizen from the grouper (and therefore from all of its
     /// groups). The return value indicates whether the citizen was
     /// successfully deleted. Note: index values of deleted citizens are not
     /// reused during the lifetime of the grouper instance.
+    /// </summary>
     public async Task DeleteCitizen(System.UInt16 Index)
     {
       Parameters p;
@@ -17255,8 +18435,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the count of citizens registered in this grouper. The return
     /// value indicates whether the count was successfully retrieved.
+    /// </summary>
     public async Task<System.UInt16> GetCitizenCount()
     {
       Parameters p;
@@ -17272,8 +18454,10 @@ namespace DeusO.AES70.Controller {
       return Count;
     }
     
+    /// <summary>
     /// Gets the list of citizens registered in this grouper. The return value
     /// indicates whether the list was successfully retrieved.
+    /// </summary>
     public async Task<OcaGrouperCitizen[]> GetCitizenList()
     {
       Parameters p;
@@ -17289,8 +18473,10 @@ namespace DeusO.AES70.Controller {
       return List;
     }
     
+    /// <summary>
     /// Gets membership status for given target in given group. The return
     /// value indicates whether the status was successfully retrieved.
+    /// </summary>
     public async Task<System.Boolean> GetEnrollment(OcaGrouperEnrollment Enrollment)
     {
       Parameters p;
@@ -17317,8 +18503,10 @@ namespace DeusO.AES70.Controller {
       return IsMember;
     }
     
+    /// <summary>
     /// Sets membership status for given target in given group. The return
     /// value indicates whether the status was successfully set.
+    /// </summary>
     public async Task SetEnrollment(OcaGrouperEnrollment Enrollment, System.Boolean IsMember)
     {
       Parameters p;
@@ -17344,8 +18532,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the list of members of the given group. The return value
     /// indicates whether the list was successfully retrieved.
+    /// </summary>
     public async Task<OcaGrouperCitizen[]> GetGroupMemberList(System.UInt16 Index)
     {
       Parameters p;
@@ -17372,8 +18562,10 @@ namespace DeusO.AES70.Controller {
       return Members;
     }
     
+    /// <summary>
     /// Gets the value of the ActuatorOrSensor property. The return value
     /// indicates whether the value was successfully retrieved.
+    /// </summary>
     public async Task<System.Boolean> GetActuatorOrSensor()
     {
       Parameters p;
@@ -17389,8 +18581,10 @@ namespace DeusO.AES70.Controller {
       return ActuatorOrSensor;
     }
     
+    /// <summary>
     /// Sets the value of the ActuatorOrSensor property. The return value
     /// indicates whether the value was successfully set.
+    /// </summary>
     public async Task SetActuatorOrSensor(System.Boolean ActuatorOrSensor)
     {
       Parameters p;
@@ -17414,8 +18608,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the Mode property. The return value indicates
     /// whether the value was successfully retrieved.
+    /// </summary>
     public async Task<OcaGrouperMode> GetMode()
     {
       Parameters p;
@@ -17431,8 +18627,10 @@ namespace DeusO.AES70.Controller {
       return Mode;
     }
     
+    /// <summary>
     /// Sets the value of the Mode property. The return value indicates
     /// whether the value was successfully set.
+    /// </summary>
     public async Task SetMode(OcaGrouperMode Mode)
     {
       Parameters p;
@@ -17477,11 +18675,13 @@ namespace DeusO.AES70.Controller {
       handler(this, new Tuple<System.UInt16, System.UInt16, OcaGrouperStatusChangeType>(groupIndex, citizenIndex, changeType));
     }
     
+    /// <summary>
     /// Event that is emitted whenever key aspects of a group's status change.
     /// Status events include:  Citizen joins grouper Citizen leaves grouper
     /// Citizen fails to execute grouper value change request Connection to
     /// online citizen is lost Connection to offline citizen is reestablished
     /// Citizen enrolls in group Citizen de-enrolls from group 
+    /// </summary>
     public event EventHandler<Tuple<System.UInt16, System.UInt16, OcaGrouperStatusChangeType>> StatusChange
     {
       add {
@@ -17576,6 +18776,7 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Observer of a scalar numeric or boolean property ("target property")
   /// of a specified object. Does not work for array, list, map, struct, or
   /// string properties. OcaNumericObserver emits an Observation event under
@@ -17608,16 +18809,21 @@ namespace DeusO.AES70.Controller {
   /// controllers as part of device configuration sessions. This class is
   /// normally used for monitoring readings of sensor readings, but may be
   /// used equally well for watching workers' parameter settings.
+  /// </summary>
   public class OcaNumericObserver : OcaAgent
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 4 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private OcaObserverState _State;
@@ -17636,7 +18842,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// State: triggered, not triggered
+    /// </summary>
     public OcaObserverState State {
       get {
         return _State;
@@ -17659,7 +18867,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Identification of the property being observed.
+    /// </summary>
     public OcaProperty ObservedProperty {
       get {
         return _ObservedProperty;
@@ -17688,7 +18898,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Comparison value for raising the Triggered event.
+    /// </summary>
     public System.Double? Threshold {
       get {
         return _Threshold;
@@ -17719,8 +18931,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Relational operator used when comparing the value of the observed
     /// property to the threshold value.
+    /// </summary>
     public OcaRelationalOperator Operator {
       get {
         return _Operator;
@@ -17749,12 +18963,14 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// True to emit a Triggered event upon crossing the threshold in either
     /// direction; false to emit only upon crossing in the primary direction
     /// (i.e. rising when Operator is set to GreaterThan or
     /// GreaterThanOrEqual; falling when Operator is set to LessThan or
     /// LessThanOrEqual; equality when Operator is set to Equality; inequality
     /// when Operator is set to Inequality).
+    /// </summary>
     public System.Boolean? TwoWay {
       get {
         return _TwoWay;
@@ -17785,12 +19001,14 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Hysteresis that is used when observing the property value. This
     /// indicates which amount must be added/subtracted from the Threshold
     /// value to raise or re-enable the Triggered event of this OcaObserver
     /// object. The rules for hysteresis handling depend upon the configured
     /// Operator and TwoWay properties. The Hysteresis property is ignored if
     /// the Operator property is 'Inequality'.
+    /// </summary>
     public System.Double? Hysteresis {
       get {
         return _Hysteresis;
@@ -17821,8 +19039,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Repetition period or zero. If nonzero, the observer will retrieve the
     /// value and emit
+    /// </summary>
     public System.Single? Period {
       get {
         return _Period;
@@ -17841,11 +19061,13 @@ namespace DeusO.AES70.Controller {
   
     public OcaNumericObserver(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value of the observed property that was reported by the most
     /// recently emitted Observation event. If the numeric observer has never
     /// emitted an Observation event, returns the IEEE not-a-number value. The
     /// return status indicates whether the value has been successfully
     /// returned.
+    /// </summary>
     public async Task<System.Double> GetLastObservation()
     {
       Parameters p;
@@ -17861,8 +19083,10 @@ namespace DeusO.AES70.Controller {
       return Observation;
     }
     
+    /// <summary>
     /// Gets the observer's state. The return value indicates whether the
     /// state was successfully retrieved.
+    /// </summary>
     public async Task<OcaObserverState> GetState()
     {
       Parameters p;
@@ -17878,9 +19102,11 @@ namespace DeusO.AES70.Controller {
       return state;
     }
     
+    /// <summary>
     /// Gets the identification of the property that the observer observes.
     /// The return value indicates whether the identification was successfully
     /// retrieved.
+    /// </summary>
     public async Task<OcaProperty> GetObservedProperty()
     {
       Parameters p;
@@ -17896,9 +19122,11 @@ namespace DeusO.AES70.Controller {
       return property;
     }
     
+    /// <summary>
     /// Sets the identification of the property that the observer observes.
     /// The return value indicates whether the identification was successfully
     /// set.
+    /// </summary>
     public async Task SetObservedProperty(OcaProperty property)
     {
       Parameters p;
@@ -17922,8 +19150,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the Threshold property. The return value indicates
     /// whether the threshold value was successfully retrieved.
+    /// </summary>
     public async Task<System.Double> GetThreshold()
     {
       Parameters p;
@@ -17939,8 +19169,10 @@ namespace DeusO.AES70.Controller {
       return Threshold;
     }
     
+    /// <summary>
     /// Sets the value of the Threshold property. The return value indicates
     /// whether the threshold value was successfully set.
+    /// </summary>
     public async Task SetThreshold(System.Double Threshold)
     {
       Parameters p;
@@ -17964,8 +19196,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the Operator property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<OcaRelationalOperator> GetOperator()
     {
       Parameters p;
@@ -17981,8 +19215,10 @@ namespace DeusO.AES70.Controller {
       return operator_;
     }
     
+    /// <summary>
     /// Sets the value of the Operator property. The return value indicates
     /// whether the operator was successfully set.
+    /// </summary>
     public async Task SetOperator(OcaRelationalOperator operator_)
     {
       Parameters p;
@@ -18006,8 +19242,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the TwoWay property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<System.Boolean> GetTwoWay()
     {
       Parameters p;
@@ -18023,8 +19261,10 @@ namespace DeusO.AES70.Controller {
       return twoWay;
     }
     
+    /// <summary>
     /// Sets the value of the TwoWay property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetTwoWay(System.Boolean twoWay)
     {
       Parameters p;
@@ -18048,8 +19288,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the Hysteresis property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<System.Double> GetHysteresis()
     {
       Parameters p;
@@ -18065,8 +19307,10 @@ namespace DeusO.AES70.Controller {
       return hysteresis;
     }
     
+    /// <summary>
     /// Sets the value of the Hysteresis property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetHysteresis(System.Double hysteresis)
     {
       Parameters p;
@@ -18090,8 +19334,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the Period property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<System.Single> GetPeriod()
     {
       Parameters p;
@@ -18107,8 +19353,10 @@ namespace DeusO.AES70.Controller {
       return period;
     }
     
+    /// <summary>
     /// Sets the value of the Period property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetPeriod(System.Single period)
     {
       Parameters p;
@@ -18151,8 +19399,10 @@ namespace DeusO.AES70.Controller {
       handler(this, new Tuple<OcaEvent, System.Double>(Event, Reading));
     }
     
+    /// <summary>
     /// Event emitted to signal an asynchronous, periodic, or
     /// conditional-periodic observation.
+    /// </summary>
     public event EventHandler<Tuple<OcaEvent, System.Double>> Observation
     {
       add {
@@ -18336,6 +19586,7 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// A library is an agent that holds a collection of datasets. We refer to
   /// each dataset as a Volume. There are two kinds of volumes: ParamSet
   /// (parameter set). A ParamSet is a collection of operating parameter
@@ -18354,16 +19605,21 @@ namespace DeusO.AES70.Controller {
   /// library, it must also implement at least one ParamSet library.
   /// However, the reverse is not true: a device may implement one or more
   /// ParamSet libraries without a Patch library.  
+  /// </summary>
   public class OcaLibrary : OcaAgent
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 5 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
   
@@ -18383,7 +19639,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Readonly, read-expand, or full.
+    /// </summary>
     public OcaLibAccess Access {
       get {
         return _Access;
@@ -18412,7 +19670,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Map of volumes held in the Library.
+    /// </summary>
     public Dictionary<System.UInt32, OcaLibVol> Volumes {
       get {
         return _Volumes;
@@ -18423,8 +19683,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaLibrary(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Adds a volume to the library and returns its volume ID. The return
     /// value indicates whether the volume was successfully added.
+    /// </summary>
     public async Task<System.UInt32> AddVolume(OcaLibVol Volume)
     {
       Parameters p;
@@ -18451,8 +19713,10 @@ namespace DeusO.AES70.Controller {
       return ID;
     }
     
+    /// <summary>
     /// Replaces a volume in the library at the given volume ID. The return
     /// value indicates whether the volume was successfully replaced.
+    /// </summary>
     public async Task ReplaceVolume(System.UInt32 ID, OcaLibVol Volume)
     {
       Parameters p;
@@ -18478,8 +19742,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Deletes a volume from the library. The return value indicates whether
     /// the group was successfully deleted.
+    /// </summary>
     public async Task DeleteVolume(System.UInt32 ID)
     {
       Parameters p;
@@ -18503,8 +19769,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Retrieves a library volume. The return value indicates whether the
     /// volume was successfully retrieved.
+    /// </summary>
     public async Task<OcaLibVol> GetVolume()
     {
       Parameters p;
@@ -18520,8 +19788,10 @@ namespace DeusO.AES70.Controller {
       return Volume;
     }
     
+    /// <summary>
     /// Gets the count of volumes in this library. The return value indicates
     /// whether the count was successfully retrieved.
+    /// </summary>
     public async Task<System.UInt16> GetVolumeCount()
     {
       Parameters p;
@@ -18537,8 +19807,10 @@ namespace DeusO.AES70.Controller {
       return Count;
     }
     
+    /// <summary>
     /// Gets the list of volumes held in this library. The return value
     /// indicates whether the list was successfully retrieved.
+    /// </summary>
     public async Task<Dictionary<System.UInt32, OcaLibVol>> GetVolumes()
     {
       Parameters p;
@@ -18554,8 +19826,10 @@ namespace DeusO.AES70.Controller {
       return Volumes;
     }
     
+    /// <summary>
     /// Gets allowed access mode for this library. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<OcaLibAccess> GetAccess()
     {
       Parameters p;
@@ -18571,9 +19845,11 @@ namespace DeusO.AES70.Controller {
       return Access;
     }
     
+    /// <summary>
     /// Sets allowed access mode for this library. The return value indicates
     /// whether the property was successfully set. Not implemented for static,
     /// manufacturer-supplied libraries.
+    /// </summary>
     public async Task SetAccess(OcaLibAccess Access)
     {
       Parameters p;
@@ -18667,17 +19943,23 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// A power supply.
+  /// </summary>
   public class OcaPowerSupply : OcaAgent
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 7 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 3;
   
     private OcaPowerSupplyType _Type;
@@ -18696,7 +19978,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Type of power supply.
+    /// </summary>
     public OcaPowerSupplyType Type {
       get {
         return _Type;
@@ -18719,8 +20003,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Model information for power supply. Text; content is
     /// implementation-dependent.
+    /// </summary>
     public System.String ModelInfo {
       get {
         return _ModelInfo;
@@ -18743,7 +20029,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// State of power supply: off, unavailable, available, active.
+    /// </summary>
     public OcaPowerSupplyState State {
       get {
         return _State;
@@ -18772,7 +20060,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// True iff charging. For rechargable supplies (obviously).
+    /// </summary>
     public System.Boolean? Charging {
       get {
         return _Charging;
@@ -18795,9 +20085,11 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Fraction of power supply's load capacity that is currently not being
     /// used. Readonly. Normal value range 0...1. A negative value indicates
     /// this data is not available.
+    /// </summary>
     public System.Single? LoadFractionAvailable {
       get {
         return _LoadFractionAvailable;
@@ -18820,9 +20112,11 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Fraction of power supply's energy storage that remains available. For
     /// battery supplies. Readonly. Normal value range 0...1. A negative value
     /// indicates this data is not available.
+    /// </summary>
     public System.Single? StorageFractionAvailable {
       get {
         return _StorageFractionAvailable;
@@ -18845,7 +20139,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Physical location of power supply - internal or external.
+    /// </summary>
     public OcaPowerSupplyLocation Location {
       get {
         return _Location;
@@ -18856,8 +20152,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaPowerSupply(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the type of the power supply. Return value indicates whether the
     /// data was successfully retrieved.
+    /// </summary>
     public async Task<OcaPowerSupplyType> GetPowerSupplyType()
     {
       Parameters p;
@@ -18873,8 +20171,10 @@ namespace DeusO.AES70.Controller {
       return type;
     }
     
+    /// <summary>
     /// Gets the power supply's model information text. Return value indicates
     /// whether the data was successfully retrieved.
+    /// </summary>
     public async Task<System.String> GetModelInfo()
     {
       Parameters p;
@@ -18890,8 +20190,10 @@ namespace DeusO.AES70.Controller {
       return info;
     }
     
+    /// <summary>
     /// Gets the state of the power supply. Return value indicates whether the
     /// data was successfully retrieved.
+    /// </summary>
     public async Task<OcaPowerSupplyState> GetState()
     {
       Parameters p;
@@ -18907,8 +20209,10 @@ namespace DeusO.AES70.Controller {
       return state;
     }
     
+    /// <summary>
     /// Changes the power supply's state. Return value indicates whether the
     /// state was successfully changed.
+    /// </summary>
     public async Task SetState(OcaPowerSupplyState state)
     {
       Parameters p;
@@ -18932,8 +20236,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of property Charging. Return value indicates whether
     /// the value was successfully retrieved.
+    /// </summary>
     public async Task<System.Boolean> GetCharging()
     {
       Parameters p;
@@ -18949,8 +20255,10 @@ namespace DeusO.AES70.Controller {
       return charging;
     }
     
+    /// <summary>
     /// Gets the available load fraction. Return value indicates whether the
     /// data was successfully retrieved.
+    /// </summary>
     public async Task<System.Single> GetLoadFractionAvailable()
     {
       Parameters p;
@@ -18966,8 +20274,10 @@ namespace DeusO.AES70.Controller {
       return fraction;
     }
     
+    /// <summary>
     /// Gets the available storage fraction. Return value indicates whether
     /// the data was successfully retrieved.
+    /// </summary>
     public async Task<System.Single> GetStorageFractionAvailable()
     {
       Parameters p;
@@ -18983,8 +20293,10 @@ namespace DeusO.AES70.Controller {
       return fraction;
     }
     
+    /// <summary>
     /// Gets the power supply physical location. Return value indicates
     /// whether the data was successfully retrieved.
+    /// </summary>
     public async Task<OcaPowerSupplyLocation> GetLocation()
     {
       Parameters p;
@@ -19163,27 +20475,35 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Base class for event handler objects. Application developers can
   /// derive from this class and add specific callback methods that perform
   /// processing and/or have specific event data structures.
+  /// </summary>
   public class OcaEventHandler : OcaAgent
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 8 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
   
   
     public OcaEventHandler(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Generic empty callback method for events. Application developers can
     /// override this method in a derived class to add behavior.
+    /// </summary>
     public async Task OnEvent(System.Byte[] Context, OcaEvent eventData)
     {
       Parameters p;
@@ -19212,6 +20532,7 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Observer of a scalar numeric or boolean property ("target property")
   /// of a set of specified objects. This class is a subclass of
   /// OcaNumericObserver, and differs from that class only in that it
@@ -19247,16 +20568,21 @@ namespace DeusO.AES70.Controller {
   /// controllers as part of device configuration sessions. This class is
   /// normally used for monitoring readings of sensor readings, but may be
   /// used equally well for watching workers' parameter settings.
+  /// </summary>
   public class OcaNumericObserverList : OcaAgent
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 9 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private OcaObserverState _State;
@@ -19275,7 +20601,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// State: triggered, not triggered
+    /// </summary>
     public OcaObserverState State {
       get {
         return _State;
@@ -19298,7 +20626,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// List of identifiers of the properties are being observed.
+    /// </summary>
     public OcaProperty[] ObservedProperties {
       get {
         return _ObservedProperties;
@@ -19327,7 +20657,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Comparison value for raising the Triggered event.
+    /// </summary>
     public System.Double? Threshold {
       get {
         return _Threshold;
@@ -19358,8 +20690,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Relational operator used when comparing the value of the observed
     /// property to the threshold value.
+    /// </summary>
     public OcaRelationalOperator Operator {
       get {
         return _Operator;
@@ -19388,12 +20722,14 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// True to emit a Triggered event upon crossing the threshold in either
     /// direction; false to emit only upon crossing in the primary direction
     /// (i.e. rising when Operator is set to GreaterThan or
     /// GreaterThanOrEqual; falling when Operator is set to LessThan or
     /// LessThanOrEqual; equality when Operator is set to Equality; inequality
     /// when Operator is set to Inequality).
+    /// </summary>
     public System.Boolean? TwoWay {
       get {
         return _TwoWay;
@@ -19424,6 +20760,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Hysteresis that is used when observing the property value. This
     /// indicates which amount must be added/subtracted from the Threshold
     /// value to raise or re-enable the Triggered event of this OcaObserver
@@ -19434,6 +20771,7 @@ namespace DeusO.AES70.Controller {
     /// Threshold. If the State is Triggered it changes to Not Triggered only
     /// if all of the ObservedProperties no longer meet the ‘Threshold
     /// including Hysteresis’ .
+    /// </summary>
     public System.Double? Hysteresis {
       get {
         return _Hysteresis;
@@ -19464,8 +20802,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Repetition period or zero. If nonzero, the observer will retrieve the
     /// value and emit
+    /// </summary>
     public System.Single? Period {
       get {
         return _Period;
@@ -19484,6 +20824,7 @@ namespace DeusO.AES70.Controller {
   
     public OcaNumericObserverList(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the values of the observed property that were reported by the
     /// most recently emitted Observation event. If the numeric observer has
     /// never emitted an Observation event, returns a list of IEEE
@@ -19493,6 +20834,7 @@ namespace DeusO.AES70.Controller {
     /// the same as the order of object identifications returned by
     /// GetObservedProperties. The return status indicates whether the value
     /// has been successfully returned.
+    /// </summary>
     public async Task<System.Double[]> GetLastObservation()
     {
       Parameters p;
@@ -19508,8 +20850,10 @@ namespace DeusO.AES70.Controller {
       return Observation;
     }
     
+    /// <summary>
     /// Gets the observer's state. The return value indicates whether the
     /// state was successfully retrieved.
+    /// </summary>
     public async Task<OcaObserverState> GetState()
     {
       Parameters p;
@@ -19525,12 +20869,14 @@ namespace DeusO.AES70.Controller {
       return state;
     }
     
+    /// <summary>
     /// Gets the identifications of the properties that the observer observes.
     /// The order of property identifications in the returned list is
     /// determined by the order of property identifications set by
     /// SetObservedProperties, and is the same as the order of values returned
     /// by GetLastObservation and the Observation event. The return value
     /// indicates whether the identifications were successfully retrieved.
+    /// </summary>
     public async Task<OcaProperty[]> GetObservedProperties()
     {
       Parameters p;
@@ -19546,12 +20892,14 @@ namespace DeusO.AES70.Controller {
       return property;
     }
     
+    /// <summary>
     /// Sets the identifications of the properties that the observer observes.
     /// The order of property identifications supplied determines the order of
     /// property identifications returned by GetObservedProperties and the
     /// order of values returned by GetLastObservation and the Observation
     /// event. The return value indicates whether the identifications were
     /// successfully set.
+    /// </summary>
     public async Task SetObservedProperties(OcaProperty[] property)
     {
       Parameters p;
@@ -19575,8 +20923,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the Threshold property. The return value indicates
     /// whether the threshold value was successfully retrieved.
+    /// </summary>
     public async Task<System.Double> GetThreshold()
     {
       Parameters p;
@@ -19592,8 +20942,10 @@ namespace DeusO.AES70.Controller {
       return Threshold;
     }
     
+    /// <summary>
     /// Sets the value of the Threshold property. The return value indicates
     /// whether the threshold value was successfully set.
+    /// </summary>
     public async Task SetThreshold(System.Double Threshold)
     {
       Parameters p;
@@ -19617,8 +20969,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the Operator property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<OcaRelationalOperator> GetOperator()
     {
       Parameters p;
@@ -19634,8 +20988,10 @@ namespace DeusO.AES70.Controller {
       return operator_;
     }
     
+    /// <summary>
     /// Sets the value of the Operator property. The return value indicates
     /// whether the operator was successfully set.
+    /// </summary>
     public async Task SetOperator(OcaRelationalOperator operator_)
     {
       Parameters p;
@@ -19659,8 +21015,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the TwoWay property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<System.Boolean> GetTwoWay()
     {
       Parameters p;
@@ -19676,8 +21034,10 @@ namespace DeusO.AES70.Controller {
       return twoWay;
     }
     
+    /// <summary>
     /// Sets the value of the TwoWay property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetTwoWay(System.Boolean twoWay)
     {
       Parameters p;
@@ -19701,8 +21061,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the Hysteresis property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<System.Double> GetHysteresis()
     {
       Parameters p;
@@ -19718,8 +21080,10 @@ namespace DeusO.AES70.Controller {
       return hysteresis;
     }
     
+    /// <summary>
     /// Sets the value of the Hysteresis property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetHysteresis(System.Double hysteresis)
     {
       Parameters p;
@@ -19743,8 +21107,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the Period property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<System.Single> GetPeriod()
     {
       Parameters p;
@@ -19760,8 +21126,10 @@ namespace DeusO.AES70.Controller {
       return period;
     }
     
+    /// <summary>
     /// Sets the value of the Period property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetPeriod(System.Single period)
     {
       Parameters p;
@@ -19804,6 +21172,7 @@ namespace DeusO.AES70.Controller {
       handler(this, new Tuple<OcaEvent, System.Double[]>(Event, Reading));
     }
     
+    /// <summary>
     /// Event emitted to signal an asynchronous, periodic, or
     /// conditional-periodic observation. This event returns the complete list
     /// of values being observed, regardless of which one(s) may have
@@ -19812,6 +21181,7 @@ namespace DeusO.AES70.Controller {
     /// SetObservedProperties, and is the same as the order of values returned
     /// by GetLastObservation, and the same as the order of object
     /// identifications returned by GetObservedProperties.
+    /// </summary>
     public event EventHandler<Tuple<OcaEvent, System.Double[]>> Observation
     {
       add {
@@ -19995,6 +21365,7 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   ///  Device action that starts, executes, and (normally) stops Use cases  
   /// Ramper Show control cues MIDI notes Paging system calls Cue-oriented
   /// mixer actions (maybe only rampers, maybe not)   Simple tasks   Simple
@@ -20012,12 +21383,17 @@ namespace DeusO.AES70.Controller {
   /// preallocate resources for task execution. We call these resources
   /// "slots". Slots are recorded in the collection Slots of OcaTaskManager.
   /// A task may be automatically or manually assigned to a slot. 
+  /// </summary>
   public class OcaTask : OcaAgent
   {
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 12 };
   
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
     private OcaTaskStatus _Status;
@@ -20036,7 +21412,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Status of the task = task state + task state parameter
+    /// </summary>
     public OcaTaskStatus Status {
       get {
         return _Status;
@@ -20059,8 +21437,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// ID of the task slot in which this task executes, or zero if device
     /// doesn't use task slots.
+    /// </summary>
     public System.UInt16? Slot {
       get {
         return _Slot;
@@ -20091,7 +21471,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Absolute or Relative time.
+    /// </summary>
     public OcaTimeMode TimeMode {
       get {
         return _TimeMode;
@@ -20120,7 +21502,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Seconds or samples
+    /// </summary>
     public OcaTimeUnits TimeUnits {
       get {
         return _TimeUnits;
@@ -20149,9 +21533,11 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// ONo of relevant OcaTimeSource object, if TimeUnits=seconds, or ONo of
     /// relevant OcaMediaClock3 object, if TimeUnits=seconds, or Zero, if the
     /// device has no such objects.
+    /// </summary>
     public System.UInt32? ClockONo {
       get {
         return _ClockONo;
@@ -20182,11 +21568,13 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Time at which to start task, or zero if task will be manually started.
     /// If TimeMode=Relative, the actual event start time equals the value of
     /// StartTime plus the absolute time that StartTime was most recently set.
     /// If TimeMode=Absolute, the actual event start time equals the value of
     /// StartTime
+    /// </summary>
     public System.UInt64? StartTime {
       get {
         return _StartTime;
@@ -20223,8 +21611,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Duration of task execution, or zero to run until complete or
     /// explicitly stopped.
+    /// </summary>
     public System.Single? Duration {
       get {
         return _Duration;
@@ -20243,8 +21633,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaTask(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Executes the given command. The return value indicates whether the
     /// command was successfully executed.
+    /// </summary>
     public async Task Control(OcaTaskCommand Command, System.Byte[] StateParameter)
     {
       Parameters p;
@@ -20270,8 +21662,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets current status of ramper. The return value indicates whether the
     /// status was successfully retrieved.
+    /// </summary>
     public async Task<OcaTaskStatus> GetStatus()
     {
       Parameters p;
@@ -20287,9 +21681,11 @@ namespace DeusO.AES70.Controller {
       return State;
     }
     
+    /// <summary>
     /// Gets task slot index. The return value indicates whether the value was
     /// successfully retrieved. Returns zero if task is not assigned to a
     /// slot. Returns NotImplemented status if device does not use slots.
+    /// </summary>
     public async Task<System.UInt16> GetSlot()
     {
       Parameters p;
@@ -20305,9 +21701,11 @@ namespace DeusO.AES70.Controller {
       return ID;
     }
     
+    /// <summary>
     /// Sets task slot index. The return value indicates whether the value was
     /// successfully set. If a value of zero is provided, removes task from
     /// all slots. Returns NotImplemented status if device does not use slots.
+    /// </summary>
     public async Task SetSlot(System.UInt16 ID)
     {
       Parameters p;
@@ -20331,8 +21729,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets task time mode (absolute or relative). The return value indicates
     /// whether the time mode was successfully retrieved.
+    /// </summary>
     public async Task<OcaTimeMode> GetTimeMode()
     {
       Parameters p;
@@ -20348,8 +21748,10 @@ namespace DeusO.AES70.Controller {
       return TimeMode;
     }
     
+    /// <summary>
     /// Sets task time mode (absolute or relative). The return value indicates
     /// whether the time mode was successfully set.
+    /// </summary>
     public async Task SetTimeMode(OcaTimeMode TimeMode)
     {
       Parameters p;
@@ -20373,8 +21775,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets task time units (seconds or samples). The return value indicates
     /// whether the time mode was successfully retrieved.
+    /// </summary>
     public async Task<OcaTimeUnits> GetTimeUnits()
     {
       Parameters p;
@@ -20390,8 +21794,10 @@ namespace DeusO.AES70.Controller {
       return TimeUnits;
     }
     
+    /// <summary>
     /// Sets task time units (seconds or samples). The return value indicates
     /// whether the time units were successfully set.
+    /// </summary>
     public async Task SetTimeUnits(OcaTimeUnits TimeUnits)
     {
       Parameters p;
@@ -20415,11 +21821,13 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets object number of clock source (OcaTimeSource if
     /// TimeUnits=seconds, or OcaMediaClock3 if TimeUnits=samples) . A zero
     /// value indicates the clock source is the device's internal time or
     /// sample clock. The return value indicates whether the object number was
     /// successfully retrieved.
+    /// </summary>
     public async Task<System.UInt32> GetClockONo()
     {
       Parameters p;
@@ -20435,11 +21843,13 @@ namespace DeusO.AES70.Controller {
       return ClockONo;
     }
     
+    /// <summary>
     /// Sets object number of clock source (OcaTimeSource if
     /// TimeUnits=seconds, or OcaMediaClock3 if TimeUnits=samples) . A zero
     /// value indicates the clock source is the device's internal time or
     /// sample clock. The return value indicates whether the object number was
     /// successfully set.
+    /// </summary>
     public async Task SetClockONo(System.UInt32 ClockONo)
     {
       Parameters p;
@@ -20463,8 +21873,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets task start time. The return value indicates whether the start
     /// time was successfully retrieved.
+    /// </summary>
     public async Task<System.UInt64> GetStartTime()
     {
       Parameters p;
@@ -20480,8 +21892,10 @@ namespace DeusO.AES70.Controller {
       return StartTime;
     }
     
+    /// <summary>
     /// Sets task start time. The return value indicates whether the start
     /// time was successfully set.
+    /// </summary>
     public async Task SetStartTime(System.UInt64 TimeMode)
     {
       Parameters p;
@@ -20505,8 +21919,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets task duration. The return value indicates whether the duration
     /// was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetDuration()
     {
       Parameters p;
@@ -20541,8 +21957,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets task duration. The return value indicates whether the duration
     /// was successfully set.
+    /// </summary>
     public async Task SetDuration(System.Single Duration)
     {
       Parameters p;
@@ -20741,14 +22159,20 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Base class for constructors of OcaTask objects. Used by the OcaBlock
   /// method ConstructMemberUsingFactory(...) to create tasks.
+  /// </summary>
   public class OcaTaskFactory : OcaAgent
   {
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 13 };
   
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
     private System.UInt16? _Slot;
@@ -20767,8 +22191,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Index of the task slot in which this task being constructed will
     /// execute, or zero if device doesn't use task slots.
+    /// </summary>
     public System.UInt16? Slot {
       get {
         return _Slot;
@@ -20799,7 +22225,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Absolute or Relative time constructed task will use.
+    /// </summary>
     public OcaTimeMode TimeMode {
       get {
         return _TimeMode;
@@ -20828,11 +22256,13 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Time at which task being constructed will start, or zero if task will
     /// be started manually. If TimeMode=Relative, the actual event start time
     /// equals the value of StartTime plus the absolute time that StartTime
     /// was most recently set. If TimeMode=Absolute, the actual event start
     /// time equals the value of StartTime
+    /// </summary>
     public System.UInt64? StartTime {
       get {
         return _StartTime;
@@ -20869,8 +22299,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Duration of execution of task being constructed, or zero if it will
     /// run until complete or explicitly stopped.
+    /// </summary>
     public System.Single? Duration {
       get {
         return _Duration;
@@ -20889,8 +22321,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaTaskFactory(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Executes the given command. The return value indicates whether the
     /// command was successfully executed.
+    /// </summary>
     public async Task Control(OcaTaskCommand Command)
     {
       Parameters p;
@@ -20914,8 +22348,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets current state of ramper. The return value indicates whether the
     /// state was successfully retrieved.
+    /// </summary>
     public async Task<OcaTaskState> GetState()
     {
       Parameters p;
@@ -20931,9 +22367,11 @@ namespace DeusO.AES70.Controller {
       return State;
     }
     
+    /// <summary>
     /// Gets task slot ID. The return value indicates whether the value was
     /// successfully retrieved. Returns zero if task is not assigned to a
     /// slot. Returns NotImplemented status if device does not use slots.
+    /// </summary>
     public async Task<System.UInt16> GetSlot()
     {
       Parameters p;
@@ -20949,9 +22387,11 @@ namespace DeusO.AES70.Controller {
       return ID;
     }
     
+    /// <summary>
     /// Sets task slot ID. The return value indicates whether the value was
     /// successfully set. If a value of zero is provided, removes task from
     /// all slots. Returns NotImplemented status if device does not use slots.
+    /// </summary>
     public async Task SetSlot(System.UInt16 ID)
     {
       Parameters p;
@@ -20975,8 +22415,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets task time mode (absolute or relative). The return value indicates
     /// whether the time mode was successfully retrieved.
+    /// </summary>
     public async Task<OcaTimeMode> GetTimeMode()
     {
       Parameters p;
@@ -20992,8 +22434,10 @@ namespace DeusO.AES70.Controller {
       return TimeMode;
     }
     
+    /// <summary>
     /// Sets task time mode (absolute or relative). The return value indicates
     /// whether the time mode was successfully set.
+    /// </summary>
     public async Task SetTimeMode(OcaTimeMode TimeMode)
     {
       Parameters p;
@@ -21017,8 +22461,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets task start time. The return value indicates whether the start
     /// time was successfully retrieved.
+    /// </summary>
     public async Task<System.UInt64> GetStartTime()
     {
       Parameters p;
@@ -21034,8 +22480,10 @@ namespace DeusO.AES70.Controller {
       return StartTime;
     }
     
+    /// <summary>
     /// Sets task start time. The return value indicates whether the start
     /// time was successfully set.
+    /// </summary>
     public async Task SetStartTime(System.UInt64 TimeMode)
     {
       Parameters p;
@@ -21059,8 +22507,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets task duration. The return value indicates whether the duration
     /// was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetDuration()
     {
       Parameters p;
@@ -21095,8 +22545,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets task duration. The return value indicates whether the duration
     /// was successfully set.
+    /// </summary>
     public async Task SetDuration(System.Single Duration)
     {
       Parameters p;
@@ -21238,10 +22690,14 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// A group of tasks that may be started and stopped as a unit.
+  /// </summary>
   public class OcaTaskGroup : OcaAgent
   {
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 14 };
   
     public static readonly new System.UInt16 ClassVersion = 1;
@@ -21262,7 +22718,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Arbitrary ID of task group.
+    /// </summary>
     public System.UInt16? ID {
       get {
         return _ID;
@@ -21293,7 +22751,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// List of ONos of tasks in group.
+    /// </summary>
     public System.UInt32[] Tasks {
       get {
         return _Tasks;
@@ -21304,8 +22764,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaTaskGroup(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Performs the requested command. The return value indicates whether the
     /// operation was successful.
+    /// </summary>
     public async Task Control(OcaTaskCommand Command, System.Byte[] StateParameter)
     {
       Parameters p;
@@ -21331,9 +22793,11 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Adds a task to the task group. The return value indicates whether the
     /// task was successfully added. Optional method, may not be supported in
     /// all implementations.
+    /// </summary>
     public async Task AddTask(System.UInt32 TaskONo)
     {
       Parameters p;
@@ -21357,9 +22821,11 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Deletes a task from the task group. The return value indicates whether
     /// the task was successfully deleted. Optional method, may not be
     /// supported in all implementations.
+    /// </summary>
     public async Task DeleteTask(System.UInt32 TaskONo)
     {
       Parameters p;
@@ -21383,9 +22849,11 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Retrieves the list of ONos of the tasks in the task group. The return
     /// value indicates whether the list was successfully retrieved. Optional
     /// method, may not be supported in all implementations.
+    /// </summary>
     public async Task<System.UInt32[]> GetTasks()
     {
       Parameters p;
@@ -21401,8 +22869,10 @@ namespace DeusO.AES70.Controller {
       return TaskONos;
     }
     
+    /// <summary>
     /// Gets the value of the ID property. The return value indicates whether
     /// the value was successfully retrieved.
+    /// </summary>
     public async Task<System.UInt16> GetID()
     {
       Parameters p;
@@ -21418,9 +22888,11 @@ namespace DeusO.AES70.Controller {
       return ID;
     }
     
+    /// <summary>
     /// Sets the value of the ID property. The return value indicates whether
     /// the value was successfully set. Optional method, may not be supported
     /// in all implementations.
+    /// </summary>
     public async Task SetID(System.UInt16 ID)
     {
       Parameters p;
@@ -21512,6 +22984,7 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Agent that gradually changes a property setting from one value to
   /// another. Works on a scalar numeric or boolean property of a specified
   /// object. Does not work for array, list, map, struct, or string
@@ -21525,12 +22998,17 @@ namespace DeusO.AES70.Controller {
   /// <see cref="DeusO.AES70.OcaInt64" /> before comparing.  For boolean
   /// values, the the ramping parameters are coerced to OcaUint8. True is
   /// assigned the value One, False is assigned the value Zero. 
+  /// </summary>
   public class OcaRamperTask : OcaTask
   {
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 12, 1 };
   
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
     private OcaProperty _RampedProperty;
@@ -21549,7 +23027,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Identification of the property being ramped.
+    /// </summary>
     public OcaProperty RampedProperty {
       get {
         return _RampedProperty;
@@ -21578,7 +23058,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Ramper interpolation law
+    /// </summary>
     public OcaRamperInterpolationLaw InterpolationLaw {
       get {
         return _InterpolationLaw;
@@ -21607,7 +23089,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Final value of ramp. Datatype is target property's datatype.
+    /// </summary>
     public System.Double? Goal {
       get {
         return _Goal;
@@ -21626,8 +23110,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaRamperTask(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets definition of ramped property. The return value indicates whether
     /// the object number was successfully retrieved.
+    /// </summary>
     public async Task<OcaProperty> GetRampedProperty()
     {
       Parameters p;
@@ -21643,8 +23129,10 @@ namespace DeusO.AES70.Controller {
       return property;
     }
     
+    /// <summary>
     /// Defines property to be ramped. The return value indicates whether the
     /// definition was successful.
+    /// </summary>
     public async Task SetRampedProperty(OcaProperty property)
     {
       Parameters p;
@@ -21668,8 +23156,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Retrieves interpolation law setting. The return value indicates
     /// whether the setting was successfully retrieved.
+    /// </summary>
     public async Task<OcaRamperInterpolationLaw> GetInterpolationLaw()
     {
       Parameters p;
@@ -21685,8 +23175,10 @@ namespace DeusO.AES70.Controller {
       return law;
     }
     
+    /// <summary>
     /// Sets ramp interpolation law. The return value indicates whether the
     /// law was successfully set.
+    /// </summary>
     public async Task SetInterpolationLaw(OcaRamperInterpolationLaw law)
     {
       Parameters p;
@@ -21710,8 +23202,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Retrieves ramp goal value. The return value indicates whether the
     /// duration was successfully retrieved.
+    /// </summary>
     public async Task<System.Double> GetGoal()
     {
       Parameters p;
@@ -21727,8 +23221,10 @@ namespace DeusO.AES70.Controller {
       return goal;
     }
     
+    /// <summary>
     /// Sets ramp goal value. The return value indicates whether the duration
     /// was successfully set.
+    /// </summary>
     public async Task SetGoal(System.Double goal)
     {
       Parameters p;
@@ -21839,11 +23335,15 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// A media clock, internal or external. OCA Connection Management 3
   /// (OCA-CM3) version.
+  /// </summary>
   public class OcaMediaClock3 : OcaAgent
   {
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 15 };
   
     public static readonly new System.UInt16 ClassVersion = 1;
@@ -21864,7 +23364,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Availability of media clock.
+    /// </summary>
     public OcaMediaClockAvailability Availability {
       get {
         return _Availability;
@@ -21894,8 +23396,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Offset of media clock time from reference time. MediaClockTime =
     /// ReferenceTime + Offset .
+    /// </summary>
     public System.UInt64? Offset {
       get {
         return _Offset;
@@ -21926,7 +23430,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Current clock rate
+    /// </summary>
     public OcaMediaClockRate CurrentRate {
       get {
         return _CurrentRate;
@@ -21949,10 +23455,12 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Map of supported rates for each supported time source. Key of map is
     /// ONo of supported time source; value is list of supported clock rates
     /// for the given time source. Private parameter, does not generate
     /// property-change events.
+    /// </summary>
     public Dictionary<System.UInt32, OcaMediaClockRate[]> SupportedRates {
       get {
         return _SupportedRates;
@@ -21963,8 +23471,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaMediaClock3(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value of the Availability property. The return value
     /// indicates whether the value was successfully retrieved.
+    /// </summary>
     public async Task<OcaMediaClockAvailability> GetAvailability()
     {
       Parameters p;
@@ -21980,9 +23490,11 @@ namespace DeusO.AES70.Controller {
       return Availability;
     }
     
+    /// <summary>
     /// Sets the value of the Availability property. The return value
     /// indicates whether the value was successfully set. Optional method, may
     /// not be supported in all implementations.
+    /// </summary>
     public async Task SetAvailability(OcaMediaClockAvailability Availability)
     {
       Parameters p;
@@ -22006,9 +23518,11 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the current clock rate and the ONo of the associated
     /// OcaTimeSource object. The return value indicates whether the value was
     /// successfully retrieved.
+    /// </summary>
     public async Task<Arguments<OcaMediaClockRate, System.UInt32>> GetCurrentRate()
     {
       Parameters p;
@@ -22040,9 +23554,11 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets the clock rate and the ONo of the associated OcaTimeSource
     /// object. The return value indicates whether the value was successfully
     /// set. Optional method, may not be supported in all implementations.
+    /// </summary>
     public async Task SetCurrentRate(OcaMediaClockRate Rate, System.UInt32 TimeSourceONo)
     {
       Parameters p;
@@ -22068,9 +23584,11 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the offset of this media clock's time from that of the associated
     /// OcaTimeSource object. The return value indicates whether the value was
     /// successfully retrieved.
+    /// </summary>
     public async Task<System.UInt64> GetOffset()
     {
       Parameters p;
@@ -22086,10 +23604,12 @@ namespace DeusO.AES70.Controller {
       return Offset;
     }
     
+    /// <summary>
     /// Sets the offset of this media clock's time from that of the associated
     /// OcaTimeSource object. The return value indicates whether the value was
     /// successfully set. Optional method, may not be supported in all
     /// implementations.
+    /// </summary>
     public async Task SetOffset(System.UInt64 Offset)
     {
       Parameters p;
@@ -22113,9 +23633,11 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the list of supported media clock rates for the given time
     /// source. The return value indicates whether the list was successfully
     /// retrieved.
+    /// </summary>
     public async Task<Dictionary<System.UInt32, OcaMediaClockRate[]>> GetSupportedRates()
     {
       Parameters p;
@@ -22221,11 +23743,15 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// A time source, internal or external. See RFC 7273 for a detailed
   /// discussion of time sources.
+  /// </summary>
   public class OcaTimeSource : OcaAgent
   {
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 16 };
   
     public static readonly new System.UInt16 ClassVersion = 1;
@@ -22246,7 +23772,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Availability of this time source.
+    /// </summary>
     public OcaTimeSourceAvailability Availability {
       get {
         return _Availability;
@@ -22269,7 +23797,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Time transport protocol used by this time source
+    /// </summary>
     public OcaTimeProtocol Protocol {
       get {
         return _Protocol;
@@ -22298,9 +23828,11 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Parameters (identifiers, modifiers, etc.) for this time source .
     /// Content is an SDP timestamp reference specification as defined in
     /// RFC7273, section 4.8.
+    /// </summary>
     public System.String Parameters {
       get {
         return _Parameters;
@@ -22329,7 +23861,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Type of time reference to which this time source is synced, if any.
+    /// </summary>
     public OcaTimeReferenceType ReferenceType {
       get {
         return _ReferenceType;
@@ -22358,8 +23892,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Identifier of reference to which this time source is synced, if any.
     /// Not needed for all reference types.
+    /// </summary>
     public System.String ReferenceID {
       get {
         return _ReferenceID;
@@ -22388,7 +23924,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Synchronization status of this time source.
+    /// </summary>
     public OcaTimeSourceSyncStatus SyncStatus {
       get {
         return _SyncStatus;
@@ -22399,8 +23937,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaTimeSource(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value of the Availability property. The return value
     /// indicates whether the value was successfully retrieved.
+    /// </summary>
     public async Task<OcaTimeSourceAvailability> GetAvailability()
     {
       Parameters p;
@@ -22416,8 +23956,10 @@ namespace DeusO.AES70.Controller {
       return Availability;
     }
     
+    /// <summary>
     /// Gets the value of the Protocol property. The return value indicates
     /// whether the value was successfully retrieved.
+    /// </summary>
     public async Task<OcaTimeProtocol> GetProtocol()
     {
       Parameters p;
@@ -22433,8 +23975,10 @@ namespace DeusO.AES70.Controller {
       return Protocol;
     }
     
+    /// <summary>
     /// Sets the value of the Protocol property. The return value indicates
     /// whether the value was successfully set.
+    /// </summary>
     public async Task SetProtocol(OcaTimeProtocol Protocol)
     {
       Parameters p;
@@ -22458,8 +24002,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the Parameters property. The return value indicates
     /// whether the value was successfully retrieved.
+    /// </summary>
     public async Task<System.String> GetParameters()
     {
       Parameters p;
@@ -22475,9 +24021,11 @@ namespace DeusO.AES70.Controller {
       return Parameters;
     }
     
+    /// <summary>
     /// Sets the value of the Parameters property. The return value indicates
     /// whether the value was successfully set. Optional method, may not be
     /// supported in all implementations.
+    /// </summary>
     public async Task SetParameters(System.String Parameters)
     {
       Parameters p;
@@ -22501,8 +24049,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the time reference type. The return value indicates whether the
     /// value was successfully retrieved.
+    /// </summary>
     public async Task<OcaTimeReferenceType> GetReferenceType()
     {
       Parameters p;
@@ -22518,9 +24068,11 @@ namespace DeusO.AES70.Controller {
       return ReferenceType;
     }
     
+    /// <summary>
     /// Sets the time reference type. The return value indicates whether the
     /// value was successfully set. Optional method, may not be supported in
     /// all implementations.
+    /// </summary>
     public async Task SetReferenceType(OcaTimeReferenceType ReferenceType)
     {
       Parameters p;
@@ -22544,9 +24096,11 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the timing source ID. The return value indicates whether the
     /// value was successfully retrieved. Optional method, not required for
     /// all time reference types.
+    /// </summary>
     public async Task<System.String> GetReferenceID()
     {
       Parameters p;
@@ -22562,9 +24116,11 @@ namespace DeusO.AES70.Controller {
       return ID;
     }
     
+    /// <summary>
     /// Sets the time reference ID. The return value indicates whether the ID
     /// was successfully set. Optional method, not required for all time
     /// reference types.
+    /// </summary>
     public async Task SetReferenceID(System.String ID)
     {
       Parameters p;
@@ -22588,8 +24144,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the synchronization status of this time source. The return value
     /// indicates whether the value was successfully retrieved.
+    /// </summary>
     public async Task<OcaTimeSourceSyncStatus> GetSyncStatus()
     {
       Parameters p;
@@ -22605,9 +24163,11 @@ namespace DeusO.AES70.Controller {
       return SyncStatus;
     }
     
+    /// <summary>
     /// Resets this time source. Changes Availability to Unavailable, then
     /// initiates a new synchronization sequence. The return value indicates
     /// whether the reset was successful.
+    /// </summary>
     public async Task Reset()
     {
       Parameters p;
@@ -22764,11 +24324,15 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Physical position of device or an element of it. Three position
   /// coordinates, three rotation coordinates.
+  /// </summary>
   public class OcaPhysicalPosition : OcaAgent
   {
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 17 };
   
     public static readonly new System.UInt16 ClassVersion = 1;
@@ -22795,7 +24359,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// X, Y, Z rX, rY, rZ. See datatype definition for more definitions.
+    /// </summary>
     public System.Single[] PositionAndRotation {
       get {
         return _PositionAndRotation;
@@ -22824,7 +24390,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Flags indicating which of the six coordinates are used.
+    /// </summary>
     public OcaPositionAndRotationFlags PositionAndRotationFlags {
       get {
         return _PositionAndRotationFlags;
@@ -22841,8 +24409,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaPhysicalPosition(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Retrieves value of property PositionAndRotation. Result indicates
     /// whether retrieval was successful.
+    /// </summary>
     public async Task<Arguments<System.Single[], System.Single[], System.Single[]>> GetPositionAndRotation()
     {
       Parameters p;
@@ -22877,9 +24447,11 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets value of property PositionAndRotation. Result indicates whether
     /// setting was successful. This is an optional method, not implemented
     /// for read-only position objects.
+    /// </summary>
     public async Task SetPositionAndRotation(System.Single[] PositionAndRotation)
     {
       Parameters p;
@@ -22903,8 +24475,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Retrieves value of property PositionAndRotationFlags. Result indicates
     /// whether retrieval was successful.
+    /// </summary>
     public async Task<OcaPositionAndRotationFlags> GetPositionAndRotationFlags()
     {
       Parameters p;
@@ -22920,9 +24494,11 @@ namespace DeusO.AES70.Controller {
       return Flags;
     }
     
+    /// <summary>
     /// Sets value of property PositionAndRotationFlags. Result indicates
     /// whether setting was successful. This is an optional method, only
     /// implemented for configurable position objects.
+    /// </summary>
     public async Task SetPositionAndRotationFlags(OcaPositionAndRotationFlags Flags)
     {
       Parameters p;
@@ -23026,14 +24602,20 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Abstract base class from which the application network classes
   /// inherit.
+  /// </summary>
   public class OcaApplicationNetwork : OcaRoot
   {
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 4 };
   
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
     private System.String _Label;
@@ -23052,9 +24634,11 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Specific label of the network. Can be used to provide human readable
     /// information about the network. The label can be get and set over any
     /// network.
+    /// </summary>
     public System.String Label {
       get {
         return _Label;
@@ -23083,7 +24667,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Object number of block that contains this network.
+    /// </summary>
     public System.UInt32? Owner {
       get {
         return _Owner;
@@ -23106,12 +24692,14 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Name or GUID that this device publishes in the network's
     /// directory/discovery system to designate the services offered via this
     /// application network object. This may or may not be the same as the
     /// device's host name, if any. For data network types that have host
     /// names (e.g. IP networks), the authoritative copy of the host name is
     /// in the system interface ID.
+    /// </summary>
     public System.Byte[] ServiceID {
       get {
         return _ServiceID;
@@ -23140,12 +24728,14 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Collection of identifiers of system interface descriptor(s) used by
     /// the network. A "system interface" is the system service through which
     /// network traffic passes into and out of the device -- e.g. a socket.
     /// The descriptor format is system and network dependent; for OCA
     /// purposes, it is maintained as a variable-length blob which the
     /// protocol does not inspect.
+    /// </summary>
     public OcaNetworkSystemInterfaceDescriptor[] SystemInterfaces {
       get {
         return _SystemInterfaces;
@@ -23168,7 +24758,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Operational state of the network.
+    /// </summary>
     public OcaApplicationNetworkState State {
       get {
         return _State;
@@ -23191,7 +24783,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Most recent error code. 0=no error.
+    /// </summary>
     public System.UInt16? ErrorCode {
       get {
         return _ErrorCode;
@@ -23202,8 +24796,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaApplicationNetwork(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the network's user-specified label. Return status indicates
     /// whether the operation was successful.
+    /// </summary>
     public async Task<System.String> GetLabel()
     {
       Parameters p;
@@ -23219,8 +24815,10 @@ namespace DeusO.AES70.Controller {
       return Label;
     }
     
+    /// <summary>
     /// Sets the network's user-specified label. Return status indicates
     /// whether the operation was successful.
+    /// </summary>
     public async Task SetLabel(System.String Label)
     {
       Parameters p;
@@ -23244,8 +24842,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the ONo of this network's containing block. Return status
     /// indicates whether the operation was successful.
+    /// </summary>
     public async Task<System.UInt32> GetOwner()
     {
       Parameters p;
@@ -23261,8 +24861,10 @@ namespace DeusO.AES70.Controller {
       return Owner;
     }
     
+    /// <summary>
     /// Gets the network's IDAdvertised. Return status indicates whether the
     /// operation was successful.
+    /// </summary>
     public async Task<System.Byte[]> GetServiceID()
     {
       Parameters p;
@@ -23278,8 +24880,10 @@ namespace DeusO.AES70.Controller {
       return Name;
     }
     
+    /// <summary>
     /// Sets the network's IDAdvertised. Return status indicates whether the
     /// operation was successful.
+    /// </summary>
     public async Task SetServiceID(System.Byte[] Name)
     {
       Parameters p;
@@ -23303,8 +24907,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Retrieves the list of this network's system interface descriptor.
     /// Return status indicates whether the list was successfully retrieved.
+    /// </summary>
     public async Task<OcaNetworkSystemInterfaceDescriptor[]> GetSystemInterfaces()
     {
       Parameters p;
@@ -23320,8 +24926,10 @@ namespace DeusO.AES70.Controller {
       return SystemInterfaces;
     }
     
+    /// <summary>
     /// Retrieves the network's state. Return status indicates whether the
     /// status was successfully retrieved.
+    /// </summary>
     public async Task<OcaApplicationNetworkState> GetState()
     {
       Parameters p;
@@ -23337,9 +24945,11 @@ namespace DeusO.AES70.Controller {
       return State;
     }
     
+    /// <summary>
     /// Retrieves the most recent error code. Return status indicates whether
     /// the operation was successful. Note that a second parameter 'Reset'
     /// isremoved in v02 of this class.
+    /// </summary>
     public async Task<System.UInt16> GetErrorCode()
     {
       Parameters p;
@@ -23355,8 +24965,10 @@ namespace DeusO.AES70.Controller {
       return ErrorCode;
     }
     
+    /// <summary>
     /// Control the application network. Return value indicates success of
     /// command execution.
+    /// </summary>
     public async Task Control(OcaApplicationNetworkCommand Command)
     {
       Parameters p;
@@ -23380,8 +24992,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Returns path from given object down to root. The return value
     /// indicates whether the operation succeeded.
+    /// </summary>
     public async Task<Arguments<System.String[], System.UInt32[]>> GetPath()
     {
       Parameters p;
@@ -23559,10 +25173,14 @@ namespace DeusO.AES70.Controller {
   
   public class OcaControlNetwork : OcaApplicationNetwork
   {
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 4, 1 };
   
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
   
@@ -23570,8 +25188,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaControlNetwork(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the network's Protocol property. Return status indicates whether
     /// the operation was successful.
+    /// </summary>
     public async Task<OcaNetworkControlProtocol> GetControlProtocol()
     {
       Parameters p;
@@ -23610,10 +25230,14 @@ namespace DeusO.AES70.Controller {
   
   public class OcaMediaTransportNetwork : OcaApplicationNetwork
   {
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 4, 2 };
   
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
   
@@ -23633,12 +25257,14 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// The list of ports this network has. Note that these represent network
     /// channels of the media transport network. Each input port represents a
     /// source (transmit) network channel, each output port represents a sink
     /// (receive) network channel. Such network channels are directly linked
     /// to the ports, so the first input port represents the first source
     /// network channel, etc.
+    /// </summary>
     public OcaPort[] Ports {
       get {
         return _Ports;
@@ -23661,8 +25287,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// The maximum number of source connectors this media transport network
     /// can have (read-only property).
+    /// </summary>
     public System.UInt16? MaxSourceConnectors {
       get {
         return _MaxSourceConnectors;
@@ -23685,8 +25313,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// The maximum number of sink connectors this media transport network can
     /// have (read-only property).
+    /// </summary>
     public System.UInt16? MaxSinkConnectors {
       get {
         return _MaxSinkConnectors;
@@ -23709,8 +25339,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// The maximum number of pins (channels) in a connector that this network
     /// will support.
+    /// </summary>
     public System.UInt16? MaxPinsPerConnector {
       get {
         return _MaxPinsPerConnector;
@@ -23733,8 +25365,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// The maximum number of ports per pin that this network will support.
     /// Value of zero indicates there is no specific limit.
+    /// </summary>
     public System.UInt16? MaxPortsPerPin {
       get {
         return _MaxPortsPerPin;
@@ -23763,11 +25397,13 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Default alignment level value for newly-created
     /// OcaMedia{Source|Sink}Connector elements. The min and max values of
     /// this property define respectively the lowest and highest alignment
     /// level values that may be specified when adding connectors to this
     /// network.
+    /// </summary>
     public System.Single? AlignmentLevel {
       get {
         return _AlignmentLevel;
@@ -23796,11 +25432,13 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Default value of AlignmentGain for newly-created
     /// OcaMediaSinkConnectors attached to this network. The min and max
     /// values of this property define respectively the lowest and highest
     /// alignment level values that may be specified when adding sink
     /// connectors to this network.
+    /// </summary>
     public System.Single? AlignmentGain {
       get {
         return _AlignmentGain;
@@ -23823,9 +25461,11 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// The list of sink connectors this network has. This is a private
     /// property, so it does not generate property-change events. It may be
     /// accessed by the relevant methods.
+    /// </summary>
     public OcaMediaSinkConnector[] SinkConnectors {
       get {
         return _SinkConnectors;
@@ -23848,9 +25488,11 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// The list of source connectors this network has. This is a private
     /// property, so it does not generate property-change events. It may be
     /// accessed by the relevant methods.
+    /// </summary>
     public OcaMediaSourceConnector[] SourceConnectors {
       get {
         return _SourceConnectors;
@@ -23861,8 +25503,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaMediaTransportNetwork(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the network's Protocol property. Return status indicates whether
     /// the operation was successful.
+    /// </summary>
     public async Task<OcaNetworkMediaProtocol> GetMediaProtocol()
     {
       Parameters p;
@@ -23878,9 +25522,11 @@ namespace DeusO.AES70.Controller {
       return Protocol;
     }
     
+    /// <summary>
     /// Gets the list of ports owned by the MediaTransportNetwork object
     /// (representing the source and sink network channels). The return value
     /// indicates whether the list was successfully retrieved.
+    /// </summary>
     public async Task<OcaPort[]> GetPorts()
     {
       Parameters p;
@@ -23896,8 +25542,10 @@ namespace DeusO.AES70.Controller {
       return OcaPorts;
     }
     
+    /// <summary>
     /// Gets the name of the designated port. The return value indicates
     /// whether the name was successfully retrieved.
+    /// </summary>
     public async Task<System.String> GetPortName(OcaPortID PortID)
     {
       Parameters p;
@@ -23924,8 +25572,10 @@ namespace DeusO.AES70.Controller {
       return Name;
     }
     
+    /// <summary>
     /// Sets the name of the designated port. The return value indicates
     /// whether the name was successfully set.
+    /// </summary>
     public async Task SetPortName(OcaPortID PortID, System.String Name)
     {
       Parameters p;
@@ -23951,8 +25601,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the maximum number of source connectors this media transport
     /// network supports.
+    /// </summary>
     public async Task<System.UInt16> GetMaxSourceConnectors()
     {
       Parameters p;
@@ -23968,8 +25620,10 @@ namespace DeusO.AES70.Controller {
       return MaxSourceConnectors;
     }
     
+    /// <summary>
     /// Gets the maximum number of source connectors this media transport
     /// network supports.
+    /// </summary>
     public async Task<System.UInt16> GetMaxSinkConnectors()
     {
       Parameters p;
@@ -23985,8 +25639,10 @@ namespace DeusO.AES70.Controller {
       return MaxSinkConnectors;
     }
     
+    /// <summary>
     /// Gets the maximum number of ports per pin this media transport network
     /// supports.
+    /// </summary>
     public async Task<System.UInt16> GetMaxPinsPerConnector()
     {
       Parameters p;
@@ -24002,8 +25658,10 @@ namespace DeusO.AES70.Controller {
       return MaxPins;
     }
     
+    /// <summary>
     /// Gets the maximum number of pins (channels) per connector this media
     /// transport network supports.
+    /// </summary>
     public async Task<System.UInt16> GetMaxPortsPerPin()
     {
       Parameters p;
@@ -24019,9 +25677,11 @@ namespace DeusO.AES70.Controller {
       return MaxPins;
     }
     
+    /// <summary>
     /// Gets the descriptors of all the source (output) connectors collected
     /// by this network object. Return status indicates success of the
     /// operation.
+    /// </summary>
     public async Task<OcaMediaSourceConnector[]> GetSourceConnectors()
     {
       Parameters p;
@@ -24037,8 +25697,10 @@ namespace DeusO.AES70.Controller {
       return Connectors;
     }
     
+    /// <summary>
     /// Retrieves the descriptor of a given source connector. Return status
     /// indicates the success of the operation.
+    /// </summary>
     public async Task<OcaMediaSourceConnector> GetSourceConnector(System.UInt16 ID)
     {
       Parameters p;
@@ -24065,8 +25727,10 @@ namespace DeusO.AES70.Controller {
       return Connector;
     }
     
+    /// <summary>
     /// Gets the descriptors of all the sink (output) connectors collected by
     /// this network object. Return status indicates success of the operation.
+    /// </summary>
     public async Task<OcaMediaSinkConnector[]> GetSinkConnectors()
     {
       Parameters p;
@@ -24082,8 +25746,10 @@ namespace DeusO.AES70.Controller {
       return Connectors;
     }
     
+    /// <summary>
     /// Retrieves the descriptor of a given sink connector. Return status
     /// indicates the success of the operation.
+    /// </summary>
     public async Task<OcaMediaSinkConnector> GetSinkConnector(System.UInt16 ID)
     {
       Parameters p;
@@ -24110,8 +25776,10 @@ namespace DeusO.AES70.Controller {
       return Connector;
     }
     
+    /// <summary>
     /// Gets the status of all the source and sink connectors collected by
     /// this network object. Return status indicates success of the operation.
+    /// </summary>
     public async Task<OcaMediaConnectorStatus[]> GetConnectorsStatuses()
     {
       Parameters p;
@@ -24127,8 +25795,10 @@ namespace DeusO.AES70.Controller {
       return Statuses;
     }
     
+    /// <summary>
     /// Gets the status of a single connector. Return status indicates success
     /// of the operation.
+    /// </summary>
     public async Task<OcaMediaConnectorStatus> GetConnectorStatus(System.UInt16 ConnectorID)
     {
       Parameters p;
@@ -24155,12 +25825,14 @@ namespace DeusO.AES70.Controller {
       return Status;
     }
     
+    /// <summary>
     /// Adds a source connector to this network. Parameters of the new
     /// connector are given in the Connector parameter; device returns the
     /// same parameter with the new connector ID filled in. If the new
     /// connector's AlignmentLevel property value is given as NaN, the value
     /// of this network's AlignmentLevel property will be used. Return status
     /// indicates the success of the operation.
+    /// </summary>
     public async Task<OcaMediaSourceConnector> AddSourceConnector(OcaMediaSourceConnector Connector, OcaMediaConnectorState InitialStatus)
     {
       Parameters p;
@@ -24189,6 +25861,7 @@ namespace DeusO.AES70.Controller {
       return Connector_;
     }
     
+    /// <summary>
     /// Adds a sinkconnector to this network. Parameters of the new connector
     /// are given in the Connector parameter; device returns the same
     /// parameter with the new connector ID filled in. If the new connector's
@@ -24197,6 +25870,7 @@ namespace DeusO.AES70.Controller {
     /// AlignmentGain property value is given as NaN, the value of this
     /// network's AlignmentGain property will be used. Return status indicates
     /// the success of the operation.
+    /// </summary>
     public async Task<OcaMediaSinkConnector> AddSinkConnector(OcaMediaConnectorStatus InitialStatus, OcaMediaSinkConnector Connector)
     {
       Parameters p;
@@ -24225,8 +25899,10 @@ namespace DeusO.AES70.Controller {
       return Connector_;
     }
     
+    /// <summary>
     /// Change the state of a given connector. Return status indicates the
     /// success of the operation.
+    /// </summary>
     public async Task ControlConnector(System.UInt16 ConnectorID, OcaMediaConnectorCommand Command)
     {
       Parameters p;
@@ -24252,8 +25928,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Sets a source connector's channel pin map. Return status indicates the
     /// success of the operation.
+    /// </summary>
     public async Task SetSourceConnectorPinMap(System.UInt16 ConnectorID, Dictionary<System.UInt16, OcaPortID> ChannelPinMap)
     {
       Parameters p;
@@ -24279,8 +25957,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Sets a sink connector's channel pin map. Return status indicates the
     /// success of the operation.
+    /// </summary>
     public async Task SetSinkConnectorPinMap(System.UInt16 ConnectorID, Dictionary<System.UInt16, List<OcaPortID>> ChannelPinMap)
     {
       Parameters p;
@@ -24306,8 +25986,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Sets a connector's Connection property. Return status indicates the
     /// success of the operation.
+    /// </summary>
     public async Task SetConnectorConnection(System.UInt16 ConnectorID, OcaMediaConnection Connection)
     {
       Parameters p;
@@ -24333,8 +26015,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Sets the Coding field of the connection descriptor of the referenced
     /// connector. Return status indicates the success of the operation.
+    /// </summary>
     public async Task SetConnectorCoding(System.UInt16 ConnectorID, OcaMediaCoding Coding)
     {
       Parameters p;
@@ -24360,8 +26044,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Deletes a connector from this network. Return status indicates the
     /// success of the operation.
+    /// </summary>
     public async Task DeleteConnector(System.UInt16 ID)
     {
       Parameters p;
@@ -24385,9 +26071,11 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the default, min, and max alignment levels for
     /// OcaMedia{Source|Sink}Connectors attached to this network. Return
     /// status indicates success of the operation.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetAlignmentLevel()
     {
       Parameters p;
@@ -24422,9 +26110,11 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Gets the default, min, and max alignment gains for
     /// OcaMediaSinkConnectors attached to this network. Return status
     /// indicates success of the operation.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetAlignmentGain()
     {
       Parameters p;
@@ -24480,8 +26170,10 @@ namespace DeusO.AES70.Controller {
       handler(this, new Tuple<OcaMediaSourceConnector, OcaPropertyChangeType, OcaMediaConnectorElement>(SourceConnector, ChangeType, ChangedElement));
     }
     
+    /// <summary>
     /// Event indicating that a media source connector has changed. The change
     /// type indicates if the connector was added, deleted or changed.
+    /// </summary>
     public event EventHandler<Tuple<OcaMediaSourceConnector, OcaPropertyChangeType, OcaMediaConnectorElement>> SourceConnectorChanged
     {
       add {
@@ -24523,8 +26215,10 @@ namespace DeusO.AES70.Controller {
       handler(this, new Tuple<OcaMediaSinkConnector, OcaPropertyChangeType, OcaMediaConnectorElement>(SinkConnector, ChangeType, ChangedElement));
     }
     
+    /// <summary>
     /// Event indicating that a media sink connector has changed. The change
     /// type indicates if the connector was added, deleted or changed.
+    /// </summary>
     public event EventHandler<Tuple<OcaMediaSinkConnector, OcaPropertyChangeType, OcaMediaConnectorElement>> SinkConnectorChanged
     {
       add {
@@ -24562,8 +26256,10 @@ namespace DeusO.AES70.Controller {
       handler(this, new Tuple<OcaMediaConnectorStatus>(ConnectorStatus));
     }
     
+    /// <summary>
     /// Event indicating that the status of a source or sink connector has
     /// changed.
+    /// </summary>
     public event EventHandler<Tuple<OcaMediaConnectorStatus>> ConnectorStatusChanged
     {
       add {
@@ -24775,20 +26471,26 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Abstract base class for classes that represent non-audio (i.e. control
   /// and monitoring) functions. All concrete manager objects are lockable
   /// (the constructor of this class initializes the Root object with
   /// property Lockable true).
+  /// </summary>
   public class OcaManager : OcaRoot
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
   
@@ -24798,19 +26500,25 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Mandatory manager that contains information relevant to the whole
   /// device.  Must be instantiated once in every device.  Must have object
   /// number 1. 
+  /// </summary>
   public class OcaDeviceManager : OcaManager
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 1 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private OcaModelGUID _ModelGUID;
@@ -24829,10 +26537,12 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Read-only property that identifies the model of the device. Note this
     /// property is not equivalent to a MAC address, because (a) MAC addresses
     /// identify individual devices, not models, and (b) MAC addresses are
     /// Ethernet-specific, but an OCA device need not have an Ethernet port.
+    /// </summary>
     public OcaModelGUID ModelGUID {
       get {
         return _ModelGUID;
@@ -24855,8 +26565,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Read-only property that identifies the serial number of the CAP
     /// device.
+    /// </summary>
     public System.String SerialNumber {
       get {
         return _SerialNumber;
@@ -24879,8 +26591,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Read-only property that contains text names for this model, its
     /// manufacturer, and its version.
+    /// </summary>
     public OcaModelDescription ModelDescription {
       get {
         return _ModelDescription;
@@ -24903,8 +26617,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Name of the device. Should be unique manufacturer-qualified
     /// identifier.
+    /// </summary>
     public System.String DeviceName {
       get {
         return _DeviceName;
@@ -24933,8 +26649,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Read-only property that indicates the AES70 version number used by the
     /// device.
+    /// </summary>
     public System.UInt16? OcaVersion {
       get {
         return _OcaVersion;
@@ -24958,7 +26676,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Code used for equipment tracking.
+    /// </summary>
     public System.String UserInventoryCode {
       get {
         return _UserInventoryCode;
@@ -24987,7 +26707,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Indicates whether the device is enabled (and therefore operational).
+    /// </summary>
     public System.Boolean? Enabled {
       get {
         return _Enabled;
@@ -25018,7 +26740,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Read-only property that indicates the current state of the device.
+    /// </summary>
     public OcaDeviceState State {
       get {
         return _State;
@@ -25042,7 +26766,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Read-only attribute that indicates the reset cause of the last reset.
+    /// </summary>
     public OcaResetCause ResetCause {
       get {
         return _ResetCause;
@@ -25065,8 +26791,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Arbitrary text message provided by controller. Display and handling of
     /// the text is device-dependent and not defined by OCA.
+    /// </summary>
     public System.String Message {
       get {
         return _Message;
@@ -25095,7 +26823,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// List of all manager objects instantiated in this device.
+    /// </summary>
     public OcaManagerDescriptor[] Managers {
       get {
         return _Managers;
@@ -25118,9 +26848,11 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Overall device revision identifier. Format of string is
     /// manufacturer-specific. Readonly. May be changed by proprietery
     /// functions of firmware upload processes.
+    /// </summary>
     public System.String DeviceRevisionID {
       get {
         return _DeviceRevisionID;
@@ -25131,9 +26863,11 @@ namespace DeusO.AES70.Controller {
   
     public OcaDeviceManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value of the <see cref="DeusO.AES70.OcaVersion" /> property.
     /// The return value indicates whether the property was successfully
     /// retrieved.
+    /// </summary>
     public async Task<System.UInt16> GetOcaVersion()
     {
       Parameters p;
@@ -25149,8 +26883,10 @@ namespace DeusO.AES70.Controller {
       return OcaVersion;
     }
     
+    /// <summary>
     /// Gets the model GUID. The return value indicates whether the GUID was
     /// successfully retrieved.
+    /// </summary>
     public async Task<OcaModelGUID> GetModelGUID()
     {
       Parameters p;
@@ -25166,8 +26902,10 @@ namespace DeusO.AES70.Controller {
       return GUID;
     }
     
+    /// <summary>
     /// Gets the value of the SerialNumber property. The return value
     /// indicates whether the property was successfully retrieved.
+    /// </summary>
     public async Task<System.String> GetSerialNumber()
     {
       Parameters p;
@@ -25183,8 +26921,10 @@ namespace DeusO.AES70.Controller {
       return serialNumber;
     }
     
+    /// <summary>
     /// Gets the device name. The return value indicates whether the property
     /// was successfully retrieved.
+    /// </summary>
     public async Task<System.String> GetDeviceName()
     {
       Parameters p;
@@ -25200,8 +26940,10 @@ namespace DeusO.AES70.Controller {
       return Name;
     }
     
+    /// <summary>
     /// Sets the device name. The return value indicates whether the property
     /// was successfully set.
+    /// </summary>
     public async Task SetDeviceName(System.String Name)
     {
       Parameters p;
@@ -25225,8 +26967,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the model description. The return value indicates whether the
     /// description was successfully retrieved.
+    /// </summary>
     public async Task<OcaModelDescription> GetModelDescription()
     {
       Parameters p;
@@ -25242,8 +26986,10 @@ namespace DeusO.AES70.Controller {
       return Description;
     }
     
+    /// <summary>
     /// Gets the value of the Role property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async new Task<System.String> GetRole()
     {
       Parameters p;
@@ -25259,8 +27005,10 @@ namespace DeusO.AES70.Controller {
       return role;
     }
     
+    /// <summary>
     /// Sets the value of the Role property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetRole(System.String role)
     {
       Parameters p;
@@ -25284,8 +27032,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the UserInventoryCode property. The return value
     /// indicates whether the property was successfully retrieved.
+    /// </summary>
     public async Task<System.String> GetUserInventoryCode()
     {
       Parameters p;
@@ -25301,8 +27051,10 @@ namespace DeusO.AES70.Controller {
       return Code;
     }
     
+    /// <summary>
     /// Sets the value of the UserInventoryCode property. The return value
     /// indicates whether the property was successfully set.
+    /// </summary>
     public async Task SetUserInventoryCode(System.String Code)
     {
       Parameters p;
@@ -25326,8 +27078,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the Enabled property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<System.Boolean> GetEnabled()
     {
       Parameters p;
@@ -25343,8 +27097,10 @@ namespace DeusO.AES70.Controller {
       return enabled;
     }
     
+    /// <summary>
     /// Sets the value of the Enabled property. The return value indicates
     /// whether the property was successfully set.
+    /// </summary>
     public async Task SetEnabled(System.Boolean enabled)
     {
       Parameters p;
@@ -25368,8 +27124,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the State property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<OcaDeviceState> GetState()
     {
       Parameters p;
@@ -25385,11 +27143,13 @@ namespace DeusO.AES70.Controller {
       return state;
     }
     
+    /// <summary>
     /// Sets the value of the reset key of the device. The return value
     /// indicates whether the property was successfully set. Note that the
     /// device manager must inform the CAP gateway of this key (via the host
     /// interface), since the CAP gateway will check for and handle the
     /// special reset message.
+    /// </summary>
     public async Task SetResetKey(byte[/* 16 */] Key, System.Byte[] Address)
     {
       Parameters p;
@@ -25415,8 +27175,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the ResetCause property. The return value indicates
     /// whether the property was successfully retrieved.
+    /// </summary>
     public async Task<OcaResetCause> GetResetCause()
     {
       Parameters p;
@@ -25432,6 +27194,7 @@ namespace DeusO.AES70.Controller {
       return resetCause;
     }
     
+    /// <summary>
     /// Clears the ResetCause property, i.e. resets it to the default value
     /// 'PowerOn'. Must be used after the reset cause has been read out to
     /// ensure differentation between reconnects due to network loss and
@@ -25440,6 +27203,7 @@ namespace DeusO.AES70.Controller {
     /// read out) to accomodate systems that have multiple controllers. The
     /// return value indicates whether the property was successfully
     /// retrieved.
+    /// </summary>
     public async Task ClearResetCause()
     {
       Parameters p;
@@ -25452,8 +27216,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of property Message. Return value indicates whether
     /// value was successfully retrieved.
+    /// </summary>
     public async Task<System.String> GetMessage()
     {
       Parameters p;
@@ -25469,8 +27235,10 @@ namespace DeusO.AES70.Controller {
       return Message;
     }
     
+    /// <summary>
     /// Set arbitrary text message into Message property. The return value
     /// indicates whether the value was successfully set.
+    /// </summary>
     public async Task SetMessage(System.String Text)
     {
       Parameters p;
@@ -25494,9 +27262,11 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Retrive the list of descriptors of managers instantiated in this
     /// device. The return value indicates whether the retrieval was
     /// successful.
+    /// </summary>
     public async Task<OcaManagerDescriptor[]> GetManagers()
     {
       Parameters p;
@@ -25512,8 +27282,10 @@ namespace DeusO.AES70.Controller {
       return Managers;
     }
     
+    /// <summary>
     /// Gets the value of property DeviceRevisionID. Return value indicates
     /// whether value was successfully retrieved.
+    /// </summary>
     public async Task<System.String> GetDeviceRevisionID()
     {
       Parameters p;
@@ -25791,21 +27563,27 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Manager that collects and controls security settings (including
   /// security keys).  Must be instantiated in every device that supports
   /// secure control and monitoring; otherwise, is optional.  May be
   /// instantiated at most once in any device.  If instantiated, object
   /// number must be 2. 
+  /// </summary>
   public class OcaSecurityManager : OcaManager
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 2 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
   
@@ -25813,12 +27591,14 @@ namespace DeusO.AES70.Controller {
   
     public OcaSecurityManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Adds a pre-shared key (identified by the passed identity) to the
     /// device. By having multiple PSKs the device is able to participate in
     /// multiple secure systems. Note that adding a PSK over the network will
     /// only work if the controller has a secure connection to the device and
     /// control security has been turned on. If this is not the case the
     /// method will return DeviceError.
+    /// </summary>
     public async Task AddPreSharedKey(System.String identity, System.Byte[] key)
     {
       Parameters p;
@@ -25844,10 +27624,12 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Changes the pre-shared key identified by the passed identity. Note
     /// that changing a PSK over the network will only work if the controller
     /// has a secure connection to the device and control security has been
     /// turned on. If this is not the case the method will return DeviceError.
+    /// </summary>
     public async Task ChangePreSharedKey(System.String identity, System.Byte[] newKey)
     {
       Parameters p;
@@ -25873,12 +27655,14 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Deletes a pre-shared key (identified by the passed identity) on the
     /// device. After deleting the pre-shared key the device will no longer be
     /// able to participate in the secure system that uses the PSK. Note that
     /// deleting a PSK over the network will only work if the controller has a
     /// secure connection to the device and control security has been turned
     /// on. If this is not the case the method will return DeviceError.
+    /// </summary>
     public async Task DeletePreSharedKey(System.String identity)
     {
       Parameters p;
@@ -25902,10 +27686,12 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Disables security of control data (OCA messages). After calling this
     /// method all OCA messages can be sent and received both on insecure and
     /// secure connections. The return value indicates whether the operation
     /// succeeded. If the operation fails security is not disabled.
+    /// </summary>
     public async Task DisableControlSecurity()
     {
       Parameters p;
@@ -25918,10 +27704,12 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Enables security of control data (OCA messages). After calling this
     /// method all OCA messages are sent and received using a secure
     /// connection. The return value indicates whether the operation
     /// succeeded. If the operation fails security is not enabled.
+    /// </summary>
     public async Task EnableControlSecurity()
     {
       Parameters p;
@@ -25955,6 +27743,7 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Optional manager that manages versions of the different firmware and
   /// software images of the device.  May be instantiated at most once in
   /// any device.  If instantiated, must have object number 3.   A device
@@ -25974,16 +27763,21 @@ namespace DeusO.AES70.Controller {
   /// image, which is solved by loading a read-only failsafe ("golden")
   /// image in such cases that will allow recovery of the regular image) -
   /// Non-transactional based uploads that may lead to bricked devices
+  /// </summary>
   public class OcaFirmwareManager : OcaManager
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 3 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private OcaVersion[] _ComponentVersions;
@@ -26002,9 +27796,11 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// List of the versions of the components of the device. As of version 2
     /// of this class, component numbers are of datatype OcaEnum, rather than
     /// the previous OcaUint16.
+    /// </summary>
     public OcaVersion[] ComponentVersions {
       get {
         return _ComponentVersions;
@@ -26015,8 +27811,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaFirmwareManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value of the ComponentVersions property. The return value
     /// indicates whether the property was successfully retrieved.
+    /// </summary>
     public async Task<OcaVersion[]> GetComponentVersions()
     {
       Parameters p;
@@ -26032,12 +27830,14 @@ namespace DeusO.AES70.Controller {
       return componentVersions;
     }
     
+    /// <summary>
     /// Marks the start of the update process of an OCA device, meaning one or
     /// more components will be updated. If the method succeeds the device
     /// will be in state 'Updating'. One or more active or passive updates can
     /// then follow, after which the update process is ended by calling the
     /// '03m08 EndUpdateProcess' method. The return value indicates if
     /// starting the update process succeeded.
+    /// </summary>
     public async Task StartUpdateProcess()
     {
       Parameters p;
@@ -26050,6 +27850,7 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Starts an active update of a software/firmware image on the device.
     /// This generic interface can be used to update any component which can
     /// be updated actively, i.e. where the upload tool actively pushes the
@@ -26059,6 +27860,7 @@ namespace DeusO.AES70.Controller {
     /// interface consists of this method and the methods 03m03 AddImageData,
     /// 03m04 VerifyImage and 03m05 EndActiveImageUpdate. The return value
     /// indicates if starting the active update succeeded.
+    /// </summary>
     public async Task BeginActiveImageUpdate(OcaComponent component)
     {
       Parameters p;
@@ -26082,12 +27884,14 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Adds a new part of the software/firmware image to the upgrade memory
     /// as part of the active update. Where this data is stored, is up to the
     /// implementation of the manager. It can either be stored in RAM to be
     /// written to Flash later, or directly to Flash, dependent on the chosen
     /// architecture and requirements. The return value indicates whether the
     /// data is correctly received and the data is not out of order.
+    /// </summary>
     public async Task AddImageData(System.UInt32 id, System.Byte[] imageData)
     {
       Parameters p;
@@ -26113,8 +27917,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Verifies the entire host processor image using the passed verification
     /// data.
+    /// </summary>
     public async Task VerifyImage(System.Byte[] verifyData)
     {
       Parameters p;
@@ -26138,11 +27944,13 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Ends the active software/firmware image update. This is needed to let
     /// the device know that the current active component has finished, and
     /// therefore a new active or passive update can be started (or the upload
     /// process can be ended by invoking the '03m08 EndUpdateProcess' method).
     /// The return value indicates if ending the active update succeeded.
+    /// </summary>
     public async Task EndActiveImageUpdate()
     {
       Parameters p;
@@ -26155,6 +27963,7 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Begin a passive software/firmware component update. This generic
     /// interface can be used for any component that can be passively updated,
     /// i.e. where the device requests the actual software/firmware image from
@@ -26166,6 +27975,7 @@ namespace DeusO.AES70.Controller {
     /// image (e.g. TFTP) and the underlying update technique (e.g. netflash)
     /// depend on the implementation and may differ between components. Just
     /// the interface is standardized.
+    /// </summary>
     public async Task BeginPassiveComponentUpdate(OcaComponent component, System.Byte[] serverAddress, System.String updateFileName)
     {
       Parameters p;
@@ -26193,6 +28003,7 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Ends the current update process in which one or more components haven
     /// been updated (actively or passively). This action will trigger the
     /// device to start using the new images. This should bring the device
@@ -26200,6 +28011,7 @@ namespace DeusO.AES70.Controller {
     /// however depends on the implementation of the upgrade process). As it
     /// will usually trigger a reset of the device in some cases no response
     /// parameter is used for this method.
+    /// </summary>
     public async Task EndUpdateProcess()
     {
       Parameters p;
@@ -26261,22 +28073,28 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Manager that collects and controls the event subscriptions of the
   /// device.  Must be instantiated once in every device that supports
   /// subscriptions.  May be instantiated at most once in any device.  If
   /// instantiated, must have object number 4.  Absence of an
   /// OcaSubscriptionManager object signifies that the device does not
   /// support event subscriptions.
+  /// </summary>
   public class OcaSubscriptionManager : OcaManager
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 4 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
   
@@ -26284,9 +28102,11 @@ namespace DeusO.AES70.Controller {
   
     public OcaSubscriptionManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Removes all subscriptions to the given event with the given OcaMethod.
     /// The return value indicates whether the subscription(s) was (were)
     /// successfully removed.
+    /// </summary>
     public async Task RemoveSubscription(OcaEvent Event, OcaMethod Subscriber)
     {
       Parameters p;
@@ -26312,6 +28132,7 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Adds a subscription to an event. The subscription is added for the
     /// session on which the command came in. If a subscription identical to
     /// the one being requested already exists, an additional one shall not be
@@ -26319,6 +28140,7 @@ namespace DeusO.AES70.Controller {
     /// NotificationDeliveryMode, and DestinationInformation parameters are
     /// all identical. The return value indicates whether the subscription
     /// succeeded.
+    /// </summary>
     public async Task AddSubscription(OcaEvent Event, OcaMethod Subscriber, System.Byte[] SubscriberContext, OcaNotificationDeliveryMode NotificationDeliveryMode, System.Byte[] DestinationInformation)
     {
       Parameters p;
@@ -26350,6 +28172,7 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Temporarily disables emitting of event notifications (to all
     /// subscribers, not just to the subscriber calling this method). Events
     /// from the Subscription Manager itself are not disabled. This method can
@@ -26362,6 +28185,7 @@ namespace DeusO.AES70.Controller {
     /// the object numbers of the objects that raise events, so that it can
     /// pass a list of changed objects once the events are re-enabled. The
     /// return value indicates if disabling events succeeded.
+    /// </summary>
     public async Task DisableNotifications()
     {
       Parameters p;
@@ -26374,6 +28198,7 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Re-enables the sending of event notifications to all subscribers. When
     /// events are re-enabled, the subscription manager will raise the
     /// SynchronizeState event, passing the list of objects that have changed
@@ -26383,6 +28208,7 @@ namespace DeusO.AES70.Controller {
     /// automatically to prevent the situation in which the raising of events
     /// would never be re-enabled. The return value indicates if re-enabling
     /// the event-based events succeeded.
+    /// </summary>
     public async Task ReEnableNotifications()
     {
       Parameters p;
@@ -26395,6 +28221,7 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Adds a subscription to the PropertyChanged event in the object Emitter
     /// for changes of the property Property. If the NotificationDeliveryMode
     /// is Fast, the subscription is added for the session on which the
@@ -26404,6 +28231,7 @@ namespace DeusO.AES70.Controller {
     /// SubsciberContext, NotificationDeliveryMode, and DestinationInformation
     /// parameters are all identical. The return value indicates whether the
     /// subscription succeeded. Added in v2 of this class, in AES70-2017.
+    /// </summary>
     public async Task AddPropertyChangeSubscription(System.UInt32 Emitter, OcaPropertyID Property, OcaMethod Subscriber, System.Byte[] SubscriberContext, OcaNotificationDeliveryMode NotificationDeliveryMode, System.Byte[] DestinationInformation)
     {
       Parameters p;
@@ -26437,11 +28265,13 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Removes any subscription to a PropertyChanged event with the given
     /// Emitter, Property, Subscriber, SubscriberContext,
     /// NotificationDeliveryMode, and DestinationInformation. The return value
     /// indicates whether the subscription(s) was (were) successfully removed.
     /// Added in v2 of this class, in AES70-2017.
+    /// </summary>
     public async Task RemovePropertyChangeSubscription(System.UInt32 Emitter, OcaPropertyID Property, OcaMethod Subscriber)
     {
       Parameters p;
@@ -26469,12 +28299,14 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Returns maximum byte length of payload of subscriber context parameter
     /// that this device supports. This returned value shall be either zero or
     /// four. If the returned payload length is not zero, it shall be four. No
     /// other values shall be allowed, and the returned value shall not change
     /// once the device has initialized. NOTE: In AES70-2015, arbitrary
     /// subscriber context lengths were allowed; this is no longer true.
+    /// </summary>
     public async Task<System.UInt16> GetMaximumSubscriberContextLength()
     {
       Parameters p;
@@ -26502,8 +28334,10 @@ namespace DeusO.AES70.Controller {
       handler(this, null);
     }
     
+    /// <summary>
     /// Event that is raised when the value of the State property changes from
     /// Normal to EventsDisabled.
+    /// </summary>
     public event EventHandler NotificationsDisabled
     {
       add {
@@ -26541,9 +28375,11 @@ namespace DeusO.AES70.Controller {
       handler(this, new Tuple<System.UInt32[]>(objectList));
     }
     
+    /// <summary>
     /// Event that is raised when the value of the State property changes from
     /// EventsDisabled to Normal. Event data includes a lists of which objects
     /// changed state during the period that notifications were disabled.
+    /// </summary>
     public event EventHandler<Tuple<System.UInt32[]>> SynchronizeState
     {
       add {
@@ -26585,19 +28421,25 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Optional manager that manages power settings and state.  May be
   /// instantiated once in any device.  If instantiated, object number must
   /// be 5. 
+  /// </summary>
   public class OcaPowerManager : OcaManager
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 5 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private OcaPowerState _State;
@@ -26616,7 +28458,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Current power state of device. Readonly.
+    /// </summary>
     public OcaPowerState State {
       get {
         return _State;
@@ -26645,7 +28489,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// List of object numbers of available power supplies.
+    /// </summary>
     public System.UInt32[] PowerSupplies {
       get {
         return _PowerSupplies;
@@ -26668,7 +28514,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Object number(s) of power suppl(ies) currently in use.
+    /// </summary>
     public System.UInt32[] ActivePowerSupplies {
       get {
         return _ActivePowerSupplies;
@@ -26691,8 +28539,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// True if current state was invoked automatically, not by a controller
     /// action.
+    /// </summary>
     public System.Boolean? AutoState {
       get {
         return _AutoState;
@@ -26704,9 +28554,11 @@ namespace DeusO.AES70.Controller {
   
     public OcaPowerManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Retrieve the value of property 03p01 State, the current power state of
     /// the device. Return value indicates whether the value was successfully
     /// retrieved.
+    /// </summary>
     public async Task<OcaPowerState> GetState()
     {
       Parameters p;
@@ -26722,8 +28574,10 @@ namespace DeusO.AES70.Controller {
       return State;
     }
     
+    /// <summary>
     /// Change the device power state. The return value indicates whether the
     /// requested change has been successfully made.
+    /// </summary>
     public async Task SetState(OcaPowerState State)
     {
       Parameters p;
@@ -26747,8 +28601,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Retrieves list of object number(s) of all power supply(ies). Return
     /// value indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<System.UInt32[]> GetPowerSupplies()
     {
       Parameters p;
@@ -26764,8 +28620,10 @@ namespace DeusO.AES70.Controller {
       return psuList;
     }
     
+    /// <summary>
     /// Retrieves list of object number(s) of active power supply(ies). Return
     /// value indicates whether the data was successfully retrieved.
+    /// </summary>
     public async Task<System.UInt32[]> GetActivePowerSupplies()
     {
       Parameters p;
@@ -26781,11 +28639,13 @@ namespace DeusO.AES70.Controller {
       return psuList;
     }
     
+    /// <summary>
     /// Deactivate one power supply and activate another. An option switch
     /// indicates whether the previously active power supply is to be turned
     /// off. If it is not turned off, it will be placed in the Unavailable
     /// state. The return value indicates whether the requested exchange has
     /// been successfully made.
+    /// </summary>
     public async Task ExchangePowerSupply(System.UInt32 oldPsu, System.UInt32 newPsu, System.Boolean powerOffOld)
     {
       Parameters p;
@@ -26813,8 +28673,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the AutoState property. The return value indicates
     /// whether the value was successfully retrieved.
+    /// </summary>
     public async Task<System.Boolean> GetAutoState()
     {
       Parameters p;
@@ -26938,23 +28800,29 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Optional manager that collects all media transport and control
   /// networks to which the device belongs.  Must be instantiated once in
   /// every device that has more than one network object. In this context,
   /// "network object" shall mean an instance of OcaNetwork,
   /// OcaStreamNetwork, OcaApplicationNetwork, or any subclass of these
   /// classes.   If instantiated, must have object number 6. 
+  /// </summary>
   public class OcaNetworkManager : OcaManager
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 6 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property. Version 2 adds the control and media
     /// transport network properties and methods.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.UInt32[] _Networks;
@@ -26973,8 +28841,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Object numbers of OcaNetwork objects, one for each network to which
     /// this device belongs. Deprecated as of OCA 1.2.
+    /// </summary>
     public System.UInt32[] Networks {
       get {
         return _Networks;
@@ -26997,8 +28867,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Object numbers of OcaStreamNetwork objects, one for each network to
     /// which this device belongs. Deprecated as of OCA 1.4.
+    /// </summary>
     public System.UInt32[] StreamNetworks {
       get {
         return _StreamNetworks;
@@ -27021,8 +28893,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Object numbers of OcaControlNetwork objects, one for each control
     /// network to which this device belongs. Added in version 2.
+    /// </summary>
     public System.UInt32[] ControlNetworks {
       get {
         return _ControlNetworks;
@@ -27045,8 +28919,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Object numbers of OcaMediaTransportNetwork objects, one for each media
     /// transport network to which this device belongs. Added in version 2.
+    /// </summary>
     public System.UInt32[] MediaTransportNetworks {
       get {
         return _MediaTransportNetworks;
@@ -27057,9 +28933,11 @@ namespace DeusO.AES70.Controller {
   
     public OcaNetworkManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the list of object numbers of OcaNetwork instances in this
     /// device. Return value indicates whether the list was successfully
     /// retrieved. Deprecated as of OCA 1.2
+    /// </summary>
     public async Task<System.UInt32[]> GetNetworks()
     {
       Parameters p;
@@ -27075,9 +28953,11 @@ namespace DeusO.AES70.Controller {
       return Networks;
     }
     
+    /// <summary>
     /// Gets the list of object numbers of OcaStreamNetwork instances in this
     /// device. Return value indicates whether list was successfully
     /// retrieved. Deprecated as of OCA 1.4.
+    /// </summary>
     public async Task<System.UInt32[]> GetStreamNetworks()
     {
       Parameters p;
@@ -27093,9 +28973,11 @@ namespace DeusO.AES70.Controller {
       return StreamNetworks;
     }
     
+    /// <summary>
     /// Gets the list of object numbers of OcaControlNetwork instances in this
     /// device. Return value indicates whether list was successfully
     /// retrieved. Introduced in version 1.4.
+    /// </summary>
     public async Task<System.UInt32[]> GetControlNetworks()
     {
       Parameters p;
@@ -27111,9 +28993,11 @@ namespace DeusO.AES70.Controller {
       return ControlNetworks;
     }
     
+    /// <summary>
     /// Gets the list of object numbers of OcaMediaTransportNetwork instances
     /// in this device. Return value indicates whether list was successfully
     /// retrieved. Introduced in version 1.4.
+    /// </summary>
     public async Task<System.UInt32[]> GetMediaTransportNetworks()
     {
       Parameters p;
@@ -27235,21 +29119,27 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Optional manager that collects all media clocks the device uses.  Must
   /// be instantiated once for every device that has more than one media
   /// clock object. In this context, "media clock" means an instance of
   /// OcaMediaClock, OcaMediaClock3, or any subclass of these classes.    If
   /// instantiated, object number must be 7. 
+  /// </summary>
   public class OcaMediaClockManager : OcaManager
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 7 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
   
@@ -27269,9 +29159,11 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Object numbers of OcaMediaClock objects, one for each clock which this
     /// device uses and/or sources. Note: In AES70-2017, this property is
     /// deprecated.
+    /// </summary>
     public System.UInt32[] Clocks {
       get {
         return _Clocks;
@@ -27294,8 +29186,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Object numbers of OcaMediaClock3 objects, one for each clock which
     /// this device uses and/or sources.
+    /// </summary>
     public System.UInt32[] Clock3s {
       get {
         return _Clock3s;
@@ -27306,9 +29200,11 @@ namespace DeusO.AES70.Controller {
   
     public OcaMediaClockManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the list of object numbers of OcaMediaClock instances in this
     /// device. Return value indicates whether list was successfully
     /// retrieved. Note: In AES70-2017, this method is deprecated.
+    /// </summary>
     public async Task<System.UInt32[]> GetClocks()
     {
       Parameters p;
@@ -27324,10 +29220,12 @@ namespace DeusO.AES70.Controller {
       return Clocks;
     }
     
+    /// <summary>
     /// Gets the list of media clock types supported by OcaMediaClock objects
     /// in the device. Return value indicates whether the list was
     /// successfully retrieved. Note : In AES70-2017, this method is
     /// deprecated.
+    /// </summary>
     public async Task<OcaMediaClockType[]> GetMediaClockTypesSupported()
     {
       Parameters p;
@@ -27343,9 +29241,11 @@ namespace DeusO.AES70.Controller {
       return MediaClockTypes;
     }
     
+    /// <summary>
     /// Gets the list of object numbers of OcaMediaClock3 instances in this
     /// device. Return value indicates whether list was successfully
     /// retrieved.
+    /// </summary>
     public async Task<System.UInt32[]> GetClock3s()
     {
       Parameters p;
@@ -27431,19 +29331,25 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Optional manager for handling device presets -- patch and parset
   /// libraries.  May be instantiated once in any device.    If
   /// instantiated, object number must be 8. 
+  /// </summary>
   public class OcaLibraryManager : OcaManager
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 8 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
   
@@ -27464,9 +29370,11 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Library volume identifier of the most-recently applied patch in this
     /// device. Changing the value of this property applies the patch
     /// represented by the new value.
+    /// </summary>
     public System.UInt16? CurrentPatch {
       get {
         return _CurrentPatch;
@@ -27485,8 +29393,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaLibraryManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Adds a library to the device. Return value indicates whether the
     /// library was successfully added.
+    /// </summary>
     public async Task<System.UInt32> AddLibrary(OcaLibVolType Type)
     {
       Parameters p;
@@ -27513,7 +29423,9 @@ namespace DeusO.AES70.Controller {
       return ID;
     }
     
+    /// <summary>
     /// Deletes a library from the device.
+    /// </summary>
     public async Task DeleteLibrary(System.UInt32 ID)
     {
       Parameters p;
@@ -27537,8 +29449,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Returns the number of libraries of the given type that are
     /// instantiated in the device..
+    /// </summary>
     public async Task<System.UInt16> GetLibraryCount(OcaLibVolType Type)
     {
       Parameters p;
@@ -27565,8 +29479,10 @@ namespace DeusO.AES70.Controller {
       return Count;
     }
     
+    /// <summary>
     /// Returns the list of object numbers of libraries of libraries of the
     /// given type that are instantiated in the device.
+    /// </summary>
     public async Task<System.UInt32[]> GetLibraryList(OcaLibVolType Type)
     {
       Parameters p;
@@ -27593,8 +29509,10 @@ namespace DeusO.AES70.Controller {
       return Libraries;
     }
     
+    /// <summary>
     /// Return the identifier of the most recently applied patch. The return
     /// value indicates whether the method succeeded.
+    /// </summary>
     public async Task<System.UInt16> GetCurrentPatch()
     {
       Parameters p;
@@ -27610,7 +29528,9 @@ namespace DeusO.AES70.Controller {
       return ID;
     }
     
+    /// <summary>
     /// Apply a patch to the device.
+    /// </summary>
     public async Task SetCurrentPatch(System.UInt16 ID)
     {
       Parameters p;
@@ -27687,20 +29607,26 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Placeholder for optional manager that in future versions of the
   /// standard will hold various global audio processing parameters.  May be
   /// instantiated once in any device.    If instantiated, object number
   /// must be 9. 
+  /// </summary>
   public class OcaAudioProcessingManager : OcaManager
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 9 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
   
@@ -27710,6 +29636,7 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Manager that allows controlling and monitoring a device's time-of-day
   /// clock, and that collects the device's time source objects.  Must be
   /// instantiated once in every device that has more than one time source
@@ -27719,16 +29646,21 @@ namespace DeusO.AES70.Controller {
   /// methods, but has not been defined as a public property because its
   /// value is volatile and should not cause property-change events. The
   /// property TimeSources was added in version 2 of this class.
+  /// </summary>
   public class OcaDeviceTimeManager : OcaManager
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 10 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.UInt32[] _TimeSources;
@@ -27747,7 +29679,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// The list of ONos of OcaTimeSource objects in this device
+    /// </summary>
     public System.UInt32[] TimeSources {
       get {
         return _TimeSources;
@@ -27770,8 +29704,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// The current time source for this device's device time, or zero if
     /// none.
+    /// </summary>
     public System.UInt32? CurrentDeviceTimeSource {
       get {
         return _CurrentDeviceTimeSource;
@@ -27790,8 +29726,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaDeviceTimeManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Get current value of device time-of-day clock. Return value indicates
     /// whether value was successfully retrieved.
+    /// </summary>
     public async Task<System.UInt64> GetDeviceTime()
     {
       Parameters p;
@@ -27807,9 +29745,11 @@ namespace DeusO.AES70.Controller {
       return DeviceTime;
     }
     
+    /// <summary>
     /// Set device time-of-day clock. Return value indicates whether value was
     /// successfully set. Not available if a time source is identified in
     /// property CurrentDeviceTimeSource.
+    /// </summary>
     public async Task SetDeviceTime(System.UInt64 DeviceTime)
     {
       Parameters p;
@@ -27833,9 +29773,11 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Returns list of object numbers of OcaTimeSource instances in this
     /// device. Return value indicates whether list was successfully
     /// retrieved.
+    /// </summary>
     public async Task<System.UInt32[]> GetTimeSources()
     {
       Parameters p;
@@ -27851,8 +29793,10 @@ namespace DeusO.AES70.Controller {
       return TimeSourceONos;
     }
     
+    /// <summary>
     /// Retrieves ONo of current time source object, or zero if none. Return
     /// value indicates whether value was successfully retrieved.
+    /// </summary>
     public async Task<System.UInt32> GetCurrentDeviceTimeSource()
     {
       Parameters p;
@@ -27868,8 +29812,10 @@ namespace DeusO.AES70.Controller {
       return TimeSourceONo;
     }
     
+    /// <summary>
     /// Sets ONo of current time source object, or zero if none. Return value
     /// indicates whether value was successfully retrieved.
+    /// </summary>
     public async Task SetCurrentDeviceTimeSource(System.UInt32 TimeSourceONo)
     {
       Parameters p;
@@ -27961,6 +29907,7 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Optional manager that collects OcaTask and OcaTaskGroup objects. Tasks
   /// are device actions that start, execute, and (normally) stop.  May be
   /// instantiated once in any device.    If instantiated, object number
@@ -27977,16 +29924,21 @@ namespace DeusO.AES70.Controller {
   /// starting and stopping commands from controllers other than the one
   /// that owns the lock, and prevents automatic activation of prescheduled
   /// tasks. Locking does not affect execution of running tasks.
+  /// </summary>
   public class OcaTaskManager : OcaManager
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 11 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
     private OcaTaskManagerState _State;
@@ -28005,8 +29957,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Current state of task processing. State is Disabled after a Disable
     /// command has been received, Enabled otherwise.
+    /// </summary>
     public OcaTaskManagerState State {
       get {
         return _State;
@@ -28029,8 +29983,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Map of OcaTask object numbers to OcaTaskGroup object numbers. If a
     /// task does not belong to a group, its object number is zero.
+    /// </summary>
     public Dictionary<System.UInt32, System.UInt32> Tasks {
       get {
         return _Tasks;
@@ -28053,7 +30009,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Map of OcaTaskGroup IDs to OcaTaskGroup object numbers.
+    /// </summary>
     public Dictionary<System.UInt16, System.UInt32> TaskGroups {
       get {
         return _TaskGroups;
@@ -28076,7 +30034,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Map of OcaSlot IDs to count of tasks defined in each slot.
+    /// </summary>
     public Dictionary<System.UInt16, System.UInt16> Slots {
       get {
         return _Slots;
@@ -28087,8 +30047,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaTaskManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Controls all tasks in device. Return value indicates whether tasks
     /// were successfully controlled.
+    /// </summary>
     public async Task Control(OcaTaskCommand Command)
     {
       Parameters p;
@@ -28112,8 +30074,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets value of property State. Return value indicates whether value was
     /// successfully retrieved.
+    /// </summary>
     public async Task<OcaTaskManagerState> GetState()
     {
       Parameters p;
@@ -28129,8 +30093,10 @@ namespace DeusO.AES70.Controller {
       return State;
     }
     
+    /// <summary>
     /// Gets list of ONos of tasks in device. Return value indicates whether
     /// list was successfully retrieved.
+    /// </summary>
     public async Task<Dictionary<System.UInt32, System.UInt32>> GetTasks()
     {
       Parameters p;
@@ -28146,8 +30112,10 @@ namespace DeusO.AES70.Controller {
       return Tasks;
     }
     
+    /// <summary>
     /// Gets list of ONos of tasks in device. Return value indicates whether
     /// list was successfully retrieved.
+    /// </summary>
     public async Task<Dictionary<System.UInt16, System.UInt32>> GetTaskGroups()
     {
       Parameters p;
@@ -28163,8 +30131,10 @@ namespace DeusO.AES70.Controller {
       return Groups;
     }
     
+    /// <summary>
     /// Adds task slot to device. Return value indicates whether slot was
     /// successfully added. Not implemented if device does not use slots.
+    /// </summary>
     public async Task AddSlot(System.UInt16 SlotID)
     {
       Parameters p;
@@ -28188,8 +30158,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Deletes task slot from device. Return value indicates whether slot was
     /// successfully deleted. Not implemented if device does not use slots.
+    /// </summary>
     public async Task DeleteSlot(System.UInt16 SlotID)
     {
       Parameters p;
@@ -28213,9 +30185,11 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets value of property Slots. Return value indicates whether the value
     /// was successfully retrieved. Not implemented if device does not use
     /// slots.
+    /// </summary>
     public async Task<Dictionary<System.UInt16, System.UInt16>> GetSlots()
     {
       Parameters p;
@@ -28337,20 +30311,26 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Optional manager that collects all media decoders/encoders (Codecs)
   /// which the device owns.  Must be instantiated in every device that
   /// implements more than one media encoding scheme and/or more than one
   /// media decoding scheme.    If instantiated, object number must be 12. 
+  /// </summary>
   public class OcaCodingManager : OcaManager
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 12 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
   
@@ -28359,8 +30339,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaCodingManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Retrieves the map of available encoding schemes, indexed by scheme ID.
     /// Return value indicates success of the retrieval.
+    /// </summary>
     public async Task<Dictionary<System.UInt16, System.String>> GetAvailableEncodingSchemes ()
     {
       Parameters p;
@@ -28376,8 +30358,10 @@ namespace DeusO.AES70.Controller {
       return Schemes;
     }
     
+    /// <summary>
     /// Retrieves the map of available decoding schemes, indexed by scheme ID.
     /// Return value indicates success of the retrieval.
+    /// </summary>
     public async Task<Dictionary<System.UInt16, System.String>> GetAvailableDecodingSchemes ()
     {
       Parameters p;
@@ -28416,29 +30400,37 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// Optional manager that provides application diagnostic aids. Unlike
   /// other manager classes, OcaDiagnosticManager may be subclassed to
   /// provide proprietary application diagnostic enhancements.  May be
   /// instantiated once in any device.  If instantiated, object number must
   /// be 13. 
+  /// </summary>
   public class OcaDiagnosticManager : OcaManager
   {
+    /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 13 };
   
+    /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
   
   
     public OcaDiagnosticManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Retrieves a text description of the given object's lock status. Return
     /// value indicates success of the retrieval.
+    /// </summary>
     public async Task<System.String> GetLockStatus(System.UInt32 ONo)
     {
       Parameters p;
@@ -28468,6 +30460,7 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// DEPRECATED CLASS Replaced by features of the
   /// <see cref="DeusO.AES70.OcaMediaSinkConnector" /> and
   /// <see cref="DeusO.AES70.OcaMediaSourceConnector" /> datatypes in
@@ -28478,12 +30471,17 @@ namespace DeusO.AES70.Controller {
   /// appropriate OcaStreamNetwork object.  For channel-oriented media
   /// connection management, such as the Dante name-based routing mechanism,
   /// this worker will be linked only to the OcaStreamNetwork object. 
+  /// </summary>
   public class OcaNetworkSignalChannel : OcaWorker
   {
+    /// <summary>
     /// ID of this class
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 6 };
   
+    /// <summary>
     /// Version number of this class
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private Dictionary<System.UInt32, System.UInt16> _ConnectorPins;
@@ -28502,6 +30500,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Map of object numbers of OcaStreamConnector objects to
     /// <see cref="DeusO.AES70.OcaStreamConnectorPinIndex" /> of these
     /// connectors. This map identifies which OcaStreamConnector objects
@@ -28512,6 +30511,7 @@ namespace DeusO.AES70.Controller {
     /// entry in the map, else it would implicitly perform mixing.
     /// OcaNetworkSignalChannel objects of type Source can have multiple
     /// entries in the map.
+    /// </summary>
     public Dictionary<System.UInt32, System.UInt16> ConnectorPins {
       get {
         return _ConnectorPins;
@@ -28534,11 +30534,13 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Character name or binary identifier of the port that is advertised on
     /// the network to be found by other devices' discovery processes.
     /// Depending on the media transport architecture being used, this ID may
     /// be globally unique throughout the network, or only unique within the
     /// scope of the specific Network instance to which the port is attached.
+    /// </summary>
     public System.Byte[] IDAdvertised {
       get {
         return _IDAdvertised;
@@ -28567,8 +30569,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Object number of stream network object (OcaStreamNetwork or one of its
     /// subclasses) to which this signal channel belongs.
+    /// </summary>
     public System.UInt32? Network {
       get {
         return _Network;
@@ -28599,7 +30603,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// External ID of ultimate source or destination of signal.
+    /// </summary>
     public System.Byte[] RemoteChannelID {
       get {
         return _RemoteChannelID;
@@ -28628,10 +30634,12 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Describes whether this signal channel is source (emits signals into
     /// the network) or sink (receives signals from the network). Sources are
     /// sometimes called "talkers", and sinks are sometimes called
     /// "listeners".
+    /// </summary>
     public OcaNetworkMediaSourceOrSink SourceOrSink {
       get {
         return _SourceOrSink;
@@ -28654,7 +30662,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Status of the port
+    /// </summary>
     public OcaNetworkSignalChannelStatus Status {
       get {
         return _Status;
@@ -28665,10 +30675,12 @@ namespace DeusO.AES70.Controller {
   
     public OcaNetworkSignalChannel(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Adds the object number of the stream connector object to which this
     /// media port belongs, and specifies on what index of the stream
     /// connector this channel can be found. Return status indicates success
     /// of operation.
+    /// </summary>
     public async Task AddToConnector(System.UInt32 Connector, System.UInt16 Index)
     {
       Parameters p;
@@ -28694,9 +30706,11 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the object number of the stream connector object to which this
     /// media port belongs, if any. If port does not belong to a stream
     /// connector, returns zero. Return status indicates success of operation.
+    /// </summary>
     public async Task<Dictionary<System.UInt32, System.UInt16>> GetConnectorPins()
     {
       Parameters p;
@@ -28712,8 +30726,10 @@ namespace DeusO.AES70.Controller {
       return ConnectorPins;
     }
     
+    /// <summary>
     /// Gets the value of the IDAdvertised property. Return status indicates
     /// success of operation.
+    /// </summary>
     public async Task<System.Byte[]> GetIDAdvertised()
     {
       Parameters p;
@@ -28729,8 +30745,10 @@ namespace DeusO.AES70.Controller {
       return IDAdvertised;
     }
     
+    /// <summary>
     /// Gets the object number of the stream network object to which this
     /// media port belongs. Return status indicates success of operation.
+    /// </summary>
     public async Task<System.UInt32> GetNetwork()
     {
       Parameters p;
@@ -28746,10 +30764,12 @@ namespace DeusO.AES70.Controller {
       return Network;
     }
     
+    /// <summary>
     /// Gets the remote channel ID to which this channel is connected. Empty
     /// if the channel is not connected (at least not directly to another
     /// channel). For stream-oriented connection management this functionality
     /// is not used (i.e. the remote channel ID will always be empty).
+    /// </summary>
     public async Task<System.Byte[]> GetRemoteChannelID()
     {
       Parameters p;
@@ -28765,8 +30785,10 @@ namespace DeusO.AES70.Controller {
       return RemoteChannelID;
     }
     
+    /// <summary>
     /// Gets the value of the SourceOrSink property. Return status indicates
     /// success of operation.
+    /// </summary>
     public async Task<OcaNetworkMediaSourceOrSink> GetSourceOrSink()
     {
       Parameters p;
@@ -28782,8 +30804,10 @@ namespace DeusO.AES70.Controller {
       return SourceOrSink;
     }
     
+    /// <summary>
     /// Gets the value of the Status property. Return status indicates success
     /// of operation.
+    /// </summary>
     public async Task<OcaNetworkSignalChannelStatus> GetStatus()
     {
       Parameters p;
@@ -28799,8 +30823,10 @@ namespace DeusO.AES70.Controller {
       return Status;
     }
     
+    /// <summary>
     /// Removes this channel from the passed stream connector. Return status
     /// indicates success of operation.
+    /// </summary>
     public async Task RemoveFromConnector(System.UInt32 Connector)
     {
       Parameters p;
@@ -28824,8 +30850,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Sets the value of the IDAdvertised property. Return status indicates
     /// success of operation.
+    /// </summary>
     public async Task SetIDAdvertised(System.Byte[] IDAdvertised)
     {
       Parameters p;
@@ -28849,9 +30877,11 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Sets the object number of the stream network object to which this
     /// media port belongs. Return status indicates success of operation. Only
     /// implemented for reconfigurable devices.
+    /// </summary>
     public async Task SetNetwork(System.UInt32 Network)
     {
       Parameters p;
@@ -28875,11 +30905,13 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Sets the remote channel ID to which this channel must be connected.
     /// Only used for channel-oriented connection management. For
     /// stream-oriented connection management this method is not used.
     /// Clearing the remote channel ID (i.e. tearing down the connection) can
     /// be done by passing an empty remote channel ID as parameter.
+    /// </summary>
     public async Task SetRemoteChannelID(System.Byte[] RemoteChannelID)
     {
       Parameters p;
@@ -29047,18 +31079,24 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// DEPRECATED CLASS Replaced by class OcaControlNetwork in version 3 of
   /// Connection Management (CM3) Abstract base class for defining network
   /// classes to which this device belongs. This class is to be used for
   /// control and monitoring networks only. For media transport networks,
   /// and for networks that combine media transport and control, the
   /// OcaStreamNetwork class should be used instead.
+  /// </summary>
   public class OcaNetwork : OcaAgent
   {
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 1 };
   
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private OcaNetworkLinkType _LinkType;
@@ -29077,10 +31115,12 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Network link type - e.g. wired Ethernet, USB, ... See the
     /// OcaNetworkType enum for details. This is a read-only property whose
     /// value is fixed to the class that is inherited from OcaNetwork to
     /// implement each specific type of network.
+    /// </summary>
     public OcaNetworkLinkType LinkType {
       get {
         return _LinkType;
@@ -29103,6 +31143,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// ID by which this network object is known on the network, i.e. the name
     /// or GUID that this network object publishes in the network's
     /// directory/discovery system. As of OCA 1.4, this description has been
@@ -29110,6 +31151,7 @@ namespace DeusO.AES70.Controller {
     /// which may or may not be the same as the device's host name, if any.
     /// For data network types that have host names (e.g. IP networks), the
     /// authoritative copy of the host name is in the system interface ID.
+    /// </summary>
     public System.Byte[] IDAdvertised {
       get {
         return _IDAdvertised;
@@ -29138,8 +31180,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Type of control protocol used by the network (OCAnn) or NONE if this
     /// network is not used for control.
+    /// </summary>
     public OcaNetworkControlProtocol ControlProtocol {
       get {
         return _ControlProtocol;
@@ -29162,8 +31206,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Deprecated property. Always has value NONE. Media transport is managed
     /// by the OcaStreamNetwork class.
+    /// </summary>
     public OcaNetworkMediaProtocol MediaProtocol {
       get {
         return _MediaProtocol;
@@ -29186,7 +31232,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Operational status of the network.
+    /// </summary>
     public OcaNetworkStatus Status {
       get {
         return _Status;
@@ -29209,12 +31257,14 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Collection of identifiers of system interface(s) used by the network.
     /// A "system interface" is the system service through which network
     /// traffic passes into and out of the device -- e.g. a socket. The
     /// identifier format is system and network dependent; for OCA purposes,
     /// it is maintained as a variable-length blob which the protocol does not
     /// inspect.
+    /// </summary>
     public OcaNetworkSystemInterfaceID[] SystemInterfaces {
       get {
         return _SystemInterfaces;
@@ -29243,8 +31293,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Deprecated property. Always is empty. Media transport is now managed
     /// by the class OcaStreamNetwork.
+    /// </summary>
     public System.UInt32[] MediaPorts {
       get {
         return _MediaPorts;
@@ -29267,7 +31319,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Error statistics for this network
+    /// </summary>
     public OcaNetworkStatistics Statistics {
       get {
         return _Statistics;
@@ -29278,8 +31332,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaNetwork(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the network's link type (wired Ethernet, USB, etc.). Return
     /// status indicates whether the operation was successful.
+    /// </summary>
     public async Task<OcaNetworkLinkType> GetLinkType()
     {
       Parameters p;
@@ -29295,8 +31351,10 @@ namespace DeusO.AES70.Controller {
       return Type;
     }
     
+    /// <summary>
     /// Gets the network's IDAdvertised. Return status indicates whether the
     /// operation was successful.
+    /// </summary>
     public async Task<System.Byte[]> GetIDAdvertised()
     {
       Parameters p;
@@ -29312,8 +31370,10 @@ namespace DeusO.AES70.Controller {
       return Name;
     }
     
+    /// <summary>
     /// Sets the network's IDAdvertised. Return status indicates whether the
     /// operation was successful.
+    /// </summary>
     public async Task SetIDAdvertised(System.Byte[] Name)
     {
       Parameters p;
@@ -29337,8 +31397,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the network's ControlProtocol property. Return status indicates
     /// whether the operation was successful.
+    /// </summary>
     public async Task<OcaNetworkControlProtocol> GetControlProtocol()
     {
       Parameters p;
@@ -29354,8 +31416,10 @@ namespace DeusO.AES70.Controller {
       return Protocol;
     }
     
+    /// <summary>
     /// Gets the network's MediaProtocol property. This is a deprecated method
     /// that always returns the value NONE.
+    /// </summary>
     public async Task<OcaNetworkMediaProtocol> GetMediaProtocol()
     {
       Parameters p;
@@ -29371,8 +31435,10 @@ namespace DeusO.AES70.Controller {
       return Protocol;
     }
     
+    /// <summary>
     /// Retrieves the network's status. Return status indicates whether the
     /// status was successfully retrieved.
+    /// </summary>
     public async Task<OcaNetworkStatus> GetStatus()
     {
       Parameters p;
@@ -29388,8 +31454,10 @@ namespace DeusO.AES70.Controller {
       return Status;
     }
     
+    /// <summary>
     /// Retrieves network error statistics counter values. Return status
     /// indicates whether the values were successfully retrieved.
+    /// </summary>
     public async Task<OcaNetworkStatistics> GetStatistics()
     {
       Parameters p;
@@ -29405,8 +31473,10 @@ namespace DeusO.AES70.Controller {
       return Status;
     }
     
+    /// <summary>
     /// Resets network error statistics counters. Return status indicates
     /// whether the counters were successfully reset.
+    /// </summary>
     public async Task ResetStatistics()
     {
       Parameters p;
@@ -29419,8 +31489,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the list of system interface IDs that this network is using.
     /// Return status indicates success of the operation.
+    /// </summary>
     public async Task<OcaNetworkSystemInterfaceID[]> GetSystemInterfaces()
     {
       Parameters p;
@@ -29436,9 +31508,11 @@ namespace DeusO.AES70.Controller {
       return Interfaces;
     }
     
+    /// <summary>
     /// Sets the list of system interface IDs that this network will use.
     /// Return status indicates success of the operation. This method is not
     /// implemented by all network implementations.
+    /// </summary>
     public async Task SetSystemInterfaces(OcaNetworkSystemInterfaceID[] Interfaces)
     {
       Parameters p;
@@ -29462,8 +31536,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Deprecated method. Always returns status INVALID_REQUEST. Media
     /// transport is now managed by the class OcaStreamNetwork.
+    /// </summary>
     public async Task<System.UInt32[]> GetMediaPorts()
     {
       Parameters p;
@@ -29479,7 +31555,9 @@ namespace DeusO.AES70.Controller {
       return Ports;
     }
     
+    /// <summary>
     /// Start up this network.
+    /// </summary>
     public async Task Startup()
     {
       Parameters p;
@@ -29492,7 +31570,9 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Shut down this network.
+    /// </summary>
     public async Task Shutdown()
     {
       Parameters p;
@@ -29687,6 +31767,7 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// DEPRECATED CLASS Replaced by OcaRamperTask Agent that gradually
   /// changes a property setting from one value to another. Works on a
   /// scalar numeric or boolean property of a specified object. Does not
@@ -29700,12 +31781,17 @@ namespace DeusO.AES70.Controller {
   /// <see cref="DeusO.AES70.OcaInt64" /> before comparing.  For boolean
   /// values, the the ramping parameters are coerced to OcaUint8. True is
   /// assigned the value One, False is assigned the value Zero. 
+  /// </summary>
   public class OcaRamper : OcaAgent
   {
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 3 };
   
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private OcaRamperState _State;
@@ -29724,7 +31810,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// {Ready, Ramping, Paused, Completed, Disabled} Readonly.
+    /// </summary>
     public OcaRamperState State {
       get {
         return _State;
@@ -29747,7 +31835,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Identification of the property being ramped.
+    /// </summary>
     public OcaProperty RampedProperty {
       get {
         return _RampedProperty;
@@ -29776,7 +31866,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Absolute or Relative time.
+    /// </summary>
     public OcaTimeMode TimeMode {
       get {
         return _TimeMode;
@@ -29805,10 +31897,12 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Time at which to start ramp. If TimeMode=Relative, the actual event
     /// start time equals the value of StartTime plus the absolute time that
     /// StartTime was most recently set. If TimeMode=Absolute, the actual
     /// event start time equals the value of StartTime
+    /// </summary>
     public System.UInt64? StartTime {
       get {
         return _StartTime;
@@ -29845,7 +31939,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Duration of ramp period.
+    /// </summary>
     public System.Single? Duration {
       get {
         return _Duration;
@@ -29876,7 +31972,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Ramper interpolation law
+    /// </summary>
     public OcaRamperInterpolationLaw InterpolationLaw {
       get {
         return _InterpolationLaw;
@@ -29905,7 +32003,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Final value of ramp. Datatype is target property's datatype.
+    /// </summary>
     public System.Double? Goal {
       get {
         return _Goal;
@@ -29924,8 +32024,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaRamper(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Executes the given ramper command. The return value indicates whether
     /// the command was successfully executed.
+    /// </summary>
     public async Task Control(OcaRamperCommand Command)
     {
       Parameters p;
@@ -29949,8 +32051,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets current state of ramper. The return value indicates whether the
     /// state was successfully retrieved.
+    /// </summary>
     public async Task<OcaRamperState> GetState()
     {
       Parameters p;
@@ -29966,8 +32070,10 @@ namespace DeusO.AES70.Controller {
       return State;
     }
     
+    /// <summary>
     /// Gets definition of ramped property. The return value indicates whether
     /// the object number was successfully retrieved.
+    /// </summary>
     public async Task<OcaProperty> GetRampedProperty()
     {
       Parameters p;
@@ -29983,8 +32089,10 @@ namespace DeusO.AES70.Controller {
       return property;
     }
     
+    /// <summary>
     /// Defines property to be ramped. The return value indicates whether the
     /// definition was successful.
+    /// </summary>
     public async Task SetRampedProperty(OcaProperty property)
     {
       Parameters p;
@@ -30008,8 +32116,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets ramper time mode (absolute or relative). The return value
     /// indicates whether the time mode was successfully retrieved.
+    /// </summary>
     public async Task<OcaTimeMode> GetTimeMode()
     {
       Parameters p;
@@ -30025,8 +32135,10 @@ namespace DeusO.AES70.Controller {
       return TimeMode;
     }
     
+    /// <summary>
     /// Sets ramper time mode (absolute or relative). The return value
     /// indicates whether the time mode was successfully set.
+    /// </summary>
     public async Task SetTimeMode(OcaTimeMode TimeMode)
     {
       Parameters p;
@@ -30050,8 +32162,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets ramp start time. The return value indicates whether the start
     /// time was successfully retrieved.
+    /// </summary>
     public async Task<System.UInt64> GetStartTime()
     {
       Parameters p;
@@ -30067,8 +32181,10 @@ namespace DeusO.AES70.Controller {
       return StartTime;
     }
     
+    /// <summary>
     /// Sets ramper start time. The return value indicates whether the start
     /// time was successfully set.
+    /// </summary>
     public async Task SetStartTime(System.UInt64 TimeMode)
     {
       Parameters p;
@@ -30092,8 +32208,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets ramp duration. The return value indicates whether the duration
     /// was successfully retrieved.
+    /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetDuration()
     {
       Parameters p;
@@ -30128,8 +32246,10 @@ namespace DeusO.AES70.Controller {
       }
     }
     
+    /// <summary>
     /// Sets ramp duration. The return value indicates whether the duration
     /// was successfully set.
+    /// </summary>
     public async Task SetDuration(System.Single Duration)
     {
       Parameters p;
@@ -30153,8 +32273,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Retrieves interpolation law setting. The return value indicates
     /// whether the setting was successfully retrieved.
+    /// </summary>
     public async Task<OcaRamperInterpolationLaw> GetInterpolationLaw()
     {
       Parameters p;
@@ -30170,8 +32292,10 @@ namespace DeusO.AES70.Controller {
       return law;
     }
     
+    /// <summary>
     /// Sets ramp interpolation law. The return value indicates whether the
     /// law was successfully set.
+    /// </summary>
     public async Task SetInterpolationLaw(OcaRamperInterpolationLaw law)
     {
       Parameters p;
@@ -30195,8 +32319,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Retrieves ramp goal value. The return value indicates whether the
     /// duration was successfully retrieved.
+    /// </summary>
     public async Task<System.Double> GetGoal()
     {
       Parameters p;
@@ -30212,8 +32338,10 @@ namespace DeusO.AES70.Controller {
       return goal;
     }
     
+    /// <summary>
     /// Sets ramp goal value. The return value indicates whether the duration
     /// was successfully set.
+    /// </summary>
     public async Task SetGoal(System.Double goal)
     {
       Parameters p;
@@ -30412,11 +32540,15 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// DEPRECATED CLASS Replaced by OcaMediaClock3 A media clock, internal or
   /// external.
+  /// </summary>
   public class OcaMediaClock : OcaAgent
   {
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 6 };
   
     public static readonly new System.UInt16 ClassVersion = 2;
@@ -30437,7 +32569,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Type of clock.
+    /// </summary>
     public OcaMediaClockType Type {
       get {
         return _Type;
@@ -30466,7 +32600,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Clock domain ID. Arbitrary value.
+    /// </summary>
     public System.UInt16? DomainID {
       get {
         return _DomainID;
@@ -30499,7 +32635,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Lock state of clock.
+    /// </summary>
     public OcaMediaClockLockState LockState {
       get {
         return _LockState;
@@ -30510,8 +32648,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaMediaClock(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the value of the Type property. The return value indicates
     /// whether the value was successfully retrieved.
+    /// </summary>
     public async Task<OcaMediaClockType> GetMediaClockType()
     {
       Parameters p;
@@ -30527,9 +32667,11 @@ namespace DeusO.AES70.Controller {
       return Type;
     }
     
+    /// <summary>
     /// Sets the value of the Type property. The return value indicates
     /// whether the value was successfully set. Optional method, may not be
     /// supported in all implementations.
+    /// </summary>
     public async Task SetType(OcaMediaClockType Type)
     {
       Parameters p;
@@ -30553,8 +32695,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the DomainID property. The return value indicates
     /// whether the value was successfully retrieved.
+    /// </summary>
     public async Task<System.UInt16> GetDomainID()
     {
       Parameters p;
@@ -30570,9 +32714,11 @@ namespace DeusO.AES70.Controller {
       return ID;
     }
     
+    /// <summary>
     /// Sets the value of the DomainID property. The return value indicates
     /// whether the value was successfully set. Optional method, may not be
     /// supported in all implementations.
+    /// </summary>
     public async Task SetDomainID(System.UInt16 ID)
     {
       Parameters p;
@@ -30596,8 +32742,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the list of supported sampling rates. The return value indicates
     /// whether the list was successfully retrieved.
+    /// </summary>
     public async Task<OcaMediaClockRate[]> GetSupportedRates()
     {
       Parameters p;
@@ -30613,8 +32761,10 @@ namespace DeusO.AES70.Controller {
       return ID;
     }
     
+    /// <summary>
     /// Gets the current sampling rate. The return value indicates whether the
     /// value was successfully retrieved.
+    /// </summary>
     public async Task<OcaMediaClockRate> GetRate()
     {
       Parameters p;
@@ -30630,8 +32780,10 @@ namespace DeusO.AES70.Controller {
       return rate;
     }
     
+    /// <summary>
     /// Sets the sampling rate. The return value indicates whether the rate
     /// was successfully set.
+    /// </summary>
     public async Task SetRate(OcaMediaClockRate rate)
     {
       Parameters p;
@@ -30655,8 +32807,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the current media clock lock state. The return value indicates
     /// whether the value was successfully retrieved.
+    /// </summary>
     public async Task<OcaMediaClockLockState> GetLockState()
     {
       Parameters p;
@@ -30763,6 +32917,7 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// DEPRECATED CLASS Replaced by class OcaMediaTransportNetwork in version
   /// 3 of Connection Management (CM3) Abstract base class for defining
   /// network classes to which this device belongs. May be a media transport
@@ -30770,12 +32925,17 @@ namespace DeusO.AES70.Controller {
   /// both. There shall be one OcaStreamNetwork instance for each network to
   /// which the device belongs. This class may be subclassed to support
   /// networks of various types.
+  /// </summary>
   public class OcaStreamNetwork : OcaAgent
   {
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 10 };
   
+    /// <summary>
     /// This property is an override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private OcaNetworkControlProtocol _ControlProtocol;
@@ -30794,8 +32954,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Type of control protocol used by the network (OCAnn) or NONE if this
     /// network is not used for control.
+    /// </summary>
     public OcaNetworkControlProtocol ControlProtocol {
       get {
         return _ControlProtocol;
@@ -30818,9 +32980,11 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// ID by which this device is known on the network, i.e. the host name or
     /// GUID that this device publishes in the network's directory/discovery
     /// system.
+    /// </summary>
     public System.Byte[] IDAdvertised {
       get {
         return _IDAdvertised;
@@ -30849,10 +33013,12 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Network link type - e.g. wired Ethernet, USB, ... See the
     /// OcaNetworkType enum for details. This is a read-only property whose
     /// value is fixed to the class that is inherited from OcaNetwork to
     /// implement each specific type of network.
+    /// </summary>
     public OcaNetworkLinkType LinkType {
       get {
         return _LinkType;
@@ -30875,8 +33041,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Type of media transport protocol used by the network, or NONE if this
     /// network is not used for media transport.
+    /// </summary>
     public OcaNetworkMediaProtocol MediaProtocol {
       get {
         return _MediaProtocol;
@@ -30899,8 +33067,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// List of object numbers of sink OcaNetworkSignalChannel objects
     /// collected by this network.
+    /// </summary>
     public System.UInt32[] SignalChannelsSink {
       get {
         return _SignalChannelsSink;
@@ -30929,8 +33099,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// List of object numbers of source OcaNetworkSignalChannel objects
     /// collected by this network.
+    /// </summary>
     public System.UInt32[] SignalChannelsSource {
       get {
         return _SignalChannelsSource;
@@ -30959,7 +33131,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Error statistics for this network
+    /// </summary>
     public OcaNetworkStatistics Statistics {
       get {
         return _Statistics;
@@ -30982,7 +33156,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Operational status of the network.
+    /// </summary>
     public OcaNetworkStatus Status {
       get {
         return _Status;
@@ -31005,8 +33181,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// List of object numbers of sink OcaStreamConnector objects collected by
     /// this network.
+    /// </summary>
     public System.UInt32[] StreamConnectorsSink {
       get {
         return _StreamConnectorsSink;
@@ -31035,8 +33213,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// List of object numbers of source OcaStreamConnector objects collected
     /// by this network.
+    /// </summary>
     public System.UInt32[] StreamConnectorsSource {
       get {
         return _StreamConnectorsSource;
@@ -31065,12 +33245,14 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Collection of identifiers of system interface(s) used by the network.
     /// A "system interface" is the system service through which network
     /// traffic passes into and out of the device -- e.g. a socket. The
     /// identifier format is system and network dependent; for OCA purposes,
     /// it is maintained as a variable-length blob which the protocol does not
     /// inspect.
+    /// </summary>
     public OcaNetworkSystemInterfaceID[] SystemInterfaces {
       get {
         return _SystemInterfaces;
@@ -31087,8 +33269,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaStreamNetwork(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Gets the network's link type (wired Ethernet, USB, etc.). Return
     /// status indicates whether the operation was successful.
+    /// </summary>
     public async Task<OcaNetworkLinkType> GetLinkType()
     {
       Parameters p;
@@ -31104,8 +33288,10 @@ namespace DeusO.AES70.Controller {
       return Type;
     }
     
+    /// <summary>
     /// Gets the network's IDAdvertised. Return status indicates whether the
     /// operation was successful.
+    /// </summary>
     public async Task<System.Byte[]> GetIDAdvertised()
     {
       Parameters p;
@@ -31121,8 +33307,10 @@ namespace DeusO.AES70.Controller {
       return Name;
     }
     
+    /// <summary>
     /// Sets the network's IDAdvertised. Return status indicates whether the
     /// operation was successful.
+    /// </summary>
     public async Task SetIDAdvertised(System.Byte[] Name)
     {
       Parameters p;
@@ -31146,8 +33334,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the network's ControlProtocol property. Return status indicates
     /// whether the operation was successful.
+    /// </summary>
     public async Task<OcaNetworkControlProtocol> GetControlProtocol()
     {
       Parameters p;
@@ -31163,8 +33353,10 @@ namespace DeusO.AES70.Controller {
       return Protocol;
     }
     
+    /// <summary>
     /// Gets the network's MediaProtocol property. Return status indicates
     /// whether the operation was successful.
+    /// </summary>
     public async Task<OcaNetworkMediaProtocol> GetMediaProtocol()
     {
       Parameters p;
@@ -31180,8 +33372,10 @@ namespace DeusO.AES70.Controller {
       return Protocol;
     }
     
+    /// <summary>
     /// Retrieves the network's status. Return status indicates whether the
     /// status was successfully retrieved.
+    /// </summary>
     public async Task<OcaNetworkStatus> GetStatus()
     {
       Parameters p;
@@ -31197,8 +33391,10 @@ namespace DeusO.AES70.Controller {
       return Status;
     }
     
+    /// <summary>
     /// Retrieves network error statistics counter values. Return status
     /// indicates whether the values were successfully retrieved.
+    /// </summary>
     public async Task<OcaNetworkStatistics> GetStatistics()
     {
       Parameters p;
@@ -31214,8 +33410,10 @@ namespace DeusO.AES70.Controller {
       return Status;
     }
     
+    /// <summary>
     /// Resets network error statistics counters. Return status indicates
     /// whether the counters were successfully reset.
+    /// </summary>
     public async Task ResetStatistics()
     {
       Parameters p;
@@ -31228,8 +33426,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the list of system interface IDs that this network is using.
     /// Return status indicates success of the operation.
+    /// </summary>
     public async Task<OcaNetworkSystemInterfaceID[]> GetSystemInterfaces()
     {
       Parameters p;
@@ -31245,9 +33445,11 @@ namespace DeusO.AES70.Controller {
       return Interfaces;
     }
     
+    /// <summary>
     /// Sets the list of system interface IDs that this network will use.
     /// Return status indicates success of the operation. This method is not
     /// implemented by all network implementations.
+    /// </summary>
     public async Task SetSystemInterfaces(OcaNetworkSystemInterfaceID[] Interfaces)
     {
       Parameters p;
@@ -31271,6 +33473,7 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the list of object numbers of Source OcaStreamConnector objects
     /// owned by this network. Return status indicates success of the
     /// operation. If the value of the network's MediaProtocol property is
@@ -31279,6 +33482,7 @@ namespace DeusO.AES70.Controller {
     /// objects' Owner properties are updated, or when OcaStreamConnector
     /// objects are deleted. For reconfigurable devices, such changes may be
     /// initiated by controllers during device operation.
+    /// </summary>
     public async Task<System.UInt32[]> GetStreamConnectorsSource()
     {
       Parameters p;
@@ -31294,6 +33498,7 @@ namespace DeusO.AES70.Controller {
       return StreamConnectors;
     }
     
+    /// <summary>
     /// Sets the list of object numbers of Source OcaStreamConnector objects
     /// owned by this network. Return status indicates success of the
     /// operation. If the value of the network's MediaProtocol property is
@@ -31302,6 +33507,7 @@ namespace DeusO.AES70.Controller {
     /// objects' Owner properties are updated, or when OcaStreamConnector
     /// objects are deleted. For reconfigurable devices, such changes may be
     /// initiated by controllers during device operation.
+    /// </summary>
     public async Task SetStreamConnectorsSource(System.UInt32[] StreamConnectors)
     {
       Parameters p;
@@ -31325,6 +33531,7 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the list of object numbers of Sink OcaStreamConnector objects
     /// owned by this network. Return status indicates success of the
     /// operation. If the value of the network's MediaProtocol property is
@@ -31333,6 +33540,7 @@ namespace DeusO.AES70.Controller {
     /// objects' Owner properties are updated, or when OcaStreamConnector
     /// objects are deleted. For reconfigurable devices, such changes may be
     /// initiated by controllers during device operation.
+    /// </summary>
     public async Task<System.UInt32[]> GetStreamConnectorsSink()
     {
       Parameters p;
@@ -31348,6 +33556,7 @@ namespace DeusO.AES70.Controller {
       return StreamConnectors;
     }
     
+    /// <summary>
     /// Sets the list of object numbers of Sink OcaStreamConnector objects
     /// owned by this network. Return status indicates success of the
     /// operation. If the value of the network's MediaProtocol property is
@@ -31356,6 +33565,7 @@ namespace DeusO.AES70.Controller {
     /// objects' Owner properties are updated, or when OcaStreamConnector
     /// objects are deleted. For reconfigurable devices, such changes may be
     /// initiated by controllers during device operation.
+    /// </summary>
     public async Task SetStreamConnectorsSink(System.UInt32[] StreamConnectors)
     {
       Parameters p;
@@ -31379,6 +33589,7 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the list of object numbers of Source OcaNetworkSignalChannel
     /// objects owned by this network. Return status indicates success of the
     /// operation. If the value of the network's MediaProtocol property is
@@ -31387,6 +33598,7 @@ namespace DeusO.AES70.Controller {
     /// objects' Owner properties are updated, or when OcaNetworkSignalChannel
     /// objects are deleted. For reconfigurable devices, such changes may be
     /// initiated by controllers during device operation.
+    /// </summary>
     public async Task<System.UInt32[]> GetSignalChannelsSource()
     {
       Parameters p;
@@ -31402,6 +33614,7 @@ namespace DeusO.AES70.Controller {
       return SignalChannels;
     }
     
+    /// <summary>
     /// Sets the list of object numbers of Source OcaNetworkSignalChannel
     /// objects owned by this network. Return status indicates success of the
     /// operation. If the value of the network's MediaProtocol property is
@@ -31410,6 +33623,7 @@ namespace DeusO.AES70.Controller {
     /// objects' Owner properties are updated, or when OcaNetworkSignalChannel
     /// objects are deleted. For reconfigurable devices, such changes may be
     /// initiated by controllers during device operation.
+    /// </summary>
     public async Task SetSignalChannelsSource(System.UInt32[] SignalChannels)
     {
       Parameters p;
@@ -31433,6 +33647,7 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the list of object numbers of Sink OcaNetworkSignalChannel
     /// objects owned by this network. Return status indicates success of the
     /// operation. If the value of the network's MediaProtocol property is
@@ -31441,6 +33656,7 @@ namespace DeusO.AES70.Controller {
     /// objects' Owner properties are updated, or when OcaNetworkSignalChannel
     /// objects are deleted. For reconfigurable devices, such changes may be
     /// initiated by controllers during device operation.
+    /// </summary>
     public async Task<System.UInt32[]> GetSignalChannelsSink()
     {
       Parameters p;
@@ -31456,6 +33672,7 @@ namespace DeusO.AES70.Controller {
       return SignalChannels;
     }
     
+    /// <summary>
     /// Sets the list of object numbers of Sink OcaNetworkSignalChannel
     /// objects owned by this network. Return status indicates success of the
     /// operation. If the value of the network's MediaProtocol property is
@@ -31464,6 +33681,7 @@ namespace DeusO.AES70.Controller {
     /// objects' Owner properties are updated, or when OcaNetworkSignalChannel
     /// objects are deleted. For reconfigurable devices, such changes may be
     /// initiated by controllers during device operation.
+    /// </summary>
     public async Task SetSignalChannelsSink(System.UInt32[] SignalChannels)
     {
       Parameters p;
@@ -31487,7 +33705,9 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Start up this network.
+    /// </summary>
     public async Task Startup()
     {
       Parameters p;
@@ -31500,7 +33720,9 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Shut down this network.
+    /// </summary>
     public async Task Shutdown()
     {
       Parameters p;
@@ -31752,6 +33974,7 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
   /// DEPRECATED CLASS Replaced by the
   /// <see cref="DeusO.AES70.OcaMediaSinkConnector" /> and
   /// <see cref="DeusO.AES70.OcaMediaSourceConnector" /> datatypes in
@@ -31779,12 +34002,17 @@ namespace DeusO.AES70.Controller {
   /// must register itself with the given stream network object via some
   /// internal means.  This class may be subclassed to support various
   /// network types.  
+  /// </summary>
   public class OcaStreamConnector : OcaAgent
   {
+    /// <summary>
     /// ID of this class
+    /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 11 };
   
+    /// <summary>
     /// Version number of this class
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private System.Byte[] _IDAdvertised;
@@ -31803,9 +34031,11 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Character name or binary identifier of this connector. This ID is
     /// advertised on the network to be found by other devices' discovery
     /// processes.
+    /// </summary>
     public System.Byte[] IDAdvertised {
       get {
         return _IDAdvertised;
@@ -31834,6 +34064,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Object number of stream network object (OcaStreamNetwork or one of its
     /// subclasses) to which this connector belongs. In reconfigurable
     /// devices, a controller that creates an OcaStreamConnector object must
@@ -31841,6 +34072,7 @@ namespace DeusO.AES70.Controller {
     /// It is assumed that, upon receiving a value into its Owner property,
     /// the terminus object will by internal means register itself with the
     /// identified stream network.
+    /// </summary>
     public System.UInt32? OwnerNetwork {
       get {
         return _OwnerNetwork;
@@ -31871,12 +34103,14 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// The map of connector pin indexes to
     /// OcaNetworkSignalChannel[Source|Sink] objects collected by this
     /// connector. The pin indexes are fixed indexes 1 to n, where n is the
     /// number of channels the connector accommodates (determined when the
     /// connector is created). If a certain pin in the connector is currently
     /// not attached the <see cref="DeusO.AES70.OcaONo" /> of that index is 0.
+    /// </summary>
     public Dictionary<System.UInt16, System.UInt32> Pins {
       get {
         return _Pins;
@@ -31899,8 +34133,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Specifies whether this connector is for output (source) or input
     /// (sink) signal channels.
+    /// </summary>
     public OcaNetworkMediaSourceOrSink SourceOrSink {
       get {
         return _SourceOrSink;
@@ -31929,7 +34165,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// Status of this terminus.
+    /// </summary>
     public OcaStreamConnectorStatus Status {
       get {
         return _Status;
@@ -31952,8 +34190,10 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
     /// The list of <see cref="DeusO.AES70.OcaStream" /> data objects
     /// contained in (i.e. connected to) this connector.
+    /// </summary>
     public Dictionary<System.UInt16, OcaStream> Streams {
       get {
         return _Streams;
@@ -31964,8 +34204,10 @@ namespace DeusO.AES70.Controller {
   
     public OcaStreamConnector(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
     /// Connects a stream to this connector. Return status indicates success
     /// of operation.
+    /// </summary>
     public async Task<System.UInt16> ConnectStream(OcaStream Stream)
     {
       Parameters p;
@@ -31992,8 +34234,10 @@ namespace DeusO.AES70.Controller {
       return Index;
     }
     
+    /// <summary>
     /// Disconnects a stream from this connector. Return status indicates
     /// success of operation.
+    /// </summary>
     public async Task DisconnectStream(System.UInt16 StreamID)
     {
       Parameters p;
@@ -32017,8 +34261,10 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Gets the value of the IDAdvertised property. Return status indicates
     /// success of operation.
+    /// </summary>
     public async Task<System.Byte[]> GetIDAdvertised()
     {
       Parameters p;
@@ -32034,8 +34280,10 @@ namespace DeusO.AES70.Controller {
       return IDAdvertised;
     }
     
+    /// <summary>
     /// Gets the object number of the OcaStreamNetwork object to which this
     /// connector belongs. Return status indicates success of operation.
+    /// </summary>
     public async Task<System.UInt32> GetOwnerNetwork()
     {
       Parameters p;
@@ -32051,9 +34299,11 @@ namespace DeusO.AES70.Controller {
       return Network;
     }
     
+    /// <summary>
     /// Gets the list of object numbers of OcaNetworkSignalChannel objects
     /// connected to this connector. Return status indicates success of
     /// operation.
+    /// </summary>
     public async Task<Dictionary<System.UInt16, System.UInt32>> GetPins()
     {
       Parameters p;
@@ -32069,8 +34319,10 @@ namespace DeusO.AES70.Controller {
       return Pins;
     }
     
+    /// <summary>
     /// Gets the value of the SourceOrSink property. Return status indicates
     /// success of operation.
+    /// </summary>
     public async Task<OcaNetworkMediaSourceOrSink> GetSourceOrSink()
     {
       Parameters p;
@@ -32086,8 +34338,10 @@ namespace DeusO.AES70.Controller {
       return SourceOrSink;
     }
     
+    /// <summary>
     /// Gets the value of the Status property. Return status indicates success
     /// of operation.
+    /// </summary>
     public async Task<OcaStreamConnectorStatus> GetStatus()
     {
       Parameters p;
@@ -32103,8 +34357,10 @@ namespace DeusO.AES70.Controller {
       return Status;
     }
     
+    /// <summary>
     /// Gets the map of <see cref="DeusO.AES70.OcaStream" /> items connected
     /// to this connector. Return status indicates success of operation.
+    /// </summary>
     public async Task<Dictionary<System.UInt16, OcaStream>> GetStreams()
     {
       Parameters p;
@@ -32120,8 +34376,10 @@ namespace DeusO.AES70.Controller {
       return Streams;
     }
     
+    /// <summary>
     /// Sets the value of the IDAdvertised property. Return status indicates
     /// success of operation.
+    /// </summary>
     public async Task SetIDAdvertised(System.Byte[] IDAdvertised)
     {
       Parameters p;
@@ -32145,9 +34403,11 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Sets the object number of the OcaStreamNetwork object to which this
     /// connector belongs. Return status indicates success of operation. Only
     /// implemented for reconfigurable devices.
+    /// </summary>
     public async Task SetOwnerNetwork(System.UInt32 Network)
     {
       Parameters p;
@@ -32171,10 +34431,12 @@ namespace DeusO.AES70.Controller {
     
     }
     
+    /// <summary>
     /// Sets the value of the SourceOrSink property. Return status indicates
     /// success of operation. Only implemented for reconfigurable devices.
     /// Note that this method can only be called when the SignalChannels
     /// property is empty, i.e. does not contain any actual channels.
+    /// </summary>
     public async Task SetSourceOrSink(OcaNetworkMediaSourceOrSink SourceOrSink)
     {
       Parameters p;

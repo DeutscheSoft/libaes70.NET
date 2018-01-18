@@ -4,6 +4,9 @@ using System.Net.Sockets;
 
 namespace DeusO.AES70 {
 
+  /// <summary>
+  /// Base class for representing all connection types.
+  /// </summary>
   public abstract class Connection {
     protected MessageParser parser = new MessageParser();
     protected MessageWriter writer = new MessageWriter();
@@ -44,6 +47,9 @@ namespace DeusO.AES70 {
     }
   }
 
+  /// <summary>
+  /// Class representing a OCP.1 TCP connection.
+  /// </summary>
   public class TCPConnection : StreamConnection {
     TcpClient client;
 
@@ -51,6 +57,12 @@ namespace DeusO.AES70 {
       this.client = client;
     }
     
+    /// <summary>
+    /// Asynchronously connect to a device.
+    /// </summary>
+    /// <param name="address">The IP address.</param>
+    /// <param name="port">The port.</param>
+    /// <returns>The established connection.</returns>
     public static async Task<TCPConnection> Connect(System.Net.IPAddress address, int port) {
       var client = new TcpClient();
 
@@ -66,6 +78,12 @@ namespace DeusO.AES70 {
     private MessageCallback OnMessage;
     private CloseCallback OnClose;
 
+    /// <summary>
+    /// Starts handling incoming messages on this connection asynchronously.
+    /// </summary>
+    /// <param name="onmessage">The function to be called for each incoming message.</param>
+    /// <param name="onclose">The function to be called when the connection is closed.</param>
+    /// <param name="state"></param>
     public void SetNonblocking(MessageCallback onmessage,
                                CloseCallback onclose,
                                object state)
@@ -130,6 +148,10 @@ namespace DeusO.AES70 {
       }
     }
 
+    /// <summary>
+    /// Send a message.
+    /// </summary>
+    /// <param name="message"></param>
     public void SendMessage(PDUType[] message) {
       writer.CreateMessage(message);
 
@@ -142,7 +164,11 @@ namespace DeusO.AES70 {
       }
       Task.Run((Action)Sender);
     }
-
+    
+    /// <summary>
+    /// Send a message.
+    /// </summary>
+    /// <param name="message"></param>
     public void SendMessage(PDUType message) {
       PDUType[] a = { message };
       SendMessage(a);

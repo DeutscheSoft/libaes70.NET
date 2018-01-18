@@ -4,6 +4,13 @@ using System.Net.Sockets;
 
 namespace DeusO.AES70 {
 
+  /// <summary>
+  /// A protocol error.
+  /// </summary>
+  /// <remarks>
+  /// This exception is thrown by this library in situations where invalid data has been received from a peer.
+  /// This usually results in the corresponding connection to be closed.
+  /// </remarks>
   public class ProtocolError : Exception {
     public ProtocolError() : this("ProtocolError") {
     }
@@ -12,7 +19,14 @@ namespace DeusO.AES70 {
     }
   }
 
+  /// <summary>
+  /// A command error. This is used to represent errors when calling a remove method.
+  /// </summary>
   public class CommandError : Exception {
+
+    /// <summary>
+    /// The error code. This is never <see cref="OcaStatus.OK"/>. 
+    /// </summary>
     public readonly OcaStatus Status;
 
     public CommandError(OcaStatus status) : base(status.ToString()) {
@@ -20,22 +34,44 @@ namespace DeusO.AES70 {
     }
   }
 
+  /// <summary>
+  /// This class represents OCA parameters.
+  /// </summary>
+  /// <remarks>
+  /// Parameters occur in different places, e.g. as arguments or return values of a remote call.
+  /// </remarks>
   public struct Parameters : OCP1.IDataType {
+    /// <summary>
+    /// The number of arguments.
+    /// </summary>
     public byte count;
+
+    /// <summary>
+    /// The actual arguments encoded as a byte array.
+    /// </summary>
     public byte[] data;
 
     public Parameters(byte count, byte[] data) {
       this.count = count;
       this.data = data;
     }
-
+    
+    /// <summary>
+    /// Returns the length in bytes of the OCP.1 encoding.
+    /// </summary>
+    /// <returns></returns>
     public uint OCP1EncodedLength() {
       uint ret = 1;
       if (data != null) ret += (uint)data.Length;
       return ret;
     }
 
-
+    /// <summary>
+    /// Encodes the parameters.
+    /// </summary>
+    /// <param name="buffer"></param>
+    /// <param name="pos"></param>
+    /// <returns></returns>
     public uint OCP1Encode(byte[] buffer, uint pos) {
       buffer[pos++] = count;
 
@@ -74,14 +110,39 @@ namespace DeusO.AES70 {
     }
   }
 
+  /// <summary>
+  /// Message types.
+  /// </summary>
   public static class PDU {
+    /// <summary>
+    /// Command message (without Response).
+    /// </summary>
     public const byte CMD = 0;
+
+    /// <summary>
+    /// Command message (with Response).
+    /// </summary>
     public const byte CMD_RRQ = 1;
+
+    /// <summary>
+    /// Notification message.
+    /// </summary>
     public const byte NTF = 2;
+
+    /// <summary>
+    /// Response message.
+    /// </summary>
     public const byte RSP = 3;
+    
+    /// <summary>
+    /// Keepalive message.
+    /// </summary>
     public const byte KEEPALIVE = 4;
   }
 
+  /// <summary>
+  /// Interface for all Protocol data unit types.
+  /// </summary>
   public interface PDUType {
     byte GetPDUType(); 
     uint OCP1EncodedLength();
@@ -89,16 +150,16 @@ namespace DeusO.AES70 {
   }
 
   public abstract class CommandBase {
-    /// The command handle.
+    /// <summary>The command handle.</summary>
     public uint handle;
 
-    /// The target object number.
+    /// <summary>The target object number.</summary>
     public uint target;
 
-    /// The method to call.
+    /// <summary>The method to call.</summary>
     public OcaMethodID method;
 
-    /// Encoded parameter data.
+    /// <summary>Encoded parameter data.</summary>
     public Parameters parameters;
     
     public CommandBase(uint handle, uint target,
@@ -130,6 +191,9 @@ namespace DeusO.AES70 {
     }
   }
 
+  /// <summary>
+  /// A command message (without Response).
+  /// </summary>
   public class Command : CommandBase, PDUType {
     public Command(uint handle, uint target, OcaMethodID method,
                    Parameters parameters)
@@ -166,6 +230,9 @@ namespace DeusO.AES70 {
     }
   }
 
+  /// <summary>
+  /// Command message (with Response).
+  /// </summary>
   public class CommandRrq : CommandBase, PDUType {
     public CommandRrq(uint handle, uint target, OcaMethodID method,
                    Parameters parameters)
@@ -203,25 +270,30 @@ namespace DeusO.AES70 {
   }
 
   public class Notification : PDUType {
-    /// Notification handle.
+    /// <summary>Notification handle.</summary>
     public ulong handle;
 
-    /// Event identification.
+    /// <summary>Event identification.</summary>
     public OcaEvent Event;
 
-    /// Event context. Usually null.
+    /// <summary>Event context. Usually null.</summary>
     public System.Byte[] context;
 
-    /// Event parameters.
+    /// <summary>Event parameters.</summary>
     public Parameters parameters; 
 
-    public uint GetTarget() {
-      return (uint)handle;
+    /// <summary>
+    /// The target object number. This is part of <see cref="handle"/>.
+    /// </summary>
+    public uint TargetObjectNumber {
+      get {
+        return (uint)handle;
+      }
     }
 
-    public OcaMethodID GetMethod() {
+    public OcaMethodID TargetMethod {
       /* FIXME: make this work */
-      return new OcaMethodID(0, 0);
+      get { return new OcaMethodID(0, 0); }
     }
 
     public Notification(ulong handle, OcaEvent Event,
@@ -292,15 +364,18 @@ namespace DeusO.AES70 {
     }
   }
 
+  /// <summary>
+  /// A command Response.
+  /// </summary>
   public class Response : PDUType {
 
-    /// Command handle.
+    /// <summary>Command handle.</summary>
     public uint handle;
 
-    /// OcaStatus.
+    /// <summary>The status.</summary>
     public OcaStatus status;
 
-    /// Encoded parameter data.
+    /// <summary>The encoded return values.</summary>
     public Parameters parameters;
 
     public Response(uint handle, OcaStatus status, Parameters parameters) {
@@ -355,6 +430,9 @@ namespace DeusO.AES70 {
     }
   }
 
+  /// <summary>
+  /// A Keepalive message.
+  /// </summary>
   public class Keepalive {
     public byte GetPDUType() {
       return PDU.KEEPALIVE;
@@ -520,6 +598,9 @@ namespace DeusO.AES70 {
     }
   }
 
+  /// <summary>
+  /// A OCP.1 Message parser.
+  /// </summary>
   public class MessageParser {
     private byte_buffer buffer;
 
@@ -532,7 +613,13 @@ namespace DeusO.AES70 {
     public void Feed(byte[] data) {
       buffer = buffer.Append(new byte_buffer(data));
     }
-
+    
+    /// <summary>
+    /// Parse one message.
+    /// </summary>
+    /// <returns>
+    /// Returns an array of protocol data units. If no complete message is in the buffer, null is returned.
+    /// </returns>
     public PDUType[] Parse() {
       byte sync_value;
       ushort protocol_version;
@@ -632,6 +719,11 @@ namespace DeusO.AES70 {
       return Parse();
     }
 
+    /// <summary>
+    /// Read data from the stream and try parsing one message.
+    /// </summary>
+    /// <param name="stream"></param>
+    /// <returns></returns>
     public async Task<PDUType[]> ReadAsync(System.IO.Stream stream) {
       byte_buffer tmp = new byte_buffer(new byte[4096], 0, 0);
 
@@ -642,6 +734,14 @@ namespace DeusO.AES70 {
       return Parse();
     }
 
+    /// <summary>
+    /// Start receiving data into the buffer.
+    /// </summary>
+    /// <param name="socket"></param>
+    /// <param name="socketFlags"></param>
+    /// <param name="callback"></param>
+    /// <param name="state"></param>
+    /// <returns></returns>
     public IAsyncResult BeginReceive(Socket socket,
                                      SocketFlags socketFlags,
                                      AsyncCallback callback,
@@ -649,9 +749,16 @@ namespace DeusO.AES70 {
       buffer.MakeSpace(4096);
       return buffer.BeginReceive(socket, socketFlags, callback, state);
     }
-
+    
+    /// <summary>
+    /// Complete an async operation started with a call to <see cref="BeginReceive"/> 
+    /// </summary>
+    /// <param name="socket"></param>
+    /// <param name="result"></param>
+    /// <param name="error"></param>
+    /// <returns></returns>
     public PDUType[] EndReceive(Socket socket, IAsyncResult result,
-                          out SocketError error)
+                                out SocketError error)
     {
       buffer.EndReceive(socket, result, out error);
 
@@ -659,7 +766,9 @@ namespace DeusO.AES70 {
     }
   }
 
-
+  /// <summary>
+  /// A class for writing OCP.1 encoded messages.
+  /// </summary>
   public class MessageWriter {
     byte_buffer buffer;
 
@@ -674,6 +783,10 @@ namespace DeusO.AES70 {
     public MessageWriter() : this(1) {
     }
 
+    /// <summary>
+    /// Encode one message into the buffer.
+    /// </summary>
+    /// <param name="pdus">The protocol data units for this message. All need to be of the same type.</param>
     public void CreateMessage(PDUType[] pdus) {
       uint bytes = MSG_HEADER_SIZE;
 
@@ -718,6 +831,11 @@ namespace DeusO.AES70 {
       }
     }
 
+    /// <summary>
+    /// Asynchronously write all data from the buffer into the stream.
+    /// </summary>
+    /// <param name="stream">Stream to write into.</param>
+    /// <returns>The number of bytes written.</returns>
     public Task<uint> WriteAsync(System.IO.Stream stream) {
       byte_buffer tmp;
       
@@ -741,11 +859,21 @@ namespace DeusO.AES70 {
       }
     }
 
+    /// <summary>
+    /// Add a message to the buffer and write the buffer to the stream.
+    /// </summary>
+    /// <param name="stream">The stream to write to.</param>
+    /// <param name="pdus">The protocol data units to create a message from.</param>
+    /// <returns>The number of bytes written.</returns>
     public Task<uint> WriteAsync(System.IO.Stream stream, PDUType[] pdus) {
       CreateMessage(pdus);
       return WriteAsync(stream);
     }
 
+    /// <summary>
+    /// Number of bytes currently in the buffer.
+    /// </summary>
+    /// <returns></returns>
     public uint GetLength() {
       return buffer.GetLength();
     }

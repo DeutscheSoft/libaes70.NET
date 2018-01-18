@@ -6,8 +6,14 @@ using System.Collections.Generic;
 
 namespace DeusO.AES70 {
 
+  /// <summary>
+  /// OCP.1 encoding functions for all basic types.
+  /// </summary>
   public static class OCP1 {
-
+    
+    /// <summary>
+    /// Interface implemented by all classes which can be serialized using OCP.1.
+    /// </summary>
     public interface IDataType {
       uint OCP1EncodedLength();
       uint OCP1Encode(byte[] buffer, uint pos);
@@ -23,7 +29,15 @@ namespace DeusO.AES70 {
         return ret;
       }
     }
-
+    
+    /// <summary>
+    /// Delegate for OCP.1 decoding.
+    /// </summary>
+    /// <typeparam name="T">Datatype to decode.</typeparam>
+    /// <param name="buffer">Buffer to decode from.</param>
+    /// <param name="pos">Position in the buffer to start decoding at.</param>
+    /// <param name="ret">The decoded data type.</param>
+    /// <returns>The next position.</returns>
     public delegate uint DecodeFunc<T>(
         byte[] buffer, uint pos, out T ret);
 
@@ -375,7 +389,13 @@ namespace DeusO.AES70 {
 
     /* Encoder functions */
 
-    public delegate uint EncodedLengthFunc<T>(T ret);
+    /// <summary>
+    /// Delegate for calculating the length in bytes of the OCP.1 encoding of type T.
+    /// </summary>
+    /// <typeparam name="T">The datatype.</typeparam>
+    /// <param name="v">The instance of T to encode.</param>
+    /// <returns>The length in bytes of the OCP.1 encoding of v.</returns>
+    public delegate uint EncodedLengthFunc<T>(T v);
 
     public static uint EncodedLengthUInt8(byte v) { return 1; }
     public static uint EncodedLengthInt8(sbyte v) { return 1; }
@@ -505,8 +525,15 @@ namespace DeusO.AES70 {
     }
 
     /* actual encoders */
-
-    public delegate uint EncodeFunc<T>(byte[] buffer, uint pos, T ret);
+    /// <summary>
+    /// Delegate for OCP.1 encoding an instance of type T.
+    /// </summary>
+    /// <typeparam name="T">The datatype.</typeparam>
+    /// <param name="buffer">The buffer to encode into.</param>
+    /// <param name="pos">The buffer position to encode at.</param>
+    /// <param name="v">The value to encode.</param>
+    /// <returns>Returns the next buffer position.</returns>
+    public delegate uint EncodeFunc<T>(byte[] buffer, uint pos, T v);
 
     public static uint EncodeUInt8(byte[] buffer, uint pos,
                                    System.Byte v)

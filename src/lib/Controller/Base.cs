@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Threading.Tasks;
-using DeusO.AES70;
 
 namespace DeusO.AES70.Controller {
   /// <summary>
@@ -50,10 +49,21 @@ namespace DeusO.AES70.Controller {
 
     }
 
+    /// <summary>
+    /// Fetch all Oca properties. Once all returned Tasks complete successfully, the corresponding
+    /// properties can be accessed.
+    /// </summary>
+    /// <returns></returns>
     public virtual List<Task> FetchAllProperties() {
       return new List<Task>();
     }
 
+    /// <summary>
+    /// Fetch all properties and keep them updated using the <see cref='OcaRoot.OcaPropertyChanged'>OcaPropertyChanged</see> event.
+    /// </summary>
+    /// <returns>
+    /// Returns a list of Tasks, one for each property being updated.
+    /// </returns>
     public virtual List<Task> SynchronizeAllProperties() {
       if (this is OcaRoot) {
         ((OcaRoot)this).OcaPropertyChanged += OcaPropertyChangedHandler;
@@ -61,6 +71,10 @@ namespace DeusO.AES70.Controller {
       return FetchAllProperties();
     }
 
+    /// <summary>
+    /// This event is triggered when a OCA property changes. This event will only trigger after
+    /// <see cref="SynchronizeAllProperties">SynchronizeAllProperties</see> has been called.
+    /// </summary>
     public event PropertyChangedEventHandler PropertyChanged;
 
     protected void OnPropertyChanged(string propertyName = null) {

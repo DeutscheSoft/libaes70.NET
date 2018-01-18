@@ -4,7 +4,13 @@ using System;
 using System.Collections.Generic;
 
 namespace DeusO.AES70.Controller {
+  /// <summary>
+  /// A remote OCA Device.
+  /// </summary>
   public class Device {
+    /// <summary>
+    ///  The TCP Connection.
+    /// </summary>
     public TCPConnection connection;
 
     private static Random random = new Random();
@@ -26,8 +32,35 @@ namespace DeusO.AES70.Controller {
     }
 
     private List<FactoryFunc> factories = new List<FactoryFunc>();
+    
+    /// <summary>
+    /// Add a factory for this device. This allows adding support for custom OCA classes.
+    /// </summary>
+    /// <param name="factory"></param>
+    public void AddFactory(FactoryFunc factory) {
+      factories.Add(factory);
+    }
 
-    public ObjectBase CreateObject(ushort[] ClassID, uint ObjectNumber) {
+    /// <summary>
+    /// Remove a factory from this device.
+    /// </summary>
+    /// <param name="factory"></param>
+    public void RemoveFactory(FactoryFunc factory) {
+      factories.Remove(factory);
+    }
+
+        /// <summary>
+        ///  Create a local representation of an existing remote OCA object with given object number.
+        /// </summary>
+        /// <remarks>
+        /// If no perfect match for the class id can be found by any of the registered object factories,
+        /// an instance of the best matching sub class will be returned.
+        /// By default the standard <see cref="OCC.CreateObject(ushort[], Device, uint)">OCC factory</see> is added using <see cref="AddFactory(FactoryFunc)"/>. 
+        /// </remarks>
+        /// <param name="ClassID">The class id of the object.</param>
+        /// <param name="ObjectNumber">The object number.</param>
+        /// <returns></returns>
+        public ObjectBase CreateObject(ushort[] ClassID, uint ObjectNumber) {
 
       if (ClassID != null)
         while (ClassID.Length > 0) {
@@ -42,29 +75,101 @@ namespace DeusO.AES70.Controller {
       return new ObjectBase(this, ObjectNumber);
     }
 
+    /// <summary>
+    /// Create a local representation of an existing remote OCA object with given object number.
+    /// </summary>
+    /// <param name="id"></param>
+    /// <param name="ObjectNumber"></param>
+    /// <returns></returns>
     public ObjectBase CreateObject(OcaClassIdentification id, uint ObjectNumber) {
       return CreateObject(id.ClassID, ObjectNumber);
     }
 
+    /// <summary>
+    /// Create a local representation of an existing remote OCA object with given object identification.
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
     public ObjectBase CreateObject(OcaObjectIdentification id) {
       return CreateObject(id.ClassIdentification, id.ONo);
     }
 
+    /// <summary>
+    /// The device manager.
+    /// </summary>
     public OcaDeviceManager DeviceManager;
-    public OcaSecurityManager SecurityManager;
-    public OcaFirmwareManager FirmwareManager;
-    public OcaSubscriptionManager SubscriptionManager;
-    public OcaPowerManager PowerManager;
-    public OcaNetworkManager NetworkManager;
-    public OcaMediaClockManager MediaClockManager;
-    public OcaLibraryManager LibraryManager;
-    public OcaAudioProcessingManager AudioProcessingManager;
-    public OcaDeviceTimeManager DeviceTimeManager;
-    public OcaTaskManager TaskManager;
-    public OcaCodingManager CodingManager;
-    public OcaDiagnosticManager DiagnosticManager;
-    public OcaBlock Root;
 
+    /// <summary>
+    /// The security manager.
+    /// </summary>
+    public OcaSecurityManager SecurityManager;
+
+    /// <summary>
+    /// The firmware manager.
+    /// </summary>
+    public OcaFirmwareManager FirmwareManager;
+
+    /// <summary>
+    /// The subscription manager. The methods in this manager are called internally when
+    /// adding event handlers to objects in this device.
+    /// </summary>
+    public OcaSubscriptionManager SubscriptionManager;
+
+    /// <summary>
+    /// The power manager.
+    /// </summary>
+    public OcaPowerManager PowerManager;
+
+    /// <summary>
+    /// The network manager.
+    /// </summary>
+    public OcaNetworkManager NetworkManager;
+
+    /// <summary>
+    /// The media clock manager.
+    /// </summary>
+    public OcaMediaClockManager MediaClockManager;
+
+    /// <summary>
+    /// The library manager.
+    /// </summary>
+    public OcaLibraryManager LibraryManager;
+    
+    /// <summary>
+    /// The audio processing manager.
+    /// </summary>
+    public OcaAudioProcessingManager AudioProcessingManager;
+
+    /// <summary>
+    /// The device time manager.
+    /// </summary>
+    public OcaDeviceTimeManager DeviceTimeManager;
+
+    /// <summary>
+    /// The task manager.
+    /// </summary>
+    public OcaTaskManager TaskManager;
+
+    /// <summary>
+    /// The coding manager.
+    /// </summary>
+    public OcaCodingManager CodingManager;
+
+    /// <summary>
+    /// The diagnostics manager.
+    /// </summary>
+    public OcaDiagnosticManager DiagnosticManager;
+    
+    /// <summary>
+    /// The device root block. All control objects inside of a device are contained
+    /// inside of this object.
+    /// </summary>
+    public OcaBlock Root;
+    
+    /// <summary>
+    /// Creates from a given tcp connection object.
+    /// </summary>
+    /// <param name="connection"></param>
     public Device(TCPConnection connection) {
       factories.Add(OCC.CreateObject);
       this.connection = connection;
@@ -88,7 +193,12 @@ namespace DeusO.AES70.Controller {
 
     private readonly Dictionary<ulong, EventHandler<Parameters>> _event_handlers = new Dictionary<ulong, EventHandler<Parameters>>();
 
-    public void Subscribe(OcaEvent ev, EventHandler<Parameters> handler) {
+    /// <summary>
+    /// Subscribe to an event.
+    /// </summary>
+    /// <param name="ev"></param>
+    /// <param name="handler"></param>
+    public Task Subscribe(OcaEvent ev, EventHandler<Parameters> handler) {
       ulong handle = ((ulong)ev.EventID.DefLevel << 16) | 
                      ((ulong)ev.EventID.EventIndex) |
                      ((ulong)ev.EmitterONo << 32);
@@ -107,17 +217,24 @@ namespace DeusO.AES70.Controller {
           // NOTE: setting the full method to zero
           // should be legal, but some devices do not like
           // that.
-          SubscriptionManager.AddSubscription(
+          return SubscriptionManager.AddSubscription(
               ev,
               new OcaMethod(1, new OcaMethodID(2, 3)),
               null,
               OcaNotificationDeliveryMode.Reliable,
               null);
+        } else {
+          return Task.Run(() => { });
         }
       }
     }
-
-    public void Unsubscribe(OcaEvent ev, EventHandler<Parameters> handler) {
+    
+    /// <summary>
+    /// Unsubscribe from an event.
+    /// </summary>
+    /// <param name="ev"></param>
+    /// <param name="handler"></param>
+    public Task Unsubscribe(OcaEvent ev, EventHandler<Parameters> handler) {
       ulong handle = ((ulong)ev.EventID.DefLevel << 16) | 
                      ((ulong)ev.EventID.EventIndex) |
                      ((ulong)ev.EmitterONo << 32);
@@ -137,9 +254,11 @@ namespace DeusO.AES70.Controller {
         }
       }
       if (do_unsubscribe) {
-        SubscriptionManager.RemoveSubscription(
+        return SubscriptionManager.RemoveSubscription(
             ev,
             new OcaMethod(1, new OcaMethodID(2, 3)));
+      } else {
+        return Task.Run(() => { });
       }
     }
 
@@ -201,7 +320,15 @@ namespace DeusO.AES70.Controller {
         break;
       }
     }
-
+    
+    /// <summary>
+    /// Send a command with response required. In most cases this should not be used directly,
+    /// but instead the corresponding method call inside of the control classes.
+    /// </summary>
+    /// <param name="target">The target object.</param>
+    /// <param name="method">The method to call.</param>
+    /// <param name="parameters">The encoded parameters.</param>
+    /// <returns>The response.</returns>
     public Task<Response> SendCommandRrq(uint target, OcaMethodID method,
                                          Parameters parameters)
     {
@@ -213,11 +340,21 @@ namespace DeusO.AES70.Controller {
       
       return source.Task;
     }
-
+    
+    /// <summary>
+    /// Number of OCA method calls which are still waiting for a response.
+    /// </summary>
+    /// <returns></returns>
     public int NumberOfPendingCalls() {
       return pending_calls.Count;
     }
 
+    /// <summary>
+    /// Connect to a remote device using TCP.
+    /// </summary>
+    /// <param name="address">The IP address.</param>
+    /// <param name="port">The port.</param>
+    /// <returns></returns>
     public static async Task<Device> Connect(System.Net.IPAddress address,
                                              int port)
     {
