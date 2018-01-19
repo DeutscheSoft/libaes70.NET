@@ -1374,7 +1374,17 @@ namespace DeusO.AES70.Controller {
       get {
         return _PositionNames;
       }
+      set {
+        HandleAsyncError(SetPositionNames(value));
+      }
     }
+    
+    /// <summary>
+    /// Vector of booleans which enable or disable corresponding switch
+    /// positions. Default values are a construction parameter. The usual
+    /// default value is True.
+    /// </summary>
+    // private System.Boolean[] _PositionEnable;
   
   
   
@@ -4611,6 +4621,9 @@ namespace DeusO.AES70.Controller {
       get {
         return _Coefficients;
       }
+      set {
+        HandleAsyncError(SetCoefficients(value));
+      }
     }
   
     private System.Single? _SampleRate;
@@ -7693,6 +7706,9 @@ namespace DeusO.AES70.Controller {
       get {
         return _Threshold;
       }
+      set {
+        HandleAsyncError(SetThreshold(value));
+      }
     }
   
     private System.Single[] _Slope;
@@ -7730,6 +7746,9 @@ namespace DeusO.AES70.Controller {
     public System.Single[] Slope {
       get {
         return _Slope;
+      }
+      set {
+        HandleAsyncError(SetSlope(value));
       }
     }
   
@@ -12162,8 +12181,10 @@ namespace DeusO.AES70.Controller {
       get {
         return _Bitstring;
       }
+      set {
+        HandleAsyncError(SetBitstring(value));
+      }
     }
-  
   
   
     public OcaBitstringActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
@@ -18393,8 +18414,68 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    private OcaGrouperGroup[] _Groups;
   
+    /// <summary>
+    /// Fetches <see cref="Groups" /> from the remote device.
+    /// </summary>
+    public async Task FetchGroups() {
+      try {
+        var tmp = await GetGroupList();
   
+        _Groups = tmp;
+        OnPropertyChanged("Groups");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// <summary>
+    /// List of groups in the grouper. Groups are added to and deleted from a
+    /// grouper by the AdGroup and DeleteGroup methods of OcaGrouper.
+    /// </summary>
+    public OcaGrouperGroup[] Groups {
+      get {
+        return _Groups;
+      }
+    }
+  
+    private OcaGrouperCitizen[] _Citizens;
+  
+    /// <summary>
+    /// Fetches <see cref="Citizens" /> from the remote device.
+    /// </summary>
+    public async Task FetchCitizens() {
+      try {
+        var tmp = await GetCitizenList();
+  
+        _Citizens = tmp;
+        OnPropertyChanged("Citizens");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// <summary>
+    /// List of citizens defined for this grouper.
+    /// </summary>
+    public OcaGrouperCitizen[] Citizens {
+      get {
+        return _Citizens;
+      }
+    }
+  
+    /// <summary>
+    /// List of grouper's enrollments, i.e. which citizen(s) belong to which
+    /// group(s).
+    /// </summary>
+    // private OcaGrouperEnrollment[] _Enrollments;
   
     private OcaGrouperMode _Mode;
   
@@ -18917,6 +18998,30 @@ namespace DeusO.AES70.Controller {
         return;
       }
   
+      if (index == 2) {
+        OcaGrouperGroup[] tmp;
+        OCP1.DecoderArray<OcaGrouperGroup>(OcaGrouperGroup.OCP1Decode)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Groups = tmp;
+          OnPropertyChanged("Groups");
+        }
+  
+        return;
+      }
+  
+      if (index == 3) {
+        OcaGrouperCitizen[] tmp;
+        OCP1.DecoderArray<OcaGrouperCitizen>(OcaGrouperCitizen.OCP1Decode)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Citizens = tmp;
+          OnPropertyChanged("Citizens");
+        }
+  
+        return;
+      }
+  
       if (index == 5) {
         OcaGrouperMode tmp;
         OCP1.DecoderEnum8<OcaGrouperMode>(data, 0, out tmp);
@@ -18932,13 +19037,15 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Fetch all properties, i.e. <see cref="ActuatorOrSensor" />, <see cref="Mode" />
+    /// Fetch all properties, i.e. <see cref="ActuatorOrSensor" />, <see cref="Groups" />, <see cref="Citizens" />, <see cref="Mode" />
     /// and those defined in the base class.
     /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
       ret.Add(FetchActuatorOrSensor());
+      ret.Add(FetchGroups());
+      ret.Add(FetchCitizens());
       ret.Add(FetchMode());
   
       return ret;
@@ -25250,7 +25357,34 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
+    private OcaNetworkControlProtocol _Protocol;
   
+    /// <summary>
+    /// Fetches <see cref="Protocol" /> from the remote device.
+    /// </summary>
+    public async Task FetchProtocol() {
+      try {
+        var tmp = await GetControlProtocol();
+  
+        _Protocol = tmp;
+        OnPropertyChanged("Protocol");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// <summary>
+    /// Type of control protocol used by the network (OCAnn). Read-only
+    /// property.
+    /// </summary>
+    public OcaNetworkControlProtocol Protocol {
+      get {
+        return _Protocol;
+      }
+    }
   
   
     public OcaControlNetwork(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
@@ -25285,14 +25419,38 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        OcaNetworkControlProtocol tmp;
+        OCP1.DecoderEnum8<OcaNetworkControlProtocol>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Protocol = tmp;
+          OnPropertyChanged("Protocol");
+        }
+  
+        return;
+      }
+  
+    }
   
     /// <summary>
-    /// Fetch all properties, i.e. 
+    /// Fetch all properties, i.e. <see cref="Protocol" />
     /// and those defined in the base class.
     /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
+      ret.Add(FetchProtocol());
   
       return ret;
     }
@@ -25311,6 +25469,33 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
+    private OcaNetworkMediaProtocol _Protocol;
+  
+    /// <summary>
+    /// Fetches <see cref="Protocol" /> from the remote device.
+    /// </summary>
+    public async Task FetchProtocol() {
+      try {
+        var tmp = await GetMediaProtocol();
+  
+        _Protocol = tmp;
+        OnPropertyChanged("Protocol");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// <summary>
+    /// Type of media transport protocol used by the network.
+    /// </summary>
+    public OcaNetworkMediaProtocol Protocol {
+      get {
+        return _Protocol;
+      }
+    }
   
     private OcaPort[] _Ports;
   
@@ -26427,6 +26612,18 @@ namespace DeusO.AES70.Controller {
   
       ushort index = ID.PropertyIndex;
   
+      if (index == 1) {
+        OcaNetworkMediaProtocol tmp;
+        OCP1.DecoderEnum8<OcaNetworkMediaProtocol>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _Protocol = tmp;
+          OnPropertyChanged("Protocol");
+        }
+  
+        return;
+      }
+  
       if (index == 2) {
         OcaPort[] tmp;
         OCP1.DecoderArray<OcaPort>(OcaPort.OCP1Decode)(data, 0, out tmp);
@@ -26538,12 +26735,13 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Fetch all properties, i.e. <see cref="Ports" />, <see cref="MaxSourceConnectors" />, <see cref="MaxSinkConnectors" />, <see cref="MaxPinsPerConnector" />, <see cref="MaxPortsPerPin" />, <see cref="AlignmentLevel" />, <see cref="AlignmentGain" />, <see cref="SinkConnectors" />, <see cref="SourceConnectors" />
+    /// Fetch all properties, i.e. <see cref="Protocol" />, <see cref="Ports" />, <see cref="MaxSourceConnectors" />, <see cref="MaxSinkConnectors" />, <see cref="MaxPinsPerConnector" />, <see cref="MaxPortsPerPin" />, <see cref="AlignmentLevel" />, <see cref="AlignmentGain" />, <see cref="SinkConnectors" />, <see cref="SourceConnectors" />
     /// and those defined in the base class.
     /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
+      ret.Add(FetchProtocol());
       ret.Add(FetchPorts());
       ret.Add(FetchMaxSourceConnectors());
       ret.Add(FetchMaxSinkConnectors());
@@ -26759,6 +26957,33 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    private System.String _DeviceRole;
+  
+    /// <summary>
+    /// Fetches <see cref="DeviceRole" /> from the remote device.
+    /// </summary>
+    public async Task FetchDeviceRole() {
+      try {
+        var tmp = await GetDeviceRole();
+  
+        _DeviceRole = tmp;
+        OnPropertyChanged("DeviceRole");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// <summary>
+    /// Role of device in application (arbitrary).
+    /// </summary>
+    public System.String DeviceRole {
+      get {
+        return _DeviceRole;
+      }
+    }
   
     private System.String _UserInventoryCode;
   
@@ -27102,7 +27327,7 @@ namespace DeusO.AES70.Controller {
     /// Gets the value of the Role property. The return value indicates
     /// whether the property was successfully retrieved.
     /// </summary>
-    public async new Task<System.String> GetRole()
+    public async Task<System.String> GetDeviceRole()
     {
       Parameters p;
       p = new Parameters();
@@ -27520,6 +27745,18 @@ namespace DeusO.AES70.Controller {
         return;
       }
   
+      if (index == 6) {
+        System.String tmp;
+        OCP1.DecodeString(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _DeviceRole = tmp;
+          OnPropertyChanged("DeviceRole");
+        }
+  
+        return;
+      }
+  
       if (index == 7) {
         System.String tmp;
         OCP1.DecodeString(data, 0, out tmp);
@@ -27607,7 +27844,7 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Fetch all properties, i.e. <see cref="ModelGUID" />, <see cref="SerialNumber" />, <see cref="ModelDescription" />, <see cref="DeviceName" />, <see cref="OcaVersion" />, <see cref="UserInventoryCode" />, <see cref="Enabled" />, <see cref="State" />, <see cref="ResetCause" />, <see cref="Message" />, <see cref="Managers" />, <see cref="DeviceRevisionID" />
+    /// Fetch all properties, i.e. <see cref="ModelGUID" />, <see cref="SerialNumber" />, <see cref="ModelDescription" />, <see cref="DeviceName" />, <see cref="OcaVersion" />, <see cref="DeviceRole" />, <see cref="UserInventoryCode" />, <see cref="Enabled" />, <see cref="State" />, <see cref="ResetCause" />, <see cref="Message" />, <see cref="Managers" />, <see cref="DeviceRevisionID" />
     /// and those defined in the base class.
     /// </summary>
     public override List<Task> FetchAllProperties() {
@@ -27618,6 +27855,7 @@ namespace DeusO.AES70.Controller {
       ret.Add(FetchModelDescription());
       ret.Add(FetchDeviceName());
       ret.Add(FetchOcaVersion());
+      ret.Add(FetchDeviceRole());
       ret.Add(FetchUserInventoryCode());
       ret.Add(FetchEnabled());
       ret.Add(FetchState());
@@ -29222,6 +29460,38 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    private OcaMediaClockType[] _ClockSourceTypesSupported;
+  
+    /// <summary>
+    /// Fetches <see cref="ClockSourceTypesSupported" /> from the remote device.
+    /// </summary>
+    public async Task FetchClockSourceTypesSupported() {
+      try {
+        var tmp = await GetMediaClockTypesSupported();
+  
+        _ClockSourceTypesSupported = tmp;
+        OnPropertyChanged("ClockSourceTypesSupported");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// <summary>
+    /// List of clock source types supported by OcaMediaClock objects in this
+    /// device. Note: In AES70-2017, this method is deprecated. It only
+    /// reflects the clock types of OcaMediaClock objects, which are now
+    /// deprecated. It does not apply to OcaMediaClock3 objects, since these
+    /// do not have type attributes. If the number of OcaMediaClock objects in
+    /// the device is zero, this property is empty.
+    /// </summary>
+    public OcaMediaClockType[] ClockSourceTypesSupported {
+      get {
+        return _ClockSourceTypesSupported;
+      }
+    }
   
     private System.UInt32[] _Clocks;
   
@@ -29372,6 +29642,18 @@ namespace DeusO.AES70.Controller {
   
       ushort index = ID.PropertyIndex;
   
+      if (index == 1) {
+        OcaMediaClockType[] tmp;
+        OCP1.DecoderArray<OcaMediaClockType>(OCP1.DecoderEnum8<OcaMediaClockType>)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _ClockSourceTypesSupported = tmp;
+          OnPropertyChanged("ClockSourceTypesSupported");
+        }
+  
+        return;
+      }
+  
       if (index == 2) {
         System.UInt32[] tmp;
         OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
@@ -29399,12 +29681,13 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Fetch all properties, i.e. <see cref="Clocks" />, <see cref="Clock3s" />
+    /// Fetch all properties, i.e. <see cref="ClockSourceTypesSupported" />, <see cref="Clocks" />, <see cref="Clock3s" />
     /// and those defined in the base class.
     /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
+      ret.Add(FetchClockSourceTypesSupported());
       ret.Add(FetchClocks());
       ret.Add(FetchClock3s());
   
@@ -30414,8 +30697,63 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
+    private Dictionary<System.UInt16, System.String> _AvailableEncodingSchemes;
   
+    /// <summary>
+    /// Fetches <see cref="AvailableEncodingSchemes" /> from the remote device.
+    /// </summary>
+    public async Task FetchAvailableEncodingSchemes() {
+      try {
+        var tmp = await GetAvailableEncodingSchemes();
   
+        _AvailableEncodingSchemes = tmp;
+        OnPropertyChanged("AvailableEncodingSchemes");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// <summary>
+    /// Map of names of media encoding schemes the device supports, indexed by
+    /// scheme ID.
+    /// </summary>
+    public Dictionary<System.UInt16, System.String> AvailableEncodingSchemes {
+      get {
+        return _AvailableEncodingSchemes;
+      }
+    }
+  
+    private Dictionary<System.UInt16, System.String> _AvailableDecodingSchemes;
+  
+    /// <summary>
+    /// Fetches <see cref="AvailableDecodingSchemes" /> from the remote device.
+    /// </summary>
+    public async Task FetchAvailableDecodingSchemes() {
+      try {
+        var tmp = await GetAvailableDecodingSchemes();
+  
+        _AvailableDecodingSchemes = tmp;
+        OnPropertyChanged("AvailableDecodingSchemes");
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+  
+    /// <summary>
+    /// Map of names of media decoding schemes the device supports, indexed by
+    /// scheme ID.
+    /// </summary>
+    public Dictionary<System.UInt16, System.String> AvailableDecodingSchemes {
+      get {
+        return _AvailableDecodingSchemes;
+      }
+    }
   
   
     public OcaCodingManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
@@ -30424,7 +30762,7 @@ namespace DeusO.AES70.Controller {
     /// Retrieves the map of available encoding schemes, indexed by scheme ID.
     /// Return value indicates success of the retrieval.
     /// </summary>
-    public async Task<Dictionary<System.UInt16, System.String>> GetAvailableEncodingSchemes ()
+    public async Task<Dictionary<System.UInt16, System.String>> GetAvailableEncodingSchemes()
     {
       Parameters p;
       p = new Parameters();
@@ -30443,7 +30781,7 @@ namespace DeusO.AES70.Controller {
     /// Retrieves the map of available decoding schemes, indexed by scheme ID.
     /// Return value indicates success of the retrieval.
     /// </summary>
-    public async Task<Dictionary<System.UInt16, System.String>> GetAvailableDecodingSchemes ()
+    public async Task<Dictionary<System.UInt16, System.String>> GetAvailableDecodingSchemes()
     {
       Parameters p;
       p = new Parameters();
@@ -30471,14 +30809,51 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+  
+      ushort index = ID.PropertyIndex;
+  
+      if (index == 1) {
+        Dictionary<System.UInt16, System.String> tmp;
+        OCP1.DecoderMap<System.UInt16, System.String>(OCP1.DecodeUInt16, OCP1.DecodeString)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _AvailableEncodingSchemes = tmp;
+          OnPropertyChanged("AvailableEncodingSchemes");
+        }
+  
+        return;
+      }
+  
+      if (index == 2) {
+        Dictionary<System.UInt16, System.String> tmp;
+        OCP1.DecoderMap<System.UInt16, System.String>(OCP1.DecodeUInt16, OCP1.DecodeString)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          _AvailableDecodingSchemes = tmp;
+          OnPropertyChanged("AvailableDecodingSchemes");
+        }
+  
+        return;
+      }
+  
+    }
   
     /// <summary>
-    /// Fetch all properties, i.e. 
+    /// Fetch all properties, i.e. <see cref="AvailableEncodingSchemes" />, <see cref="AvailableDecodingSchemes" />
     /// and those defined in the base class.
     /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
   
+      ret.Add(FetchAvailableEncodingSchemes());
+      ret.Add(FetchAvailableDecodingSchemes());
   
       return ret;
     }
