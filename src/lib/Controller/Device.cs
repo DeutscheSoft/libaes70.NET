@@ -49,18 +49,18 @@ namespace DeusO.AES70.Controller {
       factories.Remove(factory);
     }
 
-        /// <summary>
-        ///  Create a local representation of an existing remote OCA object with given object number.
-        /// </summary>
-        /// <remarks>
-        /// If no perfect match for the class id can be found by any of the registered object factories,
-        /// an instance of the best matching sub class will be returned.
-        /// By default the standard <see cref="OCC.CreateObject(ushort[], Device, uint)">OCC factory</see> is added using <see cref="AddFactory(FactoryFunc)"/>. 
-        /// </remarks>
-        /// <param name="ClassID">The class id of the object.</param>
-        /// <param name="ObjectNumber">The object number.</param>
-        /// <returns></returns>
-        public ObjectBase CreateObject(ushort[] ClassID, uint ObjectNumber) {
+    /// <summary>
+    ///  Create a local representation of an existing remote OCA object with given object number.
+    /// </summary>
+    /// <remarks>
+    /// If no perfect match for the class id can be found by any of the registered object factories,
+    /// an instance of the best matching sub class will be returned.
+    /// By default the standard <see cref="OCC.CreateObject(ushort[], Device, uint)">OCC factory</see> is added using <see cref="AddFactory(FactoryFunc)"/>. 
+    /// </remarks>
+    /// <param name="ClassID">The class id of the object.</param>
+    /// <param name="ObjectNumber">The object number.</param>
+    /// <returns></returns>
+    public ObjectBase CreateObject(ushort[] ClassID, uint ObjectNumber) {
 
       if (ClassID != null)
         while (ClassID.Length > 0) {
