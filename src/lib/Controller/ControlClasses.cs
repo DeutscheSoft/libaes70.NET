@@ -40,15 +40,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Boolean? _Lockable;
   
+    private event EventHandler<System.Boolean> _LockableChanged;
+    private void OnLockableChanged(System.Boolean v) {
+      _Lockable = v;
+      OnPropertyChanged("Lockable");
+      var handler = _LockableChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Lockable changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchLockable" /> to update
+    /// the value of Lockable once.
+    /// </remarks>
+    public event EventHandler<System.Boolean> LockableChanged
+    {
+      add {
+        lock (EventLock) {
+          _LockableChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _LockableChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Lockable" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnLockableChanged" />.
+    /// </remarks>
     public async Task FetchLockable() {
       try {
         var tmp = await GetLockable();
   
-        _Lockable = tmp;
-        OnPropertyChanged("Lockable");
+        OnLockableChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -70,15 +106,51 @@ namespace DeusO.AES70.Controller {
   
     private System.String _Role;
   
+    private event EventHandler<System.String> _RoleChanged;
+    private void OnRoleChanged(System.String v) {
+      _Role = v;
+      OnPropertyChanged("Role");
+      var handler = _RoleChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Role changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchRole" /> to update
+    /// the value of Role once.
+    /// </remarks>
+    public event EventHandler<System.String> RoleChanged
+    {
+      add {
+        lock (EventLock) {
+          _RoleChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _RoleChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Role" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnRoleChanged" />.
+    /// </remarks>
     public async Task FetchRole() {
       try {
         var tmp = await GetRole();
   
-        _Role = tmp;
-        OnPropertyChanged("Role");
+        OnRoleChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -218,7 +290,6 @@ namespace DeusO.AES70.Controller {
     }
     
   
-    private readonly object OcaPropertyChangedLock = new object();
     private event EventHandler<Tuple<OcaPropertyID, System.Byte[], OcaPropertyChangeType>> _OcaPropertyChanged;
     
     private void _OcaPropertyChangedHandler(object sender, Parameters p) {
@@ -249,7 +320,7 @@ namespace DeusO.AES70.Controller {
     public event EventHandler<Tuple<OcaPropertyID, System.Byte[], OcaPropertyChangeType>> OcaPropertyChanged
     {
       add {
-        lock (OcaPropertyChangedLock) {
+        lock (EventLock) {
           if (_OcaPropertyChanged == null) {
             // subscribe
             HandleAsyncError(
@@ -259,7 +330,7 @@ namespace DeusO.AES70.Controller {
         }
       }
       remove {
-        lock (OcaPropertyChangedLock) {
+        lock (EventLock) {
           _OcaPropertyChanged -= value;
           if (_OcaPropertyChanged == null) {
             HandleAsyncError(
@@ -302,8 +373,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeBoolean(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Lockable = tmp;
-          OnPropertyChanged("Lockable");
+          OnLockableChanged(tmp);
         }
   
         return;
@@ -314,8 +384,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeString(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Role = tmp;
-          OnPropertyChanged("Role");
+          OnRoleChanged(tmp);
         }
   
         return;
@@ -361,15 +430,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Boolean? _Enabled;
   
+    private event EventHandler<System.Boolean> _EnabledChanged;
+    private void OnEnabledChanged(System.Boolean v) {
+      _Enabled = v;
+      OnPropertyChanged("Enabled");
+      var handler = _EnabledChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Enabled changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchEnabled" /> to update
+    /// the value of Enabled once.
+    /// </remarks>
+    public event EventHandler<System.Boolean> EnabledChanged
+    {
+      add {
+        lock (EventLock) {
+          _EnabledChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _EnabledChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Enabled" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnEnabledChanged" />.
+    /// </remarks>
     public async Task FetchEnabled() {
       try {
         var tmp = await GetEnabled();
   
-        _Enabled = tmp;
-        OnPropertyChanged("Enabled");
+        OnEnabledChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -398,15 +503,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaPort[] _Ports;
   
+    private event EventHandler<OcaPort[]> _PortsChanged;
+    private void OnPortsChanged(OcaPort[] v) {
+      _Ports = v;
+      OnPropertyChanged("Ports");
+      var handler = _PortsChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Ports changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchPorts" /> to update
+    /// the value of Ports once.
+    /// </remarks>
+    public event EventHandler<OcaPort[]> PortsChanged
+    {
+      add {
+        lock (EventLock) {
+          _PortsChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _PortsChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Ports" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnPortsChanged" />.
+    /// </remarks>
     public async Task FetchPorts() {
       try {
         var tmp = await GetPorts();
   
-        _Ports = tmp;
-        OnPropertyChanged("Ports");
+        OnPortsChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -428,15 +569,51 @@ namespace DeusO.AES70.Controller {
   
     private System.String _Label;
   
+    private event EventHandler<System.String> _LabelChanged;
+    private void OnLabelChanged(System.String v) {
+      _Label = v;
+      OnPropertyChanged("Label");
+      var handler = _LabelChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Label changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchLabel" /> to update
+    /// the value of Label once.
+    /// </remarks>
+    public event EventHandler<System.String> LabelChanged
+    {
+      add {
+        lock (EventLock) {
+          _LabelChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _LabelChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Label" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnLabelChanged" />.
+    /// </remarks>
     public async Task FetchLabel() {
       try {
         var tmp = await GetLabel();
   
-        _Label = tmp;
-        OnPropertyChanged("Label");
+        OnLabelChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -461,15 +638,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32? _Owner;
   
+    private event EventHandler<System.UInt32> _OwnerChanged;
+    private void OnOwnerChanged(System.UInt32 v) {
+      _Owner = v;
+      OnPropertyChanged("Owner");
+      var handler = _OwnerChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Owner changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchOwner" /> to update
+    /// the value of Owner once.
+    /// </remarks>
+    public event EventHandler<System.UInt32> OwnerChanged
+    {
+      add {
+        lock (EventLock) {
+          _OwnerChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _OwnerChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Owner" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnOwnerChanged" />.
+    /// </remarks>
     public async Task FetchOwner() {
       try {
         var tmp = await GetOwner();
   
-        _Owner = tmp;
-        OnPropertyChanged("Owner");
+        OnOwnerChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -489,15 +702,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Single? _Latency;
   
+    private event EventHandler<System.Single> _LatencyChanged;
+    private void OnLatencyChanged(System.Single v) {
+      _Latency = v;
+      OnPropertyChanged("Latency");
+      var handler = _LatencyChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Latency changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchLatency" /> to update
+    /// the value of Latency once.
+    /// </remarks>
+    public event EventHandler<System.Single> LatencyChanged
+    {
+      add {
+        lock (EventLock) {
+          _LatencyChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _LatencyChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Latency" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnLatencyChanged" />.
+    /// </remarks>
     public async Task FetchLatency() {
       try {
         var tmp = await GetLatency();
   
-        _Latency = tmp;
-        OnPropertyChanged("Latency");
+        OnLatencyChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -888,8 +1137,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeBoolean(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Enabled = tmp;
-          OnPropertyChanged("Enabled");
+          OnEnabledChanged(tmp);
         }
   
         return;
@@ -900,8 +1148,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<OcaPort>(OcaPort.OCP1Decode)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Ports = tmp;
-          OnPropertyChanged("Ports");
+          OnPortsChanged(tmp);
         }
   
         return;
@@ -912,8 +1159,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeString(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Label = tmp;
-          OnPropertyChanged("Label");
+          OnLabelChanged(tmp);
         }
   
         return;
@@ -924,8 +1170,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt32(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Owner = tmp;
-          OnPropertyChanged("Owner");
+          OnOwnerChanged(tmp);
         }
   
         return;
@@ -936,8 +1181,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Latency = tmp;
-          OnPropertyChanged("Latency");
+          OnLatencyChanged(tmp);
         }
   
         return;
@@ -1008,15 +1252,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaMuteState _State;
   
+    private event EventHandler<OcaMuteState> _StateChanged;
+    private void OnStateChanged(OcaMuteState v) {
+      _State = v;
+      OnPropertyChanged("State");
+      var handler = _StateChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when State changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchState" /> to update
+    /// the value of State once.
+    /// </remarks>
+    public event EventHandler<OcaMuteState> StateChanged
+    {
+      add {
+        lock (EventLock) {
+          _StateChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StateChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="State" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStateChanged" />.
+    /// </remarks>
     public async Task FetchState() {
       try {
         var tmp = await GetState();
   
-        _State = tmp;
-        OnPropertyChanged("State");
+        OnStateChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -1113,8 +1393,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaMuteState>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _State = tmp;
-          OnPropertyChanged("State");
+          OnStateChanged(tmp);
         }
   
         return;
@@ -1157,15 +1436,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaPolarityState _State;
   
+    private event EventHandler<OcaPolarityState> _StateChanged;
+    private void OnStateChanged(OcaPolarityState v) {
+      _State = v;
+      OnPropertyChanged("State");
+      var handler = _StateChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when State changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchState" /> to update
+    /// the value of State once.
+    /// </remarks>
+    public event EventHandler<OcaPolarityState> StateChanged
+    {
+      add {
+        lock (EventLock) {
+          _StateChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StateChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="State" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStateChanged" />.
+    /// </remarks>
     public async Task FetchState() {
       try {
         var tmp = await GetState();
   
-        _State = tmp;
-        OnPropertyChanged("State");
+        OnStateChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -1262,8 +1577,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaPolarityState>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _State = tmp;
-          OnPropertyChanged("State");
+          OnStateChanged(tmp);
         }
   
         return;
@@ -1312,19 +1626,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Position" /></summary>
     public System.UInt16? MaxPosition;
   
+    private event EventHandler<System.UInt16> _PositionChanged;
+    private void OnPositionChanged(System.UInt16 v) {
+      _Position = v;
+      OnPropertyChanged("Position");
+      var handler = _PositionChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Position changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchPosition" /> to update
+    /// the value of Position once.
+    /// </remarks>
+    public event EventHandler<System.UInt16> PositionChanged
+    {
+      add {
+        lock (EventLock) {
+          _PositionChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _PositionChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Position" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnPositionChanged" />.
+    /// </remarks>
     public async Task FetchPosition() {
       try {
         var tmp = await GetPosition();
   
-        _Position = tmp.Item1;
+        OnPositionChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinPosition = tmp.Item2;
         if (tmp.Count > 2)
           MaxPosition = tmp.Item3;
-        OnPropertyChanged("Position");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -1350,15 +1700,51 @@ namespace DeusO.AES70.Controller {
   
     private System.String[] _PositionNames;
   
+    private event EventHandler<System.String[]> _PositionNamesChanged;
+    private void OnPositionNamesChanged(System.String[] v) {
+      _PositionNames = v;
+      OnPropertyChanged("PositionNames");
+      var handler = _PositionNamesChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when PositionNames changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchPositionNames" /> to update
+    /// the value of PositionNames once.
+    /// </remarks>
+    public event EventHandler<System.String[]> PositionNamesChanged
+    {
+      add {
+        lock (EventLock) {
+          _PositionNamesChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _PositionNamesChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="PositionNames" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnPositionNamesChanged" />.
+    /// </remarks>
     public async Task FetchPositionNames() {
       try {
         var tmp = await GetPositionNames();
   
-        _PositionNames = tmp;
-        OnPropertyChanged("PositionNames");
+        OnPositionNamesChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -1378,14 +1764,13 @@ namespace DeusO.AES70.Controller {
         HandleAsyncError(SetPositionNames(value));
       }
     }
-    
+  
     /// <summary>
     /// Vector of booleans which enable or disable corresponding switch
     /// positions. Default values are a construction parameter. The usual
     /// default value is True.
     /// </summary>
     // private System.Boolean[] _PositionEnable;
-  
   
   
   
@@ -1697,21 +2082,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt16(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Position = tmp;
-          OnPropertyChanged("Position");
+          OnPositionChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinPosition = tmp;
-          OnPropertyChanged("MinPosition");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxPosition = tmp;
-          OnPropertyChanged("MaxPosition");
-        }
-        */
   
         return;
       }
@@ -1721,8 +2093,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<System.String>(OCP1.DecodeString)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _PositionNames = tmp;
-          OnPropertyChanged("PositionNames");
+          OnPositionNamesChanged(tmp);
         }
   
         return;
@@ -1772,19 +2143,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Gain" /></summary>
     public System.Single? MaxGain;
   
+    private event EventHandler<System.Single> _GainChanged;
+    private void OnGainChanged(System.Single v) {
+      _Gain = v;
+      OnPropertyChanged("Gain");
+      var handler = _GainChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Gain changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchGain" /> to update
+    /// the value of Gain once.
+    /// </remarks>
+    public event EventHandler<System.Single> GainChanged
+    {
+      add {
+        lock (EventLock) {
+          _GainChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _GainChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Gain" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnGainChanged" />.
+    /// </remarks>
     public async Task FetchGain() {
       try {
         var tmp = await GetGain();
   
-        _Gain = tmp.Item1;
+        OnGainChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinGain = tmp.Item2;
         if (tmp.Count > 2)
           MaxGain = tmp.Item3;
-        OnPropertyChanged("Gain");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -1902,21 +2309,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Gain = tmp;
-          OnPropertyChanged("Gain");
+          OnGainChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinGain = tmp;
-          OnPropertyChanged("MinGain");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxGain = tmp;
-          OnPropertyChanged("MaxGain");
-        }
-        */
   
         return;
       }
@@ -1964,19 +2358,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Position" /></summary>
     public System.Single? MaxPosition;
   
+    private event EventHandler<System.Single> _PositionChanged;
+    private void OnPositionChanged(System.Single v) {
+      _Position = v;
+      OnPropertyChanged("Position");
+      var handler = _PositionChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Position changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchPosition" /> to update
+    /// the value of Position once.
+    /// </remarks>
+    public event EventHandler<System.Single> PositionChanged
+    {
+      add {
+        lock (EventLock) {
+          _PositionChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _PositionChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Position" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnPositionChanged" />.
+    /// </remarks>
     public async Task FetchPosition() {
       try {
         var tmp = await GetPosition();
   
-        _Position = tmp.Item1;
+        OnPositionChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinPosition = tmp.Item2;
         if (tmp.Count > 2)
           MaxPosition = tmp.Item3;
-        OnPropertyChanged("Position");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -2008,19 +2438,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="MidpointGain" /></summary>
     public System.Single? MaxMidpointGain;
   
+    private event EventHandler<System.Single> _MidpointGainChanged;
+    private void OnMidpointGainChanged(System.Single v) {
+      _MidpointGain = v;
+      OnPropertyChanged("MidpointGain");
+      var handler = _MidpointGainChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when MidpointGain changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchMidpointGain" /> to update
+    /// the value of MidpointGain once.
+    /// </remarks>
+    public event EventHandler<System.Single> MidpointGainChanged
+    {
+      add {
+        lock (EventLock) {
+          _MidpointGainChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _MidpointGainChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="MidpointGain" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnMidpointGainChanged" />.
+    /// </remarks>
     public async Task FetchMidpointGain() {
       try {
         var tmp = await GetMidpointGain();
   
-        _MidpointGain = tmp.Item1;
+        OnMidpointGainChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinMidpointGain = tmp.Item2;
         if (tmp.Count > 2)
           MaxMidpointGain = tmp.Item3;
-        OnPropertyChanged("MidpointGain");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -2206,21 +2672,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Position = tmp;
-          OnPropertyChanged("Position");
+          OnPositionChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinPosition = tmp;
-          OnPropertyChanged("MinPosition");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxPosition = tmp;
-          OnPropertyChanged("MaxPosition");
-        }
-        */
   
         return;
       }
@@ -2230,21 +2683,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _MidpointGain = tmp;
-          OnPropertyChanged("MidpointGain");
+          OnMidpointGainChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinMidpointGain = tmp;
-          OnPropertyChanged("MinMidpointGain");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxMidpointGain = tmp;
-          OnPropertyChanged("MaxMidpointGain");
-        }
-        */
   
         return;
       }
@@ -2293,19 +2733,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="DelayTime" /></summary>
     public System.Single? MaxDelayTime;
   
+    private event EventHandler<System.Single> _DelayTimeChanged;
+    private void OnDelayTimeChanged(System.Single v) {
+      _DelayTime = v;
+      OnPropertyChanged("DelayTime");
+      var handler = _DelayTimeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when DelayTime changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchDelayTime" /> to update
+    /// the value of DelayTime once.
+    /// </remarks>
+    public event EventHandler<System.Single> DelayTimeChanged
+    {
+      add {
+        lock (EventLock) {
+          _DelayTimeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _DelayTimeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="DelayTime" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnDelayTimeChanged" />.
+    /// </remarks>
     public async Task FetchDelayTime() {
       try {
         var tmp = await GetDelayTime();
   
-        _DelayTime = tmp.Item1;
+        OnDelayTimeChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinDelayTime = tmp.Item2;
         if (tmp.Count > 2)
           MaxDelayTime = tmp.Item3;
-        OnPropertyChanged("DelayTime");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -2423,21 +2899,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _DelayTime = tmp;
-          OnPropertyChanged("DelayTime");
+          OnDelayTimeChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinDelayTime = tmp;
-          OnPropertyChanged("MinDelayTime");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxDelayTime = tmp;
-          OnPropertyChanged("MaxDelayTime");
-        }
-        */
   
         return;
       }
@@ -2487,19 +2950,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="DelayValue" /></summary>
     public OcaDelayValue MaxDelayValue;
   
+    private event EventHandler<OcaDelayValue> _DelayValueChanged;
+    private void OnDelayValueChanged(OcaDelayValue v) {
+      _DelayValue = v;
+      OnPropertyChanged("DelayValue");
+      var handler = _DelayValueChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when DelayValue changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchDelayValue" /> to update
+    /// the value of DelayValue once.
+    /// </remarks>
+    public event EventHandler<OcaDelayValue> DelayValueChanged
+    {
+      add {
+        lock (EventLock) {
+          _DelayValueChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _DelayValueChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="DelayValue" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnDelayValueChanged" />.
+    /// </remarks>
     public async Task FetchDelayValue() {
       try {
         var tmp = await GetDelayValue();
   
-        _DelayValue = tmp.Item1;
+        OnDelayValueChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinDelayValue = tmp.Item2;
         if (tmp.Count > 2)
           MaxDelayValue = tmp.Item3;
-        OnPropertyChanged("DelayValue");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -2645,21 +3144,8 @@ namespace DeusO.AES70.Controller {
         OcaDelayValue.OCP1Decode(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _DelayValue = tmp;
-          OnPropertyChanged("DelayValue");
+          OnDelayValueChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinDelayValue = tmp;
-          OnPropertyChanged("MinDelayValue");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxDelayValue = tmp;
-          OnPropertyChanged("MaxDelayValue");
-        }
-        */
   
         return;
       }
@@ -2707,19 +3193,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Frequency" /></summary>
     public System.Single? MaxFrequency;
   
+    private event EventHandler<System.Single> _FrequencyChanged;
+    private void OnFrequencyChanged(System.Single v) {
+      _Frequency = v;
+      OnPropertyChanged("Frequency");
+      var handler = _FrequencyChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Frequency changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchFrequency" /> to update
+    /// the value of Frequency once.
+    /// </remarks>
+    public event EventHandler<System.Single> FrequencyChanged
+    {
+      add {
+        lock (EventLock) {
+          _FrequencyChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _FrequencyChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Frequency" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnFrequencyChanged" />.
+    /// </remarks>
     public async Task FetchFrequency() {
       try {
         var tmp = await GetFrequency();
   
-        _Frequency = tmp.Item1;
+        OnFrequencyChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinFrequency = tmp.Item2;
         if (tmp.Count > 2)
           MaxFrequency = tmp.Item3;
-        OnPropertyChanged("Frequency");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -2837,21 +3359,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Frequency = tmp;
-          OnPropertyChanged("Frequency");
+          OnFrequencyChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinFrequency = tmp;
-          OnPropertyChanged("MinFrequency");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxFrequency = tmp;
-          OnPropertyChanged("MaxFrequency");
-        }
-        */
   
         return;
       }
@@ -2901,19 +3410,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Frequency" /></summary>
     public System.Single? MaxFrequency;
   
+    private event EventHandler<System.Single> _FrequencyChanged;
+    private void OnFrequencyChanged(System.Single v) {
+      _Frequency = v;
+      OnPropertyChanged("Frequency");
+      var handler = _FrequencyChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Frequency changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchFrequency" /> to update
+    /// the value of Frequency once.
+    /// </remarks>
+    public event EventHandler<System.Single> FrequencyChanged
+    {
+      add {
+        lock (EventLock) {
+          _FrequencyChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _FrequencyChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Frequency" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnFrequencyChanged" />.
+    /// </remarks>
     public async Task FetchFrequency() {
       try {
         var tmp = await GetFrequency();
   
-        _Frequency = tmp.Item1;
+        OnFrequencyChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinFrequency = tmp.Item2;
         if (tmp.Count > 2)
           MaxFrequency = tmp.Item3;
-        OnPropertyChanged("Frequency");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -2938,15 +3483,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaFilterPassband _Passband;
   
+    private event EventHandler<OcaFilterPassband> _PassbandChanged;
+    private void OnPassbandChanged(OcaFilterPassband v) {
+      _Passband = v;
+      OnPropertyChanged("Passband");
+      var handler = _PassbandChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Passband changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchPassband" /> to update
+    /// the value of Passband once.
+    /// </remarks>
+    public event EventHandler<OcaFilterPassband> PassbandChanged
+    {
+      add {
+        lock (EventLock) {
+          _PassbandChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _PassbandChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Passband" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnPassbandChanged" />.
+    /// </remarks>
     public async Task FetchPassband() {
       try {
         var tmp = await GetPassband();
   
-        _Passband = tmp;
-        OnPropertyChanged("Passband");
+        OnPassbandChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -2969,15 +3550,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaClassicalFilterShape _Shape;
   
+    private event EventHandler<OcaClassicalFilterShape> _ShapeChanged;
+    private void OnShapeChanged(OcaClassicalFilterShape v) {
+      _Shape = v;
+      OnPropertyChanged("Shape");
+      var handler = _ShapeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Shape changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchShape" /> to update
+    /// the value of Shape once.
+    /// </remarks>
+    public event EventHandler<OcaClassicalFilterShape> ShapeChanged
+    {
+      add {
+        lock (EventLock) {
+          _ShapeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ShapeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Shape" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnShapeChanged" />.
+    /// </remarks>
     public async Task FetchShape() {
       try {
         var tmp = await GetShape();
   
-        _Shape = tmp;
-        OnPropertyChanged("Shape");
+        OnShapeChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -3006,19 +3623,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Order" /></summary>
     public System.UInt16? MaxOrder;
   
+    private event EventHandler<System.UInt16> _OrderChanged;
+    private void OnOrderChanged(System.UInt16 v) {
+      _Order = v;
+      OnPropertyChanged("Order");
+      var handler = _OrderChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Order changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchOrder" /> to update
+    /// the value of Order once.
+    /// </remarks>
+    public event EventHandler<System.UInt16> OrderChanged
+    {
+      add {
+        lock (EventLock) {
+          _OrderChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _OrderChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Order" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnOrderChanged" />.
+    /// </remarks>
     public async Task FetchOrder() {
       try {
         var tmp = await GetOrder();
   
-        _Order = tmp.Item1;
+        OnOrderChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinOrder = tmp.Item2;
         if (tmp.Count > 2)
           MaxOrder = tmp.Item3;
-        OnPropertyChanged("Order");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -3049,19 +3702,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Parameter" /></summary>
     public System.Single? MaxParameter;
   
+    private event EventHandler<System.Single> _ParameterChanged;
+    private void OnParameterChanged(System.Single v) {
+      _Parameter = v;
+      OnPropertyChanged("Parameter");
+      var handler = _ParameterChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Parameter changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchParameter" /> to update
+    /// the value of Parameter once.
+    /// </remarks>
+    public event EventHandler<System.Single> ParameterChanged
+    {
+      add {
+        lock (EventLock) {
+          _ParameterChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ParameterChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Parameter" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnParameterChanged" />.
+    /// </remarks>
     public async Task FetchParameter() {
       try {
         var tmp = await GetParameter();
   
-        _Parameter = tmp.Item1;
+        OnParameterChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinParameter = tmp.Item2;
         if (tmp.Count > 2)
           MaxParameter = tmp.Item3;
-        OnPropertyChanged("Parameter");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -3410,21 +4099,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Frequency = tmp;
-          OnPropertyChanged("Frequency");
+          OnFrequencyChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinFrequency = tmp;
-          OnPropertyChanged("MinFrequency");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxFrequency = tmp;
-          OnPropertyChanged("MaxFrequency");
-        }
-        */
   
         return;
       }
@@ -3434,8 +4110,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaFilterPassband>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Passband = tmp;
-          OnPropertyChanged("Passband");
+          OnPassbandChanged(tmp);
         }
   
         return;
@@ -3446,8 +4121,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaClassicalFilterShape>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Shape = tmp;
-          OnPropertyChanged("Shape");
+          OnShapeChanged(tmp);
         }
   
         return;
@@ -3458,21 +4132,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt16(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Order = tmp;
-          OnPropertyChanged("Order");
+          OnOrderChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinOrder = tmp;
-          OnPropertyChanged("MinOrder");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxOrder = tmp;
-          OnPropertyChanged("MaxOrder");
-        }
-        */
   
         return;
       }
@@ -3482,21 +4143,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Parameter = tmp;
-          OnPropertyChanged("Parameter");
+          OnParameterChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinParameter = tmp;
-          OnPropertyChanged("MinParameter");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxParameter = tmp;
-          OnPropertyChanged("MaxParameter");
-        }
-        */
   
         return;
       }
@@ -3548,19 +4196,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Frequency" /></summary>
     public System.Single? MaxFrequency;
   
+    private event EventHandler<System.Single> _FrequencyChanged;
+    private void OnFrequencyChanged(System.Single v) {
+      _Frequency = v;
+      OnPropertyChanged("Frequency");
+      var handler = _FrequencyChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Frequency changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchFrequency" /> to update
+    /// the value of Frequency once.
+    /// </remarks>
+    public event EventHandler<System.Single> FrequencyChanged
+    {
+      add {
+        lock (EventLock) {
+          _FrequencyChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _FrequencyChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Frequency" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnFrequencyChanged" />.
+    /// </remarks>
     public async Task FetchFrequency() {
       try {
         var tmp = await GetFrequency();
   
-        _Frequency = tmp.Item1;
+        OnFrequencyChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinFrequency = tmp.Item2;
         if (tmp.Count > 2)
           MaxFrequency = tmp.Item3;
-        OnPropertyChanged("Frequency");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -3585,15 +4269,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaParametricEQShape _Shape;
   
+    private event EventHandler<OcaParametricEQShape> _ShapeChanged;
+    private void OnShapeChanged(OcaParametricEQShape v) {
+      _Shape = v;
+      OnPropertyChanged("Shape");
+      var handler = _ShapeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Shape changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchShape" /> to update
+    /// the value of Shape once.
+    /// </remarks>
+    public event EventHandler<OcaParametricEQShape> ShapeChanged
+    {
+      add {
+        lock (EventLock) {
+          _ShapeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ShapeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Shape" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnShapeChanged" />.
+    /// </remarks>
     public async Task FetchShape() {
       try {
         var tmp = await GetShape();
   
-        _Shape = tmp;
-        OnPropertyChanged("Shape");
+        OnShapeChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -3622,19 +4342,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="WidthParameter" /></summary>
     public System.Single? MaxWidthParameter;
   
+    private event EventHandler<System.Single> _WidthParameterChanged;
+    private void OnWidthParameterChanged(System.Single v) {
+      _WidthParameter = v;
+      OnPropertyChanged("WidthParameter");
+      var handler = _WidthParameterChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when WidthParameter changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchWidthParameter" /> to update
+    /// the value of WidthParameter once.
+    /// </remarks>
+    public event EventHandler<System.Single> WidthParameterChanged
+    {
+      add {
+        lock (EventLock) {
+          _WidthParameterChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _WidthParameterChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="WidthParameter" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnWidthParameterChanged" />.
+    /// </remarks>
     public async Task FetchWidthParameter() {
       try {
         var tmp = await GetWidthParameter();
   
-        _WidthParameter = tmp.Item1;
+        OnWidthParameterChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinWidthParameter = tmp.Item2;
         if (tmp.Count > 2)
           MaxWidthParameter = tmp.Item3;
-        OnPropertyChanged("WidthParameter");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -3666,19 +4422,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="InBandGain" /></summary>
     public System.Single? MaxInBandGain;
   
+    private event EventHandler<System.Single> _InBandGainChanged;
+    private void OnInBandGainChanged(System.Single v) {
+      _InBandGain = v;
+      OnPropertyChanged("InBandGain");
+      var handler = _InBandGainChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when InBandGain changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchInBandGain" /> to update
+    /// the value of InBandGain once.
+    /// </remarks>
+    public event EventHandler<System.Single> InBandGainChanged
+    {
+      add {
+        lock (EventLock) {
+          _InBandGainChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _InBandGainChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="InBandGain" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnInBandGainChanged" />.
+    /// </remarks>
     public async Task FetchInBandGain() {
       try {
         var tmp = await GetInbandGain();
   
-        _InBandGain = tmp.Item1;
+        OnInBandGainChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinInBandGain = tmp.Item2;
         if (tmp.Count > 2)
           MaxInBandGain = tmp.Item3;
-        OnPropertyChanged("InBandGain");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -3709,19 +4501,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="ShapeParameter" /></summary>
     public System.Single? MaxShapeParameter;
   
+    private event EventHandler<System.Single> _ShapeParameterChanged;
+    private void OnShapeParameterChanged(System.Single v) {
+      _ShapeParameter = v;
+      OnPropertyChanged("ShapeParameter");
+      var handler = _ShapeParameterChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ShapeParameter changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchShapeParameter" /> to update
+    /// the value of ShapeParameter once.
+    /// </remarks>
+    public event EventHandler<System.Single> ShapeParameterChanged
+    {
+      add {
+        lock (EventLock) {
+          _ShapeParameterChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ShapeParameterChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ShapeParameter" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnShapeParameterChanged" />.
+    /// </remarks>
     public async Task FetchShapeParameter() {
       try {
         var tmp = await GetShapeParameter();
   
-        _ShapeParameter = tmp.Item1;
+        OnShapeParameterChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinShapeParameter = tmp.Item2;
         if (tmp.Count > 2)
           MaxShapeParameter = tmp.Item3;
-        OnPropertyChanged("ShapeParameter");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -4090,21 +4918,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Frequency = tmp;
-          OnPropertyChanged("Frequency");
+          OnFrequencyChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinFrequency = tmp;
-          OnPropertyChanged("MinFrequency");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxFrequency = tmp;
-          OnPropertyChanged("MaxFrequency");
-        }
-        */
   
         return;
       }
@@ -4114,8 +4929,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaParametricEQShape>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Shape = tmp;
-          OnPropertyChanged("Shape");
+          OnShapeChanged(tmp);
         }
   
         return;
@@ -4126,21 +4940,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _WidthParameter = tmp;
-          OnPropertyChanged("WidthParameter");
+          OnWidthParameterChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinWidthParameter = tmp;
-          OnPropertyChanged("MinWidthParameter");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxWidthParameter = tmp;
-          OnPropertyChanged("MaxWidthParameter");
-        }
-        */
   
         return;
       }
@@ -4150,21 +4951,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _InBandGain = tmp;
-          OnPropertyChanged("InBandGain");
+          OnInBandGainChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinInBandGain = tmp;
-          OnPropertyChanged("MinInBandGain");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxInBandGain = tmp;
-          OnPropertyChanged("MaxInBandGain");
-        }
-        */
   
         return;
       }
@@ -4174,21 +4962,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ShapeParameter = tmp;
-          OnPropertyChanged("ShapeParameter");
+          OnShapeParameterChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinShapeParameter = tmp;
-          OnPropertyChanged("MinShapeParameter");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxShapeParameter = tmp;
-          OnPropertyChanged("MaxShapeParameter");
-        }
-        */
   
         return;
       }
@@ -4233,7 +5008,15 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Numerator - "A"
+    /// </summary>
+    // private System.Single[] _A;
   
+    /// <summary>
+    /// Denominator - "B"
+    /// </summary>
+    // private System.Single[] _B;
   
     private System.Single? _SampleRate;
   
@@ -4243,19 +5026,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="SampleRate" /></summary>
     public System.Single? MaxSampleRate;
   
+    private event EventHandler<System.Single> _SampleRateChanged;
+    private void OnSampleRateChanged(System.Single v) {
+      _SampleRate = v;
+      OnPropertyChanged("SampleRate");
+      var handler = _SampleRateChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when SampleRate changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSampleRate" /> to update
+    /// the value of SampleRate once.
+    /// </remarks>
+    public event EventHandler<System.Single> SampleRateChanged
+    {
+      add {
+        lock (EventLock) {
+          _SampleRateChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SampleRateChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="SampleRate" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSampleRateChanged" />.
+    /// </remarks>
     public async Task FetchSampleRate() {
       try {
         var tmp = await GetSampleRate();
   
-        _SampleRate = tmp.Item1;
+        OnSampleRateChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinSampleRate = tmp.Item2;
         if (tmp.Count > 2)
           MaxSampleRate = tmp.Item3;
-        OnPropertyChanged("SampleRate");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -4281,15 +5100,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Byte? _MaxOrder;
   
+    private event EventHandler<System.Byte> _MaxOrderChanged;
+    private void OnMaxOrderChanged(System.Byte v) {
+      _MaxOrder = v;
+      OnPropertyChanged("MaxOrder");
+      var handler = _MaxOrderChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when MaxOrder changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchMaxOrder" /> to update
+    /// the value of MaxOrder once.
+    /// </remarks>
+    public event EventHandler<System.Byte> MaxOrderChanged
+    {
+      add {
+        lock (EventLock) {
+          _MaxOrderChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _MaxOrderChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="MaxOrder" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnMaxOrderChanged" />.
+    /// </remarks>
     public async Task FetchMaxOrder() {
       try {
         var tmp = await GetMaxOrder();
   
-        _MaxOrder = tmp;
-        OnPropertyChanged("MaxOrder");
+        OnMaxOrderChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -4488,21 +5343,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _SampleRate = tmp;
-          OnPropertyChanged("SampleRate");
+          OnSampleRateChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinSampleRate = tmp;
-          OnPropertyChanged("MinSampleRate");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxSampleRate = tmp;
-          OnPropertyChanged("MaxSampleRate");
-        }
-        */
   
         return;
       }
@@ -4512,8 +5354,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt8(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _MaxOrder = tmp;
-          OnPropertyChanged("MaxOrder");
+          OnMaxOrderChanged(tmp);
         }
   
         return;
@@ -4563,19 +5404,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Length" /></summary>
     public System.UInt32? MaxLength;
   
+    private event EventHandler<System.UInt32> _LengthChanged;
+    private void OnLengthChanged(System.UInt32 v) {
+      _Length = v;
+      OnPropertyChanged("Length");
+      var handler = _LengthChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Length changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchLength" /> to update
+    /// the value of Length once.
+    /// </remarks>
+    public event EventHandler<System.UInt32> LengthChanged
+    {
+      add {
+        lock (EventLock) {
+          _LengthChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _LengthChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Length" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnLengthChanged" />.
+    /// </remarks>
     public async Task FetchLength() {
       try {
         var tmp = await GetLength();
   
-        _Length = tmp.Item1;
+        OnLengthChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinLength = tmp.Item2;
         if (tmp.Count > 2)
           MaxLength = tmp.Item3;
-        OnPropertyChanged("Length");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -4596,15 +5473,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Single[] _Coefficients;
   
+    private event EventHandler<System.Single[]> _CoefficientsChanged;
+    private void OnCoefficientsChanged(System.Single[] v) {
+      _Coefficients = v;
+      OnPropertyChanged("Coefficients");
+      var handler = _CoefficientsChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Coefficients changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchCoefficients" /> to update
+    /// the value of Coefficients once.
+    /// </remarks>
+    public event EventHandler<System.Single[]> CoefficientsChanged
+    {
+      add {
+        lock (EventLock) {
+          _CoefficientsChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _CoefficientsChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Coefficients" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnCoefficientsChanged" />.
+    /// </remarks>
     public async Task FetchCoefficients() {
       try {
         var tmp = await GetCoefficients();
   
-        _Coefficients = tmp;
-        OnPropertyChanged("Coefficients");
+        OnCoefficientsChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -4634,19 +5547,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="SampleRate" /></summary>
     public System.Single? MaxSampleRate;
   
+    private event EventHandler<System.Single> _SampleRateChanged;
+    private void OnSampleRateChanged(System.Single v) {
+      _SampleRate = v;
+      OnPropertyChanged("SampleRate");
+      var handler = _SampleRateChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when SampleRate changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSampleRate" /> to update
+    /// the value of SampleRate once.
+    /// </remarks>
+    public event EventHandler<System.Single> SampleRateChanged
+    {
+      add {
+        lock (EventLock) {
+          _SampleRateChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SampleRateChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="SampleRate" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSampleRateChanged" />.
+    /// </remarks>
     public async Task FetchSampleRate() {
       try {
         var tmp = await GetSampleRate();
   
-        _SampleRate = tmp.Item1;
+        OnSampleRateChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinSampleRate = tmp.Item2;
         if (tmp.Count > 2)
           MaxSampleRate = tmp.Item3;
-        OnPropertyChanged("SampleRate");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -4853,21 +5802,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt32(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Length = tmp;
-          OnPropertyChanged("Length");
+          OnLengthChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinLength = tmp;
-          OnPropertyChanged("MinLength");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxLength = tmp;
-          OnPropertyChanged("MaxLength");
-        }
-        */
   
         return;
       }
@@ -4877,8 +5813,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Coefficients = tmp;
-          OnPropertyChanged("Coefficients");
+          OnCoefficientsChanged(tmp);
         }
   
         return;
@@ -4889,21 +5824,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _SampleRate = tmp;
-          OnPropertyChanged("SampleRate");
+          OnSampleRateChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinSampleRate = tmp;
-          OnPropertyChanged("MinSampleRate");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxSampleRate = tmp;
-          OnPropertyChanged("MaxSampleRate");
-        }
-        */
   
         return;
       }
@@ -4948,15 +5870,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaTransferFunction _TransferFunction;
   
+    private event EventHandler<OcaTransferFunction> _TransferFunctionChanged;
+    private void OnTransferFunctionChanged(OcaTransferFunction v) {
+      _TransferFunction = v;
+      OnPropertyChanged("TransferFunction");
+      var handler = _TransferFunctionChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when TransferFunction changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchTransferFunction" /> to update
+    /// the value of TransferFunction once.
+    /// </remarks>
+    public event EventHandler<OcaTransferFunction> TransferFunctionChanged
+    {
+      add {
+        lock (EventLock) {
+          _TransferFunctionChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _TransferFunctionChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="TransferFunction" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnTransferFunctionChanged" />.
+    /// </remarks>
     public async Task FetchTransferFunction() {
       try {
         var tmp = await GetTransferFunction();
   
-        _TransferFunction = tmp;
-        OnPropertyChanged("TransferFunction");
+        OnTransferFunctionChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -4985,19 +5943,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="SampleRate" /></summary>
     public System.Single? MaxSampleRate;
   
+    private event EventHandler<System.Single> _SampleRateChanged;
+    private void OnSampleRateChanged(System.Single v) {
+      _SampleRate = v;
+      OnPropertyChanged("SampleRate");
+      var handler = _SampleRateChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when SampleRate changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSampleRate" /> to update
+    /// the value of SampleRate once.
+    /// </remarks>
+    public event EventHandler<System.Single> SampleRateChanged
+    {
+      add {
+        lock (EventLock) {
+          _SampleRateChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SampleRateChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="SampleRate" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSampleRateChanged" />.
+    /// </remarks>
     public async Task FetchSampleRate() {
       try {
         var tmp = await GetSampleRate();
   
-        _SampleRate = tmp.Item1;
+        OnSampleRateChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinSampleRate = tmp.Item2;
         if (tmp.Count > 2)
           MaxSampleRate = tmp.Item3;
-        OnPropertyChanged("SampleRate");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -5023,15 +6017,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32? _TFMinLength;
   
+    private event EventHandler<System.UInt32> _TFMinLengthChanged;
+    private void OnTFMinLengthChanged(System.UInt32 v) {
+      _TFMinLength = v;
+      OnPropertyChanged("TFMinLength");
+      var handler = _TFMinLengthChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when TFMinLength changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchTFMinLength" /> to update
+    /// the value of TFMinLength once.
+    /// </remarks>
+    public event EventHandler<System.UInt32> TFMinLengthChanged
+    {
+      add {
+        lock (EventLock) {
+          _TFMinLengthChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _TFMinLengthChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="TFMinLength" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnTFMinLengthChanged" />.
+    /// </remarks>
     public async Task FetchTFMinLength() {
       try {
         var tmp = await GetTFMinLength();
   
-        _TFMinLength = tmp;
-        OnPropertyChanged("TFMinLength");
+        OnTFMinLengthChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -5051,15 +6081,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32? _TFMaxLength;
   
+    private event EventHandler<System.UInt32> _TFMaxLengthChanged;
+    private void OnTFMaxLengthChanged(System.UInt32 v) {
+      _TFMaxLength = v;
+      OnPropertyChanged("TFMaxLength");
+      var handler = _TFMaxLengthChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when TFMaxLength changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchTFMaxLength" /> to update
+    /// the value of TFMaxLength once.
+    /// </remarks>
+    public event EventHandler<System.UInt32> TFMaxLengthChanged
+    {
+      add {
+        lock (EventLock) {
+          _TFMaxLengthChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _TFMaxLengthChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="TFMaxLength" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnTFMaxLengthChanged" />.
+    /// </remarks>
     public async Task FetchTFMaxLength() {
       try {
         var tmp = await GetTFMaxLength();
   
-        _TFMaxLength = tmp;
-        OnPropertyChanged("TFMaxLength");
+        OnTFMaxLengthChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -5258,8 +6324,7 @@ namespace DeusO.AES70.Controller {
         OcaTransferFunction.OCP1Decode(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _TransferFunction = tmp;
-          OnPropertyChanged("TransferFunction");
+          OnTransferFunctionChanged(tmp);
         }
   
         return;
@@ -5270,21 +6335,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _SampleRate = tmp;
-          OnPropertyChanged("SampleRate");
+          OnSampleRateChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinSampleRate = tmp;
-          OnPropertyChanged("MinSampleRate");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxSampleRate = tmp;
-          OnPropertyChanged("MaxSampleRate");
-        }
-        */
   
         return;
       }
@@ -5294,8 +6346,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt32(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _TFMinLength = tmp;
-          OnPropertyChanged("TFMinLength");
+          OnTFMinLengthChanged(tmp);
         }
   
         return;
@@ -5306,8 +6357,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt32(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _TFMaxLength = tmp;
-          OnPropertyChanged("TFMaxLength");
+          OnTFMaxLengthChanged(tmp);
         }
   
         return;
@@ -5358,15 +6408,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Boolean? _Triggered;
   
+    private event EventHandler<System.Boolean> _TriggeredChanged;
+    private void OnTriggeredChanged(System.Boolean v) {
+      _Triggered = v;
+      OnPropertyChanged("Triggered");
+      var handler = _TriggeredChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Triggered changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchTriggered" /> to update
+    /// the value of Triggered once.
+    /// </remarks>
+    public event EventHandler<System.Boolean> TriggeredChanged
+    {
+      add {
+        lock (EventLock) {
+          _TriggeredChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _TriggeredChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Triggered" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnTriggeredChanged" />.
+    /// </remarks>
     public async Task FetchTriggered() {
       try {
         var tmp = await GetTriggered();
   
-        _Triggered = tmp;
-        OnPropertyChanged("Triggered");
+        OnTriggeredChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -5389,15 +6475,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Single? _DynamicGain;
   
+    private event EventHandler<System.Single> _DynamicGainChanged;
+    private void OnDynamicGainChanged(System.Single v) {
+      _DynamicGain = v;
+      OnPropertyChanged("DynamicGain");
+      var handler = _DynamicGainChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when DynamicGain changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchDynamicGain" /> to update
+    /// the value of DynamicGain once.
+    /// </remarks>
+    public event EventHandler<System.Single> DynamicGainChanged
+    {
+      add {
+        lock (EventLock) {
+          _DynamicGainChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _DynamicGainChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="DynamicGain" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnDynamicGainChanged" />.
+    /// </remarks>
     public async Task FetchDynamicGain() {
       try {
         var tmp = await GetDynamicGain();
   
-        _DynamicGain = tmp;
-        OnPropertyChanged("DynamicGain");
+        OnDynamicGainChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -5417,15 +6539,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaDynamicsFunction _Function;
   
+    private event EventHandler<OcaDynamicsFunction> _FunctionChanged;
+    private void OnFunctionChanged(OcaDynamicsFunction v) {
+      _Function = v;
+      OnPropertyChanged("Function");
+      var handler = _FunctionChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Function changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchFunction" /> to update
+    /// the value of Function once.
+    /// </remarks>
+    public event EventHandler<OcaDynamicsFunction> FunctionChanged
+    {
+      add {
+        lock (EventLock) {
+          _FunctionChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _FunctionChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Function" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnFunctionChanged" />.
+    /// </remarks>
     public async Task FetchFunction() {
       try {
         var tmp = await GetFunction();
   
-        _Function = tmp;
-        OnPropertyChanged("Function");
+        OnFunctionChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -5454,19 +6612,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Ratio" /></summary>
     public System.Single? MaxRatio;
   
+    private event EventHandler<System.Single> _RatioChanged;
+    private void OnRatioChanged(System.Single v) {
+      _Ratio = v;
+      OnPropertyChanged("Ratio");
+      var handler = _RatioChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Ratio changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchRatio" /> to update
+    /// the value of Ratio once.
+    /// </remarks>
+    public event EventHandler<System.Single> RatioChanged
+    {
+      add {
+        lock (EventLock) {
+          _RatioChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _RatioChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Ratio" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnRatioChanged" />.
+    /// </remarks>
     public async Task FetchRatio() {
       try {
         var tmp = await GetRatio();
   
-        _Ratio = tmp.Item1;
+        OnRatioChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinRatio = tmp.Item2;
         if (tmp.Count > 2)
           MaxRatio = tmp.Item3;
-        OnPropertyChanged("Ratio");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -5500,19 +6694,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Threshold" /></summary>
     public System.Single? MaxThreshold;
   
+    private event EventHandler<OcaDBr> _ThresholdChanged;
+    private void OnThresholdChanged(OcaDBr v) {
+      _Threshold = v;
+      OnPropertyChanged("Threshold");
+      var handler = _ThresholdChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Threshold changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchThreshold" /> to update
+    /// the value of Threshold once.
+    /// </remarks>
+    public event EventHandler<OcaDBr> ThresholdChanged
+    {
+      add {
+        lock (EventLock) {
+          _ThresholdChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ThresholdChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Threshold" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnThresholdChanged" />.
+    /// </remarks>
     public async Task FetchThreshold() {
       try {
         var tmp = await GetThreshold();
   
-        _Threshold = tmp.Item1;
+        OnThresholdChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinThreshold = tmp.Item2;
         if (tmp.Count > 2)
           MaxThreshold = tmp.Item3;
-        OnPropertyChanged("Threshold");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -5535,15 +6765,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaPresentationUnit _ThresholdPresentationUnits;
   
+    private event EventHandler<OcaPresentationUnit> _ThresholdPresentationUnitsChanged;
+    private void OnThresholdPresentationUnitsChanged(OcaPresentationUnit v) {
+      _ThresholdPresentationUnits = v;
+      OnPropertyChanged("ThresholdPresentationUnits");
+      var handler = _ThresholdPresentationUnitsChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ThresholdPresentationUnits changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchThresholdPresentationUnits" /> to update
+    /// the value of ThresholdPresentationUnits once.
+    /// </remarks>
+    public event EventHandler<OcaPresentationUnit> ThresholdPresentationUnitsChanged
+    {
+      add {
+        lock (EventLock) {
+          _ThresholdPresentationUnitsChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ThresholdPresentationUnitsChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ThresholdPresentationUnits" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnThresholdPresentationUnitsChanged" />.
+    /// </remarks>
     public async Task FetchThresholdPresentationUnits() {
       try {
         var tmp = await GetThresholdPresentationUnits();
   
-        _ThresholdPresentationUnits = tmp;
-        OnPropertyChanged("ThresholdPresentationUnits");
+        OnThresholdPresentationUnitsChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -5566,15 +6832,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaLevelDetectionLaw _DetectorLaw;
   
+    private event EventHandler<OcaLevelDetectionLaw> _DetectorLawChanged;
+    private void OnDetectorLawChanged(OcaLevelDetectionLaw v) {
+      _DetectorLaw = v;
+      OnPropertyChanged("DetectorLaw");
+      var handler = _DetectorLawChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when DetectorLaw changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchDetectorLaw" /> to update
+    /// the value of DetectorLaw once.
+    /// </remarks>
+    public event EventHandler<OcaLevelDetectionLaw> DetectorLawChanged
+    {
+      add {
+        lock (EventLock) {
+          _DetectorLawChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _DetectorLawChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="DetectorLaw" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnDetectorLawChanged" />.
+    /// </remarks>
     public async Task FetchDetectorLaw() {
       try {
         var tmp = await GetDetectorLaw();
   
-        _DetectorLaw = tmp;
-        OnPropertyChanged("DetectorLaw");
+        OnDetectorLawChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -5600,19 +6902,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="AttackTime" /></summary>
     public System.Single? MaxAttackTime;
   
+    private event EventHandler<System.Single> _AttackTimeChanged;
+    private void OnAttackTimeChanged(System.Single v) {
+      _AttackTime = v;
+      OnPropertyChanged("AttackTime");
+      var handler = _AttackTimeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when AttackTime changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchAttackTime" /> to update
+    /// the value of AttackTime once.
+    /// </remarks>
+    public event EventHandler<System.Single> AttackTimeChanged
+    {
+      add {
+        lock (EventLock) {
+          _AttackTimeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _AttackTimeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="AttackTime" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnAttackTimeChanged" />.
+    /// </remarks>
     public async Task FetchAttackTime() {
       try {
         var tmp = await GetAttackTime();
   
-        _AttackTime = tmp.Item1;
+        OnAttackTimeChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinAttackTime = tmp.Item2;
         if (tmp.Count > 2)
           MaxAttackTime = tmp.Item3;
-        OnPropertyChanged("AttackTime");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -5643,19 +6981,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="ReleaseTime" /></summary>
     public System.Single? MaxReleaseTime;
   
+    private event EventHandler<System.Single> _ReleaseTimeChanged;
+    private void OnReleaseTimeChanged(System.Single v) {
+      _ReleaseTime = v;
+      OnPropertyChanged("ReleaseTime");
+      var handler = _ReleaseTimeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ReleaseTime changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchReleaseTime" /> to update
+    /// the value of ReleaseTime once.
+    /// </remarks>
+    public event EventHandler<System.Single> ReleaseTimeChanged
+    {
+      add {
+        lock (EventLock) {
+          _ReleaseTimeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ReleaseTimeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ReleaseTime" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnReleaseTimeChanged" />.
+    /// </remarks>
     public async Task FetchReleaseTime() {
       try {
         var tmp = await GetReleaseTime();
   
-        _ReleaseTime = tmp.Item1;
+        OnReleaseTimeChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinReleaseTime = tmp.Item2;
         if (tmp.Count > 2)
           MaxReleaseTime = tmp.Item3;
-        OnPropertyChanged("ReleaseTime");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -5686,19 +7060,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="HoldTime" /></summary>
     public System.Single? MaxHoldTime;
   
+    private event EventHandler<System.Single> _HoldTimeChanged;
+    private void OnHoldTimeChanged(System.Single v) {
+      _HoldTime = v;
+      OnPropertyChanged("HoldTime");
+      var handler = _HoldTimeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when HoldTime changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchHoldTime" /> to update
+    /// the value of HoldTime once.
+    /// </remarks>
+    public event EventHandler<System.Single> HoldTimeChanged
+    {
+      add {
+        lock (EventLock) {
+          _HoldTimeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _HoldTimeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="HoldTime" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnHoldTimeChanged" />.
+    /// </remarks>
     public async Task FetchHoldTime() {
       try {
         var tmp = await GetHoldTime();
   
-        _HoldTime = tmp.Item1;
+        OnHoldTimeChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinHoldTime = tmp.Item2;
         if (tmp.Count > 2)
           MaxHoldTime = tmp.Item3;
-        OnPropertyChanged("HoldTime");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -5729,19 +7139,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="DynamicGainCeiling" /></summary>
     public System.Single? MaxDynamicGainCeiling;
   
+    private event EventHandler<System.Single> _DynamicGainCeilingChanged;
+    private void OnDynamicGainCeilingChanged(System.Single v) {
+      _DynamicGainCeiling = v;
+      OnPropertyChanged("DynamicGainCeiling");
+      var handler = _DynamicGainCeilingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when DynamicGainCeiling changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchDynamicGainCeiling" /> to update
+    /// the value of DynamicGainCeiling once.
+    /// </remarks>
+    public event EventHandler<System.Single> DynamicGainCeilingChanged
+    {
+      add {
+        lock (EventLock) {
+          _DynamicGainCeilingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _DynamicGainCeilingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="DynamicGainCeiling" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnDynamicGainCeilingChanged" />.
+    /// </remarks>
     public async Task FetchDynamicGainCeiling() {
       try {
         var tmp = await GetDynamicGainCeiling();
   
-        _DynamicGainCeiling = tmp.Item1;
+        OnDynamicGainCeilingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinDynamicGainCeiling = tmp.Item2;
         if (tmp.Count > 2)
           MaxDynamicGainCeiling = tmp.Item3;
-        OnPropertyChanged("DynamicGainCeiling");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -5772,19 +7218,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="DynamicGainFloor" /></summary>
     public System.Single? MaxDynamicGainFloor;
   
+    private event EventHandler<System.Single> _DynamicGainFloorChanged;
+    private void OnDynamicGainFloorChanged(System.Single v) {
+      _DynamicGainFloor = v;
+      OnPropertyChanged("DynamicGainFloor");
+      var handler = _DynamicGainFloorChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when DynamicGainFloor changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchDynamicGainFloor" /> to update
+    /// the value of DynamicGainFloor once.
+    /// </remarks>
+    public event EventHandler<System.Single> DynamicGainFloorChanged
+    {
+      add {
+        lock (EventLock) {
+          _DynamicGainFloorChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _DynamicGainFloorChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="DynamicGainFloor" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnDynamicGainFloorChanged" />.
+    /// </remarks>
     public async Task FetchDynamicGainFloor() {
       try {
         var tmp = await GetDynamicGainFloor();
   
-        _DynamicGainFloor = tmp.Item1;
+        OnDynamicGainFloorChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinDynamicGainFloor = tmp.Item2;
         if (tmp.Count > 2)
           MaxDynamicGainFloor = tmp.Item3;
-        OnPropertyChanged("DynamicGainFloor");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -5815,19 +7297,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="KneeParameter" /></summary>
     public System.Single? MaxKneeParameter;
   
+    private event EventHandler<System.Single> _KneeParameterChanged;
+    private void OnKneeParameterChanged(System.Single v) {
+      _KneeParameter = v;
+      OnPropertyChanged("KneeParameter");
+      var handler = _KneeParameterChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when KneeParameter changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchKneeParameter" /> to update
+    /// the value of KneeParameter once.
+    /// </remarks>
+    public event EventHandler<System.Single> KneeParameterChanged
+    {
+      add {
+        lock (EventLock) {
+          _KneeParameterChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _KneeParameterChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="KneeParameter" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnKneeParameterChanged" />.
+    /// </remarks>
     public async Task FetchKneeParameter() {
       try {
         var tmp = await GetKneeParameter();
   
-        _KneeParameter = tmp.Item1;
+        OnKneeParameterChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinKneeParameter = tmp.Item2;
         if (tmp.Count > 2)
           MaxKneeParameter = tmp.Item3;
-        OnPropertyChanged("KneeParameter");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -5858,19 +7376,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Slope" /></summary>
     public System.Single? MaxSlope;
   
+    private event EventHandler<System.Single> _SlopeChanged;
+    private void OnSlopeChanged(System.Single v) {
+      _Slope = v;
+      OnPropertyChanged("Slope");
+      var handler = _SlopeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Slope changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSlope" /> to update
+    /// the value of Slope once.
+    /// </remarks>
+    public event EventHandler<System.Single> SlopeChanged
+    {
+      add {
+        lock (EventLock) {
+          _SlopeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SlopeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Slope" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSlopeChanged" />.
+    /// </remarks>
     public async Task FetchSlope() {
       try {
         var tmp = await GetSlope();
   
-        _Slope = tmp.Item1;
+        OnSlopeChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinSlope = tmp.Item2;
         if (tmp.Count > 2)
           MaxSlope = tmp.Item3;
-        OnPropertyChanged("Slope");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -6715,8 +8269,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeBoolean(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Triggered = tmp;
-          OnPropertyChanged("Triggered");
+          OnTriggeredChanged(tmp);
         }
   
         return;
@@ -6727,8 +8280,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _DynamicGain = tmp;
-          OnPropertyChanged("DynamicGain");
+          OnDynamicGainChanged(tmp);
         }
   
         return;
@@ -6739,8 +8291,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaDynamicsFunction>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Function = tmp;
-          OnPropertyChanged("Function");
+          OnFunctionChanged(tmp);
         }
   
         return;
@@ -6751,21 +8302,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Ratio = tmp;
-          OnPropertyChanged("Ratio");
+          OnRatioChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinRatio = tmp;
-          OnPropertyChanged("MinRatio");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxRatio = tmp;
-          OnPropertyChanged("MaxRatio");
-        }
-        */
   
         return;
       }
@@ -6775,21 +8313,8 @@ namespace DeusO.AES70.Controller {
         OcaDBr.OCP1Decode(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Threshold = tmp;
-          OnPropertyChanged("Threshold");
+          OnThresholdChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinThreshold = tmp;
-          OnPropertyChanged("MinThreshold");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxThreshold = tmp;
-          OnPropertyChanged("MaxThreshold");
-        }
-        */
   
         return;
       }
@@ -6799,8 +8324,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaPresentationUnit>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ThresholdPresentationUnits = tmp;
-          OnPropertyChanged("ThresholdPresentationUnits");
+          OnThresholdPresentationUnitsChanged(tmp);
         }
   
         return;
@@ -6811,8 +8335,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaLevelDetectionLaw>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _DetectorLaw = tmp;
-          OnPropertyChanged("DetectorLaw");
+          OnDetectorLawChanged(tmp);
         }
   
         return;
@@ -6823,21 +8346,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _AttackTime = tmp;
-          OnPropertyChanged("AttackTime");
+          OnAttackTimeChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinAttackTime = tmp;
-          OnPropertyChanged("MinAttackTime");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxAttackTime = tmp;
-          OnPropertyChanged("MaxAttackTime");
-        }
-        */
   
         return;
       }
@@ -6847,21 +8357,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ReleaseTime = tmp;
-          OnPropertyChanged("ReleaseTime");
+          OnReleaseTimeChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinReleaseTime = tmp;
-          OnPropertyChanged("MinReleaseTime");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxReleaseTime = tmp;
-          OnPropertyChanged("MaxReleaseTime");
-        }
-        */
   
         return;
       }
@@ -6871,21 +8368,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _HoldTime = tmp;
-          OnPropertyChanged("HoldTime");
+          OnHoldTimeChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinHoldTime = tmp;
-          OnPropertyChanged("MinHoldTime");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxHoldTime = tmp;
-          OnPropertyChanged("MaxHoldTime");
-        }
-        */
   
         return;
       }
@@ -6895,21 +8379,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _DynamicGainCeiling = tmp;
-          OnPropertyChanged("DynamicGainCeiling");
+          OnDynamicGainCeilingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinDynamicGainCeiling = tmp;
-          OnPropertyChanged("MinDynamicGainCeiling");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxDynamicGainCeiling = tmp;
-          OnPropertyChanged("MaxDynamicGainCeiling");
-        }
-        */
   
         return;
       }
@@ -6919,21 +8390,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _DynamicGainFloor = tmp;
-          OnPropertyChanged("DynamicGainFloor");
+          OnDynamicGainFloorChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinDynamicGainFloor = tmp;
-          OnPropertyChanged("MinDynamicGainFloor");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxDynamicGainFloor = tmp;
-          OnPropertyChanged("MaxDynamicGainFloor");
-        }
-        */
   
         return;
       }
@@ -6943,21 +8401,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _KneeParameter = tmp;
-          OnPropertyChanged("KneeParameter");
+          OnKneeParameterChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinKneeParameter = tmp;
-          OnPropertyChanged("MinKneeParameter");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxKneeParameter = tmp;
-          OnPropertyChanged("MaxKneeParameter");
-        }
-        */
   
         return;
       }
@@ -6967,21 +8412,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Slope = tmp;
-          OnPropertyChanged("Slope");
+          OnSlopeChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinSlope = tmp;
-          OnPropertyChanged("MinSlope");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxSlope = tmp;
-          OnPropertyChanged("MaxSlope");
-        }
-        */
   
         return;
       }
@@ -7036,15 +8468,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaLevelDetectionLaw _Law;
   
+    private event EventHandler<OcaLevelDetectionLaw> _LawChanged;
+    private void OnLawChanged(OcaLevelDetectionLaw v) {
+      _Law = v;
+      OnPropertyChanged("Law");
+      var handler = _LawChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Law changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchLaw" /> to update
+    /// the value of Law once.
+    /// </remarks>
+    public event EventHandler<OcaLevelDetectionLaw> LawChanged
+    {
+      add {
+        lock (EventLock) {
+          _LawChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _LawChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Law" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnLawChanged" />.
+    /// </remarks>
     public async Task FetchLaw() {
       try {
         var tmp = await GetLaw();
   
-        _Law = tmp;
-        OnPropertyChanged("Law");
+        OnLawChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -7073,19 +8541,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="AttackTime" /></summary>
     public System.Single? MaxAttackTime;
   
+    private event EventHandler<System.Single> _AttackTimeChanged;
+    private void OnAttackTimeChanged(System.Single v) {
+      _AttackTime = v;
+      OnPropertyChanged("AttackTime");
+      var handler = _AttackTimeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when AttackTime changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchAttackTime" /> to update
+    /// the value of AttackTime once.
+    /// </remarks>
+    public event EventHandler<System.Single> AttackTimeChanged
+    {
+      add {
+        lock (EventLock) {
+          _AttackTimeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _AttackTimeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="AttackTime" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnAttackTimeChanged" />.
+    /// </remarks>
     public async Task FetchAttackTime() {
       try {
         var tmp = await GetAttackTime();
   
-        _AttackTime = tmp.Item1;
+        OnAttackTimeChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinAttackTime = tmp.Item2;
         if (tmp.Count > 2)
           MaxAttackTime = tmp.Item3;
-        OnPropertyChanged("AttackTime");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -7116,19 +8620,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="ReleaseTime" /></summary>
     public System.Single? MaxReleaseTime;
   
+    private event EventHandler<System.Single> _ReleaseTimeChanged;
+    private void OnReleaseTimeChanged(System.Single v) {
+      _ReleaseTime = v;
+      OnPropertyChanged("ReleaseTime");
+      var handler = _ReleaseTimeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ReleaseTime changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchReleaseTime" /> to update
+    /// the value of ReleaseTime once.
+    /// </remarks>
+    public event EventHandler<System.Single> ReleaseTimeChanged
+    {
+      add {
+        lock (EventLock) {
+          _ReleaseTimeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ReleaseTimeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ReleaseTime" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnReleaseTimeChanged" />.
+    /// </remarks>
     public async Task FetchReleaseTime() {
       try {
         var tmp = await GetReleaseTime();
   
-        _ReleaseTime = tmp.Item1;
+        OnReleaseTimeChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinReleaseTime = tmp.Item2;
         if (tmp.Count > 2)
           MaxReleaseTime = tmp.Item3;
-        OnPropertyChanged("ReleaseTime");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -7159,19 +8699,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="HoldTime" /></summary>
     public System.Single? MaxHoldTime;
   
+    private event EventHandler<System.Single> _HoldTimeChanged;
+    private void OnHoldTimeChanged(System.Single v) {
+      _HoldTime = v;
+      OnPropertyChanged("HoldTime");
+      var handler = _HoldTimeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when HoldTime changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchHoldTime" /> to update
+    /// the value of HoldTime once.
+    /// </remarks>
+    public event EventHandler<System.Single> HoldTimeChanged
+    {
+      add {
+        lock (EventLock) {
+          _HoldTimeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _HoldTimeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="HoldTime" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnHoldTimeChanged" />.
+    /// </remarks>
     public async Task FetchHoldTime() {
       try {
         var tmp = await GetHoldTime();
   
-        _HoldTime = tmp.Item1;
+        OnHoldTimeChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinHoldTime = tmp.Item2;
         if (tmp.Count > 2)
           MaxHoldTime = tmp.Item3;
-        OnPropertyChanged("HoldTime");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -7471,8 +9047,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaLevelDetectionLaw>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Law = tmp;
-          OnPropertyChanged("Law");
+          OnLawChanged(tmp);
         }
   
         return;
@@ -7483,21 +9058,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _AttackTime = tmp;
-          OnPropertyChanged("AttackTime");
+          OnAttackTimeChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinAttackTime = tmp;
-          OnPropertyChanged("MinAttackTime");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxAttackTime = tmp;
-          OnPropertyChanged("MaxAttackTime");
-        }
-        */
   
         return;
       }
@@ -7507,21 +9069,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ReleaseTime = tmp;
-          OnPropertyChanged("ReleaseTime");
+          OnReleaseTimeChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinReleaseTime = tmp;
-          OnPropertyChanged("MinReleaseTime");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxReleaseTime = tmp;
-          OnPropertyChanged("MaxReleaseTime");
-        }
-        */
   
         return;
       }
@@ -7531,21 +9080,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _HoldTime = tmp;
-          OnPropertyChanged("HoldTime");
+          OnHoldTimeChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinHoldTime = tmp;
-          OnPropertyChanged("MinHoldTime");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxHoldTime = tmp;
-          OnPropertyChanged("MaxHoldTime");
-        }
-        */
   
         return;
       }
@@ -7635,19 +9171,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="nSegments" /></summary>
     public System.Byte? MaxnSegments;
   
+    private event EventHandler<System.Byte> _nSegmentsChanged;
+    private void OnnSegmentsChanged(System.Byte v) {
+      _nSegments = v;
+      OnPropertyChanged("nSegments");
+      var handler = _nSegmentsChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when nSegments changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchnSegments" /> to update
+    /// the value of nSegments once.
+    /// </remarks>
+    public event EventHandler<System.Byte> nSegmentsChanged
+    {
+      add {
+        lock (EventLock) {
+          _nSegmentsChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _nSegmentsChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="nSegments" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnnSegmentsChanged" />.
+    /// </remarks>
     public async Task FetchnSegments() {
       try {
         var tmp = await GetNSegments();
   
-        _nSegments = tmp.Item1;
+        OnnSegmentsChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinnSegments = tmp.Item2;
         if (tmp.Count > 2)
           MaxnSegments = tmp.Item3;
-        OnPropertyChanged("nSegments");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -7678,19 +9250,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Threshold" /></summary>
     public System.Single? MaxThreshold;
   
+    private event EventHandler<OcaDBr[]> _ThresholdChanged;
+    private void OnThresholdChanged(OcaDBr[] v) {
+      _Threshold = v;
+      OnPropertyChanged("Threshold");
+      var handler = _ThresholdChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Threshold changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchThreshold" /> to update
+    /// the value of Threshold once.
+    /// </remarks>
+    public event EventHandler<OcaDBr[]> ThresholdChanged
+    {
+      add {
+        lock (EventLock) {
+          _ThresholdChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ThresholdChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Threshold" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnThresholdChanged" />.
+    /// </remarks>
     public async Task FetchThreshold() {
       try {
         var tmp = await GetThreshold();
   
-        _Threshold = tmp.Item1;
+        OnThresholdChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinThreshold = tmp.Item2;
         if (tmp.Count > 2)
           MaxThreshold = tmp.Item3;
-        OnPropertyChanged("Threshold");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -7719,19 +9327,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Slope" /></summary>
     public System.Single[] MaxSlope;
   
+    private event EventHandler<System.Single[]> _SlopeChanged;
+    private void OnSlopeChanged(System.Single[] v) {
+      _Slope = v;
+      OnPropertyChanged("Slope");
+      var handler = _SlopeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Slope changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSlope" /> to update
+    /// the value of Slope once.
+    /// </remarks>
+    public event EventHandler<System.Single[]> SlopeChanged
+    {
+      add {
+        lock (EventLock) {
+          _SlopeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SlopeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Slope" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSlopeChanged" />.
+    /// </remarks>
     public async Task FetchSlope() {
       try {
         var tmp = await GetSlope();
   
-        _Slope = tmp.Item1;
+        OnSlopeChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinSlope = tmp.Item2;
         if (tmp.Count > 2)
           MaxSlope = tmp.Item3;
-        OnPropertyChanged("Slope");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -7760,19 +9404,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="KneeParameter" /></summary>
     public System.Single[] MaxKneeParameter;
   
+    private event EventHandler<System.Single[]> _KneeParameterChanged;
+    private void OnKneeParameterChanged(System.Single[] v) {
+      _KneeParameter = v;
+      OnPropertyChanged("KneeParameter");
+      var handler = _KneeParameterChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when KneeParameter changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchKneeParameter" /> to update
+    /// the value of KneeParameter once.
+    /// </remarks>
+    public event EventHandler<System.Single[]> KneeParameterChanged
+    {
+      add {
+        lock (EventLock) {
+          _KneeParameterChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _KneeParameterChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="KneeParameter" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnKneeParameterChanged" />.
+    /// </remarks>
     public async Task FetchKneeParameter() {
       try {
         var tmp = await GetKneeParameter();
   
-        _KneeParameter = tmp.Item1;
+        OnKneeParameterChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinKneeParameter = tmp.Item2;
         if (tmp.Count > 2)
           MaxKneeParameter = tmp.Item3;
-        OnPropertyChanged("KneeParameter");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -7801,19 +9481,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="DynamicGainFloor" /></summary>
     public System.Single? MaxDynamicGainFloor;
   
+    private event EventHandler<System.Single> _DynamicGainFloorChanged;
+    private void OnDynamicGainFloorChanged(System.Single v) {
+      _DynamicGainFloor = v;
+      OnPropertyChanged("DynamicGainFloor");
+      var handler = _DynamicGainFloorChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when DynamicGainFloor changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchDynamicGainFloor" /> to update
+    /// the value of DynamicGainFloor once.
+    /// </remarks>
+    public event EventHandler<System.Single> DynamicGainFloorChanged
+    {
+      add {
+        lock (EventLock) {
+          _DynamicGainFloorChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _DynamicGainFloorChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="DynamicGainFloor" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnDynamicGainFloorChanged" />.
+    /// </remarks>
     public async Task FetchDynamicGainFloor() {
       try {
         var tmp = await GetDynamicGainFloor();
   
-        _DynamicGainFloor = tmp.Item1;
+        OnDynamicGainFloorChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinDynamicGainFloor = tmp.Item2;
         if (tmp.Count > 2)
           MaxDynamicGainFloor = tmp.Item3;
-        OnPropertyChanged("DynamicGainFloor");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -7844,19 +9560,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="DynamicGainCeiling" /></summary>
     public System.Single? MaxDynamicGainCeiling;
   
+    private event EventHandler<System.Single> _DynamicGainCeilingChanged;
+    private void OnDynamicGainCeilingChanged(System.Single v) {
+      _DynamicGainCeiling = v;
+      OnPropertyChanged("DynamicGainCeiling");
+      var handler = _DynamicGainCeilingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when DynamicGainCeiling changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchDynamicGainCeiling" /> to update
+    /// the value of DynamicGainCeiling once.
+    /// </remarks>
+    public event EventHandler<System.Single> DynamicGainCeilingChanged
+    {
+      add {
+        lock (EventLock) {
+          _DynamicGainCeilingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _DynamicGainCeilingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="DynamicGainCeiling" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnDynamicGainCeilingChanged" />.
+    /// </remarks>
     public async Task FetchDynamicGainCeiling() {
       try {
         var tmp = await GetDynamicGainCeiling();
   
-        _DynamicGainCeiling = tmp.Item1;
+        OnDynamicGainCeilingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinDynamicGainCeiling = tmp.Item2;
         if (tmp.Count > 2)
           MaxDynamicGainCeiling = tmp.Item3;
-        OnPropertyChanged("DynamicGainCeiling");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -8311,21 +10063,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt8(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _nSegments = tmp;
-          OnPropertyChanged("nSegments");
+          OnnSegmentsChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinnSegments = tmp;
-          OnPropertyChanged("MinnSegments");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxnSegments = tmp;
-          OnPropertyChanged("MaxnSegments");
-        }
-        */
   
         return;
       }
@@ -8335,21 +10074,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<OcaDBr>(OcaDBr.OCP1Decode)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Threshold = tmp;
-          OnPropertyChanged("Threshold");
+          OnThresholdChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinThreshold = tmp;
-          OnPropertyChanged("MinThreshold");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxThreshold = tmp;
-          OnPropertyChanged("MaxThreshold");
-        }
-        */
   
         return;
       }
@@ -8359,21 +10085,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Slope = tmp;
-          OnPropertyChanged("Slope");
+          OnSlopeChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinSlope = tmp;
-          OnPropertyChanged("MinSlope");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxSlope = tmp;
-          OnPropertyChanged("MaxSlope");
-        }
-        */
   
         return;
       }
@@ -8383,21 +10096,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _KneeParameter = tmp;
-          OnPropertyChanged("KneeParameter");
+          OnKneeParameterChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinKneeParameter = tmp;
-          OnPropertyChanged("MinKneeParameter");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxKneeParameter = tmp;
-          OnPropertyChanged("MaxKneeParameter");
-        }
-        */
   
         return;
       }
@@ -8407,21 +10107,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _DynamicGainFloor = tmp;
-          OnPropertyChanged("DynamicGainFloor");
+          OnDynamicGainFloorChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinDynamicGainFloor = tmp;
-          OnPropertyChanged("MinDynamicGainFloor");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxDynamicGainFloor = tmp;
-          OnPropertyChanged("MaxDynamicGainFloor");
-        }
-        */
   
         return;
       }
@@ -8431,21 +10118,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _DynamicGainCeiling = tmp;
-          OnPropertyChanged("DynamicGainCeiling");
+          OnDynamicGainCeilingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinDynamicGainCeiling = tmp;
-          OnPropertyChanged("MinDynamicGainCeiling");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxDynamicGainCeiling = tmp;
-          OnPropertyChanged("MaxDynamicGainCeiling");
-        }
-        */
   
         return;
       }
@@ -8498,19 +10172,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Frequency1" /></summary>
     public System.Single? MaxFrequency1;
   
+    private event EventHandler<System.Single> _Frequency1Changed;
+    private void OnFrequency1Changed(System.Single v) {
+      _Frequency1 = v;
+      OnPropertyChanged("Frequency1");
+      var handler = _Frequency1Changed;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Frequency1 changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchFrequency1" /> to update
+    /// the value of Frequency1 once.
+    /// </remarks>
+    public event EventHandler<System.Single> Frequency1Changed
+    {
+      add {
+        lock (EventLock) {
+          _Frequency1Changed += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _Frequency1Changed -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Frequency1" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnFrequency1Changed" />.
+    /// </remarks>
     public async Task FetchFrequency1() {
       try {
         var tmp = await GetFrequency1();
   
-        _Frequency1 = tmp.Item1;
+        OnFrequency1Changed(tmp.Item1);
         if (tmp.Count > 1)
           MinFrequency1 = tmp.Item2;
         if (tmp.Count > 2)
           MaxFrequency1 = tmp.Item3;
-        OnPropertyChanged("Frequency1");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -8541,19 +10251,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Frequency2" /></summary>
     public System.Single? MaxFrequency2;
   
+    private event EventHandler<System.Single> _Frequency2Changed;
+    private void OnFrequency2Changed(System.Single v) {
+      _Frequency2 = v;
+      OnPropertyChanged("Frequency2");
+      var handler = _Frequency2Changed;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Frequency2 changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchFrequency2" /> to update
+    /// the value of Frequency2 once.
+    /// </remarks>
+    public event EventHandler<System.Single> Frequency2Changed
+    {
+      add {
+        lock (EventLock) {
+          _Frequency2Changed += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _Frequency2Changed -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Frequency2" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnFrequency2Changed" />.
+    /// </remarks>
     public async Task FetchFrequency2() {
       try {
         var tmp = await GetFrequency2();
   
-        _Frequency2 = tmp.Item1;
+        OnFrequency2Changed(tmp.Item1);
         if (tmp.Count > 1)
           MinFrequency2 = tmp.Item2;
         if (tmp.Count > 2)
           MaxFrequency2 = tmp.Item3;
-        OnPropertyChanged("Frequency2");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -8584,19 +10330,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Level" /></summary>
     public System.Single? MaxLevel;
   
+    private event EventHandler<System.Single> _LevelChanged;
+    private void OnLevelChanged(System.Single v) {
+      _Level = v;
+      OnPropertyChanged("Level");
+      var handler = _LevelChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Level changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchLevel" /> to update
+    /// the value of Level once.
+    /// </remarks>
+    public event EventHandler<System.Single> LevelChanged
+    {
+      add {
+        lock (EventLock) {
+          _LevelChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _LevelChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Level" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnLevelChanged" />.
+    /// </remarks>
     public async Task FetchLevel() {
       try {
         var tmp = await GetLevel();
   
-        _Level = tmp.Item1;
+        OnLevelChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinLevel = tmp.Item2;
         if (tmp.Count > 2)
           MaxLevel = tmp.Item3;
-        OnPropertyChanged("Level");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -8621,15 +10403,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaWaveformType _Waveform;
   
+    private event EventHandler<OcaWaveformType> _WaveformChanged;
+    private void OnWaveformChanged(OcaWaveformType v) {
+      _Waveform = v;
+      OnPropertyChanged("Waveform");
+      var handler = _WaveformChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Waveform changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchWaveform" /> to update
+    /// the value of Waveform once.
+    /// </remarks>
+    public event EventHandler<OcaWaveformType> WaveformChanged
+    {
+      add {
+        lock (EventLock) {
+          _WaveformChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _WaveformChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Waveform" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnWaveformChanged" />.
+    /// </remarks>
     public async Task FetchWaveform() {
       try {
         var tmp = await GetWaveform();
   
-        _Waveform = tmp;
-        OnPropertyChanged("Waveform");
+        OnWaveformChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -8653,15 +10471,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaSweepType _SweepType;
   
+    private event EventHandler<OcaSweepType> _SweepTypeChanged;
+    private void OnSweepTypeChanged(OcaSweepType v) {
+      _SweepType = v;
+      OnPropertyChanged("SweepType");
+      var handler = _SweepTypeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when SweepType changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSweepType" /> to update
+    /// the value of SweepType once.
+    /// </remarks>
+    public event EventHandler<OcaSweepType> SweepTypeChanged
+    {
+      add {
+        lock (EventLock) {
+          _SweepTypeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SweepTypeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="SweepType" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSweepTypeChanged" />.
+    /// </remarks>
     public async Task FetchSweepType() {
       try {
         var tmp = await GetSweepType();
   
-        _SweepType = tmp;
-        OnPropertyChanged("SweepType");
+        OnSweepTypeChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -8691,19 +10545,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="SweepTime" /></summary>
     public System.Single? MaxSweepTime;
   
+    private event EventHandler<System.Single> _SweepTimeChanged;
+    private void OnSweepTimeChanged(System.Single v) {
+      _SweepTime = v;
+      OnPropertyChanged("SweepTime");
+      var handler = _SweepTimeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when SweepTime changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSweepTime" /> to update
+    /// the value of SweepTime once.
+    /// </remarks>
+    public event EventHandler<System.Single> SweepTimeChanged
+    {
+      add {
+        lock (EventLock) {
+          _SweepTimeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SweepTimeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="SweepTime" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSweepTimeChanged" />.
+    /// </remarks>
     public async Task FetchSweepTime() {
       try {
         var tmp = await GetSweepTime();
   
-        _SweepTime = tmp.Item1;
+        OnSweepTimeChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinSweepTime = tmp.Item2;
         if (tmp.Count > 2)
           MaxSweepTime = tmp.Item3;
-        OnPropertyChanged("SweepTime");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -8728,15 +10618,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Boolean? _SweepRepeat;
   
+    private event EventHandler<System.Boolean> _SweepRepeatChanged;
+    private void OnSweepRepeatChanged(System.Boolean v) {
+      _SweepRepeat = v;
+      OnPropertyChanged("SweepRepeat");
+      var handler = _SweepRepeatChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when SweepRepeat changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSweepRepeat" /> to update
+    /// the value of SweepRepeat once.
+    /// </remarks>
+    public event EventHandler<System.Boolean> SweepRepeatChanged
+    {
+      add {
+        lock (EventLock) {
+          _SweepRepeatChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SweepRepeatChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="SweepRepeat" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSweepRepeatChanged" />.
+    /// </remarks>
     public async Task FetchSweepRepeat() {
       try {
         var tmp = await GetSweepRepeat();
   
-        _SweepRepeat = tmp;
-        OnPropertyChanged("SweepRepeat");
+        OnSweepRepeatChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -8761,15 +10687,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Boolean? _Generating;
   
+    private event EventHandler<System.Boolean> _GeneratingChanged;
+    private void OnGeneratingChanged(System.Boolean v) {
+      _Generating = v;
+      OnPropertyChanged("Generating");
+      var handler = _GeneratingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Generating changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchGenerating" /> to update
+    /// the value of Generating once.
+    /// </remarks>
+    public event EventHandler<System.Boolean> GeneratingChanged
+    {
+      add {
+        lock (EventLock) {
+          _GeneratingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _GeneratingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Generating" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnGeneratingChanged" />.
+    /// </remarks>
     public async Task FetchGenerating() {
       try {
         var tmp = await GetGenerating();
   
-        _Generating = tmp;
-        OnPropertyChanged("Generating");
+        OnGeneratingChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -9281,21 +11243,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Frequency1 = tmp;
-          OnPropertyChanged("Frequency1");
+          OnFrequency1Changed(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinFrequency1 = tmp;
-          OnPropertyChanged("MinFrequency1");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxFrequency1 = tmp;
-          OnPropertyChanged("MaxFrequency1");
-        }
-        */
   
         return;
       }
@@ -9305,21 +11254,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Frequency2 = tmp;
-          OnPropertyChanged("Frequency2");
+          OnFrequency2Changed(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinFrequency2 = tmp;
-          OnPropertyChanged("MinFrequency2");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxFrequency2 = tmp;
-          OnPropertyChanged("MaxFrequency2");
-        }
-        */
   
         return;
       }
@@ -9329,21 +11265,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Level = tmp;
-          OnPropertyChanged("Level");
+          OnLevelChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinLevel = tmp;
-          OnPropertyChanged("MinLevel");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxLevel = tmp;
-          OnPropertyChanged("MaxLevel");
-        }
-        */
   
         return;
       }
@@ -9353,8 +11276,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaWaveformType>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Waveform = tmp;
-          OnPropertyChanged("Waveform");
+          OnWaveformChanged(tmp);
         }
   
         return;
@@ -9365,8 +11287,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaSweepType>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _SweepType = tmp;
-          OnPropertyChanged("SweepType");
+          OnSweepTypeChanged(tmp);
         }
   
         return;
@@ -9377,21 +11298,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _SweepTime = tmp;
-          OnPropertyChanged("SweepTime");
+          OnSweepTimeChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinSweepTime = tmp;
-          OnPropertyChanged("MinSweepTime");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxSweepTime = tmp;
-          OnPropertyChanged("MaxSweepTime");
-        }
-        */
   
         return;
       }
@@ -9401,8 +11309,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeBoolean(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _SweepRepeat = tmp;
-          OnPropertyChanged("SweepRepeat");
+          OnSweepRepeatChanged(tmp);
         }
   
         return;
@@ -9413,8 +11320,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeBoolean(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Generating = tmp;
-          OnPropertyChanged("Generating");
+          OnGeneratingChanged(tmp);
         }
   
         return;
@@ -9530,19 +11436,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Temperature" /></summary>
     public System.Single? MaxTemperature;
   
+    private event EventHandler<System.Single> _TemperatureChanged;
+    private void OnTemperatureChanged(System.Single v) {
+      _Temperature = v;
+      OnPropertyChanged("Temperature");
+      var handler = _TemperatureChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Temperature changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchTemperature" /> to update
+    /// the value of Temperature once.
+    /// </remarks>
+    public event EventHandler<System.Single> TemperatureChanged
+    {
+      add {
+        lock (EventLock) {
+          _TemperatureChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _TemperatureChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Temperature" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnTemperatureChanged" />.
+    /// </remarks>
     public async Task FetchTemperature() {
       try {
         var tmp = await GetTemperature();
   
-        _Temperature = tmp.Item1;
+        OnTemperatureChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinTemperature = tmp.Item2;
         if (tmp.Count > 2)
           MaxTemperature = tmp.Item3;
-        OnPropertyChanged("Temperature");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -9660,21 +11602,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Temperature = tmp;
-          OnPropertyChanged("Temperature");
+          OnTemperatureChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinTemperature = tmp;
-          OnPropertyChanged("MinTemperature");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxTemperature = tmp;
-          OnPropertyChanged("MaxTemperature");
-        }
-        */
   
         return;
       }
@@ -9720,15 +11649,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Boolean? _active;
   
+    private event EventHandler<System.Boolean> _activeChanged;
+    private void OnactiveChanged(System.Boolean v) {
+      _active = v;
+      OnPropertyChanged("active");
+      var handler = _activeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when active changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="Fetchactive" /> to update
+    /// the value of active once.
+    /// </remarks>
+    public event EventHandler<System.Boolean> activeChanged
+    {
+      add {
+        lock (EventLock) {
+          _activeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _activeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="active" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnactiveChanged" />.
+    /// </remarks>
     public async Task Fetchactive() {
       try {
         var tmp = await GetActive();
   
-        _active = tmp;
-        OnPropertyChanged("active");
+        OnactiveChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -9827,8 +11792,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeBoolean(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _active = tmp;
-          OnPropertyChanged("active");
+          OnactiveChanged(tmp);
         }
   
         return;
@@ -9920,15 +11884,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Boolean? _Setting;
   
+    private event EventHandler<System.Boolean> _SettingChanged;
+    private void OnSettingChanged(System.Boolean v) {
+      _Setting = v;
+      OnPropertyChanged("Setting");
+      var handler = _SettingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Setting changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSetting" /> to update
+    /// the value of Setting once.
+    /// </remarks>
+    public event EventHandler<System.Boolean> SettingChanged
+    {
+      add {
+        lock (EventLock) {
+          _SettingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SettingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Setting" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSettingChanged" />.
+    /// </remarks>
     public async Task FetchSetting() {
       try {
         var tmp = await GetSetting();
   
-        _Setting = tmp;
-        OnPropertyChanged("Setting");
+        OnSettingChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -10027,8 +12027,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeBoolean(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Setting = tmp;
-          OnPropertyChanged("Setting");
+          OnSettingChanged(tmp);
         }
   
         return;
@@ -10077,19 +12076,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Setting" /></summary>
     public System.SByte? MaxSetting;
   
+    private event EventHandler<System.SByte> _SettingChanged;
+    private void OnSettingChanged(System.SByte v) {
+      _Setting = v;
+      OnPropertyChanged("Setting");
+      var handler = _SettingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Setting changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSetting" /> to update
+    /// the value of Setting once.
+    /// </remarks>
+    public event EventHandler<System.SByte> SettingChanged
+    {
+      add {
+        lock (EventLock) {
+          _SettingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SettingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Setting" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSettingChanged" />.
+    /// </remarks>
     public async Task FetchSetting() {
       try {
         var tmp = await GetSetting();
   
-        _Setting = tmp.Item1;
+        OnSettingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinSetting = tmp.Item2;
         if (tmp.Count > 2)
           MaxSetting = tmp.Item3;
-        OnPropertyChanged("Setting");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -10207,21 +12242,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeInt8(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Setting = tmp;
-          OnPropertyChanged("Setting");
+          OnSettingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinSetting = tmp;
-          OnPropertyChanged("MinSetting");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxSetting = tmp;
-          OnPropertyChanged("MaxSetting");
-        }
-        */
   
         return;
       }
@@ -10269,19 +12291,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Setting" /></summary>
     public System.Int16? MaxSetting;
   
+    private event EventHandler<System.Int16> _SettingChanged;
+    private void OnSettingChanged(System.Int16 v) {
+      _Setting = v;
+      OnPropertyChanged("Setting");
+      var handler = _SettingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Setting changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSetting" /> to update
+    /// the value of Setting once.
+    /// </remarks>
+    public event EventHandler<System.Int16> SettingChanged
+    {
+      add {
+        lock (EventLock) {
+          _SettingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SettingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Setting" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSettingChanged" />.
+    /// </remarks>
     public async Task FetchSetting() {
       try {
         var tmp = await GetSetting();
   
-        _Setting = tmp.Item1;
+        OnSettingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinSetting = tmp.Item2;
         if (tmp.Count > 2)
           MaxSetting = tmp.Item3;
-        OnPropertyChanged("Setting");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -10399,21 +12457,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeInt16(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Setting = tmp;
-          OnPropertyChanged("Setting");
+          OnSettingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinSetting = tmp;
-          OnPropertyChanged("MinSetting");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxSetting = tmp;
-          OnPropertyChanged("MaxSetting");
-        }
-        */
   
         return;
       }
@@ -10461,19 +12506,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Setting" /></summary>
     public System.Int32? MaxSetting;
   
+    private event EventHandler<System.Int32> _SettingChanged;
+    private void OnSettingChanged(System.Int32 v) {
+      _Setting = v;
+      OnPropertyChanged("Setting");
+      var handler = _SettingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Setting changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSetting" /> to update
+    /// the value of Setting once.
+    /// </remarks>
+    public event EventHandler<System.Int32> SettingChanged
+    {
+      add {
+        lock (EventLock) {
+          _SettingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SettingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Setting" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSettingChanged" />.
+    /// </remarks>
     public async Task FetchSetting() {
       try {
         var tmp = await GetSetting();
   
-        _Setting = tmp.Item1;
+        OnSettingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinSetting = tmp.Item2;
         if (tmp.Count > 2)
           MaxSetting = tmp.Item3;
-        OnPropertyChanged("Setting");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -10591,21 +12672,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeInt32(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Setting = tmp;
-          OnPropertyChanged("Setting");
+          OnSettingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinSetting = tmp;
-          OnPropertyChanged("MinSetting");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxSetting = tmp;
-          OnPropertyChanged("MaxSetting");
-        }
-        */
   
         return;
       }
@@ -10653,19 +12721,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Setting" /></summary>
     public System.Int64? MaxSetting;
   
+    private event EventHandler<System.Int64> _SettingChanged;
+    private void OnSettingChanged(System.Int64 v) {
+      _Setting = v;
+      OnPropertyChanged("Setting");
+      var handler = _SettingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Setting changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSetting" /> to update
+    /// the value of Setting once.
+    /// </remarks>
+    public event EventHandler<System.Int64> SettingChanged
+    {
+      add {
+        lock (EventLock) {
+          _SettingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SettingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Setting" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSettingChanged" />.
+    /// </remarks>
     public async Task FetchSetting() {
       try {
         var tmp = await GetSetting();
   
-        _Setting = tmp.Item1;
+        OnSettingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinSetting = tmp.Item2;
         if (tmp.Count > 2)
           MaxSetting = tmp.Item3;
-        OnPropertyChanged("Setting");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -10783,21 +12887,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeInt64(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Setting = tmp;
-          OnPropertyChanged("Setting");
+          OnSettingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinSetting = tmp;
-          OnPropertyChanged("MinSetting");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxSetting = tmp;
-          OnPropertyChanged("MaxSetting");
-        }
-        */
   
         return;
       }
@@ -10845,19 +12936,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Setting" /></summary>
     public System.Byte? MaxSetting;
   
+    private event EventHandler<System.Byte> _SettingChanged;
+    private void OnSettingChanged(System.Byte v) {
+      _Setting = v;
+      OnPropertyChanged("Setting");
+      var handler = _SettingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Setting changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSetting" /> to update
+    /// the value of Setting once.
+    /// </remarks>
+    public event EventHandler<System.Byte> SettingChanged
+    {
+      add {
+        lock (EventLock) {
+          _SettingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SettingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Setting" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSettingChanged" />.
+    /// </remarks>
     public async Task FetchSetting() {
       try {
         var tmp = await GetSetting();
   
-        _Setting = tmp.Item1;
+        OnSettingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinSetting = tmp.Item2;
         if (tmp.Count > 2)
           MaxSetting = tmp.Item3;
-        OnPropertyChanged("Setting");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -10975,21 +13102,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt8(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Setting = tmp;
-          OnPropertyChanged("Setting");
+          OnSettingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinSetting = tmp;
-          OnPropertyChanged("MinSetting");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxSetting = tmp;
-          OnPropertyChanged("MaxSetting");
-        }
-        */
   
         return;
       }
@@ -11037,19 +13151,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Setting" /></summary>
     public System.UInt16? MaxSetting;
   
+    private event EventHandler<System.UInt16> _SettingChanged;
+    private void OnSettingChanged(System.UInt16 v) {
+      _Setting = v;
+      OnPropertyChanged("Setting");
+      var handler = _SettingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Setting changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSetting" /> to update
+    /// the value of Setting once.
+    /// </remarks>
+    public event EventHandler<System.UInt16> SettingChanged
+    {
+      add {
+        lock (EventLock) {
+          _SettingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SettingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Setting" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSettingChanged" />.
+    /// </remarks>
     public async Task FetchSetting() {
       try {
         var tmp = await GetSetting();
   
-        _Setting = tmp.Item1;
+        OnSettingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinSetting = tmp.Item2;
         if (tmp.Count > 2)
           MaxSetting = tmp.Item3;
-        OnPropertyChanged("Setting");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -11167,21 +13317,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt16(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Setting = tmp;
-          OnPropertyChanged("Setting");
+          OnSettingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinSetting = tmp;
-          OnPropertyChanged("MinSetting");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxSetting = tmp;
-          OnPropertyChanged("MaxSetting");
-        }
-        */
   
         return;
       }
@@ -11228,19 +13365,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Setting" /></summary>
     public System.UInt32? MaxSetting;
   
+    private event EventHandler<System.UInt32> _SettingChanged;
+    private void OnSettingChanged(System.UInt32 v) {
+      _Setting = v;
+      OnPropertyChanged("Setting");
+      var handler = _SettingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Setting changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSetting" /> to update
+    /// the value of Setting once.
+    /// </remarks>
+    public event EventHandler<System.UInt32> SettingChanged
+    {
+      add {
+        lock (EventLock) {
+          _SettingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SettingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Setting" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSettingChanged" />.
+    /// </remarks>
     public async Task FetchSetting() {
       try {
         var tmp = await GetSetting();
   
-        _Setting = tmp.Item1;
+        OnSettingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinSetting = tmp.Item2;
         if (tmp.Count > 2)
           MaxSetting = tmp.Item3;
-        OnPropertyChanged("Setting");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -11358,21 +13531,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt32(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Setting = tmp;
-          OnPropertyChanged("Setting");
+          OnSettingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinSetting = tmp;
-          OnPropertyChanged("MinSetting");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxSetting = tmp;
-          OnPropertyChanged("MaxSetting");
-        }
-        */
   
         return;
       }
@@ -11420,19 +13580,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Setting" /></summary>
     public System.UInt64? MaxSetting;
   
+    private event EventHandler<System.UInt64> _SettingChanged;
+    private void OnSettingChanged(System.UInt64 v) {
+      _Setting = v;
+      OnPropertyChanged("Setting");
+      var handler = _SettingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Setting changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSetting" /> to update
+    /// the value of Setting once.
+    /// </remarks>
+    public event EventHandler<System.UInt64> SettingChanged
+    {
+      add {
+        lock (EventLock) {
+          _SettingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SettingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Setting" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSettingChanged" />.
+    /// </remarks>
     public async Task FetchSetting() {
       try {
         var tmp = await GetSetting();
   
-        _Setting = tmp.Item1;
+        OnSettingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinSetting = tmp.Item2;
         if (tmp.Count > 2)
           MaxSetting = tmp.Item3;
-        OnPropertyChanged("Setting");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -11550,21 +13746,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt64(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Setting = tmp;
-          OnPropertyChanged("Setting");
+          OnSettingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinSetting = tmp;
-          OnPropertyChanged("MinSetting");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxSetting = tmp;
-          OnPropertyChanged("MaxSetting");
-        }
-        */
   
         return;
       }
@@ -11612,19 +13795,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Setting" /></summary>
     public System.Single? MaxSetting;
   
+    private event EventHandler<System.Single> _SettingChanged;
+    private void OnSettingChanged(System.Single v) {
+      _Setting = v;
+      OnPropertyChanged("Setting");
+      var handler = _SettingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Setting changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSetting" /> to update
+    /// the value of Setting once.
+    /// </remarks>
+    public event EventHandler<System.Single> SettingChanged
+    {
+      add {
+        lock (EventLock) {
+          _SettingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SettingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Setting" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSettingChanged" />.
+    /// </remarks>
     public async Task FetchSetting() {
       try {
         var tmp = await GetSetting();
   
-        _Setting = tmp.Item1;
+        OnSettingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinSetting = tmp.Item2;
         if (tmp.Count > 2)
           MaxSetting = tmp.Item3;
-        OnPropertyChanged("Setting");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -11742,21 +13961,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Setting = tmp;
-          OnPropertyChanged("Setting");
+          OnSettingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinSetting = tmp;
-          OnPropertyChanged("MinSetting");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxSetting = tmp;
-          OnPropertyChanged("MaxSetting");
-        }
-        */
   
         return;
       }
@@ -11804,19 +14010,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Setting" /></summary>
     public System.Double? MaxSetting;
   
+    private event EventHandler<System.Double> _SettingChanged;
+    private void OnSettingChanged(System.Double v) {
+      _Setting = v;
+      OnPropertyChanged("Setting");
+      var handler = _SettingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Setting changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSetting" /> to update
+    /// the value of Setting once.
+    /// </remarks>
+    public event EventHandler<System.Double> SettingChanged
+    {
+      add {
+        lock (EventLock) {
+          _SettingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SettingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Setting" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSettingChanged" />.
+    /// </remarks>
     public async Task FetchSetting() {
       try {
         var tmp = await GetSetting();
   
-        _Setting = tmp.Item1;
+        OnSettingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinSetting = tmp.Item2;
         if (tmp.Count > 2)
           MaxSetting = tmp.Item3;
-        OnPropertyChanged("Setting");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -11934,21 +14176,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeDouble(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Setting = tmp;
-          OnPropertyChanged("Setting");
+          OnSettingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinSetting = tmp;
-          OnPropertyChanged("MinSetting");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxSetting = tmp;
-          OnPropertyChanged("MaxSetting");
-        }
-        */
   
         return;
       }
@@ -11988,18 +14217,58 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Value.
+    /// </summary>
+    // private System.String _Setting;
   
     private System.UInt16? _MaxLen;
+  
+    private event EventHandler<System.UInt16> _MaxLenChanged;
+    private void OnMaxLenChanged(System.UInt16 v) {
+      _MaxLen = v;
+      OnPropertyChanged("MaxLen");
+      var handler = _MaxLenChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when MaxLen changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchMaxLen" /> to update
+    /// the value of MaxLen once.
+    /// </remarks>
+    public event EventHandler<System.UInt16> MaxLenChanged
+    {
+      add {
+        lock (EventLock) {
+          _MaxLenChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _MaxLenChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
   
     /// <summary>
     /// Fetches <see cref="MaxLen" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnMaxLenChanged" />.
+    /// </remarks>
     public async Task FetchMaxLen() {
       try {
         var tmp = await GetMaxLen();
   
-        _MaxLen = tmp;
-        OnPropertyChanged("MaxLen");
+        OnMaxLenChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -12113,8 +14382,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt16(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _MaxLen = tmp;
-          OnPropertyChanged("MaxLen");
+          OnMaxLenChanged(tmp);
         }
   
         return;
@@ -12157,15 +14425,51 @@ namespace DeusO.AES70.Controller {
   
     private BitArray _Bitstring;
   
+    private event EventHandler<BitArray> _BitstringChanged;
+    private void OnBitstringChanged(BitArray v) {
+      _Bitstring = v;
+      OnPropertyChanged("Bitstring");
+      var handler = _BitstringChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Bitstring changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchBitstring" /> to update
+    /// the value of Bitstring once.
+    /// </remarks>
+    public event EventHandler<BitArray> BitstringChanged
+    {
+      add {
+        lock (EventLock) {
+          _BitstringChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _BitstringChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Bitstring" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnBitstringChanged" />.
+    /// </remarks>
     public async Task FetchBitstring() {
       try {
         var tmp = await GetBitstring();
   
-        _Bitstring = tmp;
-        OnPropertyChanged("Bitstring");
+        OnBitstringChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -12185,6 +14489,7 @@ namespace DeusO.AES70.Controller {
         HandleAsyncError(SetBitstring(value));
       }
     }
+  
   
   
     public OcaBitstringActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
@@ -12339,8 +14644,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeBitstring(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Bitstring = tmp;
-          OnPropertyChanged("Bitstring");
+          OnBitstringChanged(tmp);
         }
   
         return;
@@ -12384,15 +14688,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaSensorReadingState _ReadingState;
   
+    private event EventHandler<OcaSensorReadingState> _ReadingStateChanged;
+    private void OnReadingStateChanged(OcaSensorReadingState v) {
+      _ReadingState = v;
+      OnPropertyChanged("ReadingState");
+      var handler = _ReadingStateChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ReadingState changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchReadingState" /> to update
+    /// the value of ReadingState once.
+    /// </remarks>
+    public event EventHandler<OcaSensorReadingState> ReadingStateChanged
+    {
+      add {
+        lock (EventLock) {
+          _ReadingStateChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ReadingStateChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ReadingState" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnReadingStateChanged" />.
+    /// </remarks>
     public async Task FetchReadingState() {
       try {
         var tmp = await GetReadingState();
   
-        _ReadingState = tmp;
-        OnPropertyChanged("ReadingState");
+        OnReadingStateChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -12460,8 +14800,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaSensorReadingState>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ReadingState = tmp;
-          OnPropertyChanged("ReadingState");
+          OnReadingStateChanged(tmp);
         }
   
         return;
@@ -12510,19 +14849,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.Single? MaxReading;
   
+    private event EventHandler<System.Single> _ReadingChanged;
+    private void OnReadingChanged(System.Single v) {
+      _Reading = v;
+      OnPropertyChanged("Reading");
+      var handler = _ReadingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Reading changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchReading" /> to update
+    /// the value of Reading once.
+    /// </remarks>
+    public event EventHandler<System.Single> ReadingChanged
+    {
+      add {
+        lock (EventLock) {
+          _ReadingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ReadingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Reading" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnReadingChanged" />.
+    /// </remarks>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
   
-        _Reading = tmp.Item1;
+        OnReadingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinReading = tmp.Item2;
         if (tmp.Count > 2)
           MaxReading = tmp.Item3;
-        OnPropertyChanged("Reading");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -12608,21 +14983,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Reading = tmp;
-          OnPropertyChanged("Reading");
+          OnReadingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinReading = tmp;
-          OnPropertyChanged("MinReading");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxReading = tmp;
-          OnPropertyChanged("MaxReading");
-        }
-        */
   
         return;
       }
@@ -12666,15 +15028,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaLevelMeterLaw _Law;
   
+    private event EventHandler<OcaLevelMeterLaw> _LawChanged;
+    private void OnLawChanged(OcaLevelMeterLaw v) {
+      _Law = v;
+      OnPropertyChanged("Law");
+      var handler = _LawChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Law changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchLaw" /> to update
+    /// the value of Law once.
+    /// </remarks>
+    public event EventHandler<OcaLevelMeterLaw> LawChanged
+    {
+      add {
+        lock (EventLock) {
+          _LawChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _LawChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Law" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnLawChanged" />.
+    /// </remarks>
     public async Task FetchLaw() {
       try {
         var tmp = await GetLaw();
   
-        _Law = tmp;
-        OnPropertyChanged("Law");
+        OnLawChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -12774,8 +15172,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaLevelMeterLaw>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Law = tmp;
-          OnPropertyChanged("Law");
+          OnLawChanged(tmp);
         }
   
         return;
@@ -12824,19 +15221,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.Single? MaxReading;
   
+    private event EventHandler<System.Single> _ReadingChanged;
+    private void OnReadingChanged(System.Single v) {
+      _Reading = v;
+      OnPropertyChanged("Reading");
+      var handler = _ReadingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Reading changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchReading" /> to update
+    /// the value of Reading once.
+    /// </remarks>
+    public event EventHandler<System.Single> ReadingChanged
+    {
+      add {
+        lock (EventLock) {
+          _ReadingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ReadingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Reading" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnReadingChanged" />.
+    /// </remarks>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
   
-        _Reading = tmp.Item1;
+        OnReadingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinReading = tmp.Item2;
         if (tmp.Count > 2)
           MaxReading = tmp.Item3;
-        OnPropertyChanged("Reading");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -12922,21 +15355,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Reading = tmp;
-          OnPropertyChanged("Reading");
+          OnReadingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinReading = tmp;
-          OnPropertyChanged("MinReading");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxReading = tmp;
-          OnPropertyChanged("MaxReading");
-        }
-        */
   
         return;
       }
@@ -12984,19 +15404,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.Single? MaxReading;
   
+    private event EventHandler<System.Single> _ReadingChanged;
+    private void OnReadingChanged(System.Single v) {
+      _Reading = v;
+      OnPropertyChanged("Reading");
+      var handler = _ReadingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Reading changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchReading" /> to update
+    /// the value of Reading once.
+    /// </remarks>
+    public event EventHandler<System.Single> ReadingChanged
+    {
+      add {
+        lock (EventLock) {
+          _ReadingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ReadingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Reading" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnReadingChanged" />.
+    /// </remarks>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
   
-        _Reading = tmp.Item1;
+        OnReadingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinReading = tmp.Item2;
         if (tmp.Count > 2)
           MaxReading = tmp.Item3;
-        OnPropertyChanged("Reading");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -13082,21 +15538,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Reading = tmp;
-          OnPropertyChanged("Reading");
+          OnReadingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinReading = tmp;
-          OnPropertyChanged("MinReading");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxReading = tmp;
-          OnPropertyChanged("MaxReading");
-        }
-        */
   
         return;
       }
@@ -13144,19 +15587,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.Single? MaxReading;
   
+    private event EventHandler<System.Single> _ReadingChanged;
+    private void OnReadingChanged(System.Single v) {
+      _Reading = v;
+      OnPropertyChanged("Reading");
+      var handler = _ReadingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Reading changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchReading" /> to update
+    /// the value of Reading once.
+    /// </remarks>
+    public event EventHandler<System.Single> ReadingChanged
+    {
+      add {
+        lock (EventLock) {
+          _ReadingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ReadingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Reading" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnReadingChanged" />.
+    /// </remarks>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
   
-        _Reading = tmp.Item1;
+        OnReadingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinReading = tmp.Item2;
         if (tmp.Count > 2)
           MaxReading = tmp.Item3;
-        OnPropertyChanged("Reading");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -13242,21 +15721,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Reading = tmp;
-          OnPropertyChanged("Reading");
+          OnReadingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinReading = tmp;
-          OnPropertyChanged("MinReading");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxReading = tmp;
-          OnPropertyChanged("MaxReading");
-        }
-        */
   
         return;
       }
@@ -13304,7 +15770,6 @@ namespace DeusO.AES70.Controller {
     public OcaIdentificationSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
   
-    private readonly object IdentifyLock = new object();
     private event EventHandler _Identify;
     
     private void _IdentifyHandler(object sender, Parameters p) {
@@ -13322,7 +15787,7 @@ namespace DeusO.AES70.Controller {
     public event EventHandler Identify
     {
       add {
-        lock (IdentifyLock) {
+        lock (EventLock) {
           if (_Identify == null) {
             // subscribe
             HandleAsyncError(
@@ -13332,7 +15797,7 @@ namespace DeusO.AES70.Controller {
         }
       }
       remove {
-        lock (IdentifyLock) {
+        lock (EventLock) {
           _Identify -= value;
           if (_Identify == null) {
             HandleAsyncError(
@@ -13371,19 +15836,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.Single? MaxReading;
   
+    private event EventHandler<System.Single> _ReadingChanged;
+    private void OnReadingChanged(System.Single v) {
+      _Reading = v;
+      OnPropertyChanged("Reading");
+      var handler = _ReadingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Reading changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchReading" /> to update
+    /// the value of Reading once.
+    /// </remarks>
+    public event EventHandler<System.Single> ReadingChanged
+    {
+      add {
+        lock (EventLock) {
+          _ReadingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ReadingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Reading" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnReadingChanged" />.
+    /// </remarks>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
   
-        _Reading = tmp.Item1;
+        OnReadingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinReading = tmp.Item2;
         if (tmp.Count > 2)
           MaxReading = tmp.Item3;
-        OnPropertyChanged("Reading");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -13469,21 +15970,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Reading = tmp;
-          OnPropertyChanged("Reading");
+          OnReadingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinReading = tmp;
-          OnPropertyChanged("MinReading");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxReading = tmp;
-          OnPropertyChanged("MaxReading");
-        }
-        */
   
         return;
       }
@@ -13531,19 +16019,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.Single? MaxReading;
   
+    private event EventHandler<System.Single> _ReadingChanged;
+    private void OnReadingChanged(System.Single v) {
+      _Reading = v;
+      OnPropertyChanged("Reading");
+      var handler = _ReadingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Reading changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchReading" /> to update
+    /// the value of Reading once.
+    /// </remarks>
+    public event EventHandler<System.Single> ReadingChanged
+    {
+      add {
+        lock (EventLock) {
+          _ReadingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ReadingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Reading" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnReadingChanged" />.
+    /// </remarks>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
   
-        _Reading = tmp.Item1;
+        OnReadingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinReading = tmp.Item2;
         if (tmp.Count > 2)
           MaxReading = tmp.Item3;
-        OnPropertyChanged("Reading");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -13629,21 +16153,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Reading = tmp;
-          OnPropertyChanged("Reading");
+          OnReadingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinReading = tmp;
-          OnPropertyChanged("MinReading");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxReading = tmp;
-          OnPropertyChanged("MaxReading");
-        }
-        */
   
         return;
       }
@@ -13691,19 +16202,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Reading" /></summary>
     public OcaImpedance MaxReading;
   
+    private event EventHandler<OcaImpedance> _ReadingChanged;
+    private void OnReadingChanged(OcaImpedance v) {
+      _Reading = v;
+      OnPropertyChanged("Reading");
+      var handler = _ReadingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Reading changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchReading" /> to update
+    /// the value of Reading once.
+    /// </remarks>
+    public event EventHandler<OcaImpedance> ReadingChanged
+    {
+      add {
+        lock (EventLock) {
+          _ReadingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ReadingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Reading" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnReadingChanged" />.
+    /// </remarks>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
   
-        _Reading = tmp.Item1;
+        OnReadingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinReading = tmp.Item2;
         if (tmp.Count > 2)
           MaxReading = tmp.Item3;
-        OnPropertyChanged("Reading");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -13789,21 +16336,8 @@ namespace DeusO.AES70.Controller {
         OcaImpedance.OCP1Decode(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Reading = tmp;
-          OnPropertyChanged("Reading");
+          OnReadingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinReading = tmp;
-          OnPropertyChanged("MinReading");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxReading = tmp;
-          OnPropertyChanged("MaxReading");
-        }
-        */
   
         return;
       }
@@ -13871,15 +16405,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Boolean? _Reading;
   
+    private event EventHandler<System.Boolean> _ReadingChanged;
+    private void OnReadingChanged(System.Boolean v) {
+      _Reading = v;
+      OnPropertyChanged("Reading");
+      var handler = _ReadingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Reading changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchReading" /> to update
+    /// the value of Reading once.
+    /// </remarks>
+    public event EventHandler<System.Boolean> ReadingChanged
+    {
+      add {
+        lock (EventLock) {
+          _ReadingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ReadingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Reading" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnReadingChanged" />.
+    /// </remarks>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
   
-        _Reading = tmp;
-        OnPropertyChanged("Reading");
+        OnReadingChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -13946,8 +16516,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeBoolean(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Reading = tmp;
-          OnPropertyChanged("Reading");
+          OnReadingChanged(tmp);
         }
   
         return;
@@ -13996,19 +16565,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.SByte? MaxReading;
   
+    private event EventHandler<System.SByte> _ReadingChanged;
+    private void OnReadingChanged(System.SByte v) {
+      _Reading = v;
+      OnPropertyChanged("Reading");
+      var handler = _ReadingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Reading changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchReading" /> to update
+    /// the value of Reading once.
+    /// </remarks>
+    public event EventHandler<System.SByte> ReadingChanged
+    {
+      add {
+        lock (EventLock) {
+          _ReadingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ReadingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Reading" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnReadingChanged" />.
+    /// </remarks>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
   
-        _Reading = tmp.Item1;
+        OnReadingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinReading = tmp.Item2;
         if (tmp.Count > 2)
           MaxReading = tmp.Item3;
-        OnPropertyChanged("Reading");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -14094,21 +16699,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeInt8(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Reading = tmp;
-          OnPropertyChanged("Reading");
+          OnReadingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinReading = tmp;
-          OnPropertyChanged("MinReading");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxReading = tmp;
-          OnPropertyChanged("MaxReading");
-        }
-        */
   
         return;
       }
@@ -14156,19 +16748,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.Int16? MaxReading;
   
+    private event EventHandler<System.Int16> _ReadingChanged;
+    private void OnReadingChanged(System.Int16 v) {
+      _Reading = v;
+      OnPropertyChanged("Reading");
+      var handler = _ReadingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Reading changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchReading" /> to update
+    /// the value of Reading once.
+    /// </remarks>
+    public event EventHandler<System.Int16> ReadingChanged
+    {
+      add {
+        lock (EventLock) {
+          _ReadingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ReadingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Reading" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnReadingChanged" />.
+    /// </remarks>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
   
-        _Reading = tmp.Item1;
+        OnReadingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinReading = tmp.Item2;
         if (tmp.Count > 2)
           MaxReading = tmp.Item3;
-        OnPropertyChanged("Reading");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -14254,21 +16882,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeInt16(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Reading = tmp;
-          OnPropertyChanged("Reading");
+          OnReadingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinReading = tmp;
-          OnPropertyChanged("MinReading");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxReading = tmp;
-          OnPropertyChanged("MaxReading");
-        }
-        */
   
         return;
       }
@@ -14316,19 +16931,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.Int32? MaxReading;
   
+    private event EventHandler<System.Int32> _ReadingChanged;
+    private void OnReadingChanged(System.Int32 v) {
+      _Reading = v;
+      OnPropertyChanged("Reading");
+      var handler = _ReadingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Reading changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchReading" /> to update
+    /// the value of Reading once.
+    /// </remarks>
+    public event EventHandler<System.Int32> ReadingChanged
+    {
+      add {
+        lock (EventLock) {
+          _ReadingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ReadingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Reading" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnReadingChanged" />.
+    /// </remarks>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
   
-        _Reading = tmp.Item1;
+        OnReadingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinReading = tmp.Item2;
         if (tmp.Count > 2)
           MaxReading = tmp.Item3;
-        OnPropertyChanged("Reading");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -14414,21 +17065,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeInt32(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Reading = tmp;
-          OnPropertyChanged("Reading");
+          OnReadingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinReading = tmp;
-          OnPropertyChanged("MinReading");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxReading = tmp;
-          OnPropertyChanged("MaxReading");
-        }
-        */
   
         return;
       }
@@ -14476,19 +17114,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.Int64? MaxReading;
   
+    private event EventHandler<System.Int64> _ReadingChanged;
+    private void OnReadingChanged(System.Int64 v) {
+      _Reading = v;
+      OnPropertyChanged("Reading");
+      var handler = _ReadingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Reading changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchReading" /> to update
+    /// the value of Reading once.
+    /// </remarks>
+    public event EventHandler<System.Int64> ReadingChanged
+    {
+      add {
+        lock (EventLock) {
+          _ReadingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ReadingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Reading" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnReadingChanged" />.
+    /// </remarks>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
   
-        _Reading = tmp.Item1;
+        OnReadingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinReading = tmp.Item2;
         if (tmp.Count > 2)
           MaxReading = tmp.Item3;
-        OnPropertyChanged("Reading");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -14574,21 +17248,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeInt64(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Reading = tmp;
-          OnPropertyChanged("Reading");
+          OnReadingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinReading = tmp;
-          OnPropertyChanged("MinReading");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxReading = tmp;
-          OnPropertyChanged("MaxReading");
-        }
-        */
   
         return;
       }
@@ -14636,19 +17297,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.Byte? MaxReading;
   
+    private event EventHandler<System.Byte> _ReadingChanged;
+    private void OnReadingChanged(System.Byte v) {
+      _Reading = v;
+      OnPropertyChanged("Reading");
+      var handler = _ReadingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Reading changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchReading" /> to update
+    /// the value of Reading once.
+    /// </remarks>
+    public event EventHandler<System.Byte> ReadingChanged
+    {
+      add {
+        lock (EventLock) {
+          _ReadingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ReadingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Reading" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnReadingChanged" />.
+    /// </remarks>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
   
-        _Reading = tmp.Item1;
+        OnReadingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinReading = tmp.Item2;
         if (tmp.Count > 2)
           MaxReading = tmp.Item3;
-        OnPropertyChanged("Reading");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -14734,21 +17431,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt8(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Reading = tmp;
-          OnPropertyChanged("Reading");
+          OnReadingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinReading = tmp;
-          OnPropertyChanged("MinReading");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxReading = tmp;
-          OnPropertyChanged("MaxReading");
-        }
-        */
   
         return;
       }
@@ -14796,19 +17480,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.UInt16? MaxReading;
   
+    private event EventHandler<System.UInt16> _ReadingChanged;
+    private void OnReadingChanged(System.UInt16 v) {
+      _Reading = v;
+      OnPropertyChanged("Reading");
+      var handler = _ReadingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Reading changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchReading" /> to update
+    /// the value of Reading once.
+    /// </remarks>
+    public event EventHandler<System.UInt16> ReadingChanged
+    {
+      add {
+        lock (EventLock) {
+          _ReadingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ReadingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Reading" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnReadingChanged" />.
+    /// </remarks>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
   
-        _Reading = tmp.Item1;
+        OnReadingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinReading = tmp.Item2;
         if (tmp.Count > 2)
           MaxReading = tmp.Item3;
-        OnPropertyChanged("Reading");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -14894,21 +17614,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt16(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Reading = tmp;
-          OnPropertyChanged("Reading");
+          OnReadingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinReading = tmp;
-          OnPropertyChanged("MinReading");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxReading = tmp;
-          OnPropertyChanged("MaxReading");
-        }
-        */
   
         return;
       }
@@ -14956,19 +17663,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.UInt32? MaxReading;
   
+    private event EventHandler<System.UInt32> _ReadingChanged;
+    private void OnReadingChanged(System.UInt32 v) {
+      _Reading = v;
+      OnPropertyChanged("Reading");
+      var handler = _ReadingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Reading changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchReading" /> to update
+    /// the value of Reading once.
+    /// </remarks>
+    public event EventHandler<System.UInt32> ReadingChanged
+    {
+      add {
+        lock (EventLock) {
+          _ReadingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ReadingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Reading" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnReadingChanged" />.
+    /// </remarks>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
   
-        _Reading = tmp.Item1;
+        OnReadingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinReading = tmp.Item2;
         if (tmp.Count > 2)
           MaxReading = tmp.Item3;
-        OnPropertyChanged("Reading");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -15054,21 +17797,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt32(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Reading = tmp;
-          OnPropertyChanged("Reading");
+          OnReadingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinReading = tmp;
-          OnPropertyChanged("MinReading");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxReading = tmp;
-          OnPropertyChanged("MaxReading");
-        }
-        */
   
         return;
       }
@@ -15116,19 +17846,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.UInt64? MaxReading;
   
+    private event EventHandler<System.UInt64> _ReadingChanged;
+    private void OnReadingChanged(System.UInt64 v) {
+      _Reading = v;
+      OnPropertyChanged("Reading");
+      var handler = _ReadingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Reading changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchReading" /> to update
+    /// the value of Reading once.
+    /// </remarks>
+    public event EventHandler<System.UInt64> ReadingChanged
+    {
+      add {
+        lock (EventLock) {
+          _ReadingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ReadingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Reading" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnReadingChanged" />.
+    /// </remarks>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
   
-        _Reading = tmp.Item1;
+        OnReadingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinReading = tmp.Item2;
         if (tmp.Count > 2)
           MaxReading = tmp.Item3;
-        OnPropertyChanged("Reading");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -15214,21 +17980,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt64(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Reading = tmp;
-          OnPropertyChanged("Reading");
+          OnReadingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinReading = tmp;
-          OnPropertyChanged("MinReading");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxReading = tmp;
-          OnPropertyChanged("MaxReading");
-        }
-        */
   
         return;
       }
@@ -15276,19 +18029,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.Single? MaxReading;
   
+    private event EventHandler<System.Single> _ReadingChanged;
+    private void OnReadingChanged(System.Single v) {
+      _Reading = v;
+      OnPropertyChanged("Reading");
+      var handler = _ReadingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Reading changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchReading" /> to update
+    /// the value of Reading once.
+    /// </remarks>
+    public event EventHandler<System.Single> ReadingChanged
+    {
+      add {
+        lock (EventLock) {
+          _ReadingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ReadingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Reading" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnReadingChanged" />.
+    /// </remarks>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
   
-        _Reading = tmp.Item1;
+        OnReadingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinReading = tmp.Item2;
         if (tmp.Count > 2)
           MaxReading = tmp.Item3;
-        OnPropertyChanged("Reading");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -15374,21 +18163,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Reading = tmp;
-          OnPropertyChanged("Reading");
+          OnReadingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinReading = tmp;
-          OnPropertyChanged("MinReading");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxReading = tmp;
-          OnPropertyChanged("MaxReading");
-        }
-        */
   
         return;
       }
@@ -15436,19 +18212,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Reading" /></summary>
     public System.Double? MaxReading;
   
+    private event EventHandler<System.Double> _ReadingChanged;
+    private void OnReadingChanged(System.Double v) {
+      _Reading = v;
+      OnPropertyChanged("Reading");
+      var handler = _ReadingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Reading changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchReading" /> to update
+    /// the value of Reading once.
+    /// </remarks>
+    public event EventHandler<System.Double> ReadingChanged
+    {
+      add {
+        lock (EventLock) {
+          _ReadingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ReadingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Reading" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnReadingChanged" />.
+    /// </remarks>
     public async Task FetchReading() {
       try {
         var tmp = await GetReading();
   
-        _Reading = tmp.Item1;
+        OnReadingChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinReading = tmp.Item2;
         if (tmp.Count > 2)
           MaxReading = tmp.Item3;
-        OnPropertyChanged("Reading");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -15534,21 +18346,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeDouble(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Reading = tmp;
-          OnPropertyChanged("Reading");
+          OnReadingChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinReading = tmp;
-          OnPropertyChanged("MinReading");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxReading = tmp;
-          OnPropertyChanged("MaxReading");
-        }
-        */
   
         return;
       }
@@ -15590,15 +18389,51 @@ namespace DeusO.AES70.Controller {
   
     private System.String _String;
   
+    private event EventHandler<System.String> _StringChanged;
+    private void OnStringChanged(System.String v) {
+      _String = v;
+      OnPropertyChanged("String");
+      var handler = _StringChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when String changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchString" /> to update
+    /// the value of String once.
+    /// </remarks>
+    public event EventHandler<System.String> StringChanged
+    {
+      add {
+        lock (EventLock) {
+          _StringChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StringChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="String" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStringChanged" />.
+    /// </remarks>
     public async Task FetchString() {
       try {
         var tmp = await GetString();
   
-        _String = tmp;
-        OnPropertyChanged("String");
+        OnStringChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -15618,15 +18453,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt16? _MaxLen;
   
+    private event EventHandler<System.UInt16> _MaxLenChanged;
+    private void OnMaxLenChanged(System.UInt16 v) {
+      _MaxLen = v;
+      OnPropertyChanged("MaxLen");
+      var handler = _MaxLenChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when MaxLen changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchMaxLen" /> to update
+    /// the value of MaxLen once.
+    /// </remarks>
+    public event EventHandler<System.UInt16> MaxLenChanged
+    {
+      add {
+        lock (EventLock) {
+          _MaxLenChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _MaxLenChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="MaxLen" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnMaxLenChanged" />.
+    /// </remarks>
     public async Task FetchMaxLen() {
       try {
         var tmp = await GetMaxLen();
   
-        _MaxLen = tmp;
-        OnPropertyChanged("MaxLen");
+        OnMaxLenChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -15747,8 +18618,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeString(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _String = tmp;
-          OnPropertyChanged("String");
+          OnStringChanged(tmp);
         }
   
         return;
@@ -15759,8 +18629,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt16(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _MaxLen = tmp;
-          OnPropertyChanged("MaxLen");
+          OnMaxLenChanged(tmp);
         }
   
         return;
@@ -15804,15 +18673,51 @@ namespace DeusO.AES70.Controller {
   
     private BitArray _BitString;
   
+    private event EventHandler<BitArray> _BitStringChanged;
+    private void OnBitStringChanged(BitArray v) {
+      _BitString = v;
+      OnPropertyChanged("BitString");
+      var handler = _BitStringChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when BitString changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchBitString" /> to update
+    /// the value of BitString once.
+    /// </remarks>
+    public event EventHandler<BitArray> BitStringChanged
+    {
+      add {
+        lock (EventLock) {
+          _BitStringChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _BitStringChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="BitString" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnBitStringChanged" />.
+    /// </remarks>
     public async Task FetchBitString() {
       try {
         var tmp = await GetBitString();
   
-        _BitString = tmp;
-        OnPropertyChanged("BitString");
+        OnBitStringChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -15928,8 +18833,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeBitstring(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _BitString = tmp;
-          OnPropertyChanged("BitString");
+          OnBitStringChanged(tmp);
         }
   
         return;
@@ -15980,15 +18884,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32? _Type;
   
+    private event EventHandler<System.UInt32> _TypeChanged;
+    private void OnTypeChanged(System.UInt32 v) {
+      _Type = v;
+      OnPropertyChanged("Type");
+      var handler = _TypeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Type changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchType" /> to update
+    /// the value of Type once.
+    /// </remarks>
+    public event EventHandler<System.UInt32> TypeChanged
+    {
+      add {
+        lock (EventLock) {
+          _TypeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _TypeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Type" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnTypeChanged" />.
+    /// </remarks>
     public async Task FetchType() {
       try {
         var tmp = await GetBlockType();
   
-        _Type = tmp;
-        OnPropertyChanged("Type");
+        OnTypeChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -16012,15 +18952,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaObjectIdentification[] _Members;
   
+    private event EventHandler<OcaObjectIdentification[]> _MembersChanged;
+    private void OnMembersChanged(OcaObjectIdentification[] v) {
+      _Members = v;
+      OnPropertyChanged("Members");
+      var handler = _MembersChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Members changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchMembers" /> to update
+    /// the value of Members once.
+    /// </remarks>
+    public event EventHandler<OcaObjectIdentification[]> MembersChanged
+    {
+      add {
+        lock (EventLock) {
+          _MembersChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _MembersChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Members" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnMembersChanged" />.
+    /// </remarks>
     public async Task FetchMembers() {
       try {
         var tmp = await GetMembers();
   
-        _Members = tmp;
-        OnPropertyChanged("Members");
+        OnMembersChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -16040,15 +19016,51 @@ namespace DeusO.AES70.Controller {
   
     private Dictionary<System.UInt16, OcaSignalPath> _SignalPaths;
   
+    private event EventHandler<Dictionary<System.UInt16, OcaSignalPath>> _SignalPathsChanged;
+    private void OnSignalPathsChanged(Dictionary<System.UInt16, OcaSignalPath> v) {
+      _SignalPaths = v;
+      OnPropertyChanged("SignalPaths");
+      var handler = _SignalPathsChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when SignalPaths changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSignalPaths" /> to update
+    /// the value of SignalPaths once.
+    /// </remarks>
+    public event EventHandler<Dictionary<System.UInt16, OcaSignalPath>> SignalPathsChanged
+    {
+      add {
+        lock (EventLock) {
+          _SignalPathsChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SignalPathsChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="SignalPaths" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSignalPathsChanged" />.
+    /// </remarks>
     public async Task FetchSignalPaths() {
       try {
         var tmp = await GetSignalPaths();
   
-        _SignalPaths = tmp;
-        OnPropertyChanged("SignalPaths");
+        OnSignalPathsChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -16068,15 +19080,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt16? _MostRecentParamSetIdentifier;
   
+    private event EventHandler<System.UInt16> _MostRecentParamSetIdentifierChanged;
+    private void OnMostRecentParamSetIdentifierChanged(System.UInt16 v) {
+      _MostRecentParamSetIdentifier = v;
+      OnPropertyChanged("MostRecentParamSetIdentifier");
+      var handler = _MostRecentParamSetIdentifierChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when MostRecentParamSetIdentifier changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchMostRecentParamSetIdentifier" /> to update
+    /// the value of MostRecentParamSetIdentifier once.
+    /// </remarks>
+    public event EventHandler<System.UInt16> MostRecentParamSetIdentifierChanged
+    {
+      add {
+        lock (EventLock) {
+          _MostRecentParamSetIdentifierChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _MostRecentParamSetIdentifierChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="MostRecentParamSetIdentifier" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnMostRecentParamSetIdentifierChanged" />.
+    /// </remarks>
     public async Task FetchMostRecentParamSetIdentifier() {
       try {
         var tmp = await GetMostRecentParamSetIdentifier();
   
-        _MostRecentParamSetIdentifier = tmp;
-        OnPropertyChanged("MostRecentParamSetIdentifier");
+        OnMostRecentParamSetIdentifierChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -16097,15 +19145,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaGlobalBlockTypeIdentifier _GlobalType;
   
+    private event EventHandler<OcaGlobalBlockTypeIdentifier> _GlobalTypeChanged;
+    private void OnGlobalTypeChanged(OcaGlobalBlockTypeIdentifier v) {
+      _GlobalType = v;
+      OnPropertyChanged("GlobalType");
+      var handler = _GlobalTypeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when GlobalType changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchGlobalType" /> to update
+    /// the value of GlobalType once.
+    /// </remarks>
+    public event EventHandler<OcaGlobalBlockTypeIdentifier> GlobalTypeChanged
+    {
+      add {
+        lock (EventLock) {
+          _GlobalTypeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _GlobalTypeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="GlobalType" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnGlobalTypeChanged" />.
+    /// </remarks>
     public async Task FetchGlobalType() {
       try {
         var tmp = await GetGlobalType();
   
-        _GlobalType = tmp;
-        OnPropertyChanged("GlobalType");
+        OnGlobalTypeChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -16126,15 +19210,51 @@ namespace DeusO.AES70.Controller {
   
     private Dictionary<System.UInt32, System.UInt32> _ONoMap;
   
+    private event EventHandler<Dictionary<System.UInt32, System.UInt32>> _ONoMapChanged;
+    private void OnONoMapChanged(Dictionary<System.UInt32, System.UInt32> v) {
+      _ONoMap = v;
+      OnPropertyChanged("ONoMap");
+      var handler = _ONoMapChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ONoMap changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchONoMap" /> to update
+    /// the value of ONoMap once.
+    /// </remarks>
+    public event EventHandler<Dictionary<System.UInt32, System.UInt32>> ONoMapChanged
+    {
+      add {
+        lock (EventLock) {
+          _ONoMapChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ONoMapChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ONoMap" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnONoMapChanged" />.
+    /// </remarks>
     public async Task FetchONoMap() {
       try {
         var tmp = await GetONoMap();
   
-        _ONoMap = tmp;
-        OnPropertyChanged("ONoMap");
+        OnONoMapChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -16683,8 +19803,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt32(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Type = tmp;
-          OnPropertyChanged("Type");
+          OnTypeChanged(tmp);
         }
   
         return;
@@ -16695,8 +19814,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<OcaObjectIdentification>(OcaObjectIdentification.OCP1Decode)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Members = tmp;
-          OnPropertyChanged("Members");
+          OnMembersChanged(tmp);
         }
   
         return;
@@ -16707,8 +19825,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderMap<System.UInt16, OcaSignalPath>(OCP1.DecodeUInt16, OcaSignalPath.OCP1Decode)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _SignalPaths = tmp;
-          OnPropertyChanged("SignalPaths");
+          OnSignalPathsChanged(tmp);
         }
   
         return;
@@ -16719,8 +19836,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt16(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _MostRecentParamSetIdentifier = tmp;
-          OnPropertyChanged("MostRecentParamSetIdentifier");
+          OnMostRecentParamSetIdentifierChanged(tmp);
         }
   
         return;
@@ -16731,8 +19847,7 @@ namespace DeusO.AES70.Controller {
         OcaGlobalBlockTypeIdentifier.OCP1Decode(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _GlobalType = tmp;
-          OnPropertyChanged("GlobalType");
+          OnGlobalTypeChanged(tmp);
         }
   
         return;
@@ -16743,8 +19858,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderMap<System.UInt32, System.UInt32>(OCP1.DecodeUInt32, OCP1.DecodeUInt32)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ONoMap = tmp;
-          OnPropertyChanged("ONoMap");
+          OnONoMapChanged(tmp);
         }
   
         return;
@@ -16830,15 +19944,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaProtoPort[] _ProtoPorts;
   
+    private event EventHandler<OcaProtoPort[]> _ProtoPortsChanged;
+    private void OnProtoPortsChanged(OcaProtoPort[] v) {
+      _ProtoPorts = v;
+      OnPropertyChanged("ProtoPorts");
+      var handler = _ProtoPortsChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ProtoPorts changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchProtoPorts" /> to update
+    /// the value of ProtoPorts once.
+    /// </remarks>
+    public event EventHandler<OcaProtoPort[]> ProtoPortsChanged
+    {
+      add {
+        lock (EventLock) {
+          _ProtoPortsChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ProtoPortsChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ProtoPorts" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnProtoPortsChanged" />.
+    /// </remarks>
     public async Task FetchProtoPorts() {
       try {
         var tmp = await GetProtoPorts();
   
-        _ProtoPorts = tmp;
-        OnPropertyChanged("ProtoPorts");
+        OnProtoPortsChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -16859,15 +20009,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaProtoObjectIdentification[] _ProtoMembers;
   
+    private event EventHandler<OcaProtoObjectIdentification[]> _ProtoMembersChanged;
+    private void OnProtoMembersChanged(OcaProtoObjectIdentification[] v) {
+      _ProtoMembers = v;
+      OnPropertyChanged("ProtoMembers");
+      var handler = _ProtoMembersChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ProtoMembers changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchProtoMembers" /> to update
+    /// the value of ProtoMembers once.
+    /// </remarks>
+    public event EventHandler<OcaProtoObjectIdentification[]> ProtoMembersChanged
+    {
+      add {
+        lock (EventLock) {
+          _ProtoMembersChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ProtoMembersChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ProtoMembers" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnProtoMembersChanged" />.
+    /// </remarks>
     public async Task FetchProtoMembers() {
       try {
         var tmp = await GetProtoMembers();
   
-        _ProtoMembers = tmp;
-        OnPropertyChanged("ProtoMembers");
+        OnProtoMembersChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -16887,15 +20073,51 @@ namespace DeusO.AES70.Controller {
   
     private Dictionary<System.UInt16, OcaProtoSignalPath> _ProtoSignalPaths;
   
+    private event EventHandler<Dictionary<System.UInt16, OcaProtoSignalPath>> _ProtoSignalPathsChanged;
+    private void OnProtoSignalPathsChanged(Dictionary<System.UInt16, OcaProtoSignalPath> v) {
+      _ProtoSignalPaths = v;
+      OnPropertyChanged("ProtoSignalPaths");
+      var handler = _ProtoSignalPathsChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ProtoSignalPaths changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchProtoSignalPaths" /> to update
+    /// the value of ProtoSignalPaths once.
+    /// </remarks>
+    public event EventHandler<Dictionary<System.UInt16, OcaProtoSignalPath>> ProtoSignalPathsChanged
+    {
+      add {
+        lock (EventLock) {
+          _ProtoSignalPathsChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ProtoSignalPathsChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ProtoSignalPaths" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnProtoSignalPathsChanged" />.
+    /// </remarks>
     public async Task FetchProtoSignalPaths() {
       try {
         var tmp = await GetProtoSignalPaths();
   
-        _ProtoSignalPaths = tmp;
-        OnPropertyChanged("ProtoSignalPaths");
+        OnProtoSignalPathsChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -16915,15 +20137,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaGlobalBlockTypeIdentifier _GlobalType;
   
+    private event EventHandler<OcaGlobalBlockTypeIdentifier> _GlobalTypeChanged;
+    private void OnGlobalTypeChanged(OcaGlobalBlockTypeIdentifier v) {
+      _GlobalType = v;
+      OnPropertyChanged("GlobalType");
+      var handler = _GlobalTypeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when GlobalType changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchGlobalType" /> to update
+    /// the value of GlobalType once.
+    /// </remarks>
+    public event EventHandler<OcaGlobalBlockTypeIdentifier> GlobalTypeChanged
+    {
+      add {
+        lock (EventLock) {
+          _GlobalTypeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _GlobalTypeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="GlobalType" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnGlobalTypeChanged" />.
+    /// </remarks>
     public async Task FetchGlobalType() {
       try {
         var tmp = await GetGlobalType();
   
-        _GlobalType = tmp;
-        OnPropertyChanged("GlobalType");
+        OnGlobalTypeChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -17256,8 +20514,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<OcaProtoPort>(OcaProtoPort.OCP1Decode)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ProtoPorts = tmp;
-          OnPropertyChanged("ProtoPorts");
+          OnProtoPortsChanged(tmp);
         }
   
         return;
@@ -17268,8 +20525,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<OcaProtoObjectIdentification>(OcaProtoObjectIdentification.OCP1Decode)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ProtoMembers = tmp;
-          OnPropertyChanged("ProtoMembers");
+          OnProtoMembersChanged(tmp);
         }
   
         return;
@@ -17280,8 +20536,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderMap<System.UInt16, OcaProtoSignalPath>(OCP1.DecodeUInt16, OcaProtoSignalPath.OCP1Decode)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ProtoSignalPaths = tmp;
-          OnPropertyChanged("ProtoSignalPaths");
+          OnProtoSignalPathsChanged(tmp);
         }
   
         return;
@@ -17292,8 +20547,7 @@ namespace DeusO.AES70.Controller {
         OcaGlobalBlockTypeIdentifier.OCP1Decode(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _GlobalType = tmp;
-          OnPropertyChanged("GlobalType");
+          OnGlobalTypeChanged(tmp);
         }
   
         return;
@@ -17378,21 +20632,78 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Active column index. The active column is the column to which matrix
+    /// proxy method calls will be reflected. Value is zero-relative, i.e. the
+    /// first column is number zero. A value of 65535 means all columns in the
+    /// matrix.
+    /// </summary>
+    // private System.UInt16? _X;
   
+    /// <summary>
+    /// Active row index. The active row is the row to which matrix proxy
+    /// changes will be reflected. Value is zero-relative, i.e. the first row
+    /// is number zero. A value of 65535 means all rows in the matrix.
+    /// </summary>
+    // private System.UInt16? _Y;
   
+    /// <summary>
+    /// Number of columns in the matrix. Readonly in some cases.
+    /// </summary>
+    // private System.UInt16? _xSize;
   
+    /// <summary>
+    /// Number of rows in the matrix. Readonly in some cases.
+    /// </summary>
+    // private System.UInt16? _ySize;
   
     private System.UInt32[,] _Members;
+  
+    private event EventHandler<System.UInt32[,]> _MembersChanged;
+    private void OnMembersChanged(System.UInt32[,] v) {
+      _Members = v;
+      OnPropertyChanged("Members");
+      var handler = _MembersChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Members changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchMembers" /> to update
+    /// the value of Members once.
+    /// </remarks>
+    public event EventHandler<System.UInt32[,]> MembersChanged
+    {
+      add {
+        lock (EventLock) {
+          _MembersChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _MembersChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
   
     /// <summary>
     /// Fetches <see cref="Members" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnMembersChanged" />.
+    /// </remarks>
     public async Task FetchMembers() {
       try {
         var tmp = await GetMembers();
   
-        _Members = tmp;
-        OnPropertyChanged("Members");
+        OnMembersChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -17415,15 +20726,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32? _Proxy;
   
+    private event EventHandler<System.UInt32> _ProxyChanged;
+    private void OnProxyChanged(System.UInt32 v) {
+      _Proxy = v;
+      OnPropertyChanged("Proxy");
+      var handler = _ProxyChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Proxy changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchProxy" /> to update
+    /// the value of Proxy once.
+    /// </remarks>
+    public event EventHandler<System.UInt32> ProxyChanged
+    {
+      add {
+        lock (EventLock) {
+          _ProxyChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ProxyChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Proxy" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnProxyChanged" />.
+    /// </remarks>
     public async Task FetchProxy() {
       try {
         var tmp = await GetProxy();
   
-        _Proxy = tmp;
-        OnPropertyChanged("Proxy");
+        OnProxyChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -17448,15 +20795,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Byte? _PortsPerRow;
   
+    private event EventHandler<System.Byte> _PortsPerRowChanged;
+    private void OnPortsPerRowChanged(System.Byte v) {
+      _PortsPerRow = v;
+      OnPropertyChanged("PortsPerRow");
+      var handler = _PortsPerRowChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when PortsPerRow changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchPortsPerRow" /> to update
+    /// the value of PortsPerRow once.
+    /// </remarks>
+    public event EventHandler<System.Byte> PortsPerRowChanged
+    {
+      add {
+        lock (EventLock) {
+          _PortsPerRowChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _PortsPerRowChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="PortsPerRow" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnPortsPerRowChanged" />.
+    /// </remarks>
     public async Task FetchPortsPerRow() {
       try {
         var tmp = await GetPortsPerRow();
   
-        _PortsPerRow = tmp;
-        OnPropertyChanged("PortsPerRow");
+        OnPortsPerRowChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -17482,15 +20865,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Byte? _PortsPerColumn;
   
+    private event EventHandler<System.Byte> _PortsPerColumnChanged;
+    private void OnPortsPerColumnChanged(System.Byte v) {
+      _PortsPerColumn = v;
+      OnPropertyChanged("PortsPerColumn");
+      var handler = _PortsPerColumnChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when PortsPerColumn changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchPortsPerColumn" /> to update
+    /// the value of PortsPerColumn once.
+    /// </remarks>
+    public event EventHandler<System.Byte> PortsPerColumnChanged
+    {
+      add {
+        lock (EventLock) {
+          _PortsPerColumnChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _PortsPerColumnChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="PortsPerColumn" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnPortsPerColumnChanged" />.
+    /// </remarks>
     public async Task FetchPortsPerColumn() {
       try {
         var tmp = await GetPortsPerColumn();
   
-        _PortsPerColumn = tmp;
-        OnPropertyChanged("PortsPerColumn");
+        OnPortsPerColumnChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -17992,8 +21411,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderMatrix<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Members = tmp;
-          OnPropertyChanged("Members");
+          OnMembersChanged(tmp);
         }
   
         return;
@@ -18004,8 +21422,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt32(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Proxy = tmp;
-          OnPropertyChanged("Proxy");
+          OnProxyChanged(tmp);
         }
   
         return;
@@ -18016,8 +21433,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt8(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _PortsPerRow = tmp;
-          OnPropertyChanged("PortsPerRow");
+          OnPortsPerRowChanged(tmp);
         }
   
         return;
@@ -18028,8 +21444,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt8(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _PortsPerColumn = tmp;
-          OnPropertyChanged("PortsPerColumn");
+          OnPortsPerColumnChanged(tmp);
         }
   
         return;
@@ -18075,15 +21490,51 @@ namespace DeusO.AES70.Controller {
   
     private System.String _Label;
   
+    private event EventHandler<System.String> _LabelChanged;
+    private void OnLabelChanged(System.String v) {
+      _Label = v;
+      OnPropertyChanged("Label");
+      var handler = _LabelChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Label changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchLabel" /> to update
+    /// the value of Label once.
+    /// </remarks>
+    public event EventHandler<System.String> LabelChanged
+    {
+      add {
+        lock (EventLock) {
+          _LabelChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _LabelChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Label" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnLabelChanged" />.
+    /// </remarks>
     public async Task FetchLabel() {
       try {
         var tmp = await GetLabel();
   
-        _Label = tmp;
-        OnPropertyChanged("Label");
+        OnLabelChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -18106,15 +21557,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32? _Owner;
   
+    private event EventHandler<System.UInt32> _OwnerChanged;
+    private void OnOwnerChanged(System.UInt32 v) {
+      _Owner = v;
+      OnPropertyChanged("Owner");
+      var handler = _OwnerChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Owner changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchOwner" /> to update
+    /// the value of Owner once.
+    /// </remarks>
+    public event EventHandler<System.UInt32> OwnerChanged
+    {
+      add {
+        lock (EventLock) {
+          _OwnerChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _OwnerChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Owner" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnOwnerChanged" />.
+    /// </remarks>
     public async Task FetchOwner() {
       try {
         var tmp = await GetOwner();
   
-        _Owner = tmp;
-        OnPropertyChanged("Owner");
+        OnOwnerChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -18264,8 +21751,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeString(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Label = tmp;
-          OnPropertyChanged("Label");
+          OnLabelChanged(tmp);
         }
   
         return;
@@ -18276,8 +21762,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt32(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Owner = tmp;
-          OnPropertyChanged("Owner");
+          OnOwnerChanged(tmp);
         }
   
         return;
@@ -18402,15 +21887,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Boolean? _ActuatorOrSensor;
   
+    private event EventHandler<System.Boolean> _ActuatorOrSensorChanged;
+    private void OnActuatorOrSensorChanged(System.Boolean v) {
+      _ActuatorOrSensor = v;
+      OnPropertyChanged("ActuatorOrSensor");
+      var handler = _ActuatorOrSensorChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ActuatorOrSensor changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchActuatorOrSensor" /> to update
+    /// the value of ActuatorOrSensor once.
+    /// </remarks>
+    public event EventHandler<System.Boolean> ActuatorOrSensorChanged
+    {
+      add {
+        lock (EventLock) {
+          _ActuatorOrSensorChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ActuatorOrSensorChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ActuatorOrSensor" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnActuatorOrSensorChanged" />.
+    /// </remarks>
     public async Task FetchActuatorOrSensor() {
       try {
         var tmp = await GetActuatorOrSensor();
   
-        _ActuatorOrSensor = tmp;
-        OnPropertyChanged("ActuatorOrSensor");
+        OnActuatorOrSensorChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -18435,15 +21956,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaGrouperGroup[] _Groups;
   
+    private event EventHandler<OcaGrouperGroup[]> _GroupsChanged;
+    private void OnGroupsChanged(OcaGrouperGroup[] v) {
+      _Groups = v;
+      OnPropertyChanged("Groups");
+      var handler = _GroupsChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Groups changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchGroups" /> to update
+    /// the value of Groups once.
+    /// </remarks>
+    public event EventHandler<OcaGrouperGroup[]> GroupsChanged
+    {
+      add {
+        lock (EventLock) {
+          _GroupsChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _GroupsChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Groups" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnGroupsChanged" />.
+    /// </remarks>
     public async Task FetchGroups() {
       try {
         var tmp = await GetGroupList();
   
-        _Groups = tmp;
-        OnPropertyChanged("Groups");
+        OnGroupsChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -18464,15 +22021,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaGrouperCitizen[] _Citizens;
   
+    private event EventHandler<OcaGrouperCitizen[]> _CitizensChanged;
+    private void OnCitizensChanged(OcaGrouperCitizen[] v) {
+      _Citizens = v;
+      OnPropertyChanged("Citizens");
+      var handler = _CitizensChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Citizens changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchCitizens" /> to update
+    /// the value of Citizens once.
+    /// </remarks>
+    public event EventHandler<OcaGrouperCitizen[]> CitizensChanged
+    {
+      add {
+        lock (EventLock) {
+          _CitizensChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _CitizensChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Citizens" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnCitizensChanged" />.
+    /// </remarks>
     public async Task FetchCitizens() {
       try {
         var tmp = await GetCitizenList();
   
-        _Citizens = tmp;
-        OnPropertyChanged("Citizens");
+        OnCitizensChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -18498,15 +22091,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaGrouperMode _Mode;
   
+    private event EventHandler<OcaGrouperMode> _ModeChanged;
+    private void OnModeChanged(OcaGrouperMode v) {
+      _Mode = v;
+      OnPropertyChanged("Mode");
+      var handler = _ModeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Mode changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchMode" /> to update
+    /// the value of Mode once.
+    /// </remarks>
+    public event EventHandler<OcaGrouperMode> ModeChanged
+    {
+      add {
+        lock (EventLock) {
+          _ModeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ModeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Mode" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnModeChanged" />.
+    /// </remarks>
     public async Task FetchMode() {
       try {
         var tmp = await GetMode();
   
-        _Mode = tmp;
-        OnPropertyChanged("Mode");
+        OnModeChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -18927,7 +22556,6 @@ namespace DeusO.AES70.Controller {
     }
     
   
-    private readonly object StatusChangeLock = new object();
     private event EventHandler<Tuple<System.UInt16, System.UInt16, OcaGrouperStatusChangeType>> _StatusChange;
     
     private void _StatusChangeHandler(object sender, Parameters p) {
@@ -18957,7 +22585,7 @@ namespace DeusO.AES70.Controller {
     public event EventHandler<Tuple<System.UInt16, System.UInt16, OcaGrouperStatusChangeType>> StatusChange
     {
       add {
-        lock (StatusChangeLock) {
+        lock (EventLock) {
           if (_StatusChange == null) {
             // subscribe
             HandleAsyncError(
@@ -18967,7 +22595,7 @@ namespace DeusO.AES70.Controller {
         }
       }
       remove {
-        lock (StatusChangeLock) {
+        lock (EventLock) {
           _StatusChange -= value;
           if (_StatusChange == null) {
             HandleAsyncError(
@@ -19010,8 +22638,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeBoolean(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ActuatorOrSensor = tmp;
-          OnPropertyChanged("ActuatorOrSensor");
+          OnActuatorOrSensorChanged(tmp);
         }
   
         return;
@@ -19022,8 +22649,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<OcaGrouperGroup>(OcaGrouperGroup.OCP1Decode)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Groups = tmp;
-          OnPropertyChanged("Groups");
+          OnGroupsChanged(tmp);
         }
   
         return;
@@ -19034,8 +22660,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<OcaGrouperCitizen>(OcaGrouperCitizen.OCP1Decode)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Citizens = tmp;
-          OnPropertyChanged("Citizens");
+          OnCitizensChanged(tmp);
         }
   
         return;
@@ -19046,8 +22671,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaGrouperMode>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Mode = tmp;
-          OnPropertyChanged("Mode");
+          OnModeChanged(tmp);
         }
   
         return;
@@ -19124,15 +22748,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaObserverState _State;
   
+    private event EventHandler<OcaObserverState> _StateChanged;
+    private void OnStateChanged(OcaObserverState v) {
+      _State = v;
+      OnPropertyChanged("State");
+      var handler = _StateChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when State changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchState" /> to update
+    /// the value of State once.
+    /// </remarks>
+    public event EventHandler<OcaObserverState> StateChanged
+    {
+      add {
+        lock (EventLock) {
+          _StateChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StateChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="State" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStateChanged" />.
+    /// </remarks>
     public async Task FetchState() {
       try {
         var tmp = await GetState();
   
-        _State = tmp;
-        OnPropertyChanged("State");
+        OnStateChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -19152,15 +22812,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaProperty _ObservedProperty;
   
+    private event EventHandler<OcaProperty> _ObservedPropertyChanged;
+    private void OnObservedPropertyChanged(OcaProperty v) {
+      _ObservedProperty = v;
+      OnPropertyChanged("ObservedProperty");
+      var handler = _ObservedPropertyChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ObservedProperty changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchObservedProperty" /> to update
+    /// the value of ObservedProperty once.
+    /// </remarks>
+    public event EventHandler<OcaProperty> ObservedPropertyChanged
+    {
+      add {
+        lock (EventLock) {
+          _ObservedPropertyChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ObservedPropertyChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ObservedProperty" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnObservedPropertyChanged" />.
+    /// </remarks>
     public async Task FetchObservedProperty() {
       try {
         var tmp = await GetObservedProperty();
   
-        _ObservedProperty = tmp;
-        OnPropertyChanged("ObservedProperty");
+        OnObservedPropertyChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -19183,15 +22879,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Double? _Threshold;
   
+    private event EventHandler<System.Double> _ThresholdChanged;
+    private void OnThresholdChanged(System.Double v) {
+      _Threshold = v;
+      OnPropertyChanged("Threshold");
+      var handler = _ThresholdChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Threshold changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchThreshold" /> to update
+    /// the value of Threshold once.
+    /// </remarks>
+    public event EventHandler<System.Double> ThresholdChanged
+    {
+      add {
+        lock (EventLock) {
+          _ThresholdChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ThresholdChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Threshold" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnThresholdChanged" />.
+    /// </remarks>
     public async Task FetchThreshold() {
       try {
         var tmp = await GetThreshold();
   
-        _Threshold = tmp;
-        OnPropertyChanged("Threshold");
+        OnThresholdChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -19216,15 +22948,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaRelationalOperator _Operator;
   
+    private event EventHandler<OcaRelationalOperator> _OperatorChanged;
+    private void OnOperatorChanged(OcaRelationalOperator v) {
+      _Operator = v;
+      OnPropertyChanged("Operator");
+      var handler = _OperatorChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Operator changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchOperator" /> to update
+    /// the value of Operator once.
+    /// </remarks>
+    public event EventHandler<OcaRelationalOperator> OperatorChanged
+    {
+      add {
+        lock (EventLock) {
+          _OperatorChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _OperatorChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Operator" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnOperatorChanged" />.
+    /// </remarks>
     public async Task FetchOperator() {
       try {
         var tmp = await GetOperator();
   
-        _Operator = tmp;
-        OnPropertyChanged("Operator");
+        OnOperatorChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -19248,15 +23016,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Boolean? _TwoWay;
   
+    private event EventHandler<System.Boolean> _TwoWayChanged;
+    private void OnTwoWayChanged(System.Boolean v) {
+      _TwoWay = v;
+      OnPropertyChanged("TwoWay");
+      var handler = _TwoWayChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when TwoWay changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchTwoWay" /> to update
+    /// the value of TwoWay once.
+    /// </remarks>
+    public event EventHandler<System.Boolean> TwoWayChanged
+    {
+      add {
+        lock (EventLock) {
+          _TwoWayChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _TwoWayChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="TwoWay" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnTwoWayChanged" />.
+    /// </remarks>
     public async Task FetchTwoWay() {
       try {
         var tmp = await GetTwoWay();
   
-        _TwoWay = tmp;
-        OnPropertyChanged("TwoWay");
+        OnTwoWayChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -19286,15 +23090,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Double? _Hysteresis;
   
+    private event EventHandler<System.Double> _HysteresisChanged;
+    private void OnHysteresisChanged(System.Double v) {
+      _Hysteresis = v;
+      OnPropertyChanged("Hysteresis");
+      var handler = _HysteresisChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Hysteresis changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchHysteresis" /> to update
+    /// the value of Hysteresis once.
+    /// </remarks>
+    public event EventHandler<System.Double> HysteresisChanged
+    {
+      add {
+        lock (EventLock) {
+          _HysteresisChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _HysteresisChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Hysteresis" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnHysteresisChanged" />.
+    /// </remarks>
     public async Task FetchHysteresis() {
       try {
         var tmp = await GetHysteresis();
   
-        _Hysteresis = tmp;
-        OnPropertyChanged("Hysteresis");
+        OnHysteresisChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -19324,15 +23164,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Single? _Period;
   
+    private event EventHandler<System.Single> _PeriodChanged;
+    private void OnPeriodChanged(System.Single v) {
+      _Period = v;
+      OnPropertyChanged("Period");
+      var handler = _PeriodChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Period changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchPeriod" /> to update
+    /// the value of Period once.
+    /// </remarks>
+    public event EventHandler<System.Single> PeriodChanged
+    {
+      add {
+        lock (EventLock) {
+          _PeriodChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _PeriodChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Period" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnPeriodChanged" />.
+    /// </remarks>
     public async Task FetchPeriod() {
       try {
         var tmp = await GetPeriod();
   
-        _Period = tmp;
-        OnPropertyChanged("Period");
+        OnPeriodChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -19680,7 +23556,6 @@ namespace DeusO.AES70.Controller {
     }
     
   
-    private readonly object ObservationLock = new object();
     private event EventHandler<Tuple<OcaEvent, System.Double>> _Observation;
     
     private void _ObservationHandler(object sender, Parameters p) {
@@ -19705,7 +23580,7 @@ namespace DeusO.AES70.Controller {
     public event EventHandler<Tuple<OcaEvent, System.Double>> Observation
     {
       add {
-        lock (ObservationLock) {
+        lock (EventLock) {
           if (_Observation == null) {
             // subscribe
             HandleAsyncError(
@@ -19715,7 +23590,7 @@ namespace DeusO.AES70.Controller {
         }
       }
       remove {
-        lock (ObservationLock) {
+        lock (EventLock) {
           _Observation -= value;
           if (_Observation == null) {
             HandleAsyncError(
@@ -19762,8 +23637,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaObserverState>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _State = tmp;
-          OnPropertyChanged("State");
+          OnStateChanged(tmp);
         }
   
         return;
@@ -19774,8 +23648,7 @@ namespace DeusO.AES70.Controller {
         OcaProperty.OCP1Decode(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ObservedProperty = tmp;
-          OnPropertyChanged("ObservedProperty");
+          OnObservedPropertyChanged(tmp);
         }
   
         return;
@@ -19786,8 +23659,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeDouble(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Threshold = tmp;
-          OnPropertyChanged("Threshold");
+          OnThresholdChanged(tmp);
         }
   
         return;
@@ -19798,8 +23670,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaRelationalOperator>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Operator = tmp;
-          OnPropertyChanged("Operator");
+          OnOperatorChanged(tmp);
         }
   
         return;
@@ -19810,8 +23681,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeBoolean(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _TwoWay = tmp;
-          OnPropertyChanged("TwoWay");
+          OnTwoWayChanged(tmp);
         }
   
         return;
@@ -19822,8 +23692,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeDouble(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Hysteresis = tmp;
-          OnPropertyChanged("Hysteresis");
+          OnHysteresisChanged(tmp);
         }
   
         return;
@@ -19834,8 +23703,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Period = tmp;
-          OnPropertyChanged("Period");
+          OnPeriodChanged(tmp);
         }
   
         return;
@@ -19899,18 +23767,58 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Datatype of library volumes: Patches or ParamSets .
+    /// </summary>
+    // private OcaLibVolType _DataType;
   
     private OcaLibAccess _Access;
+  
+    private event EventHandler<OcaLibAccess> _AccessChanged;
+    private void OnAccessChanged(OcaLibAccess v) {
+      _Access = v;
+      OnPropertyChanged("Access");
+      var handler = _AccessChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Access changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchAccess" /> to update
+    /// the value of Access once.
+    /// </remarks>
+    public event EventHandler<OcaLibAccess> AccessChanged
+    {
+      add {
+        lock (EventLock) {
+          _AccessChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _AccessChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
   
     /// <summary>
     /// Fetches <see cref="Access" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnAccessChanged" />.
+    /// </remarks>
     public async Task FetchAccess() {
       try {
         var tmp = await GetAccess();
   
-        _Access = tmp;
-        OnPropertyChanged("Access");
+        OnAccessChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -19933,15 +23841,51 @@ namespace DeusO.AES70.Controller {
   
     private Dictionary<System.UInt32, OcaLibVol> _Volumes;
   
+    private event EventHandler<Dictionary<System.UInt32, OcaLibVol>> _VolumesChanged;
+    private void OnVolumesChanged(Dictionary<System.UInt32, OcaLibVol> v) {
+      _Volumes = v;
+      OnPropertyChanged("Volumes");
+      var handler = _VolumesChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Volumes changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchVolumes" /> to update
+    /// the value of Volumes once.
+    /// </remarks>
+    public event EventHandler<Dictionary<System.UInt32, OcaLibVol>> VolumesChanged
+    {
+      add {
+        lock (EventLock) {
+          _VolumesChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _VolumesChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Volumes" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnVolumesChanged" />.
+    /// </remarks>
     public async Task FetchVolumes() {
       try {
         var tmp = await GetVolumes();
   
-        _Volumes = tmp;
-        OnPropertyChanged("Volumes");
+        OnVolumesChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -20183,8 +24127,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaLibAccess>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Access = tmp;
-          OnPropertyChanged("Access");
+          OnAccessChanged(tmp);
         }
   
         return;
@@ -20195,8 +24138,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderMap<System.UInt32, OcaLibVol>(OCP1.DecodeUInt32, OcaLibVol.OCP1Decode)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Volumes = tmp;
-          OnPropertyChanged("Volumes");
+          OnVolumesChanged(tmp);
         }
   
         return;
@@ -20240,15 +24182,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaPowerSupplyType _Type;
   
+    private event EventHandler<OcaPowerSupplyType> _TypeChanged;
+    private void OnTypeChanged(OcaPowerSupplyType v) {
+      _Type = v;
+      OnPropertyChanged("Type");
+      var handler = _TypeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Type changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchType" /> to update
+    /// the value of Type once.
+    /// </remarks>
+    public event EventHandler<OcaPowerSupplyType> TypeChanged
+    {
+      add {
+        lock (EventLock) {
+          _TypeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _TypeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Type" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnTypeChanged" />.
+    /// </remarks>
     public async Task FetchType() {
       try {
         var tmp = await GetPowerSupplyType();
   
-        _Type = tmp;
-        OnPropertyChanged("Type");
+        OnTypeChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -20268,15 +24246,51 @@ namespace DeusO.AES70.Controller {
   
     private System.String _ModelInfo;
   
+    private event EventHandler<System.String> _ModelInfoChanged;
+    private void OnModelInfoChanged(System.String v) {
+      _ModelInfo = v;
+      OnPropertyChanged("ModelInfo");
+      var handler = _ModelInfoChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ModelInfo changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchModelInfo" /> to update
+    /// the value of ModelInfo once.
+    /// </remarks>
+    public event EventHandler<System.String> ModelInfoChanged
+    {
+      add {
+        lock (EventLock) {
+          _ModelInfoChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ModelInfoChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ModelInfo" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnModelInfoChanged" />.
+    /// </remarks>
     public async Task FetchModelInfo() {
       try {
         var tmp = await GetModelInfo();
   
-        _ModelInfo = tmp;
-        OnPropertyChanged("ModelInfo");
+        OnModelInfoChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -20297,15 +24311,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaPowerSupplyState _State;
   
+    private event EventHandler<OcaPowerSupplyState> _StateChanged;
+    private void OnStateChanged(OcaPowerSupplyState v) {
+      _State = v;
+      OnPropertyChanged("State");
+      var handler = _StateChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when State changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchState" /> to update
+    /// the value of State once.
+    /// </remarks>
+    public event EventHandler<OcaPowerSupplyState> StateChanged
+    {
+      add {
+        lock (EventLock) {
+          _StateChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StateChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="State" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStateChanged" />.
+    /// </remarks>
     public async Task FetchState() {
       try {
         var tmp = await GetState();
   
-        _State = tmp;
-        OnPropertyChanged("State");
+        OnStateChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -20328,15 +24378,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Boolean? _Charging;
   
+    private event EventHandler<System.Boolean> _ChargingChanged;
+    private void OnChargingChanged(System.Boolean v) {
+      _Charging = v;
+      OnPropertyChanged("Charging");
+      var handler = _ChargingChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Charging changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchCharging" /> to update
+    /// the value of Charging once.
+    /// </remarks>
+    public event EventHandler<System.Boolean> ChargingChanged
+    {
+      add {
+        lock (EventLock) {
+          _ChargingChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ChargingChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Charging" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnChargingChanged" />.
+    /// </remarks>
     public async Task FetchCharging() {
       try {
         var tmp = await GetCharging();
   
-        _Charging = tmp;
-        OnPropertyChanged("Charging");
+        OnChargingChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -20356,15 +24442,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Single? _LoadFractionAvailable;
   
+    private event EventHandler<System.Single> _LoadFractionAvailableChanged;
+    private void OnLoadFractionAvailableChanged(System.Single v) {
+      _LoadFractionAvailable = v;
+      OnPropertyChanged("LoadFractionAvailable");
+      var handler = _LoadFractionAvailableChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when LoadFractionAvailable changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchLoadFractionAvailable" /> to update
+    /// the value of LoadFractionAvailable once.
+    /// </remarks>
+    public event EventHandler<System.Single> LoadFractionAvailableChanged
+    {
+      add {
+        lock (EventLock) {
+          _LoadFractionAvailableChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _LoadFractionAvailableChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="LoadFractionAvailable" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnLoadFractionAvailableChanged" />.
+    /// </remarks>
     public async Task FetchLoadFractionAvailable() {
       try {
         var tmp = await GetLoadFractionAvailable();
   
-        _LoadFractionAvailable = tmp;
-        OnPropertyChanged("LoadFractionAvailable");
+        OnLoadFractionAvailableChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -20386,15 +24508,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Single? _StorageFractionAvailable;
   
+    private event EventHandler<System.Single> _StorageFractionAvailableChanged;
+    private void OnStorageFractionAvailableChanged(System.Single v) {
+      _StorageFractionAvailable = v;
+      OnPropertyChanged("StorageFractionAvailable");
+      var handler = _StorageFractionAvailableChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when StorageFractionAvailable changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchStorageFractionAvailable" /> to update
+    /// the value of StorageFractionAvailable once.
+    /// </remarks>
+    public event EventHandler<System.Single> StorageFractionAvailableChanged
+    {
+      add {
+        lock (EventLock) {
+          _StorageFractionAvailableChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StorageFractionAvailableChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="StorageFractionAvailable" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStorageFractionAvailableChanged" />.
+    /// </remarks>
     public async Task FetchStorageFractionAvailable() {
       try {
         var tmp = await GetStorageFractionAvailable();
   
-        _StorageFractionAvailable = tmp;
-        OnPropertyChanged("StorageFractionAvailable");
+        OnStorageFractionAvailableChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -20416,15 +24574,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaPowerSupplyLocation _Location;
   
+    private event EventHandler<OcaPowerSupplyLocation> _LocationChanged;
+    private void OnLocationChanged(OcaPowerSupplyLocation v) {
+      _Location = v;
+      OnPropertyChanged("Location");
+      var handler = _LocationChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Location changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchLocation" /> to update
+    /// the value of Location once.
+    /// </remarks>
+    public event EventHandler<OcaPowerSupplyLocation> LocationChanged
+    {
+      add {
+        lock (EventLock) {
+          _LocationChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _LocationChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Location" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnLocationChanged" />.
+    /// </remarks>
     public async Task FetchLocation() {
       try {
         var tmp = await GetLocation();
   
-        _Location = tmp;
-        OnPropertyChanged("Location");
+        OnLocationChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -20644,8 +24838,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaPowerSupplyType>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Type = tmp;
-          OnPropertyChanged("Type");
+          OnTypeChanged(tmp);
         }
   
         return;
@@ -20656,8 +24849,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeString(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ModelInfo = tmp;
-          OnPropertyChanged("ModelInfo");
+          OnModelInfoChanged(tmp);
         }
   
         return;
@@ -20668,8 +24860,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaPowerSupplyState>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _State = tmp;
-          OnPropertyChanged("State");
+          OnStateChanged(tmp);
         }
   
         return;
@@ -20680,8 +24871,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeBoolean(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Charging = tmp;
-          OnPropertyChanged("Charging");
+          OnChargingChanged(tmp);
         }
   
         return;
@@ -20692,8 +24882,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _LoadFractionAvailable = tmp;
-          OnPropertyChanged("LoadFractionAvailable");
+          OnLoadFractionAvailableChanged(tmp);
         }
   
         return;
@@ -20704,8 +24893,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _StorageFractionAvailable = tmp;
-          OnPropertyChanged("StorageFractionAvailable");
+          OnStorageFractionAvailableChanged(tmp);
         }
   
         return;
@@ -20716,8 +24904,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaPowerSupplyLocation>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Location = tmp;
-          OnPropertyChanged("Location");
+          OnLocationChanged(tmp);
         }
   
         return;
@@ -20857,15 +25044,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaObserverState _State;
   
+    private event EventHandler<OcaObserverState> _StateChanged;
+    private void OnStateChanged(OcaObserverState v) {
+      _State = v;
+      OnPropertyChanged("State");
+      var handler = _StateChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when State changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchState" /> to update
+    /// the value of State once.
+    /// </remarks>
+    public event EventHandler<OcaObserverState> StateChanged
+    {
+      add {
+        lock (EventLock) {
+          _StateChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StateChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="State" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStateChanged" />.
+    /// </remarks>
     public async Task FetchState() {
       try {
         var tmp = await GetState();
   
-        _State = tmp;
-        OnPropertyChanged("State");
+        OnStateChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -20885,15 +25108,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaProperty[] _ObservedProperties;
   
+    private event EventHandler<OcaProperty[]> _ObservedPropertiesChanged;
+    private void OnObservedPropertiesChanged(OcaProperty[] v) {
+      _ObservedProperties = v;
+      OnPropertyChanged("ObservedProperties");
+      var handler = _ObservedPropertiesChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ObservedProperties changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchObservedProperties" /> to update
+    /// the value of ObservedProperties once.
+    /// </remarks>
+    public event EventHandler<OcaProperty[]> ObservedPropertiesChanged
+    {
+      add {
+        lock (EventLock) {
+          _ObservedPropertiesChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ObservedPropertiesChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ObservedProperties" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnObservedPropertiesChanged" />.
+    /// </remarks>
     public async Task FetchObservedProperties() {
       try {
         var tmp = await GetObservedProperties();
   
-        _ObservedProperties = tmp;
-        OnPropertyChanged("ObservedProperties");
+        OnObservedPropertiesChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -20916,15 +25175,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Double? _Threshold;
   
+    private event EventHandler<System.Double> _ThresholdChanged;
+    private void OnThresholdChanged(System.Double v) {
+      _Threshold = v;
+      OnPropertyChanged("Threshold");
+      var handler = _ThresholdChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Threshold changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchThreshold" /> to update
+    /// the value of Threshold once.
+    /// </remarks>
+    public event EventHandler<System.Double> ThresholdChanged
+    {
+      add {
+        lock (EventLock) {
+          _ThresholdChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ThresholdChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Threshold" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnThresholdChanged" />.
+    /// </remarks>
     public async Task FetchThreshold() {
       try {
         var tmp = await GetThreshold();
   
-        _Threshold = tmp;
-        OnPropertyChanged("Threshold");
+        OnThresholdChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -20949,15 +25244,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaRelationalOperator _Operator;
   
+    private event EventHandler<OcaRelationalOperator> _OperatorChanged;
+    private void OnOperatorChanged(OcaRelationalOperator v) {
+      _Operator = v;
+      OnPropertyChanged("Operator");
+      var handler = _OperatorChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Operator changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchOperator" /> to update
+    /// the value of Operator once.
+    /// </remarks>
+    public event EventHandler<OcaRelationalOperator> OperatorChanged
+    {
+      add {
+        lock (EventLock) {
+          _OperatorChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _OperatorChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Operator" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnOperatorChanged" />.
+    /// </remarks>
     public async Task FetchOperator() {
       try {
         var tmp = await GetOperator();
   
-        _Operator = tmp;
-        OnPropertyChanged("Operator");
+        OnOperatorChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -20981,15 +25312,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Boolean? _TwoWay;
   
+    private event EventHandler<System.Boolean> _TwoWayChanged;
+    private void OnTwoWayChanged(System.Boolean v) {
+      _TwoWay = v;
+      OnPropertyChanged("TwoWay");
+      var handler = _TwoWayChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when TwoWay changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchTwoWay" /> to update
+    /// the value of TwoWay once.
+    /// </remarks>
+    public event EventHandler<System.Boolean> TwoWayChanged
+    {
+      add {
+        lock (EventLock) {
+          _TwoWayChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _TwoWayChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="TwoWay" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnTwoWayChanged" />.
+    /// </remarks>
     public async Task FetchTwoWay() {
       try {
         var tmp = await GetTwoWay();
   
-        _TwoWay = tmp;
-        OnPropertyChanged("TwoWay");
+        OnTwoWayChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -21019,15 +25386,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Double? _Hysteresis;
   
+    private event EventHandler<System.Double> _HysteresisChanged;
+    private void OnHysteresisChanged(System.Double v) {
+      _Hysteresis = v;
+      OnPropertyChanged("Hysteresis");
+      var handler = _HysteresisChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Hysteresis changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchHysteresis" /> to update
+    /// the value of Hysteresis once.
+    /// </remarks>
+    public event EventHandler<System.Double> HysteresisChanged
+    {
+      add {
+        lock (EventLock) {
+          _HysteresisChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _HysteresisChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Hysteresis" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnHysteresisChanged" />.
+    /// </remarks>
     public async Task FetchHysteresis() {
       try {
         var tmp = await GetHysteresis();
   
-        _Hysteresis = tmp;
-        OnPropertyChanged("Hysteresis");
+        OnHysteresisChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -21061,15 +25464,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Single? _Period;
   
+    private event EventHandler<System.Single> _PeriodChanged;
+    private void OnPeriodChanged(System.Single v) {
+      _Period = v;
+      OnPropertyChanged("Period");
+      var handler = _PeriodChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Period changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchPeriod" /> to update
+    /// the value of Period once.
+    /// </remarks>
+    public event EventHandler<System.Single> PeriodChanged
+    {
+      add {
+        lock (EventLock) {
+          _PeriodChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _PeriodChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Period" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnPeriodChanged" />.
+    /// </remarks>
     public async Task FetchPeriod() {
       try {
         var tmp = await GetPeriod();
   
-        _Period = tmp;
-        OnPropertyChanged("Period");
+        OnPeriodChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -21427,7 +25866,6 @@ namespace DeusO.AES70.Controller {
     }
     
   
-    private readonly object ObservationLock = new object();
     private event EventHandler<Tuple<OcaEvent, System.Double[]>> _Observation;
     
     private void _ObservationHandler(object sender, Parameters p) {
@@ -21458,7 +25896,7 @@ namespace DeusO.AES70.Controller {
     public event EventHandler<Tuple<OcaEvent, System.Double[]>> Observation
     {
       add {
-        lock (ObservationLock) {
+        lock (EventLock) {
           if (_Observation == null) {
             // subscribe
             HandleAsyncError(
@@ -21468,7 +25906,7 @@ namespace DeusO.AES70.Controller {
         }
       }
       remove {
-        lock (ObservationLock) {
+        lock (EventLock) {
           _Observation -= value;
           if (_Observation == null) {
             HandleAsyncError(
@@ -21515,8 +25953,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaObserverState>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _State = tmp;
-          OnPropertyChanged("State");
+          OnStateChanged(tmp);
         }
   
         return;
@@ -21527,8 +25964,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<OcaProperty>(OcaProperty.OCP1Decode)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ObservedProperties = tmp;
-          OnPropertyChanged("ObservedProperties");
+          OnObservedPropertiesChanged(tmp);
         }
   
         return;
@@ -21539,8 +25975,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeDouble(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Threshold = tmp;
-          OnPropertyChanged("Threshold");
+          OnThresholdChanged(tmp);
         }
   
         return;
@@ -21551,8 +25986,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaRelationalOperator>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Operator = tmp;
-          OnPropertyChanged("Operator");
+          OnOperatorChanged(tmp);
         }
   
         return;
@@ -21563,8 +25997,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeBoolean(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _TwoWay = tmp;
-          OnPropertyChanged("TwoWay");
+          OnTwoWayChanged(tmp);
         }
   
         return;
@@ -21575,8 +26008,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeDouble(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Hysteresis = tmp;
-          OnPropertyChanged("Hysteresis");
+          OnHysteresisChanged(tmp);
         }
   
         return;
@@ -21587,8 +26019,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Period = tmp;
-          OnPropertyChanged("Period");
+          OnPeriodChanged(tmp);
         }
   
         return;
@@ -21649,15 +26080,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaTaskStatus _Status;
   
+    private event EventHandler<OcaTaskStatus> _StatusChanged;
+    private void OnStatusChanged(OcaTaskStatus v) {
+      _Status = v;
+      OnPropertyChanged("Status");
+      var handler = _StatusChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Status changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchStatus" /> to update
+    /// the value of Status once.
+    /// </remarks>
+    public event EventHandler<OcaTaskStatus> StatusChanged
+    {
+      add {
+        lock (EventLock) {
+          _StatusChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StatusChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Status" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStatusChanged" />.
+    /// </remarks>
     public async Task FetchStatus() {
       try {
         var tmp = await GetStatus();
   
-        _Status = tmp;
-        OnPropertyChanged("Status");
+        OnStatusChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -21677,15 +26144,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt16? _Slot;
   
+    private event EventHandler<System.UInt16> _SlotChanged;
+    private void OnSlotChanged(System.UInt16 v) {
+      _Slot = v;
+      OnPropertyChanged("Slot");
+      var handler = _SlotChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Slot changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSlot" /> to update
+    /// the value of Slot once.
+    /// </remarks>
+    public event EventHandler<System.UInt16> SlotChanged
+    {
+      add {
+        lock (EventLock) {
+          _SlotChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SlotChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Slot" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSlotChanged" />.
+    /// </remarks>
     public async Task FetchSlot() {
       try {
         var tmp = await GetSlot();
   
-        _Slot = tmp;
-        OnPropertyChanged("Slot");
+        OnSlotChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -21711,15 +26214,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaTimeMode _TimeMode;
   
+    private event EventHandler<OcaTimeMode> _TimeModeChanged;
+    private void OnTimeModeChanged(OcaTimeMode v) {
+      _TimeMode = v;
+      OnPropertyChanged("TimeMode");
+      var handler = _TimeModeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when TimeMode changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchTimeMode" /> to update
+    /// the value of TimeMode once.
+    /// </remarks>
+    public event EventHandler<OcaTimeMode> TimeModeChanged
+    {
+      add {
+        lock (EventLock) {
+          _TimeModeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _TimeModeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="TimeMode" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnTimeModeChanged" />.
+    /// </remarks>
     public async Task FetchTimeMode() {
       try {
         var tmp = await GetTimeMode();
   
-        _TimeMode = tmp;
-        OnPropertyChanged("TimeMode");
+        OnTimeModeChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -21742,15 +26281,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaTimeUnits _TimeUnits;
   
+    private event EventHandler<OcaTimeUnits> _TimeUnitsChanged;
+    private void OnTimeUnitsChanged(OcaTimeUnits v) {
+      _TimeUnits = v;
+      OnPropertyChanged("TimeUnits");
+      var handler = _TimeUnitsChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when TimeUnits changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchTimeUnits" /> to update
+    /// the value of TimeUnits once.
+    /// </remarks>
+    public event EventHandler<OcaTimeUnits> TimeUnitsChanged
+    {
+      add {
+        lock (EventLock) {
+          _TimeUnitsChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _TimeUnitsChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="TimeUnits" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnTimeUnitsChanged" />.
+    /// </remarks>
     public async Task FetchTimeUnits() {
       try {
         var tmp = await GetTimeUnits();
   
-        _TimeUnits = tmp;
-        OnPropertyChanged("TimeUnits");
+        OnTimeUnitsChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -21773,15 +26348,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32? _ClockONo;
   
+    private event EventHandler<System.UInt32> _ClockONoChanged;
+    private void OnClockONoChanged(System.UInt32 v) {
+      _ClockONo = v;
+      OnPropertyChanged("ClockONo");
+      var handler = _ClockONoChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ClockONo changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchClockONo" /> to update
+    /// the value of ClockONo once.
+    /// </remarks>
+    public event EventHandler<System.UInt32> ClockONoChanged
+    {
+      add {
+        lock (EventLock) {
+          _ClockONoChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ClockONoChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ClockONo" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnClockONoChanged" />.
+    /// </remarks>
     public async Task FetchClockONo() {
       try {
         var tmp = await GetClockONo();
   
-        _ClockONo = tmp;
-        OnPropertyChanged("ClockONo");
+        OnClockONoChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -21808,15 +26419,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt64? _StartTime;
   
+    private event EventHandler<System.UInt64> _StartTimeChanged;
+    private void OnStartTimeChanged(System.UInt64 v) {
+      _StartTime = v;
+      OnPropertyChanged("StartTime");
+      var handler = _StartTimeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when StartTime changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchStartTime" /> to update
+    /// the value of StartTime once.
+    /// </remarks>
+    public event EventHandler<System.UInt64> StartTimeChanged
+    {
+      add {
+        lock (EventLock) {
+          _StartTimeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StartTimeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="StartTime" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStartTimeChanged" />.
+    /// </remarks>
     public async Task FetchStartTime() {
       try {
         var tmp = await GetStartTime();
   
-        _StartTime = tmp;
-        OnPropertyChanged("StartTime");
+        OnStartTimeChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -21851,19 +26498,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Duration" /></summary>
     public System.Single? MaxDuration;
   
+    private event EventHandler<System.Single> _DurationChanged;
+    private void OnDurationChanged(System.Single v) {
+      _Duration = v;
+      OnPropertyChanged("Duration");
+      var handler = _DurationChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Duration changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchDuration" /> to update
+    /// the value of Duration once.
+    /// </remarks>
+    public event EventHandler<System.Single> DurationChanged
+    {
+      add {
+        lock (EventLock) {
+          _DurationChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _DurationChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Duration" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnDurationChanged" />.
+    /// </remarks>
     public async Task FetchDuration() {
       try {
         var tmp = await GetDuration();
   
-        _Duration = tmp.Item1;
+        OnDurationChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinDuration = tmp.Item2;
         if (tmp.Count > 2)
           MaxDuration = tmp.Item3;
-        OnPropertyChanged("Duration");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -22280,8 +26963,7 @@ namespace DeusO.AES70.Controller {
         OcaTaskStatus.OCP1Decode(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Status = tmp;
-          OnPropertyChanged("Status");
+          OnStatusChanged(tmp);
         }
   
         return;
@@ -22292,8 +26974,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt16(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Slot = tmp;
-          OnPropertyChanged("Slot");
+          OnSlotChanged(tmp);
         }
   
         return;
@@ -22304,8 +26985,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaTimeMode>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _TimeMode = tmp;
-          OnPropertyChanged("TimeMode");
+          OnTimeModeChanged(tmp);
         }
   
         return;
@@ -22316,8 +26996,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaTimeUnits>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _TimeUnits = tmp;
-          OnPropertyChanged("TimeUnits");
+          OnTimeUnitsChanged(tmp);
         }
   
         return;
@@ -22328,8 +27007,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt32(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ClockONo = tmp;
-          OnPropertyChanged("ClockONo");
+          OnClockONoChanged(tmp);
         }
   
         return;
@@ -22340,8 +27018,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt64(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _StartTime = tmp;
-          OnPropertyChanged("StartTime");
+          OnStartTimeChanged(tmp);
         }
   
         return;
@@ -22352,21 +27029,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Duration = tmp;
-          OnPropertyChanged("Duration");
+          OnDurationChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinDuration = tmp;
-          OnPropertyChanged("MinDuration");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxDuration = tmp;
-          OnPropertyChanged("MaxDuration");
-        }
-        */
   
         return;
       }
@@ -22411,15 +27075,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt16? _Slot;
   
+    private event EventHandler<System.UInt16> _SlotChanged;
+    private void OnSlotChanged(System.UInt16 v) {
+      _Slot = v;
+      OnPropertyChanged("Slot");
+      var handler = _SlotChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Slot changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSlot" /> to update
+    /// the value of Slot once.
+    /// </remarks>
+    public event EventHandler<System.UInt16> SlotChanged
+    {
+      add {
+        lock (EventLock) {
+          _SlotChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SlotChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Slot" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSlotChanged" />.
+    /// </remarks>
     public async Task FetchSlot() {
       try {
         var tmp = await GetSlot();
   
-        _Slot = tmp;
-        OnPropertyChanged("Slot");
+        OnSlotChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -22445,15 +27145,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaTimeMode _TimeMode;
   
+    private event EventHandler<OcaTimeMode> _TimeModeChanged;
+    private void OnTimeModeChanged(OcaTimeMode v) {
+      _TimeMode = v;
+      OnPropertyChanged("TimeMode");
+      var handler = _TimeModeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when TimeMode changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchTimeMode" /> to update
+    /// the value of TimeMode once.
+    /// </remarks>
+    public event EventHandler<OcaTimeMode> TimeModeChanged
+    {
+      add {
+        lock (EventLock) {
+          _TimeModeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _TimeModeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="TimeMode" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnTimeModeChanged" />.
+    /// </remarks>
     public async Task FetchTimeMode() {
       try {
         var tmp = await GetTimeMode();
   
-        _TimeMode = tmp;
-        OnPropertyChanged("TimeMode");
+        OnTimeModeChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -22476,15 +27212,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt64? _StartTime;
   
+    private event EventHandler<System.UInt64> _StartTimeChanged;
+    private void OnStartTimeChanged(System.UInt64 v) {
+      _StartTime = v;
+      OnPropertyChanged("StartTime");
+      var handler = _StartTimeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when StartTime changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchStartTime" /> to update
+    /// the value of StartTime once.
+    /// </remarks>
+    public event EventHandler<System.UInt64> StartTimeChanged
+    {
+      add {
+        lock (EventLock) {
+          _StartTimeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StartTimeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="StartTime" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStartTimeChanged" />.
+    /// </remarks>
     public async Task FetchStartTime() {
       try {
         var tmp = await GetStartTime();
   
-        _StartTime = tmp;
-        OnPropertyChanged("StartTime");
+        OnStartTimeChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -22519,19 +27291,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Duration" /></summary>
     public System.Single? MaxDuration;
   
+    private event EventHandler<System.Single> _DurationChanged;
+    private void OnDurationChanged(System.Single v) {
+      _Duration = v;
+      OnPropertyChanged("Duration");
+      var handler = _DurationChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Duration changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchDuration" /> to update
+    /// the value of Duration once.
+    /// </remarks>
+    public event EventHandler<System.Single> DurationChanged
+    {
+      add {
+        lock (EventLock) {
+          _DurationChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _DurationChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Duration" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnDurationChanged" />.
+    /// </remarks>
     public async Task FetchDuration() {
       try {
         var tmp = await GetDuration();
   
-        _Duration = tmp.Item1;
+        OnDurationChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinDuration = tmp.Item2;
         if (tmp.Count > 2)
           MaxDuration = tmp.Item3;
-        OnPropertyChanged("Duration");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -22842,8 +27650,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt16(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Slot = tmp;
-          OnPropertyChanged("Slot");
+          OnSlotChanged(tmp);
         }
   
         return;
@@ -22854,8 +27661,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaTimeMode>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _TimeMode = tmp;
-          OnPropertyChanged("TimeMode");
+          OnTimeModeChanged(tmp);
         }
   
         return;
@@ -22866,8 +27672,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt64(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _StartTime = tmp;
-          OnPropertyChanged("StartTime");
+          OnStartTimeChanged(tmp);
         }
   
         return;
@@ -22878,21 +27683,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Duration = tmp;
-          OnPropertyChanged("Duration");
+          OnDurationChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinDuration = tmp;
-          OnPropertyChanged("MinDuration");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxDuration = tmp;
-          OnPropertyChanged("MaxDuration");
-        }
-        */
   
         return;
       }
@@ -22930,15 +27722,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt16? _ID;
   
+    private event EventHandler<System.UInt16> _IDChanged;
+    private void OnIDChanged(System.UInt16 v) {
+      _ID = v;
+      OnPropertyChanged("ID");
+      var handler = _IDChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ID changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchID" /> to update
+    /// the value of ID once.
+    /// </remarks>
+    public event EventHandler<System.UInt16> IDChanged
+    {
+      add {
+        lock (EventLock) {
+          _IDChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _IDChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ID" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnIDChanged" />.
+    /// </remarks>
     public async Task FetchID() {
       try {
         var tmp = await GetID();
   
-        _ID = tmp;
-        OnPropertyChanged("ID");
+        OnIDChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -22963,15 +27791,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[] _Tasks;
   
+    private event EventHandler<System.UInt32[]> _TasksChanged;
+    private void OnTasksChanged(System.UInt32[] v) {
+      _Tasks = v;
+      OnPropertyChanged("Tasks");
+      var handler = _TasksChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Tasks changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchTasks" /> to update
+    /// the value of Tasks once.
+    /// </remarks>
+    public event EventHandler<System.UInt32[]> TasksChanged
+    {
+      add {
+        lock (EventLock) {
+          _TasksChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _TasksChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Tasks" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnTasksChanged" />.
+    /// </remarks>
     public async Task FetchTasks() {
       try {
         var tmp = await GetTasks();
   
-        _Tasks = tmp;
-        OnPropertyChanged("Tasks");
+        OnTasksChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -23173,8 +28037,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt16(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ID = tmp;
-          OnPropertyChanged("ID");
+          OnIDChanged(tmp);
         }
   
         return;
@@ -23185,8 +28048,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Tasks = tmp;
-          OnPropertyChanged("Tasks");
+          OnTasksChanged(tmp);
         }
   
         return;
@@ -23238,15 +28100,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaProperty _RampedProperty;
   
+    private event EventHandler<OcaProperty> _RampedPropertyChanged;
+    private void OnRampedPropertyChanged(OcaProperty v) {
+      _RampedProperty = v;
+      OnPropertyChanged("RampedProperty");
+      var handler = _RampedPropertyChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when RampedProperty changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchRampedProperty" /> to update
+    /// the value of RampedProperty once.
+    /// </remarks>
+    public event EventHandler<OcaProperty> RampedPropertyChanged
+    {
+      add {
+        lock (EventLock) {
+          _RampedPropertyChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _RampedPropertyChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="RampedProperty" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnRampedPropertyChanged" />.
+    /// </remarks>
     public async Task FetchRampedProperty() {
       try {
         var tmp = await GetRampedProperty();
   
-        _RampedProperty = tmp;
-        OnPropertyChanged("RampedProperty");
+        OnRampedPropertyChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -23269,15 +28167,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaRamperInterpolationLaw _InterpolationLaw;
   
+    private event EventHandler<OcaRamperInterpolationLaw> _InterpolationLawChanged;
+    private void OnInterpolationLawChanged(OcaRamperInterpolationLaw v) {
+      _InterpolationLaw = v;
+      OnPropertyChanged("InterpolationLaw");
+      var handler = _InterpolationLawChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when InterpolationLaw changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchInterpolationLaw" /> to update
+    /// the value of InterpolationLaw once.
+    /// </remarks>
+    public event EventHandler<OcaRamperInterpolationLaw> InterpolationLawChanged
+    {
+      add {
+        lock (EventLock) {
+          _InterpolationLawChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _InterpolationLawChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="InterpolationLaw" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnInterpolationLawChanged" />.
+    /// </remarks>
     public async Task FetchInterpolationLaw() {
       try {
         var tmp = await GetInterpolationLaw();
   
-        _InterpolationLaw = tmp;
-        OnPropertyChanged("InterpolationLaw");
+        OnInterpolationLawChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -23300,15 +28234,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Double? _Goal;
   
+    private event EventHandler<System.Double> _GoalChanged;
+    private void OnGoalChanged(System.Double v) {
+      _Goal = v;
+      OnPropertyChanged("Goal");
+      var handler = _GoalChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Goal changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchGoal" /> to update
+    /// the value of Goal once.
+    /// </remarks>
+    public event EventHandler<System.Double> GoalChanged
+    {
+      add {
+        lock (EventLock) {
+          _GoalChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _GoalChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Goal" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnGoalChanged" />.
+    /// </remarks>
     public async Task FetchGoal() {
       try {
         var tmp = await GetGoal();
   
-        _Goal = tmp;
-        OnPropertyChanged("Goal");
+        OnGoalChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -23503,8 +28473,7 @@ namespace DeusO.AES70.Controller {
         OcaProperty.OCP1Decode(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _RampedProperty = tmp;
-          OnPropertyChanged("RampedProperty");
+          OnRampedPropertyChanged(tmp);
         }
   
         return;
@@ -23515,8 +28484,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaRamperInterpolationLaw>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _InterpolationLaw = tmp;
-          OnPropertyChanged("InterpolationLaw");
+          OnInterpolationLawChanged(tmp);
         }
   
         return;
@@ -23527,8 +28495,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeDouble(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Goal = tmp;
-          OnPropertyChanged("Goal");
+          OnGoalChanged(tmp);
         }
   
         return;
@@ -23567,15 +28534,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaMediaClockAvailability _Availability;
   
+    private event EventHandler<OcaMediaClockAvailability> _AvailabilityChanged;
+    private void OnAvailabilityChanged(OcaMediaClockAvailability v) {
+      _Availability = v;
+      OnPropertyChanged("Availability");
+      var handler = _AvailabilityChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Availability changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchAvailability" /> to update
+    /// the value of Availability once.
+    /// </remarks>
+    public event EventHandler<OcaMediaClockAvailability> AvailabilityChanged
+    {
+      add {
+        lock (EventLock) {
+          _AvailabilityChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _AvailabilityChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Availability" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnAvailabilityChanged" />.
+    /// </remarks>
     public async Task FetchAvailability() {
       try {
         var tmp = await GetAvailability();
   
-        _Availability = tmp;
-        OnPropertyChanged("Availability");
+        OnAvailabilityChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -23596,18 +28599,58 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
+    /// ONo of time source that drives this media clock.
+    /// </summary>
+    // private System.UInt32? _TimeSourceONo;
   
     private System.UInt64? _Offset;
+  
+    private event EventHandler<System.UInt64> _OffsetChanged;
+    private void OnOffsetChanged(System.UInt64 v) {
+      _Offset = v;
+      OnPropertyChanged("Offset");
+      var handler = _OffsetChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Offset changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchOffset" /> to update
+    /// the value of Offset once.
+    /// </remarks>
+    public event EventHandler<System.UInt64> OffsetChanged
+    {
+      add {
+        lock (EventLock) {
+          _OffsetChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _OffsetChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
   
     /// <summary>
     /// Fetches <see cref="Offset" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnOffsetChanged" />.
+    /// </remarks>
     public async Task FetchOffset() {
       try {
         var tmp = await GetOffset();
   
-        _Offset = tmp;
-        OnPropertyChanged("Offset");
+        OnOffsetChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -23633,15 +28676,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaMediaClockRate _CurrentRate;
   
+    private event EventHandler<OcaMediaClockRate> _CurrentRateChanged;
+    private void OnCurrentRateChanged(OcaMediaClockRate v) {
+      _CurrentRate = v;
+      OnPropertyChanged("CurrentRate");
+      var handler = _CurrentRateChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when CurrentRate changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchCurrentRate" /> to update
+    /// the value of CurrentRate once.
+    /// </remarks>
+    public event EventHandler<OcaMediaClockRate> CurrentRateChanged
+    {
+      add {
+        lock (EventLock) {
+          _CurrentRateChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _CurrentRateChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="CurrentRate" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnCurrentRateChanged" />.
+    /// </remarks>
     public async Task FetchCurrentRate() {
       try {
         var tmp = await GetCurrentRate();
   
-        _CurrentRate = tmp;
-        OnPropertyChanged("CurrentRate");
+        OnCurrentRateChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -23661,15 +28740,51 @@ namespace DeusO.AES70.Controller {
   
     private Dictionary<System.UInt32, OcaMediaClockRate[]> _SupportedRates;
   
+    private event EventHandler<Dictionary<System.UInt32, OcaMediaClockRate[]>> _SupportedRatesChanged;
+    private void OnSupportedRatesChanged(Dictionary<System.UInt32, OcaMediaClockRate[]> v) {
+      _SupportedRates = v;
+      OnPropertyChanged("SupportedRates");
+      var handler = _SupportedRatesChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when SupportedRates changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSupportedRates" /> to update
+    /// the value of SupportedRates once.
+    /// </remarks>
+    public event EventHandler<Dictionary<System.UInt32, OcaMediaClockRate[]>> SupportedRatesChanged
+    {
+      add {
+        lock (EventLock) {
+          _SupportedRatesChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SupportedRatesChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="SupportedRates" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSupportedRatesChanged" />.
+    /// </remarks>
     public async Task FetchSupportedRates() {
       try {
         var tmp = await GetSupportedRates();
   
-        _SupportedRates = tmp;
-        OnPropertyChanged("SupportedRates");
+        OnSupportedRatesChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -23908,8 +29023,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaMediaClockAvailability>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Availability = tmp;
-          OnPropertyChanged("Availability");
+          OnAvailabilityChanged(tmp);
         }
   
         return;
@@ -23920,8 +29034,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt64(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Offset = tmp;
-          OnPropertyChanged("Offset");
+          OnOffsetChanged(tmp);
         }
   
         return;
@@ -23932,8 +29045,7 @@ namespace DeusO.AES70.Controller {
         OcaMediaClockRate.OCP1Decode(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _CurrentRate = tmp;
-          OnPropertyChanged("CurrentRate");
+          OnCurrentRateChanged(tmp);
         }
   
         return;
@@ -23973,15 +29085,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaTimeSourceAvailability _Availability;
   
+    private event EventHandler<OcaTimeSourceAvailability> _AvailabilityChanged;
+    private void OnAvailabilityChanged(OcaTimeSourceAvailability v) {
+      _Availability = v;
+      OnPropertyChanged("Availability");
+      var handler = _AvailabilityChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Availability changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchAvailability" /> to update
+    /// the value of Availability once.
+    /// </remarks>
+    public event EventHandler<OcaTimeSourceAvailability> AvailabilityChanged
+    {
+      add {
+        lock (EventLock) {
+          _AvailabilityChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _AvailabilityChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Availability" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnAvailabilityChanged" />.
+    /// </remarks>
     public async Task FetchAvailability() {
       try {
         var tmp = await GetAvailability();
   
-        _Availability = tmp;
-        OnPropertyChanged("Availability");
+        OnAvailabilityChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -24001,15 +29149,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaTimeProtocol _Protocol;
   
+    private event EventHandler<OcaTimeProtocol> _ProtocolChanged;
+    private void OnProtocolChanged(OcaTimeProtocol v) {
+      _Protocol = v;
+      OnPropertyChanged("Protocol");
+      var handler = _ProtocolChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Protocol changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchProtocol" /> to update
+    /// the value of Protocol once.
+    /// </remarks>
+    public event EventHandler<OcaTimeProtocol> ProtocolChanged
+    {
+      add {
+        lock (EventLock) {
+          _ProtocolChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ProtocolChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Protocol" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnProtocolChanged" />.
+    /// </remarks>
     public async Task FetchProtocol() {
       try {
         var tmp = await GetProtocol();
   
-        _Protocol = tmp;
-        OnPropertyChanged("Protocol");
+        OnProtocolChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -24032,15 +29216,51 @@ namespace DeusO.AES70.Controller {
   
     private System.String _Parameters;
   
+    private event EventHandler<System.String> _ParametersChanged;
+    private void OnParametersChanged(System.String v) {
+      _Parameters = v;
+      OnPropertyChanged("Parameters");
+      var handler = _ParametersChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Parameters changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchParameters" /> to update
+    /// the value of Parameters once.
+    /// </remarks>
+    public event EventHandler<System.String> ParametersChanged
+    {
+      add {
+        lock (EventLock) {
+          _ParametersChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ParametersChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Parameters" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnParametersChanged" />.
+    /// </remarks>
     public async Task FetchParameters() {
       try {
         var tmp = await GetParameters();
   
-        _Parameters = tmp;
-        OnPropertyChanged("Parameters");
+        OnParametersChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -24065,15 +29285,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaTimeReferenceType _ReferenceType;
   
+    private event EventHandler<OcaTimeReferenceType> _ReferenceTypeChanged;
+    private void OnReferenceTypeChanged(OcaTimeReferenceType v) {
+      _ReferenceType = v;
+      OnPropertyChanged("ReferenceType");
+      var handler = _ReferenceTypeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ReferenceType changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchReferenceType" /> to update
+    /// the value of ReferenceType once.
+    /// </remarks>
+    public event EventHandler<OcaTimeReferenceType> ReferenceTypeChanged
+    {
+      add {
+        lock (EventLock) {
+          _ReferenceTypeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ReferenceTypeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ReferenceType" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnReferenceTypeChanged" />.
+    /// </remarks>
     public async Task FetchReferenceType() {
       try {
         var tmp = await GetReferenceType();
   
-        _ReferenceType = tmp;
-        OnPropertyChanged("ReferenceType");
+        OnReferenceTypeChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -24096,15 +29352,51 @@ namespace DeusO.AES70.Controller {
   
     private System.String _ReferenceID;
   
+    private event EventHandler<System.String> _ReferenceIDChanged;
+    private void OnReferenceIDChanged(System.String v) {
+      _ReferenceID = v;
+      OnPropertyChanged("ReferenceID");
+      var handler = _ReferenceIDChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ReferenceID changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchReferenceID" /> to update
+    /// the value of ReferenceID once.
+    /// </remarks>
+    public event EventHandler<System.String> ReferenceIDChanged
+    {
+      add {
+        lock (EventLock) {
+          _ReferenceIDChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ReferenceIDChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ReferenceID" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnReferenceIDChanged" />.
+    /// </remarks>
     public async Task FetchReferenceID() {
       try {
         var tmp = await GetReferenceID();
   
-        _ReferenceID = tmp;
-        OnPropertyChanged("ReferenceID");
+        OnReferenceIDChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -24128,15 +29420,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaTimeSourceSyncStatus _SyncStatus;
   
+    private event EventHandler<OcaTimeSourceSyncStatus> _SyncStatusChanged;
+    private void OnSyncStatusChanged(OcaTimeSourceSyncStatus v) {
+      _SyncStatus = v;
+      OnPropertyChanged("SyncStatus");
+      var handler = _SyncStatusChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when SyncStatus changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSyncStatus" /> to update
+    /// the value of SyncStatus once.
+    /// </remarks>
+    public event EventHandler<OcaTimeSourceSyncStatus> SyncStatusChanged
+    {
+      add {
+        lock (EventLock) {
+          _SyncStatusChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SyncStatusChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="SyncStatus" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSyncStatusChanged" />.
+    /// </remarks>
     public async Task FetchSyncStatus() {
       try {
         var tmp = await GetSyncStatus();
   
-        _SyncStatus = tmp;
-        OnPropertyChanged("SyncStatus");
+        OnSyncStatusChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -24437,8 +29765,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaTimeSourceAvailability>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Availability = tmp;
-          OnPropertyChanged("Availability");
+          OnAvailabilityChanged(tmp);
         }
   
         return;
@@ -24449,8 +29776,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaTimeProtocol>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Protocol = tmp;
-          OnPropertyChanged("Protocol");
+          OnProtocolChanged(tmp);
         }
   
         return;
@@ -24461,8 +29787,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeString(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Parameters = tmp;
-          OnPropertyChanged("Parameters");
+          OnParametersChanged(tmp);
         }
   
         return;
@@ -24473,8 +29798,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaTimeReferenceType>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ReferenceType = tmp;
-          OnPropertyChanged("ReferenceType");
+          OnReferenceTypeChanged(tmp);
         }
   
         return;
@@ -24485,8 +29809,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeString(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ReferenceID = tmp;
-          OnPropertyChanged("ReferenceID");
+          OnReferenceIDChanged(tmp);
         }
   
         return;
@@ -24497,8 +29820,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaTimeSourceSyncStatus>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _SyncStatus = tmp;
-          OnPropertyChanged("SyncStatus");
+          OnSyncStatusChanged(tmp);
         }
   
         return;
@@ -24546,19 +29868,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="PositionAndRotation" /></summary>
     public System.Single[] MaxPositionAndRotation;
   
+    private event EventHandler<System.Single[]> _PositionAndRotationChanged;
+    private void OnPositionAndRotationChanged(System.Single[] v) {
+      _PositionAndRotation = v;
+      OnPropertyChanged("PositionAndRotation");
+      var handler = _PositionAndRotationChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when PositionAndRotation changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchPositionAndRotation" /> to update
+    /// the value of PositionAndRotation once.
+    /// </remarks>
+    public event EventHandler<System.Single[]> PositionAndRotationChanged
+    {
+      add {
+        lock (EventLock) {
+          _PositionAndRotationChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _PositionAndRotationChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="PositionAndRotation" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnPositionAndRotationChanged" />.
+    /// </remarks>
     public async Task FetchPositionAndRotation() {
       try {
         var tmp = await GetPositionAndRotation();
   
-        _PositionAndRotation = tmp.Item1;
+        OnPositionAndRotationChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinPositionAndRotation = tmp.Item2;
         if (tmp.Count > 2)
           MaxPositionAndRotation = tmp.Item3;
-        OnPropertyChanged("PositionAndRotation");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -24581,15 +29939,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaPositionAndRotationFlags _PositionAndRotationFlags;
   
+    private event EventHandler<OcaPositionAndRotationFlags> _PositionAndRotationFlagsChanged;
+    private void OnPositionAndRotationFlagsChanged(OcaPositionAndRotationFlags v) {
+      _PositionAndRotationFlags = v;
+      OnPropertyChanged("PositionAndRotationFlags");
+      var handler = _PositionAndRotationFlagsChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when PositionAndRotationFlags changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchPositionAndRotationFlags" /> to update
+    /// the value of PositionAndRotationFlags once.
+    /// </remarks>
+    public event EventHandler<OcaPositionAndRotationFlags> PositionAndRotationFlagsChanged
+    {
+      add {
+        lock (EventLock) {
+          _PositionAndRotationFlagsChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _PositionAndRotationFlagsChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="PositionAndRotationFlags" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnPositionAndRotationFlagsChanged" />.
+    /// </remarks>
     public async Task FetchPositionAndRotationFlags() {
       try {
         var tmp = await GetPositionAndRotationFlags();
   
-        _PositionAndRotationFlags = tmp;
-        OnPropertyChanged("PositionAndRotationFlags");
+        OnPositionAndRotationFlagsChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -24755,21 +30149,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArrayFixedLen<System.Single>(6, OCP1.DecodeSingle)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _PositionAndRotation = tmp;
-          OnPropertyChanged("PositionAndRotation");
+          OnPositionAndRotationChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinPositionAndRotation = tmp;
-          OnPropertyChanged("MinPositionAndRotation");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxPositionAndRotation = tmp;
-          OnPropertyChanged("MaxPositionAndRotation");
-        }
-        */
   
         return;
       }
@@ -24779,8 +30160,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum16<OcaPositionAndRotationFlags>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _PositionAndRotationFlags = tmp;
-          OnPropertyChanged("PositionAndRotationFlags");
+          OnPositionAndRotationFlagsChanged(tmp);
         }
   
         return;
@@ -24821,15 +30201,51 @@ namespace DeusO.AES70.Controller {
   
     private System.String _Label;
   
+    private event EventHandler<System.String> _LabelChanged;
+    private void OnLabelChanged(System.String v) {
+      _Label = v;
+      OnPropertyChanged("Label");
+      var handler = _LabelChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Label changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchLabel" /> to update
+    /// the value of Label once.
+    /// </remarks>
+    public event EventHandler<System.String> LabelChanged
+    {
+      add {
+        lock (EventLock) {
+          _LabelChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _LabelChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Label" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnLabelChanged" />.
+    /// </remarks>
     public async Task FetchLabel() {
       try {
         var tmp = await GetLabel();
   
-        _Label = tmp;
-        OnPropertyChanged("Label");
+        OnLabelChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -24854,15 +30270,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32? _Owner;
   
+    private event EventHandler<System.UInt32> _OwnerChanged;
+    private void OnOwnerChanged(System.UInt32 v) {
+      _Owner = v;
+      OnPropertyChanged("Owner");
+      var handler = _OwnerChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Owner changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchOwner" /> to update
+    /// the value of Owner once.
+    /// </remarks>
+    public event EventHandler<System.UInt32> OwnerChanged
+    {
+      add {
+        lock (EventLock) {
+          _OwnerChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _OwnerChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Owner" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnOwnerChanged" />.
+    /// </remarks>
     public async Task FetchOwner() {
       try {
         var tmp = await GetOwner();
   
-        _Owner = tmp;
-        OnPropertyChanged("Owner");
+        OnOwnerChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -24882,15 +30334,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Byte[] _ServiceID;
   
+    private event EventHandler<System.Byte[]> _ServiceIDChanged;
+    private void OnServiceIDChanged(System.Byte[] v) {
+      _ServiceID = v;
+      OnPropertyChanged("ServiceID");
+      var handler = _ServiceIDChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ServiceID changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchServiceID" /> to update
+    /// the value of ServiceID once.
+    /// </remarks>
+    public event EventHandler<System.Byte[]> ServiceIDChanged
+    {
+      add {
+        lock (EventLock) {
+          _ServiceIDChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ServiceIDChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ServiceID" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnServiceIDChanged" />.
+    /// </remarks>
     public async Task FetchServiceID() {
       try {
         var tmp = await GetServiceID();
   
-        _ServiceID = tmp;
-        OnPropertyChanged("ServiceID");
+        OnServiceIDChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -24918,15 +30406,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkSystemInterfaceDescriptor[] _SystemInterfaces;
   
+    private event EventHandler<OcaNetworkSystemInterfaceDescriptor[]> _SystemInterfacesChanged;
+    private void OnSystemInterfacesChanged(OcaNetworkSystemInterfaceDescriptor[] v) {
+      _SystemInterfaces = v;
+      OnPropertyChanged("SystemInterfaces");
+      var handler = _SystemInterfacesChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when SystemInterfaces changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSystemInterfaces" /> to update
+    /// the value of SystemInterfaces once.
+    /// </remarks>
+    public event EventHandler<OcaNetworkSystemInterfaceDescriptor[]> SystemInterfacesChanged
+    {
+      add {
+        lock (EventLock) {
+          _SystemInterfacesChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SystemInterfacesChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="SystemInterfaces" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSystemInterfacesChanged" />.
+    /// </remarks>
     public async Task FetchSystemInterfaces() {
       try {
         var tmp = await GetSystemInterfaces();
   
-        _SystemInterfaces = tmp;
-        OnPropertyChanged("SystemInterfaces");
+        OnSystemInterfacesChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -24951,15 +30475,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaApplicationNetworkState _State;
   
+    private event EventHandler<OcaApplicationNetworkState> _StateChanged;
+    private void OnStateChanged(OcaApplicationNetworkState v) {
+      _State = v;
+      OnPropertyChanged("State");
+      var handler = _StateChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when State changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchState" /> to update
+    /// the value of State once.
+    /// </remarks>
+    public event EventHandler<OcaApplicationNetworkState> StateChanged
+    {
+      add {
+        lock (EventLock) {
+          _StateChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StateChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="State" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStateChanged" />.
+    /// </remarks>
     public async Task FetchState() {
       try {
         var tmp = await GetState();
   
-        _State = tmp;
-        OnPropertyChanged("State");
+        OnStateChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -24979,15 +30539,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt16? _ErrorCode;
   
+    private event EventHandler<System.UInt16> _ErrorCodeChanged;
+    private void OnErrorCodeChanged(System.UInt16 v) {
+      _ErrorCode = v;
+      OnPropertyChanged("ErrorCode");
+      var handler = _ErrorCodeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ErrorCode changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchErrorCode" /> to update
+    /// the value of ErrorCode once.
+    /// </remarks>
+    public event EventHandler<System.UInt16> ErrorCodeChanged
+    {
+      add {
+        lock (EventLock) {
+          _ErrorCodeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ErrorCodeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ErrorCode" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnErrorCodeChanged" />.
+    /// </remarks>
     public async Task FetchErrorCode() {
       try {
         var tmp = await GetErrorCode();
   
-        _ErrorCode = tmp;
-        OnPropertyChanged("ErrorCode");
+        OnErrorCodeChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -25276,8 +30872,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeString(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Label = tmp;
-          OnPropertyChanged("Label");
+          OnLabelChanged(tmp);
         }
   
         return;
@@ -25288,8 +30883,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt32(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Owner = tmp;
-          OnPropertyChanged("Owner");
+          OnOwnerChanged(tmp);
         }
   
         return;
@@ -25300,8 +30894,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeBlob(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ServiceID = tmp;
-          OnPropertyChanged("ServiceID");
+          OnServiceIDChanged(tmp);
         }
   
         return;
@@ -25312,8 +30905,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<OcaNetworkSystemInterfaceDescriptor>(OcaNetworkSystemInterfaceDescriptor.OCP1Decode)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _SystemInterfaces = tmp;
-          OnPropertyChanged("SystemInterfaces");
+          OnSystemInterfacesChanged(tmp);
         }
   
         return;
@@ -25324,8 +30916,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaApplicationNetworkState>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _State = tmp;
-          OnPropertyChanged("State");
+          OnStateChanged(tmp);
         }
   
         return;
@@ -25336,8 +30927,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt16(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ErrorCode = tmp;
-          OnPropertyChanged("ErrorCode");
+          OnErrorCodeChanged(tmp);
         }
   
         return;
@@ -25378,15 +30968,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkControlProtocol _Protocol;
   
+    private event EventHandler<OcaNetworkControlProtocol> _ProtocolChanged;
+    private void OnProtocolChanged(OcaNetworkControlProtocol v) {
+      _Protocol = v;
+      OnPropertyChanged("Protocol");
+      var handler = _ProtocolChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Protocol changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchProtocol" /> to update
+    /// the value of Protocol once.
+    /// </remarks>
+    public event EventHandler<OcaNetworkControlProtocol> ProtocolChanged
+    {
+      add {
+        lock (EventLock) {
+          _ProtocolChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ProtocolChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Protocol" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnProtocolChanged" />.
+    /// </remarks>
     public async Task FetchProtocol() {
       try {
         var tmp = await GetControlProtocol();
   
-        _Protocol = tmp;
-        OnPropertyChanged("Protocol");
+        OnProtocolChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -25404,6 +31030,7 @@ namespace DeusO.AES70.Controller {
         return _Protocol;
       }
     }
+  
   
   
     public OcaControlNetwork(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
@@ -25453,8 +31080,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaNetworkControlProtocol>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Protocol = tmp;
-          OnPropertyChanged("Protocol");
+          OnProtocolChanged(tmp);
         }
   
         return;
@@ -25490,15 +31116,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkMediaProtocol _Protocol;
   
+    private event EventHandler<OcaNetworkMediaProtocol> _ProtocolChanged;
+    private void OnProtocolChanged(OcaNetworkMediaProtocol v) {
+      _Protocol = v;
+      OnPropertyChanged("Protocol");
+      var handler = _ProtocolChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Protocol changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchProtocol" /> to update
+    /// the value of Protocol once.
+    /// </remarks>
+    public event EventHandler<OcaNetworkMediaProtocol> ProtocolChanged
+    {
+      add {
+        lock (EventLock) {
+          _ProtocolChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ProtocolChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Protocol" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnProtocolChanged" />.
+    /// </remarks>
     public async Task FetchProtocol() {
       try {
         var tmp = await GetMediaProtocol();
   
-        _Protocol = tmp;
-        OnPropertyChanged("Protocol");
+        OnProtocolChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -25518,15 +31180,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaPort[] _Ports;
   
+    private event EventHandler<OcaPort[]> _PortsChanged;
+    private void OnPortsChanged(OcaPort[] v) {
+      _Ports = v;
+      OnPropertyChanged("Ports");
+      var handler = _PortsChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Ports changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchPorts" /> to update
+    /// the value of Ports once.
+    /// </remarks>
+    public event EventHandler<OcaPort[]> PortsChanged
+    {
+      add {
+        lock (EventLock) {
+          _PortsChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _PortsChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Ports" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnPortsChanged" />.
+    /// </remarks>
     public async Task FetchPorts() {
       try {
         var tmp = await GetPorts();
   
-        _Ports = tmp;
-        OnPropertyChanged("Ports");
+        OnPortsChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -25551,15 +31249,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt16? _MaxSourceConnectors;
   
+    private event EventHandler<System.UInt16> _MaxSourceConnectorsChanged;
+    private void OnMaxSourceConnectorsChanged(System.UInt16 v) {
+      _MaxSourceConnectors = v;
+      OnPropertyChanged("MaxSourceConnectors");
+      var handler = _MaxSourceConnectorsChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when MaxSourceConnectors changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchMaxSourceConnectors" /> to update
+    /// the value of MaxSourceConnectors once.
+    /// </remarks>
+    public event EventHandler<System.UInt16> MaxSourceConnectorsChanged
+    {
+      add {
+        lock (EventLock) {
+          _MaxSourceConnectorsChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _MaxSourceConnectorsChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="MaxSourceConnectors" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnMaxSourceConnectorsChanged" />.
+    /// </remarks>
     public async Task FetchMaxSourceConnectors() {
       try {
         var tmp = await GetMaxSourceConnectors();
   
-        _MaxSourceConnectors = tmp;
-        OnPropertyChanged("MaxSourceConnectors");
+        OnMaxSourceConnectorsChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -25580,15 +31314,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt16? _MaxSinkConnectors;
   
+    private event EventHandler<System.UInt16> _MaxSinkConnectorsChanged;
+    private void OnMaxSinkConnectorsChanged(System.UInt16 v) {
+      _MaxSinkConnectors = v;
+      OnPropertyChanged("MaxSinkConnectors");
+      var handler = _MaxSinkConnectorsChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when MaxSinkConnectors changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchMaxSinkConnectors" /> to update
+    /// the value of MaxSinkConnectors once.
+    /// </remarks>
+    public event EventHandler<System.UInt16> MaxSinkConnectorsChanged
+    {
+      add {
+        lock (EventLock) {
+          _MaxSinkConnectorsChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _MaxSinkConnectorsChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="MaxSinkConnectors" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnMaxSinkConnectorsChanged" />.
+    /// </remarks>
     public async Task FetchMaxSinkConnectors() {
       try {
         var tmp = await GetMaxSinkConnectors();
   
-        _MaxSinkConnectors = tmp;
-        OnPropertyChanged("MaxSinkConnectors");
+        OnMaxSinkConnectorsChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -25609,15 +31379,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt16? _MaxPinsPerConnector;
   
+    private event EventHandler<System.UInt16> _MaxPinsPerConnectorChanged;
+    private void OnMaxPinsPerConnectorChanged(System.UInt16 v) {
+      _MaxPinsPerConnector = v;
+      OnPropertyChanged("MaxPinsPerConnector");
+      var handler = _MaxPinsPerConnectorChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when MaxPinsPerConnector changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchMaxPinsPerConnector" /> to update
+    /// the value of MaxPinsPerConnector once.
+    /// </remarks>
+    public event EventHandler<System.UInt16> MaxPinsPerConnectorChanged
+    {
+      add {
+        lock (EventLock) {
+          _MaxPinsPerConnectorChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _MaxPinsPerConnectorChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="MaxPinsPerConnector" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnMaxPinsPerConnectorChanged" />.
+    /// </remarks>
     public async Task FetchMaxPinsPerConnector() {
       try {
         var tmp = await GetMaxPinsPerConnector();
   
-        _MaxPinsPerConnector = tmp;
-        OnPropertyChanged("MaxPinsPerConnector");
+        OnMaxPinsPerConnectorChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -25638,15 +31444,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt16? _MaxPortsPerPin;
   
+    private event EventHandler<System.UInt16> _MaxPortsPerPinChanged;
+    private void OnMaxPortsPerPinChanged(System.UInt16 v) {
+      _MaxPortsPerPin = v;
+      OnPropertyChanged("MaxPortsPerPin");
+      var handler = _MaxPortsPerPinChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when MaxPortsPerPin changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchMaxPortsPerPin" /> to update
+    /// the value of MaxPortsPerPin once.
+    /// </remarks>
+    public event EventHandler<System.UInt16> MaxPortsPerPinChanged
+    {
+      add {
+        lock (EventLock) {
+          _MaxPortsPerPinChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _MaxPortsPerPinChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="MaxPortsPerPin" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnMaxPortsPerPinChanged" />.
+    /// </remarks>
     public async Task FetchMaxPortsPerPin() {
       try {
         var tmp = await GetMaxPortsPerPin();
   
-        _MaxPortsPerPin = tmp;
-        OnPropertyChanged("MaxPortsPerPin");
+        OnMaxPortsPerPinChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -25673,19 +31515,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="AlignmentLevel" /></summary>
     public System.Single? MaxAlignmentLevel;
   
+    private event EventHandler<System.Single> _AlignmentLevelChanged;
+    private void OnAlignmentLevelChanged(System.Single v) {
+      _AlignmentLevel = v;
+      OnPropertyChanged("AlignmentLevel");
+      var handler = _AlignmentLevelChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when AlignmentLevel changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchAlignmentLevel" /> to update
+    /// the value of AlignmentLevel once.
+    /// </remarks>
+    public event EventHandler<System.Single> AlignmentLevelChanged
+    {
+      add {
+        lock (EventLock) {
+          _AlignmentLevelChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _AlignmentLevelChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="AlignmentLevel" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnAlignmentLevelChanged" />.
+    /// </remarks>
     public async Task FetchAlignmentLevel() {
       try {
         var tmp = await GetAlignmentLevel();
   
-        _AlignmentLevel = tmp.Item1;
+        OnAlignmentLevelChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinAlignmentLevel = tmp.Item2;
         if (tmp.Count > 2)
           MaxAlignmentLevel = tmp.Item3;
-        OnPropertyChanged("AlignmentLevel");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -25715,19 +31593,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="AlignmentGain" /></summary>
     public System.Single? MaxAlignmentGain;
   
+    private event EventHandler<System.Single> _AlignmentGainChanged;
+    private void OnAlignmentGainChanged(System.Single v) {
+      _AlignmentGain = v;
+      OnPropertyChanged("AlignmentGain");
+      var handler = _AlignmentGainChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when AlignmentGain changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchAlignmentGain" /> to update
+    /// the value of AlignmentGain once.
+    /// </remarks>
+    public event EventHandler<System.Single> AlignmentGainChanged
+    {
+      add {
+        lock (EventLock) {
+          _AlignmentGainChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _AlignmentGainChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="AlignmentGain" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnAlignmentGainChanged" />.
+    /// </remarks>
     public async Task FetchAlignmentGain() {
       try {
         var tmp = await GetAlignmentGain();
   
-        _AlignmentGain = tmp.Item1;
+        OnAlignmentGainChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinAlignmentGain = tmp.Item2;
         if (tmp.Count > 2)
           MaxAlignmentGain = tmp.Item3;
-        OnPropertyChanged("AlignmentGain");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -25751,15 +31665,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaMediaSinkConnector[] _SinkConnectors;
   
+    private event EventHandler<OcaMediaSinkConnector[]> _SinkConnectorsChanged;
+    private void OnSinkConnectorsChanged(OcaMediaSinkConnector[] v) {
+      _SinkConnectors = v;
+      OnPropertyChanged("SinkConnectors");
+      var handler = _SinkConnectorsChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when SinkConnectors changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSinkConnectors" /> to update
+    /// the value of SinkConnectors once.
+    /// </remarks>
+    public event EventHandler<OcaMediaSinkConnector[]> SinkConnectorsChanged
+    {
+      add {
+        lock (EventLock) {
+          _SinkConnectorsChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SinkConnectorsChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="SinkConnectors" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSinkConnectorsChanged" />.
+    /// </remarks>
     public async Task FetchSinkConnectors() {
       try {
         var tmp = await GetSinkConnectors();
   
-        _SinkConnectors = tmp;
-        OnPropertyChanged("SinkConnectors");
+        OnSinkConnectorsChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -25781,15 +31731,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaMediaSourceConnector[] _SourceConnectors;
   
+    private event EventHandler<OcaMediaSourceConnector[]> _SourceConnectorsChanged;
+    private void OnSourceConnectorsChanged(OcaMediaSourceConnector[] v) {
+      _SourceConnectors = v;
+      OnPropertyChanged("SourceConnectors");
+      var handler = _SourceConnectorsChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when SourceConnectors changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSourceConnectors" /> to update
+    /// the value of SourceConnectors once.
+    /// </remarks>
+    public event EventHandler<OcaMediaSourceConnector[]> SourceConnectorsChanged
+    {
+      add {
+        lock (EventLock) {
+          _SourceConnectorsChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SourceConnectorsChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="SourceConnectors" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSourceConnectorsChanged" />.
+    /// </remarks>
     public async Task FetchSourceConnectors() {
       try {
         var tmp = await GetSourceConnectors();
   
-        _SourceConnectors = tmp;
-        OnPropertyChanged("SourceConnectors");
+        OnSourceConnectorsChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -26460,7 +32446,6 @@ namespace DeusO.AES70.Controller {
     }
     
   
-    private readonly object SourceConnectorChangedLock = new object();
     private event EventHandler<Tuple<OcaMediaSourceConnector, OcaPropertyChangeType, OcaMediaConnectorElement>> _SourceConnectorChanged;
     
     private void _SourceConnectorChangedHandler(object sender, Parameters p) {
@@ -26487,7 +32472,7 @@ namespace DeusO.AES70.Controller {
     public event EventHandler<Tuple<OcaMediaSourceConnector, OcaPropertyChangeType, OcaMediaConnectorElement>> SourceConnectorChanged
     {
       add {
-        lock (SourceConnectorChangedLock) {
+        lock (EventLock) {
           if (_SourceConnectorChanged == null) {
             // subscribe
             HandleAsyncError(
@@ -26497,7 +32482,7 @@ namespace DeusO.AES70.Controller {
         }
       }
       remove {
-        lock (SourceConnectorChangedLock) {
+        lock (EventLock) {
           _SourceConnectorChanged -= value;
           if (_SourceConnectorChanged == null) {
             HandleAsyncError(
@@ -26507,7 +32492,6 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private readonly object SinkConnectorChangedLock = new object();
     private event EventHandler<Tuple<OcaMediaSinkConnector, OcaPropertyChangeType, OcaMediaConnectorElement>> _SinkConnectorChanged;
     
     private void _SinkConnectorChangedHandler(object sender, Parameters p) {
@@ -26534,7 +32518,7 @@ namespace DeusO.AES70.Controller {
     public event EventHandler<Tuple<OcaMediaSinkConnector, OcaPropertyChangeType, OcaMediaConnectorElement>> SinkConnectorChanged
     {
       add {
-        lock (SinkConnectorChangedLock) {
+        lock (EventLock) {
           if (_SinkConnectorChanged == null) {
             // subscribe
             HandleAsyncError(
@@ -26544,7 +32528,7 @@ namespace DeusO.AES70.Controller {
         }
       }
       remove {
-        lock (SinkConnectorChangedLock) {
+        lock (EventLock) {
           _SinkConnectorChanged -= value;
           if (_SinkConnectorChanged == null) {
             HandleAsyncError(
@@ -26554,7 +32538,6 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private readonly object ConnectorStatusChangedLock = new object();
     private event EventHandler<Tuple<OcaMediaConnectorStatus>> _ConnectorStatusChanged;
     
     private void _ConnectorStatusChangedHandler(object sender, Parameters p) {
@@ -26577,7 +32560,7 @@ namespace DeusO.AES70.Controller {
     public event EventHandler<Tuple<OcaMediaConnectorStatus>> ConnectorStatusChanged
     {
       add {
-        lock (ConnectorStatusChangedLock) {
+        lock (EventLock) {
           if (_ConnectorStatusChanged == null) {
             // subscribe
             HandleAsyncError(
@@ -26587,7 +32570,7 @@ namespace DeusO.AES70.Controller {
         }
       }
       remove {
-        lock (ConnectorStatusChangedLock) {
+        lock (EventLock) {
           _ConnectorStatusChanged -= value;
           if (_ConnectorStatusChanged == null) {
             HandleAsyncError(
@@ -26636,8 +32619,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaNetworkMediaProtocol>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Protocol = tmp;
-          OnPropertyChanged("Protocol");
+          OnProtocolChanged(tmp);
         }
   
         return;
@@ -26648,8 +32630,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<OcaPort>(OcaPort.OCP1Decode)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Ports = tmp;
-          OnPropertyChanged("Ports");
+          OnPortsChanged(tmp);
         }
   
         return;
@@ -26660,8 +32641,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt16(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _MaxSourceConnectors = tmp;
-          OnPropertyChanged("MaxSourceConnectors");
+          OnMaxSourceConnectorsChanged(tmp);
         }
   
         return;
@@ -26672,8 +32652,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt16(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _MaxSinkConnectors = tmp;
-          OnPropertyChanged("MaxSinkConnectors");
+          OnMaxSinkConnectorsChanged(tmp);
         }
   
         return;
@@ -26684,8 +32663,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt16(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _MaxPinsPerConnector = tmp;
-          OnPropertyChanged("MaxPinsPerConnector");
+          OnMaxPinsPerConnectorChanged(tmp);
         }
   
         return;
@@ -26696,8 +32674,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt16(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _MaxPortsPerPin = tmp;
-          OnPropertyChanged("MaxPortsPerPin");
+          OnMaxPortsPerPinChanged(tmp);
         }
   
         return;
@@ -26708,21 +32685,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _AlignmentLevel = tmp;
-          OnPropertyChanged("AlignmentLevel");
+          OnAlignmentLevelChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinAlignmentLevel = tmp;
-          OnPropertyChanged("MinAlignmentLevel");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxAlignmentLevel = tmp;
-          OnPropertyChanged("MaxAlignmentLevel");
-        }
-        */
   
         return;
       }
@@ -26732,21 +32696,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _AlignmentGain = tmp;
-          OnPropertyChanged("AlignmentGain");
+          OnAlignmentGainChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinAlignmentGain = tmp;
-          OnPropertyChanged("MinAlignmentGain");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxAlignmentGain = tmp;
-          OnPropertyChanged("MaxAlignmentGain");
-        }
-        */
   
         return;
       }
@@ -26828,15 +32779,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaModelGUID _ModelGUID;
   
+    private event EventHandler<OcaModelGUID> _ModelGUIDChanged;
+    private void OnModelGUIDChanged(OcaModelGUID v) {
+      _ModelGUID = v;
+      OnPropertyChanged("ModelGUID");
+      var handler = _ModelGUIDChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ModelGUID changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchModelGUID" /> to update
+    /// the value of ModelGUID once.
+    /// </remarks>
+    public event EventHandler<OcaModelGUID> ModelGUIDChanged
+    {
+      add {
+        lock (EventLock) {
+          _ModelGUIDChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ModelGUIDChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ModelGUID" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnModelGUIDChanged" />.
+    /// </remarks>
     public async Task FetchModelGUID() {
       try {
         var tmp = await GetModelGUID();
   
-        _ModelGUID = tmp;
-        OnPropertyChanged("ModelGUID");
+        OnModelGUIDChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -26859,15 +32846,51 @@ namespace DeusO.AES70.Controller {
   
     private System.String _SerialNumber;
   
+    private event EventHandler<System.String> _SerialNumberChanged;
+    private void OnSerialNumberChanged(System.String v) {
+      _SerialNumber = v;
+      OnPropertyChanged("SerialNumber");
+      var handler = _SerialNumberChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when SerialNumber changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSerialNumber" /> to update
+    /// the value of SerialNumber once.
+    /// </remarks>
+    public event EventHandler<System.String> SerialNumberChanged
+    {
+      add {
+        lock (EventLock) {
+          _SerialNumberChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SerialNumberChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="SerialNumber" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSerialNumberChanged" />.
+    /// </remarks>
     public async Task FetchSerialNumber() {
       try {
         var tmp = await GetSerialNumber();
   
-        _SerialNumber = tmp;
-        OnPropertyChanged("SerialNumber");
+        OnSerialNumberChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -26888,15 +32911,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaModelDescription _ModelDescription;
   
+    private event EventHandler<OcaModelDescription> _ModelDescriptionChanged;
+    private void OnModelDescriptionChanged(OcaModelDescription v) {
+      _ModelDescription = v;
+      OnPropertyChanged("ModelDescription");
+      var handler = _ModelDescriptionChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ModelDescription changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchModelDescription" /> to update
+    /// the value of ModelDescription once.
+    /// </remarks>
+    public event EventHandler<OcaModelDescription> ModelDescriptionChanged
+    {
+      add {
+        lock (EventLock) {
+          _ModelDescriptionChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ModelDescriptionChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ModelDescription" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnModelDescriptionChanged" />.
+    /// </remarks>
     public async Task FetchModelDescription() {
       try {
         var tmp = await GetModelDescription();
   
-        _ModelDescription = tmp;
-        OnPropertyChanged("ModelDescription");
+        OnModelDescriptionChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -26917,15 +32976,51 @@ namespace DeusO.AES70.Controller {
   
     private System.String _DeviceName;
   
+    private event EventHandler<System.String> _DeviceNameChanged;
+    private void OnDeviceNameChanged(System.String v) {
+      _DeviceName = v;
+      OnPropertyChanged("DeviceName");
+      var handler = _DeviceNameChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when DeviceName changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchDeviceName" /> to update
+    /// the value of DeviceName once.
+    /// </remarks>
+    public event EventHandler<System.String> DeviceNameChanged
+    {
+      add {
+        lock (EventLock) {
+          _DeviceNameChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _DeviceNameChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="DeviceName" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnDeviceNameChanged" />.
+    /// </remarks>
     public async Task FetchDeviceName() {
       try {
         var tmp = await GetDeviceName();
   
-        _DeviceName = tmp;
-        OnPropertyChanged("DeviceName");
+        OnDeviceNameChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -26949,15 +33044,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt16? _OcaVersion;
   
+    private event EventHandler<System.UInt16> _OcaVersionChanged;
+    private void OnOcaVersionChanged(System.UInt16 v) {
+      _OcaVersion = v;
+      OnPropertyChanged("OcaVersion");
+      var handler = _OcaVersionChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when OcaVersion changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchOcaVersion" /> to update
+    /// the value of OcaVersion once.
+    /// </remarks>
+    public event EventHandler<System.UInt16> OcaVersionChanged
+    {
+      add {
+        lock (EventLock) {
+          _OcaVersionChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _OcaVersionChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="OcaVersion" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnOcaVersionChanged" />.
+    /// </remarks>
     public async Task FetchOcaVersion() {
       try {
         var tmp = await GetOcaVersion();
   
-        _OcaVersion = tmp;
-        OnPropertyChanged("OcaVersion");
+        OnOcaVersionChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -26978,15 +33109,51 @@ namespace DeusO.AES70.Controller {
   
     private System.String _DeviceRole;
   
+    private event EventHandler<System.String> _DeviceRoleChanged;
+    private void OnDeviceRoleChanged(System.String v) {
+      _DeviceRole = v;
+      OnPropertyChanged("DeviceRole");
+      var handler = _DeviceRoleChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when DeviceRole changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchDeviceRole" /> to update
+    /// the value of DeviceRole once.
+    /// </remarks>
+    public event EventHandler<System.String> DeviceRoleChanged
+    {
+      add {
+        lock (EventLock) {
+          _DeviceRoleChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _DeviceRoleChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="DeviceRole" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnDeviceRoleChanged" />.
+    /// </remarks>
     public async Task FetchDeviceRole() {
       try {
         var tmp = await GetDeviceRole();
   
-        _DeviceRole = tmp;
-        OnPropertyChanged("DeviceRole");
+        OnDeviceRoleChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -27006,15 +33173,51 @@ namespace DeusO.AES70.Controller {
   
     private System.String _UserInventoryCode;
   
+    private event EventHandler<System.String> _UserInventoryCodeChanged;
+    private void OnUserInventoryCodeChanged(System.String v) {
+      _UserInventoryCode = v;
+      OnPropertyChanged("UserInventoryCode");
+      var handler = _UserInventoryCodeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when UserInventoryCode changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchUserInventoryCode" /> to update
+    /// the value of UserInventoryCode once.
+    /// </remarks>
+    public event EventHandler<System.String> UserInventoryCodeChanged
+    {
+      add {
+        lock (EventLock) {
+          _UserInventoryCodeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _UserInventoryCodeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="UserInventoryCode" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnUserInventoryCodeChanged" />.
+    /// </remarks>
     public async Task FetchUserInventoryCode() {
       try {
         var tmp = await GetUserInventoryCode();
   
-        _UserInventoryCode = tmp;
-        OnPropertyChanged("UserInventoryCode");
+        OnUserInventoryCodeChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -27037,15 +33240,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Boolean? _Enabled;
   
+    private event EventHandler<System.Boolean> _EnabledChanged;
+    private void OnEnabledChanged(System.Boolean v) {
+      _Enabled = v;
+      OnPropertyChanged("Enabled");
+      var handler = _EnabledChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Enabled changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchEnabled" /> to update
+    /// the value of Enabled once.
+    /// </remarks>
+    public event EventHandler<System.Boolean> EnabledChanged
+    {
+      add {
+        lock (EventLock) {
+          _EnabledChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _EnabledChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Enabled" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnEnabledChanged" />.
+    /// </remarks>
     public async Task FetchEnabled() {
       try {
         var tmp = await GetEnabled();
   
-        _Enabled = tmp;
-        OnPropertyChanged("Enabled");
+        OnEnabledChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -27070,15 +33309,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaDeviceState _State;
   
+    private event EventHandler<OcaDeviceState> _StateChanged;
+    private void OnStateChanged(OcaDeviceState v) {
+      _State = v;
+      OnPropertyChanged("State");
+      var handler = _StateChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when State changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchState" /> to update
+    /// the value of State once.
+    /// </remarks>
+    public event EventHandler<OcaDeviceState> StateChanged
+    {
+      add {
+        lock (EventLock) {
+          _StateChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StateChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="State" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStateChanged" />.
+    /// </remarks>
     public async Task FetchState() {
       try {
         var tmp = await GetState();
   
-        _State = tmp;
-        OnPropertyChanged("State");
+        OnStateChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -27096,18 +33371,59 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
+    /// True iff device is working on something and is not available for OCA
+    /// command activity. Readonly.
+    /// </summary>
+    // private System.Boolean? _Busy;
   
     private OcaResetCause _ResetCause;
+  
+    private event EventHandler<OcaResetCause> _ResetCauseChanged;
+    private void OnResetCauseChanged(OcaResetCause v) {
+      _ResetCause = v;
+      OnPropertyChanged("ResetCause");
+      var handler = _ResetCauseChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ResetCause changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchResetCause" /> to update
+    /// the value of ResetCause once.
+    /// </remarks>
+    public event EventHandler<OcaResetCause> ResetCauseChanged
+    {
+      add {
+        lock (EventLock) {
+          _ResetCauseChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ResetCauseChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
   
     /// <summary>
     /// Fetches <see cref="ResetCause" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnResetCauseChanged" />.
+    /// </remarks>
     public async Task FetchResetCause() {
       try {
         var tmp = await GetResetCause();
   
-        _ResetCause = tmp;
-        OnPropertyChanged("ResetCause");
+        OnResetCauseChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -27127,15 +33443,51 @@ namespace DeusO.AES70.Controller {
   
     private System.String _Message;
   
+    private event EventHandler<System.String> _MessageChanged;
+    private void OnMessageChanged(System.String v) {
+      _Message = v;
+      OnPropertyChanged("Message");
+      var handler = _MessageChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Message changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchMessage" /> to update
+    /// the value of Message once.
+    /// </remarks>
+    public event EventHandler<System.String> MessageChanged
+    {
+      add {
+        lock (EventLock) {
+          _MessageChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _MessageChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Message" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnMessageChanged" />.
+    /// </remarks>
     public async Task FetchMessage() {
       try {
         var tmp = await GetMessage();
   
-        _Message = tmp;
-        OnPropertyChanged("Message");
+        OnMessageChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -27159,15 +33511,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaManagerDescriptor[] _Managers;
   
+    private event EventHandler<OcaManagerDescriptor[]> _ManagersChanged;
+    private void OnManagersChanged(OcaManagerDescriptor[] v) {
+      _Managers = v;
+      OnPropertyChanged("Managers");
+      var handler = _ManagersChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Managers changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchManagers" /> to update
+    /// the value of Managers once.
+    /// </remarks>
+    public event EventHandler<OcaManagerDescriptor[]> ManagersChanged
+    {
+      add {
+        lock (EventLock) {
+          _ManagersChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ManagersChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Managers" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnManagersChanged" />.
+    /// </remarks>
     public async Task FetchManagers() {
       try {
         var tmp = await GetManagers();
   
-        _Managers = tmp;
-        OnPropertyChanged("Managers");
+        OnManagersChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -27187,15 +33575,51 @@ namespace DeusO.AES70.Controller {
   
     private System.String _DeviceRevisionID;
   
+    private event EventHandler<System.String> _DeviceRevisionIDChanged;
+    private void OnDeviceRevisionIDChanged(System.String v) {
+      _DeviceRevisionID = v;
+      OnPropertyChanged("DeviceRevisionID");
+      var handler = _DeviceRevisionIDChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when DeviceRevisionID changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchDeviceRevisionID" /> to update
+    /// the value of DeviceRevisionID once.
+    /// </remarks>
+    public event EventHandler<System.String> DeviceRevisionIDChanged
+    {
+      add {
+        lock (EventLock) {
+          _DeviceRevisionIDChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _DeviceRevisionIDChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="DeviceRevisionID" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnDeviceRevisionIDChanged" />.
+    /// </remarks>
     public async Task FetchDeviceRevisionID() {
       try {
         var tmp = await GetDeviceRevisionID();
   
-        _DeviceRevisionID = tmp;
-        OnPropertyChanged("DeviceRevisionID");
+        OnDeviceRevisionIDChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -27709,8 +34133,7 @@ namespace DeusO.AES70.Controller {
         OcaModelGUID.OCP1Decode(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ModelGUID = tmp;
-          OnPropertyChanged("ModelGUID");
+          OnModelGUIDChanged(tmp);
         }
   
         return;
@@ -27721,8 +34144,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeString(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _SerialNumber = tmp;
-          OnPropertyChanged("SerialNumber");
+          OnSerialNumberChanged(tmp);
         }
   
         return;
@@ -27733,8 +34155,7 @@ namespace DeusO.AES70.Controller {
         OcaModelDescription.OCP1Decode(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ModelDescription = tmp;
-          OnPropertyChanged("ModelDescription");
+          OnModelDescriptionChanged(tmp);
         }
   
         return;
@@ -27745,8 +34166,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeString(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _DeviceName = tmp;
-          OnPropertyChanged("DeviceName");
+          OnDeviceNameChanged(tmp);
         }
   
         return;
@@ -27757,8 +34177,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt16(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _OcaVersion = tmp;
-          OnPropertyChanged("OcaVersion");
+          OnOcaVersionChanged(tmp);
         }
   
         return;
@@ -27769,8 +34188,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeString(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _DeviceRole = tmp;
-          OnPropertyChanged("DeviceRole");
+          OnDeviceRoleChanged(tmp);
         }
   
         return;
@@ -27781,8 +34199,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeString(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _UserInventoryCode = tmp;
-          OnPropertyChanged("UserInventoryCode");
+          OnUserInventoryCodeChanged(tmp);
         }
   
         return;
@@ -27793,8 +34210,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeBoolean(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Enabled = tmp;
-          OnPropertyChanged("Enabled");
+          OnEnabledChanged(tmp);
         }
   
         return;
@@ -27805,8 +34221,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum16<OcaDeviceState>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _State = tmp;
-          OnPropertyChanged("State");
+          OnStateChanged(tmp);
         }
   
         return;
@@ -27817,8 +34232,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaResetCause>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ResetCause = tmp;
-          OnPropertyChanged("ResetCause");
+          OnResetCauseChanged(tmp);
         }
   
         return;
@@ -27829,8 +34243,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeString(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Message = tmp;
-          OnPropertyChanged("Message");
+          OnMessageChanged(tmp);
         }
   
         return;
@@ -27841,8 +34254,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<OcaManagerDescriptor>(OcaManagerDescriptor.OCP1Decode)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Managers = tmp;
-          OnPropertyChanged("Managers");
+          OnManagersChanged(tmp);
         }
   
         return;
@@ -27853,8 +34265,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeString(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _DeviceRevisionID = tmp;
-          OnPropertyChanged("DeviceRevisionID");
+          OnDeviceRevisionIDChanged(tmp);
         }
   
         return;
@@ -27911,6 +34322,10 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Indicates whether the OCA control data in the system is secured.
+    /// </summary>
+    // private System.Boolean? _secureControlData;
   
   
   
@@ -28111,15 +34526,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaVersion[] _ComponentVersions;
   
+    private event EventHandler<OcaVersion[]> _ComponentVersionsChanged;
+    private void OnComponentVersionsChanged(OcaVersion[] v) {
+      _ComponentVersions = v;
+      OnPropertyChanged("ComponentVersions");
+      var handler = _ComponentVersionsChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ComponentVersions changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchComponentVersions" /> to update
+    /// the value of ComponentVersions once.
+    /// </remarks>
+    public event EventHandler<OcaVersion[]> ComponentVersionsChanged
+    {
+      add {
+        lock (EventLock) {
+          _ComponentVersionsChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ComponentVersionsChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ComponentVersions" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnComponentVersionsChanged" />.
+    /// </remarks>
     public async Task FetchComponentVersions() {
       try {
         var tmp = await GetComponentVersions();
   
-        _ComponentVersions = tmp;
-        OnPropertyChanged("ComponentVersions");
+        OnComponentVersionsChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -28382,8 +34833,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<OcaVersion>(OcaVersion.OCP1Decode)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ComponentVersions = tmp;
-          OnPropertyChanged("ComponentVersions");
+          OnComponentVersionsChanged(tmp);
         }
   
         return;
@@ -28429,6 +34879,15 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Events enabled or disabled. When events are disabled, (1) Only
+    /// notification from the subscription manager itself are sent to
+    /// subscribers, and (2) the subscription manager saves the object numbers
+    /// of all objects that raise events while notifications are disabled. The
+    /// saved numbers are eventually returned by the SynchronizeState event
+    /// that occurs when notifications are re-enabled.
+    /// </summary>
+    // private OcaSubscriptionManagerState _State;
   
   
   
@@ -28655,7 +35114,6 @@ namespace DeusO.AES70.Controller {
     }
     
   
-    private readonly object NotificationsDisabledLock = new object();
     private event EventHandler _NotificationsDisabled;
     
     private void _NotificationsDisabledHandler(object sender, Parameters p) {
@@ -28673,7 +35131,7 @@ namespace DeusO.AES70.Controller {
     public event EventHandler NotificationsDisabled
     {
       add {
-        lock (NotificationsDisabledLock) {
+        lock (EventLock) {
           if (_NotificationsDisabled == null) {
             // subscribe
             HandleAsyncError(
@@ -28683,7 +35141,7 @@ namespace DeusO.AES70.Controller {
         }
       }
       remove {
-        lock (NotificationsDisabledLock) {
+        lock (EventLock) {
           _NotificationsDisabled -= value;
           if (_NotificationsDisabled == null) {
             HandleAsyncError(
@@ -28693,7 +35151,6 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private readonly object SynchronizeStateLock = new object();
     private event EventHandler<Tuple<System.UInt32[]>> _SynchronizeState;
     
     private void _SynchronizeStateHandler(object sender, Parameters p) {
@@ -28717,7 +35174,7 @@ namespace DeusO.AES70.Controller {
     public event EventHandler<Tuple<System.UInt32[]>> SynchronizeState
     {
       add {
-        lock (SynchronizeStateLock) {
+        lock (EventLock) {
           if (_SynchronizeState == null) {
             // subscribe
             HandleAsyncError(
@@ -28727,7 +35184,7 @@ namespace DeusO.AES70.Controller {
         }
       }
       remove {
-        lock (SynchronizeStateLock) {
+        lock (EventLock) {
           _SynchronizeState -= value;
           if (_SynchronizeState == null) {
             HandleAsyncError(
@@ -28784,15 +35241,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaPowerState _State;
   
+    private event EventHandler<OcaPowerState> _StateChanged;
+    private void OnStateChanged(OcaPowerState v) {
+      _State = v;
+      OnPropertyChanged("State");
+      var handler = _StateChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when State changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchState" /> to update
+    /// the value of State once.
+    /// </remarks>
+    public event EventHandler<OcaPowerState> StateChanged
+    {
+      add {
+        lock (EventLock) {
+          _StateChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StateChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="State" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStateChanged" />.
+    /// </remarks>
     public async Task FetchState() {
       try {
         var tmp = await GetState();
   
-        _State = tmp;
-        OnPropertyChanged("State");
+        OnStateChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -28815,15 +35308,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[] _PowerSupplies;
   
+    private event EventHandler<System.UInt32[]> _PowerSuppliesChanged;
+    private void OnPowerSuppliesChanged(System.UInt32[] v) {
+      _PowerSupplies = v;
+      OnPropertyChanged("PowerSupplies");
+      var handler = _PowerSuppliesChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when PowerSupplies changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchPowerSupplies" /> to update
+    /// the value of PowerSupplies once.
+    /// </remarks>
+    public event EventHandler<System.UInt32[]> PowerSuppliesChanged
+    {
+      add {
+        lock (EventLock) {
+          _PowerSuppliesChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _PowerSuppliesChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="PowerSupplies" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnPowerSuppliesChanged" />.
+    /// </remarks>
     public async Task FetchPowerSupplies() {
       try {
         var tmp = await GetPowerSupplies();
   
-        _PowerSupplies = tmp;
-        OnPropertyChanged("PowerSupplies");
+        OnPowerSuppliesChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -28843,15 +35372,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[] _ActivePowerSupplies;
   
+    private event EventHandler<System.UInt32[]> _ActivePowerSuppliesChanged;
+    private void OnActivePowerSuppliesChanged(System.UInt32[] v) {
+      _ActivePowerSupplies = v;
+      OnPropertyChanged("ActivePowerSupplies");
+      var handler = _ActivePowerSuppliesChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ActivePowerSupplies changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchActivePowerSupplies" /> to update
+    /// the value of ActivePowerSupplies once.
+    /// </remarks>
+    public event EventHandler<System.UInt32[]> ActivePowerSuppliesChanged
+    {
+      add {
+        lock (EventLock) {
+          _ActivePowerSuppliesChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ActivePowerSuppliesChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ActivePowerSupplies" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnActivePowerSuppliesChanged" />.
+    /// </remarks>
     public async Task FetchActivePowerSupplies() {
       try {
         var tmp = await GetActivePowerSupplies();
   
-        _ActivePowerSupplies = tmp;
-        OnPropertyChanged("ActivePowerSupplies");
+        OnActivePowerSuppliesChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -28871,15 +35436,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Boolean? _AutoState;
   
+    private event EventHandler<System.Boolean> _AutoStateChanged;
+    private void OnAutoStateChanged(System.Boolean v) {
+      _AutoState = v;
+      OnPropertyChanged("AutoState");
+      var handler = _AutoStateChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when AutoState changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchAutoState" /> to update
+    /// the value of AutoState once.
+    /// </remarks>
+    public event EventHandler<System.Boolean> AutoStateChanged
+    {
+      add {
+        lock (EventLock) {
+          _AutoStateChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _AutoStateChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="AutoState" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnAutoStateChanged" />.
+    /// </remarks>
     public async Task FetchAutoState() {
       try {
         var tmp = await GetAutoState();
   
-        _AutoState = tmp;
-        OnPropertyChanged("AutoState");
+        OnAutoStateChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -28898,6 +35499,11 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
+    /// Power state to which the device is transitioning. If no transition is
+    /// in progress, has value None. Readonly.
+    /// </summary>
+    // private OcaPowerState _TargetState;
   
   
   
@@ -29075,8 +35681,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaPowerState>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _State = tmp;
-          OnPropertyChanged("State");
+          OnStateChanged(tmp);
         }
   
         return;
@@ -29087,8 +35692,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _PowerSupplies = tmp;
-          OnPropertyChanged("PowerSupplies");
+          OnPowerSuppliesChanged(tmp);
         }
   
         return;
@@ -29099,8 +35703,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ActivePowerSupplies = tmp;
-          OnPropertyChanged("ActivePowerSupplies");
+          OnActivePowerSuppliesChanged(tmp);
         }
   
         return;
@@ -29111,8 +35714,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeBoolean(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _AutoState = tmp;
-          OnPropertyChanged("AutoState");
+          OnAutoStateChanged(tmp);
         }
   
         return;
@@ -29164,15 +35766,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[] _Networks;
   
+    private event EventHandler<System.UInt32[]> _NetworksChanged;
+    private void OnNetworksChanged(System.UInt32[] v) {
+      _Networks = v;
+      OnPropertyChanged("Networks");
+      var handler = _NetworksChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Networks changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchNetworks" /> to update
+    /// the value of Networks once.
+    /// </remarks>
+    public event EventHandler<System.UInt32[]> NetworksChanged
+    {
+      add {
+        lock (EventLock) {
+          _NetworksChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _NetworksChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Networks" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnNetworksChanged" />.
+    /// </remarks>
     public async Task FetchNetworks() {
       try {
         var tmp = await GetNetworks();
   
-        _Networks = tmp;
-        OnPropertyChanged("Networks");
+        OnNetworksChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -29193,15 +35831,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[] _StreamNetworks;
   
+    private event EventHandler<System.UInt32[]> _StreamNetworksChanged;
+    private void OnStreamNetworksChanged(System.UInt32[] v) {
+      _StreamNetworks = v;
+      OnPropertyChanged("StreamNetworks");
+      var handler = _StreamNetworksChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when StreamNetworks changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchStreamNetworks" /> to update
+    /// the value of StreamNetworks once.
+    /// </remarks>
+    public event EventHandler<System.UInt32[]> StreamNetworksChanged
+    {
+      add {
+        lock (EventLock) {
+          _StreamNetworksChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StreamNetworksChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="StreamNetworks" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStreamNetworksChanged" />.
+    /// </remarks>
     public async Task FetchStreamNetworks() {
       try {
         var tmp = await GetStreamNetworks();
   
-        _StreamNetworks = tmp;
-        OnPropertyChanged("StreamNetworks");
+        OnStreamNetworksChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -29222,15 +35896,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[] _ControlNetworks;
   
+    private event EventHandler<System.UInt32[]> _ControlNetworksChanged;
+    private void OnControlNetworksChanged(System.UInt32[] v) {
+      _ControlNetworks = v;
+      OnPropertyChanged("ControlNetworks");
+      var handler = _ControlNetworksChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ControlNetworks changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchControlNetworks" /> to update
+    /// the value of ControlNetworks once.
+    /// </remarks>
+    public event EventHandler<System.UInt32[]> ControlNetworksChanged
+    {
+      add {
+        lock (EventLock) {
+          _ControlNetworksChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ControlNetworksChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ControlNetworks" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnControlNetworksChanged" />.
+    /// </remarks>
     public async Task FetchControlNetworks() {
       try {
         var tmp = await GetControlNetworks();
   
-        _ControlNetworks = tmp;
-        OnPropertyChanged("ControlNetworks");
+        OnControlNetworksChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -29251,15 +35961,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[] _MediaTransportNetworks;
   
+    private event EventHandler<System.UInt32[]> _MediaTransportNetworksChanged;
+    private void OnMediaTransportNetworksChanged(System.UInt32[] v) {
+      _MediaTransportNetworks = v;
+      OnPropertyChanged("MediaTransportNetworks");
+      var handler = _MediaTransportNetworksChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when MediaTransportNetworks changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchMediaTransportNetworks" /> to update
+    /// the value of MediaTransportNetworks once.
+    /// </remarks>
+    public event EventHandler<System.UInt32[]> MediaTransportNetworksChanged
+    {
+      add {
+        lock (EventLock) {
+          _MediaTransportNetworksChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _MediaTransportNetworksChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="MediaTransportNetworks" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnMediaTransportNetworksChanged" />.
+    /// </remarks>
     public async Task FetchMediaTransportNetworks() {
       try {
         var tmp = await GetMediaTransportNetworks();
   
-        _MediaTransportNetworks = tmp;
-        OnPropertyChanged("MediaTransportNetworks");
+        OnMediaTransportNetworksChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -29394,8 +36140,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Networks = tmp;
-          OnPropertyChanged("Networks");
+          OnNetworksChanged(tmp);
         }
   
         return;
@@ -29406,8 +36151,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _StreamNetworks = tmp;
-          OnPropertyChanged("StreamNetworks");
+          OnStreamNetworksChanged(tmp);
         }
   
         return;
@@ -29418,8 +36162,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ControlNetworks = tmp;
-          OnPropertyChanged("ControlNetworks");
+          OnControlNetworksChanged(tmp);
         }
   
         return;
@@ -29430,8 +36173,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _MediaTransportNetworks = tmp;
-          OnPropertyChanged("MediaTransportNetworks");
+          OnMediaTransportNetworksChanged(tmp);
         }
   
         return;
@@ -29481,15 +36223,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaMediaClockType[] _ClockSourceTypesSupported;
   
+    private event EventHandler<OcaMediaClockType[]> _ClockSourceTypesSupportedChanged;
+    private void OnClockSourceTypesSupportedChanged(OcaMediaClockType[] v) {
+      _ClockSourceTypesSupported = v;
+      OnPropertyChanged("ClockSourceTypesSupported");
+      var handler = _ClockSourceTypesSupportedChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ClockSourceTypesSupported changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchClockSourceTypesSupported" /> to update
+    /// the value of ClockSourceTypesSupported once.
+    /// </remarks>
+    public event EventHandler<OcaMediaClockType[]> ClockSourceTypesSupportedChanged
+    {
+      add {
+        lock (EventLock) {
+          _ClockSourceTypesSupportedChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ClockSourceTypesSupportedChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ClockSourceTypesSupported" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnClockSourceTypesSupportedChanged" />.
+    /// </remarks>
     public async Task FetchClockSourceTypesSupported() {
       try {
         var tmp = await GetMediaClockTypesSupported();
   
-        _ClockSourceTypesSupported = tmp;
-        OnPropertyChanged("ClockSourceTypesSupported");
+        OnClockSourceTypesSupportedChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -29514,15 +36292,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[] _Clocks;
   
+    private event EventHandler<System.UInt32[]> _ClocksChanged;
+    private void OnClocksChanged(System.UInt32[] v) {
+      _Clocks = v;
+      OnPropertyChanged("Clocks");
+      var handler = _ClocksChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Clocks changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchClocks" /> to update
+    /// the value of Clocks once.
+    /// </remarks>
+    public event EventHandler<System.UInt32[]> ClocksChanged
+    {
+      add {
+        lock (EventLock) {
+          _ClocksChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ClocksChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Clocks" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnClocksChanged" />.
+    /// </remarks>
     public async Task FetchClocks() {
       try {
         var tmp = await GetClocks();
   
-        _Clocks = tmp;
-        OnPropertyChanged("Clocks");
+        OnClocksChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -29544,15 +36358,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[] _Clock3s;
   
+    private event EventHandler<System.UInt32[]> _Clock3sChanged;
+    private void OnClock3sChanged(System.UInt32[] v) {
+      _Clock3s = v;
+      OnPropertyChanged("Clock3s");
+      var handler = _Clock3sChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Clock3s changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchClock3s" /> to update
+    /// the value of Clock3s once.
+    /// </remarks>
+    public event EventHandler<System.UInt32[]> Clock3sChanged
+    {
+      add {
+        lock (EventLock) {
+          _Clock3sChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _Clock3sChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Clock3s" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnClock3sChanged" />.
+    /// </remarks>
     public async Task FetchClock3s() {
       try {
         var tmp = await GetClock3s();
   
-        _Clock3s = tmp;
-        OnPropertyChanged("Clock3s");
+        OnClock3sChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -29666,8 +36516,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<OcaMediaClockType>(OCP1.DecoderEnum8<OcaMediaClockType>)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ClockSourceTypesSupported = tmp;
-          OnPropertyChanged("ClockSourceTypesSupported");
+          OnClockSourceTypesSupportedChanged(tmp);
         }
   
         return;
@@ -29678,8 +36527,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Clocks = tmp;
-          OnPropertyChanged("Clocks");
+          OnClocksChanged(tmp);
         }
   
         return;
@@ -29690,8 +36538,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Clock3s = tmp;
-          OnPropertyChanged("Clock3s");
+          OnClock3sChanged(tmp);
         }
   
         return;
@@ -29736,19 +36583,63 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// List of all patch library object numbers in the device.
+    /// </summary>
+    // private System.UInt32[] _PatchLibraries;
   
+    /// <summary>
+    /// List of all parset library object numbers in the device.
+    /// </summary>
+    // private System.UInt32[] _ParsetLibraries;
   
     private System.UInt16? _CurrentPatch;
+  
+    private event EventHandler<System.UInt16> _CurrentPatchChanged;
+    private void OnCurrentPatchChanged(System.UInt16 v) {
+      _CurrentPatch = v;
+      OnPropertyChanged("CurrentPatch");
+      var handler = _CurrentPatchChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when CurrentPatch changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchCurrentPatch" /> to update
+    /// the value of CurrentPatch once.
+    /// </remarks>
+    public event EventHandler<System.UInt16> CurrentPatchChanged
+    {
+      add {
+        lock (EventLock) {
+          _CurrentPatchChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _CurrentPatchChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
   
     /// <summary>
     /// Fetches <see cref="CurrentPatch" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnCurrentPatchChanged" />.
+    /// </remarks>
     public async Task FetchCurrentPatch() {
       try {
         var tmp = await GetCurrentPatch();
   
-        _CurrentPatch = tmp;
-        OnPropertyChanged("CurrentPatch");
+        OnCurrentPatchChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -29968,8 +36859,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt16(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _CurrentPatch = tmp;
-          OnPropertyChanged("CurrentPatch");
+          OnCurrentPatchChanged(tmp);
         }
   
         return;
@@ -30049,15 +36939,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[] _TimeSources;
   
+    private event EventHandler<System.UInt32[]> _TimeSourcesChanged;
+    private void OnTimeSourcesChanged(System.UInt32[] v) {
+      _TimeSources = v;
+      OnPropertyChanged("TimeSources");
+      var handler = _TimeSourcesChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when TimeSources changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchTimeSources" /> to update
+    /// the value of TimeSources once.
+    /// </remarks>
+    public event EventHandler<System.UInt32[]> TimeSourcesChanged
+    {
+      add {
+        lock (EventLock) {
+          _TimeSourcesChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _TimeSourcesChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="TimeSources" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnTimeSourcesChanged" />.
+    /// </remarks>
     public async Task FetchTimeSources() {
       try {
         var tmp = await GetTimeSources();
   
-        _TimeSources = tmp;
-        OnPropertyChanged("TimeSources");
+        OnTimeSourcesChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -30077,15 +37003,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32? _CurrentDeviceTimeSource;
   
+    private event EventHandler<System.UInt32> _CurrentDeviceTimeSourceChanged;
+    private void OnCurrentDeviceTimeSourceChanged(System.UInt32 v) {
+      _CurrentDeviceTimeSource = v;
+      OnPropertyChanged("CurrentDeviceTimeSource");
+      var handler = _CurrentDeviceTimeSourceChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when CurrentDeviceTimeSource changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchCurrentDeviceTimeSource" /> to update
+    /// the value of CurrentDeviceTimeSource once.
+    /// </remarks>
+    public event EventHandler<System.UInt32> CurrentDeviceTimeSourceChanged
+    {
+      add {
+        lock (EventLock) {
+          _CurrentDeviceTimeSourceChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _CurrentDeviceTimeSourceChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="CurrentDeviceTimeSource" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnCurrentDeviceTimeSourceChanged" />.
+    /// </remarks>
     public async Task FetchCurrentDeviceTimeSource() {
       try {
         var tmp = await GetCurrentDeviceTimeSource();
   
-        _CurrentDeviceTimeSource = tmp;
-        OnPropertyChanged("CurrentDeviceTimeSource");
+        OnCurrentDeviceTimeSourceChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -30254,8 +37216,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _TimeSources = tmp;
-          OnPropertyChanged("TimeSources");
+          OnTimeSourcesChanged(tmp);
         }
   
         return;
@@ -30266,8 +37227,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt32(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _CurrentDeviceTimeSource = tmp;
-          OnPropertyChanged("CurrentDeviceTimeSource");
+          OnCurrentDeviceTimeSourceChanged(tmp);
         }
   
         return;
@@ -30326,15 +37286,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaTaskManagerState _State;
   
+    private event EventHandler<OcaTaskManagerState> _StateChanged;
+    private void OnStateChanged(OcaTaskManagerState v) {
+      _State = v;
+      OnPropertyChanged("State");
+      var handler = _StateChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when State changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchState" /> to update
+    /// the value of State once.
+    /// </remarks>
+    public event EventHandler<OcaTaskManagerState> StateChanged
+    {
+      add {
+        lock (EventLock) {
+          _StateChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StateChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="State" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStateChanged" />.
+    /// </remarks>
     public async Task FetchState() {
       try {
         var tmp = await GetState();
   
-        _State = tmp;
-        OnPropertyChanged("State");
+        OnStateChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -30355,15 +37351,51 @@ namespace DeusO.AES70.Controller {
   
     private Dictionary<System.UInt32, System.UInt32> _Tasks;
   
+    private event EventHandler<Dictionary<System.UInt32, System.UInt32>> _TasksChanged;
+    private void OnTasksChanged(Dictionary<System.UInt32, System.UInt32> v) {
+      _Tasks = v;
+      OnPropertyChanged("Tasks");
+      var handler = _TasksChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Tasks changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchTasks" /> to update
+    /// the value of Tasks once.
+    /// </remarks>
+    public event EventHandler<Dictionary<System.UInt32, System.UInt32>> TasksChanged
+    {
+      add {
+        lock (EventLock) {
+          _TasksChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _TasksChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Tasks" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnTasksChanged" />.
+    /// </remarks>
     public async Task FetchTasks() {
       try {
         var tmp = await GetTasks();
   
-        _Tasks = tmp;
-        OnPropertyChanged("Tasks");
+        OnTasksChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -30384,15 +37416,51 @@ namespace DeusO.AES70.Controller {
   
     private Dictionary<System.UInt16, System.UInt32> _TaskGroups;
   
+    private event EventHandler<Dictionary<System.UInt16, System.UInt32>> _TaskGroupsChanged;
+    private void OnTaskGroupsChanged(Dictionary<System.UInt16, System.UInt32> v) {
+      _TaskGroups = v;
+      OnPropertyChanged("TaskGroups");
+      var handler = _TaskGroupsChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when TaskGroups changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchTaskGroups" /> to update
+    /// the value of TaskGroups once.
+    /// </remarks>
+    public event EventHandler<Dictionary<System.UInt16, System.UInt32>> TaskGroupsChanged
+    {
+      add {
+        lock (EventLock) {
+          _TaskGroupsChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _TaskGroupsChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="TaskGroups" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnTaskGroupsChanged" />.
+    /// </remarks>
     public async Task FetchTaskGroups() {
       try {
         var tmp = await GetTaskGroups();
   
-        _TaskGroups = tmp;
-        OnPropertyChanged("TaskGroups");
+        OnTaskGroupsChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -30412,15 +37480,51 @@ namespace DeusO.AES70.Controller {
   
     private Dictionary<System.UInt16, System.UInt16> _Slots;
   
+    private event EventHandler<Dictionary<System.UInt16, System.UInt16>> _SlotsChanged;
+    private void OnSlotsChanged(Dictionary<System.UInt16, System.UInt16> v) {
+      _Slots = v;
+      OnPropertyChanged("Slots");
+      var handler = _SlotsChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Slots changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSlots" /> to update
+    /// the value of Slots once.
+    /// </remarks>
+    public event EventHandler<Dictionary<System.UInt16, System.UInt16>> SlotsChanged
+    {
+      add {
+        lock (EventLock) {
+          _SlotsChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SlotsChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Slots" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSlotsChanged" />.
+    /// </remarks>
     public async Task FetchSlots() {
       try {
         var tmp = await GetSlots();
   
-        _Slots = tmp;
-        OnPropertyChanged("Slots");
+        OnSlotsChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -30632,8 +37736,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaTaskManagerState>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _State = tmp;
-          OnPropertyChanged("State");
+          OnStateChanged(tmp);
         }
   
         return;
@@ -30644,8 +37747,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderMap<System.UInt32, System.UInt32>(OCP1.DecodeUInt32, OCP1.DecodeUInt32)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Tasks = tmp;
-          OnPropertyChanged("Tasks");
+          OnTasksChanged(tmp);
         }
   
         return;
@@ -30656,8 +37758,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderMap<System.UInt16, System.UInt32>(OCP1.DecodeUInt16, OCP1.DecodeUInt32)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _TaskGroups = tmp;
-          OnPropertyChanged("TaskGroups");
+          OnTaskGroupsChanged(tmp);
         }
   
         return;
@@ -30668,8 +37769,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderMap<System.UInt16, System.UInt16>(OCP1.DecodeUInt16, OCP1.DecodeUInt16)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Slots = tmp;
-          OnPropertyChanged("Slots");
+          OnSlotsChanged(tmp);
         }
   
         return;
@@ -30718,15 +37818,51 @@ namespace DeusO.AES70.Controller {
   
     private Dictionary<System.UInt16, System.String> _AvailableEncodingSchemes;
   
+    private event EventHandler<Dictionary<System.UInt16, System.String>> _AvailableEncodingSchemesChanged;
+    private void OnAvailableEncodingSchemesChanged(Dictionary<System.UInt16, System.String> v) {
+      _AvailableEncodingSchemes = v;
+      OnPropertyChanged("AvailableEncodingSchemes");
+      var handler = _AvailableEncodingSchemesChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when AvailableEncodingSchemes changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchAvailableEncodingSchemes" /> to update
+    /// the value of AvailableEncodingSchemes once.
+    /// </remarks>
+    public event EventHandler<Dictionary<System.UInt16, System.String>> AvailableEncodingSchemesChanged
+    {
+      add {
+        lock (EventLock) {
+          _AvailableEncodingSchemesChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _AvailableEncodingSchemesChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="AvailableEncodingSchemes" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnAvailableEncodingSchemesChanged" />.
+    /// </remarks>
     public async Task FetchAvailableEncodingSchemes() {
       try {
         var tmp = await GetAvailableEncodingSchemes();
   
-        _AvailableEncodingSchemes = tmp;
-        OnPropertyChanged("AvailableEncodingSchemes");
+        OnAvailableEncodingSchemesChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -30747,15 +37883,51 @@ namespace DeusO.AES70.Controller {
   
     private Dictionary<System.UInt16, System.String> _AvailableDecodingSchemes;
   
+    private event EventHandler<Dictionary<System.UInt16, System.String>> _AvailableDecodingSchemesChanged;
+    private void OnAvailableDecodingSchemesChanged(Dictionary<System.UInt16, System.String> v) {
+      _AvailableDecodingSchemes = v;
+      OnPropertyChanged("AvailableDecodingSchemes");
+      var handler = _AvailableDecodingSchemesChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when AvailableDecodingSchemes changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchAvailableDecodingSchemes" /> to update
+    /// the value of AvailableDecodingSchemes once.
+    /// </remarks>
+    public event EventHandler<Dictionary<System.UInt16, System.String>> AvailableDecodingSchemesChanged
+    {
+      add {
+        lock (EventLock) {
+          _AvailableDecodingSchemesChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _AvailableDecodingSchemesChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="AvailableDecodingSchemes" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnAvailableDecodingSchemesChanged" />.
+    /// </remarks>
     public async Task FetchAvailableDecodingSchemes() {
       try {
         var tmp = await GetAvailableDecodingSchemes();
   
-        _AvailableDecodingSchemes = tmp;
-        OnPropertyChanged("AvailableDecodingSchemes");
+        OnAvailableDecodingSchemesChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -30773,6 +37945,7 @@ namespace DeusO.AES70.Controller {
         return _AvailableDecodingSchemes;
       }
     }
+  
   
   
     public OcaCodingManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
@@ -30843,8 +38016,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderMap<System.UInt16, System.String>(OCP1.DecodeUInt16, OCP1.DecodeString)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _AvailableEncodingSchemes = tmp;
-          OnPropertyChanged("AvailableEncodingSchemes");
+          OnAvailableEncodingSchemesChanged(tmp);
         }
   
         return;
@@ -30855,8 +38027,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderMap<System.UInt16, System.String>(OCP1.DecodeUInt16, OCP1.DecodeString)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _AvailableDecodingSchemes = tmp;
-          OnPropertyChanged("AvailableDecodingSchemes");
+          OnAvailableDecodingSchemesChanged(tmp);
         }
   
         return;
@@ -30965,15 +38136,51 @@ namespace DeusO.AES70.Controller {
   
     private Dictionary<System.UInt32, System.UInt16> _ConnectorPins;
   
+    private event EventHandler<Dictionary<System.UInt32, System.UInt16>> _ConnectorPinsChanged;
+    private void OnConnectorPinsChanged(Dictionary<System.UInt32, System.UInt16> v) {
+      _ConnectorPins = v;
+      OnPropertyChanged("ConnectorPins");
+      var handler = _ConnectorPinsChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ConnectorPins changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchConnectorPins" /> to update
+    /// the value of ConnectorPins once.
+    /// </remarks>
+    public event EventHandler<Dictionary<System.UInt32, System.UInt16>> ConnectorPinsChanged
+    {
+      add {
+        lock (EventLock) {
+          _ConnectorPinsChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ConnectorPinsChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ConnectorPins" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnConnectorPinsChanged" />.
+    /// </remarks>
     public async Task FetchConnectorPins() {
       try {
         var tmp = await GetConnectorPins();
   
-        _ConnectorPins = tmp;
-        OnPropertyChanged("ConnectorPins");
+        OnConnectorPinsChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -31002,15 +38209,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Byte[] _IDAdvertised;
   
+    private event EventHandler<System.Byte[]> _IDAdvertisedChanged;
+    private void OnIDAdvertisedChanged(System.Byte[] v) {
+      _IDAdvertised = v;
+      OnPropertyChanged("IDAdvertised");
+      var handler = _IDAdvertisedChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when IDAdvertised changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchIDAdvertised" /> to update
+    /// the value of IDAdvertised once.
+    /// </remarks>
+    public event EventHandler<System.Byte[]> IDAdvertisedChanged
+    {
+      add {
+        lock (EventLock) {
+          _IDAdvertisedChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _IDAdvertisedChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="IDAdvertised" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnIDAdvertisedChanged" />.
+    /// </remarks>
     public async Task FetchIDAdvertised() {
       try {
         var tmp = await GetIDAdvertised();
   
-        _IDAdvertised = tmp;
-        OnPropertyChanged("IDAdvertised");
+        OnIDAdvertisedChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -31037,15 +38280,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32? _Network;
   
+    private event EventHandler<System.UInt32> _NetworkChanged;
+    private void OnNetworkChanged(System.UInt32 v) {
+      _Network = v;
+      OnPropertyChanged("Network");
+      var handler = _NetworkChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Network changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchNetwork" /> to update
+    /// the value of Network once.
+    /// </remarks>
+    public event EventHandler<System.UInt32> NetworkChanged
+    {
+      add {
+        lock (EventLock) {
+          _NetworkChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _NetworkChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Network" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnNetworkChanged" />.
+    /// </remarks>
     public async Task FetchNetwork() {
       try {
         var tmp = await GetNetwork();
   
-        _Network = tmp;
-        OnPropertyChanged("Network");
+        OnNetworkChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -31071,15 +38350,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Byte[] _RemoteChannelID;
   
+    private event EventHandler<System.Byte[]> _RemoteChannelIDChanged;
+    private void OnRemoteChannelIDChanged(System.Byte[] v) {
+      _RemoteChannelID = v;
+      OnPropertyChanged("RemoteChannelID");
+      var handler = _RemoteChannelIDChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when RemoteChannelID changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchRemoteChannelID" /> to update
+    /// the value of RemoteChannelID once.
+    /// </remarks>
+    public event EventHandler<System.Byte[]> RemoteChannelIDChanged
+    {
+      add {
+        lock (EventLock) {
+          _RemoteChannelIDChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _RemoteChannelIDChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="RemoteChannelID" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnRemoteChannelIDChanged" />.
+    /// </remarks>
     public async Task FetchRemoteChannelID() {
       try {
         var tmp = await GetRemoteChannelID();
   
-        _RemoteChannelID = tmp;
-        OnPropertyChanged("RemoteChannelID");
+        OnRemoteChannelIDChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -31102,15 +38417,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkMediaSourceOrSink _SourceOrSink;
   
+    private event EventHandler<OcaNetworkMediaSourceOrSink> _SourceOrSinkChanged;
+    private void OnSourceOrSinkChanged(OcaNetworkMediaSourceOrSink v) {
+      _SourceOrSink = v;
+      OnPropertyChanged("SourceOrSink");
+      var handler = _SourceOrSinkChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when SourceOrSink changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSourceOrSink" /> to update
+    /// the value of SourceOrSink once.
+    /// </remarks>
+    public event EventHandler<OcaNetworkMediaSourceOrSink> SourceOrSinkChanged
+    {
+      add {
+        lock (EventLock) {
+          _SourceOrSinkChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SourceOrSinkChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="SourceOrSink" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSourceOrSinkChanged" />.
+    /// </remarks>
     public async Task FetchSourceOrSink() {
       try {
         var tmp = await GetSourceOrSink();
   
-        _SourceOrSink = tmp;
-        OnPropertyChanged("SourceOrSink");
+        OnSourceOrSinkChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -31133,15 +38484,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkSignalChannelStatus _Status;
   
+    private event EventHandler<OcaNetworkSignalChannelStatus> _StatusChanged;
+    private void OnStatusChanged(OcaNetworkSignalChannelStatus v) {
+      _Status = v;
+      OnPropertyChanged("Status");
+      var handler = _StatusChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Status changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchStatus" /> to update
+    /// the value of Status once.
+    /// </remarks>
+    public event EventHandler<OcaNetworkSignalChannelStatus> StatusChanged
+    {
+      add {
+        lock (EventLock) {
+          _StatusChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StatusChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Status" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStatusChanged" />.
+    /// </remarks>
     public async Task FetchStatus() {
       try {
         var tmp = await GetStatus();
   
-        _Status = tmp;
-        OnPropertyChanged("Status");
+        OnStatusChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -31459,8 +38846,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderMap<System.UInt32, System.UInt16>(OCP1.DecodeUInt32, OCP1.DecodeUInt16)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ConnectorPins = tmp;
-          OnPropertyChanged("ConnectorPins");
+          OnConnectorPinsChanged(tmp);
         }
   
         return;
@@ -31471,8 +38857,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeBlob(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _IDAdvertised = tmp;
-          OnPropertyChanged("IDAdvertised");
+          OnIDAdvertisedChanged(tmp);
         }
   
         return;
@@ -31483,8 +38868,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt32(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Network = tmp;
-          OnPropertyChanged("Network");
+          OnNetworkChanged(tmp);
         }
   
         return;
@@ -31495,8 +38879,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeBlob(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _RemoteChannelID = tmp;
-          OnPropertyChanged("RemoteChannelID");
+          OnRemoteChannelIDChanged(tmp);
         }
   
         return;
@@ -31507,8 +38890,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaNetworkMediaSourceOrSink>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _SourceOrSink = tmp;
-          OnPropertyChanged("SourceOrSink");
+          OnSourceOrSinkChanged(tmp);
         }
   
         return;
@@ -31519,8 +38901,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaNetworkSignalChannelStatus>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Status = tmp;
-          OnPropertyChanged("Status");
+          OnStatusChanged(tmp);
         }
   
         return;
@@ -31569,15 +38950,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkLinkType _LinkType;
   
+    private event EventHandler<OcaNetworkLinkType> _LinkTypeChanged;
+    private void OnLinkTypeChanged(OcaNetworkLinkType v) {
+      _LinkType = v;
+      OnPropertyChanged("LinkType");
+      var handler = _LinkTypeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when LinkType changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchLinkType" /> to update
+    /// the value of LinkType once.
+    /// </remarks>
+    public event EventHandler<OcaNetworkLinkType> LinkTypeChanged
+    {
+      add {
+        lock (EventLock) {
+          _LinkTypeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _LinkTypeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="LinkType" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnLinkTypeChanged" />.
+    /// </remarks>
     public async Task FetchLinkType() {
       try {
         var tmp = await GetLinkType();
   
-        _LinkType = tmp;
-        OnPropertyChanged("LinkType");
+        OnLinkTypeChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -31600,15 +39017,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Byte[] _IDAdvertised;
   
+    private event EventHandler<System.Byte[]> _IDAdvertisedChanged;
+    private void OnIDAdvertisedChanged(System.Byte[] v) {
+      _IDAdvertised = v;
+      OnPropertyChanged("IDAdvertised");
+      var handler = _IDAdvertisedChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when IDAdvertised changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchIDAdvertised" /> to update
+    /// the value of IDAdvertised once.
+    /// </remarks>
+    public event EventHandler<System.Byte[]> IDAdvertisedChanged
+    {
+      add {
+        lock (EventLock) {
+          _IDAdvertisedChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _IDAdvertisedChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="IDAdvertised" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnIDAdvertisedChanged" />.
+    /// </remarks>
     public async Task FetchIDAdvertised() {
       try {
         var tmp = await GetIDAdvertised();
   
-        _IDAdvertised = tmp;
-        OnPropertyChanged("IDAdvertised");
+        OnIDAdvertisedChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -31637,15 +39090,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkControlProtocol _ControlProtocol;
   
+    private event EventHandler<OcaNetworkControlProtocol> _ControlProtocolChanged;
+    private void OnControlProtocolChanged(OcaNetworkControlProtocol v) {
+      _ControlProtocol = v;
+      OnPropertyChanged("ControlProtocol");
+      var handler = _ControlProtocolChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ControlProtocol changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchControlProtocol" /> to update
+    /// the value of ControlProtocol once.
+    /// </remarks>
+    public event EventHandler<OcaNetworkControlProtocol> ControlProtocolChanged
+    {
+      add {
+        lock (EventLock) {
+          _ControlProtocolChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ControlProtocolChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ControlProtocol" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnControlProtocolChanged" />.
+    /// </remarks>
     public async Task FetchControlProtocol() {
       try {
         var tmp = await GetControlProtocol();
   
-        _ControlProtocol = tmp;
-        OnPropertyChanged("ControlProtocol");
+        OnControlProtocolChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -31666,15 +39155,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkMediaProtocol _MediaProtocol;
   
+    private event EventHandler<OcaNetworkMediaProtocol> _MediaProtocolChanged;
+    private void OnMediaProtocolChanged(OcaNetworkMediaProtocol v) {
+      _MediaProtocol = v;
+      OnPropertyChanged("MediaProtocol");
+      var handler = _MediaProtocolChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when MediaProtocol changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchMediaProtocol" /> to update
+    /// the value of MediaProtocol once.
+    /// </remarks>
+    public event EventHandler<OcaNetworkMediaProtocol> MediaProtocolChanged
+    {
+      add {
+        lock (EventLock) {
+          _MediaProtocolChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _MediaProtocolChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="MediaProtocol" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnMediaProtocolChanged" />.
+    /// </remarks>
     public async Task FetchMediaProtocol() {
       try {
         var tmp = await GetMediaProtocol();
   
-        _MediaProtocol = tmp;
-        OnPropertyChanged("MediaProtocol");
+        OnMediaProtocolChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -31695,15 +39220,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkStatus _Status;
   
+    private event EventHandler<OcaNetworkStatus> _StatusChanged;
+    private void OnStatusChanged(OcaNetworkStatus v) {
+      _Status = v;
+      OnPropertyChanged("Status");
+      var handler = _StatusChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Status changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchStatus" /> to update
+    /// the value of Status once.
+    /// </remarks>
+    public event EventHandler<OcaNetworkStatus> StatusChanged
+    {
+      add {
+        lock (EventLock) {
+          _StatusChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StatusChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Status" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStatusChanged" />.
+    /// </remarks>
     public async Task FetchStatus() {
       try {
         var tmp = await GetStatus();
   
-        _Status = tmp;
-        OnPropertyChanged("Status");
+        OnStatusChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -31723,15 +39284,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkSystemInterfaceID[] _SystemInterfaces;
   
+    private event EventHandler<OcaNetworkSystemInterfaceID[]> _SystemInterfacesChanged;
+    private void OnSystemInterfacesChanged(OcaNetworkSystemInterfaceID[] v) {
+      _SystemInterfaces = v;
+      OnPropertyChanged("SystemInterfaces");
+      var handler = _SystemInterfacesChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when SystemInterfaces changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSystemInterfaces" /> to update
+    /// the value of SystemInterfaces once.
+    /// </remarks>
+    public event EventHandler<OcaNetworkSystemInterfaceID[]> SystemInterfacesChanged
+    {
+      add {
+        lock (EventLock) {
+          _SystemInterfacesChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SystemInterfacesChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="SystemInterfaces" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSystemInterfacesChanged" />.
+    /// </remarks>
     public async Task FetchSystemInterfaces() {
       try {
         var tmp = await GetSystemInterfaces();
   
-        _SystemInterfaces = tmp;
-        OnPropertyChanged("SystemInterfaces");
+        OnSystemInterfacesChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -31759,15 +39356,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[] _MediaPorts;
   
+    private event EventHandler<System.UInt32[]> _MediaPortsChanged;
+    private void OnMediaPortsChanged(System.UInt32[] v) {
+      _MediaPorts = v;
+      OnPropertyChanged("MediaPorts");
+      var handler = _MediaPortsChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when MediaPorts changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchMediaPorts" /> to update
+    /// the value of MediaPorts once.
+    /// </remarks>
+    public event EventHandler<System.UInt32[]> MediaPortsChanged
+    {
+      add {
+        lock (EventLock) {
+          _MediaPortsChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _MediaPortsChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="MediaPorts" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnMediaPortsChanged" />.
+    /// </remarks>
     public async Task FetchMediaPorts() {
       try {
         var tmp = await GetMediaPorts();
   
-        _MediaPorts = tmp;
-        OnPropertyChanged("MediaPorts");
+        OnMediaPortsChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -31788,15 +39421,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkStatistics _Statistics;
   
+    private event EventHandler<OcaNetworkStatistics> _StatisticsChanged;
+    private void OnStatisticsChanged(OcaNetworkStatistics v) {
+      _Statistics = v;
+      OnPropertyChanged("Statistics");
+      var handler = _StatisticsChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Statistics changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchStatistics" /> to update
+    /// the value of Statistics once.
+    /// </remarks>
+    public event EventHandler<OcaNetworkStatistics> StatisticsChanged
+    {
+      add {
+        lock (EventLock) {
+          _StatisticsChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StatisticsChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Statistics" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStatisticsChanged" />.
+    /// </remarks>
     public async Task FetchStatistics() {
       try {
         var tmp = await GetStatistics();
   
-        _Statistics = tmp;
-        OnPropertyChanged("Statistics");
+        OnStatisticsChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -32111,8 +39780,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaNetworkLinkType>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _LinkType = tmp;
-          OnPropertyChanged("LinkType");
+          OnLinkTypeChanged(tmp);
         }
   
         return;
@@ -32123,8 +39791,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeBlob(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _IDAdvertised = tmp;
-          OnPropertyChanged("IDAdvertised");
+          OnIDAdvertisedChanged(tmp);
         }
   
         return;
@@ -32135,8 +39802,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaNetworkControlProtocol>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ControlProtocol = tmp;
-          OnPropertyChanged("ControlProtocol");
+          OnControlProtocolChanged(tmp);
         }
   
         return;
@@ -32147,8 +39813,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaNetworkMediaProtocol>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _MediaProtocol = tmp;
-          OnPropertyChanged("MediaProtocol");
+          OnMediaProtocolChanged(tmp);
         }
   
         return;
@@ -32159,8 +39824,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaNetworkStatus>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Status = tmp;
-          OnPropertyChanged("Status");
+          OnStatusChanged(tmp);
         }
   
         return;
@@ -32171,8 +39835,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<OcaNetworkSystemInterfaceID>(OcaNetworkSystemInterfaceID.OCP1Decode)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _SystemInterfaces = tmp;
-          OnPropertyChanged("SystemInterfaces");
+          OnSystemInterfacesChanged(tmp);
         }
   
         return;
@@ -32183,8 +39846,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _MediaPorts = tmp;
-          OnPropertyChanged("MediaPorts");
+          OnMediaPortsChanged(tmp);
         }
   
         return;
@@ -32195,8 +39857,7 @@ namespace DeusO.AES70.Controller {
         OcaNetworkStatistics.OCP1Decode(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Statistics = tmp;
-          OnPropertyChanged("Statistics");
+          OnStatisticsChanged(tmp);
         }
   
         return;
@@ -32254,15 +39915,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaRamperState _State;
   
+    private event EventHandler<OcaRamperState> _StateChanged;
+    private void OnStateChanged(OcaRamperState v) {
+      _State = v;
+      OnPropertyChanged("State");
+      var handler = _StateChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when State changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchState" /> to update
+    /// the value of State once.
+    /// </remarks>
+    public event EventHandler<OcaRamperState> StateChanged
+    {
+      add {
+        lock (EventLock) {
+          _StateChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StateChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="State" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStateChanged" />.
+    /// </remarks>
     public async Task FetchState() {
       try {
         var tmp = await GetState();
   
-        _State = tmp;
-        OnPropertyChanged("State");
+        OnStateChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -32282,15 +39979,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaProperty _RampedProperty;
   
+    private event EventHandler<OcaProperty> _RampedPropertyChanged;
+    private void OnRampedPropertyChanged(OcaProperty v) {
+      _RampedProperty = v;
+      OnPropertyChanged("RampedProperty");
+      var handler = _RampedPropertyChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when RampedProperty changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchRampedProperty" /> to update
+    /// the value of RampedProperty once.
+    /// </remarks>
+    public event EventHandler<OcaProperty> RampedPropertyChanged
+    {
+      add {
+        lock (EventLock) {
+          _RampedPropertyChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _RampedPropertyChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="RampedProperty" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnRampedPropertyChanged" />.
+    /// </remarks>
     public async Task FetchRampedProperty() {
       try {
         var tmp = await GetRampedProperty();
   
-        _RampedProperty = tmp;
-        OnPropertyChanged("RampedProperty");
+        OnRampedPropertyChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -32313,15 +40046,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaTimeMode _TimeMode;
   
+    private event EventHandler<OcaTimeMode> _TimeModeChanged;
+    private void OnTimeModeChanged(OcaTimeMode v) {
+      _TimeMode = v;
+      OnPropertyChanged("TimeMode");
+      var handler = _TimeModeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when TimeMode changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchTimeMode" /> to update
+    /// the value of TimeMode once.
+    /// </remarks>
+    public event EventHandler<OcaTimeMode> TimeModeChanged
+    {
+      add {
+        lock (EventLock) {
+          _TimeModeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _TimeModeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="TimeMode" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnTimeModeChanged" />.
+    /// </remarks>
     public async Task FetchTimeMode() {
       try {
         var tmp = await GetTimeMode();
   
-        _TimeMode = tmp;
-        OnPropertyChanged("TimeMode");
+        OnTimeModeChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -32344,15 +40113,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt64? _StartTime;
   
+    private event EventHandler<System.UInt64> _StartTimeChanged;
+    private void OnStartTimeChanged(System.UInt64 v) {
+      _StartTime = v;
+      OnPropertyChanged("StartTime");
+      var handler = _StartTimeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when StartTime changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchStartTime" /> to update
+    /// the value of StartTime once.
+    /// </remarks>
+    public event EventHandler<System.UInt64> StartTimeChanged
+    {
+      add {
+        lock (EventLock) {
+          _StartTimeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StartTimeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="StartTime" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStartTimeChanged" />.
+    /// </remarks>
     public async Task FetchStartTime() {
       try {
         var tmp = await GetStartTime();
   
-        _StartTime = tmp;
-        OnPropertyChanged("StartTime");
+        OnStartTimeChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -32386,19 +40191,55 @@ namespace DeusO.AES70.Controller {
     /// <summary>Maximum value of <see cref="Duration" /></summary>
     public System.Single? MaxDuration;
   
+    private event EventHandler<System.Single> _DurationChanged;
+    private void OnDurationChanged(System.Single v) {
+      _Duration = v;
+      OnPropertyChanged("Duration");
+      var handler = _DurationChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Duration changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchDuration" /> to update
+    /// the value of Duration once.
+    /// </remarks>
+    public event EventHandler<System.Single> DurationChanged
+    {
+      add {
+        lock (EventLock) {
+          _DurationChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _DurationChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Duration" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnDurationChanged" />.
+    /// </remarks>
     public async Task FetchDuration() {
       try {
         var tmp = await GetDuration();
   
-        _Duration = tmp.Item1;
+        OnDurationChanged(tmp.Item1);
         if (tmp.Count > 1)
           MinDuration = tmp.Item2;
         if (tmp.Count > 2)
           MaxDuration = tmp.Item3;
-        OnPropertyChanged("Duration");
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -32423,15 +40264,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaRamperInterpolationLaw _InterpolationLaw;
   
+    private event EventHandler<OcaRamperInterpolationLaw> _InterpolationLawChanged;
+    private void OnInterpolationLawChanged(OcaRamperInterpolationLaw v) {
+      _InterpolationLaw = v;
+      OnPropertyChanged("InterpolationLaw");
+      var handler = _InterpolationLawChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when InterpolationLaw changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchInterpolationLaw" /> to update
+    /// the value of InterpolationLaw once.
+    /// </remarks>
+    public event EventHandler<OcaRamperInterpolationLaw> InterpolationLawChanged
+    {
+      add {
+        lock (EventLock) {
+          _InterpolationLawChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _InterpolationLawChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="InterpolationLaw" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnInterpolationLawChanged" />.
+    /// </remarks>
     public async Task FetchInterpolationLaw() {
       try {
         var tmp = await GetInterpolationLaw();
   
-        _InterpolationLaw = tmp;
-        OnPropertyChanged("InterpolationLaw");
+        OnInterpolationLawChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -32454,15 +40331,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Double? _Goal;
   
+    private event EventHandler<System.Double> _GoalChanged;
+    private void OnGoalChanged(System.Double v) {
+      _Goal = v;
+      OnPropertyChanged("Goal");
+      var handler = _GoalChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Goal changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchGoal" /> to update
+    /// the value of Goal once.
+    /// </remarks>
+    public event EventHandler<System.Double> GoalChanged
+    {
+      add {
+        lock (EventLock) {
+          _GoalChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _GoalChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Goal" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnGoalChanged" />.
+    /// </remarks>
     public async Task FetchGoal() {
       try {
         var tmp = await GetGoal();
   
-        _Goal = tmp;
-        OnPropertyChanged("Goal");
+        OnGoalChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -32868,8 +40781,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaRamperState>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _State = tmp;
-          OnPropertyChanged("State");
+          OnStateChanged(tmp);
         }
   
         return;
@@ -32880,8 +40792,7 @@ namespace DeusO.AES70.Controller {
         OcaProperty.OCP1Decode(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _RampedProperty = tmp;
-          OnPropertyChanged("RampedProperty");
+          OnRampedPropertyChanged(tmp);
         }
   
         return;
@@ -32892,8 +40803,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaTimeMode>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _TimeMode = tmp;
-          OnPropertyChanged("TimeMode");
+          OnTimeModeChanged(tmp);
         }
   
         return;
@@ -32904,8 +40814,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt64(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _StartTime = tmp;
-          OnPropertyChanged("StartTime");
+          OnStartTimeChanged(tmp);
         }
   
         return;
@@ -32916,21 +40825,8 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeSingle(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Duration = tmp;
-          OnPropertyChanged("Duration");
+          OnDurationChanged(tmp);
         }
-        /*
-        else if (type == OcaPropertyChangeType.MinChanged)
-        {
-          MinDuration = tmp;
-          OnPropertyChanged("MinDuration");
-        }
-        else if (type == OcaPropertyChangeType.MaxChanged)
-        {
-          MaxDuration = tmp;
-          OnPropertyChanged("MaxDuration");
-        }
-        */
   
         return;
       }
@@ -32940,8 +40836,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaRamperInterpolationLaw>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _InterpolationLaw = tmp;
-          OnPropertyChanged("InterpolationLaw");
+          OnInterpolationLawChanged(tmp);
         }
   
         return;
@@ -32952,8 +40847,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeDouble(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Goal = tmp;
-          OnPropertyChanged("Goal");
+          OnGoalChanged(tmp);
         }
   
         return;
@@ -32996,15 +40890,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaMediaClockType _Type;
   
+    private event EventHandler<OcaMediaClockType> _TypeChanged;
+    private void OnTypeChanged(OcaMediaClockType v) {
+      _Type = v;
+      OnPropertyChanged("Type");
+      var handler = _TypeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Type changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchType" /> to update
+    /// the value of Type once.
+    /// </remarks>
+    public event EventHandler<OcaMediaClockType> TypeChanged
+    {
+      add {
+        lock (EventLock) {
+          _TypeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _TypeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Type" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnTypeChanged" />.
+    /// </remarks>
     public async Task FetchType() {
       try {
         var tmp = await GetMediaClockType();
   
-        _Type = tmp;
-        OnPropertyChanged("Type");
+        OnTypeChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -33027,15 +40957,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt16? _DomainID;
   
+    private event EventHandler<System.UInt16> _DomainIDChanged;
+    private void OnDomainIDChanged(System.UInt16 v) {
+      _DomainID = v;
+      OnPropertyChanged("DomainID");
+      var handler = _DomainIDChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when DomainID changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchDomainID" /> to update
+    /// the value of DomainID once.
+    /// </remarks>
+    public event EventHandler<System.UInt16> DomainIDChanged
+    {
+      add {
+        lock (EventLock) {
+          _DomainIDChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _DomainIDChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="DomainID" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnDomainIDChanged" />.
+    /// </remarks>
     public async Task FetchDomainID() {
       try {
         var tmp = await GetDomainID();
   
-        _DomainID = tmp;
-        OnPropertyChanged("DomainID");
+        OnDomainIDChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -33058,19 +41024,63 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
+    /// List of supported rates
+    /// </summary>
+    // private OcaMediaClockRate[] _RatesSupported;
   
+    /// <summary>
+    /// Current clock rate
+    /// </summary>
+    // private OcaMediaClockRate _CurrentRate;
   
     private OcaMediaClockLockState _LockState;
+  
+    private event EventHandler<OcaMediaClockLockState> _LockStateChanged;
+    private void OnLockStateChanged(OcaMediaClockLockState v) {
+      _LockState = v;
+      OnPropertyChanged("LockState");
+      var handler = _LockStateChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when LockState changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchLockState" /> to update
+    /// the value of LockState once.
+    /// </remarks>
+    public event EventHandler<OcaMediaClockLockState> LockStateChanged
+    {
+      add {
+        lock (EventLock) {
+          _LockStateChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _LockStateChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
   
     /// <summary>
     /// Fetches <see cref="LockState" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnLockStateChanged" />.
+    /// </remarks>
     public async Task FetchLockState() {
       try {
         var tmp = await GetLockState();
   
-        _LockState = tmp;
-        OnPropertyChanged("LockState");
+        OnLockStateChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -33304,8 +41314,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaMediaClockType>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Type = tmp;
-          OnPropertyChanged("Type");
+          OnTypeChanged(tmp);
         }
   
         return;
@@ -33316,8 +41325,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt16(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _DomainID = tmp;
-          OnPropertyChanged("DomainID");
+          OnDomainIDChanged(tmp);
         }
   
         return;
@@ -33328,8 +41336,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaMediaClockLockState>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _LockState = tmp;
-          OnPropertyChanged("LockState");
+          OnLockStateChanged(tmp);
         }
   
         return;
@@ -33376,15 +41383,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkControlProtocol _ControlProtocol;
   
+    private event EventHandler<OcaNetworkControlProtocol> _ControlProtocolChanged;
+    private void OnControlProtocolChanged(OcaNetworkControlProtocol v) {
+      _ControlProtocol = v;
+      OnPropertyChanged("ControlProtocol");
+      var handler = _ControlProtocolChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when ControlProtocol changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchControlProtocol" /> to update
+    /// the value of ControlProtocol once.
+    /// </remarks>
+    public event EventHandler<OcaNetworkControlProtocol> ControlProtocolChanged
+    {
+      add {
+        lock (EventLock) {
+          _ControlProtocolChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _ControlProtocolChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="ControlProtocol" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnControlProtocolChanged" />.
+    /// </remarks>
     public async Task FetchControlProtocol() {
       try {
         var tmp = await GetControlProtocol();
   
-        _ControlProtocol = tmp;
-        OnPropertyChanged("ControlProtocol");
+        OnControlProtocolChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -33405,15 +41448,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Byte[] _IDAdvertised;
   
+    private event EventHandler<System.Byte[]> _IDAdvertisedChanged;
+    private void OnIDAdvertisedChanged(System.Byte[] v) {
+      _IDAdvertised = v;
+      OnPropertyChanged("IDAdvertised");
+      var handler = _IDAdvertisedChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when IDAdvertised changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchIDAdvertised" /> to update
+    /// the value of IDAdvertised once.
+    /// </remarks>
+    public event EventHandler<System.Byte[]> IDAdvertisedChanged
+    {
+      add {
+        lock (EventLock) {
+          _IDAdvertisedChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _IDAdvertisedChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="IDAdvertised" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnIDAdvertisedChanged" />.
+    /// </remarks>
     public async Task FetchIDAdvertised() {
       try {
         var tmp = await GetIDAdvertised();
   
-        _IDAdvertised = tmp;
-        OnPropertyChanged("IDAdvertised");
+        OnIDAdvertisedChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -33438,15 +41517,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkLinkType _LinkType;
   
+    private event EventHandler<OcaNetworkLinkType> _LinkTypeChanged;
+    private void OnLinkTypeChanged(OcaNetworkLinkType v) {
+      _LinkType = v;
+      OnPropertyChanged("LinkType");
+      var handler = _LinkTypeChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when LinkType changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchLinkType" /> to update
+    /// the value of LinkType once.
+    /// </remarks>
+    public event EventHandler<OcaNetworkLinkType> LinkTypeChanged
+    {
+      add {
+        lock (EventLock) {
+          _LinkTypeChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _LinkTypeChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="LinkType" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnLinkTypeChanged" />.
+    /// </remarks>
     public async Task FetchLinkType() {
       try {
         var tmp = await GetLinkType();
   
-        _LinkType = tmp;
-        OnPropertyChanged("LinkType");
+        OnLinkTypeChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -33469,15 +41584,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkMediaProtocol _MediaProtocol;
   
+    private event EventHandler<OcaNetworkMediaProtocol> _MediaProtocolChanged;
+    private void OnMediaProtocolChanged(OcaNetworkMediaProtocol v) {
+      _MediaProtocol = v;
+      OnPropertyChanged("MediaProtocol");
+      var handler = _MediaProtocolChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when MediaProtocol changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchMediaProtocol" /> to update
+    /// the value of MediaProtocol once.
+    /// </remarks>
+    public event EventHandler<OcaNetworkMediaProtocol> MediaProtocolChanged
+    {
+      add {
+        lock (EventLock) {
+          _MediaProtocolChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _MediaProtocolChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="MediaProtocol" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnMediaProtocolChanged" />.
+    /// </remarks>
     public async Task FetchMediaProtocol() {
       try {
         var tmp = await GetMediaProtocol();
   
-        _MediaProtocol = tmp;
-        OnPropertyChanged("MediaProtocol");
+        OnMediaProtocolChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -33498,15 +41649,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[] _SignalChannelsSink;
   
+    private event EventHandler<System.UInt32[]> _SignalChannelsSinkChanged;
+    private void OnSignalChannelsSinkChanged(System.UInt32[] v) {
+      _SignalChannelsSink = v;
+      OnPropertyChanged("SignalChannelsSink");
+      var handler = _SignalChannelsSinkChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when SignalChannelsSink changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSignalChannelsSink" /> to update
+    /// the value of SignalChannelsSink once.
+    /// </remarks>
+    public event EventHandler<System.UInt32[]> SignalChannelsSinkChanged
+    {
+      add {
+        lock (EventLock) {
+          _SignalChannelsSinkChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SignalChannelsSinkChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="SignalChannelsSink" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSignalChannelsSinkChanged" />.
+    /// </remarks>
     public async Task FetchSignalChannelsSink() {
       try {
         var tmp = await GetSignalChannelsSink();
   
-        _SignalChannelsSink = tmp;
-        OnPropertyChanged("SignalChannelsSink");
+        OnSignalChannelsSinkChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -33530,15 +41717,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[] _SignalChannelsSource;
   
+    private event EventHandler<System.UInt32[]> _SignalChannelsSourceChanged;
+    private void OnSignalChannelsSourceChanged(System.UInt32[] v) {
+      _SignalChannelsSource = v;
+      OnPropertyChanged("SignalChannelsSource");
+      var handler = _SignalChannelsSourceChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when SignalChannelsSource changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSignalChannelsSource" /> to update
+    /// the value of SignalChannelsSource once.
+    /// </remarks>
+    public event EventHandler<System.UInt32[]> SignalChannelsSourceChanged
+    {
+      add {
+        lock (EventLock) {
+          _SignalChannelsSourceChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SignalChannelsSourceChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="SignalChannelsSource" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSignalChannelsSourceChanged" />.
+    /// </remarks>
     public async Task FetchSignalChannelsSource() {
       try {
         var tmp = await GetSignalChannelsSource();
   
-        _SignalChannelsSource = tmp;
-        OnPropertyChanged("SignalChannelsSource");
+        OnSignalChannelsSourceChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -33562,15 +41785,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkStatistics _Statistics;
   
+    private event EventHandler<OcaNetworkStatistics> _StatisticsChanged;
+    private void OnStatisticsChanged(OcaNetworkStatistics v) {
+      _Statistics = v;
+      OnPropertyChanged("Statistics");
+      var handler = _StatisticsChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Statistics changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchStatistics" /> to update
+    /// the value of Statistics once.
+    /// </remarks>
+    public event EventHandler<OcaNetworkStatistics> StatisticsChanged
+    {
+      add {
+        lock (EventLock) {
+          _StatisticsChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StatisticsChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Statistics" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStatisticsChanged" />.
+    /// </remarks>
     public async Task FetchStatistics() {
       try {
         var tmp = await GetStatistics();
   
-        _Statistics = tmp;
-        OnPropertyChanged("Statistics");
+        OnStatisticsChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -33590,15 +41849,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkStatus _Status;
   
+    private event EventHandler<OcaNetworkStatus> _StatusChanged;
+    private void OnStatusChanged(OcaNetworkStatus v) {
+      _Status = v;
+      OnPropertyChanged("Status");
+      var handler = _StatusChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Status changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchStatus" /> to update
+    /// the value of Status once.
+    /// </remarks>
+    public event EventHandler<OcaNetworkStatus> StatusChanged
+    {
+      add {
+        lock (EventLock) {
+          _StatusChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StatusChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Status" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStatusChanged" />.
+    /// </remarks>
     public async Task FetchStatus() {
       try {
         var tmp = await GetStatus();
   
-        _Status = tmp;
-        OnPropertyChanged("Status");
+        OnStatusChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -33618,15 +41913,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[] _StreamConnectorsSink;
   
+    private event EventHandler<System.UInt32[]> _StreamConnectorsSinkChanged;
+    private void OnStreamConnectorsSinkChanged(System.UInt32[] v) {
+      _StreamConnectorsSink = v;
+      OnPropertyChanged("StreamConnectorsSink");
+      var handler = _StreamConnectorsSinkChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when StreamConnectorsSink changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchStreamConnectorsSink" /> to update
+    /// the value of StreamConnectorsSink once.
+    /// </remarks>
+    public event EventHandler<System.UInt32[]> StreamConnectorsSinkChanged
+    {
+      add {
+        lock (EventLock) {
+          _StreamConnectorsSinkChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StreamConnectorsSinkChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="StreamConnectorsSink" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStreamConnectorsSinkChanged" />.
+    /// </remarks>
     public async Task FetchStreamConnectorsSink() {
       try {
         var tmp = await GetStreamConnectorsSink();
   
-        _StreamConnectorsSink = tmp;
-        OnPropertyChanged("StreamConnectorsSink");
+        OnStreamConnectorsSinkChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -33650,15 +41981,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32[] _StreamConnectorsSource;
   
+    private event EventHandler<System.UInt32[]> _StreamConnectorsSourceChanged;
+    private void OnStreamConnectorsSourceChanged(System.UInt32[] v) {
+      _StreamConnectorsSource = v;
+      OnPropertyChanged("StreamConnectorsSource");
+      var handler = _StreamConnectorsSourceChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when StreamConnectorsSource changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchStreamConnectorsSource" /> to update
+    /// the value of StreamConnectorsSource once.
+    /// </remarks>
+    public event EventHandler<System.UInt32[]> StreamConnectorsSourceChanged
+    {
+      add {
+        lock (EventLock) {
+          _StreamConnectorsSourceChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StreamConnectorsSourceChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="StreamConnectorsSource" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStreamConnectorsSourceChanged" />.
+    /// </remarks>
     public async Task FetchStreamConnectorsSource() {
       try {
         var tmp = await GetStreamConnectorsSource();
   
-        _StreamConnectorsSource = tmp;
-        OnPropertyChanged("StreamConnectorsSource");
+        OnStreamConnectorsSourceChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -33682,15 +42049,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkSystemInterfaceID[] _SystemInterfaces;
   
+    private event EventHandler<OcaNetworkSystemInterfaceID[]> _SystemInterfacesChanged;
+    private void OnSystemInterfacesChanged(OcaNetworkSystemInterfaceID[] v) {
+      _SystemInterfaces = v;
+      OnPropertyChanged("SystemInterfaces");
+      var handler = _SystemInterfacesChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when SystemInterfaces changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSystemInterfaces" /> to update
+    /// the value of SystemInterfaces once.
+    /// </remarks>
+    public event EventHandler<OcaNetworkSystemInterfaceID[]> SystemInterfacesChanged
+    {
+      add {
+        lock (EventLock) {
+          _SystemInterfacesChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SystemInterfacesChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="SystemInterfaces" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSystemInterfacesChanged" />.
+    /// </remarks>
     public async Task FetchSystemInterfaces() {
       try {
         var tmp = await GetSystemInterfaces();
   
-        _SystemInterfaces = tmp;
-        OnPropertyChanged("SystemInterfaces");
+        OnSystemInterfacesChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -34232,8 +42635,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaNetworkControlProtocol>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _ControlProtocol = tmp;
-          OnPropertyChanged("ControlProtocol");
+          OnControlProtocolChanged(tmp);
         }
   
         return;
@@ -34244,8 +42646,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeBlob(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _IDAdvertised = tmp;
-          OnPropertyChanged("IDAdvertised");
+          OnIDAdvertisedChanged(tmp);
         }
   
         return;
@@ -34256,8 +42657,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaNetworkLinkType>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _LinkType = tmp;
-          OnPropertyChanged("LinkType");
+          OnLinkTypeChanged(tmp);
         }
   
         return;
@@ -34268,8 +42668,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaNetworkMediaProtocol>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _MediaProtocol = tmp;
-          OnPropertyChanged("MediaProtocol");
+          OnMediaProtocolChanged(tmp);
         }
   
         return;
@@ -34280,8 +42679,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _SignalChannelsSink = tmp;
-          OnPropertyChanged("SignalChannelsSink");
+          OnSignalChannelsSinkChanged(tmp);
         }
   
         return;
@@ -34292,8 +42690,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _SignalChannelsSource = tmp;
-          OnPropertyChanged("SignalChannelsSource");
+          OnSignalChannelsSourceChanged(tmp);
         }
   
         return;
@@ -34304,8 +42701,7 @@ namespace DeusO.AES70.Controller {
         OcaNetworkStatistics.OCP1Decode(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Statistics = tmp;
-          OnPropertyChanged("Statistics");
+          OnStatisticsChanged(tmp);
         }
   
         return;
@@ -34316,8 +42712,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaNetworkStatus>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Status = tmp;
-          OnPropertyChanged("Status");
+          OnStatusChanged(tmp);
         }
   
         return;
@@ -34328,8 +42723,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _StreamConnectorsSink = tmp;
-          OnPropertyChanged("StreamConnectorsSink");
+          OnStreamConnectorsSinkChanged(tmp);
         }
   
         return;
@@ -34340,8 +42734,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _StreamConnectorsSource = tmp;
-          OnPropertyChanged("StreamConnectorsSource");
+          OnStreamConnectorsSourceChanged(tmp);
         }
   
         return;
@@ -34352,8 +42745,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderArray<OcaNetworkSystemInterfaceID>(OcaNetworkSystemInterfaceID.OCP1Decode)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _SystemInterfaces = tmp;
-          OnPropertyChanged("SystemInterfaces");
+          OnSystemInterfacesChanged(tmp);
         }
   
         return;
@@ -34428,15 +42820,51 @@ namespace DeusO.AES70.Controller {
   
     private System.Byte[] _IDAdvertised;
   
+    private event EventHandler<System.Byte[]> _IDAdvertisedChanged;
+    private void OnIDAdvertisedChanged(System.Byte[] v) {
+      _IDAdvertised = v;
+      OnPropertyChanged("IDAdvertised");
+      var handler = _IDAdvertisedChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when IDAdvertised changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchIDAdvertised" /> to update
+    /// the value of IDAdvertised once.
+    /// </remarks>
+    public event EventHandler<System.Byte[]> IDAdvertisedChanged
+    {
+      add {
+        lock (EventLock) {
+          _IDAdvertisedChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _IDAdvertisedChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="IDAdvertised" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnIDAdvertisedChanged" />.
+    /// </remarks>
     public async Task FetchIDAdvertised() {
       try {
         var tmp = await GetIDAdvertised();
   
-        _IDAdvertised = tmp;
-        OnPropertyChanged("IDAdvertised");
+        OnIDAdvertisedChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -34461,15 +42889,51 @@ namespace DeusO.AES70.Controller {
   
     private System.UInt32? _OwnerNetwork;
   
+    private event EventHandler<System.UInt32> _OwnerNetworkChanged;
+    private void OnOwnerNetworkChanged(System.UInt32 v) {
+      _OwnerNetwork = v;
+      OnPropertyChanged("OwnerNetwork");
+      var handler = _OwnerNetworkChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when OwnerNetwork changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchOwnerNetwork" /> to update
+    /// the value of OwnerNetwork once.
+    /// </remarks>
+    public event EventHandler<System.UInt32> OwnerNetworkChanged
+    {
+      add {
+        lock (EventLock) {
+          _OwnerNetworkChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _OwnerNetworkChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="OwnerNetwork" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnOwnerNetworkChanged" />.
+    /// </remarks>
     public async Task FetchOwnerNetwork() {
       try {
         var tmp = await GetOwnerNetwork();
   
-        _OwnerNetwork = tmp;
-        OnPropertyChanged("OwnerNetwork");
+        OnOwnerNetworkChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -34500,15 +42964,51 @@ namespace DeusO.AES70.Controller {
   
     private Dictionary<System.UInt16, System.UInt32> _Pins;
   
+    private event EventHandler<Dictionary<System.UInt16, System.UInt32>> _PinsChanged;
+    private void OnPinsChanged(Dictionary<System.UInt16, System.UInt32> v) {
+      _Pins = v;
+      OnPropertyChanged("Pins");
+      var handler = _PinsChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Pins changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchPins" /> to update
+    /// the value of Pins once.
+    /// </remarks>
+    public event EventHandler<Dictionary<System.UInt16, System.UInt32>> PinsChanged
+    {
+      add {
+        lock (EventLock) {
+          _PinsChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _PinsChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Pins" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnPinsChanged" />.
+    /// </remarks>
     public async Task FetchPins() {
       try {
         var tmp = await GetPins();
   
-        _Pins = tmp;
-        OnPropertyChanged("Pins");
+        OnPinsChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -34533,15 +43033,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaNetworkMediaSourceOrSink _SourceOrSink;
   
+    private event EventHandler<OcaNetworkMediaSourceOrSink> _SourceOrSinkChanged;
+    private void OnSourceOrSinkChanged(OcaNetworkMediaSourceOrSink v) {
+      _SourceOrSink = v;
+      OnPropertyChanged("SourceOrSink");
+      var handler = _SourceOrSinkChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when SourceOrSink changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSourceOrSink" /> to update
+    /// the value of SourceOrSink once.
+    /// </remarks>
+    public event EventHandler<OcaNetworkMediaSourceOrSink> SourceOrSinkChanged
+    {
+      add {
+        lock (EventLock) {
+          _SourceOrSinkChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _SourceOrSinkChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="SourceOrSink" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSourceOrSinkChanged" />.
+    /// </remarks>
     public async Task FetchSourceOrSink() {
       try {
         var tmp = await GetSourceOrSink();
   
-        _SourceOrSink = tmp;
-        OnPropertyChanged("SourceOrSink");
+        OnSourceOrSinkChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -34565,15 +43101,51 @@ namespace DeusO.AES70.Controller {
   
     private OcaStreamConnectorStatus _Status;
   
+    private event EventHandler<OcaStreamConnectorStatus> _StatusChanged;
+    private void OnStatusChanged(OcaStreamConnectorStatus v) {
+      _Status = v;
+      OnPropertyChanged("Status");
+      var handler = _StatusChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Status changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchStatus" /> to update
+    /// the value of Status once.
+    /// </remarks>
+    public event EventHandler<OcaStreamConnectorStatus> StatusChanged
+    {
+      add {
+        lock (EventLock) {
+          _StatusChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StatusChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Status" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStatusChanged" />.
+    /// </remarks>
     public async Task FetchStatus() {
       try {
         var tmp = await GetStatus();
   
-        _Status = tmp;
-        OnPropertyChanged("Status");
+        OnStatusChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -34593,15 +43165,51 @@ namespace DeusO.AES70.Controller {
   
     private Dictionary<System.UInt16, OcaStream> _Streams;
   
+    private event EventHandler<Dictionary<System.UInt16, OcaStream>> _StreamsChanged;
+    private void OnStreamsChanged(Dictionary<System.UInt16, OcaStream> v) {
+      _Streams = v;
+      OnPropertyChanged("Streams");
+      var handler = _StreamsChanged;
+  
+      if (handler != null)
+        handler(this, v);
+    }
+  
+    /// <summary>
+    /// Property specific event which is raised when Streams changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchStreams" /> to update
+    /// the value of Streams once.
+    /// </remarks>
+    public event EventHandler<Dictionary<System.UInt16, OcaStream>> StreamsChanged
+    {
+      add {
+        lock (EventLock) {
+          _StreamsChanged += value;
+        }
+        RegisterPropertyChanged();  
+      }
+      remove {
+        lock (EventLock) {
+          _StreamsChanged -= value;
+        }
+        UnregisterPropertyChanged();  
+      }
+    }
+  
     /// <summary>
     /// Fetches <see cref="Streams" /> from the remote device.
     /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStreamsChanged" />.
+    /// </remarks>
     public async Task FetchStreams() {
       try {
         var tmp = await GetStreams();
   
-        _Streams = tmp;
-        OnPropertyChanged("Streams");
+        OnStreamsChanged(tmp);
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -34916,8 +43524,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeBlob(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _IDAdvertised = tmp;
-          OnPropertyChanged("IDAdvertised");
+          OnIDAdvertisedChanged(tmp);
         }
   
         return;
@@ -34928,8 +43535,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecodeUInt32(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _OwnerNetwork = tmp;
-          OnPropertyChanged("OwnerNetwork");
+          OnOwnerNetworkChanged(tmp);
         }
   
         return;
@@ -34940,8 +43546,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderMap<System.UInt16, System.UInt32>(OCP1.DecodeUInt16, OCP1.DecodeUInt32)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Pins = tmp;
-          OnPropertyChanged("Pins");
+          OnPinsChanged(tmp);
         }
   
         return;
@@ -34952,8 +43557,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaNetworkMediaSourceOrSink>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _SourceOrSink = tmp;
-          OnPropertyChanged("SourceOrSink");
+          OnSourceOrSinkChanged(tmp);
         }
   
         return;
@@ -34964,8 +43568,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderEnum8<OcaStreamConnectorStatus>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Status = tmp;
-          OnPropertyChanged("Status");
+          OnStatusChanged(tmp);
         }
   
         return;
@@ -34976,8 +43579,7 @@ namespace DeusO.AES70.Controller {
         OCP1.DecoderMap<System.UInt16, OcaStream>(OCP1.DecodeUInt16, OcaStream.OCP1Decode)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          _Streams = tmp;
-          OnPropertyChanged("Streams");
+          OnStreamsChanged(tmp);
         }
   
         return;

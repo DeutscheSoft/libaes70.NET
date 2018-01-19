@@ -65,6 +65,24 @@ namespace DeusO.AES70.Controller {
       return new List<Task>();
     }
 
+    protected readonly object EventLock = new object();
+
+    private int HandlerCount = 0;
+
+    protected void RegisterPropertyChanged() {
+      int count = System.Threading.Interlocked.Increment(ref HandlerCount);
+      if (count == 1 && this is OcaRoot) {
+        ((OcaRoot)this).OcaPropertyChanged += OcaPropertyChangedHandler;
+      }
+    }
+
+    protected void UnregisterPropertyChanged() {
+      int count = System.Threading.Interlocked.Decrement(ref HandlerCount);
+      if (count == 0 && this is OcaRoot) {
+        ((OcaRoot)this).OcaPropertyChanged -= OcaPropertyChangedHandler;
+      }
+    }
+
     /// <summary>
     /// Fetch all properties and keep them updated using the <see cref='OcaRoot.OcaPropertyChanged'>OcaPropertyChanged</see> event.
     /// </summary>
@@ -72,20 +90,37 @@ namespace DeusO.AES70.Controller {
     /// Returns a list of Tasks, one for each property being updated.
     /// </returns>
     public virtual List<Task> SynchronizeAllProperties() {
-      if (this is OcaRoot) {
-        ((OcaRoot)this).OcaPropertyChanged += OcaPropertyChangedHandler;
-      }
+      RegisterPropertyChanged();
       return FetchAllProperties();
     }
 
     /// <summary>
-    /// This event is triggered when a OCA property changes. This event will only trigger after
-    /// <see cref="SynchronizeAllProperties">SynchronizeAllProperties</see> has been called.
+    /// This event is triggered when a OCA property changes.
     /// </summary>
-    public event PropertyChangedEventHandler PropertyChanged;
+    /// <remarks>
+    /// Adding this event handler will automatically subscribe to
+    /// property changed events in the remote device. Use <see cref="FetchAllProperties" />
+    /// to update all properties from the remote side.
+    /// </remarks>
+    private event PropertyChangedEventHandler _PropertyChanged;
+
+    public event PropertyChangedEventHandler PropertyChanged {
+      add {
+        lock (EventLock) {
+          _PropertyChanged += value;
+        }
+        RegisterPropertyChanged();
+      }
+      remove {
+        lock (EventLock) {
+          _PropertyChanged += value;
+        }
+        UnregisterPropertyChanged();
+      }
+    }
 
     protected void OnPropertyChanged(string propertyName = null) {
-      PropertyChangedEventHandler handler = PropertyChanged;
+      PropertyChangedEventHandler handler = _PropertyChanged;
       if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
     }
   }
