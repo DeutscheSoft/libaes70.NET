@@ -137,8 +137,27 @@ namespace DeusO.AES70.Controller {
       return child;
     }
 
+    private async Task FetchChildrenFaster() {
+      OcaBlockMember[] members = await ((OcaBlock)Item).GetMembersRecursive();
+      Device device = Item.device;
+
+      var nodes = new Dictionary<uint,ObjectTree>();
+
+      nodes[Item.ObjectNumber] = this;
+
+      for (int i = 0; i < members.Length; i++) {
+        ObjectBase o = device.CreateObject(members[i].MemberObjectIdentification);
+        nodes[members[i].ContainerObjectNumber].Add(o);
+      }
+    }
+
     public async Task FetchChildren() {
       if (!(Item is OcaBlock)) return;
+
+      try {
+        await FetchChildrenFaster();
+        return;
+      } catch (CommandError) { }
 
       var children = await ((OcaBlock)Item).GetChildren();
 
