@@ -350,6 +350,14 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// The tree of all control objects. This tree starts at the <see cref="Root" /> block and does
+    /// not contain any of the manager objects.
+    /// </summary>
+    public Task<ObjectTree> GetAllObjects() {
+      return Root.GetAllChildren();
+    }
+
+    /// <summary>
     /// Connect to a remote device using TCP.
     /// </summary>
     /// <param name="address">The IP address.</param>

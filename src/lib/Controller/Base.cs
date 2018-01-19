@@ -94,4 +94,119 @@ namespace DeusO.AES70.Controller {
   /// Delegate for a remote object factory.
   /// </summary>
   public delegate ObjectBase FactoryFunc(ushort[] ClassID, Device device, uint ObjectNumber);
+
+  /// <summary>
+  /// Object representing an object tree.
+  /// </summary>
+  /// <remarks>
+  /// This tree implements <see cref="IEnumerable<ObjectBase>" />. The iteration
+  /// traverses the tree in depth-first order.
+  /// </remarks>
+  public class ObjectTree : IEnumerable<ObjectBase> {
+
+    /// <summary>
+    /// The parent node. If parent is null, this is the root node.
+    /// </summary>
+    public ObjectTree Parent;
+
+    /// <summary>
+    /// The list of child nodes. This is null unless the current node contains an instance
+    /// of <see cref="OcaBlock" />.
+    /// </summary>
+    public List<ObjectTree> Children;
+
+    /// <summary>
+    /// The Oca object corresponing to this node.
+    /// </summary>
+    public ObjectBase Item;
+
+    public ObjectTree(ObjectBase Item, ObjectTree Parent = null) {
+      this.Item = Item;
+      this.Parent = Parent;
+    }
+
+    protected ObjectTree Add(ObjectBase Item) {
+      return Add(new ObjectTree(Item, this));
+    }
+
+    protected ObjectTree Add(ObjectTree child) {
+      if (Children == null) {
+        Children = new List<ObjectTree>();
+      }
+      Children.Add(child);
+      return child;
+    }
+
+    public async Task FetchChildren() {
+      if (!(Item is OcaBlock)) return;
+
+      var children = await ((OcaBlock)Item).GetChildren();
+
+      List<Task> tasks = new List<Task>();
+
+      for (int i = 0; i < children.Length; i++) {
+        ObjectTree tmp = Add(children[i]);
+        tasks.Add(tmp.FetchChildren());
+      }
+
+      await Task.WhenAll(tasks);
+    }
+
+    /// <summary>
+    /// Returns true if this node has any children.
+    /// </summary>
+    public bool HasChildren() {
+      return Children != null && Children.Count > 0;
+    }
+
+    public IEnumerator<ObjectBase> GetEnumerator() {
+      return new ObjectTreeIterator(this);
+    }
+
+    System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() {
+      return new ObjectTreeIterator(this);
+    }
+  }
+
+  public class ObjectTreeIterator : IEnumerator<ObjectBase> {
+    private ObjectTree start;
+    private IEnumerator<ObjectBase> it;
+    private int pos;
+
+    public ObjectBase Current {
+      get {
+        if (pos == -1) return start.Item;
+        if (it != null) return it.Current;
+        return null;
+      }
+    }
+
+    object System.Collections.IEnumerator.Current {
+      get { return Current; }
+    }
+
+    public bool MoveNext() {
+      if (it != null && it.MoveNext()) return true;
+      pos ++;
+      if (start.Children != null && pos < start.Children.Count) {
+        it = start.Children[pos].GetEnumerator();
+        return true;
+      } else {
+        return false;
+      }
+    }
+
+    public ObjectTreeIterator(ObjectTree start) {
+      this.start = start;
+      Reset();
+    }
+
+    public void Reset() {
+      it = null;
+      pos = -1;
+    }
+
+    void IDisposable.Dispose() { }
+  }
+
 }
