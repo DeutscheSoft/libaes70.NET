@@ -16784,17 +16784,7 @@ namespace DeusO.AES70.Controller {
     public async Task<ObjectTree> GetAllChildren() {
       ObjectTree tree = new ObjectTree(this);
     
-      var objects = await GetChildren();
-    
-      for (int i = 0; i < objects.Length; i++) {
-        OcaRoot o = objects[i];
-    
-        if (o is OcaBlock) {
-          tree.Add(await ((OcaBlock)o).GetAllChildren());
-        } else {
-          tree.Add(o);
-        }
-      }
+      await tree.FetchChildren();
     
       return tree;
     }
