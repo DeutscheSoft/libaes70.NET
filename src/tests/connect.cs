@@ -17,6 +17,10 @@ public static class ConnectTest {
 
   }
 
+  private static void BitstringChanged(object sender, System.Collections.BitArray v) {
+    Console.WriteLine("Bitstring changed.");
+  }
+
   public static async Task run(IPAddress ip, int port) {
     Console.WriteLine("Connecting to {0} : {1}", ip, port);
     
@@ -28,15 +32,14 @@ public static class ConnectTest {
 
     Console.WriteLine("Found {0} objects.", members.Length);
 
-    OcaRoot[] objects = new OcaRoot[members.Length];
-
     for (int i = 0; i < members.Length; i++) {
       Console.WriteLine("Ono: {0} Id: {1} Version: {2}",
                         members[i].ONo,
                         members[i].ClassIdentification.ClassID,
                         members[i].ClassIdentification.ClassVersion);
-      objects[i] = (OcaRoot)device.CreateObject(members[i]);
     }
+
+    OcaRoot[] objects = await device.Root.GetChildren();
 
     for (int i = 0; i < objects.Length; i++) {
 
@@ -51,9 +54,7 @@ public static class ConnectTest {
       OcaRoot o = objects[i];
       o.PropertyChanged += PropertyChanged;
       Console.WriteLine("Synchronizing {0}.", o);
-      List<Task> tasks = o.SynchronizeAllProperties();
-      Console.WriteLine("Fetching {0} properties.", tasks.Count);
-      await Task.WhenAll(tasks);
+      await Task.WhenAll(o.FetchAllProperties());
       Console.WriteLine("Synchronized {0}.", o);
     }
 
@@ -61,17 +62,23 @@ public static class ConnectTest {
 
     Random random = new Random();
 
-    while (true) {
-      for (int i = 0; i < objects.Length; i++) {
-        OcaRoot o = objects[i];
+    ObjectTree tree = await device.GetAllObjects();
 
+    foreach (ObjectBase o in tree) {
+      if (o is OcaBitstringActuator) {
+        ((OcaBitstringActuator)o).BitstringChanged += BitstringChanged;
+      }
+    }
+
+    while (true) {
+      foreach (ObjectBase o in tree) {
         if (o is OcaBitstringActuator) {
           bool v = random.Next() % 2 != 0;
           Console.WriteLine("Setting to {0}", v);
 
           await ((OcaBitstringActuator)o).SetBit((ushort)(random.Next() % 6), v);
           Console.WriteLine("Done");
-          await Task.Delay(1000);
+          await Task.Delay(10);
         }
       }
     }

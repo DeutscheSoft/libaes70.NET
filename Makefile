@@ -10,19 +10,21 @@ TEST_LIBRARY_FILES = src/lib/TestHelpers.cs
 MCS = mcs -debug
 MONO = mono -O=-all
 
-AES70.dll: $(LIBRARY_FILES) Makefile
+build/AES70.dll: $(LIBRARY_FILES) Makefile
 	$(MCS) -t:library $(LIBRARY_FILES) -out:$@
 
-AES70TestHelpers.dll: AES70.dll $(TEST_LIBRARY_FILES) Makefile
-	$(MCS) -r:AES70.dll -t:library $(TEST_LIBRARY_FILES) -out:$@
+build/AES70TestHelpers.dll: build/AES70.dll $(TEST_LIBRARY_FILES) Makefile
+	$(MCS) -r:build/AES70.dll -t:library $(TEST_LIBRARY_FILES) -out:$@
 
-encoding_tests.exe: AES70.dll AES70TestHelpers.dll src/tests/SimpleEncodingTest.cs Makefile
-	$(MCS) -r:AES70.dll -r:AES70TestHelpers.dll src/tests/SimpleEncodingTest.cs -out:$@
+libraries: build/AES70.dll build/AES70TestHelpers.dll
 
-connect.exe: AES70.dll AES70TestHelpers.dll src/tests/connect.cs Makefile
-	$(MCS) -r:AES70.dll -r:AES70TestHelpers.dll src/tests/connect.cs -out:$@
+build/encoding_tests.exe: libraries src/tests/SimpleEncodingTest.cs Makefile
+	$(MCS) -r:build/AES70.dll -r:build/AES70TestHelpers.dll src/tests/SimpleEncodingTest.cs -out:$@
 
-tests: encoding_tests.exe connect.exe
+build/connect.exe: libraries src/tests/connect.cs Makefile
+	$(MCS) -r:build/AES70.dll -r:build/AES70TestHelpers.dll src/tests/connect.cs -out:$@
+
+tests: build/encoding_tests.exe build/connect.exe
 
 verify: tests
-	mono -O=-all encoding_tests.exe
+	mono -O=-all build/encoding_tests.exe
