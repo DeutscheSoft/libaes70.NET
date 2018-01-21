@@ -1,6 +1,7 @@
 using System;
 using System.Threading.Tasks;
 using System.Net.Sockets;
+using System.Threading;
 
 namespace DeusO.AES70 {
 
@@ -50,7 +51,7 @@ namespace DeusO.AES70 {
   /// <summary>
   /// Class representing a OCP.1 TCP connection.
   /// </summary>
-  public class TCPConnection : StreamConnection {
+  public class TCPConnection : StreamConnection, IDisposable {
     TcpClient client;
 
     public TCPConnection(TcpClient client) : base(client.GetStream()) {
@@ -72,11 +73,28 @@ namespace DeusO.AES70 {
     }
 
     public delegate void MessageCallback(PDUType[] message, object state);
-    public delegate void CloseCallback(object state);
+    public delegate void CloseCallback(object state, Exception e);
 
     private object CallbackState;
     private MessageCallback OnMessage;
     private CloseCallback OnClose;
+
+    private void OnClosed(Exception e) {
+      if (OnClose == null) return;
+
+      CloseCallback cb;
+      object state;
+
+      lock (this)
+      {
+        cb = OnClose;
+        state = CallbackState;
+        if (cb == null) return;
+        OnClose = null;
+      }
+
+      cb(state, e);
+    }
 
     /// <summary>
     /// Starts handling incoming messages on this connection asynchronously.
@@ -86,17 +104,105 @@ namespace DeusO.AES70 {
     /// <param name="state"></param>
     public void SetNonblocking(MessageCallback onmessage,
                                CloseCallback onclose,
-                               object state)
+                               object state = null)
     {
       if (OnMessage != null) {
         throw new Exception("Connection is already in non-blocking mode.");
       }
+
+      if (state == null) state = this;
 
       OnMessage = onmessage;
       OnClose = onclose;
       CallbackState = state;
 
       BeginReceive();
+    }
+
+    // keepalive timers and other stuff.
+    private Timer keepalive_timer;
+    private Timer keepalive_timer_timeout;
+    private Keepalive keepalive_msg;
+    private long keepalive_send_interval;
+    private long keepalive_timeout_interval;
+
+    private static void keepalive_send(object state) {
+      TCPConnection con = (TCPConnection)state;
+
+      con.SendKeepalive();
+    }
+
+    private static void keepalive_timeout(object state) {
+      TCPConnection con = (TCPConnection)state;
+
+      con.KeepaliveTimeout();
+    }
+
+    public void SendKeepalive() {
+      SendMessage(keepalive_msg);
+    }
+
+    public void KeepaliveTimeout() {
+      OnClosed(new Exception("Timeout."));
+      Close();
+    }
+
+    // this is called when a package has been received. we reset the keepalive
+    // timeout
+    private void ResetKeepaliveTimeout() {
+      if (keepalive_timer == null) return;
+
+      long interval = keepalive_timeout_interval;
+
+      keepalive_timer_timeout.Change(interval, interval);
+    }
+
+    // this is called when a package has been sent. we reset the keepalive
+    // timer
+    private void ResetKeepalive() {
+      if (keepalive_timer == null) return;
+
+      long interval = keepalive_send_interval;
+
+      keepalive_timer.Change(interval, interval);
+    }
+
+    /// <summary>
+    /// Sets the keepalive interval in milliseconds.
+    /// </summary>
+    /// <remarks>
+    /// Only the client side is allowed to set the timeout value.
+    /// Note that currently this library will round up all keepalive
+    /// values to integral seconds. This is because OCA 1.3 devices
+    /// do not support Millisecond timeout intervals. However, the client
+    /// side keep-alive packets are sent in the interval specified.
+    /// </remarks>
+    public void SetKeepaliveInterval(uint time) {
+      uint seconds = (time + 999) / 1000;
+      uint milliseconds = time;
+
+      time = seconds * 1000 * 3;
+
+      if (keepalive_send_interval == milliseconds) return;
+
+      if (keepalive_timer == null) {
+        lock (this) {
+          keepalive_send_interval = milliseconds;
+          keepalive_timeout_interval = time;
+
+          if (keepalive_timer == null) {
+            keepalive_msg = new Keepalive(seconds, false);
+            keepalive_timer = new Timer(keepalive_send, this, 0, keepalive_send_interval);
+            keepalive_timer_timeout = new Timer(keepalive_timeout, this,
+                                                keepalive_timeout_interval, keepalive_timeout_interval);
+          } else {
+            keepalive_msg.Seconds = seconds;
+            keepalive_timer.Change(0, keepalive_send_interval);
+            ResetKeepaliveTimeout();
+          }
+
+        }
+      }
     }
 
     private void BeginReceive() {
@@ -113,7 +219,17 @@ namespace DeusO.AES70 {
 
     private void EndReceive(IAsyncResult result) {
       SocketError err;
-      PDUType[] message = parser.EndReceive(client.Client, result, out err);
+      PDUType[] message;
+
+      try {
+        message = parser.EndReceive(client.Client, result, out err);
+      } catch (ObjectDisposedException e) {
+        /// connection was closed
+        OnClosed(e); 
+        return;
+      }
+
+      ResetKeepaliveTimeout();
 
       while (message != null) {
         OnMessage(message, CallbackState);
@@ -140,10 +256,13 @@ namespace DeusO.AES70 {
               break;
             }
           }
-          written += await writer.WriteAsync(client.GetStream());
+          written += await writer.WriteAsync(stream);
         } while (true);
-      } catch (ObjectDisposedException) {
-        OnClose(CallbackState);
+      } catch (ObjectDisposedException e) {
+        OnClosed(e);
+        return;
+      } catch (InvalidOperationException e) {
+        OnClosed(e);
         return;
       }
     }
@@ -154,6 +273,8 @@ namespace DeusO.AES70 {
     /// <param name="message"></param>
     public void SendMessage(PDUType[] message) {
       writer.CreateMessage(message);
+
+      ResetKeepalive();
 
       lock (senderLock)
       {
@@ -174,5 +295,13 @@ namespace DeusO.AES70 {
       SendMessage(a);
     }
 
+    public void Close() {
+      client.Close();
+    }
+
+
+    public void Dispose() {
+      Close();
+    }
   }
 }

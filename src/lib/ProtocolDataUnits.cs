@@ -433,9 +433,81 @@ namespace DeusO.AES70 {
   /// <summary>
   /// A Keepalive message.
   /// </summary>
-  public class Keepalive {
+  public class Keepalive : PDUType {
     public byte GetPDUType() {
       return PDU.KEEPALIVE;
+    }
+
+    private uint time;
+    private bool UseMilliseconds;
+
+    public uint Milliseconds {
+      get {
+        if (UseMilliseconds) return time;
+        return time * 1000;
+      }
+      set {
+        UseMilliseconds = true;
+        time = value;
+      }
+    }
+
+    /// <summary>
+    /// Interval between keep alive packets in seconds.
+    /// </summary>
+    /// <remarks>
+    /// If the message contained a value in milliseconds, this
+    /// value will be rounded up to the next integral value.
+    /// </remarks>
+    public uint Seconds {
+      get {
+        if (UseMilliseconds) return (time+999) / 1000;
+        return time;
+      }
+      set {
+        UseMilliseconds = false;
+        time = value;
+      }
+    }
+
+    public Keepalive(uint time, bool UseMilliseconds = true) {
+      this.time = time;
+      this.UseMilliseconds = UseMilliseconds;
+    }
+
+    public static uint OCP1Decode(byte[] buffer, uint pos, uint end, out Keepalive v) {
+      uint len = end - pos;
+
+      // Timeout in ms
+      if (len == 4) {
+        uint time;
+        pos = OCP1.DecodeUInt32(buffer, pos, out time);
+        v = new Keepalive(time, true);
+      } else if (len == 2) {
+        ushort time;
+        pos = OCP1.DecodeUInt16(buffer, pos, out time);
+        v = new Keepalive((uint)time, false);
+      } else {
+        throw new ProtocolError("Malformed Keepalive packet.");
+      }
+
+      return pos;
+    }
+
+    public uint OCP1Encode(byte[] buffer, uint pos) {
+      if (UseMilliseconds) {
+        return OCP1.EncodeUInt32(buffer, pos, time);
+      } else {
+        return OCP1.EncodeUInt16(buffer, pos, (ushort)time);
+      }
+    }
+
+    public uint OCP1EncodedLength() {
+      if (UseMilliseconds) {
+        return 4;
+      } else {
+        return 2;
+      }
     }
   }
 
@@ -693,16 +765,17 @@ namespace DeusO.AES70 {
           ret[i] = (PDUType)tmp;
         }
         break;
-      /*
       case PDU.KEEPALIVE:
-        for (ushort i = 0; i < count; i++) {
-          pos = Keepalive.OCP1Decode(buffer, pos, end, out ret[i]);
-        }
+        if (count == 1) {
+          Keepalive tmp;
+          pos = Keepalive.OCP1Decode(buffer, pos, end, out tmp);
+          ret[0] = (PDUType)tmp;
+        } else
+          throw new ProtocolError("Reveiced message with more than one Keepalive packet.");
         break;
-      */
       default:
-        /* FIXME: Error, unknown PDU type (maybe forward compat ? */
-        break;
+        /* TODO: maybe forward compat ? */
+        throw new ProtocolError("Received an unsupported PDU type.");
       }
 
       if (end != pos) {

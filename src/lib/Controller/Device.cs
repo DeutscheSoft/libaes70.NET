@@ -22,11 +22,13 @@ namespace DeusO.AES70.Controller {
       uint handle;
       source = new TaskCompletionSource<Response>();
 
-      do {
-        handle = (uint)random.Next();
-      } while (pending_calls.ContainsKey(handle));
+      lock (pending_calls) {
+        do {
+          handle = (uint)random.Next();
+        } while (pending_calls.ContainsKey(handle));
 
-      pending_calls.Add(handle, source);
+        pending_calls.Add(handle, source);
+      }
 
       return handle;
     }
@@ -262,14 +264,19 @@ namespace DeusO.AES70.Controller {
       }
     }
 
-    protected static void LowHandleClose(object state) {
+    protected static void LowHandleClose(object state, Exception e) {
       Device me = (Device)state;
 
-      me.HandleClose();
+      me.HandleClose(e);
     }
 
-    protected void HandleClose() {
-      // TODO: do something.
+    protected void HandleClose(Exception e) {
+      lock (pending_calls) {
+        foreach (KeyValuePair<uint, TaskCompletionSource<Response>> k in pending_calls) {
+          k.Value.SetException(e);
+        }
+        pending_calls.Clear();
+      }
     }
 
     protected static void LowHandleMessage(PDUType[] message, object state) {
@@ -315,8 +322,10 @@ namespace DeusO.AES70.Controller {
           }
         }
         break;
+      case PDU.KEEPALIVE:
+        break;
       default:
-        Console.WriteLine("Unhandled message type: {0}", type);
+        Console.WriteLine("Unexpected message type: {0}", type);
         break;
       }
     }
@@ -369,6 +378,17 @@ namespace DeusO.AES70.Controller {
       TCPConnection connection = await TCPConnection.Connect(address, port);
 
       return new Device(connection);
+    }
+
+    /// <summary>
+    /// Sets the keepalive interval in milliseconds.
+    /// </summary>
+    public void SetKeepaliveInterval(uint time) {
+      connection.SetKeepaliveInterval(time);
+    }
+
+    public void Close() {
+      connection.Close();
     }
   }
 }
