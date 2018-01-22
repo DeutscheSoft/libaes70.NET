@@ -213,9 +213,15 @@ namespace DeusO.AES70 {
     }
 
     private void BeginReceive() {
-      parser.BeginReceive(client.Client, SocketFlags.None,
-                          new AsyncCallback(BeginReceiveCallback),
-                          this);
+      try {
+        parser.BeginReceive(client.Client, SocketFlags.None,
+                            new AsyncCallback(BeginReceiveCallback),
+                            this);
+      } catch (ObjectDisposedException e) {
+        /// connection was closed
+        OnClosed(e);
+        return;
+      }
     }
 
     static private void BeginReceiveCallback(IAsyncResult result) {
@@ -232,7 +238,7 @@ namespace DeusO.AES70 {
         message = parser.EndReceive(client.Client, result, out err);
       } catch (ObjectDisposedException e) {
         /// connection was closed
-        OnClosed(e); 
+        OnClosed(e);
         return;
       }
 
