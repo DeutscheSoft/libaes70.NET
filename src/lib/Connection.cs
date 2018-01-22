@@ -80,15 +80,16 @@ namespace DeusO.AES70 {
     private CloseCallback OnClose;
 
     private void OnClosed(Exception e) {
-      if (OnClose == null) return;
 
-      CloseCallback cb;
-      object state;
+      CloseCallback cb = OnClose;
+
+      if (cb == null) return;
+
+      object state = CallbackState;
 
       lock (this)
       {
         cb = OnClose;
-        state = CallbackState;
         if (cb == null) return;
         OnClose = null;
       }
@@ -150,21 +151,27 @@ namespace DeusO.AES70 {
     // this is called when a package has been received. we reset the keepalive
     // timeout
     private void ResetKeepaliveTimeout() {
-      if (keepalive_timer == null) return;
+      Timer timer = keepalive_timer_timeout;
 
-      long interval = keepalive_timeout_interval;
+      if (timer == null) return;
 
-      keepalive_timer_timeout.Change(interval, interval);
+      long interval;
+
+      interval = keepalive_timeout_interval;
+
+      timer.Change(interval, interval);
     }
 
     // this is called when a package has been sent. we reset the keepalive
     // timer
     private void ResetKeepalive() {
-      if (keepalive_timer == null) return;
+      Timer timer = keepalive_timer;
+
+      if (timer == null) return;
 
       long interval = keepalive_send_interval;
 
-      keepalive_timer.Change(interval, interval);
+      timer.Change(interval, interval);
     }
 
     /// <summary>

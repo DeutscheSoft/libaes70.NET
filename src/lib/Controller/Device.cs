@@ -295,11 +295,14 @@ namespace DeusO.AES70.Controller {
             Response rsp = (Response)message[i];
             TaskCompletionSource<Response> source;
 
-            if (pending_calls.TryGetValue(rsp.handle, out source)) {
-              pending_calls.Remove(rsp.handle);
-              source.SetResult(rsp);
-            } else {
-              Console.Write("Received response with unknown handle.");
+            lock (pending_calls)
+            {
+              if (pending_calls.TryGetValue(rsp.handle, out source)) {
+                pending_calls.Remove(rsp.handle);
+                source.SetResult(rsp);
+              } else {
+                //
+              }
             }
           }
         }
