@@ -2,85 +2,70 @@ using DeusO.AES70;
 using DeusO.AES70.Controller;
 using System.Net;
 using System;
+using System.Linq;
 using System.Threading.Tasks;
-using System.ComponentModel;
+using System.Threading;
 using System.Collections.Generic;
+using System.Reflection;
 
-public static class ConnectTest {
+public class DeviceTest {
+  public int timeout = 1000;
+  public int _fail = 0;
+  public int _ok = 0;
 
-  static Device device;
+  public int repeat = 2;
 
-  private static void PropertyChanged(object sender, PropertyChangedEventArgs args) {
+  public DeviceTest() { }
 
-    Console.WriteLine("Property {1} changed to {2}", sender, args.PropertyName,
-                      sender.GetType().GetProperty(args.PropertyName).GetValue(sender, null));
+  public virtual async Task Run(IPAddress ip, int port) {
+    Device device = null;
 
+    try {
+      device = await Device.Connect(ip, port);
+      await Run(device);
+    } catch (Exception e) {
+      fail(String.Format("Test failed: {0}", e));
+    } finally {
+      if (device != null)
+        device.Close();
+    }
   }
 
-  private static void BitstringChanged(object sender, System.Collections.BitArray v) {
-    Console.WriteLine("Bitstring changed.");
+  public virtual Task Run(Device device) {
+    return Task.Delay(10);
   }
 
-  public static async Task run(IPAddress ip, int port) {
-    Console.WriteLine("Connecting to {0} : {1}", ip, port);
-    
-    device = await Device.Connect(ip, port);
+  protected virtual void fail(string reason) {
+    throw new Exception(String.Format("Test {0} failed: {1}.", reason));
+  }
+}
 
-    Console.WriteLine("Connected: {0}", device);
+public static class RunTests {
 
-    OcaObjectIdentification[] members = await device.Root.GetMembers();
+  private static IEnumerable<Type> FindAllTests() {
+    Type TestType = typeof(DeviceTest);
+    Assembly assembly = Assembly.GetExecutingAssembly();
+    Type[] types = assembly.GetTypes();
 
-    Console.WriteLine("Found {0} objects.", members.Length);
+    return types.Where(t => t.IsSubclassOf(TestType));
+  }
 
-    for (int i = 0; i < members.Length; i++) {
-      Console.WriteLine("Ono: {0} Id: {1} Version: {2}",
-                        members[i].ONo,
-                        members[i].ClassIdentification.ClassID,
-                        members[i].ClassIdentification.ClassVersion);
+  private static void run_test(DeviceTest test, IPAddress ip, int port) {
+    Console.WriteLine("Running test {0}.", test);
+    for (int i = 0; i < test.repeat; i++) {
+      test.Run(ip, port).Wait();
     }
+    Console.WriteLine("Test {0} done.", test);
+  }
 
-    OcaRoot[] objects = await device.Root.GetChildren();
+  public static void run_tests(IPAddress ip, int port) {
+    Console.WriteLine("Testing against device {0} : {1}", ip, port);
 
-    for (int i = 0; i < objects.Length; i++) {
+    run_test(new DeviceTest(), ip, port);
 
-      OcaRoot o = objects[i];
-
-      Console.WriteLine("object: {0}", o);
-
-      Console.WriteLine("Role: {0}", await o.GetRole());
-    }
-
-    for (int i = 0; i < objects.Length; i++) {
-      OcaRoot o = objects[i];
-      o.PropertyChanged += PropertyChanged;
-      Console.WriteLine("Synchronizing {0}.", o);
-      await Task.WhenAll(o.FetchAllProperties());
-      Console.WriteLine("Synchronized {0}.", o);
-    }
-
-    Console.WriteLine("Doing some random stuff.");
-
-    Random random = new Random();
-
-    ObjectTree tree = await device.GetAllObjects();
-
-    foreach (ObjectBase o in tree) {
-      if (o is OcaBitstringActuator) {
-        ((OcaBitstringActuator)o).BitstringChanged += BitstringChanged;
-      }
-    }
-
-    while (true) {
-      foreach (ObjectBase o in tree) {
-        if (o is OcaBitstringActuator) {
-          bool v = random.Next() % 2 != 0;
-          Console.WriteLine("Setting to {0}", v);
-
-          await ((OcaBitstringActuator)o).SetBit((ushort)(random.Next() % 6), v);
-          Console.WriteLine("Done");
-          await Task.Delay(10);
-        }
-      }
+    foreach (Type Test in FindAllTests()) {
+      DeviceTest test = (DeviceTest)System.Activator.CreateInstance(Test);
+      run_test(test, ip, port);
     }
   }
 
@@ -88,6 +73,6 @@ public static class ConnectTest {
     IPAddress ip = IPAddress.Parse(argv[0]);
     int port = int.Parse(argv[1]);
 
-    run(ip, port).Wait();
+    run_tests(ip, port);
   }
 }
