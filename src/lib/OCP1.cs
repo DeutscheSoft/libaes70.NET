@@ -19,17 +19,6 @@ namespace DeusO.AES70 {
       uint OCP1Encode(byte[] buffer, uint pos);
     }
 
-    public abstract class DataType : IDataType {
-      public abstract uint OCP1EncodedLength();
-      public abstract uint OCP1Encode(byte[] buffer, uint pos);
-      public byte[] OCP1Encode() {
-        uint bytes = OCP1EncodedLength();
-        byte[] ret = new byte[bytes];
-        OCP1Encode(ret, 0);
-        return ret;
-      }
-    }
-    
     /// <summary>
     /// Delegate for OCP.1 decoding.
     /// </summary>
@@ -446,7 +435,7 @@ namespace DeusO.AES70 {
     }
 
     public static EncodedLengthFunc<T> EncodedLengthClass<T>()
-      where T : class, IDataType
+      where T : IDataType
     {
       return (T v) => v.OCP1EncodedLength();
     }
@@ -788,7 +777,7 @@ namespace DeusO.AES70 {
     }
 
     public static EncodeFunc<T> EncodeClass<T>()
-      where T : class, IDataType
+      where T : IDataType
     {
       return (byte[] buffer, uint pos, T v) => v.OCP1Encode(buffer, pos);
     }

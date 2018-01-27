@@ -508,7 +508,7 @@ namespace DeusO.AES70 {
   /// Representation of a version number of a (hardware/software) component
   /// of a device in the form of Major.Minor.Build (e.g. 1.0.123).
   /// </summary>
-  public class OcaVersion : OCP1.DataType {
+  public struct OcaVersion : OCP1.IDataType {
   
     /// <summary>
     /// The major version number.
@@ -532,8 +532,6 @@ namespace DeusO.AES70 {
     public OcaComponent Component;
   
   
-    public OcaVersion() {
-    }
   
     public OcaVersion(System.UInt32 Major, System.UInt32 Minor, System.UInt32 Build, OcaComponent Component) {
       this.Major = Major;
@@ -556,11 +554,11 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       return 14;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt32(buffer, pos, Major);
       pos = OCP1.EncodeUInt32(buffer, pos, Minor);
       pos = OCP1.EncodeUInt32(buffer, pos, Build);
@@ -583,7 +581,7 @@ namespace DeusO.AES70 {
   
   }
   
-  public class OcaClassIdentification : OCP1.DataType {
+  public class OcaClassIdentification : OCP1.IDataType {
   
     public System.UInt16[] ClassID;
   
@@ -593,8 +591,7 @@ namespace DeusO.AES70 {
     public System.UInt16 ClassVersion;
   
   
-    public OcaClassIdentification() {
-    }
+    public OcaClassIdentification() { }
   
     public OcaClassIdentification(System.UInt16[] ClassID, System.UInt16 ClassVersion) {
       this.ClassID = ClassID;
@@ -611,14 +608,14 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += OCP1.EncodedLengthArray<System.UInt16>(OCP1.EncodedLengthUInt16)(ClassID);
       bytes += 2;
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, ClassID);
       pos = OCP1.EncodeUInt16(buffer, pos, ClassVersion);
       return pos;
@@ -643,7 +640,7 @@ namespace DeusO.AES70 {
   /// Object address. Composite of network address in which object resides,
   /// and object number.
   /// </summary>
-  public class OcaOPath : OCP1.DataType {
+  public class OcaOPath : OCP1.IDataType {
   
     /// <summary>
     /// Host ID of device that contains the referenced object.
@@ -656,8 +653,7 @@ namespace DeusO.AES70 {
     public System.UInt32 ONo;
   
   
-    public OcaOPath() {
-    }
+    public OcaOPath() { }
   
     public OcaOPath(System.Byte[] HostID, System.UInt32 ONo) {
       this.HostID = HostID;
@@ -674,14 +670,14 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += OCP1.EncodedLengthBlob(HostID);
       bytes += 4;
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeBlob(buffer, pos, HostID);
       pos = OCP1.EncodeUInt32(buffer, pos, ONo);
       return pos;
@@ -706,7 +702,7 @@ namespace DeusO.AES70 {
   /// Object identification. Composite of object number and object's class.
   /// Used mainly in discovery processes.
   /// </summary>
-  public class OcaObjectIdentification : OCP1.DataType {
+  public class OcaObjectIdentification : OCP1.IDataType {
   
     /// <summary>
     /// Object number of referenced object.
@@ -719,8 +715,7 @@ namespace DeusO.AES70 {
     public OcaClassIdentification ClassIdentification;
   
   
-    public OcaObjectIdentification() {
-    }
+    public OcaObjectIdentification() { }
   
     public OcaObjectIdentification(System.UInt32 ONo, OcaClassIdentification ClassIdentification) {
       this.ONo = ONo;
@@ -737,14 +732,14 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += 4;
       bytes += ClassIdentification.OCP1EncodedLength();
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt32(buffer, pos, ONo);
       pos = ClassIdentification.OCP1Encode(buffer, pos);
       return pos;
@@ -770,7 +765,7 @@ namespace DeusO.AES70 {
   /// methods of its own. Additional methods may be inherited, so the total
   /// number may exceed 255.
   /// </summary>
-  public class OcaMethodID : OCP1.DataType {
+  public struct OcaMethodID : OCP1.IDataType {
   
     /// <summary>
     /// Level in tree of class which defines this method (1=root)
@@ -783,8 +778,6 @@ namespace DeusO.AES70 {
     public System.UInt16 MethodIndex;
   
   
-    public OcaMethodID() {
-    }
   
     public OcaMethodID(System.UInt16 DefLevel, System.UInt16 MethodIndex) {
       this.DefLevel = DefLevel;
@@ -801,11 +794,11 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       return 4;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt16(buffer, pos, DefLevel);
       pos = OCP1.EncodeUInt16(buffer, pos, MethodIndex);
       return pos;
@@ -831,7 +824,7 @@ namespace DeusO.AES70 {
   /// properties of its own. Additional properties may be inherited, so the
   /// total number may exceed 255.
   /// </summary>
-  public class OcaPropertyID : OCP1.DataType {
+  public struct OcaPropertyID : OCP1.IDataType {
   
     /// <summary>
     /// Level in tree of class which defines this property (1=root)
@@ -844,8 +837,6 @@ namespace DeusO.AES70 {
     public System.UInt16 PropertyIndex;
   
   
-    public OcaPropertyID() {
-    }
   
     public OcaPropertyID(System.UInt16 DefLevel, System.UInt16 PropertyIndex) {
       this.DefLevel = DefLevel;
@@ -862,11 +853,11 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       return 4;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt16(buffer, pos, DefLevel);
       pos = OCP1.EncodeUInt16(buffer, pos, PropertyIndex);
       return pos;
@@ -892,7 +883,7 @@ namespace DeusO.AES70 {
   /// events of its own. Additional events may be inherited, so the total
   /// number may exceed 255.
   /// </summary>
-  public class OcaEventID : OCP1.DataType {
+  public struct OcaEventID : OCP1.IDataType {
   
     /// <summary>
     /// Level in tree of class which defines this event (1=root)
@@ -905,8 +896,6 @@ namespace DeusO.AES70 {
     public System.UInt16 EventIndex;
   
   
-    public OcaEventID() {
-    }
   
     public OcaEventID(System.UInt16 DefLevel, System.UInt16 EventIndex) {
       this.DefLevel = DefLevel;
@@ -923,11 +912,11 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       return 4;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt16(buffer, pos, DefLevel);
       pos = OCP1.EncodeUInt16(buffer, pos, EventIndex);
       return pos;
@@ -952,7 +941,7 @@ namespace DeusO.AES70 {
   /// Description of an OCA property, including property ID, Get and Set
   /// method IDs, and datatype.
   /// </summary>
-  public class OcaPropertyDescriptor : OCP1.DataType {
+  public struct OcaPropertyDescriptor : OCP1.IDataType {
   
     public OcaPropertyID PropertyID;
   
@@ -973,8 +962,6 @@ namespace DeusO.AES70 {
     public OcaMethodID SetterMethodID;
   
   
-    public OcaPropertyDescriptor() {
-    }
   
     public OcaPropertyDescriptor(OcaPropertyID PropertyID, OcaBaseDataType BaseDataType, OcaMethodID GetterMethodID, OcaMethodID SetterMethodID) {
       this.PropertyID = PropertyID;
@@ -997,11 +984,11 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       return 13;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = PropertyID.OCP1Encode(buffer, pos);
       pos = OCP1.EncoderEnum8<OcaBaseDataType>(buffer, pos, BaseDataType);
       pos = GetterMethodID.OCP1Encode(buffer, pos);
@@ -1029,7 +1016,7 @@ namespace DeusO.AES70 {
   /// including object number, property ID, Get and Set method IDs, and
   /// datatype.
   /// </summary>
-  public class OcaProperty : OCP1.DataType {
+  public class OcaProperty : OCP1.IDataType {
   
     /// <summary>
     /// Object number
@@ -1042,8 +1029,7 @@ namespace DeusO.AES70 {
     public OcaPropertyDescriptor Descriptor;
   
   
-    public OcaProperty() {
-    }
+    public OcaProperty() { }
   
     public OcaProperty(System.UInt32 ONo, OcaPropertyDescriptor Descriptor) {
       this.ONo = ONo;
@@ -1060,11 +1046,11 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       return 17;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt32(buffer, pos, ONo);
       pos = Descriptor.OCP1Encode(buffer, pos);
       return pos;
@@ -1121,7 +1107,7 @@ namespace DeusO.AES70 {
   /// <summary>
   /// Structure that describes a manager instance.
   /// </summary>
-  public class OcaManagerDescriptor : OCP1.DataType {
+  public class OcaManagerDescriptor : OCP1.IDataType {
   
     /// <summary>
     /// Object number of this manager instance.
@@ -1144,8 +1130,7 @@ namespace DeusO.AES70 {
     public System.UInt16 ClassVersion;
   
   
-    public OcaManagerDescriptor() {
-    }
+    public OcaManagerDescriptor() { }
   
     public OcaManagerDescriptor(System.UInt32 ObjectNumber, System.String Name, System.UInt16[] ClassID, System.UInt16 ClassVersion) {
       this.ObjectNumber = ObjectNumber;
@@ -1168,7 +1153,7 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += 4;
       bytes += OCP1.EncodedLengthString(Name);
@@ -1177,7 +1162,7 @@ namespace DeusO.AES70 {
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt32(buffer, pos, ObjectNumber);
       pos = OCP1.EncodeString(buffer, pos, Name);
       pos = OCP1.EncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, ClassID);
@@ -1234,7 +1219,7 @@ namespace DeusO.AES70 {
   /// <summary>
   /// 64 bit device type GUID.
   /// </summary>
-  public class OcaModelGUID : OCP1.DataType {
+  public class OcaModelGUID : OCP1.IDataType {
   
     /// <summary>
     /// 8 reserved bits.
@@ -1253,8 +1238,7 @@ namespace DeusO.AES70 {
     public byte[/* 4 */] ModelCode;
   
   
-    public OcaModelGUID() {
-    }
+    public OcaModelGUID() { }
   
     public OcaModelGUID(byte[/* 1 */] Reserved, byte[/* 3 */] MfrCode, byte[/* 4 */] ModelCode) {
       this.Reserved = Reserved;
@@ -1274,7 +1258,7 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += OCP1.EncodedLengthBlobFixedLen(1)(Reserved);
       bytes += OCP1.EncodedLengthBlobFixedLen(3)(MfrCode);
@@ -1282,7 +1266,7 @@ namespace DeusO.AES70 {
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncoderBlobFixedLen(1)(buffer, pos, Reserved);
       pos = OCP1.EncoderBlobFixedLen(3)(buffer, pos, MfrCode);
       pos = OCP1.EncoderBlobFixedLen(4)(buffer, pos, ModelCode);
@@ -1307,7 +1291,7 @@ namespace DeusO.AES70 {
   /// <summary>
   /// Friendly description of this particular product model.
   /// </summary>
-  public class OcaModelDescription : OCP1.DataType {
+  public class OcaModelDescription : OCP1.IDataType {
   
     /// <summary>
     /// Name of manufacturer.
@@ -1325,8 +1309,7 @@ namespace DeusO.AES70 {
     public System.String Version;
   
   
-    public OcaModelDescription() {
-    }
+    public OcaModelDescription() { }
   
     public OcaModelDescription(System.String Manufacturer, System.String Name, System.String Version) {
       this.Manufacturer = Manufacturer;
@@ -1346,7 +1329,7 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += OCP1.EncodedLengthString(Manufacturer);
       bytes += OCP1.EncodedLengthString(Name);
@@ -1354,7 +1337,7 @@ namespace DeusO.AES70 {
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeString(buffer, pos, Manufacturer);
       pos = OCP1.EncodeString(buffer, pos, Name);
       pos = OCP1.EncodeString(buffer, pos, Version);
@@ -1401,7 +1384,7 @@ namespace DeusO.AES70 {
   /// Representation of an OCA event, i.e. the unique combination of emitter
   /// ONo and the EventID.
   /// </summary>
-  public class OcaEvent : OCP1.DataType {
+  public struct OcaEvent : OCP1.IDataType {
   
     /// <summary>
     /// Object number of the emitter.
@@ -1414,8 +1397,6 @@ namespace DeusO.AES70 {
     public OcaEventID EventID;
   
   
-    public OcaEvent() {
-    }
   
     public OcaEvent(System.UInt32 EmitterONo, OcaEventID EventID) {
       this.EmitterONo = EmitterONo;
@@ -1432,11 +1413,11 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       return 8;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt32(buffer, pos, EmitterONo);
       pos = EventID.OCP1Encode(buffer, pos);
       return pos;
@@ -1461,7 +1442,7 @@ namespace DeusO.AES70 {
   /// Representation of an OCA method, i.e. the unique combination of an ONo
   /// and a MethodID.
   /// </summary>
-  public class OcaMethod : OCP1.DataType {
+  public struct OcaMethod : OCP1.IDataType {
   
     /// <summary>
     /// The object number
@@ -1474,8 +1455,6 @@ namespace DeusO.AES70 {
     public OcaMethodID MethodID;
   
   
-    public OcaMethod() {
-    }
   
     public OcaMethod(System.UInt32 ONo, OcaMethodID MethodID) {
       this.ONo = ONo;
@@ -1492,11 +1471,11 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       return 8;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt32(buffer, pos, ONo);
       pos = MethodID.OCP1Encode(buffer, pos);
       return pos;
@@ -1554,7 +1533,7 @@ namespace DeusO.AES70 {
   /// <summary>
   /// Represents the current status of a media (source or sink) connector.
   /// </summary>
-  public class OcaMediaConnectorStatus : OCP1.DataType {
+  public struct OcaMediaConnectorStatus : OCP1.IDataType {
   
     /// <summary>
     /// ID of the connector for which this status is valid
@@ -1573,8 +1552,6 @@ namespace DeusO.AES70 {
     public System.UInt16 ErrorCode;
   
   
-    public OcaMediaConnectorStatus() {
-    }
   
     public OcaMediaConnectorStatus(System.UInt16 ConnectorID, OcaMediaConnectorState State, System.UInt16 ErrorCode) {
       this.ConnectorID = ConnectorID;
@@ -1594,11 +1571,11 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       return 5;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt16(buffer, pos, ConnectorID);
       pos = OCP1.EncoderEnum8<OcaMediaConnectorState>(buffer, pos, State);
       pos = OCP1.EncodeUInt16(buffer, pos, ErrorCode);
@@ -1634,7 +1611,7 @@ namespace DeusO.AES70 {
   /// block class. Port numbers are ordinals starting at 1, and there are
   /// separate numbering spaces for input and output ports.
   /// </summary>
-  public class OcaPortID : OCP1.DataType {
+  public struct OcaPortID : OCP1.IDataType {
   
     /// <summary>
     /// Enum that indicates whether the port is for input or output.
@@ -1647,8 +1624,6 @@ namespace DeusO.AES70 {
     public System.UInt16 Index;
   
   
-    public OcaPortID() {
-    }
   
     public OcaPortID(OcaPortMode Mode, System.UInt16 Index) {
       this.Mode = Mode;
@@ -1665,11 +1640,11 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       return 3;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncoderEnum8<OcaPortMode>(buffer, pos, Mode);
       pos = OCP1.EncodeUInt16(buffer, pos, Index);
       return pos;
@@ -1715,7 +1690,7 @@ namespace DeusO.AES70 {
   /// one media connection. In non-OCA documents, connections are sometimes
   /// referred to as streams or flows.
   /// </summary>
-  public class OcaMediaConnection : OCP1.DataType {
+  public class OcaMediaConnection : OCP1.IDataType {
   
     /// <summary>
     /// True iff connection is secure.
@@ -1733,8 +1708,7 @@ namespace DeusO.AES70 {
     public OcaMediaStreamCastMode StreamCastMode;
   
   
-    public OcaMediaConnection() {
-    }
+    public OcaMediaConnection() { }
   
     public OcaMediaConnection(System.Boolean Secure, System.Byte[] StreamParameters, OcaMediaStreamCastMode StreamCastMode) {
       this.Secure = Secure;
@@ -1754,7 +1728,7 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += 1;
       bytes += OCP1.EncodedLengthBlob(StreamParameters);
@@ -1762,7 +1736,7 @@ namespace DeusO.AES70 {
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeBoolean(buffer, pos, Secure);
       pos = OCP1.EncodeBlob(buffer, pos, StreamParameters);
       pos = OCP1.EncoderEnum8<OcaMediaStreamCastMode>(buffer, pos, StreamCastMode);
@@ -1787,7 +1761,7 @@ namespace DeusO.AES70 {
   /// <summary>
   /// Codec ID + Coding parameters
   /// </summary>
-  public class OcaMediaCoding : OCP1.DataType {
+  public class OcaMediaCoding : OCP1.IDataType {
   
     /// <summary>
     /// ID of coding scheme to use.
@@ -1806,8 +1780,7 @@ namespace DeusO.AES70 {
     public System.UInt32 ClockONo;
   
   
-    public OcaMediaCoding() {
-    }
+    public OcaMediaCoding() { }
   
     public OcaMediaCoding(System.UInt16 CodingSchemeID, System.String CodecParameters, System.UInt32 ClockONo) {
       this.CodingSchemeID = CodingSchemeID;
@@ -1827,7 +1800,7 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += 2;
       bytes += OCP1.EncodedLengthString(CodecParameters);
@@ -1835,7 +1808,7 @@ namespace DeusO.AES70 {
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt16(buffer, pos, CodingSchemeID);
       pos = OCP1.EncodeString(buffer, pos, CodecParameters);
       pos = OCP1.EncodeUInt32(buffer, pos, ClockONo);
@@ -1861,7 +1834,7 @@ namespace DeusO.AES70 {
   /// Media source (i.e. output) connector. Connects to an outbound stream.
   /// Collected by OcaMediaTransportNetwork.
   /// </summary>
-  public class OcaMediaSourceConnector : OCP1.DataType {
+  public class OcaMediaSourceConnector : OCP1.IDataType {
   
     /// <summary>
     /// Internal ID.
@@ -1909,8 +1882,7 @@ namespace DeusO.AES70 {
     public System.Single AlignmentLevel;
   
   
-    public OcaMediaSourceConnector() {
-    }
+    public OcaMediaSourceConnector() { }
   
     public OcaMediaSourceConnector(System.UInt16 IDInternal, System.String IDExternal, OcaMediaConnection Connection, OcaMediaCoding Coding, System.UInt16 PinCount, Dictionary<System.UInt16, OcaPortID> ChannelPinMap, System.Single AlignmentLevel) {
       this.IDInternal = IDInternal;
@@ -1942,7 +1914,7 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += 2;
       bytes += OCP1.EncodedLengthString(IDExternal);
@@ -1954,7 +1926,7 @@ namespace DeusO.AES70 {
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt16(buffer, pos, IDInternal);
       pos = OCP1.EncodeString(buffer, pos, IDExternal);
       pos = Connection.OCP1Encode(buffer, pos);
@@ -1985,7 +1957,7 @@ namespace DeusO.AES70 {
   /// Media sink (i.e. input) connector. Connects to an inbound stream.
   /// Collected by OcaMediaTransportNetwork.
   /// </summary>
-  public class OcaMediaSinkConnector : OCP1.DataType {
+  public class OcaMediaSinkConnector : OCP1.IDataType {
   
     /// <summary>
     /// Internal ID.
@@ -2044,8 +2016,7 @@ namespace DeusO.AES70 {
     public System.Single AlignmentGain;
   
   
-    public OcaMediaSinkConnector() {
-    }
+    public OcaMediaSinkConnector() { }
   
     public OcaMediaSinkConnector(System.UInt16 IDInternal, System.String IDExternal, OcaMediaConnection Connection, OcaMediaCoding Coding, System.UInt16 PinCount, Dictionary<System.UInt16, List<OcaPortID>> ChannelPinMap, System.Single AlignmentLevel, System.Single AlignmentGain) {
       this.IDInternal = IDInternal;
@@ -2080,7 +2051,7 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += 2;
       bytes += OCP1.EncodedLengthString(IDExternal);
@@ -2093,7 +2064,7 @@ namespace DeusO.AES70 {
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt16(buffer, pos, IDInternal);
       pos = OCP1.EncodeString(buffer, pos, IDExternal);
       pos = Connection.OCP1Encode(buffer, pos);
@@ -2175,7 +2146,7 @@ namespace DeusO.AES70 {
   /// An absolute level expressed in dB above the given absolute reference
   /// level.
   /// </summary>
-  public class OcaDBr : OCP1.DataType {
+  public struct OcaDBr : OCP1.IDataType {
   
     /// <summary>
     /// Absolute level in decibels relative to value of Ref property.
@@ -2189,8 +2160,6 @@ namespace DeusO.AES70 {
     public System.Single Ref;
   
   
-    public OcaDBr() {
-    }
   
     public OcaDBr(System.Single Value, System.Single Ref) {
       this.Value = Value;
@@ -2207,11 +2176,11 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       return 8;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeSingle(buffer, pos, Value);
       pos = OCP1.EncodeSingle(buffer, pos, Ref);
       return pos;
@@ -2239,7 +2208,7 @@ namespace DeusO.AES70 {
   /// <summary>
   /// Complex impedance. Expressed as a magnitude and phase.
   /// </summary>
-  public class OcaImpedance : OCP1.DataType {
+  public struct OcaImpedance : OCP1.IDataType {
   
     /// <summary>
     /// Impedance magnitude in ohms.
@@ -2252,8 +2221,6 @@ namespace DeusO.AES70 {
     public System.Single Phase;
   
   
-    public OcaImpedance() {
-    }
   
     public OcaImpedance(System.Single Magnitude, System.Single Phase) {
       this.Magnitude = Magnitude;
@@ -2270,11 +2237,11 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       return 8;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeSingle(buffer, pos, Magnitude);
       pos = OCP1.EncodeSingle(buffer, pos, Phase);
       return pos;
@@ -2328,7 +2295,7 @@ namespace DeusO.AES70 {
   /// <summary>
   /// Multifield descriptor that defines a delay value element.
   /// </summary>
-  public class OcaDelayValue : OCP1.DataType {
+  public struct OcaDelayValue : OCP1.IDataType {
   
     /// <summary>
     /// The delay value.
@@ -2341,8 +2308,6 @@ namespace DeusO.AES70 {
     public OcaDelayUnit DelayUnit;
   
   
-    public OcaDelayValue() {
-    }
   
     public OcaDelayValue(System.Single DelayValue, OcaDelayUnit DelayUnit) {
       this.DelayValue = DelayValue;
@@ -2359,11 +2324,11 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       return 5;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeSingle(buffer, pos, DelayValue);
       pos = OCP1.EncoderEnum8<OcaDelayUnit>(buffer, pos, DelayUnit);
       return pos;
@@ -2387,7 +2352,7 @@ namespace DeusO.AES70 {
   /// <summary>
   /// A complex (i.e. magnitude + phase) transfer function.
   /// </summary>
-  public class OcaTransferFunction : OCP1.DataType {
+  public class OcaTransferFunction : OCP1.IDataType {
   
     /// <summary>
     /// Frequencies
@@ -2405,8 +2370,7 @@ namespace DeusO.AES70 {
     public System.Single[] Phase;
   
   
-    public OcaTransferFunction() {
-    }
+    public OcaTransferFunction() { }
   
     public OcaTransferFunction(System.Single[] Frequency, System.Single[] Amplitude, System.Single[] Phase) {
       this.Frequency = Frequency;
@@ -2426,7 +2390,7 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += 2 + (uint)Frequency.Length * 4;
       bytes += 2 + (uint)Amplitude.Length * 4;
@@ -2434,7 +2398,7 @@ namespace DeusO.AES70 {
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, Frequency);
       pos = OCP1.EncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, Amplitude);
       pos = OCP1.EncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, Phase);
@@ -2512,7 +2476,7 @@ namespace DeusO.AES70 {
   /// <summary>
   /// Multifield descriptor for a pilot tone detector element.
   /// </summary>
-  public class OcaPilotToneDetectorSpec : OCP1.DataType {
+  public class OcaPilotToneDetectorSpec : OCP1.IDataType {
   
     /// <summary>
     /// Tone level threshold in dB.
@@ -2530,8 +2494,7 @@ namespace DeusO.AES70 {
     public System.UInt32 PollInterval;
   
   
-    public OcaPilotToneDetectorSpec() {
-    }
+    public OcaPilotToneDetectorSpec() { }
   
     public OcaPilotToneDetectorSpec(OcaDBr Threshold, System.Single Frequency, System.UInt32 PollInterval) {
       this.Threshold = Threshold;
@@ -2551,11 +2514,11 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       return 16;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = Threshold.OCP1Encode(buffer, pos);
       pos = OCP1.EncodeSingle(buffer, pos, Frequency);
       pos = OCP1.EncodeUInt32(buffer, pos, PollInterval);
@@ -2672,7 +2635,7 @@ namespace DeusO.AES70 {
   /// <summary>
   /// Describes an object that is a member of a block.
   /// </summary>
-  public class OcaBlockMember : OCP1.DataType {
+  public class OcaBlockMember : OCP1.IDataType {
   
     /// <summary>
     /// Object identification of a block member.
@@ -2685,8 +2648,7 @@ namespace DeusO.AES70 {
     public System.UInt32 ContainerObjectNumber;
   
   
-    public OcaBlockMember() {
-    }
+    public OcaBlockMember() { }
   
     public OcaBlockMember(OcaObjectIdentification MemberObjectIdentification, System.UInt32 ContainerObjectNumber) {
       this.MemberObjectIdentification = MemberObjectIdentification;
@@ -2703,14 +2665,14 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += MemberObjectIdentification.OCP1EncodedLength();
       bytes += 4;
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = MemberObjectIdentification.OCP1Encode(buffer, pos);
       pos = OCP1.EncodeUInt32(buffer, pos, ContainerObjectNumber);
       return pos;
@@ -2734,7 +2696,7 @@ namespace DeusO.AES70 {
   /// <summary>
   /// Unique identifier of type of reusable block.
   /// </summary>
-  public class OcaGlobalBlockTypeIdentifier : OCP1.DataType {
+  public class OcaGlobalBlockTypeIdentifier : OCP1.IDataType {
   
     /// <summary>
     /// Unique identifier of organization that has authority over this
@@ -2749,8 +2711,7 @@ namespace DeusO.AES70 {
     public System.UInt32 ID;
   
   
-    public OcaGlobalBlockTypeIdentifier() {
-    }
+    public OcaGlobalBlockTypeIdentifier() { }
   
     public OcaGlobalBlockTypeIdentifier(byte[/* 3 */] Authority, System.UInt32 ID) {
       this.Authority = Authority;
@@ -2767,14 +2728,14 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += OCP1.EncodedLengthBlobFixedLen(3)(Authority);
       bytes += 4;
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncoderBlobFixedLen(3)(buffer, pos, Authority);
       pos = OCP1.EncodeUInt32(buffer, pos, ID);
       return pos;
@@ -2799,7 +2760,7 @@ namespace DeusO.AES70 {
   /// Representation of an OCA (input or output) port that is used in the
   /// signal path representation of an OCA device.
   /// </summary>
-  public class OcaPort : OCP1.DataType {
+  public class OcaPort : OCP1.IDataType {
   
     /// <summary>
     /// Object number of the object that owns the port.
@@ -2817,8 +2778,7 @@ namespace DeusO.AES70 {
     public System.String Name;
   
   
-    public OcaPort() {
-    }
+    public OcaPort() { }
   
     public OcaPort(System.UInt32 Owner, OcaPortID ID, System.String Name) {
       this.Owner = Owner;
@@ -2838,7 +2798,7 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += 4;
       bytes += 3;
@@ -2846,7 +2806,7 @@ namespace DeusO.AES70 {
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt32(buffer, pos, Owner);
       pos = ID.OCP1Encode(buffer, pos);
       pos = OCP1.EncodeString(buffer, pos, Name);
@@ -2871,7 +2831,7 @@ namespace DeusO.AES70 {
   /// <summary>
   /// Signal path between two object ports in the same device.
   /// </summary>
-  public class OcaSignalPath : OCP1.DataType {
+  public class OcaSignalPath : OCP1.IDataType {
   
     /// <summary>
     /// Source port (i.e. output port) of the signal path.
@@ -2884,8 +2844,7 @@ namespace DeusO.AES70 {
     public OcaPort SinkPort;
   
   
-    public OcaSignalPath() {
-    }
+    public OcaSignalPath() { }
   
     public OcaSignalPath(OcaPort SourcePort, OcaPort SinkPort) {
       this.SourcePort = SourcePort;
@@ -2902,14 +2861,14 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += SourcePort.OCP1EncodedLength();
       bytes += SinkPort.OCP1EncodedLength();
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = SourcePort.OCP1Encode(buffer, pos);
       pos = SinkPort.OCP1Encode(buffer, pos);
       return pos;
@@ -2934,7 +2893,7 @@ namespace DeusO.AES70 {
   /// Prototype object identification. Composite of prototype object number
   /// and prototype object's class identification. Used in OcaBlockFactory.
   /// </summary>
-  public class OcaProtoObjectIdentification : OCP1.DataType {
+  public class OcaProtoObjectIdentification : OCP1.IDataType {
   
     /// <summary>
     /// Prototype object number of referenced prototype object.
@@ -2947,8 +2906,7 @@ namespace DeusO.AES70 {
     public OcaClassIdentification ClassIdentification;
   
   
-    public OcaProtoObjectIdentification() {
-    }
+    public OcaProtoObjectIdentification() { }
   
     public OcaProtoObjectIdentification(System.UInt32 POno, OcaClassIdentification ClassIdentification) {
       this.POno = POno;
@@ -2965,14 +2923,14 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += 4;
       bytes += ClassIdentification.OCP1EncodedLength();
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt32(buffer, pos, POno);
       pos = ClassIdentification.OCP1Encode(buffer, pos);
       return pos;
@@ -2998,7 +2956,7 @@ namespace DeusO.AES70 {
   /// factory. Prototype port numbers are ordinals starting at 1, and there
   /// are separate numbering spaces for input and output ports.
   /// </summary>
-  public class OcaProtoPortID : OCP1.DataType {
+  public struct OcaProtoPortID : OCP1.IDataType {
   
     /// <summary>
     /// Enum that indicates whether the prototype port is an for input or
@@ -3012,8 +2970,6 @@ namespace DeusO.AES70 {
     public System.UInt16 Index;
   
   
-    public OcaProtoPortID() {
-    }
   
     public OcaProtoPortID(OcaPortMode Mode, System.UInt16 Index) {
       this.Mode = Mode;
@@ -3030,11 +2986,11 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       return 3;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncoderEnum8<OcaPortMode>(buffer, pos, Mode);
       pos = OCP1.EncodeUInt16(buffer, pos, Index);
       return pos;
@@ -3059,7 +3015,7 @@ namespace DeusO.AES70 {
   /// Representation of an OCA (input or output) proto-port that is used in
   /// the proto-signal path representation of an OCA device.
   /// </summary>
-  public class OcaProtoPort : OCP1.DataType {
+  public class OcaProtoPort : OCP1.IDataType {
   
     /// <summary>
     /// Proto-object number of the proto-member that owns the proto-port. The
@@ -3079,8 +3035,7 @@ namespace DeusO.AES70 {
     public System.String Name;
   
   
-    public OcaProtoPort() {
-    }
+    public OcaProtoPort() { }
   
     public OcaProtoPort(System.UInt32 Owner, OcaProtoPortID ProtoID, System.String Name) {
       this.Owner = Owner;
@@ -3100,7 +3055,7 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += 4;
       bytes += 3;
@@ -3108,7 +3063,7 @@ namespace DeusO.AES70 {
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt32(buffer, pos, Owner);
       pos = ProtoID.OCP1Encode(buffer, pos);
       pos = OCP1.EncodeString(buffer, pos, Name);
@@ -3133,7 +3088,7 @@ namespace DeusO.AES70 {
   /// <summary>
   /// Proto-signal path between two proto-member ports in a factory.
   /// </summary>
-  public class OcaProtoSignalPath : OCP1.DataType {
+  public class OcaProtoSignalPath : OCP1.IDataType {
   
     /// <summary>
     /// Source proto-port (i.e. output port) of the proto-signal path.
@@ -3146,8 +3101,7 @@ namespace DeusO.AES70 {
     public OcaProtoPort SinkProtoPort;
   
   
-    public OcaProtoSignalPath() {
-    }
+    public OcaProtoSignalPath() { }
   
     public OcaProtoSignalPath(OcaProtoPort SourceProtoPort, OcaProtoPort SinkProtoPort) {
       this.SourceProtoPort = SourceProtoPort;
@@ -3164,14 +3118,14 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += SourceProtoPort.OCP1EncodedLength();
       bytes += SinkProtoPort.OCP1EncodedLength();
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = SourceProtoPort.OCP1Encode(buffer, pos);
       pos = SinkProtoPort.OCP1Encode(buffer, pos);
       return pos;
@@ -3198,7 +3152,7 @@ namespace DeusO.AES70 {
   /// parameter of the Find...() methods specifies which optional fields
   /// should be returned as nonnull.
   /// </summary>
-  public class OcaObjectSearchResult : OCP1.DataType {
+  public class OcaObjectSearchResult : OCP1.IDataType {
   
     /// <summary>
     /// ONo of object found
@@ -3226,8 +3180,7 @@ namespace DeusO.AES70 {
     public System.String Label;
   
   
-    public OcaObjectSearchResult() {
-    }
+    public OcaObjectSearchResult() { }
   
     public OcaObjectSearchResult(System.UInt32 ONo, OcaClassIdentification ClassIdentification, System.UInt32[] ContainerPath, System.String Role, System.String Label) {
       this.ONo = ONo;
@@ -3253,7 +3206,7 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += 4;
       bytes += ClassIdentification.OCP1EncodedLength();
@@ -3263,7 +3216,7 @@ namespace DeusO.AES70 {
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt32(buffer, pos, ONo);
       pos = ClassIdentification.OCP1Encode(buffer, pos);
       pos = OCP1.EncoderArray<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, ContainerPath);
@@ -3301,7 +3254,7 @@ namespace DeusO.AES70 {
   /// <summary>
   /// Describes a group in a grouper.
   /// </summary>
-  public class OcaGrouperGroup : OCP1.DataType {
+  public class OcaGrouperGroup : OCP1.IDataType {
   
     /// <summary>
     /// Index of group in Grouper
@@ -3320,8 +3273,7 @@ namespace DeusO.AES70 {
     public System.UInt32 ProxyONo;
   
   
-    public OcaGrouperGroup() {
-    }
+    public OcaGrouperGroup() { }
   
     public OcaGrouperGroup(System.UInt16 Index, System.String Name, System.UInt32 ProxyONo) {
       this.Index = Index;
@@ -3341,7 +3293,7 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += 2;
       bytes += OCP1.EncodedLengthString(Name);
@@ -3349,7 +3301,7 @@ namespace DeusO.AES70 {
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt16(buffer, pos, Index);
       pos = OCP1.EncodeString(buffer, pos, Name);
       pos = OCP1.EncodeUInt32(buffer, pos, ProxyONo);
@@ -3375,7 +3327,7 @@ namespace DeusO.AES70 {
   /// Describes a citizen of a grouper. Refers to a specific worker object
   /// somewhere in the media network.
   /// </summary>
-  public class OcaGrouperCitizen : OCP1.DataType {
+  public class OcaGrouperCitizen : OCP1.IDataType {
   
     /// <summary>
     /// Index of citizen in Grouper
@@ -3394,8 +3346,7 @@ namespace DeusO.AES70 {
     public System.Boolean Online;
   
   
-    public OcaGrouperCitizen() {
-    }
+    public OcaGrouperCitizen() { }
   
     public OcaGrouperCitizen(System.UInt16 Index, OcaOPath ObjectPath, System.Boolean Online) {
       this.Index = Index;
@@ -3415,7 +3366,7 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += 2;
       bytes += ObjectPath.OCP1EncodedLength();
@@ -3423,7 +3374,7 @@ namespace DeusO.AES70 {
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt16(buffer, pos, Index);
       pos = ObjectPath.OCP1Encode(buffer, pos);
       pos = OCP1.EncodeBoolean(buffer, pos, Online);
@@ -3448,7 +3399,7 @@ namespace DeusO.AES70 {
   /// <summary>
   /// Describes the enrollment of a citizen into a group.
   /// </summary>
-  public class OcaGrouperEnrollment : OCP1.DataType {
+  public struct OcaGrouperEnrollment : OCP1.IDataType {
   
     /// <summary>
     /// Grouper's index of group in which the citizen identified by
@@ -3463,8 +3414,6 @@ namespace DeusO.AES70 {
     public System.UInt16 CitizenIndex;
   
   
-    public OcaGrouperEnrollment() {
-    }
   
     public OcaGrouperEnrollment(System.UInt16 GroupIndex, System.UInt16 CitizenIndex) {
       this.GroupIndex = GroupIndex;
@@ -3481,11 +3430,11 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       return 4;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt16(buffer, pos, GroupIndex);
       pos = OCP1.EncodeUInt16(buffer, pos, CitizenIndex);
       return pos;
@@ -3604,7 +3553,7 @@ namespace DeusO.AES70 {
   /// event (examples: task duration value reached; or failure due to an
   /// error), Parameter is not changed. 
   /// </summary>
-  public class OcaTaskStatus : OCP1.DataType {
+  public class OcaTaskStatus : OCP1.IDataType {
   
     /// <summary>
     /// State of the task - running, stopped, etc.
@@ -3617,8 +3566,7 @@ namespace DeusO.AES70 {
     public System.Byte[] Parameter;
   
   
-    public OcaTaskStatus() {
-    }
+    public OcaTaskStatus() { }
   
     public OcaTaskStatus(OcaTaskState State, System.Byte[] Parameter) {
       this.State = State;
@@ -3635,14 +3583,14 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += 1;
       bytes += OCP1.EncodedLengthBlob(Parameter);
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncoderEnum8<OcaTaskState>(buffer, pos, State);
       pos = OCP1.EncodeBlob(buffer, pos, Parameter);
       return pos;
@@ -3717,7 +3665,7 @@ namespace DeusO.AES70 {
   /// <summary>
   /// Unique identifier of a library volume within the device.
   /// </summary>
-  public class OcaLibVolIdentifier : OCP1.DataType {
+  public struct OcaLibVolIdentifier : OCP1.IDataType {
   
     /// <summary>
     /// Library that holds the LibVol in question.
@@ -3730,8 +3678,6 @@ namespace DeusO.AES70 {
     public System.UInt32 ID;
   
   
-    public OcaLibVolIdentifier() {
-    }
   
     public OcaLibVolIdentifier(System.UInt32 Library, System.UInt32 ID) {
       this.Library = Library;
@@ -3748,11 +3694,11 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       return 8;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt32(buffer, pos, Library);
       pos = OCP1.EncodeUInt32(buffer, pos, ID);
       return pos;
@@ -3786,7 +3732,7 @@ namespace DeusO.AES70 {
   /// <summary>
   /// Descriptor of a library volume. See 03 OcaLibrary for explanation.
   /// </summary>
-  public class OcaLibVolMetadata : OCP1.DataType {
+  public class OcaLibVolMetadata : OCP1.IDataType {
   
     /// <summary>
     /// Name of library volume
@@ -3816,8 +3762,7 @@ namespace DeusO.AES70 {
     public System.UInt64 UpDate;
   
   
-    public OcaLibVolMetadata() {
-    }
+    public OcaLibVolMetadata() { }
   
     public OcaLibVolMetadata(System.String Name, OcaLibVolType Type, OcaLibAccess Access, System.UInt32 Version, System.String Creator, System.UInt64 UpDate) {
       this.Name = Name;
@@ -3846,7 +3791,7 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += OCP1.EncodedLengthString(Name);
       bytes += 1;
@@ -3857,7 +3802,7 @@ namespace DeusO.AES70 {
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeString(buffer, pos, Name);
       pos = OCP1.EncoderEnum8<OcaLibVolType>(buffer, pos, Type);
       pos = OCP1.EncoderEnum8<OcaLibAccess>(buffer, pos, Access);
@@ -3886,7 +3831,7 @@ namespace DeusO.AES70 {
   /// Library volume. template. Template parameter is datatype of the
   /// volume. See 03 OcaLibrary for explanation.
   /// </summary>
-  public class OcaLibVol : OCP1.DataType {
+  public class OcaLibVol : OCP1.IDataType {
   
     /// <summary>
     /// Descriptor of library volume
@@ -3899,8 +3844,7 @@ namespace DeusO.AES70 {
     public System.Byte[] Data;
   
   
-    public OcaLibVol() {
-    }
+    public OcaLibVol() { }
   
     public OcaLibVol(OcaLibVolMetadata Metadata, System.Byte[] Data) {
       this.Metadata = Metadata;
@@ -3917,14 +3861,14 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += Metadata.OCP1EncodedLength();
       bytes += OCP1.EncodedLengthBlob(Data);
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = Metadata.OCP1Encode(buffer, pos);
       pos = OCP1.EncodeBlob(buffer, pos, Data);
       return pos;
@@ -3954,7 +3898,7 @@ namespace DeusO.AES70 {
   /// is a the object number of its factory or, for factory-defined blocks,
   /// a unique identifier set at time of manufacture.
   /// </summary>
-  public class OcaLibVolData_ParamSet : OCP1.DataType {
+  public class OcaLibVolData_ParamSet : OCP1.IDataType {
   
     /// <summary>
     /// Block type to which this paramset applies. A block's type is a the
@@ -3969,8 +3913,7 @@ namespace DeusO.AES70 {
     public System.Byte[] ParData;
   
   
-    public OcaLibVolData_ParamSet() {
-    }
+    public OcaLibVolData_ParamSet() { }
   
     public OcaLibVolData_ParamSet(System.UInt32 TargetBlockType, System.Byte[] ParData) {
       this.TargetBlockType = TargetBlockType;
@@ -3987,14 +3930,14 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += 4;
       bytes += OCP1.EncodedLengthBlob(ParData);
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt32(buffer, pos, TargetBlockType);
       pos = OCP1.EncodeBlob(buffer, pos, ParData);
       return pos;
@@ -4019,7 +3962,7 @@ namespace DeusO.AES70 {
   /// A ParamSet assigment is the description of a binding of a ParamSet to
   /// a block instance.
   /// </summary>
-  public class OcaLibParamSetAssignment : OCP1.DataType {
+  public struct OcaLibParamSetAssignment : OCP1.IDataType {
   
     /// <summary>
     /// Identifier of the library volume that holds the paramset.
@@ -4032,8 +3975,6 @@ namespace DeusO.AES70 {
     public System.UInt32 TargetBlockONo;
   
   
-    public OcaLibParamSetAssignment() {
-    }
   
     public OcaLibParamSetAssignment(System.UInt16 ParamSetIdentifier, System.UInt32 TargetBlockONo) {
       this.ParamSetIdentifier = ParamSetIdentifier;
@@ -4050,11 +3991,11 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       return 6;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt16(buffer, pos, ParamSetIdentifier);
       pos = OCP1.EncodeUInt32(buffer, pos, TargetBlockONo);
       return pos;
@@ -4090,7 +4031,7 @@ namespace DeusO.AES70 {
   /// Descriptor of a system interface used by a network. Format is data
   /// network type dependent.
   /// </summary>
-  public class OcaNetworkSystemInterfaceDescriptor : OCP1.DataType {
+  public class OcaNetworkSystemInterfaceDescriptor : OCP1.IDataType {
   
     /// <summary>
     /// Parameters for the operating system interface the network uses to do
@@ -4104,8 +4045,7 @@ namespace DeusO.AES70 {
     public System.Byte[] MyNetworkAddress;
   
   
-    public OcaNetworkSystemInterfaceDescriptor() {
-    }
+    public OcaNetworkSystemInterfaceDescriptor() { }
   
     public OcaNetworkSystemInterfaceDescriptor(System.Byte[] SystemInterfaceParameters, System.Byte[] MyNetworkAddress) {
       this.SystemInterfaceParameters = SystemInterfaceParameters;
@@ -4122,14 +4062,14 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += OCP1.EncodedLengthBlob(SystemInterfaceParameters);
       bytes += OCP1.EncodedLengthBlob(MyNetworkAddress);
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeBlob(buffer, pos, SystemInterfaceParameters);
       pos = OCP1.EncodeBlob(buffer, pos, MyNetworkAddress);
       return pos;
@@ -4222,7 +4162,7 @@ namespace DeusO.AES70 {
   /// <summary>
   /// Media clock nominal rate and associated parameters.
   /// </summary>
-  public class OcaMediaClockRate : OCP1.DataType {
+  public class OcaMediaClockRate : OCP1.IDataType {
   
     /// <summary>
     /// Nominal clock rate, in hertz.
@@ -4248,8 +4188,7 @@ namespace DeusO.AES70 {
     public System.Single JitterMax;
   
   
-    public OcaMediaClockRate() {
-    }
+    public OcaMediaClockRate() { }
   
     public OcaMediaClockRate(System.Single NominalRate, System.Single PullRange, System.Single Accuracy, System.Single JitterMax) {
       this.NominalRate = NominalRate;
@@ -4272,11 +4211,11 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       return 16;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeSingle(buffer, pos, NominalRate);
       pos = OCP1.EncodeSingle(buffer, pos, PullRange);
       pos = OCP1.EncodeSingle(buffer, pos, Accuracy);
@@ -4365,7 +4304,7 @@ namespace DeusO.AES70 {
   /// ID of a system interface used by a network. Format is data network
   /// type dependent.
   /// </summary>
-  public class OcaNetworkSystemInterfaceID : OCP1.DataType {
+  public class OcaNetworkSystemInterfaceID : OCP1.IDataType {
   
     /// <summary>
     /// Operating system handle for the interface the network uses to do I/O.
@@ -4378,8 +4317,7 @@ namespace DeusO.AES70 {
     public System.Byte[] MyNetworkAddress;
   
   
-    public OcaNetworkSystemInterfaceID() {
-    }
+    public OcaNetworkSystemInterfaceID() { }
   
     public OcaNetworkSystemInterfaceID(System.Byte[] SystemInterfaceHandle, System.Byte[] MyNetworkAddress) {
       this.SystemInterfaceHandle = SystemInterfaceHandle;
@@ -4396,14 +4334,14 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += OCP1.EncodedLengthBlob(SystemInterfaceHandle);
       bytes += OCP1.EncodedLengthBlob(MyNetworkAddress);
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeBlob(buffer, pos, SystemInterfaceHandle);
       pos = OCP1.EncodeBlob(buffer, pos, MyNetworkAddress);
       return pos;
@@ -4427,7 +4365,7 @@ namespace DeusO.AES70 {
   /// <summary>
   /// Historical statistics of the network.
   /// </summary>
-  public class OcaNetworkStatistics : OCP1.DataType {
+  public struct OcaNetworkStatistics : OCP1.IDataType {
   
     /// <summary>
     /// The number of receiver packet errors.
@@ -4440,8 +4378,6 @@ namespace DeusO.AES70 {
     public System.UInt32 txPacketErrors;
   
   
-    public OcaNetworkStatistics() {
-    }
   
     public OcaNetworkStatistics(System.UInt32 rxPacketErrors, System.UInt32 txPacketErrors) {
       this.rxPacketErrors = rxPacketErrors;
@@ -4458,11 +4394,11 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       return 8;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt32(buffer, pos, rxPacketErrors);
       pos = OCP1.EncodeUInt32(buffer, pos, txPacketErrors);
       return pos;
@@ -4499,7 +4435,7 @@ namespace DeusO.AES70 {
   /// instantiated in an OcaStreamConnector object in the local device, but
   /// in this case does not link to any specific remote connector object.  
   /// </summary>
-  public class OcaStreamConnectorIdentification : OCP1.DataType {
+  public class OcaStreamConnectorIdentification : OCP1.IDataType {
   
     /// <summary>
     /// Public name or binary ID of host in which this connector resides.
@@ -4523,8 +4459,7 @@ namespace DeusO.AES70 {
     public System.Byte[] StreamConnectorID;
   
   
-    public OcaStreamConnectorIdentification() {
-    }
+    public OcaStreamConnectorIdentification() { }
   
     public OcaStreamConnectorIdentification(System.Byte[] HostID, System.Byte[] NetworkAddress, System.Byte[] NodeID, System.Byte[] StreamConnectorID) {
       this.HostID = HostID;
@@ -4547,7 +4482,7 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += OCP1.EncodedLengthBlob(HostID);
       bytes += OCP1.EncodedLengthBlob(NetworkAddress);
@@ -4556,7 +4491,7 @@ namespace DeusO.AES70 {
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeBlob(buffer, pos, HostID);
       pos = OCP1.EncodeBlob(buffer, pos, NetworkAddress);
       pos = OCP1.EncodeBlob(buffer, pos, NodeID);
@@ -4611,7 +4546,7 @@ namespace DeusO.AES70 {
   /// unicast or a multicast stream. Any given OcaStreamConnector object may
   /// support multiple outbound flows, but not multiple inbound flows.
   /// </summary>
-  public class OcaStream : OCP1.DataType {
+  public class OcaStream : OCP1.IDataType {
   
     /// <summary>
     /// Index of most recent error encountered.
@@ -4672,8 +4607,7 @@ namespace DeusO.AES70 {
     public OcaStreamType StreamType;
   
   
-    public OcaStream() {
-    }
+    public OcaStream() { }
   
     public OcaStream(System.UInt16 ErrorNumber, System.Byte[] IDAdvertised, System.UInt16 Index, System.String Label, System.UInt32 LocalConnectorONo, System.UInt16 Priority, OcaStreamConnectorIdentification RemoteConnectorIdentification, System.Boolean Secure, OcaStreamStatus Status, System.Byte[] StreamParameters, OcaStreamType StreamType) {
       this.ErrorNumber = ErrorNumber;
@@ -4717,7 +4651,7 @@ namespace DeusO.AES70 {
       return pos;
     }
   
-    public override uint OCP1EncodedLength() {
+    public uint OCP1EncodedLength() {
       uint bytes = 0;
       bytes += 2;
       bytes += OCP1.EncodedLengthBlob(IDAdvertised);
@@ -4733,7 +4667,7 @@ namespace DeusO.AES70 {
       return bytes;
     }
   
-    public override uint OCP1Encode(System.Byte[] buffer, uint pos) {
+    public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt16(buffer, pos, ErrorNumber);
       pos = OCP1.EncodeBlob(buffer, pos, IDAdvertised);
       pos = OCP1.EncodeUInt16(buffer, pos, Index);
