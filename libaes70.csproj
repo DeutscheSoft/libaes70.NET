@@ -31,13 +31,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Net.Http" />
-    <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="src\lib\OCP1.cs" />
@@ -47,8 +41,8 @@
     <Compile Include="src\lib\Controller\Base.cs" />
     <Compile Include="src\lib\Controller\Device.cs" />
     <Compile Include="src\lib\Controller\ControlClasses.cs" />
+    <Compile Include="src\lib\Controller\ControlClassesProperties.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
