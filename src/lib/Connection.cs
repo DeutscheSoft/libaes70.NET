@@ -79,22 +79,20 @@ namespace DeusO.AES70 {
     private MessageCallback OnMessage;
     private CloseCallback OnClose;
 
+    private readonly object closeLock = new object();
+
     private void OnClosed(Exception e) {
-
-      CloseCallback cb = OnClose;
-
-      if (cb == null) return;
-
-      object state = CallbackState;
-
-      lock (this)
+      CloseCallback cb;
+      lock (closeLock)
       {
         cb = OnClose;
-        if (cb == null) return;
-        OnClose = null;
-      }
 
-      cb(state, e);
+        if (cb == null) return;
+
+        OnClose = null;
+
+      }
+      cb(CallbackState, e);
     }
 
     /// <summary>
@@ -217,7 +215,7 @@ namespace DeusO.AES70 {
         parser.BeginReceive(client.Client, SocketFlags.None,
                             new AsyncCallback(BeginReceiveCallback),
                             this);
-      } catch (ObjectDisposedException e) {
+      } catch (Exception e) {
         /// connection was closed
         OnClosed(e);
         return;
@@ -236,7 +234,7 @@ namespace DeusO.AES70 {
 
       try {
         message = parser.EndReceive(client.Client, result, out err);
-      } catch (ObjectDisposedException e) {
+      } catch (Exception e) {
         /// connection was closed
         OnClosed(e);
         return;
@@ -271,13 +269,7 @@ namespace DeusO.AES70 {
           }
           written += await writer.WriteAsync(stream);
         } while (true);
-      } catch (ObjectDisposedException e) {
-        OnClosed(e);
-        return;
-      } catch (InvalidOperationException e) {
-        OnClosed(e);
-        return;
-      } catch (System.IO.IOException e) {
+      } catch (Exception e) {
         OnClosed(e);
         return;
       }
