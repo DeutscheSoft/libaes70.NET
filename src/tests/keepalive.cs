@@ -13,6 +13,7 @@ public class DisconnectTest : DeviceTest {
   public override async Task Run(Device device) {
     Task<ObjectTree> t = device.GetAllObjects();
 
+    device.OnClose -= this.device_closed;
     device.Close();
 
     try {

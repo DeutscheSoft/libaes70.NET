@@ -1,10 +1,8 @@
-using DeusO.AES70;
 using DeusO.AES70.Controller;
 using System.Net;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Threading;
 using System.Collections.Generic;
 using System.Reflection;
 
@@ -17,13 +15,14 @@ public class DeviceTest {
   public DeviceTest() { }
 
   public virtual Task GetTimeout() {
-    return Task.Delay(10000);
+    return Task.Delay(20000);
   }
 
   TaskCompletionSource<bool> Closed = null;
 
-  private void device_closed(object sender, Exception e) {
+  protected void device_closed(object sender, Exception e) {
     Closed.SetResult(true);
+    Closed = null;
   }
 
   public virtual async Task Run(IPAddress ip, int port) {
@@ -40,9 +39,9 @@ public class DeviceTest {
 
       device = connect_t.Result;
 
-      device.OnClose += this.device_closed;
-      
       Closed = new TaskCompletionSource<bool>();
+
+      device.OnClose += this.device_closed;
 
       Task run_t = Run(device);
       Task closed_t = Closed.Task;
@@ -52,6 +51,7 @@ public class DeviceTest {
 
       // wait a bit more. maybe something needs to finish.
       await Task.Delay(100);
+      device.OnClose -= this.device_closed;
 
       if (!run_t.IsCompleted) {
         if (timeout_t.IsCompleted) {
