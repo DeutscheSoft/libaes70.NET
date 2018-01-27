@@ -33,6 +33,8 @@ namespace DeusO.AES70.Controller {
       return handle;
     }
 
+    public event EventHandler<Exception> OnClose;
+
     private List<FactoryFunc> factories = new List<FactoryFunc>();
     
     /// <summary>
@@ -62,19 +64,19 @@ namespace DeusO.AES70.Controller {
     /// <param name="ClassID">The class id of the object.</param>
     /// <param name="ObjectNumber">The object number.</param>
     /// <returns></returns>
-    public ObjectBase CreateObject(ushort[] ClassID, uint ObjectNumber) {
+    public IRemoteObject CreateObject(ushort[] ClassID, uint ObjectNumber) {
 
       if (ClassID != null)
         while (ClassID.Length > 0) {
           foreach (FactoryFunc factory in factories) {
-            ObjectBase o = factory(ClassID, this, ObjectNumber);
+            IRemoteObject o = factory(ClassID, this, ObjectNumber);
 
             if (o != null) return o;
           }
           Array.Resize<ushort>(ref ClassID, ClassID.Length - 1);
         }
 
-      return new ObjectBase(this, ObjectNumber);
+      return null;
     }
 
     /// <summary>
@@ -83,7 +85,7 @@ namespace DeusO.AES70.Controller {
     /// <param name="id"></param>
     /// <param name="ObjectNumber"></param>
     /// <returns></returns>
-    public ObjectBase CreateObject(OcaClassIdentification id, uint ObjectNumber) {
+    public IRemoteObject CreateObject(OcaClassIdentification id, uint ObjectNumber) {
       return CreateObject(id.ClassID, ObjectNumber);
     }
 
@@ -92,7 +94,7 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    public ObjectBase CreateObject(OcaObjectIdentification id) {
+    public IRemoteObject CreateObject(OcaObjectIdentification id) {
       return CreateObject(id.ClassIdentification, id.ONo);
     }
 
@@ -271,6 +273,11 @@ namespace DeusO.AES70.Controller {
     }
 
     protected void HandleClose(Exception e) {
+      var handler = OnClose;
+
+      if (handler != null)
+        handler(this, e);
+
       lock (pending_calls) {
         foreach (KeyValuePair<uint, TaskCompletionSource<Response>> k in pending_calls) {
           k.Value.SetException(e);

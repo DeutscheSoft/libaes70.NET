@@ -4,31 +4,20 @@ using System.ComponentModel;
 using System.Threading.Tasks;
 
 namespace DeusO.AES70.Controller {
-  /// <summary>
-  /// Base class for all Remote objects inside of the controller.
-  /// </summary>
-  public class ObjectBase : INotifyPropertyChanged {
-    /// <summary>
-    /// The OCA object number.
-    /// </summary>
-    public uint ObjectNumber;
 
-    /// <summary>
-    /// The remote device this object exists in.
-    /// </summary>
-    public Device device;
+  public interface IRemoteObject {
+    ObjectPropertiesBase CreateProperties();
+    Task<ObjectPropertiesBase> FetchProperties();
+    Device GetDevice();
+    uint GetObjectNumber();
+  }
 
-    public ObjectBase(Device device, uint ObjectNumber) {
-      this.device = device;
-      this.ObjectNumber = ObjectNumber;
-    }
+  public interface IRemoteProperties<T> {
+    T GetObject();
+  }
 
-    /// <summary>
-    /// Returns the name of a given OCA property.
-    /// <summary>
-    public virtual string GetOcaPropertyName(OcaPropertyID id) {
-      return null;
-    }
+  public class Base {
+    protected readonly object EventLock = new object();
 
     /// <summary>
     /// When using property setters to change a OCA properties the setter will
@@ -46,52 +35,84 @@ namespace DeusO.AES70.Controller {
       task.ContinueWith(t => OnAsyncError(t.Exception),
                         TaskContinuationOptions.OnlyOnFaulted);
     }
+  }
 
-    private static void OcaPropertyChangedHandler(object sender, Tuple<OcaPropertyID, System.Byte[], OcaPropertyChangeType> data) {
-      // Warn here?
-      (sender as ObjectBase).SynchronizeAllPropertiesHandler(data.Item1, data.Item2, data.Item3);
-    }
-
-    public virtual void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
-
-    }
+  /// <summary>
+  /// Base class for all Remote objects inside of the controller.
+  /// </summary>
+  public abstract class ObjectBase : Base {
+    /// <summary>
+    /// The OCA object number.
+    /// </summary>
+    public uint ObjectNumber;
 
     /// <summary>
-    /// Fetch all Oca properties. Once all returned Tasks complete successfully, the corresponding
-    /// properties can be accessed.
+    /// The remote device this object exists in.
     /// </summary>
-    /// <returns></returns>
-    public virtual List<Task> FetchAllProperties() {
-      return new List<Task>();
+    public Device device;
+
+    public ObjectBase(Device device, uint ObjectNumber) {
+      this.device = device;
+      this.ObjectNumber = ObjectNumber;
     }
 
-    protected readonly object EventLock = new object();
+    public Device GetDevice() {
+      return device;
+    }
+
+    public uint GetObjectNumber() {
+      return ObjectNumber;
+    }
+
+    public virtual string GetOcaPropertyName(OcaPropertyID id) {
+      return null;
+    }
+
+    public async Task<ObjectTree> GetAllChildren() {
+      ObjectTree tree = new ObjectTree((IRemoteObject)this);
+
+      await tree.FetchChildren();
+
+      return tree;
+    }
+  }
+
+  public class ObjectPropertiesBase : Base, INotifyPropertyChanged {
+    protected ObjectBase o;
 
     private int HandlerCount = 0;
 
+    /// <summary>
+    /// The OCA object number.
+    /// </summary>
+    public uint ObjectNumber {
+      get {
+        return o.ObjectNumber;
+      }
+    }
+
+    public ObjectPropertiesBase(ObjectBase o) {
+      this.o = o;
+    }
+
+    private void OcaPropertyChangedHandler(object sender, Tuple<OcaPropertyID, System.Byte[],
+                                           OcaPropertyChangeType> data)
+    {
+      this.SynchronizeAllPropertiesHandler(data.Item1, data.Item2, data.Item3);
+    }
+
     protected void RegisterPropertyChanged() {
       int count = System.Threading.Interlocked.Increment(ref HandlerCount);
-      if (count == 1 && this is OcaRoot) {
-        ((OcaRoot)this).OcaPropertyChanged += OcaPropertyChangedHandler;
+      if (count == 1 && this is OcaRootProperties) {
+        ((OcaRoot)o).OcaPropertyChanged += this.OcaPropertyChangedHandler;
       }
     }
 
     protected void UnregisterPropertyChanged() {
       int count = System.Threading.Interlocked.Decrement(ref HandlerCount);
-      if (count == 0 && this is OcaRoot) {
-        ((OcaRoot)this).OcaPropertyChanged -= OcaPropertyChangedHandler;
+      if (count == 0 && this is OcaRootProperties) {
+        ((OcaRoot)o).OcaPropertyChanged -= this.OcaPropertyChangedHandler;
       }
-    }
-
-    /// <summary>
-    /// Fetch all properties and keep them updated using the <see cref='OcaRoot.OcaPropertyChanged'>OcaPropertyChanged</see> event.
-    /// </summary>
-    /// <returns>
-    /// Returns a list of Tasks, one for each property being updated.
-    /// </returns>
-    public virtual List<Task> SynchronizeAllProperties() {
-      RegisterPropertyChanged();
-      return FetchAllProperties();
     }
 
     /// <summary>
@@ -123,21 +144,44 @@ namespace DeusO.AES70.Controller {
       PropertyChangedEventHandler handler = _PropertyChanged;
       if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
     }
+
+    /// <summary>
+    /// Fetch all Oca properties. Once all returned Tasks complete successfully, the corresponding
+    /// properties can be accessed.
+    /// </summary>
+    /// <returns></returns>
+    public virtual List<Task> FetchAllProperties() {
+      return new List<Task>();
+    }
+
+    public virtual void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data,
+                                                        OcaPropertyChangeType type) { }
+
+    /// <summary>
+    /// Fetch all properties and keep them updated using the <see cref='OcaRoot.OcaPropertyChanged'>OcaPropertyChanged</see> event.
+    /// </summary>
+    /// <returns>
+    /// Returns a list of Tasks, one for each property being updated.
+    /// </returns>
+    public virtual List<Task> SynchronizeAllProperties() {
+      RegisterPropertyChanged();
+      return FetchAllProperties();
+    }
   }
 
   /// <summary>
   /// Delegate for a remote object factory.
   /// </summary>
-  public delegate ObjectBase FactoryFunc(ushort[] ClassID, Device device, uint ObjectNumber);
+  public delegate IRemoteObject FactoryFunc(ushort[] ClassID, Device device, uint ObjectNumber);
 
   /// <summary>
   /// Object representing an object tree.
   /// </summary>
   /// <remarks>
-  /// This tree implements <see cref="IEnumerable<ObjectBase>" />. The iteration
+  /// This tree implements <see cref="IEnumerable<IRemoteObject>" />. The iteration
   /// traverses the tree in depth-first order.
   /// </remarks>
-  public class ObjectTree : IEnumerable<ObjectBase> {
+  public class ObjectTree : IEnumerable<ObjectTree> {
 
     /// <summary>
     /// The parent node. If parent is null, this is the root node.
@@ -153,14 +197,39 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// The Oca object corresponing to this node.
     /// </summary>
-    public ObjectBase Item;
+    public IRemoteObject Item;
 
-    public ObjectTree(ObjectBase Item, ObjectTree Parent = null) {
+    private ObjectPropertiesBase _properties; 
+    private TaskCompletionSource<ObjectPropertiesBase> _properties_source;
+
+    public async Task<ObjectPropertiesBase> FetchProperties() {
+      ObjectPropertiesBase p = _properties;
+
+      if (p != null) return p;
+
+      TaskCompletionSource<ObjectPropertiesBase> tmp;
+
+      lock(this) {
+        tmp = _properties_source;
+
+        if (tmp == null) 
+          _properties_source = new TaskCompletionSource<ObjectPropertiesBase>();
+      }
+
+      if (tmp != null)
+        return await tmp.Task;
+
+      _properties = await Item.FetchProperties();
+
+      return _properties;
+    }
+
+    public ObjectTree(IRemoteObject Item, ObjectTree Parent = null) {
       this.Item = Item;
       this.Parent = Parent;
     }
 
-    protected ObjectTree Add(ObjectBase Item) {
+    protected ObjectTree Add(IRemoteObject Item) {
       return Add(new ObjectTree(Item, this));
     }
 
@@ -174,14 +243,14 @@ namespace DeusO.AES70.Controller {
 
     private async Task FetchChildrenFaster() {
       OcaBlockMember[] members = await ((OcaBlock)Item).GetMembersRecursive();
-      Device device = Item.device;
+      Device device = Item.GetDevice();
 
       var nodes = new Dictionary<uint,ObjectTree>();
 
-      nodes[Item.ObjectNumber] = this;
+      nodes[Item.GetObjectNumber()] = this;
 
       for (int i = 0; i < members.Length; i++) {
-        ObjectBase o = device.CreateObject(members[i].MemberObjectIdentification);
+        IRemoteObject o = device.CreateObject(members[i].MemberObjectIdentification);
         nodes[members[i].ContainerObjectNumber].Add(o);
       }
     }
@@ -213,7 +282,7 @@ namespace DeusO.AES70.Controller {
       return Children != null && Children.Count > 0;
     }
 
-    public IEnumerator<ObjectBase> GetEnumerator() {
+    public IEnumerator<ObjectTree> GetEnumerator() {
       return new ObjectTreeIterator(this);
     }
 
@@ -222,14 +291,14 @@ namespace DeusO.AES70.Controller {
     }
   }
 
-  public class ObjectTreeIterator : IEnumerator<ObjectBase> {
+  public class ObjectTreeIterator : IEnumerator<ObjectTree> {
     private ObjectTree start;
-    private IEnumerator<ObjectBase> it;
+    private IEnumerator<ObjectTree> it;
     private int pos;
 
-    public ObjectBase Current {
+    public ObjectTree Current {
       get {
-        if (pos == -1) return start.Item;
+        if (pos == -1) return start;
         if (it != null) return it.Current;
         return null;
       }

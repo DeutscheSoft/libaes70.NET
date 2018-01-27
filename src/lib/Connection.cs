@@ -277,6 +277,9 @@ namespace DeusO.AES70 {
       } catch (InvalidOperationException e) {
         OnClosed(e);
         return;
+      } catch (System.IO.IOException e) {
+        OnClosed(e);
+        return;
       }
     }
 

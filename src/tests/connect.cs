@@ -9,7 +9,6 @@ using System.Collections.Generic;
 using System.Reflection;
 
 public class DeviceTest {
-  public int timeout = 1000;
   public int _fail = 0;
   public int _ok = 0;
 
@@ -17,14 +16,54 @@ public class DeviceTest {
 
   public DeviceTest() { }
 
+  public virtual Task GetTimeout() {
+    return Task.Delay(10000);
+  }
+
+  TaskCompletionSource<bool> Closed = null;
+
+  private void device_closed(object sender, Exception e) {
+    Closed.SetResult(true);
+  }
+
   public virtual async Task Run(IPAddress ip, int port) {
     Device device = null;
 
     try {
-      device = await Device.Connect(ip, port);
-      await Run(device);
+      Task<Device> connect_t = Device.Connect(ip, port);
+
+      await Task.WhenAny(connect_t, Task.Delay(2000));
+
+      if (!connect_t.IsCompleted) {
+        fail("Could not connect.");
+      }
+
+      device = connect_t.Result;
+
+      device.OnClose += this.device_closed;
+      
+      Closed = new TaskCompletionSource<bool>();
+
+      Task run_t = Run(device);
+      Task closed_t = Closed.Task;
+      Task timeout_t = GetTimeout();
+
+      await Task.WhenAny(run_t, closed_t, timeout_t);
+
+      // wait a bit more. maybe something needs to finish.
+      await Task.Delay(100);
+
+      if (!run_t.IsCompleted) {
+        if (timeout_t.IsCompleted) {
+          fail("Timeout.");
+        }
+
+        if (closed_t.IsCompleted) {
+          fail("Closed by peer.");
+        }
+      }
     } catch (Exception e) {
-      fail(String.Format("Test failed: {0}", e));
+      Console.WriteLine("Test failed: {0}", e);
     } finally {
       if (device != null)
         device.Close();
@@ -36,7 +75,7 @@ public class DeviceTest {
   }
 
   protected virtual void fail(string reason) {
-    throw new Exception(String.Format("Test {0} failed: {1}.", reason));
+    throw new Exception(String.Format("Test {0} failed: {1}.", this, reason));
   }
 }
 

@@ -4,7 +4,8 @@ LIBRARY_FILES = src/lib/OCP1.cs\
 		src/lib/Types.cs\
 		src/lib/Controller/Base.cs\
 		src/lib/Controller/Device.cs\
-		src/lib/Controller/ControlClasses.cs
+		src/lib/Controller/ControlClasses.cs\
+		src/lib/Controller/ControlClassesProperties.cs
 TEST_LIBRARY_FILES = src/lib/TestHelpers.cs
 
 CONNECT_TEST_FILES = src/tests/connect.cs\
@@ -13,7 +14,7 @@ CONNECT_TEST_FILES = src/tests/connect.cs\
 
 
 MCS = mcs -debug
-MONO = mono -O=-all
+MONO = mono -O=-all -runtime=v4.5 --debug
 
 build/AES70.dll: $(LIBRARY_FILES) Makefile
 	$(MCS) -t:library $(LIBRARY_FILES) -out:$@
