@@ -202,6 +202,10 @@ namespace DeusO.AES70.Controller {
     private ObjectPropertiesBase _properties; 
     private TaskCompletionSource<ObjectPropertiesBase> _properties_source;
 
+    /// <summary>
+    /// Fetch the ObjectProperties of <see cref="Item" />. The properties object
+    /// is internally cached.
+    /// </summary>
     public async Task<ObjectPropertiesBase> FetchProperties() {
       ObjectPropertiesBase p = _properties;
 
@@ -282,6 +286,10 @@ namespace DeusO.AES70.Controller {
       return Children != null && Children.Count > 0;
     }
 
+    /// <summary>
+    /// Returns an enumerator which can be used to iterate the object tree in depth-first
+    /// order.
+    /// </summary>
     public IEnumerator<ObjectTree> GetEnumerator() {
       return new ObjectTreeIterator(this);
     }
