@@ -214,6 +214,10 @@ namespace DeusO.AES70.Controller {
     public OcaRootPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaRoot" /> object. This
+  /// is usually created by calling <see cref="OcaRoot.FetchProperties" />.
+  /// </summary>
   public class OcaRootProperties : OcaRootPropertiesBase, IRemoteProperties<OcaRoot>
   {
     public OcaRoot GetObject() {
@@ -669,6 +673,10 @@ namespace DeusO.AES70.Controller {
     public OcaWorkerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaWorker" /> object. This
+  /// is usually created by calling <see cref="OcaWorker.FetchProperties" />.
+  /// </summary>
   public class OcaWorkerProperties : OcaWorkerPropertiesBase, IRemoteProperties<OcaWorker>
   {
     public OcaWorker GetObject() {
@@ -706,6 +714,10 @@ namespace DeusO.AES70.Controller {
     public OcaActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaActuator" /> object. This
+  /// is usually created by calling <see cref="OcaActuator.FetchProperties" />.
+  /// </summary>
   public class OcaActuatorProperties : OcaActuatorPropertiesBase, IRemoteProperties<OcaActuator>
   {
     public OcaActuator GetObject() {
@@ -837,6 +849,10 @@ namespace DeusO.AES70.Controller {
     public OcaMutePropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaMute" /> object. This
+  /// is usually created by calling <see cref="OcaMute.FetchProperties" />.
+  /// </summary>
   public class OcaMuteProperties : OcaMutePropertiesBase, IRemoteProperties<OcaMute>
   {
     public OcaMute GetObject() {
@@ -968,6 +984,10 @@ namespace DeusO.AES70.Controller {
     public OcaPolarityPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaPolarity" /> object. This
+  /// is usually created by calling <see cref="OcaPolarity.FetchProperties" />.
+  /// </summary>
   public class OcaPolarityProperties : OcaPolarityPropertiesBase, IRemoteProperties<OcaPolarity>
   {
     public OcaPolarity GetObject() {
@@ -1198,6 +1218,10 @@ namespace DeusO.AES70.Controller {
     public OcaSwitchPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaSwitch" /> object. This
+  /// is usually created by calling <see cref="OcaSwitch.FetchProperties" />.
+  /// </summary>
   public class OcaSwitchProperties : OcaSwitchPropertiesBase, IRemoteProperties<OcaSwitch>
   {
     public OcaSwitch GetObject() {
@@ -1341,6 +1365,10 @@ namespace DeusO.AES70.Controller {
     public OcaGainPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaGain" /> object. This
+  /// is usually created by calling <see cref="OcaGain.FetchProperties" />.
+  /// </summary>
   public class OcaGainProperties : OcaGainPropertiesBase, IRemoteProperties<OcaGain>
   {
     public OcaGain GetObject() {
@@ -1577,6 +1605,10 @@ namespace DeusO.AES70.Controller {
     public OcaPanBalancePropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaPanBalance" /> object. This
+  /// is usually created by calling <see cref="OcaPanBalance.FetchProperties" />.
+  /// </summary>
   public class OcaPanBalanceProperties : OcaPanBalancePropertiesBase, IRemoteProperties<OcaPanBalance>
   {
     public OcaPanBalance GetObject() {
@@ -1720,6 +1752,10 @@ namespace DeusO.AES70.Controller {
     public OcaDelayPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaDelay" /> object. This
+  /// is usually created by calling <see cref="OcaDelay.FetchProperties" />.
+  /// </summary>
   public class OcaDelayProperties : OcaDelayPropertiesBase, IRemoteProperties<OcaDelay>
   {
     public OcaDelay GetObject() {
@@ -1861,6 +1897,10 @@ namespace DeusO.AES70.Controller {
     public OcaDelayExtendedPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaDelayExtended" /> object. This
+  /// is usually created by calling <see cref="OcaDelayExtended.FetchProperties" />.
+  /// </summary>
   public class OcaDelayExtendedProperties : OcaDelayExtendedPropertiesBase, IRemoteProperties<OcaDelayExtended>
   {
     public OcaDelayExtended GetObject() {
@@ -2004,6 +2044,10 @@ namespace DeusO.AES70.Controller {
     public OcaFrequencyActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaFrequencyActuator" /> object. This
+  /// is usually created by calling <see cref="OcaFrequencyActuator.FetchProperties" />.
+  /// </summary>
   public class OcaFrequencyActuatorProperties : OcaFrequencyActuatorPropertiesBase, IRemoteProperties<OcaFrequencyActuator>
   {
     public OcaFrequencyActuator GetObject() {
@@ -2488,6 +2532,10 @@ namespace DeusO.AES70.Controller {
     public OcaFilterClassicalPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaFilterClassical" /> object. This
+  /// is usually created by calling <see cref="OcaFilterClassical.FetchProperties" />.
+  /// </summary>
   public class OcaFilterClassicalProperties : OcaFilterClassicalPropertiesBase, IRemoteProperties<OcaFilterClassical>
   {
     public OcaFilterClassical GetObject() {
@@ -2986,6 +3034,10 @@ namespace DeusO.AES70.Controller {
     public OcaFilterParametricPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaFilterParametric" /> object. This
+  /// is usually created by calling <see cref="OcaFilterParametric.FetchProperties" />.
+  /// </summary>
   public class OcaFilterParametricProperties : OcaFilterParametricPropertiesBase, IRemoteProperties<OcaFilterParametric>
   {
     public OcaFilterParametric GetObject() {
@@ -3217,6 +3269,10 @@ namespace DeusO.AES70.Controller {
     public OcaFilterPolynomialPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaFilterPolynomial" /> object. This
+  /// is usually created by calling <see cref="OcaFilterPolynomial.FetchProperties" />.
+  /// </summary>
   public class OcaFilterPolynomialProperties : OcaFilterPolynomialPropertiesBase, IRemoteProperties<OcaFilterPolynomial>
   {
     public OcaFilterPolynomial GetObject() {
@@ -3528,6 +3584,10 @@ namespace DeusO.AES70.Controller {
     public OcaFilterFIRPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaFilterFIR" /> object. This
+  /// is usually created by calling <see cref="OcaFilterFIR.FetchProperties" />.
+  /// </summary>
   public class OcaFilterFIRProperties : OcaFilterFIRPropertiesBase, IRemoteProperties<OcaFilterFIR>
   {
     public OcaFilterFIR GetObject() {
@@ -3903,6 +3963,10 @@ namespace DeusO.AES70.Controller {
     public OcaFilterArbitraryCurvePropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaFilterArbitraryCurve" /> object. This
+  /// is usually created by calling <see cref="OcaFilterArbitraryCurve.FetchProperties" />.
+  /// </summary>
   public class OcaFilterArbitraryCurveProperties : OcaFilterArbitraryCurvePropertiesBase, IRemoteProperties<OcaFilterArbitraryCurve>
   {
     public OcaFilterArbitraryCurve GetObject() {
@@ -5167,6 +5231,10 @@ namespace DeusO.AES70.Controller {
     public OcaDynamicsPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaDynamics" /> object. This
+  /// is usually created by calling <see cref="OcaDynamics.FetchProperties" />.
+  /// </summary>
   public class OcaDynamicsProperties : OcaDynamicsPropertiesBase, IRemoteProperties<OcaDynamics>
   {
     public OcaDynamics GetObject() {
@@ -5571,6 +5639,10 @@ namespace DeusO.AES70.Controller {
     public OcaDynamicsDetectorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaDynamicsDetector" /> object. This
+  /// is usually created by calling <see cref="OcaDynamicsDetector.FetchProperties" />.
+  /// </summary>
   public class OcaDynamicsDetectorProperties : OcaDynamicsDetectorPropertiesBase, IRemoteProperties<OcaDynamicsDetector>
   {
     public OcaDynamicsDetector GetObject() {
@@ -6163,6 +6235,10 @@ namespace DeusO.AES70.Controller {
     public OcaDynamicsCurvePropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaDynamicsCurve" /> object. This
+  /// is usually created by calling <see cref="OcaDynamicsCurve.FetchProperties" />.
+  /// </summary>
   public class OcaDynamicsCurveProperties : OcaDynamicsCurvePropertiesBase, IRemoteProperties<OcaDynamicsCurve>
   {
     public OcaDynamicsCurve GetObject() {
@@ -6897,6 +6973,10 @@ namespace DeusO.AES70.Controller {
     public OcaSignalGeneratorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaSignalGenerator" /> object. This
+  /// is usually created by calling <see cref="OcaSignalGenerator.FetchProperties" />.
+  /// </summary>
   public class OcaSignalGeneratorProperties : OcaSignalGeneratorPropertiesBase, IRemoteProperties<OcaSignalGenerator>
   {
     public OcaSignalGenerator GetObject() {
@@ -6938,6 +7018,10 @@ namespace DeusO.AES70.Controller {
     public OcaSignalInputPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaSignalInput" /> object. This
+  /// is usually created by calling <see cref="OcaSignalInput.FetchProperties" />.
+  /// </summary>
   public class OcaSignalInputProperties : OcaSignalInputPropertiesBase, IRemoteProperties<OcaSignalInput>
   {
     public OcaSignalInput GetObject() {
@@ -6979,6 +7063,10 @@ namespace DeusO.AES70.Controller {
     public OcaSignalOutputPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaSignalOutput" /> object. This
+  /// is usually created by calling <see cref="OcaSignalOutput.FetchProperties" />.
+  /// </summary>
   public class OcaSignalOutputProperties : OcaSignalOutputPropertiesBase, IRemoteProperties<OcaSignalOutput>
   {
     public OcaSignalOutput GetObject() {
@@ -7122,6 +7210,10 @@ namespace DeusO.AES70.Controller {
     public OcaTemperatureActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaTemperatureActuator" /> object. This
+  /// is usually created by calling <see cref="OcaTemperatureActuator.FetchProperties" />.
+  /// </summary>
   public class OcaTemperatureActuatorProperties : OcaTemperatureActuatorPropertiesBase, IRemoteProperties<OcaTemperatureActuator>
   {
     public OcaTemperatureActuator GetObject() {
@@ -7255,6 +7347,10 @@ namespace DeusO.AES70.Controller {
     public OcaIdentificationActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaIdentificationActuator" /> object. This
+  /// is usually created by calling <see cref="OcaIdentificationActuator.FetchProperties" />.
+  /// </summary>
   public class OcaIdentificationActuatorProperties : OcaIdentificationActuatorPropertiesBase, IRemoteProperties<OcaIdentificationActuator>
   {
     public OcaIdentificationActuator GetObject() {
@@ -7292,6 +7388,10 @@ namespace DeusO.AES70.Controller {
     public OcaSummingPointPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaSummingPoint" /> object. This
+  /// is usually created by calling <see cref="OcaSummingPoint.FetchProperties" />.
+  /// </summary>
   public class OcaSummingPointProperties : OcaSummingPointPropertiesBase, IRemoteProperties<OcaSummingPoint>
   {
     public OcaSummingPoint GetObject() {
@@ -7333,6 +7433,10 @@ namespace DeusO.AES70.Controller {
     public OcaBasicActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaBasicActuator" /> object. This
+  /// is usually created by calling <see cref="OcaBasicActuator.FetchProperties" />.
+  /// </summary>
   public class OcaBasicActuatorProperties : OcaBasicActuatorPropertiesBase, IRemoteProperties<OcaBasicActuator>
   {
     public OcaBasicActuator GetObject() {
@@ -7466,6 +7570,10 @@ namespace DeusO.AES70.Controller {
     public OcaBooleanActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaBooleanActuator" /> object. This
+  /// is usually created by calling <see cref="OcaBooleanActuator.FetchProperties" />.
+  /// </summary>
   public class OcaBooleanActuatorProperties : OcaBooleanActuatorPropertiesBase, IRemoteProperties<OcaBooleanActuator>
   {
     public OcaBooleanActuator GetObject() {
@@ -7609,6 +7717,10 @@ namespace DeusO.AES70.Controller {
     public OcaInt8ActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaInt8Actuator" /> object. This
+  /// is usually created by calling <see cref="OcaInt8Actuator.FetchProperties" />.
+  /// </summary>
   public class OcaInt8ActuatorProperties : OcaInt8ActuatorPropertiesBase, IRemoteProperties<OcaInt8Actuator>
   {
     public OcaInt8Actuator GetObject() {
@@ -7752,6 +7864,10 @@ namespace DeusO.AES70.Controller {
     public OcaInt16ActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaInt16Actuator" /> object. This
+  /// is usually created by calling <see cref="OcaInt16Actuator.FetchProperties" />.
+  /// </summary>
   public class OcaInt16ActuatorProperties : OcaInt16ActuatorPropertiesBase, IRemoteProperties<OcaInt16Actuator>
   {
     public OcaInt16Actuator GetObject() {
@@ -7895,6 +8011,10 @@ namespace DeusO.AES70.Controller {
     public OcaInt32ActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaInt32Actuator" /> object. This
+  /// is usually created by calling <see cref="OcaInt32Actuator.FetchProperties" />.
+  /// </summary>
   public class OcaInt32ActuatorProperties : OcaInt32ActuatorPropertiesBase, IRemoteProperties<OcaInt32Actuator>
   {
     public OcaInt32Actuator GetObject() {
@@ -8038,6 +8158,10 @@ namespace DeusO.AES70.Controller {
     public OcaInt64ActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaInt64Actuator" /> object. This
+  /// is usually created by calling <see cref="OcaInt64Actuator.FetchProperties" />.
+  /// </summary>
   public class OcaInt64ActuatorProperties : OcaInt64ActuatorPropertiesBase, IRemoteProperties<OcaInt64Actuator>
   {
     public OcaInt64Actuator GetObject() {
@@ -8181,6 +8305,10 @@ namespace DeusO.AES70.Controller {
     public OcaUint8ActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaUint8Actuator" /> object. This
+  /// is usually created by calling <see cref="OcaUint8Actuator.FetchProperties" />.
+  /// </summary>
   public class OcaUint8ActuatorProperties : OcaUint8ActuatorPropertiesBase, IRemoteProperties<OcaUint8Actuator>
   {
     public OcaUint8Actuator GetObject() {
@@ -8324,6 +8452,10 @@ namespace DeusO.AES70.Controller {
     public OcaUint16ActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaUint16Actuator" /> object. This
+  /// is usually created by calling <see cref="OcaUint16Actuator.FetchProperties" />.
+  /// </summary>
   public class OcaUint16ActuatorProperties : OcaUint16ActuatorPropertiesBase, IRemoteProperties<OcaUint16Actuator>
   {
     public OcaUint16Actuator GetObject() {
@@ -8466,6 +8598,10 @@ namespace DeusO.AES70.Controller {
     public OcaUint32ActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaUint32Actuator" /> object. This
+  /// is usually created by calling <see cref="OcaUint32Actuator.FetchProperties" />.
+  /// </summary>
   public class OcaUint32ActuatorProperties : OcaUint32ActuatorPropertiesBase, IRemoteProperties<OcaUint32Actuator>
   {
     public OcaUint32Actuator GetObject() {
@@ -8609,6 +8745,10 @@ namespace DeusO.AES70.Controller {
     public OcaUint64ActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaUint64Actuator" /> object. This
+  /// is usually created by calling <see cref="OcaUint64Actuator.FetchProperties" />.
+  /// </summary>
   public class OcaUint64ActuatorProperties : OcaUint64ActuatorPropertiesBase, IRemoteProperties<OcaUint64Actuator>
   {
     public OcaUint64Actuator GetObject() {
@@ -8752,6 +8892,10 @@ namespace DeusO.AES70.Controller {
     public OcaFloat32ActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaFloat32Actuator" /> object. This
+  /// is usually created by calling <see cref="OcaFloat32Actuator.FetchProperties" />.
+  /// </summary>
   public class OcaFloat32ActuatorProperties : OcaFloat32ActuatorPropertiesBase, IRemoteProperties<OcaFloat32Actuator>
   {
     public OcaFloat32Actuator GetObject() {
@@ -8895,6 +9039,10 @@ namespace DeusO.AES70.Controller {
     public OcaFloat64ActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaFloat64Actuator" /> object. This
+  /// is usually created by calling <see cref="OcaFloat64Actuator.FetchProperties" />.
+  /// </summary>
   public class OcaFloat64ActuatorProperties : OcaFloat64ActuatorPropertiesBase, IRemoteProperties<OcaFloat64Actuator>
   {
     public OcaFloat64Actuator GetObject() {
@@ -9028,6 +9176,10 @@ namespace DeusO.AES70.Controller {
     public OcaStringActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaStringActuator" /> object. This
+  /// is usually created by calling <see cref="OcaStringActuator.FetchProperties" />.
+  /// </summary>
   public class OcaStringActuatorProperties : OcaStringActuatorPropertiesBase, IRemoteProperties<OcaStringActuator>
   {
     public OcaStringActuator GetObject() {
@@ -9159,6 +9311,10 @@ namespace DeusO.AES70.Controller {
     public OcaBitstringActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaBitstringActuator" /> object. This
+  /// is usually created by calling <see cref="OcaBitstringActuator.FetchProperties" />.
+  /// </summary>
   public class OcaBitstringActuatorProperties : OcaBitstringActuatorPropertiesBase, IRemoteProperties<OcaBitstringActuator>
   {
     public OcaBitstringActuator GetObject() {
@@ -9289,6 +9445,10 @@ namespace DeusO.AES70.Controller {
     public OcaSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaSensor" /> object. This
+  /// is usually created by calling <see cref="OcaSensor.FetchProperties" />.
+  /// </summary>
   public class OcaSensorProperties : OcaSensorPropertiesBase, IRemoteProperties<OcaSensor>
   {
     public OcaSensor GetObject() {
@@ -9427,6 +9587,10 @@ namespace DeusO.AES70.Controller {
     public OcaLevelSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaLevelSensor" /> object. This
+  /// is usually created by calling <see cref="OcaLevelSensor.FetchProperties" />.
+  /// </summary>
   public class OcaLevelSensorProperties : OcaLevelSensorPropertiesBase, IRemoteProperties<OcaLevelSensor>
   {
     public OcaLevelSensor GetObject() {
@@ -9560,6 +9724,10 @@ namespace DeusO.AES70.Controller {
     public OcaAudioLevelSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaAudioLevelSensor" /> object. This
+  /// is usually created by calling <see cref="OcaAudioLevelSensor.FetchProperties" />.
+  /// </summary>
   public class OcaAudioLevelSensorProperties : OcaAudioLevelSensorPropertiesBase, IRemoteProperties<OcaAudioLevelSensor>
   {
     public OcaAudioLevelSensor GetObject() {
@@ -9698,6 +9866,10 @@ namespace DeusO.AES70.Controller {
     public OcaTimeIntervalSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaTimeIntervalSensor" /> object. This
+  /// is usually created by calling <see cref="OcaTimeIntervalSensor.FetchProperties" />.
+  /// </summary>
   public class OcaTimeIntervalSensorProperties : OcaTimeIntervalSensorPropertiesBase, IRemoteProperties<OcaTimeIntervalSensor>
   {
     public OcaTimeIntervalSensor GetObject() {
@@ -9836,6 +10008,10 @@ namespace DeusO.AES70.Controller {
     public OcaFrequencySensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaFrequencySensor" /> object. This
+  /// is usually created by calling <see cref="OcaFrequencySensor.FetchProperties" />.
+  /// </summary>
   public class OcaFrequencySensorProperties : OcaFrequencySensorPropertiesBase, IRemoteProperties<OcaFrequencySensor>
   {
     public OcaFrequencySensor GetObject() {
@@ -9974,6 +10150,10 @@ namespace DeusO.AES70.Controller {
     public OcaTemperatureSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaTemperatureSensor" /> object. This
+  /// is usually created by calling <see cref="OcaTemperatureSensor.FetchProperties" />.
+  /// </summary>
   public class OcaTemperatureSensorProperties : OcaTemperatureSensorPropertiesBase, IRemoteProperties<OcaTemperatureSensor>
   {
     public OcaTemperatureSensor GetObject() {
@@ -10015,6 +10195,10 @@ namespace DeusO.AES70.Controller {
     public OcaIdentificationSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaIdentificationSensor" /> object. This
+  /// is usually created by calling <see cref="OcaIdentificationSensor.FetchProperties" />.
+  /// </summary>
   public class OcaIdentificationSensorProperties : OcaIdentificationSensorPropertiesBase, IRemoteProperties<OcaIdentificationSensor>
   {
     public OcaIdentificationSensor GetObject() {
@@ -10153,6 +10337,10 @@ namespace DeusO.AES70.Controller {
     public OcaVoltageSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaVoltageSensor" /> object. This
+  /// is usually created by calling <see cref="OcaVoltageSensor.FetchProperties" />.
+  /// </summary>
   public class OcaVoltageSensorProperties : OcaVoltageSensorPropertiesBase, IRemoteProperties<OcaVoltageSensor>
   {
     public OcaVoltageSensor GetObject() {
@@ -10291,6 +10479,10 @@ namespace DeusO.AES70.Controller {
     public OcaCurrentSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaCurrentSensor" /> object. This
+  /// is usually created by calling <see cref="OcaCurrentSensor.FetchProperties" />.
+  /// </summary>
   public class OcaCurrentSensorProperties : OcaCurrentSensorPropertiesBase, IRemoteProperties<OcaCurrentSensor>
   {
     public OcaCurrentSensor GetObject() {
@@ -10429,6 +10621,10 @@ namespace DeusO.AES70.Controller {
     public OcaImpedanceSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaImpedanceSensor" /> object. This
+  /// is usually created by calling <see cref="OcaImpedanceSensor.FetchProperties" />.
+  /// </summary>
   public class OcaImpedanceSensorProperties : OcaImpedanceSensorPropertiesBase, IRemoteProperties<OcaImpedanceSensor>
   {
     public OcaImpedanceSensor GetObject() {
@@ -10470,6 +10666,10 @@ namespace DeusO.AES70.Controller {
     public OcaBasicSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaBasicSensor" /> object. This
+  /// is usually created by calling <see cref="OcaBasicSensor.FetchProperties" />.
+  /// </summary>
   public class OcaBasicSensorProperties : OcaBasicSensorPropertiesBase, IRemoteProperties<OcaBasicSensor>
   {
     public OcaBasicSensor GetObject() {
@@ -10598,6 +10798,10 @@ namespace DeusO.AES70.Controller {
     public OcaBooleanSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaBooleanSensor" /> object. This
+  /// is usually created by calling <see cref="OcaBooleanSensor.FetchProperties" />.
+  /// </summary>
   public class OcaBooleanSensorProperties : OcaBooleanSensorPropertiesBase, IRemoteProperties<OcaBooleanSensor>
   {
     public OcaBooleanSensor GetObject() {
@@ -10736,6 +10940,10 @@ namespace DeusO.AES70.Controller {
     public OcaInt8SensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaInt8Sensor" /> object. This
+  /// is usually created by calling <see cref="OcaInt8Sensor.FetchProperties" />.
+  /// </summary>
   public class OcaInt8SensorProperties : OcaInt8SensorPropertiesBase, IRemoteProperties<OcaInt8Sensor>
   {
     public OcaInt8Sensor GetObject() {
@@ -10874,6 +11082,10 @@ namespace DeusO.AES70.Controller {
     public OcaInt16SensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaInt16Sensor" /> object. This
+  /// is usually created by calling <see cref="OcaInt16Sensor.FetchProperties" />.
+  /// </summary>
   public class OcaInt16SensorProperties : OcaInt16SensorPropertiesBase, IRemoteProperties<OcaInt16Sensor>
   {
     public OcaInt16Sensor GetObject() {
@@ -11012,6 +11224,10 @@ namespace DeusO.AES70.Controller {
     public OcaInt32SensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaInt32Sensor" /> object. This
+  /// is usually created by calling <see cref="OcaInt32Sensor.FetchProperties" />.
+  /// </summary>
   public class OcaInt32SensorProperties : OcaInt32SensorPropertiesBase, IRemoteProperties<OcaInt32Sensor>
   {
     public OcaInt32Sensor GetObject() {
@@ -11150,6 +11366,10 @@ namespace DeusO.AES70.Controller {
     public OcaInt64SensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaInt64Sensor" /> object. This
+  /// is usually created by calling <see cref="OcaInt64Sensor.FetchProperties" />.
+  /// </summary>
   public class OcaInt64SensorProperties : OcaInt64SensorPropertiesBase, IRemoteProperties<OcaInt64Sensor>
   {
     public OcaInt64Sensor GetObject() {
@@ -11288,6 +11508,10 @@ namespace DeusO.AES70.Controller {
     public OcaUint8SensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaUint8Sensor" /> object. This
+  /// is usually created by calling <see cref="OcaUint8Sensor.FetchProperties" />.
+  /// </summary>
   public class OcaUint8SensorProperties : OcaUint8SensorPropertiesBase, IRemoteProperties<OcaUint8Sensor>
   {
     public OcaUint8Sensor GetObject() {
@@ -11426,6 +11650,10 @@ namespace DeusO.AES70.Controller {
     public OcaUint16SensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaUint16Sensor" /> object. This
+  /// is usually created by calling <see cref="OcaUint16Sensor.FetchProperties" />.
+  /// </summary>
   public class OcaUint16SensorProperties : OcaUint16SensorPropertiesBase, IRemoteProperties<OcaUint16Sensor>
   {
     public OcaUint16Sensor GetObject() {
@@ -11564,6 +11792,10 @@ namespace DeusO.AES70.Controller {
     public OcaUint32SensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaUint32Sensor" /> object. This
+  /// is usually created by calling <see cref="OcaUint32Sensor.FetchProperties" />.
+  /// </summary>
   public class OcaUint32SensorProperties : OcaUint32SensorPropertiesBase, IRemoteProperties<OcaUint32Sensor>
   {
     public OcaUint32Sensor GetObject() {
@@ -11702,6 +11934,10 @@ namespace DeusO.AES70.Controller {
     public OcaUint64SensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaUint64Sensor" /> object. This
+  /// is usually created by calling <see cref="OcaUint64Sensor.FetchProperties" />.
+  /// </summary>
   public class OcaUint64SensorProperties : OcaUint64SensorPropertiesBase, IRemoteProperties<OcaUint64Sensor>
   {
     public OcaUint64Sensor GetObject() {
@@ -11840,6 +12076,10 @@ namespace DeusO.AES70.Controller {
     public OcaFloat32SensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaFloat32Sensor" /> object. This
+  /// is usually created by calling <see cref="OcaFloat32Sensor.FetchProperties" />.
+  /// </summary>
   public class OcaFloat32SensorProperties : OcaFloat32SensorPropertiesBase, IRemoteProperties<OcaFloat32Sensor>
   {
     public OcaFloat32Sensor GetObject() {
@@ -11978,6 +12218,10 @@ namespace DeusO.AES70.Controller {
     public OcaFloat64SensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaFloat64Sensor" /> object. This
+  /// is usually created by calling <see cref="OcaFloat64Sensor.FetchProperties" />.
+  /// </summary>
   public class OcaFloat64SensorProperties : OcaFloat64SensorPropertiesBase, IRemoteProperties<OcaFloat64Sensor>
   {
     public OcaFloat64Sensor GetObject() {
@@ -12188,6 +12432,10 @@ namespace DeusO.AES70.Controller {
     public OcaStringSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaStringSensor" /> object. This
+  /// is usually created by calling <see cref="OcaStringSensor.FetchProperties" />.
+  /// </summary>
   public class OcaStringSensorProperties : OcaStringSensorPropertiesBase, IRemoteProperties<OcaStringSensor>
   {
     public OcaStringSensor GetObject() {
@@ -12316,6 +12564,10 @@ namespace DeusO.AES70.Controller {
     public OcaBitstringSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaBitstringSensor" /> object. This
+  /// is usually created by calling <see cref="OcaBitstringSensor.FetchProperties" />.
+  /// </summary>
   public class OcaBitstringSensorProperties : OcaBitstringSensorPropertiesBase, IRemoteProperties<OcaBitstringSensor>
   {
     public OcaBitstringSensor GetObject() {
@@ -12834,6 +13086,10 @@ namespace DeusO.AES70.Controller {
     public OcaBlockPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaBlock" /> object. This
+  /// is usually created by calling <see cref="OcaBlock.FetchProperties" />.
+  /// </summary>
   public class OcaBlockProperties : OcaBlockPropertiesBase, IRemoteProperties<OcaBlock>
   {
     public OcaBlock GetObject() {
@@ -13188,6 +13444,10 @@ namespace DeusO.AES70.Controller {
     public OcaBlockFactoryPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaBlockFactory" /> object. This
+  /// is usually created by calling <see cref="OcaBlockFactory.FetchProperties" />.
+  /// </summary>
   public class OcaBlockFactoryProperties : OcaBlockFactoryPropertiesBase, IRemoteProperties<OcaBlockFactory>
   {
     public OcaBlockFactory GetObject() {
@@ -13589,6 +13849,10 @@ namespace DeusO.AES70.Controller {
     public OcaMatrixPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaMatrix" /> object. This
+  /// is usually created by calling <see cref="OcaMatrix.FetchProperties" />.
+  /// </summary>
   public class OcaMatrixProperties : OcaMatrixPropertiesBase, IRemoteProperties<OcaMatrix>
   {
     public OcaMatrix GetObject() {
@@ -13796,6 +14060,10 @@ namespace DeusO.AES70.Controller {
     public OcaAgentPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaAgent" /> object. This
+  /// is usually created by calling <see cref="OcaAgent.FetchProperties" />.
+  /// </summary>
   public class OcaAgentProperties : OcaAgentPropertiesBase, IRemoteProperties<OcaAgent>
   {
     public OcaAgent GetObject() {
@@ -14168,6 +14436,10 @@ namespace DeusO.AES70.Controller {
     public OcaGrouperPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaGrouper" /> object. This
+  /// is usually created by calling <see cref="OcaGrouper.FetchProperties" />.
+  /// </summary>
   public class OcaGrouperProperties : OcaGrouperPropertiesBase, IRemoteProperties<OcaGrouper>
   {
     public OcaGrouper GetObject() {
@@ -14790,6 +15062,10 @@ namespace DeusO.AES70.Controller {
     public OcaNumericObserverPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaNumericObserver" /> object. This
+  /// is usually created by calling <see cref="OcaNumericObserver.FetchProperties" />.
+  /// </summary>
   public class OcaNumericObserverProperties : OcaNumericObserverPropertiesBase, IRemoteProperties<OcaNumericObserver>
   {
     public OcaNumericObserver GetObject() {
@@ -15002,6 +15278,10 @@ namespace DeusO.AES70.Controller {
     public OcaLibraryPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaLibrary" /> object. This
+  /// is usually created by calling <see cref="OcaLibrary.FetchProperties" />.
+  /// </summary>
   public class OcaLibraryProperties : OcaLibraryPropertiesBase, IRemoteProperties<OcaLibrary>
   {
     public OcaLibrary GetObject() {
@@ -15594,6 +15874,10 @@ namespace DeusO.AES70.Controller {
     public OcaPowerSupplyPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaPowerSupply" /> object. This
+  /// is usually created by calling <see cref="OcaPowerSupply.FetchProperties" />.
+  /// </summary>
   public class OcaPowerSupplyProperties : OcaPowerSupplyPropertiesBase, IRemoteProperties<OcaPowerSupply>
   {
     public OcaPowerSupply GetObject() {
@@ -15635,6 +15919,10 @@ namespace DeusO.AES70.Controller {
     public OcaEventHandlerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaEventHandler" /> object. This
+  /// is usually created by calling <see cref="OcaEventHandler.FetchProperties" />.
+  /// </summary>
   public class OcaEventHandlerProperties : OcaEventHandlerPropertiesBase, IRemoteProperties<OcaEventHandler>
   {
     public OcaEventHandler GetObject() {
@@ -16261,6 +16549,10 @@ namespace DeusO.AES70.Controller {
     public OcaNumericObserverListPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaNumericObserverList" /> object. This
+  /// is usually created by calling <see cref="OcaNumericObserverList.FetchProperties" />.
+  /// </summary>
   public class OcaNumericObserverListProperties : OcaNumericObserverListPropertiesBase, IRemoteProperties<OcaNumericObserverList>
   {
     public OcaNumericObserverList GetObject() {
@@ -16885,6 +17177,10 @@ namespace DeusO.AES70.Controller {
     public OcaTaskPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaTask" /> object. This
+  /// is usually created by calling <see cref="OcaTask.FetchProperties" />.
+  /// </summary>
   public class OcaTaskProperties : OcaTaskPropertiesBase, IRemoteProperties<OcaTask>
   {
     public OcaTask GetObject() {
@@ -17271,6 +17567,10 @@ namespace DeusO.AES70.Controller {
     public OcaTaskFactoryPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaTaskFactory" /> object. This
+  /// is usually created by calling <see cref="OcaTaskFactory.FetchProperties" />.
+  /// </summary>
   public class OcaTaskFactoryProperties : OcaTaskFactoryPropertiesBase, IRemoteProperties<OcaTaskFactory>
   {
     public OcaTaskFactory GetObject() {
@@ -17473,6 +17773,10 @@ namespace DeusO.AES70.Controller {
     public OcaTaskGroupPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaTaskGroup" /> object. This
+  /// is usually created by calling <see cref="OcaTaskGroup.FetchProperties" />.
+  /// </summary>
   public class OcaTaskGroupProperties : OcaTaskGroupPropertiesBase, IRemoteProperties<OcaTaskGroup>
   {
     public OcaTaskGroup GetObject() {
@@ -17760,6 +18064,10 @@ namespace DeusO.AES70.Controller {
     public OcaRamperTaskPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaRamperTask" /> object. This
+  /// is usually created by calling <see cref="OcaRamperTask.FetchProperties" />.
+  /// </summary>
   public class OcaRamperTaskProperties : OcaRamperTaskPropertiesBase, IRemoteProperties<OcaRamperTask>
   {
     public OcaRamperTask GetObject() {
@@ -18115,6 +18423,10 @@ namespace DeusO.AES70.Controller {
     public OcaMediaClock3PropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaMediaClock3" /> object. This
+  /// is usually created by calling <see cref="OcaMediaClock3.FetchProperties" />.
+  /// </summary>
   public class OcaMediaClock3Properties : OcaMediaClock3PropertiesBase, IRemoteProperties<OcaMediaClock3>
   {
     public OcaMediaClock3 GetObject() {
@@ -18631,6 +18943,10 @@ namespace DeusO.AES70.Controller {
     public OcaTimeSourcePropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaTimeSource" /> object. This
+  /// is usually created by calling <see cref="OcaTimeSource.FetchProperties" />.
+  /// </summary>
   public class OcaTimeSourceProperties : OcaTimeSourcePropertiesBase, IRemoteProperties<OcaTimeSource>
   {
     public OcaTimeSource GetObject() {
@@ -18844,6 +19160,10 @@ namespace DeusO.AES70.Controller {
     public OcaPhysicalPositionPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaPhysicalPosition" /> object. This
+  /// is usually created by calling <see cref="OcaPhysicalPosition.FetchProperties" />.
+  /// </summary>
   public class OcaPhysicalPositionProperties : OcaPhysicalPositionPropertiesBase, IRemoteProperties<OcaPhysicalPosition>
   {
     public OcaPhysicalPosition GetObject() {
@@ -19366,6 +19686,10 @@ namespace DeusO.AES70.Controller {
     public OcaApplicationNetworkPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaApplicationNetwork" /> object. This
+  /// is usually created by calling <see cref="OcaApplicationNetwork.FetchProperties" />.
+  /// </summary>
   public class OcaApplicationNetworkProperties : OcaApplicationNetworkPropertiesBase, IRemoteProperties<OcaApplicationNetwork>
   {
     public OcaApplicationNetwork GetObject() {
@@ -19491,6 +19815,10 @@ namespace DeusO.AES70.Controller {
     public OcaControlNetworkPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaControlNetwork" /> object. This
+  /// is usually created by calling <see cref="OcaControlNetwork.FetchProperties" />.
+  /// </summary>
   public class OcaControlNetworkProperties : OcaControlNetworkPropertiesBase, IRemoteProperties<OcaControlNetwork>
   {
     public OcaControlNetwork GetObject() {
@@ -20318,6 +20646,10 @@ namespace DeusO.AES70.Controller {
     public OcaMediaTransportNetworkPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaMediaTransportNetwork" /> object. This
+  /// is usually created by calling <see cref="OcaMediaTransportNetwork.FetchProperties" />.
+  /// </summary>
   public class OcaMediaTransportNetworkProperties : OcaMediaTransportNetworkPropertiesBase, IRemoteProperties<OcaMediaTransportNetwork>
   {
     public OcaMediaTransportNetwork GetObject() {
@@ -20359,6 +20691,10 @@ namespace DeusO.AES70.Controller {
     public OcaManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaManager" /> object. This
+  /// is usually created by calling <see cref="OcaManager.FetchProperties" />.
+  /// </summary>
   public class OcaManagerProperties : OcaManagerPropertiesBase, IRemoteProperties<OcaManager>
   {
     public OcaManager GetObject() {
@@ -21429,6 +21765,10 @@ namespace DeusO.AES70.Controller {
     public OcaDeviceManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaDeviceManager" /> object. This
+  /// is usually created by calling <see cref="OcaDeviceManager.FetchProperties" />.
+  /// </summary>
   public class OcaDeviceManagerProperties : OcaDeviceManagerPropertiesBase, IRemoteProperties<OcaDeviceManager>
   {
     public OcaDeviceManager GetObject() {
@@ -21475,6 +21815,10 @@ namespace DeusO.AES70.Controller {
     public OcaSecurityManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaSecurityManager" /> object. This
+  /// is usually created by calling <see cref="OcaSecurityManager.FetchProperties" />.
+  /// </summary>
   public class OcaSecurityManagerProperties : OcaSecurityManagerPropertiesBase, IRemoteProperties<OcaSecurityManager>
   {
     public OcaSecurityManager GetObject() {
@@ -21605,6 +21949,10 @@ namespace DeusO.AES70.Controller {
     public OcaFirmwareManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaFirmwareManager" /> object. This
+  /// is usually created by calling <see cref="OcaFirmwareManager.FetchProperties" />.
+  /// </summary>
   public class OcaFirmwareManagerProperties : OcaFirmwareManagerPropertiesBase, IRemoteProperties<OcaFirmwareManager>
   {
     public OcaFirmwareManager GetObject() {
@@ -21656,6 +22004,10 @@ namespace DeusO.AES70.Controller {
     public OcaSubscriptionManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaSubscriptionManager" /> object. This
+  /// is usually created by calling <see cref="OcaSubscriptionManager.FetchProperties" />.
+  /// </summary>
   public class OcaSubscriptionManagerProperties : OcaSubscriptionManagerPropertiesBase, IRemoteProperties<OcaSubscriptionManager>
   {
     public OcaSubscriptionManager GetObject() {
@@ -22022,6 +22374,10 @@ namespace DeusO.AES70.Controller {
     public OcaPowerManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaPowerManager" /> object. This
+  /// is usually created by calling <see cref="OcaPowerManager.FetchProperties" />.
+  /// </summary>
   public class OcaPowerManagerProperties : OcaPowerManagerPropertiesBase, IRemoteProperties<OcaPowerManager>
   {
     public OcaPowerManager GetObject() {
@@ -22383,6 +22739,10 @@ namespace DeusO.AES70.Controller {
     public OcaNetworkManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaNetworkManager" /> object. This
+  /// is usually created by calling <see cref="OcaNetworkManager.FetchProperties" />.
+  /// </summary>
   public class OcaNetworkManagerProperties : OcaNetworkManagerPropertiesBase, IRemoteProperties<OcaNetworkManager>
   {
     public OcaNetworkManager GetObject() {
@@ -22671,6 +23031,10 @@ namespace DeusO.AES70.Controller {
     public OcaMediaClockManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaMediaClockManager" /> object. This
+  /// is usually created by calling <see cref="OcaMediaClockManager.FetchProperties" />.
+  /// </summary>
   public class OcaMediaClockManagerProperties : OcaMediaClockManagerPropertiesBase, IRemoteProperties<OcaMediaClockManager>
   {
     public OcaMediaClockManager GetObject() {
@@ -22816,6 +23180,10 @@ namespace DeusO.AES70.Controller {
     public OcaLibraryManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaLibraryManager" /> object. This
+  /// is usually created by calling <see cref="OcaLibraryManager.FetchProperties" />.
+  /// </summary>
   public class OcaLibraryManagerProperties : OcaLibraryManagerPropertiesBase, IRemoteProperties<OcaLibraryManager>
   {
     public OcaLibraryManager GetObject() {
@@ -22857,6 +23225,10 @@ namespace DeusO.AES70.Controller {
     public OcaAudioProcessingManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaAudioProcessingManager" /> object. This
+  /// is usually created by calling <see cref="OcaAudioProcessingManager.FetchProperties" />.
+  /// </summary>
   public class OcaAudioProcessingManagerProperties : OcaAudioProcessingManagerPropertiesBase, IRemoteProperties<OcaAudioProcessingManager>
   {
     public OcaAudioProcessingManager GetObject() {
@@ -23067,6 +23439,10 @@ namespace DeusO.AES70.Controller {
     public OcaDeviceTimeManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaDeviceTimeManager" /> object. This
+  /// is usually created by calling <see cref="OcaDeviceTimeManager.FetchProperties" />.
+  /// </summary>
   public class OcaDeviceTimeManagerProperties : OcaDeviceTimeManagerPropertiesBase, IRemoteProperties<OcaDeviceTimeManager>
   {
     public OcaDeviceTimeManager GetObject() {
@@ -23425,6 +23801,10 @@ namespace DeusO.AES70.Controller {
     public OcaTaskManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaTaskManager" /> object. This
+  /// is usually created by calling <see cref="OcaTaskManager.FetchProperties" />.
+  /// </summary>
   public class OcaTaskManagerProperties : OcaTaskManagerPropertiesBase, IRemoteProperties<OcaTaskManager>
   {
     public OcaTaskManager GetObject() {
@@ -23631,6 +24011,10 @@ namespace DeusO.AES70.Controller {
     public OcaCodingManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaCodingManager" /> object. This
+  /// is usually created by calling <see cref="OcaCodingManager.FetchProperties" />.
+  /// </summary>
   public class OcaCodingManagerProperties : OcaCodingManagerPropertiesBase, IRemoteProperties<OcaCodingManager>
   {
     public OcaCodingManager GetObject() {
@@ -23672,6 +24056,10 @@ namespace DeusO.AES70.Controller {
     public OcaDiagnosticManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaDiagnosticManager" /> object. This
+  /// is usually created by calling <see cref="OcaDiagnosticManager.FetchProperties" />.
+  /// </summary>
   public class OcaDiagnosticManagerProperties : OcaDiagnosticManagerPropertiesBase, IRemoteProperties<OcaDiagnosticManager>
   {
     public OcaDiagnosticManager GetObject() {
@@ -24204,6 +24592,10 @@ namespace DeusO.AES70.Controller {
     public OcaNetworkSignalChannelPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaNetworkSignalChannel" /> object. This
+  /// is usually created by calling <see cref="OcaNetworkSignalChannel.FetchProperties" />.
+  /// </summary>
   public class OcaNetworkSignalChannelProperties : OcaNetworkSignalChannelPropertiesBase, IRemoteProperties<OcaNetworkSignalChannel>
   {
     public OcaNetworkSignalChannel GetObject() {
@@ -24883,6 +25275,10 @@ namespace DeusO.AES70.Controller {
     public OcaNetworkPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaNetwork" /> object. This
+  /// is usually created by calling <see cref="OcaNetwork.FetchProperties" />.
+  /// </summary>
   public class OcaNetworkProperties : OcaNetworkPropertiesBase, IRemoteProperties<OcaNetwork>
   {
     public OcaNetwork GetObject() {
@@ -25500,6 +25896,10 @@ namespace DeusO.AES70.Controller {
     public OcaRamperPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaRamper" /> object. This
+  /// is usually created by calling <see cref="OcaRamper.FetchProperties" />.
+  /// </summary>
   public class OcaRamperProperties : OcaRamperPropertiesBase, IRemoteProperties<OcaRamper>
   {
     public OcaRamper GetObject() {
@@ -25791,6 +26191,10 @@ namespace DeusO.AES70.Controller {
     public OcaMediaClockPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaMediaClock" /> object. This
+  /// is usually created by calling <see cref="OcaMediaClock.FetchProperties" />.
+  /// </summary>
   public class OcaMediaClockProperties : OcaMediaClockPropertiesBase, IRemoteProperties<OcaMediaClock>
   {
     public OcaMediaClock GetObject() {
@@ -26709,6 +27113,10 @@ namespace DeusO.AES70.Controller {
     public OcaStreamNetworkPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaStreamNetwork" /> object. This
+  /// is usually created by calling <see cref="OcaStreamNetwork.FetchProperties" />.
+  /// </summary>
   public class OcaStreamNetworkProperties : OcaStreamNetworkPropertiesBase, IRemoteProperties<OcaStreamNetwork>
   {
     public OcaStreamNetwork GetObject() {
@@ -27239,6 +27647,10 @@ namespace DeusO.AES70.Controller {
     public OcaStreamConnectorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaStreamConnector" /> object. This
+  /// is usually created by calling <see cref="OcaStreamConnector.FetchProperties" />.
+  /// </summary>
   public class OcaStreamConnectorProperties : OcaStreamConnectorPropertiesBase, IRemoteProperties<OcaStreamConnector>
   {
     public OcaStreamConnector GetObject() {

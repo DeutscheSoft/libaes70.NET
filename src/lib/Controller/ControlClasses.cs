@@ -237,12 +237,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaRootProperties> FetchProperties() {
       OcaRootProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaRootProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -633,12 +639,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaWorkerProperties> FetchProperties() {
       OcaWorkerProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaWorkerProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -678,12 +690,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaActuatorProperties> FetchProperties() {
       OcaActuatorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaActuatorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -781,12 +799,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaMuteProperties> FetchProperties() {
       OcaMuteProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaMuteProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -884,12 +908,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaPolarityProperties> FetchProperties() {
       OcaPolarityProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaPolarityProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -1221,12 +1251,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaSwitchProperties> FetchProperties() {
       OcaSwitchProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaSwitchProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -1343,12 +1379,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaGainProperties> FetchProperties() {
       OcaGainProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaGainProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -1532,12 +1574,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaPanBalanceProperties> FetchProperties() {
       OcaPanBalanceProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaPanBalanceProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -1654,12 +1702,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaDelayProperties> FetchProperties() {
       OcaDelayProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaDelayProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -1808,12 +1862,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaDelayExtendedProperties> FetchProperties() {
       OcaDelayExtendedProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaDelayExtendedProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -1930,12 +1990,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaFrequencyActuatorProperties> FetchProperties() {
       OcaFrequencyActuatorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaFrequencyActuatorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -2284,12 +2350,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaFilterClassicalProperties> FetchProperties() {
       OcaFilterClassicalProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaFilterClassicalProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -2655,12 +2727,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaFilterParametricProperties> FetchProperties() {
       OcaFilterParametricProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaFilterParametricProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -2863,12 +2941,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaFilterPolynomialProperties> FetchProperties() {
       OcaFilterPolynomialProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaFilterPolynomialProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -3073,12 +3157,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaFilterFIRProperties> FetchProperties() {
       OcaFilterFIRProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaFilterFIRProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -3282,12 +3372,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaFilterArbitraryCurveProperties> FetchProperties() {
       OcaFilterArbitraryCurveProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaFilterArbitraryCurveProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -4133,12 +4229,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaDynamicsProperties> FetchProperties() {
       OcaDynamicsProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaDynamicsProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -4437,12 +4539,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaDynamicsDetectorProperties> FetchProperties() {
       OcaDynamicsDetectorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaDynamicsDetectorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -4935,12 +5043,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaDynamicsCurveProperties> FetchProperties() {
       OcaDynamicsCurveProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaDynamicsCurveProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -5455,12 +5569,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaSignalGeneratorProperties> FetchProperties() {
       OcaSignalGeneratorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaSignalGeneratorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -5506,12 +5626,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaSignalInputProperties> FetchProperties() {
       OcaSignalInputProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaSignalInputProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -5557,12 +5683,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaSignalOutputProperties> FetchProperties() {
       OcaSignalOutputProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaSignalOutputProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -5679,12 +5811,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaTemperatureActuatorProperties> FetchProperties() {
       OcaTemperatureActuatorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaTemperatureActuatorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -5786,12 +5924,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaIdentificationActuatorProperties> FetchProperties() {
       OcaIdentificationActuatorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaIdentificationActuatorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -5830,12 +5974,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaSummingPointProperties> FetchProperties() {
       OcaSummingPointProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaSummingPointProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -5877,12 +6027,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaBasicActuatorProperties> FetchProperties() {
       OcaBasicActuatorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaBasicActuatorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -5980,12 +6136,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaBooleanActuatorProperties> FetchProperties() {
       OcaBooleanActuatorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaBooleanActuatorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -6102,12 +6264,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaInt8ActuatorProperties> FetchProperties() {
       OcaInt8ActuatorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaInt8ActuatorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -6224,12 +6392,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaInt16ActuatorProperties> FetchProperties() {
       OcaInt16ActuatorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaInt16ActuatorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -6346,12 +6520,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaInt32ActuatorProperties> FetchProperties() {
       OcaInt32ActuatorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaInt32ActuatorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -6468,12 +6648,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaInt64ActuatorProperties> FetchProperties() {
       OcaInt64ActuatorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaInt64ActuatorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -6590,12 +6776,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaUint8ActuatorProperties> FetchProperties() {
       OcaUint8ActuatorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaUint8ActuatorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -6712,12 +6904,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaUint16ActuatorProperties> FetchProperties() {
       OcaUint16ActuatorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaUint16ActuatorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -6833,12 +7031,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaUint32ActuatorProperties> FetchProperties() {
       OcaUint32ActuatorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaUint32ActuatorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -6955,12 +7159,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaUint64ActuatorProperties> FetchProperties() {
       OcaUint64ActuatorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaUint64ActuatorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -7077,12 +7287,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaFloat32ActuatorProperties> FetchProperties() {
       OcaFloat32ActuatorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaFloat32ActuatorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -7199,12 +7415,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaFloat64ActuatorProperties> FetchProperties() {
       OcaFloat64ActuatorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaFloat64ActuatorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -7322,12 +7544,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaStringActuatorProperties> FetchProperties() {
       OcaStringActuatorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaStringActuatorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -7503,12 +7731,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaBitstringActuatorProperties> FetchProperties() {
       OcaBitstringActuatorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaBitstringActuatorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -7580,12 +7814,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaSensorProperties> FetchProperties() {
       OcaSensorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaSensorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -7675,12 +7915,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaLevelSensorProperties> FetchProperties() {
       OcaLevelSensorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaLevelSensorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -7781,12 +8027,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaAudioLevelSensorProperties> FetchProperties() {
       OcaAudioLevelSensorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaAudioLevelSensorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -7876,12 +8128,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaTimeIntervalSensorProperties> FetchProperties() {
       OcaTimeIntervalSensorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaTimeIntervalSensorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -7971,12 +8229,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaFrequencySensorProperties> FetchProperties() {
       OcaFrequencySensorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaFrequencySensorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -8066,12 +8330,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaTemperatureSensorProperties> FetchProperties() {
       OcaTemperatureSensorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaTemperatureSensorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -8153,12 +8423,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaIdentificationSensorProperties> FetchProperties() {
       OcaIdentificationSensorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaIdentificationSensorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -8248,12 +8524,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaVoltageSensorProperties> FetchProperties() {
       OcaVoltageSensorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaVoltageSensorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -8343,12 +8625,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaCurrentSensorProperties> FetchProperties() {
       OcaCurrentSensorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaCurrentSensorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -8438,12 +8726,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaImpedanceSensorProperties> FetchProperties() {
       OcaImpedanceSensorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaImpedanceSensorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -8485,12 +8779,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaBasicSensorProperties> FetchProperties() {
       OcaBasicSensorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaBasicSensorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -8561,12 +8861,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaBooleanSensorProperties> FetchProperties() {
       OcaBooleanSensorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaBooleanSensorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -8656,12 +8962,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaInt8SensorProperties> FetchProperties() {
       OcaInt8SensorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaInt8SensorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -8751,12 +9063,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaInt16SensorProperties> FetchProperties() {
       OcaInt16SensorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaInt16SensorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -8846,12 +9164,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaInt32SensorProperties> FetchProperties() {
       OcaInt32SensorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaInt32SensorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -8941,12 +9265,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaInt64SensorProperties> FetchProperties() {
       OcaInt64SensorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaInt64SensorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -9036,12 +9366,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaUint8SensorProperties> FetchProperties() {
       OcaUint8SensorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaUint8SensorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -9131,12 +9467,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaUint16SensorProperties> FetchProperties() {
       OcaUint16SensorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaUint16SensorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -9226,12 +9568,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaUint32SensorProperties> FetchProperties() {
       OcaUint32SensorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaUint32SensorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -9321,12 +9669,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaUint64SensorProperties> FetchProperties() {
       OcaUint64SensorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaUint64SensorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -9416,12 +9770,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaFloat32SensorProperties> FetchProperties() {
       OcaFloat32SensorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaFloat32SensorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -9511,12 +9871,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaFloat64SensorProperties> FetchProperties() {
       OcaFloat64SensorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaFloat64SensorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -9635,12 +10001,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaStringSensorProperties> FetchProperties() {
       OcaStringSensorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaStringSensorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -9760,12 +10132,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaBitstringSensorProperties> FetchProperties() {
       OcaBitstringSensorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaBitstringSensorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -10334,12 +10712,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaBlockProperties> FetchProperties() {
       OcaBlockProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaBlockProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -10691,12 +11075,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaBlockFactoryProperties> FetchProperties() {
       OcaBlockFactoryProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaBlockFactoryProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -11237,12 +11627,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaMatrixProperties> FetchProperties() {
       OcaMatrixProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaMatrixProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -11396,12 +11792,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaAgentProperties> FetchProperties() {
       OcaAgentProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaAgentProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -11985,12 +12387,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaGrouperProperties> FetchProperties() {
       OcaGrouperProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaGrouperProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -12448,12 +12856,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaNumericObserverProperties> FetchProperties() {
       OcaNumericObserverProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaNumericObserverProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -12716,12 +13130,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaLibraryProperties> FetchProperties() {
       OcaLibraryProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaLibraryProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -12945,12 +13365,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaPowerSupplyProperties> FetchProperties() {
       OcaPowerSupplyProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaPowerSupplyProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -13023,12 +13449,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaEventHandlerProperties> FetchProperties() {
       OcaEventHandlerProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaEventHandlerProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -13505,12 +13937,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaNumericObserverListProperties> FetchProperties() {
       OcaNumericObserverListProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaNumericObserverListProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -13937,12 +14375,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaTaskProperties> FetchProperties() {
       OcaTaskProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaTaskProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -14248,12 +14692,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaTaskFactoryProperties> FetchProperties() {
       OcaTaskFactoryProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaTaskFactoryProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -14452,12 +14902,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaTaskGroupProperties> FetchProperties() {
       OcaTaskGroupProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaTaskGroupProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -14659,12 +15115,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaRamperTaskProperties> FetchProperties() {
       OcaRamperTaskProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaRamperTaskProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -14898,12 +15360,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaMediaClock3Properties> FetchProperties() {
       OcaMediaClock3Properties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaMediaClock3Properties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -15202,12 +15670,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaTimeSourceProperties> FetchProperties() {
       OcaTimeSourceProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaTimeSourceProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -15368,12 +15842,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaPhysicalPositionProperties> FetchProperties() {
       OcaPhysicalPositionProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaPhysicalPositionProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -15663,12 +16143,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaApplicationNetworkProperties> FetchProperties() {
       OcaApplicationNetworkProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaApplicationNetworkProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -15732,12 +16218,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaControlNetworkProperties> FetchProperties() {
       OcaControlNetworkProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaControlNetworkProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -16576,12 +17068,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaMediaTransportNetworkProperties> FetchProperties() {
       OcaMediaTransportNetworkProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaMediaTransportNetworkProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -16626,12 +17124,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaManagerProperties> FetchProperties() {
       OcaManagerProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaManagerProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -17149,12 +17653,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaDeviceManagerProperties> FetchProperties() {
       OcaDeviceManagerProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaDeviceManagerProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -17341,12 +17851,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaSecurityManagerProperties> FetchProperties() {
       OcaSecurityManagerProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaSecurityManagerProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -17629,12 +18145,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaFirmwareManagerProperties> FetchProperties() {
       OcaFirmwareManagerProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaFirmwareManagerProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -17991,12 +18513,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaSubscriptionManagerProperties> FetchProperties() {
       OcaSubscriptionManagerProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaSubscriptionManagerProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -18196,12 +18724,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaPowerManagerProperties> FetchProperties() {
       OcaPowerManagerProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaPowerManagerProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -18345,12 +18879,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaNetworkManagerProperties> FetchProperties() {
       OcaNetworkManagerProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaNetworkManagerProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -18471,12 +19011,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaMediaClockManagerProperties> FetchProperties() {
       OcaMediaClockManagerProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaMediaClockManagerProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -18695,12 +19241,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaLibraryManagerProperties> FetchProperties() {
       OcaLibraryManagerProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaLibraryManagerProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -18745,12 +19297,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaAudioProcessingManagerProperties> FetchProperties() {
       OcaAudioProcessingManagerProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaAudioProcessingManagerProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -18925,12 +19483,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaDeviceTimeManagerProperties> FetchProperties() {
       OcaDeviceTimeManagerProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaDeviceTimeManagerProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -19161,12 +19725,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaTaskManagerProperties> FetchProperties() {
       OcaTaskManagerProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaTaskManagerProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -19261,12 +19831,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaCodingManagerProperties> FetchProperties() {
       OcaCodingManagerProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaCodingManagerProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -19342,12 +19918,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaDiagnosticManagerProperties> FetchProperties() {
       OcaDiagnosticManagerProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaDiagnosticManagerProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -19674,12 +20256,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaNetworkSignalChannelProperties> FetchProperties() {
       OcaNetworkSignalChannelProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaNetworkSignalChannelProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -19999,12 +20587,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaNetworkProperties> FetchProperties() {
       OcaNetworkProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaNetworkProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -20417,12 +21011,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaRamperProperties> FetchProperties() {
       OcaRamperProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaRamperProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -20654,12 +21254,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaMediaClockProperties> FetchProperties() {
       OcaMediaClockProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaMediaClockProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -21199,12 +21805,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaStreamNetworkProperties> FetchProperties() {
       OcaStreamNetworkProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaStreamNetworkProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
@@ -21544,12 +22156,18 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     public async Task<OcaStreamConnectorProperties> FetchProperties() {
       OcaStreamConnectorProperties p = CreateProperties();
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
   
+    /// <summary>
+    /// Creates and updates the properties object corresponding to this class.
+    /// </summary>
     async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
       OcaStreamConnectorProperties p = await FetchProperties();
       return (ObjectPropertiesBase)p;
