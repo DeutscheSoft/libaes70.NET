@@ -8,9 +8,9 @@ LIBRARY_FILES = src/lib/OCP1.cs\
 		src/lib/Controller/ControlClassesProperties.cs
 TEST_LIBRARY_FILES = src/lib/TestHelpers.cs
 
-CONNECT_TEST_FILES = src/tests/connect.cs\
-		     src/tests/microblink.cs\
-		     src/tests/keepalive.cs
+TEST_FILES = src/tests/microblink.cs\
+	     src/tests/keepalive.cs\
+	     src/tests/run_test.cs
 
 
 MCS = mcs -debug
@@ -27,8 +27,8 @@ libraries: build/AES70.dll build/AES70TestHelpers.dll
 build/encoding_tests.exe: libraries src/tests/SimpleEncodingTest.cs Makefile
 	$(MCS) -r:build/AES70.dll -r:build/AES70TestHelpers.dll src/tests/SimpleEncodingTest.cs -out:$@
 
-build/connect.exe: libraries $(CONNECT_TEST_FILES) Makefile
-	$(MCS) -r:build/AES70.dll -r:build/AES70TestHelpers.dll $(CONNECT_TEST_FILES) -out:$@
+build/connect.exe: libraries $(TEST_FILES) src/tests/connect.cs Makefile
+	$(MCS) -r:build/AES70.dll -r:build/AES70TestHelpers.dll $(TEST_FILES) src/tests/connect.cs -out:$@
 
 tests: build/encoding_tests.exe build/connect.exe
 

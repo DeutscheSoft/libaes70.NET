@@ -39,6 +39,7 @@
     <Compile Include="..\..\src\tests\connect.cs" />
     <Compile Include="..\..\src\tests\keepalive.cs" />
     <Compile Include="..\..\src\tests\microblink.cs" />
+    <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
