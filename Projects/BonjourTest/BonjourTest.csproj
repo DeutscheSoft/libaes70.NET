@@ -72,6 +72,9 @@
     <Compile Include="..\..\src\tests\keepalive.cs" />
     <Compile Include="..\..\src\tests\microblink.cs" />
     <Compile Include="..\..\src\tests\bonjour.cs" />
+    <Compile Include="..\..\src\tests\exists.cs" />
+    <Compile Include="..\..\src\tests\print_tree.cs" />
+    <Compile Include="..\..\src\tests\print_tree2.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
