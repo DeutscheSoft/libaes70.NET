@@ -218,6 +218,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Lockable");
@@ -642,6 +647,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Enabled");
@@ -813,6 +823,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("State");
@@ -928,6 +943,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("State");
@@ -1277,6 +1297,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Position");
@@ -1412,6 +1437,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Gain");
@@ -1613,6 +1643,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Position");
@@ -1748,6 +1783,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("DelayTime");
@@ -1912,6 +1952,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("DelayValue");
@@ -2048,6 +2093,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Frequency");
@@ -2412,6 +2462,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Frequency");
@@ -2801,6 +2856,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Frequency");
@@ -3024,6 +3084,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("SampleRate");
@@ -3248,6 +3313,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Length");
@@ -3470,6 +3540,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("TransferFunction");
@@ -4332,6 +4407,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Triggered");
@@ -4666,6 +4746,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Law");
@@ -5140,6 +5225,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("nSegments");
@@ -5716,6 +5806,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Frequency1");
@@ -5971,6 +6066,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Temperature");
@@ -6086,6 +6186,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("active");
@@ -6308,6 +6413,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Setting");
@@ -6442,6 +6552,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Setting");
@@ -6576,6 +6691,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Setting");
@@ -6710,6 +6830,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Setting");
@@ -6844,6 +6969,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Setting");
@@ -6978,6 +7108,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Setting");
@@ -7112,6 +7247,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Setting");
@@ -7245,6 +7385,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Setting");
@@ -7379,6 +7524,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Setting");
@@ -7513,6 +7663,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Setting");
@@ -7647,6 +7802,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Setting");
@@ -7782,6 +7942,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("MaxLen");
@@ -7975,6 +8140,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Bitstring");
@@ -8064,6 +8234,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("ReadingState");
@@ -8171,6 +8346,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
@@ -8287,6 +8467,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Law");
@@ -8396,6 +8581,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
@@ -8503,6 +8693,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
@@ -8610,6 +8805,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
@@ -8810,6 +9010,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
@@ -8917,6 +9122,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
@@ -9024,6 +9234,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
@@ -9165,6 +9380,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
@@ -9272,6 +9492,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
@@ -9379,6 +9604,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
@@ -9486,6 +9716,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
@@ -9593,6 +9828,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
@@ -9700,6 +9940,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
@@ -9807,6 +10052,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
@@ -9914,6 +10164,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
@@ -10021,6 +10276,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
@@ -10128,6 +10388,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
@@ -10235,6 +10500,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
@@ -10371,6 +10641,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("String");
@@ -10509,6 +10784,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("BitString");
@@ -11077,6 +11357,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Type");
@@ -11443,6 +11728,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("ProtoPorts");
@@ -11989,6 +12279,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Members");
@@ -12204,6 +12499,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Label");
@@ -12725,6 +13025,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("ActuatorOrSensor");
@@ -13253,6 +13558,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("State");
@@ -13553,6 +13863,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Access");
@@ -13812,6 +14127,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Type");
@@ -14362,6 +14682,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("State");
@@ -14830,6 +15155,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Status");
@@ -15174,6 +15504,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Slot");
@@ -15394,6 +15729,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("ID");
@@ -15602,6 +15942,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("RampedProperty");
@@ -15866,6 +16211,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Availability");
@@ -16184,6 +16534,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Availability");
@@ -16367,6 +16722,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("PositionAndRotation");
@@ -16675,6 +17035,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Label");
@@ -16765,6 +17130,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Protocol");
@@ -17621,6 +17991,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Protocol");
@@ -18214,6 +18589,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("ModelGUID");
@@ -18428,6 +18808,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       return ret;
@@ -18713,6 +19098,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("ComponentVersions");
@@ -19100,6 +19490,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       return ret;
@@ -19319,6 +19714,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("State");
@@ -19480,6 +19880,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Networks");
@@ -19622,6 +20027,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("ClockSourceTypesSupported");
@@ -19862,6 +20272,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("CurrentPatch");
@@ -20104,6 +20519,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("TimeSources");
@@ -20346,6 +20766,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("State");
@@ -20473,6 +20898,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("AvailableEncodingSchemes");
@@ -20899,6 +21329,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("ConnectorPins");
@@ -21245,6 +21680,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("LinkType");
@@ -21675,6 +22115,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("State");
@@ -21941,6 +22386,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Type");
@@ -22495,6 +22945,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("ControlProtocol");
@@ -22842,6 +23297,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    /// Returns the list of all OCA property names which can be
+    /// requested from the device. Specifically, for each of them
+    /// a corresponding getter exists.
+    /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("IDAdvertised");
