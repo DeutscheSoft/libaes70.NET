@@ -174,6 +174,10 @@ namespace DeusO.AES70.Controller {
       RegisterPropertyChanged();
       return FetchAllProperties();
     }
+
+    public virtual Dictionary<string,object> GetAllOcaPropertyValues() {
+      return new Dictionary<string,object>();
+    }
   }
 
   /// <summary>
