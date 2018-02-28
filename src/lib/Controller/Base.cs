@@ -10,6 +10,7 @@ namespace DeusO.AES70.Controller {
     Task<ObjectPropertiesBase> FetchProperties();
     Device GetDevice();
     uint GetObjectNumber();
+    List<string> GetAllOcaPropertyNames();
   }
 
   public interface IRemoteProperties<T> {
@@ -74,6 +75,12 @@ namespace DeusO.AES70.Controller {
       await tree.FetchChildren();
 
       return tree;
+    }
+
+    public virtual List<string> GetAllOcaPropertyNames() {
+      List<string> ret = new List<string>();
+      ret.Add("ObjectNumber");
+      return ret;
     }
   }
 

@@ -218,6 +218,13 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Lockable");
+      ret.Add("Role");
+      return ret;
+    }
+  
     /// <summary>
     //  Returns true if this object exists in the device.
     /// </summary>
@@ -635,6 +642,16 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Enabled");
+      ret.Add("Ports");
+      ret.Add("Label");
+      ret.Add("Owner");
+      ret.Add("Latency");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -796,6 +813,12 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("State");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -903,6 +926,12 @@ namespace DeusO.AES70.Controller {
         return "State";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("State");
+      return ret;
     }
   
   }
@@ -1248,6 +1277,13 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Position");
+      ret.Add("PositionNames");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -1374,6 +1410,12 @@ namespace DeusO.AES70.Controller {
         return "Gain";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Gain");
+      return ret;
     }
   
   }
@@ -1571,6 +1613,13 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Position");
+      ret.Add("MidpointGain");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -1697,6 +1746,12 @@ namespace DeusO.AES70.Controller {
         return "DelayTime";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("DelayTime");
+      return ret;
     }
   
   }
@@ -1857,6 +1912,12 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("DelayValue");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -1985,6 +2046,12 @@ namespace DeusO.AES70.Controller {
         return "Frequency";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Frequency");
+      return ret;
     }
   
   }
@@ -2343,6 +2410,16 @@ namespace DeusO.AES70.Controller {
         return "Parameter";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Frequency");
+      ret.Add("Passband");
+      ret.Add("Shape");
+      ret.Add("Order");
+      ret.Add("Parameter");
+      return ret;
     }
   
   }
@@ -2724,6 +2801,16 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Frequency");
+      ret.Add("Shape");
+      ret.Add("WidthParameter");
+      ret.Add("InBandGain");
+      ret.Add("ShapeParameter");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -2935,6 +3022,13 @@ namespace DeusO.AES70.Controller {
         return "MaxOrder";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("SampleRate");
+      ret.Add("MaxOrder");
+      return ret;
     }
   
   }
@@ -3154,6 +3248,14 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Length");
+      ret.Add("Coefficients");
+      ret.Add("SampleRate");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -3366,6 +3468,15 @@ namespace DeusO.AES70.Controller {
         return "TFMaxLength";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("TransferFunction");
+      ret.Add("SampleRate");
+      ret.Add("TFMinLength");
+      ret.Add("TFMaxLength");
+      return ret;
     }
   
   }
@@ -4221,6 +4332,25 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Triggered");
+      ret.Add("DynamicGain");
+      ret.Add("Function");
+      ret.Add("Ratio");
+      ret.Add("Threshold");
+      ret.Add("ThresholdPresentationUnits");
+      ret.Add("DetectorLaw");
+      ret.Add("AttackTime");
+      ret.Add("ReleaseTime");
+      ret.Add("HoldTime");
+      ret.Add("DynamicGainCeiling");
+      ret.Add("DynamicGainFloor");
+      ret.Add("KneeParameter");
+      ret.Add("Slope");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -4534,6 +4664,15 @@ namespace DeusO.AES70.Controller {
         return "HoldTime";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Law");
+      ret.Add("AttackTime");
+      ret.Add("ReleaseTime");
+      ret.Add("HoldTime");
+      return ret;
     }
   
   }
@@ -4999,6 +5138,17 @@ namespace DeusO.AES70.Controller {
         return "DynamicGainCeiling";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("nSegments");
+      ret.Add("Threshold");
+      ret.Add("Slope");
+      ret.Add("KneeParameter");
+      ret.Add("DynamicGainFloor");
+      ret.Add("DynamicGainCeiling");
+      return ret;
     }
   
   }
@@ -5566,6 +5716,19 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Frequency1");
+      ret.Add("Frequency2");
+      ret.Add("Level");
+      ret.Add("Waveform");
+      ret.Add("SweepType");
+      ret.Add("SweepTime");
+      ret.Add("SweepRepeat");
+      ret.Add("Generating");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -5808,6 +5971,12 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Temperature");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -5915,6 +6084,12 @@ namespace DeusO.AES70.Controller {
         return "active";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("active");
+      return ret;
     }
   
   }
@@ -6133,6 +6308,12 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Setting");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -6259,6 +6440,12 @@ namespace DeusO.AES70.Controller {
         return "Setting";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Setting");
+      return ret;
     }
   
   }
@@ -6389,6 +6576,12 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Setting");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -6515,6 +6708,12 @@ namespace DeusO.AES70.Controller {
         return "Setting";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Setting");
+      return ret;
     }
   
   }
@@ -6645,6 +6844,12 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Setting");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -6771,6 +6976,12 @@ namespace DeusO.AES70.Controller {
         return "Setting";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Setting");
+      return ret;
     }
   
   }
@@ -6901,6 +7112,12 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Setting");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -7026,6 +7243,12 @@ namespace DeusO.AES70.Controller {
         return "Setting";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Setting");
+      return ret;
     }
   
   }
@@ -7156,6 +7379,12 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Setting");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -7282,6 +7511,12 @@ namespace DeusO.AES70.Controller {
         return "Setting";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Setting");
+      return ret;
     }
   
   }
@@ -7412,6 +7647,12 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Setting");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -7539,6 +7780,12 @@ namespace DeusO.AES70.Controller {
         return "MaxLen";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("MaxLen");
+      return ret;
     }
   
   }
@@ -7728,6 +7975,12 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Bitstring");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -7809,6 +8062,12 @@ namespace DeusO.AES70.Controller {
         return "ReadingState";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("ReadingState");
+      return ret;
     }
   
   }
@@ -7910,6 +8169,12 @@ namespace DeusO.AES70.Controller {
         return "Reading";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Reading");
+      return ret;
     }
   
   }
@@ -8022,6 +8287,12 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Law");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -8125,6 +8396,12 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Reading");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -8226,6 +8503,12 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Reading");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -8325,6 +8608,12 @@ namespace DeusO.AES70.Controller {
         return "Reading";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Reading");
+      return ret;
     }
   
   }
@@ -8521,6 +8810,12 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Reading");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -8622,6 +8917,12 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Reading");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -8721,6 +9022,12 @@ namespace DeusO.AES70.Controller {
         return "Reading";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Reading");
+      return ret;
     }
   
   }
@@ -8858,6 +9165,12 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Reading");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -8957,6 +9270,12 @@ namespace DeusO.AES70.Controller {
         return "Reading";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Reading");
+      return ret;
     }
   
   }
@@ -9060,6 +9379,12 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Reading");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -9159,6 +9484,12 @@ namespace DeusO.AES70.Controller {
         return "Reading";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Reading");
+      return ret;
     }
   
   }
@@ -9262,6 +9593,12 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Reading");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -9361,6 +9698,12 @@ namespace DeusO.AES70.Controller {
         return "Reading";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Reading");
+      return ret;
     }
   
   }
@@ -9464,6 +9807,12 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Reading");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -9563,6 +9912,12 @@ namespace DeusO.AES70.Controller {
         return "Reading";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Reading");
+      return ret;
     }
   
   }
@@ -9666,6 +10021,12 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Reading");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -9767,6 +10128,12 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Reading");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -9866,6 +10233,12 @@ namespace DeusO.AES70.Controller {
         return "Reading";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Reading");
+      return ret;
     }
   
   }
@@ -9998,6 +10371,13 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("String");
+      ret.Add("MaxLen");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -10127,6 +10507,12 @@ namespace DeusO.AES70.Controller {
         return "BitString";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("BitString");
+      return ret;
     }
   
   }
@@ -10691,6 +11077,17 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Type");
+      ret.Add("Members");
+      ret.Add("SignalPaths");
+      ret.Add("MostRecentParamSetIdentifier");
+      ret.Add("GlobalType");
+      ret.Add("ONoMap");
+      return ret;
+    }
+  
     public async Task<OcaRoot[]> GetChildren() {
       var members = await GetMembers(); 
     
@@ -11044,6 +11441,15 @@ namespace DeusO.AES70.Controller {
         return "GlobalType";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("ProtoPorts");
+      ret.Add("ProtoMembers");
+      ret.Add("ProtoSignalPaths");
+      ret.Add("GlobalType");
+      return ret;
     }
   
   }
@@ -11583,6 +11989,15 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Members");
+      ret.Add("Proxy");
+      ret.Add("PortsPerRow");
+      ret.Add("PortsPerColumn");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -11787,6 +12202,13 @@ namespace DeusO.AES70.Controller {
         return "Owner";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Label");
+      ret.Add("Owner");
+      return ret;
     }
   
   }
@@ -12301,6 +12723,15 @@ namespace DeusO.AES70.Controller {
         return "Mode";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("ActuatorOrSensor");
+      ret.Add("Groups");
+      ret.Add("Citizens");
+      ret.Add("Mode");
+      return ret;
     }
   
   }
@@ -12822,6 +13253,18 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("State");
+      ret.Add("ObservedProperty");
+      ret.Add("Threshold");
+      ret.Add("Operator");
+      ret.Add("TwoWay");
+      ret.Add("Hysteresis");
+      ret.Add("Period");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -13110,6 +13553,13 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Access");
+      ret.Add("Volumes");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -13360,6 +13810,18 @@ namespace DeusO.AES70.Controller {
         return "Location";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Type");
+      ret.Add("ModelInfo");
+      ret.Add("State");
+      ret.Add("Charging");
+      ret.Add("LoadFractionAvailable");
+      ret.Add("StorageFractionAvailable");
+      ret.Add("Location");
+      return ret;
     }
   
   }
@@ -13900,6 +14362,18 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("State");
+      ret.Add("ObservedProperties");
+      ret.Add("Threshold");
+      ret.Add("Operator");
+      ret.Add("TwoWay");
+      ret.Add("Hysteresis");
+      ret.Add("Period");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -14356,6 +14830,18 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Status");
+      ret.Add("Slot");
+      ret.Add("TimeMode");
+      ret.Add("TimeUnits");
+      ret.Add("ClockONo");
+      ret.Add("StartTime");
+      ret.Add("Duration");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -14688,6 +15174,15 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Slot");
+      ret.Add("TimeMode");
+      ret.Add("StartTime");
+      ret.Add("Duration");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -14899,6 +15394,13 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("ID");
+      ret.Add("Tasks");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -15098,6 +15600,14 @@ namespace DeusO.AES70.Controller {
         return "Goal";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("RampedProperty");
+      ret.Add("InterpolationLaw");
+      ret.Add("Goal");
+      return ret;
     }
   
   }
@@ -15354,6 +15864,14 @@ namespace DeusO.AES70.Controller {
         return "CurrentRate";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Availability");
+      ret.Add("Offset");
+      ret.Add("CurrentRate");
+      return ret;
     }
   
   }
@@ -15666,6 +16184,17 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Availability");
+      ret.Add("Protocol");
+      ret.Add("Parameters");
+      ret.Add("ReferenceType");
+      ret.Add("ReferenceID");
+      ret.Add("SyncStatus");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -15836,6 +16365,13 @@ namespace DeusO.AES70.Controller {
         return "PositionAndRotationFlags";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("PositionAndRotation");
+      ret.Add("PositionAndRotationFlags");
+      return ret;
     }
   
   }
@@ -16139,6 +16675,17 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Label");
+      ret.Add("Owner");
+      ret.Add("ServiceID");
+      ret.Add("SystemInterfaces");
+      ret.Add("State");
+      ret.Add("ErrorCode");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -16216,6 +16763,12 @@ namespace DeusO.AES70.Controller {
         return "Protocol";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Protocol");
+      return ret;
     }
   
   }
@@ -17068,6 +17621,19 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Protocol");
+      ret.Add("Ports");
+      ret.Add("MaxSourceConnectors");
+      ret.Add("MaxSinkConnectors");
+      ret.Add("MaxPinsPerConnector");
+      ret.Add("MaxPortsPerPin");
+      ret.Add("AlignmentLevel");
+      ret.Add("AlignmentGain");
+      return ret;
+    }
+  
   }
   
   public class OcaMediaTransportNetwork : OcaMediaTransportNetworkBase, IRemoteObject
@@ -17648,6 +18214,24 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("ModelGUID");
+      ret.Add("SerialNumber");
+      ret.Add("ModelDescription");
+      ret.Add("DeviceName");
+      ret.Add("OcaVersion");
+      ret.Add("DeviceRole");
+      ret.Add("UserInventoryCode");
+      ret.Add("Enabled");
+      ret.Add("State");
+      ret.Add("ResetCause");
+      ret.Add("Message");
+      ret.Add("Managers");
+      ret.Add("DeviceRevisionID");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -17842,6 +18426,11 @@ namespace DeusO.AES70.Controller {
         return "secureControlData";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      return ret;
     }
   
   }
@@ -18122,6 +18711,12 @@ namespace DeusO.AES70.Controller {
         return "ComponentVersions";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("ComponentVersions");
+      return ret;
     }
   
   }
@@ -18505,6 +19100,11 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -18719,6 +19319,15 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("State");
+      ret.Add("PowerSupplies");
+      ret.Add("ActivePowerSupplies");
+      ret.Add("AutoState");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -18871,6 +19480,15 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Networks");
+      ret.Add("StreamNetworks");
+      ret.Add("ControlNetworks");
+      ret.Add("MediaTransportNetworks");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -19002,6 +19620,14 @@ namespace DeusO.AES70.Controller {
         return "Clock3s";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("ClockSourceTypesSupported");
+      ret.Add("Clocks");
+      ret.Add("Clock3s");
+      return ret;
     }
   
   }
@@ -19234,6 +19860,12 @@ namespace DeusO.AES70.Controller {
         return "CurrentPatch";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("CurrentPatch");
+      return ret;
     }
   
   }
@@ -19472,6 +20104,13 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("TimeSources");
+      ret.Add("CurrentDeviceTimeSource");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -19707,6 +20346,15 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("State");
+      ret.Add("Tasks");
+      ret.Add("TaskGroups");
+      ret.Add("Slots");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -19823,6 +20471,13 @@ namespace DeusO.AES70.Controller {
         return "AvailableDecodingSchemes";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("AvailableEncodingSchemes");
+      ret.Add("AvailableDecodingSchemes");
+      return ret;
     }
   
   }
@@ -20244,6 +20899,17 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("ConnectorPins");
+      ret.Add("IDAdvertised");
+      ret.Add("Network");
+      ret.Add("RemoteChannelID");
+      ret.Add("SourceOrSink");
+      ret.Add("Status");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -20577,6 +21243,19 @@ namespace DeusO.AES70.Controller {
         return "Statistics";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("LinkType");
+      ret.Add("IDAdvertised");
+      ret.Add("ControlProtocol");
+      ret.Add("MediaProtocol");
+      ret.Add("Status");
+      ret.Add("SystemInterfaces");
+      ret.Add("MediaPorts");
+      ret.Add("Statistics");
+      return ret;
     }
   
   }
@@ -20996,6 +21675,18 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("State");
+      ret.Add("RampedProperty");
+      ret.Add("TimeMode");
+      ret.Add("StartTime");
+      ret.Add("Duration");
+      ret.Add("InterpolationLaw");
+      ret.Add("Goal");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -21248,6 +21939,14 @@ namespace DeusO.AES70.Controller {
         return "LockState";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Type");
+      ret.Add("DomainID");
+      ret.Add("LockState");
+      return ret;
     }
   
   }
@@ -21796,6 +22495,22 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("ControlProtocol");
+      ret.Add("IDAdvertised");
+      ret.Add("LinkType");
+      ret.Add("MediaProtocol");
+      ret.Add("SignalChannelsSink");
+      ret.Add("SignalChannelsSource");
+      ret.Add("Statistics");
+      ret.Add("Status");
+      ret.Add("StreamConnectorsSink");
+      ret.Add("StreamConnectorsSource");
+      ret.Add("SystemInterfaces");
+      return ret;
+    }
+  
   }
   
   /// <summary>
@@ -22125,6 +22840,17 @@ namespace DeusO.AES70.Controller {
         return "Streams";
   
       return null;
+    }
+  
+    public override List<string> GetAllOcaPropertyNames() {
+      List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("IDAdvertised");
+      ret.Add("OwnerNetwork");
+      ret.Add("Pins");
+      ret.Add("SourceOrSink");
+      ret.Add("Status");
+      ret.Add("Streams");
+      return ret;
     }
   
   }
