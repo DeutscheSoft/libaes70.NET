@@ -10,7 +10,8 @@ TEST_LIBRARY_FILES = src/lib/TestHelpers.cs
 
 TEST_FILES = src/tests/microblink.cs\
 	     src/tests/keepalive.cs\
-	     src/tests/run_test.cs
+	     src/tests/run_test.cs\
+	     src/tests/exists.cs
 
 
 MCS = mcs -debug
