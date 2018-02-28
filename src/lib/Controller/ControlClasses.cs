@@ -218,6 +218,20 @@ namespace DeusO.AES70.Controller {
       return null;
     }
   
+    /// <summary>
+    //  Returns true if this object exists in the device.
+    /// </summary>
+    public async Task<bool> Exists() {
+      try {
+        await GetRole();
+        return true;
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.BadONo) {
+          return false;
+        }
+        throw;
+      }
+    }
   }
   
   /// <summary>

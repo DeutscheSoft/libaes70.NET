@@ -105,11 +105,15 @@ namespace DeusO.AES70.Controller {
 
     /// <summary>
     /// The security manager.
+    /// This object may not exist in the device.
+    /// To test if it is, call <see cref='OcaRoot.Exists'>
     /// </summary>
     public OcaSecurityManager SecurityManager;
 
     /// <summary>
     /// The firmware manager.
+    /// This object may not exist in the device.
+    /// To test if it is, call <see cref='OcaRoot.Exists'>
     /// </summary>
     public OcaFirmwareManager FirmwareManager;
 
@@ -121,46 +125,64 @@ namespace DeusO.AES70.Controller {
 
     /// <summary>
     /// The power manager.
+    /// This object may not exist in the device.
+    /// To test if it is, call <see cref='OcaRoot.Exists'>
     /// </summary>
     public OcaPowerManager PowerManager;
 
     /// <summary>
     /// The network manager.
+    /// This object may not exist in the device.
+    /// To test if it is, call <see cref='OcaRoot.Exists'>
     /// </summary>
     public OcaNetworkManager NetworkManager;
 
     /// <summary>
     /// The media clock manager.
+    /// This object may not exist in the device.
+    /// To test if it is, call <see cref='OcaRoot.Exists'>
     /// </summary>
     public OcaMediaClockManager MediaClockManager;
 
     /// <summary>
     /// The library manager.
+    /// This object may not exist in the device.
+    /// To test if it is, call <see cref='OcaRoot.Exists'>
     /// </summary>
     public OcaLibraryManager LibraryManager;
     
     /// <summary>
     /// The audio processing manager.
+    /// This object may not exist in the device.
+    /// To test if it is, call <see cref='OcaRoot.Exists'>
     /// </summary>
     public OcaAudioProcessingManager AudioProcessingManager;
 
     /// <summary>
     /// The device time manager.
+    /// This object may not exist in the device.
+    /// To test if it is, call <see cref='OcaRoot.Exists'>
     /// </summary>
     public OcaDeviceTimeManager DeviceTimeManager;
 
     /// <summary>
     /// The task manager.
+    /// This object may not exist in the device.
+    /// To test if it is, call <see cref='OcaRoot.Exists'>
     /// </summary>
     public OcaTaskManager TaskManager;
 
     /// <summary>
     /// The coding manager.
+    /// This object may not exist in the device.
+    /// To test if it is, call <see cref='OcaRoot.Exists'>
     /// </summary>
     public OcaCodingManager CodingManager;
 
     /// <summary>
     /// The diagnostics manager.
+    /// This object may not exist in the device.
+    /// To test if it is, call <see cref='OcaRoot.Exists'>
     /// </summary>
     public OcaDiagnosticManager DiagnosticManager;
     
