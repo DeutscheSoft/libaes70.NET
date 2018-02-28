@@ -40,6 +40,7 @@
     <Compile Include="..\..\src\tests\keepalive.cs" />
     <Compile Include="..\..\src\tests\microblink.cs" />
     <Compile Include="..\..\src\tests\exists.cs" />
+    <Compile Include="..\..\src\tests\print_tree.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
