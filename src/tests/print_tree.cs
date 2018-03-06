@@ -6,15 +6,6 @@ using System.Threading.Tasks;
 using System.Collections.Generic;
 
 public class PrintTree1 : DeviceTest {
-  private static void PropertyChanged(object sender, PropertyChangedEventArgs args) {
-
-    //Console.WriteLine("Property {1} changed to {2}", sender, args.PropertyName, sender.GetType().GetProperty(args.PropertyName).GetValue(sender, null));
-  }
-
-  private static void BitstringChanged(object sender, System.Collections.BitArray v) {
-    //Console.WriteLine("Bitstring changed.");
-  }
-
   public override async Task Run(Device device) {
     ObjectTree tree = await device.GetAllObjects();
 

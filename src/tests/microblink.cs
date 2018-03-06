@@ -5,11 +5,6 @@ using System.ComponentModel;
 using System.Threading.Tasks;
 
 public class MicroBlink : DeviceTest {
-  private static void PropertyChanged(object sender, PropertyChangedEventArgs args) {
-
-    //Console.WriteLine("Property {1} changed to {2}", sender, args.PropertyName, sender.GetType().GetProperty(args.PropertyName).GetValue(sender, null));
-  }
-
   private static void BitstringChanged(object sender, System.Collections.BitArray v) {
     //Console.WriteLine("Bitstring changed.");
   }
