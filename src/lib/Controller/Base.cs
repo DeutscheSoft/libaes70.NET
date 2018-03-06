@@ -11,6 +11,8 @@ namespace DeusO.AES70.Controller {
     Device GetDevice();
     uint GetObjectNumber();
     List<string> GetAllOcaPropertyNames();
+    Task<bool> PropertyExists(OcaPropertyID id);
+    Task<bool> PropertyExists(string name);
   }
 
   public interface IRemoteProperties<T> {
@@ -78,9 +80,25 @@ namespace DeusO.AES70.Controller {
     }
 
     public virtual List<string> GetAllOcaPropertyNames() {
-      List<string> ret = new List<string>();
-      ret.Add("ObjectNumber");
-      return ret;
+      return new List<string>();
+    }
+
+    public virtual OcaPropertyID? GetOcaPropertyID(string name) {
+      return null;
+    }
+
+    public virtual Task<bool> PropertyExists(OcaPropertyID id) {
+      return Task.FromResult(false);
+    }
+
+    public Task<bool> PropertyExists(string name) {
+      OcaPropertyID? id = GetOcaPropertyID(name);
+
+      if (id == null) {
+        return Task.FromResult(false);
+      } else {
+        return PropertyExists(id.Value);
+      }
     }
   }
 

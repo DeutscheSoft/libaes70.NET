@@ -219,6 +219,29 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "ClassID":
+        return new OcaPropertyID(1, 1);
+      case "ClassVersion":
+        return new OcaPropertyID(1, 2);
+      case "ObjectNumber":
+        return new OcaPropertyID(1, 3);
+      case "Lockable":
+        return new OcaPropertyID(1, 4);
+      case "Role":
+        return new OcaPropertyID(1, 5);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -228,6 +251,30 @@ namespace DeusO.AES70.Controller {
       ret.Add("Lockable");
       ret.Add("Role");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 1) return false;
+      if (id.DefLevel < 1) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 2), p);
+      } else     if (id.PropertyIndex == 5) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 5), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
     /// <summary>
@@ -648,6 +695,29 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Enabled":
+        return new OcaPropertyID(2, 1);
+      case "Ports":
+        return new OcaPropertyID(2, 2);
+      case "Label":
+        return new OcaPropertyID(2, 3);
+      case "Owner":
+        return new OcaPropertyID(2, 4);
+      case "Latency":
+        return new OcaPropertyID(2, 5);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -660,6 +730,36 @@ namespace DeusO.AES70.Controller {
       ret.Add("Owner");
       ret.Add("Latency");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 2) return false;
+      if (id.DefLevel < 2) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 5), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 8), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 10), p);
+      } else     if (id.PropertyIndex == 5) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 11), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -824,6 +924,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "State":
+        return new OcaPropertyID(4, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -832,6 +947,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("State");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -944,6 +1081,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "State":
+        return new OcaPropertyID(4, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -952,6 +1104,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("State");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -1298,6 +1472,25 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Position":
+        return new OcaPropertyID(4, 1);
+      case "PositionNames":
+        return new OcaPropertyID(4, 2);
+      case "PositionEnable":
+        return new OcaPropertyID(4, 3);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -1307,6 +1500,30 @@ namespace DeusO.AES70.Controller {
       ret.Add("Position");
       ret.Add("PositionNames");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -1438,6 +1655,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Gain":
+        return new OcaPropertyID(4, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -1446,6 +1678,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Gain");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -1644,6 +1898,23 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Position":
+        return new OcaPropertyID(4, 1);
+      case "MidpointGain":
+        return new OcaPropertyID(4, 2);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -1653,6 +1924,30 @@ namespace DeusO.AES70.Controller {
       ret.Add("Position");
       ret.Add("MidpointGain");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -1784,6 +2079,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "DelayTime":
+        return new OcaPropertyID(4, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -1792,6 +2102,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("DelayTime");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -1953,6 +2285,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "DelayValue":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -1961,6 +2308,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("DelayValue");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -2094,6 +2463,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Frequency":
+        return new OcaPropertyID(4, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -2102,6 +2486,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Frequency");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -2463,6 +2869,29 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Frequency":
+        return new OcaPropertyID(4, 1);
+      case "Passband":
+        return new OcaPropertyID(4, 2);
+      case "Shape":
+        return new OcaPropertyID(4, 3);
+      case "Order":
+        return new OcaPropertyID(4, 4);
+      case "Parameter":
+        return new OcaPropertyID(4, 5);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -2475,6 +2904,36 @@ namespace DeusO.AES70.Controller {
       ret.Add("Order");
       ret.Add("Parameter");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
+      } else     if (id.PropertyIndex == 5) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -2857,6 +3316,29 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Frequency":
+        return new OcaPropertyID(4, 1);
+      case "Shape":
+        return new OcaPropertyID(4, 2);
+      case "WidthParameter":
+        return new OcaPropertyID(4, 3);
+      case "InBandGain":
+        return new OcaPropertyID(4, 4);
+      case "ShapeParameter":
+        return new OcaPropertyID(4, 5);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -2869,6 +3351,36 @@ namespace DeusO.AES70.Controller {
       ret.Add("InBandGain");
       ret.Add("ShapeParameter");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
+      } else     if (id.PropertyIndex == 5) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -3085,6 +3597,27 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "A":
+        return new OcaPropertyID(4, 1);
+      case "B":
+        return new OcaPropertyID(4, 2);
+      case "SampleRate":
+        return new OcaPropertyID(4, 3);
+      case "MaxOrder":
+        return new OcaPropertyID(4, 4);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -3094,6 +3627,30 @@ namespace DeusO.AES70.Controller {
       ret.Add("SampleRate");
       ret.Add("MaxOrder");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -3314,6 +3871,25 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Length":
+        return new OcaPropertyID(4, 1);
+      case "Coefficients":
+        return new OcaPropertyID(4, 2);
+      case "SampleRate":
+        return new OcaPropertyID(4, 3);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -3324,6 +3900,32 @@ namespace DeusO.AES70.Controller {
       ret.Add("Coefficients");
       ret.Add("SampleRate");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -3541,6 +4143,27 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "TransferFunction":
+        return new OcaPropertyID(4, 1);
+      case "SampleRate":
+        return new OcaPropertyID(4, 2);
+      case "TFMinLength":
+        return new OcaPropertyID(4, 3);
+      case "TFMaxLength":
+        return new OcaPropertyID(4, 4);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -3552,6 +4175,34 @@ namespace DeusO.AES70.Controller {
       ret.Add("TFMinLength");
       ret.Add("TFMaxLength");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -4408,6 +5059,47 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Triggered":
+        return new OcaPropertyID(4, 1);
+      case "DynamicGain":
+        return new OcaPropertyID(4, 2);
+      case "Function":
+        return new OcaPropertyID(4, 3);
+      case "Ratio":
+        return new OcaPropertyID(4, 4);
+      case "Threshold":
+        return new OcaPropertyID(4, 5);
+      case "ThresholdPresentationUnits":
+        return new OcaPropertyID(4, 6);
+      case "DetectorLaw":
+        return new OcaPropertyID(4, 7);
+      case "AttackTime":
+        return new OcaPropertyID(4, 8);
+      case "ReleaseTime":
+        return new OcaPropertyID(4, 9);
+      case "HoldTime":
+        return new OcaPropertyID(4, 10);
+      case "DynamicGainCeiling":
+        return new OcaPropertyID(4, 11);
+      case "DynamicGainFloor":
+        return new OcaPropertyID(4, 12);
+      case "KneeParameter":
+        return new OcaPropertyID(4, 13);
+      case "Slope":
+        return new OcaPropertyID(4, 14);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -4429,6 +5121,54 @@ namespace DeusO.AES70.Controller {
       ret.Add("KneeParameter");
       ret.Add("Slope");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
+      } else     if (id.PropertyIndex == 5) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
+      } else     if (id.PropertyIndex == 6) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
+      } else     if (id.PropertyIndex == 7) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 11), p);
+      } else     if (id.PropertyIndex == 8) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 13), p);
+      } else     if (id.PropertyIndex == 9) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 15), p);
+      } else     if (id.PropertyIndex == 10) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 17), p);
+      } else     if (id.PropertyIndex == 11) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 21), p);
+      } else     if (id.PropertyIndex == 12) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 19), p);
+      } else     if (id.PropertyIndex == 13) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 23), p);
+      } else     if (id.PropertyIndex == 14) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 25), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -4747,6 +5487,27 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Law":
+        return new OcaPropertyID(4, 1);
+      case "AttackTime":
+        return new OcaPropertyID(4, 2);
+      case "ReleaseTime":
+        return new OcaPropertyID(4, 3);
+      case "HoldTime":
+        return new OcaPropertyID(4, 4);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -4758,6 +5519,34 @@ namespace DeusO.AES70.Controller {
       ret.Add("ReleaseTime");
       ret.Add("HoldTime");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -5226,6 +6015,31 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "nSegments":
+        return new OcaPropertyID(4, 1);
+      case "Threshold":
+        return new OcaPropertyID(4, 2);
+      case "Slope":
+        return new OcaPropertyID(4, 3);
+      case "KneeParameter":
+        return new OcaPropertyID(4, 4);
+      case "DynamicGainFloor":
+        return new OcaPropertyID(4, 5);
+      case "DynamicGainCeiling":
+        return new OcaPropertyID(4, 6);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -5239,6 +6053,38 @@ namespace DeusO.AES70.Controller {
       ret.Add("DynamicGainFloor");
       ret.Add("DynamicGainCeiling");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
+      } else     if (id.PropertyIndex == 5) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 11), p);
+      } else     if (id.PropertyIndex == 6) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -5807,6 +6653,35 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Frequency1":
+        return new OcaPropertyID(4, 1);
+      case "Frequency2":
+        return new OcaPropertyID(4, 2);
+      case "Level":
+        return new OcaPropertyID(4, 3);
+      case "Waveform":
+        return new OcaPropertyID(4, 4);
+      case "SweepType":
+        return new OcaPropertyID(4, 5);
+      case "SweepTime":
+        return new OcaPropertyID(4, 6);
+      case "SweepRepeat":
+        return new OcaPropertyID(4, 7);
+      case "Generating":
+        return new OcaPropertyID(4, 8);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -5822,6 +6697,42 @@ namespace DeusO.AES70.Controller {
       ret.Add("SweepRepeat");
       ret.Add("Generating");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
+      } else     if (id.PropertyIndex == 5) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
+      } else     if (id.PropertyIndex == 6) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 11), p);
+      } else     if (id.PropertyIndex == 7) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 13), p);
+      } else     if (id.PropertyIndex == 8) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 15), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -6067,6 +6978,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Temperature":
+        return new OcaPropertyID(4, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -6075,6 +7001,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Temperature");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -6187,6 +7135,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "active":
+        return new OcaPropertyID(4, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -6195,6 +7158,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("active");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -6414,6 +7399,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Setting":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -6422,6 +7422,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Setting");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -6553,6 +7575,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Setting":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -6561,6 +7598,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Setting");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -6692,6 +7751,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Setting":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -6700,6 +7774,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Setting");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -6831,6 +7927,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Setting":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -6839,6 +7950,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Setting");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -6970,6 +8103,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Setting":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -6978,6 +8126,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Setting");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -7109,6 +8279,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Setting":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -7117,6 +8302,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Setting");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -7248,6 +8455,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Setting":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -7256,6 +8478,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Setting");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -7386,6 +8630,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Setting":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -7394,6 +8653,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Setting");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -7525,6 +8806,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Setting":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -7533,6 +8829,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Setting");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -7664,6 +8982,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Setting":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -7672,6 +9005,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Setting");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -7803,6 +9158,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Setting":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -7811,6 +9181,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Setting");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -7943,6 +9335,23 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Setting":
+        return new OcaPropertyID(5, 1);
+      case "MaxLen":
+        return new OcaPropertyID(5, 2);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -7951,6 +9360,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("MaxLen");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 3), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -8141,6 +9572,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Bitstring":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -8149,6 +9595,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Bitstring");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 4), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -8235,6 +9703,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "ReadingState":
+        return new OcaPropertyID(3, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -8243,6 +9726,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("ReadingState");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -8347,6 +9852,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Reading":
+        return new OcaPropertyID(4, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -8355,6 +9875,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -8468,6 +10010,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Law":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -8476,6 +10033,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Law");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -8582,6 +10161,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Reading":
+        return new OcaPropertyID(4, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -8590,6 +10184,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -8694,6 +10310,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Reading":
+        return new OcaPropertyID(4, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -8702,6 +10333,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -8806,6 +10459,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Reading":
+        return new OcaPropertyID(4, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -8814,6 +10482,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -9011,6 +10701,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Reading":
+        return new OcaPropertyID(4, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -9019,6 +10724,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -9123,6 +10850,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Reading":
+        return new OcaPropertyID(4, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -9131,6 +10873,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -9235,6 +10999,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Reading":
+        return new OcaPropertyID(4, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -9243,6 +11022,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -9381,6 +11182,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Reading":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -9389,6 +11205,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -9493,6 +11331,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Reading":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -9501,6 +11354,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -9605,6 +11480,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Reading":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -9613,6 +11503,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -9717,6 +11629,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Reading":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -9725,6 +11652,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -9829,6 +11778,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Reading":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -9837,6 +11801,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -9941,6 +11927,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Reading":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -9949,6 +11950,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -10053,6 +12076,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Reading":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -10061,6 +12099,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -10165,6 +12225,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Reading":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -10173,6 +12248,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -10277,6 +12374,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Reading":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -10285,6 +12397,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -10389,6 +12523,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Reading":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -10397,6 +12546,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -10501,6 +12672,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Reading":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -10509,6 +12695,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Reading");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -10642,6 +12850,23 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "String":
+        return new OcaPropertyID(5, 1);
+      case "MaxLen":
+        return new OcaPropertyID(5, 2);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -10651,6 +12876,30 @@ namespace DeusO.AES70.Controller {
       ret.Add("String");
       ret.Add("MaxLen");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -10785,6 +13034,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "BitString":
+        return new OcaPropertyID(5, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -10793,6 +13057,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("BitString");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 5) return false;
+      if (id.DefLevel < 5) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 3), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -11358,6 +13644,31 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Type":
+        return new OcaPropertyID(3, 1);
+      case "Members":
+        return new OcaPropertyID(3, 2);
+      case "SignalPaths":
+        return new OcaPropertyID(3, 3);
+      case "MostRecentParamSetIdentifier":
+        return new OcaPropertyID(3, 4);
+      case "GlobalType":
+        return new OcaPropertyID(3, 5);
+      case "ONoMap":
+        return new OcaPropertyID(3, 6);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -11371,6 +13682,38 @@ namespace DeusO.AES70.Controller {
       ret.Add("GlobalType");
       ret.Add("ONoMap");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+      } else     if (id.PropertyIndex == 5) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
+      } else     if (id.PropertyIndex == 6) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 16), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
     public async Task<OcaRoot[]> GetChildren() {
@@ -11729,6 +14072,27 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "ProtoPorts":
+        return new OcaPropertyID(3, 1);
+      case "ProtoMembers":
+        return new OcaPropertyID(3, 2);
+      case "ProtoSignalPaths":
+        return new OcaPropertyID(3, 3);
+      case "GlobalType":
+        return new OcaPropertyID(3, 4);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -11740,6 +14104,34 @@ namespace DeusO.AES70.Controller {
       ret.Add("ProtoSignalPaths");
       ret.Add("GlobalType");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -12280,6 +14672,35 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "X":
+        return new OcaPropertyID(3, 1);
+      case "Y":
+        return new OcaPropertyID(3, 2);
+      case "xSize":
+        return new OcaPropertyID(3, 3);
+      case "ySize":
+        return new OcaPropertyID(3, 4);
+      case "Members":
+        return new OcaPropertyID(3, 5);
+      case "Proxy":
+        return new OcaPropertyID(3, 6);
+      case "PortsPerRow":
+        return new OcaPropertyID(3, 7);
+      case "PortsPerColumn":
+        return new OcaPropertyID(3, 8);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -12291,6 +14712,34 @@ namespace DeusO.AES70.Controller {
       ret.Add("PortsPerRow");
       ret.Add("PortsPerColumn");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 5) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      } else     if (id.PropertyIndex == 6) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+      } else     if (id.PropertyIndex == 7) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+      } else     if (id.PropertyIndex == 8) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -12500,6 +14949,23 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Label":
+        return new OcaPropertyID(2, 1);
+      case "Owner":
+        return new OcaPropertyID(2, 2);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -12509,6 +14975,30 @@ namespace DeusO.AES70.Controller {
       ret.Add("Label");
       ret.Add("Owner");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 2) return false;
+      if (id.DefLevel < 2) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 3), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -13026,6 +15516,29 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "ActuatorOrSensor":
+        return new OcaPropertyID(3, 1);
+      case "Groups":
+        return new OcaPropertyID(3, 2);
+      case "Citizens":
+        return new OcaPropertyID(3, 3);
+      case "Enrollments":
+        return new OcaPropertyID(3, 4);
+      case "Mode":
+        return new OcaPropertyID(3, 5);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -13037,6 +15550,34 @@ namespace DeusO.AES70.Controller {
       ret.Add("Citizens");
       ret.Add("Mode");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
+      } else     if (id.PropertyIndex == 5) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -13559,6 +16100,33 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "State":
+        return new OcaPropertyID(3, 1);
+      case "ObservedProperty":
+        return new OcaPropertyID(3, 2);
+      case "Threshold":
+        return new OcaPropertyID(3, 3);
+      case "Operator":
+        return new OcaPropertyID(3, 4);
+      case "TwoWay":
+        return new OcaPropertyID(3, 5);
+      case "Hysteresis":
+        return new OcaPropertyID(3, 6);
+      case "Period":
+        return new OcaPropertyID(3, 7);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -13573,6 +16141,40 @@ namespace DeusO.AES70.Controller {
       ret.Add("Hysteresis");
       ret.Add("Period");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      } else     if (id.PropertyIndex == 5) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+      } else     if (id.PropertyIndex == 6) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+      } else     if (id.PropertyIndex == 7) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -13864,6 +16466,25 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "DataType":
+        return new OcaPropertyID(3, 1);
+      case "Access":
+        return new OcaPropertyID(3, 2);
+      case "Volumes":
+        return new OcaPropertyID(3, 3);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -13873,6 +16494,30 @@ namespace DeusO.AES70.Controller {
       ret.Add("Access");
       ret.Add("Volumes");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -14128,6 +16773,33 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Type":
+        return new OcaPropertyID(3, 1);
+      case "ModelInfo":
+        return new OcaPropertyID(3, 2);
+      case "State":
+        return new OcaPropertyID(3, 3);
+      case "Charging":
+        return new OcaPropertyID(3, 4);
+      case "LoadFractionAvailable":
+        return new OcaPropertyID(3, 5);
+      case "StorageFractionAvailable":
+        return new OcaPropertyID(3, 6);
+      case "Location":
+        return new OcaPropertyID(3, 7);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -14142,6 +16814,40 @@ namespace DeusO.AES70.Controller {
       ret.Add("StorageFractionAvailable");
       ret.Add("Location");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      } else     if (id.PropertyIndex == 5) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+      } else     if (id.PropertyIndex == 6) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      } else     if (id.PropertyIndex == 7) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -14683,6 +17389,33 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "State":
+        return new OcaPropertyID(3, 1);
+      case "ObservedProperties":
+        return new OcaPropertyID(3, 2);
+      case "Threshold":
+        return new OcaPropertyID(3, 3);
+      case "Operator":
+        return new OcaPropertyID(3, 4);
+      case "TwoWay":
+        return new OcaPropertyID(3, 5);
+      case "Hysteresis":
+        return new OcaPropertyID(3, 6);
+      case "Period":
+        return new OcaPropertyID(3, 7);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -14697,6 +17430,40 @@ namespace DeusO.AES70.Controller {
       ret.Add("Hysteresis");
       ret.Add("Period");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      } else     if (id.PropertyIndex == 5) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+      } else     if (id.PropertyIndex == 6) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+      } else     if (id.PropertyIndex == 7) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -15156,6 +17923,33 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Status":
+        return new OcaPropertyID(3, 1);
+      case "Slot":
+        return new OcaPropertyID(3, 2);
+      case "TimeMode":
+        return new OcaPropertyID(3, 3);
+      case "TimeUnits":
+        return new OcaPropertyID(3, 4);
+      case "ClockONo":
+        return new OcaPropertyID(3, 5);
+      case "StartTime":
+        return new OcaPropertyID(3, 6);
+      case "Duration":
+        return new OcaPropertyID(3, 7);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -15170,6 +17964,40 @@ namespace DeusO.AES70.Controller {
       ret.Add("StartTime");
       ret.Add("Duration");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      } else     if (id.PropertyIndex == 5) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+      } else     if (id.PropertyIndex == 6) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+      } else     if (id.PropertyIndex == 7) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -15505,6 +18333,27 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Slot":
+        return new OcaPropertyID(3, 1);
+      case "TimeMode":
+        return new OcaPropertyID(3, 2);
+      case "StartTime":
+        return new OcaPropertyID(3, 3);
+      case "Duration":
+        return new OcaPropertyID(3, 4);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -15516,6 +18365,34 @@ namespace DeusO.AES70.Controller {
       ret.Add("StartTime");
       ret.Add("Duration");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -15730,6 +18607,23 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "ID":
+        return new OcaPropertyID(3, 1);
+      case "Tasks":
+        return new OcaPropertyID(3, 2);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -15739,6 +18633,30 @@ namespace DeusO.AES70.Controller {
       ret.Add("ID");
       ret.Add("Tasks");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -15943,6 +18861,25 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "RampedProperty":
+        return new OcaPropertyID(4, 1);
+      case "InterpolationLaw":
+        return new OcaPropertyID(4, 2);
+      case "Goal":
+        return new OcaPropertyID(4, 3);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -15953,6 +18890,32 @@ namespace DeusO.AES70.Controller {
       ret.Add("InterpolationLaw");
       ret.Add("Goal");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 4) return false;
+      if (id.DefLevel < 4) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -16212,6 +19175,27 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Availability":
+        return new OcaPropertyID(3, 1);
+      case "TimeSourceONo":
+        return new OcaPropertyID(3, 2);
+      case "Offset":
+        return new OcaPropertyID(3, 3);
+      case "CurrentRate":
+        return new OcaPropertyID(3, 4);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -16222,6 +19206,32 @@ namespace DeusO.AES70.Controller {
       ret.Add("Offset");
       ret.Add("CurrentRate");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -16535,6 +19545,31 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Availability":
+        return new OcaPropertyID(3, 1);
+      case "Protocol":
+        return new OcaPropertyID(3, 2);
+      case "Parameters":
+        return new OcaPropertyID(3, 3);
+      case "ReferenceType":
+        return new OcaPropertyID(3, 4);
+      case "ReferenceID":
+        return new OcaPropertyID(3, 5);
+      case "SyncStatus":
+        return new OcaPropertyID(3, 6);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -16548,6 +19583,38 @@ namespace DeusO.AES70.Controller {
       ret.Add("ReferenceID");
       ret.Add("SyncStatus");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+      } else     if (id.PropertyIndex == 5) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
+      } else     if (id.PropertyIndex == 6) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -16723,6 +19790,23 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "PositionAndRotation":
+        return new OcaPropertyID(3, 1);
+      case "PositionAndRotationFlags":
+        return new OcaPropertyID(3, 2);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -16732,6 +19816,30 @@ namespace DeusO.AES70.Controller {
       ret.Add("PositionAndRotation");
       ret.Add("PositionAndRotationFlags");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -17036,6 +20144,31 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Label":
+        return new OcaPropertyID(2, 1);
+      case "Owner":
+        return new OcaPropertyID(2, 2);
+      case "ServiceID":
+        return new OcaPropertyID(2, 3);
+      case "SystemInterfaces":
+        return new OcaPropertyID(2, 4);
+      case "State":
+        return new OcaPropertyID(2, 5);
+      case "ErrorCode":
+        return new OcaPropertyID(2, 6);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -17049,6 +20182,38 @@ namespace DeusO.AES70.Controller {
       ret.Add("State");
       ret.Add("ErrorCode");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 2) return false;
+      if (id.DefLevel < 2) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 3), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 4), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 6), p);
+      } else     if (id.PropertyIndex == 5) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 7), p);
+      } else     if (id.PropertyIndex == 6) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 8), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -17131,6 +20296,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Protocol":
+        return new OcaPropertyID(3, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -17139,6 +20319,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Protocol");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -17992,6 +21194,35 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Protocol":
+        return new OcaPropertyID(3, 1);
+      case "Ports":
+        return new OcaPropertyID(3, 2);
+      case "MaxSourceConnectors":
+        return new OcaPropertyID(3, 3);
+      case "MaxSinkConnectors":
+        return new OcaPropertyID(3, 4);
+      case "MaxPinsPerConnector":
+        return new OcaPropertyID(3, 5);
+      case "MaxPortsPerPin":
+        return new OcaPropertyID(3, 6);
+      case "AlignmentLevel":
+        return new OcaPropertyID(3, 7);
+      case "AlignmentGain":
+        return new OcaPropertyID(3, 8);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -18007,6 +21238,42 @@ namespace DeusO.AES70.Controller {
       ret.Add("AlignmentLevel");
       ret.Add("AlignmentGain");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+      } else     if (id.PropertyIndex == 5) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      } else     if (id.PropertyIndex == 6) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
+      } else     if (id.PropertyIndex == 7) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 23), p);
+      } else     if (id.PropertyIndex == 8) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 24), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -18590,6 +21857,47 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "ModelGUID":
+        return new OcaPropertyID(3, 1);
+      case "SerialNumber":
+        return new OcaPropertyID(3, 2);
+      case "ModelDescription":
+        return new OcaPropertyID(3, 3);
+      case "DeviceName":
+        return new OcaPropertyID(3, 4);
+      case "OcaVersion":
+        return new OcaPropertyID(3, 5);
+      case "DeviceRole":
+        return new OcaPropertyID(3, 6);
+      case "UserInventoryCode":
+        return new OcaPropertyID(3, 7);
+      case "Enabled":
+        return new OcaPropertyID(3, 8);
+      case "State":
+        return new OcaPropertyID(3, 9);
+      case "Busy":
+        return new OcaPropertyID(3, 10);
+      case "ResetCause":
+        return new OcaPropertyID(3, 11);
+      case "Message":
+        return new OcaPropertyID(3, 12);
+      case "Managers":
+        return new OcaPropertyID(3, 13);
+      case "DeviceRevisionID":
+        return new OcaPropertyID(3, 14);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -18610,6 +21918,52 @@ namespace DeusO.AES70.Controller {
       ret.Add("Managers");
       ret.Add("DeviceRevisionID");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+      } else     if (id.PropertyIndex == 5) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
+      } else     if (id.PropertyIndex == 6) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      } else     if (id.PropertyIndex == 7) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+      } else     if (id.PropertyIndex == 8) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+      } else     if (id.PropertyIndex == 9) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
+      } else     if (id.PropertyIndex == 11) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
+      } else     if (id.PropertyIndex == 12) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 17), p);
+      } else     if (id.PropertyIndex == 13) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 19), p);
+      } else     if (id.PropertyIndex == 14) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 20), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -18809,6 +22163,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "secureControlData":
+        return new OcaPropertyID(3, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -18816,6 +22185,13 @@ namespace DeusO.AES70.Controller {
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      return false;
     }
   
   }
@@ -19099,6 +22475,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "ComponentVersions":
+        return new OcaPropertyID(3, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -19107,6 +22498,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("ComponentVersions");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -19491,6 +22904,21 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "State":
+        return new OcaPropertyID(3, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -19498,6 +22926,13 @@ namespace DeusO.AES70.Controller {
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      return false;
     }
   
   }
@@ -19715,6 +23150,29 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "State":
+        return new OcaPropertyID(3, 1);
+      case "PowerSupplies":
+        return new OcaPropertyID(3, 2);
+      case "ActivePowerSupplies":
+        return new OcaPropertyID(3, 3);
+      case "AutoState":
+        return new OcaPropertyID(3, 4);
+      case "TargetState":
+        return new OcaPropertyID(3, 5);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -19726,6 +23184,34 @@ namespace DeusO.AES70.Controller {
       ret.Add("ActivePowerSupplies");
       ret.Add("AutoState");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -19881,6 +23367,27 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Networks":
+        return new OcaPropertyID(3, 1);
+      case "StreamNetworks":
+        return new OcaPropertyID(3, 2);
+      case "ControlNetworks":
+        return new OcaPropertyID(3, 3);
+      case "MediaTransportNetworks":
+        return new OcaPropertyID(3, 4);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -19892,6 +23399,34 @@ namespace DeusO.AES70.Controller {
       ret.Add("ControlNetworks");
       ret.Add("MediaTransportNetworks");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -20028,6 +23563,25 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "ClockSourceTypesSupported":
+        return new OcaPropertyID(3, 1);
+      case "Clocks":
+        return new OcaPropertyID(3, 2);
+      case "Clock3s":
+        return new OcaPropertyID(3, 3);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -20038,6 +23592,32 @@ namespace DeusO.AES70.Controller {
       ret.Add("Clocks");
       ret.Add("Clock3s");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -20273,6 +23853,25 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "PatchLibraries":
+        return new OcaPropertyID(3, 1);
+      case "ParsetLibraries":
+        return new OcaPropertyID(3, 2);
+      case "CurrentPatch":
+        return new OcaPropertyID(3, 3);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -20281,6 +23880,28 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("CurrentPatch");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -20520,6 +24141,23 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "TimeSources":
+        return new OcaPropertyID(3, 1);
+      case "CurrentDeviceTimeSource":
+        return new OcaPropertyID(3, 1);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -20529,6 +24167,30 @@ namespace DeusO.AES70.Controller {
       ret.Add("TimeSources");
       ret.Add("CurrentDeviceTimeSource");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      } else     if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -20767,6 +24429,27 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "State":
+        return new OcaPropertyID(3, 1);
+      case "Tasks":
+        return new OcaPropertyID(3, 2);
+      case "TaskGroups":
+        return new OcaPropertyID(3, 3);
+      case "Slots":
+        return new OcaPropertyID(3, 4);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -20778,6 +24461,34 @@ namespace DeusO.AES70.Controller {
       ret.Add("TaskGroups");
       ret.Add("Slots");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -20899,6 +24610,23 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "AvailableEncodingSchemes":
+        return new OcaPropertyID(3, 1);
+      case "AvailableDecodingSchemes":
+        return new OcaPropertyID(3, 2);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -20908,6 +24636,30 @@ namespace DeusO.AES70.Controller {
       ret.Add("AvailableEncodingSchemes");
       ret.Add("AvailableDecodingSchemes");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -21330,6 +25082,31 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "ConnectorPins":
+        return new OcaPropertyID(3, 3);
+      case "IDAdvertised":
+        return new OcaPropertyID(3, 1);
+      case "Network":
+        return new OcaPropertyID(3, 2);
+      case "RemoteChannelID":
+        return new OcaPropertyID(3, 4);
+      case "SourceOrSink":
+        return new OcaPropertyID(3, 5);
+      case "Status":
+        return new OcaPropertyID(3, 6);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -21343,6 +25120,38 @@ namespace DeusO.AES70.Controller {
       ret.Add("SourceOrSink");
       ret.Add("Status");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      } else     if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
+      } else     if (id.PropertyIndex == 5) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
+      } else     if (id.PropertyIndex == 6) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -21681,6 +25490,35 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "LinkType":
+        return new OcaPropertyID(3, 1);
+      case "IDAdvertised":
+        return new OcaPropertyID(3, 2);
+      case "ControlProtocol":
+        return new OcaPropertyID(3, 3);
+      case "MediaProtocol":
+        return new OcaPropertyID(3, 4);
+      case "Status":
+        return new OcaPropertyID(3, 5);
+      case "SystemInterfaces":
+        return new OcaPropertyID(3, 6);
+      case "MediaPorts":
+        return new OcaPropertyID(3, 7);
+      case "Statistics":
+        return new OcaPropertyID(3, 8);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -21696,6 +25534,42 @@ namespace DeusO.AES70.Controller {
       ret.Add("MediaPorts");
       ret.Add("Statistics");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      } else     if (id.PropertyIndex == 5) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+      } else     if (id.PropertyIndex == 6) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+      } else     if (id.PropertyIndex == 7) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+      } else     if (id.PropertyIndex == 8) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -22116,6 +25990,33 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "State":
+        return new OcaPropertyID(3, 1);
+      case "RampedProperty":
+        return new OcaPropertyID(3, 2);
+      case "TimeMode":
+        return new OcaPropertyID(3, 3);
+      case "StartTime":
+        return new OcaPropertyID(3, 4);
+      case "Duration":
+        return new OcaPropertyID(3, 5);
+      case "InterpolationLaw":
+        return new OcaPropertyID(3, 6);
+      case "Goal":
+        return new OcaPropertyID(3, 7);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -22130,6 +26031,40 @@ namespace DeusO.AES70.Controller {
       ret.Add("InterpolationLaw");
       ret.Add("Goal");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      } else     if (id.PropertyIndex == 5) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+      } else     if (id.PropertyIndex == 6) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+      } else     if (id.PropertyIndex == 7) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -22387,6 +26322,29 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "Type":
+        return new OcaPropertyID(3, 1);
+      case "DomainID":
+        return new OcaPropertyID(3, 2);
+      case "RatesSupported":
+        return new OcaPropertyID(3, 3);
+      case "CurrentRate":
+        return new OcaPropertyID(3, 4);
+      case "LockState":
+        return new OcaPropertyID(3, 5);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -22397,6 +26355,32 @@ namespace DeusO.AES70.Controller {
       ret.Add("DomainID");
       ret.Add("LockState");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      } else     if (id.PropertyIndex == 5) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -22946,6 +26930,41 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "ControlProtocol":
+        return new OcaPropertyID(3, 3);
+      case "IDAdvertised":
+        return new OcaPropertyID(3, 2);
+      case "LinkType":
+        return new OcaPropertyID(3, 1);
+      case "MediaProtocol":
+        return new OcaPropertyID(3, 4);
+      case "SignalChannelsSink":
+        return new OcaPropertyID(3, 10);
+      case "SignalChannelsSource":
+        return new OcaPropertyID(3, 9);
+      case "Statistics":
+        return new OcaPropertyID(3, 11);
+      case "Status":
+        return new OcaPropertyID(3, 5);
+      case "StreamConnectorsSink":
+        return new OcaPropertyID(3, 8);
+      case "StreamConnectorsSource":
+        return new OcaPropertyID(3, 7);
+      case "SystemInterfaces":
+        return new OcaPropertyID(3, 6);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -22964,6 +26983,48 @@ namespace DeusO.AES70.Controller {
       ret.Add("StreamConnectorsSource");
       ret.Add("SystemInterfaces");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+      } else     if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      } else     if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      } else     if (id.PropertyIndex == 10) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 17), p);
+      } else     if (id.PropertyIndex == 9) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
+      } else     if (id.PropertyIndex == 11) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      } else     if (id.PropertyIndex == 5) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+      } else     if (id.PropertyIndex == 8) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
+      } else     if (id.PropertyIndex == 7) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+      } else     if (id.PropertyIndex == 6) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
@@ -23298,6 +27359,31 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
+    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
+    /// If the a property with the given name does not exist, null is
+    /// returned.
+    /// </summary>
+    public override OcaPropertyID? GetOcaPropertyID(string name) {
+  
+      switch (name) {
+      case "IDAdvertised":
+        return new OcaPropertyID(3, 2);
+      case "OwnerNetwork":
+        return new OcaPropertyID(3, 1);
+      case "Pins":
+        return new OcaPropertyID(3, 5);
+      case "SourceOrSink":
+        return new OcaPropertyID(3, 3);
+      case "Status":
+        return new OcaPropertyID(3, 6);
+      case "Streams":
+        return new OcaPropertyID(3, 4);
+      }
+      
+      return base.GetOcaPropertyID(name);
+    }
+  
+    /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
     /// a corresponding getter exists.
@@ -23311,6 +27397,38 @@ namespace DeusO.AES70.Controller {
       ret.Add("Status");
       ret.Add("Streams");
       return ret;
+    }
+  
+    public async override Task<bool> PropertyExists(OcaPropertyID id) {
+      if (id.DefLevel > 3) return false;
+      if (id.DefLevel < 3) return await base.PropertyExists(id);
+  
+      Response response;
+      Parameters p = new Parameters();
+      
+      if (id.PropertyIndex == 2) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      } else     if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
+      } else     if (id.PropertyIndex == 5) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      } else     if (id.PropertyIndex == 6) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+      } else     {
+        return false;
+      }
+  
+      if (response.status == OcaStatus.OK) {
+        return true;
+      } else if (response.status == OcaStatus.NotImplemented) {
+        return false;
+      }
+  
+      throw new CommandError(response.status);
     }
   
   }
