@@ -61,7 +61,10 @@ public class DeviceTest {
         if (closed_t.IsCompleted) {
           fail("Closed by peer.");
         }
+
       }
+      if (run_t.Exception != null)
+        throw run_t.Exception;
     } catch (Exception e) {
       Console.WriteLine("Test failed: {0}", e);
     } finally {
