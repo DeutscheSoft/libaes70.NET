@@ -786,7 +786,7 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
-    private OcaMuteState _State;
+    private OcaMuteState? _State;
   
     private event EventHandler<OcaMuteState> _StateChanged;
     private void OnStateChanged(OcaMuteState v) {
@@ -844,12 +844,14 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Current state of the mute.
     /// </summary>
-    public OcaMuteState State {
+    public OcaMuteState? State {
       get {
         return _State;
       }
       set {
-        HandleAsyncError(((OcaMuteBase)o).SetState(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaMuteBase)o).SetState(value.Value));
       }
     }
   
@@ -934,7 +936,7 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
-    private OcaPolarityState _State;
+    private OcaPolarityState? _State;
   
     private event EventHandler<OcaPolarityState> _StateChanged;
     private void OnStateChanged(OcaPolarityState v) {
@@ -992,12 +994,14 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Current state of the inverter - {noninverted, inverted].
     /// </summary>
-    public OcaPolarityState State {
+    public OcaPolarityState? State {
       get {
         return _State;
       }
       set {
-        HandleAsyncError(((OcaPolarityBase)o).SetState(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaPolarityBase)o).SetState(value.Value));
       }
     }
   
@@ -1904,13 +1908,13 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
-    private OcaDelayValue _DelayValue;
+    private OcaDelayValue? _DelayValue;
   
     /// <summary>Minimum value of <see cref="DelayValue" /></summary>
-    public OcaDelayValue MinDelayValue;
+    public OcaDelayValue? MinDelayValue;
   
     /// <summary>Maximum value of <see cref="DelayValue" /></summary>
-    public OcaDelayValue MaxDelayValue;
+    public OcaDelayValue? MaxDelayValue;
   
     private event EventHandler<OcaDelayValue> _DelayValueChanged;
     private void OnDelayValueChanged(OcaDelayValue v) {
@@ -1972,12 +1976,14 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Delay value.
     /// </summary>
-    public OcaDelayValue DelayValue {
+    public OcaDelayValue? DelayValue {
       get {
         return _DelayValue;
       }
       set {
-        HandleAsyncError(((OcaDelayExtendedBase)o).SetDelayValue(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaDelayExtendedBase)o).SetDelayValue(value.Value));
       }
     }
   
@@ -2301,7 +2307,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private OcaFilterPassband _Passband;
+    private OcaFilterPassband? _Passband;
   
     private event EventHandler<OcaFilterPassband> _PassbandChanged;
     private void OnPassbandChanged(OcaFilterPassband v) {
@@ -2359,16 +2365,18 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Lowpass, highpass, bandpass, bandreject
     /// </summary>
-    public OcaFilterPassband Passband {
+    public OcaFilterPassband? Passband {
       get {
         return _Passband;
       }
       set {
-        HandleAsyncError(((OcaFilterClassicalBase)o).SetPassband(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaFilterClassicalBase)o).SetPassband(value.Value));
       }
     }
   
-    private OcaClassicalFilterShape _Shape;
+    private OcaClassicalFilterShape? _Shape;
   
     private event EventHandler<OcaClassicalFilterShape> _ShapeChanged;
     private void OnShapeChanged(OcaClassicalFilterShape v) {
@@ -2426,12 +2434,14 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Shape family - Butterworth, Bessell, etc.
     /// </summary>
-    public OcaClassicalFilterShape Shape {
+    public OcaClassicalFilterShape? Shape {
       get {
         return _Shape;
       }
       set {
-        HandleAsyncError(((OcaFilterClassicalBase)o).SetShape(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaFilterClassicalBase)o).SetShape(value.Value));
       }
     }
   
@@ -2806,7 +2816,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private OcaParametricEQShape _Shape;
+    private OcaParametricEQShape? _Shape;
   
     private event EventHandler<OcaParametricEQShape> _ShapeChanged;
     private void OnShapeChanged(OcaParametricEQShape v) {
@@ -2864,12 +2874,14 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// The shape of the parametric filter - peak, shelf, etc.
     /// </summary>
-    public OcaParametricEQShape Shape {
+    public OcaParametricEQShape? Shape {
       get {
         return _Shape;
       }
       set {
-        HandleAsyncError(((OcaFilterParametricBase)o).SetShape(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaFilterParametricBase)o).SetShape(value.Value));
       }
     }
   
@@ -4351,7 +4363,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private OcaDynamicsFunction _Function;
+    private OcaDynamicsFunction? _Function;
   
     private event EventHandler<OcaDynamicsFunction> _FunctionChanged;
     private void OnFunctionChanged(OcaDynamicsFunction v) {
@@ -4409,12 +4421,14 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Dynamics element function - compressor, limiter, expander, etc.
     /// </summary>
-    public OcaDynamicsFunction Function {
+    public OcaDynamicsFunction? Function {
       get {
         return _Function;
       }
       set {
-        HandleAsyncError(((OcaDynamicsBase)o).SetFunction(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaDynamicsBase)o).SetFunction(value.Value));
       }
     }
   
@@ -4500,7 +4514,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private OcaDBr _Threshold;
+    private OcaDBr? _Threshold;
   
     /// <summary>Minimum value of <see cref="Threshold" /></summary>
     public System.Single? MinThreshold;
@@ -4568,16 +4582,18 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Compression or expansion threshold.
     /// </summary>
-    public OcaDBr Threshold {
+    public OcaDBr? Threshold {
       get {
         return _Threshold;
       }
       set {
-        HandleAsyncError(((OcaDynamicsBase)o).SetThreshold(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaDynamicsBase)o).SetThreshold(value.Value));
       }
     }
   
-    private OcaPresentationUnit _ThresholdPresentationUnits;
+    private OcaPresentationUnit? _ThresholdPresentationUnits;
   
     private event EventHandler<OcaPresentationUnit> _ThresholdPresentationUnitsChanged;
     private void OnThresholdPresentationUnitsChanged(OcaPresentationUnit v) {
@@ -4635,16 +4651,18 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Compression or expansion threshold presentation units.
     /// </summary>
-    public OcaPresentationUnit ThresholdPresentationUnits {
+    public OcaPresentationUnit? ThresholdPresentationUnits {
       get {
         return _ThresholdPresentationUnits;
       }
       set {
-        HandleAsyncError(((OcaDynamicsBase)o).SetThresholdPresentationUnits(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaDynamicsBase)o).SetThresholdPresentationUnits(value.Value));
       }
     }
   
-    private OcaLevelDetectionLaw _DetectorLaw;
+    private OcaLevelDetectionLaw? _DetectorLaw;
   
     private event EventHandler<OcaLevelDetectionLaw> _DetectorLawChanged;
     private void OnDetectorLawChanged(OcaLevelDetectionLaw v) {
@@ -4699,12 +4717,14 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    public OcaLevelDetectionLaw DetectorLaw {
+    public OcaLevelDetectionLaw? DetectorLaw {
       get {
         return _DetectorLaw;
       }
       set {
-        HandleAsyncError(((OcaDynamicsBase)o).SetDetectorLaw(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaDynamicsBase)o).SetDetectorLaw(value.Value));
       }
     }
   
@@ -5514,7 +5534,7 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
-    private OcaLevelDetectionLaw _Law;
+    private OcaLevelDetectionLaw? _Law;
   
     private event EventHandler<OcaLevelDetectionLaw> _LawChanged;
     private void OnLawChanged(OcaLevelDetectionLaw v) {
@@ -5572,12 +5592,14 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Level detection law: RMS, Peak, possibly others
     /// </summary>
-    public OcaLevelDetectionLaw Law {
+    public OcaLevelDetectionLaw? Law {
       get {
         return _Law;
       }
       set {
-        HandleAsyncError(((OcaDynamicsDetectorBase)o).SetLaw(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaDynamicsDetectorBase)o).SetLaw(value.Value));
       }
     }
   
@@ -6789,7 +6811,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private OcaWaveformType _Waveform;
+    private OcaWaveformType? _Waveform;
   
     private event EventHandler<OcaWaveformType> _WaveformChanged;
     private void OnWaveformChanged(OcaWaveformType v) {
@@ -6848,16 +6870,18 @@ namespace DeusO.AES70.Controller {
     /// The waveform type this generator generates (e.g. sine, square, noise,
     /// etc.).
     /// </summary>
-    public OcaWaveformType Waveform {
+    public OcaWaveformType? Waveform {
       get {
         return _Waveform;
       }
       set {
-        HandleAsyncError(((OcaSignalGeneratorBase)o).SetWaveform(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaSignalGeneratorBase)o).SetWaveform(value.Value));
       }
     }
   
-    private OcaSweepType _SweepType;
+    private OcaSweepType? _SweepType;
   
     private event EventHandler<OcaSweepType> _SweepTypeChanged;
     private void OnSweepTypeChanged(OcaSweepType v) {
@@ -6916,12 +6940,14 @@ namespace DeusO.AES70.Controller {
     /// The sweep type of the signal generator: None for no sweep, linear or
     /// logarithmic if sweep is generated.
     /// </summary>
-    public OcaSweepType SweepType {
+    public OcaSweepType? SweepType {
       get {
         return _SweepType;
       }
       set {
-        HandleAsyncError(((OcaSignalGeneratorBase)o).SetSweepType(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaSignalGeneratorBase)o).SetSweepType(value.Value));
       }
     }
   
@@ -9892,7 +9918,7 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
-    private OcaSensorReadingState _ReadingState;
+    private OcaSensorReadingState? _ReadingState;
   
     private event EventHandler<OcaSensorReadingState> _ReadingStateChanged;
     private void OnReadingStateChanged(OcaSensorReadingState v) {
@@ -9951,7 +9977,7 @@ namespace DeusO.AES70.Controller {
     /// Enum that describes whether current reading value is valid and if not,
     /// why not. Readonly.
     /// </summary>
-    public OcaSensorReadingState ReadingState {
+    public OcaSensorReadingState? ReadingState {
       get {
         return _ReadingState;
       }
@@ -10193,7 +10219,7 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
-    private OcaLevelMeterLaw _Law;
+    private OcaLevelMeterLaw? _Law;
   
     private event EventHandler<OcaLevelMeterLaw> _LawChanged;
     private void OnLawChanged(OcaLevelMeterLaw v) {
@@ -10253,12 +10279,14 @@ namespace DeusO.AES70.Controller {
     /// characteristics and, in some cases, reference level. Readonly in some
     /// objects.
     /// </summary>
-    public OcaLevelMeterLaw Law {
+    public OcaLevelMeterLaw? Law {
       get {
         return _Law;
       }
       set {
-        HandleAsyncError(((OcaAudioLevelSensorBase)o).SetLaw(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaAudioLevelSensorBase)o).SetLaw(value.Value));
       }
     }
   
@@ -11175,13 +11203,13 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
-    private OcaImpedance _Reading;
+    private OcaImpedance? _Reading;
   
     /// <summary>Minimum value of <see cref="Reading" /></summary>
-    public OcaImpedance MinReading;
+    public OcaImpedance? MinReading;
   
     /// <summary>Maximum value of <see cref="Reading" /></summary>
-    public OcaImpedance MaxReading;
+    public OcaImpedance? MaxReading;
   
     private event EventHandler<OcaImpedance> _ReadingChanged;
     private void OnReadingChanged(OcaImpedance v) {
@@ -11243,7 +11271,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Impedance value (magnitude and phase).
     /// </summary>
-    public OcaImpedance Reading {
+    public OcaImpedance? Reading {
       get {
         return _Reading;
       }
@@ -15219,7 +15247,7 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     // private OcaGrouperEnrollment[] _Enrollments;
   
-    private OcaGrouperMode _Mode;
+    private OcaGrouperMode? _Mode;
   
     private event EventHandler<OcaGrouperMode> _ModeChanged;
     private void OnModeChanged(OcaGrouperMode v) {
@@ -15278,12 +15306,14 @@ namespace DeusO.AES70.Controller {
     /// Switch that determines whether grouper is in master-slave mode or
     /// peer-to-peer mode.
     /// </summary>
-    public OcaGrouperMode Mode {
+    public OcaGrouperMode? Mode {
       get {
         return _Mode;
       }
       set {
-        HandleAsyncError(((OcaGrouperBase)o).SetMode(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaGrouperBase)o).SetMode(value.Value));
       }
     }
   
@@ -15407,7 +15437,7 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
-    private OcaObserverState _State;
+    private OcaObserverState? _State;
   
     private event EventHandler<OcaObserverState> _StateChanged;
     private void OnStateChanged(OcaObserverState v) {
@@ -15465,7 +15495,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// State: triggered, not triggered
     /// </summary>
-    public OcaObserverState State {
+    public OcaObserverState? State {
       get {
         return _State;
       }
@@ -15607,7 +15637,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private OcaRelationalOperator _Operator;
+    private OcaRelationalOperator? _Operator;
   
     private event EventHandler<OcaRelationalOperator> _OperatorChanged;
     private void OnOperatorChanged(OcaRelationalOperator v) {
@@ -15666,12 +15696,14 @@ namespace DeusO.AES70.Controller {
     /// Relational operator used when comparing the value of the observed
     /// property to the threshold value.
     /// </summary>
-    public OcaRelationalOperator Operator {
+    public OcaRelationalOperator? Operator {
       get {
         return _Operator;
       }
       set {
-        HandleAsyncError(((OcaNumericObserverBase)o).SetOperator(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaNumericObserverBase)o).SetOperator(value.Value));
       }
     }
   
@@ -16055,9 +16087,9 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Datatype of library volumes: Patches or ParamSets .
     /// </summary>
-    // private OcaLibVolType _DataType;
+    // private OcaLibVolType? _DataType;
   
-    private OcaLibAccess _Access;
+    private OcaLibAccess? _Access;
   
     private event EventHandler<OcaLibAccess> _AccessChanged;
     private void OnAccessChanged(OcaLibAccess v) {
@@ -16115,12 +16147,14 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Readonly, read-expand, or full.
     /// </summary>
-    public OcaLibAccess Access {
+    public OcaLibAccess? Access {
       get {
         return _Access;
       }
       set {
-        HandleAsyncError(((OcaLibraryBase)o).SetAccess(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaLibraryBase)o).SetAccess(value.Value));
       }
     }
   
@@ -16282,7 +16316,7 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 3;
   
-    private OcaPowerSupplyType _Type;
+    private OcaPowerSupplyType? _Type;
   
     private event EventHandler<OcaPowerSupplyType> _TypeChanged;
     private void OnTypeChanged(OcaPowerSupplyType v) {
@@ -16340,7 +16374,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Type of power supply.
     /// </summary>
-    public OcaPowerSupplyType Type {
+    public OcaPowerSupplyType? Type {
       get {
         return _Type;
       }
@@ -16411,7 +16445,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private OcaPowerSupplyState _State;
+    private OcaPowerSupplyState? _State;
   
     private event EventHandler<OcaPowerSupplyState> _StateChanged;
     private void OnStateChanged(OcaPowerSupplyState v) {
@@ -16469,12 +16503,14 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// State of power supply: off, unavailable, available, active.
     /// </summary>
-    public OcaPowerSupplyState State {
+    public OcaPowerSupplyState? State {
       get {
         return _State;
       }
       set {
-        HandleAsyncError(((OcaPowerSupplyBase)o).SetState(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaPowerSupplyBase)o).SetState(value.Value));
       }
     }
   
@@ -16674,7 +16710,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private OcaPowerSupplyLocation _Location;
+    private OcaPowerSupplyLocation? _Location;
   
     private event EventHandler<OcaPowerSupplyLocation> _LocationChanged;
     private void OnLocationChanged(OcaPowerSupplyLocation v) {
@@ -16732,7 +16768,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Physical location of power supply - internal or external.
     /// </summary>
-    public OcaPowerSupplyLocation Location {
+    public OcaPowerSupplyLocation? Location {
       get {
         return _Location;
       }
@@ -16954,7 +16990,7 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
-    private OcaObserverState _State;
+    private OcaObserverState? _State;
   
     private event EventHandler<OcaObserverState> _StateChanged;
     private void OnStateChanged(OcaObserverState v) {
@@ -17012,7 +17048,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// State: triggered, not triggered
     /// </summary>
-    public OcaObserverState State {
+    public OcaObserverState? State {
       get {
         return _State;
       }
@@ -17154,7 +17190,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private OcaRelationalOperator _Operator;
+    private OcaRelationalOperator? _Operator;
   
     private event EventHandler<OcaRelationalOperator> _OperatorChanged;
     private void OnOperatorChanged(OcaRelationalOperator v) {
@@ -17213,12 +17249,14 @@ namespace DeusO.AES70.Controller {
     /// Relational operator used when comparing the value of the observed
     /// property to the threshold value.
     /// </summary>
-    public OcaRelationalOperator Operator {
+    public OcaRelationalOperator? Operator {
       get {
         return _Operator;
       }
       set {
-        HandleAsyncError(((OcaNumericObserverListBase)o).SetOperator(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaNumericObserverListBase)o).SetOperator(value.Value));
       }
     }
   
@@ -17733,7 +17771,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private OcaTimeMode _TimeMode;
+    private OcaTimeMode? _TimeMode;
   
     private event EventHandler<OcaTimeMode> _TimeModeChanged;
     private void OnTimeModeChanged(OcaTimeMode v) {
@@ -17791,16 +17829,18 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Absolute or Relative time.
     /// </summary>
-    public OcaTimeMode TimeMode {
+    public OcaTimeMode? TimeMode {
       get {
         return _TimeMode;
       }
       set {
-        HandleAsyncError(((OcaTaskBase)o).SetTimeMode(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaTaskBase)o).SetTimeMode(value.Value));
       }
     }
   
-    private OcaTimeUnits _TimeUnits;
+    private OcaTimeUnits? _TimeUnits;
   
     private event EventHandler<OcaTimeUnits> _TimeUnitsChanged;
     private void OnTimeUnitsChanged(OcaTimeUnits v) {
@@ -17858,12 +17898,14 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Seconds or samples
     /// </summary>
-    public OcaTimeUnits TimeUnits {
+    public OcaTimeUnits? TimeUnits {
       get {
         return _TimeUnits;
       }
       set {
-        HandleAsyncError(((OcaTaskBase)o).SetTimeUnits(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaTaskBase)o).SetTimeUnits(value.Value));
       }
     }
   
@@ -18316,7 +18358,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private OcaTimeMode _TimeMode;
+    private OcaTimeMode? _TimeMode;
   
     private event EventHandler<OcaTimeMode> _TimeModeChanged;
     private void OnTimeModeChanged(OcaTimeMode v) {
@@ -18374,12 +18416,14 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Absolute or Relative time constructed task will use.
     /// </summary>
-    public OcaTimeMode TimeMode {
+    public OcaTimeMode? TimeMode {
       get {
         return _TimeMode;
       }
       set {
-        HandleAsyncError(((OcaTaskFactoryBase)o).SetTimeMode(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaTaskFactoryBase)o).SetTimeMode(value.Value));
       }
     }
   
@@ -18939,7 +18983,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private OcaRamperInterpolationLaw _InterpolationLaw;
+    private OcaRamperInterpolationLaw? _InterpolationLaw;
   
     private event EventHandler<OcaRamperInterpolationLaw> _InterpolationLawChanged;
     private void OnInterpolationLawChanged(OcaRamperInterpolationLaw v) {
@@ -18997,12 +19041,14 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Ramper interpolation law
     /// </summary>
-    public OcaRamperInterpolationLaw InterpolationLaw {
+    public OcaRamperInterpolationLaw? InterpolationLaw {
       get {
         return _InterpolationLaw;
       }
       set {
-        HandleAsyncError(((OcaRamperTaskBase)o).SetInterpolationLaw(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaRamperTaskBase)o).SetInterpolationLaw(value.Value));
       }
     }
   
@@ -19175,7 +19221,7 @@ namespace DeusO.AES70.Controller {
   
     public static readonly new System.UInt16 ClassVersion = 1;
   
-    private OcaMediaClockAvailability _Availability;
+    private OcaMediaClockAvailability? _Availability;
   
     private event EventHandler<OcaMediaClockAvailability> _AvailabilityChanged;
     private void OnAvailabilityChanged(OcaMediaClockAvailability v) {
@@ -19233,12 +19279,14 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Availability of media clock.
     /// </summary>
-    public OcaMediaClockAvailability Availability {
+    public OcaMediaClockAvailability? Availability {
       get {
         return _Availability;
       }
       set {
-        HandleAsyncError(((OcaMediaClock3Base)o).SetAvailability(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaMediaClock3Base)o).SetAvailability(value.Value));
       }
     }
   
@@ -19549,7 +19597,7 @@ namespace DeusO.AES70.Controller {
   
     public static readonly new System.UInt16 ClassVersion = 1;
   
-    private OcaTimeSourceAvailability _Availability;
+    private OcaTimeSourceAvailability? _Availability;
   
     private event EventHandler<OcaTimeSourceAvailability> _AvailabilityChanged;
     private void OnAvailabilityChanged(OcaTimeSourceAvailability v) {
@@ -19607,13 +19655,13 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Availability of this time source.
     /// </summary>
-    public OcaTimeSourceAvailability Availability {
+    public OcaTimeSourceAvailability? Availability {
       get {
         return _Availability;
       }
     }
   
-    private OcaTimeProtocol _Protocol;
+    private OcaTimeProtocol? _Protocol;
   
     private event EventHandler<OcaTimeProtocol> _ProtocolChanged;
     private void OnProtocolChanged(OcaTimeProtocol v) {
@@ -19671,12 +19719,14 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Time transport protocol used by this time source
     /// </summary>
-    public OcaTimeProtocol Protocol {
+    public OcaTimeProtocol? Protocol {
       get {
         return _Protocol;
       }
       set {
-        HandleAsyncError(((OcaTimeSourceBase)o).SetProtocol(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaTimeSourceBase)o).SetProtocol(value.Value));
       }
     }
   
@@ -19749,7 +19799,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private OcaTimeReferenceType _ReferenceType;
+    private OcaTimeReferenceType? _ReferenceType;
   
     private event EventHandler<OcaTimeReferenceType> _ReferenceTypeChanged;
     private void OnReferenceTypeChanged(OcaTimeReferenceType v) {
@@ -19807,12 +19857,14 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Type of time reference to which this time source is synced, if any.
     /// </summary>
-    public OcaTimeReferenceType ReferenceType {
+    public OcaTimeReferenceType? ReferenceType {
       get {
         return _ReferenceType;
       }
       set {
-        HandleAsyncError(((OcaTimeSourceBase)o).SetReferenceType(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaTimeSourceBase)o).SetReferenceType(value.Value));
       }
     }
   
@@ -19884,7 +19936,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private OcaTimeSourceSyncStatus _SyncStatus;
+    private OcaTimeSourceSyncStatus? _SyncStatus;
   
     private event EventHandler<OcaTimeSourceSyncStatus> _SyncStatusChanged;
     private void OnSyncStatusChanged(OcaTimeSourceSyncStatus v) {
@@ -19942,7 +19994,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Synchronization status of this time source.
     /// </summary>
-    public OcaTimeSourceSyncStatus SyncStatus {
+    public OcaTimeSourceSyncStatus? SyncStatus {
       get {
         return _SyncStatus;
       }
@@ -20164,7 +20216,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private OcaPositionAndRotationFlags _PositionAndRotationFlags;
+    private OcaPositionAndRotationFlags? _PositionAndRotationFlags;
   
     private event EventHandler<OcaPositionAndRotationFlags> _PositionAndRotationFlagsChanged;
     private void OnPositionAndRotationFlagsChanged(OcaPositionAndRotationFlags v) {
@@ -20222,12 +20274,14 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Flags indicating which of the six coordinates are used.
     /// </summary>
-    public OcaPositionAndRotationFlags PositionAndRotationFlags {
+    public OcaPositionAndRotationFlags? PositionAndRotationFlags {
       get {
         return _PositionAndRotationFlags;
       }
       set {
-        HandleAsyncError(((OcaPhysicalPositionBase)o).SetPositionAndRotationFlags(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaPhysicalPositionBase)o).SetPositionAndRotationFlags(value.Value));
       }
     }
   
@@ -20595,7 +20649,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private OcaApplicationNetworkState _State;
+    private OcaApplicationNetworkState? _State;
   
     private event EventHandler<OcaApplicationNetworkState> _StateChanged;
     private void OnStateChanged(OcaApplicationNetworkState v) {
@@ -20653,7 +20707,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Operational state of the network.
     /// </summary>
-    public OcaApplicationNetworkState State {
+    public OcaApplicationNetworkState? State {
       get {
         return _State;
       }
@@ -20865,7 +20919,7 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
-    private OcaNetworkControlProtocol _Protocol;
+    private OcaNetworkControlProtocol? _Protocol;
   
     private event EventHandler<OcaNetworkControlProtocol> _ProtocolChanged;
     private void OnProtocolChanged(OcaNetworkControlProtocol v) {
@@ -20924,7 +20978,7 @@ namespace DeusO.AES70.Controller {
     /// Type of control protocol used by the network (OCAnn). Read-only
     /// property.
     /// </summary>
-    public OcaNetworkControlProtocol Protocol {
+    public OcaNetworkControlProtocol? Protocol {
       get {
         return _Protocol;
       }
@@ -21007,7 +21061,7 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
-    private OcaNetworkMediaProtocol _Protocol;
+    private OcaNetworkMediaProtocol? _Protocol;
   
     private event EventHandler<OcaNetworkMediaProtocol> _ProtocolChanged;
     private void OnProtocolChanged(OcaNetworkMediaProtocol v) {
@@ -21065,7 +21119,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Type of media transport protocol used by the network.
     /// </summary>
-    public OcaNetworkMediaProtocol Protocol {
+    public OcaNetworkMediaProtocol? Protocol {
       get {
         return _Protocol;
       }
@@ -22449,7 +22503,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private OcaDeviceState _State;
+    private OcaDeviceState? _State;
   
     private event EventHandler<OcaDeviceState> _StateChanged;
     private void OnStateChanged(OcaDeviceState v) {
@@ -22507,7 +22561,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Read-only property that indicates the current state of the device.
     /// </summary>
-    public OcaDeviceState State {
+    public OcaDeviceState? State {
       get {
         return _State;
       }
@@ -22519,7 +22573,7 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     // private System.Boolean? _Busy;
   
-    private OcaResetCause _ResetCause;
+    private OcaResetCause? _ResetCause;
   
     private event EventHandler<OcaResetCause> _ResetCauseChanged;
     private void OnResetCauseChanged(OcaResetCause v) {
@@ -22577,7 +22631,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Read-only attribute that indicates the reset cause of the last reset.
     /// </summary>
-    public OcaResetCause ResetCause {
+    public OcaResetCause? ResetCause {
       get {
         return _ResetCause;
       }
@@ -23235,7 +23289,7 @@ namespace DeusO.AES70.Controller {
     /// saved numbers are eventually returned by the SynchronizeState event
     /// that occurs when notifications are re-enabled.
     /// </summary>
-    // private OcaSubscriptionManagerState _State;
+    // private OcaSubscriptionManagerState? _State;
   
   
   
@@ -23294,7 +23348,7 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
-    private OcaPowerState _State;
+    private OcaPowerState? _State;
   
     private event EventHandler<OcaPowerState> _StateChanged;
     private void OnStateChanged(OcaPowerState v) {
@@ -23352,12 +23406,14 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Current power state of device. Readonly.
     /// </summary>
-    public OcaPowerState State {
+    public OcaPowerState? State {
       get {
         return _State;
       }
       set {
-        HandleAsyncError(((OcaPowerManagerBase)o).SetState(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaPowerManagerBase)o).SetState(value.Value));
       }
     }
   
@@ -23558,7 +23614,7 @@ namespace DeusO.AES70.Controller {
     /// Power state to which the device is transitioning. If no transition is
     /// in progress, has value None. Readonly.
     /// </summary>
-    // private OcaPowerState _TargetState;
+    // private OcaPowerState? _TargetState;
   
   
     public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
@@ -24815,7 +24871,7 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
-    private OcaTaskManagerState _State;
+    private OcaTaskManagerState? _State;
   
     private event EventHandler<OcaTaskManagerState> _StateChanged;
     private void OnStateChanged(OcaTaskManagerState v) {
@@ -24874,7 +24930,7 @@ namespace DeusO.AES70.Controller {
     /// Current state of task processing. State is Disabled after a Disable
     /// command has been received, Enabled otherwise.
     /// </summary>
-    public OcaTaskManagerState State {
+    public OcaTaskManagerState? State {
       get {
         return _State;
       }
@@ -25751,7 +25807,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private OcaNetworkMediaSourceOrSink _SourceOrSink;
+    private OcaNetworkMediaSourceOrSink? _SourceOrSink;
   
     private event EventHandler<OcaNetworkMediaSourceOrSink> _SourceOrSinkChanged;
     private void OnSourceOrSinkChanged(OcaNetworkMediaSourceOrSink v) {
@@ -25812,13 +25868,13 @@ namespace DeusO.AES70.Controller {
     /// sometimes called "talkers", and sinks are sometimes called
     /// "listeners".
     /// </summary>
-    public OcaNetworkMediaSourceOrSink SourceOrSink {
+    public OcaNetworkMediaSourceOrSink? SourceOrSink {
       get {
         return _SourceOrSink;
       }
     }
   
-    private OcaNetworkSignalChannelStatus _Status;
+    private OcaNetworkSignalChannelStatus? _Status;
   
     private event EventHandler<OcaNetworkSignalChannelStatus> _StatusChanged;
     private void OnStatusChanged(OcaNetworkSignalChannelStatus v) {
@@ -25876,7 +25932,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Status of the port
     /// </summary>
-    public OcaNetworkSignalChannelStatus Status {
+    public OcaNetworkSignalChannelStatus? Status {
       get {
         return _Status;
       }
@@ -26024,7 +26080,7 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
-    private OcaNetworkLinkType _LinkType;
+    private OcaNetworkLinkType? _LinkType;
   
     private event EventHandler<OcaNetworkLinkType> _LinkTypeChanged;
     private void OnLinkTypeChanged(OcaNetworkLinkType v) {
@@ -26085,7 +26141,7 @@ namespace DeusO.AES70.Controller {
     /// value is fixed to the class that is inherited from OcaNetwork to
     /// implement each specific type of network.
     /// </summary>
-    public OcaNetworkLinkType LinkType {
+    public OcaNetworkLinkType? LinkType {
       get {
         return _LinkType;
       }
@@ -26164,7 +26220,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private OcaNetworkControlProtocol _ControlProtocol;
+    private OcaNetworkControlProtocol? _ControlProtocol;
   
     private event EventHandler<OcaNetworkControlProtocol> _ControlProtocolChanged;
     private void OnControlProtocolChanged(OcaNetworkControlProtocol v) {
@@ -26223,13 +26279,13 @@ namespace DeusO.AES70.Controller {
     /// Type of control protocol used by the network (OCAnn) or NONE if this
     /// network is not used for control.
     /// </summary>
-    public OcaNetworkControlProtocol ControlProtocol {
+    public OcaNetworkControlProtocol? ControlProtocol {
       get {
         return _ControlProtocol;
       }
     }
   
-    private OcaNetworkMediaProtocol _MediaProtocol;
+    private OcaNetworkMediaProtocol? _MediaProtocol;
   
     private event EventHandler<OcaNetworkMediaProtocol> _MediaProtocolChanged;
     private void OnMediaProtocolChanged(OcaNetworkMediaProtocol v) {
@@ -26288,13 +26344,13 @@ namespace DeusO.AES70.Controller {
     /// Deprecated property. Always has value NONE. Media transport is managed
     /// by the OcaStreamNetwork class.
     /// </summary>
-    public OcaNetworkMediaProtocol MediaProtocol {
+    public OcaNetworkMediaProtocol? MediaProtocol {
       get {
         return _MediaProtocol;
       }
     }
   
-    private OcaNetworkStatus _Status;
+    private OcaNetworkStatus? _Status;
   
     private event EventHandler<OcaNetworkStatus> _StatusChanged;
     private void OnStatusChanged(OcaNetworkStatus v) {
@@ -26352,7 +26408,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Operational status of the network.
     /// </summary>
-    public OcaNetworkStatus Status {
+    public OcaNetworkStatus? Status {
       get {
         return _Status;
       }
@@ -26495,7 +26551,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private OcaNetworkStatistics _Statistics;
+    private OcaNetworkStatistics? _Statistics;
   
     private event EventHandler<OcaNetworkStatistics> _StatisticsChanged;
     private void OnStatisticsChanged(OcaNetworkStatistics v) {
@@ -26553,7 +26609,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Error statistics for this network
     /// </summary>
-    public OcaNetworkStatistics Statistics {
+    public OcaNetworkStatistics? Statistics {
       get {
         return _Statistics;
       }
@@ -26727,7 +26783,7 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
-    private OcaRamperState _State;
+    private OcaRamperState? _State;
   
     private event EventHandler<OcaRamperState> _StateChanged;
     private void OnStateChanged(OcaRamperState v) {
@@ -26785,7 +26841,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// {Ready, Ramping, Paused, Completed, Disabled} Readonly.
     /// </summary>
-    public OcaRamperState State {
+    public OcaRamperState? State {
       get {
         return _State;
       }
@@ -26858,7 +26914,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private OcaTimeMode _TimeMode;
+    private OcaTimeMode? _TimeMode;
   
     private event EventHandler<OcaTimeMode> _TimeModeChanged;
     private void OnTimeModeChanged(OcaTimeMode v) {
@@ -26916,12 +26972,14 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Absolute or Relative time.
     /// </summary>
-    public OcaTimeMode TimeMode {
+    public OcaTimeMode? TimeMode {
       get {
         return _TimeMode;
       }
       set {
-        HandleAsyncError(((OcaRamperBase)o).SetTimeMode(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaRamperBase)o).SetTimeMode(value.Value));
       }
     }
   
@@ -27076,7 +27134,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private OcaRamperInterpolationLaw _InterpolationLaw;
+    private OcaRamperInterpolationLaw? _InterpolationLaw;
   
     private event EventHandler<OcaRamperInterpolationLaw> _InterpolationLawChanged;
     private void OnInterpolationLawChanged(OcaRamperInterpolationLaw v) {
@@ -27134,12 +27192,14 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Ramper interpolation law
     /// </summary>
-    public OcaRamperInterpolationLaw InterpolationLaw {
+    public OcaRamperInterpolationLaw? InterpolationLaw {
       get {
         return _InterpolationLaw;
       }
       set {
-        HandleAsyncError(((OcaRamperBase)o).SetInterpolationLaw(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaRamperBase)o).SetInterpolationLaw(value.Value));
       }
     }
   
@@ -27364,7 +27424,7 @@ namespace DeusO.AES70.Controller {
   
     public static readonly new System.UInt16 ClassVersion = 2;
   
-    private OcaMediaClockType _Type;
+    private OcaMediaClockType? _Type;
   
     private event EventHandler<OcaMediaClockType> _TypeChanged;
     private void OnTypeChanged(OcaMediaClockType v) {
@@ -27422,12 +27482,14 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Type of clock.
     /// </summary>
-    public OcaMediaClockType Type {
+    public OcaMediaClockType? Type {
       get {
         return _Type;
       }
       set {
-        HandleAsyncError(((OcaMediaClockBase)o).SetType(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaMediaClockBase)o).SetType(value.Value));
       }
     }
   
@@ -27510,7 +27572,7 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     // private OcaMediaClockRate _CurrentRate;
   
-    private OcaMediaClockLockState _LockState;
+    private OcaMediaClockLockState? _LockState;
   
     private event EventHandler<OcaMediaClockLockState> _LockStateChanged;
     private void OnLockStateChanged(OcaMediaClockLockState v) {
@@ -27568,7 +27630,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Lock state of clock.
     /// </summary>
-    public OcaMediaClockLockState LockState {
+    public OcaMediaClockLockState? LockState {
       get {
         return _LockState;
       }
@@ -27677,7 +27739,7 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
-    private OcaNetworkControlProtocol _ControlProtocol;
+    private OcaNetworkControlProtocol? _ControlProtocol;
   
     private event EventHandler<OcaNetworkControlProtocol> _ControlProtocolChanged;
     private void OnControlProtocolChanged(OcaNetworkControlProtocol v) {
@@ -27736,7 +27798,7 @@ namespace DeusO.AES70.Controller {
     /// Type of control protocol used by the network (OCAnn) or NONE if this
     /// network is not used for control.
     /// </summary>
-    public OcaNetworkControlProtocol ControlProtocol {
+    public OcaNetworkControlProtocol? ControlProtocol {
       get {
         return _ControlProtocol;
       }
@@ -27811,7 +27873,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private OcaNetworkLinkType _LinkType;
+    private OcaNetworkLinkType? _LinkType;
   
     private event EventHandler<OcaNetworkLinkType> _LinkTypeChanged;
     private void OnLinkTypeChanged(OcaNetworkLinkType v) {
@@ -27872,13 +27934,13 @@ namespace DeusO.AES70.Controller {
     /// value is fixed to the class that is inherited from OcaNetwork to
     /// implement each specific type of network.
     /// </summary>
-    public OcaNetworkLinkType LinkType {
+    public OcaNetworkLinkType? LinkType {
       get {
         return _LinkType;
       }
     }
   
-    private OcaNetworkMediaProtocol _MediaProtocol;
+    private OcaNetworkMediaProtocol? _MediaProtocol;
   
     private event EventHandler<OcaNetworkMediaProtocol> _MediaProtocolChanged;
     private void OnMediaProtocolChanged(OcaNetworkMediaProtocol v) {
@@ -27937,7 +27999,7 @@ namespace DeusO.AES70.Controller {
     /// Type of media transport protocol used by the network, or NONE if this
     /// network is not used for media transport.
     /// </summary>
-    public OcaNetworkMediaProtocol MediaProtocol {
+    public OcaNetworkMediaProtocol? MediaProtocol {
       get {
         return _MediaProtocol;
       }
@@ -28079,7 +28141,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private OcaNetworkStatistics _Statistics;
+    private OcaNetworkStatistics? _Statistics;
   
     private event EventHandler<OcaNetworkStatistics> _StatisticsChanged;
     private void OnStatisticsChanged(OcaNetworkStatistics v) {
@@ -28137,13 +28199,13 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Error statistics for this network
     /// </summary>
-    public OcaNetworkStatistics Statistics {
+    public OcaNetworkStatistics? Statistics {
       get {
         return _Statistics;
       }
     }
   
-    private OcaNetworkStatus _Status;
+    private OcaNetworkStatus? _Status;
   
     private event EventHandler<OcaNetworkStatus> _StatusChanged;
     private void OnStatusChanged(OcaNetworkStatus v) {
@@ -28201,7 +28263,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Operational status of the network.
     /// </summary>
-    public OcaNetworkStatus Status {
+    public OcaNetworkStatus? Status {
       get {
         return _Status;
       }
@@ -28835,7 +28897,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    private OcaNetworkMediaSourceOrSink _SourceOrSink;
+    private OcaNetworkMediaSourceOrSink? _SourceOrSink;
   
     private event EventHandler<OcaNetworkMediaSourceOrSink> _SourceOrSinkChanged;
     private void OnSourceOrSinkChanged(OcaNetworkMediaSourceOrSink v) {
@@ -28894,16 +28956,18 @@ namespace DeusO.AES70.Controller {
     /// Specifies whether this connector is for output (source) or input
     /// (sink) signal channels.
     /// </summary>
-    public OcaNetworkMediaSourceOrSink SourceOrSink {
+    public OcaNetworkMediaSourceOrSink? SourceOrSink {
       get {
         return _SourceOrSink;
       }
       set {
-        HandleAsyncError(((OcaStreamConnectorBase)o).SetSourceOrSink(value));
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaStreamConnectorBase)o).SetSourceOrSink(value.Value));
       }
     }
   
-    private OcaStreamConnectorStatus _Status;
+    private OcaStreamConnectorStatus? _Status;
   
     private event EventHandler<OcaStreamConnectorStatus> _StatusChanged;
     private void OnStatusChanged(OcaStreamConnectorStatus v) {
@@ -28961,7 +29025,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Status of this terminus.
     /// </summary>
-    public OcaStreamConnectorStatus Status {
+    public OcaStreamConnectorStatus? Status {
       get {
         return _Status;
       }
