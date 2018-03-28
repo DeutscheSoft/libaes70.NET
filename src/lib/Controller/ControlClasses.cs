@@ -23329,6 +23329,9 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
+  /// This was not documented in the OCA standard.
+  /// </summary>
   public class OcaControlNetwork : OcaControlNetworkBase, IRemoteObject
   {
     /// <summary>
@@ -24299,6 +24302,9 @@ namespace DeusO.AES70.Controller {
   
   }
   
+  /// <summary>
+  /// This was not documented in the OCA standard.
+  /// </summary>
   public class OcaMediaTransportNetwork : OcaMediaTransportNetworkBase, IRemoteObject
   {
     /// <summary>

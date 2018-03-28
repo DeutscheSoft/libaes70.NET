@@ -18,6 +18,7 @@ namespace DeusO.AES70.Controller {
     private Dictionary<uint,TaskCompletionSource<Response>>
       pending_calls = new Dictionary<uint,TaskCompletionSource<Response>>();
 
+    /// <summary>internal method</summary>
     private uint GetHandle(out TaskCompletionSource<Response> source) {
       uint handle;
       source = new TaskCompletionSource<Response>();
@@ -33,6 +34,9 @@ namespace DeusO.AES70.Controller {
       return handle;
     }
 
+    /// <summary>
+    /// This event triggers when the connection to the remote device has been closed.
+    /// </summary>
     public event EventHandler<Exception> OnClose;
 
     private List<FactoryFunc> factories = new List<FactoryFunc>();
@@ -288,12 +292,14 @@ namespace DeusO.AES70.Controller {
       }
     }
 
+    /// <summary>internal method</summary>
     protected static void LowHandleClose(object state, Exception e) {
       Device me = (Device)state;
 
       me.HandleClose(e);
     }
 
+    /// <summary>internal method</summary>
     protected void HandleClose(Exception e) {
       var handler = OnClose;
 
@@ -308,12 +314,14 @@ namespace DeusO.AES70.Controller {
       }
     }
 
+    /// <summary>internal method</summary>
     protected static void LowHandleMessage(PDUType[] message, object state) {
       Device me = (Device)state;
 
       me.HandleMessage(message);
     }
 
+    /// <summary>internal method</summary>
     protected void HandleMessage(PDUType[] message) {
       byte type = message[0].GetPDUType();
 
@@ -419,6 +427,9 @@ namespace DeusO.AES70.Controller {
       connection.SetKeepaliveInterval(time);
     }
 
+    /// <summary>
+    /// Closes the connection to this device.
+    /// </summary>
     public void Close() {
       connection.Close();
     }

@@ -505,8 +505,14 @@ namespace DeusO.AES70 {
   
   }
   
+  /// <summary>
+  /// This was not documented in the OCA standard.
+  /// </summary>
   public class OcaClassIdentification : OCP1.IDataType {
   
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     public System.UInt16[] ClassID;
   
     /// <summary>
@@ -1002,6 +1008,9 @@ namespace DeusO.AES70 {
   /// </summary>
   public struct OcaPropertyDescriptor : OCP1.IDataType {
   
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     public OcaPropertyID PropertyID;
   
     /// <summary>
@@ -1179,20 +1188,65 @@ namespace DeusO.AES70 {
   /// Standard status codes returned from method calls.
   /// </summary>
   public enum OcaStatus : byte {
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     OK = 0,
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     ProtocolVersionError = 1,
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     DeviceError = 2,
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     Locked = 3,
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     BadFormat = 4,
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     BadONo = 5,
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     ParameterError = 6,
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     ParameterOutOfRange = 7,
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     NotImplemented = 8,
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     InvalidRequest = 9,
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     ProcessingFailed = 10,
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     BadMethod = 11,
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     PartiallySucceeded = 12,
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     Timeout = 13,
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     BufferOverflow = 14,
   };
   
@@ -1953,6 +2007,9 @@ namespace DeusO.AES70 {
   
   }
   
+  /// <summary>
+  /// This was not documented in the OCA standard.
+  /// </summary>
   
   /// <summary>
   /// Enum that describes whether a port is for input or output.
@@ -2416,6 +2473,9 @@ namespace DeusO.AES70 {
   
   }
   
+  /// <summary>
+  /// This was not documented in the OCA standard.
+  /// </summary>
   
   /// <summary>
   /// Media sink (i.e. input) connector. Connects to an inbound stream.
@@ -2579,6 +2639,9 @@ namespace DeusO.AES70 {
   
   }
   
+  /// <summary>
+  /// This was not documented in the OCA standard.
+  /// </summary>
   
   /// <summary>
   /// Event data for events returning object lists, for example the
@@ -2656,6 +2719,9 @@ namespace DeusO.AES70 {
   /// Enum describing OcaSubscriptionManager states.
   /// </summary>
   public enum OcaSubscriptionManagerState : byte {
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     Normal = 1,
     /// <summary>
     /// Events are disabled.
@@ -2829,7 +2895,13 @@ namespace DeusO.AES70 {
   /// Mute states
   /// </summary>
   public enum OcaMuteState : byte {
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     Muted = 1,
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     Unmuted = 2,
   };
   
@@ -2837,7 +2909,13 @@ namespace DeusO.AES70 {
   /// Polarity states
   /// </summary>
   public enum OcaPolarityState : byte {
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     NonInverted = 1,
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     Inverted = 2,
   };
   
@@ -4608,11 +4686,29 @@ namespace DeusO.AES70 {
   /// OcaPositionAndOrientation field is used.
   /// </summary>
   public enum OcaPositionAndRotationFlags : ushort {
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     c1 = 1,
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     c2 = 2,
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     c3 = 4,
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     c4 = 8,
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     c5 = 16,
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     c6 = 32,
   };
   
@@ -4648,6 +4744,9 @@ namespace DeusO.AES70 {
   /// Enumeration of relational operators that can be used in OCA classes.
   /// </summary>
   public enum OcaRelationalOperator : byte {
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     None = 0,
     /// <summary>
     /// The equality (==) operator.
@@ -5098,6 +5197,9 @@ namespace DeusO.AES70 {
     /// </summary>
     public System.String Name;
   
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     public OcaLibVolType Type;
   
     /// <summary>
@@ -5980,7 +6082,13 @@ namespace DeusO.AES70 {
   /// Time units of OcaTask agent.
   /// </summary>
   public enum OcaTimeUnits : byte {
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     Seconds = 1,
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     Samples = 2,
   };
   

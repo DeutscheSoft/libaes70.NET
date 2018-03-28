@@ -4980,6 +4980,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
     public OcaLevelDetectionLaw? DetectorLaw {
       get {
         return _DetectorLaw;

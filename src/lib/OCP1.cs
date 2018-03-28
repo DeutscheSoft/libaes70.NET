@@ -15,7 +15,14 @@ namespace DeusO.AES70 {
     /// Interface implemented by all classes which can be serialized using OCP.1.
     /// </summary>
     public interface IDataType {
+      /// <summary>
+      /// Returns the length of the encoding of this object.
+      /// </summary>
       uint OCP1EncodedLength();
+
+      /// <summary>
+      /// Encodes this object.
+      /// </summary>
       uint OCP1Encode(byte[] buffer, uint pos);
     }
 

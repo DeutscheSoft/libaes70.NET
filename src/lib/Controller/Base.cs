@@ -35,13 +35,13 @@ namespace DeusO.AES70.Controller {
     List<string> GetAllOcaPropertyNames();
 
     /// <summary>
-    /// Returns <true> if the given property is defined
+    /// Returns <c>true</c> if the given property is defined
     /// and implemented by the remote object.
     /// </summary>
     Task<bool> PropertyExists(OcaPropertyID id);
 
     /// <summary>
-    /// Returns <true> if the given property is defined
+    /// Returns <c>true</c> if the given property is defined
     /// and implemented by the remote object.
     /// </summary>
     Task<bool> PropertyExists(string name);
@@ -62,6 +62,9 @@ namespace DeusO.AES70.Controller {
   /// property objects.
   /// </summary>
   public class Base {
+    /// <summary>
+    /// Internally used to synchronize event handlers.
+    /// </summary>
     protected readonly object EventLock = new object();
 
     /// <summary>
@@ -71,11 +74,17 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public event EventHandler<Exception> AsyncError;
 
+    /// <summary>
+    /// Used to trigger <see cref='AsyncError'/>.
+    /// </summary>
     protected void OnAsyncError(Exception e) {
       var handler = AsyncError;
       if (handler != null) handler(this, e);
     }
 
+    /// <summary>
+    /// Execute a task and handle any exceptions by triggering <see cref='AsyncError'/>.
+    /// </summary>
     protected void HandleAsyncError(Task task) {
       task.ContinueWith(t => OnAsyncError(t.Exception),
                         TaskContinuationOptions.OnlyOnFaulted);
@@ -178,6 +187,9 @@ namespace DeusO.AES70.Controller {
   /// Base class for all Properties objects.
   /// </summary>
   public class ObjectPropertiesBase : Base, INotifyPropertyChanged {
+    /// <summary>
+    /// The object this properties belong to.
+    /// </summary>
     protected ObjectBase o;
 
     private int HandlerCount = 0;
@@ -204,6 +216,10 @@ namespace DeusO.AES70.Controller {
       this.SynchronizeAllPropertiesHandler(data.Item1, data.Item2, data.Item3);
     }
 
+    /// <summary>
+    /// Register that some handler will be listening for ProperyChangedEvents
+    /// internally.
+    /// </summary>
     protected void RegisterPropertyChanged() {
       int count = System.Threading.Interlocked.Increment(ref HandlerCount);
       if (count == 1 && this is OcaRootProperties) {
@@ -211,12 +227,17 @@ namespace DeusO.AES70.Controller {
       }
     }
 
+    /// <summary>
+    /// Unregister a handler from listening for ProperyChangedEvents.
+    /// </summary>
     protected void UnregisterPropertyChanged() {
       int count = System.Threading.Interlocked.Decrement(ref HandlerCount);
       if (count == 0 && this is OcaRootProperties) {
         ((OcaRoot)o).OcaPropertyChanged -= this.OcaPropertyChangedHandler;
       }
     }
+
+    private event PropertyChangedEventHandler _PropertyChanged;
 
     /// <summary>
     /// This event is triggered when a OCA property changes.
@@ -226,8 +247,6 @@ namespace DeusO.AES70.Controller {
     /// property changed events in the remote device. Use <see cref="FetchAllProperties" />
     /// to update all properties from the remote side.
     /// </remarks>
-    private event PropertyChangedEventHandler _PropertyChanged;
-
     public event PropertyChangedEventHandler PropertyChanged {
       add {
         lock (EventLock) {
@@ -243,6 +262,9 @@ namespace DeusO.AES70.Controller {
       }
     }
 
+    /// <summary>
+    /// Internal method called when a property changed.
+    /// </summary>
     protected void OnPropertyChanged(string propertyName = null) {
       PropertyChangedEventHandler handler = _PropertyChanged;
       if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
@@ -257,8 +279,11 @@ namespace DeusO.AES70.Controller {
       return new List<Task>();
     }
 
+    /// <summary>
+    /// This method handles property changed events. Will be overwritten by sub-classes.
+    /// </summary>
     protected virtual void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data,
-                                                        OcaPropertyChangeType type) { }
+                                                           OcaPropertyChangeType type) { }
 
     /// <summary>
     /// Fetch all properties and keep them updated using the <see cref='OcaRoot.OcaPropertyChanged'>OcaPropertyChanged</see> event.
@@ -271,6 +296,9 @@ namespace DeusO.AES70.Controller {
       return FetchAllProperties();
     }
 
+    /// <summary>
+    /// Returns all OCA Properties and their values.
+    /// </summary>
     public virtual Dictionary<string,object> GetAllOcaPropertyValues() {
       return new Dictionary<string,object>();
     }

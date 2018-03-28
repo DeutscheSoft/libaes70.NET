@@ -12,8 +12,20 @@ namespace DeusO.AES70 {
     protected MessageParser parser = new MessageParser();
     protected MessageWriter writer = new MessageWriter();
 
+    /// <summary>
+    /// Read a message.
+    /// </summary>
     public abstract Task<PDUType[]> ReadAsync();
+
+    /// <summary>
+    /// Write a message. Does not write it to the
+    /// stream until <see cref='FlushAsync' /> is called.
+    /// </summary>
     public abstract void WriteMessage(PDUType[] a);
+
+    /// <summary>
+    /// Write data to the stream.
+    /// </summary>
     public abstract Task<uint> FlushAsync();
 
     /// <summary>
@@ -39,6 +51,10 @@ namespace DeusO.AES70 {
   /// objects.
   /// </summary>
   public class StreamConnection : Connection {
+
+    /// <summary>
+    /// The stream.
+    /// </summary>
     protected System.IO.Stream stream;
 
     /// <summary>
