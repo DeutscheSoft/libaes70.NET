@@ -281,6 +281,10 @@ namespace DeusO.AES70 {
   /// Command message (with Response).
   /// </summary>
   public class CommandRrq : CommandBase, PDUType {
+
+    /// <summary>
+    /// Creates a command.
+    /// </summary>
     public CommandRrq(uint handle, uint target, OcaMethodID method,
                    Parameters parameters)
       : base(handle, target, method, parameters) { }
@@ -292,6 +296,9 @@ namespace DeusO.AES70 {
       return PDU.CMD_RRQ;
     }
 
+    /// <summary>
+    /// Decodes a command.
+    /// </summary>
     public static uint OCP1Decode(byte[] buffer, uint pos, uint end,
                                            out CommandRrq v) {
       uint size;
@@ -319,6 +326,9 @@ namespace DeusO.AES70 {
     }
   }
 
+  /// <summary>
+  /// A notification message.
+  /// </summary>
   public class Notification : PDUType {
     /// <summary>Notification handle.</summary>
     public ulong handle;
@@ -958,6 +968,9 @@ namespace DeusO.AES70 {
 
     const uint MSG_HEADER_SIZE = 2 + 4 + 1 + 2;
 
+    /// <summary>
+    /// Protocol version used by this message writer.
+    /// </summary>
     public ushort ProtocolVersion;
 
     /// <summary>

@@ -16145,6 +16145,11 @@ namespace DeusO.AES70.Controller {
       throw new CommandError(response.status);
     }
   
+    
+    /// <summary>
+    /// Fetch all members of this block and construct
+    /// objects of the corresponding class for them.
+    /// </summary>
     public async Task<OcaRoot[]> GetChildren() {
       var members = await GetMembers(); 
     

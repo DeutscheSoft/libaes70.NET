@@ -286,7 +286,8 @@ namespace DeusO.AES70.Controller {
                                                            OcaPropertyChangeType type) { }
 
     /// <summary>
-    /// Fetch all properties and keep them updated using the <see cref='OcaRoot.OcaPropertyChanged'>OcaPropertyChanged</see> event.
+    /// Fetch all properties and keep them updated using the <see cref='OcaRootBase.OcaPropertyChanged' />
+    /// event.
     /// </summary>
     /// <returns>
     /// Returns a list of Tasks, one for each property being updated.

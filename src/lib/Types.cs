@@ -1387,57 +1387,60 @@ namespace DeusO.AES70 {
   
   }
   
+  /// <summary>
+  /// Object numbers for the manager classes.
+  /// </summary>
   public static class OcaManagerDefaultObjectNumbers {
     /// <summary>
-    /// The object number of the <see cref='OcaDeviceManager' />.
+    /// The object number of the <see cref='DeusO.AES70.Controller.OcaDeviceManager' />.
     /// </summary>
     public const uint DeviceManager = 1;
     /// <summary>
-    /// The object number of the <see cref='OcaSecurityManager' />.
+    /// The object number of the <see cref='DeusO.AES70.Controller.OcaSecurityManager' />.
     /// </summary>
     public const uint SecurityManager = 2;
     /// <summary>
-    /// The object number of the <see cref='OcaFirmwareManager' />.
+    /// The object number of the <see cref='DeusO.AES70.Controller.OcaFirmwareManager' />.
     /// </summary>
     public const uint FirmwareManager = 3;
     /// <summary>
-    /// The object number of the <see cref='OcaSubscriptionManager' />.
+    /// The object number of the <see cref='DeusO.AES70.Controller.OcaSubscriptionManager' />.
     /// </summary>
     public const uint SubscriptionManager = 4;
     /// <summary>
-    /// The object number of the <see cref='OcaPowerManager' />.
+    /// The object number of the <see cref='DeusO.AES70.Controller.OcaPowerManager' />.
     /// </summary>
     public const uint PowerManager = 5;
     /// <summary>
-    /// The object number of the <see cref='OcaNetworkManager' />.
+    /// The object number of the <see cref='DeusO.AES70.Controller.OcaNetworkManager' />.
     /// </summary>
     public const uint NetworkManager = 6;
     /// <summary>
-    /// The object number of the <see cref='OcaMediaClockManager' />.
+    /// The object number of the <see cref='DeusO.AES70.Controller.OcaMediaClockManager' />.
     /// </summary>
     public const uint MediaClockManager = 7;
     /// <summary>
-    /// The object number of the <see cref='OcaLibraryManager' />.
+    /// The object number of the <see cref='DeusO.AES70.Controller.OcaLibraryManager' />.
     /// </summary>
     public const uint LibraryManager = 8;
     /// <summary>
-    /// The object number of the <see cref='OcaAudioProcessingManager' />.
+    /// The object number of the <see cref='DeusO.AES70.Controller.OcaAudioProcessingManager' />.
     /// </summary>
     public const uint AudioProcessingManager = 9;
     /// <summary>
-    /// The object number of the <see cref='OcaDeviceTimeManager' />.
+    /// The object number of the <see cref='DeusO.AES70.Controller.OcaDeviceTimeManager' />.
     /// </summary>
     public const uint DeviceTimeManager = 10;
     /// <summary>
-    /// The object number of the <see cref='OcaTaskManager' />.
+    /// The object number of the <see cref='DeusO.AES70.Controller.OcaTaskManager' />.
     /// </summary>
     public const uint TaskManager = 11;
     /// <summary>
-    /// The object number of the <see cref='OcaCodingManager' />.
+    /// The object number of the <see cref='DeusO.AES70.Controller.OcaCodingManager' />.
     /// </summary>
     public const uint CodingManager = 12;
     /// <summary>
-    /// The object number of the <see cref='OcaDiagnosticManager' />.
+    /// The object number of the <see cref='DeusO.AES70.Controller.OcaDiagnosticManager' />.
     /// </summary>
     public const uint DiagnosticManager = 13;
   }

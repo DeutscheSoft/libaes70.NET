@@ -268,7 +268,7 @@ namespace DeusO.AES70 {
                             new AsyncCallback(BeginReceiveCallback),
                             this);
       } catch (Exception e) {
-        /// connection was closed
+        // connection was closed
         OnClosed(e);
         return;
       }
@@ -287,7 +287,7 @@ namespace DeusO.AES70 {
       try {
         message = parser.EndReceive(client.Client, result, out err);
       } catch (Exception e) {
-        /// connection was closed
+        // connection was closed
         OnClosed(e);
         return;
       }
