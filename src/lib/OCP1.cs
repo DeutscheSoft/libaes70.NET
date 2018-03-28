@@ -32,6 +32,9 @@ namespace DeusO.AES70 {
 
     /* Decoder functions */
 
+    /// <summary>
+    /// Decode one <c>UInt8</c>.
+    /// </summary>
     public static uint DecodeUInt8(byte[] buffer, uint pos,
                                    out System.Byte v)
     {
@@ -39,6 +42,9 @@ namespace DeusO.AES70 {
       return pos+1;
     }
 
+    /// <summary>
+    /// Decode one <c>UInt16</c>.
+    /// </summary>
     public static uint DecodeUInt16(byte[] buffer, uint pos,
                                     out System.UInt16 v)
     {
@@ -50,6 +56,9 @@ namespace DeusO.AES70 {
       }
     }
 
+    /// <summary>
+    /// Decode one <c>Boolean</c>.
+    /// </summary>
     public static uint DecodeBoolean(byte[] buffer, uint pos,
                                      out bool v)
     {
@@ -60,6 +69,9 @@ namespace DeusO.AES70 {
       }
     }
 
+    /// <summary>
+    /// Decode one <c>UInt32</c>.
+    /// </summary>
     public static uint DecodeUInt32(byte[] buffer, uint pos,
                                     out System.UInt32 v)
     {
@@ -73,6 +85,9 @@ namespace DeusO.AES70 {
       }
     }
 
+    /// <summary>
+    /// Decode one <c>UInt64</c>.
+    /// </summary>
     public static uint DecodeUInt64(byte[] buffer, uint pos,
                                     out System.UInt64 v)
     {
@@ -90,6 +105,9 @@ namespace DeusO.AES70 {
       }
     }
 
+    /// <summary>
+    /// Decode one <c>Int8</c>.
+    /// </summary>
     public static uint DecodeInt8(byte[] buffer, uint pos,
                                   out System.SByte v)
     {
@@ -102,6 +120,9 @@ namespace DeusO.AES70 {
       }
     }
 
+    /// <summary>
+    /// Decode one <c>Int16</c>.
+    /// </summary>
     public static uint DecodeInt16(byte[] buffer, uint pos,
                                    out System.Int16 v)
     {
@@ -114,6 +135,9 @@ namespace DeusO.AES70 {
       }
     }
 
+    /// <summary>
+    /// Decode one <c>Int32</c>.
+    /// </summary>
     public static uint DecodeInt32(byte[] buffer, uint pos,
                                    out System.Int32 v)
     {
@@ -126,6 +150,9 @@ namespace DeusO.AES70 {
       }
     }
 
+    /// <summary>
+    /// Decode one <c>Int64</c>.
+    /// </summary>
     public static uint DecodeInt64(byte[] buffer, uint pos,
                                    out System.Int64 v)
     {
@@ -138,6 +165,9 @@ namespace DeusO.AES70 {
       }
     }
 
+    /// <summary>
+    /// Decode one <c>Single</c>.
+    /// </summary>
     public static uint DecodeSingle(byte[] buffer, uint pos,
                                     out System.Single v)
     {
@@ -150,6 +180,9 @@ namespace DeusO.AES70 {
       }
     }
 
+    /// <summary>
+    /// Decode one <c>Double</c>.
+    /// </summary>
     public static uint DecodeDouble(byte[] buffer, uint pos,
                                     out System.Double v)
     {
@@ -162,6 +195,9 @@ namespace DeusO.AES70 {
       }
     }
 
+    /// <summary>
+    /// Decoder for <c>BlobFixedLen</c>.
+    /// </summary>
     public static DecodeFunc<byte[]> DecoderBlobFixedLen(ushort n) {
       return (byte[] buffer, uint pos, out byte[] v) => {
         byte[] ret = new byte[n];
@@ -172,6 +208,9 @@ namespace DeusO.AES70 {
       };
     }
 
+    /// <summary>
+    /// Decode one <c>Blob</c>.
+    /// </summary>
     public static uint DecodeBlob(byte[] buffer, uint pos,
                                   out byte[] v) {
       ushort n;
@@ -187,7 +226,7 @@ namespace DeusO.AES70 {
       return pos;
     }
 
-    static uint low_decode_bitstring(byte[] buffer, uint pos, ushort len, out BitArray v) {
+    static internal uint low_decode_bitstring(byte[] buffer, uint pos, ushort len, out BitArray v) {
       BitArray tmp = new BitArray((int)len);
 
       for (ushort k = 0; k < len; k++) {
@@ -198,6 +237,9 @@ namespace DeusO.AES70 {
       return pos + (uint)((len + 7) >> 3);
     }
 
+    /// <summary>
+    /// Decode one <c>Bitstring</c>.
+    /// </summary>
     public static uint DecodeBitstring(byte[] buffer, uint pos, out BitArray v) {
       ushort n;
       pos = DecodeUInt16(buffer, pos, out n);
@@ -223,6 +265,9 @@ namespace DeusO.AES70 {
       return i - pos;
     }
 
+    /// <summary>
+    /// Decode one <c>String</c>.
+    /// </summary>
     public static uint DecodeString(byte[] buffer, uint pos,
                                     out string v) {
       ushort codepoints;
@@ -235,6 +280,9 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    /// <summary>
+    /// Decode one <c>Enum8</c>.
+    /// </summary>
     public static uint DecoderEnum8<T>(byte[] buffer, uint pos,
                                             out T v)
       where T : struct, IConvertible
@@ -245,6 +293,9 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    /// <summary>
+    /// Decode one <c>Enum16</c>.
+    /// </summary>
     public static uint DecoderEnum16<T>(byte[] buffer, uint pos,
                                        out T v)
       where T : struct, IConvertible
@@ -255,6 +306,9 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    /// <summary>
+    /// Decoder for a <c>Array</c>.
+    /// </summary>
     public static DecodeFunc<T[]> DecoderArray<T>(
       DecodeFunc<T> decode)
     {
@@ -273,6 +327,9 @@ namespace DeusO.AES70 {
       };
     }
 
+    /// <summary>
+    /// Decoder for a fixed length <c>Array</c>.
+    /// </summary>
     public static DecodeFunc<T[]> DecoderArrayFixedLen<T>(
       int N,
       DecodeFunc<T> decode)
@@ -290,6 +347,9 @@ namespace DeusO.AES70 {
       };
     }
 
+    /// <summary>
+    /// Decoder for a 2-dimensional <c>Array</c>.
+    /// </summary>
     public static DecodeFunc<T[,]> DecoderMatrix<T>(
       DecodeFunc<T> decode)
     {
@@ -314,6 +374,9 @@ namespace DeusO.AES70 {
       };
     }
 
+    /// <summary>
+    /// Decoder for a <c>Map</c>.
+    /// </summary>
     public static DecodeFunc<Dictionary<TKey, TValue>>
     DecoderMap<TKey,TValue>(
       DecodeFunc<TKey> decode_key, DecodeFunc<TValue> decode_value)
@@ -340,6 +403,9 @@ namespace DeusO.AES70 {
       };
     }
 
+    /// <summary>
+    /// Decoder for a <c>Multi-Map</c>.
+    /// </summary>
     public static DecodeFunc<Dictionary<TKey, List<TValue>>>
     DecoderMultiMap<TKey, TValue>(
      DecodeFunc<TKey> decode_key, DecodeFunc<TValue> decode_value)
@@ -386,40 +452,101 @@ namespace DeusO.AES70 {
     /// <returns>The length in bytes of the OCP.1 encoding of v.</returns>
     public delegate uint EncodedLengthFunc<T>(T v);
 
+    /// <summary>
+    /// Returns the length of the encoding of <c>UInt8</c>.
+    /// </summary>
     public static uint EncodedLengthUInt8(byte v) { return 1; }
+
+    /// <summary>
+    /// Returns the length of the encoding of <c>Int8</c>.
+    /// </summary>
     public static uint EncodedLengthInt8(sbyte v) { return 1; }
+
+    /// <summary>
+    /// Returns the length of the encoding of <c>Boolean</c>.
+    /// </summary>
     public static uint EncodedLengthBoolean(bool v) { return 1; }
+
+    /// <summary>
+    /// Returns the length of the encoding of <c>UInt16</c>.
+    /// </summary>
     public static uint EncodedLengthUInt16(ushort v) { return 2; }
+
+    /// <summary>
+    /// Returns the length of the encoding of <c>Int16</c>.
+    /// </summary>
     public static uint EncodedLengthInt16(short v) { return 2; }
+
+    /// <summary>
+    /// Returns the length of the encoding of <c>UInt32</c>.
+    /// </summary>
     public static uint EncodedLengthUInt32(uint v) { return 4; }
+
+    /// <summary>
+    /// Returns the length of the encoding of <c>Int32</c>.
+    /// </summary>
     public static uint EncodedLengthInt32(int v) { return 4; }
+
+    /// <summary>
+    /// Returns the length of the encoding of <c>UInt64</c>.
+    /// </summary>
     public static uint EncodedLengthUInt64(ulong v) { return 8; }
+
+    /// <summary>
+    /// Returns the length of the encoding of <c>Int64</c>.
+    /// </summary>
     public static uint EncodedLengthInt64(long v) { return 8; }
+
+    /// <summary>
+    /// Returns the length of the encoding of <c>Single</c>.
+    /// </summary>
     public static uint EncodedLengthSingle(float v) { return 4; }
+
+    /// <summary>
+    /// Returns the length of the encoding of <c>Double</c>.
+    /// </summary>
     public static uint EncodedLengthDouble(double v) { return 8; }
 
+    /// <summary>
+    /// Returns the length of the encoding of <c>Enum8</c>.
+    /// </summary>
     public static uint EncodedLengthEnum8<T>(T v) {
       return 1;
     }
 
+    /// <summary>
+    /// Returns the length of the encoding of <c>Enum16</c>.
+    /// </summary>
     public static uint EncodedLengthEnum16<T>(T v) {
       return 2;
     }
 
+    /// <summary>
+    /// Returns the length of the encoding of <c>Blob</c>.
+    /// </summary>
     public static uint EncodedLengthBlob(byte[] v) {
       return 2 + (uint)((v == null) ? 0 : v.Length);
     }
 
+    /// <summary>
+    /// Returns the length of the encoding of <c>Bitstring</c>.
+    /// </summary>
     public static uint EncodedLengthBitstring(BitArray v) {
       return 2 + (((uint)v.Length + 7) >> 3);
     }
 
+    /// <summary>
+    /// Returns the length of the encoding of <c>String</c>.
+    /// </summary>
     public static uint EncodedLengthString(string v) {
       uint bytes = 2;
       bytes += (uint)System.Text.Encoding.UTF8.GetByteCount(v);
       return bytes;
     }
 
+    /// <summary>
+    /// Returns the length of the encoding of fixed length <c>Blob</c>.
+    /// </summary>
     public static EncodedLengthFunc<byte[]> EncodedLengthBlobFixedLen(uint n) {
       return (byte[] v) => {
         /* check if length is correct and throw an exception otherwise */
@@ -427,6 +554,9 @@ namespace DeusO.AES70 {
       };
     }
 
+    /// <summary>
+    /// Returns the length of the encoding of fixed length <c>Bitstring</c>.
+    /// </summary>
     public static EncodedLengthFunc<BitArray> EncodedLengthBitstringFixedLen(ushort n) {
       return (BitArray v) => {
         /* check if length is correct and throw an exception otherwise */
@@ -434,12 +564,18 @@ namespace DeusO.AES70 {
       };
     }
 
+    /// <summary>
+    /// Returns the length of the encoding of a <c>Class</c>.
+    /// </summary>
     public static EncodedLengthFunc<T> EncodedLengthClass<T>()
       where T : IDataType
     {
       return (T v) => v.OCP1EncodedLength();
     }
 
+    /// <summary>
+    /// Returns the length of the encoding of an <c>Array</c>.
+    /// </summary>
     public static EncodedLengthFunc<T[]> EncodedLengthArray<T>(
       EncodedLengthFunc<T> len)
     {
@@ -452,6 +588,9 @@ namespace DeusO.AES70 {
       };
     }
 
+    /// <summary>
+    /// Returns the length of the encoding of a fixed length <c>Array</c>.
+    /// </summary>
     public static EncodedLengthFunc<T[]> EncodedLengthArrayFixedLen<T>(
       int N,
       EncodedLengthFunc<T> len)
@@ -465,6 +604,9 @@ namespace DeusO.AES70 {
       };
     }
 
+    /// <summary>
+    /// Returns the length of the encoding of a 2-dimensional <c>Array</c>.
+    /// </summary>
     public static EncodedLengthFunc<T[,]> EncodedLengthMatrix<T>(
       EncodedLengthFunc<T> len)
     {
@@ -479,6 +621,9 @@ namespace DeusO.AES70 {
       };
     }
 
+    /// <summary>
+    /// Returns the length of the encoding of a <c>Map</c>.
+    /// </summary>
     public static EncodedLengthFunc<Dictionary<TKey, TValue>>
     EncodedLengthMap<TKey,TValue>(
       EncodedLengthFunc<TKey> len_key,
@@ -495,6 +640,9 @@ namespace DeusO.AES70 {
       };
     }
 
+    /// <summary>
+    /// Returns the length of the encoding of a <c>MultiMap</c>.
+    /// </summary>
     public static EncodedLengthFunc<Dictionary<TKey, List<TValue>>>
     EncodedLengthMultiMap<TKey,TValue>(
       EncodedLengthFunc<TKey> len_key,
@@ -524,6 +672,9 @@ namespace DeusO.AES70 {
     /// <returns>Returns the next buffer position.</returns>
     public delegate uint EncodeFunc<T>(byte[] buffer, uint pos, T v);
 
+    /// <summary>
+    /// Encodes a <c>UInt8</c>.
+    /// </summary>
     public static uint EncodeUInt8(byte[] buffer, uint pos,
                                    System.Byte v)
     {
@@ -531,6 +682,9 @@ namespace DeusO.AES70 {
       return pos+1;
     }
 
+    /// <summary>
+    /// Encodes a <c>UInt16</c>.
+    /// </summary>
     public static uint EncodeUInt16(byte[] buffer, uint pos,
                                     System.UInt16 v)
     {
@@ -539,11 +693,17 @@ namespace DeusO.AES70 {
       return pos + 2;
     }
 
+    /// <summary>
+    /// Encodes a <c>Boolean</c>.
+    /// </summary>
     public static uint EncodeBoolean(byte[] buffer, uint pos, bool v) {
       buffer[pos] = (byte)(v ? 1 : 0);
       return pos+1;
     }
 
+    /// <summary>
+    /// Encodes a <c>UInt32</c>.
+    /// </summary>
     public static uint EncodeUInt32(byte[] buffer, uint pos,
                                     System.UInt32 v) {
       buffer[pos+0] = (byte)(v >> 24);
@@ -553,6 +713,9 @@ namespace DeusO.AES70 {
       return pos + 4;
     }
 
+    /// <summary>
+    /// Encodes a <c>UInt64</c>.
+    /// </summary>
     public static uint EncodeUInt64(byte[] buffer, uint pos,
                                     System.UInt64 v) {
       buffer[pos+0] = (byte)(v >> 56);
@@ -566,42 +729,63 @@ namespace DeusO.AES70 {
       return pos + 8;
     }
 
+    /// <summary>
+    /// Encodes a <c>Int8</c>.
+    /// </summary>
     public static uint EncodeInt8(byte[] buffer, uint pos,
                                   System.SByte v) {
       byte tmp = (byte)v;
       return EncodeUInt8(buffer, pos, tmp);
     }
 
+    /// <summary>
+    /// Encodes a <c>Int16</c>.
+    /// </summary>
     public static uint EncodeInt16(byte[] buffer, uint pos,
                                    System.Int16 v) {
       ushort tmp = (ushort)v;
       return EncodeUInt16(buffer, pos, tmp);
     }
 
+    /// <summary>
+    /// Encodes a <c>Int32</c>.
+    /// </summary>
     public static uint EncodeInt32(byte[] buffer, uint pos,
                                    System.Int32 v) {
       uint tmp = (uint)v;
       return EncodeUInt32(buffer, pos, tmp);
     }
 
+    /// <summary>
+    /// Encodes a <c>Int64</c>.
+    /// </summary>
     public static uint EncodeInt64(byte[] buffer, uint pos,
                                    System.Int64 v) {
       ulong tmp = (ulong)v;
       return EncodeUInt64(buffer, pos, tmp);
     }
 
+    /// <summary>
+    /// Encodes a <c>Single</c>.
+    /// </summary>
     public static uint EncodeSingle(byte[] buffer, uint pos,
                                     System.Single v) {
       int tmp = BitConverter.ToInt32(BitConverter.GetBytes(v), 0);
       return EncodeInt32(buffer, pos, tmp);
     }
 
+    /// <summary>
+    /// Encodes a <c>Double</c>.
+    /// </summary>
     public static uint EncodeDouble(byte[] buffer, uint pos,
                                     System.Double v) {
       long tmp = BitConverter.DoubleToInt64Bits(v);
       return EncodeInt64(buffer, pos, tmp);
     }
 
+    /// <summary>
+    /// Encodes a fixed length <c>Blob</c>.
+    /// </summary>
     public static EncodeFunc<byte[]> EncoderBlobFixedLen(ushort n) {
       return (byte[] buffer, uint pos, byte[] v) => {
         Array.Copy(v, 0, buffer, pos, n);
@@ -610,6 +794,9 @@ namespace DeusO.AES70 {
       };
     }
 
+    /// <summary>
+    /// Encodes a <c>Blob</c>.
+    /// </summary>
     public static uint EncodeBlob(byte[] buffer, uint pos,
                                   byte[] v)
     {
@@ -623,7 +810,7 @@ namespace DeusO.AES70 {
       return pos;
     }
 
-    static uint low_encode_bitstring(byte[] buffer, uint pos, BitArray v,
+    internal static uint low_encode_bitstring(byte[] buffer, uint pos, BitArray v,
                                      ushort len)
     {
       int bytes = (len + 7) >> 3;
@@ -645,18 +832,27 @@ namespace DeusO.AES70 {
       return pos + (uint)bytes;
     }
 
+    /// <summary>
+    /// Encodes a <c>Bitstring</c>.
+    /// </summary>
     public static uint EncodeBitstring(byte[] buffer, uint pos, BitArray v) {
       ushort n = (ushort)v.Length;
       pos = EncodeUInt16(buffer, pos, n);
       return low_encode_bitstring(buffer, pos, v, n);
     }
 
+    /// <summary>
+    /// Encodes a fixed length <c>Bitstring</c>.
+    /// </summary>
     public static EncodeFunc<BitArray> EncoderBitstringFixedLen(ushort n) {
       return (byte[] buffer, uint pos, BitArray v) => {
         return low_encode_bitstring(buffer, pos, v, n);
       };
     }
 
+    /// <summary>
+    /// Encodes a <c>String</c>.
+    /// </summary>
     public static uint EncodeString(byte[] buffer, uint pos,
                                     string v) {
       /* FIXME: check length */
@@ -667,6 +863,9 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    /// <summary>
+    /// Encodes an <c>Enum8</c>.
+    /// </summary>
     public static uint EncoderEnum8<T>(byte[] buffer, uint pos,
                                       T v)
       where T : struct, IConvertible
@@ -675,6 +874,9 @@ namespace DeusO.AES70 {
       return EncodeUInt8(buffer, pos, tmp);
     }
 
+    /// <summary>
+    /// Encodes an <c>Enum16</c>.
+    /// </summary>
     public static uint EncoderEnum16<T>(byte[] buffer, uint pos,
                                        T v)
       where T : struct, IConvertible
@@ -683,6 +885,9 @@ namespace DeusO.AES70 {
       return EncodeUInt16(buffer, pos, tmp);
     }
 
+    /// <summary>
+    /// Encoder for an <c>Array</c>.
+    /// </summary>
     public static EncodeFunc<T[]> EncoderArray<T>(
       EncodeFunc<T> encode)
     {
@@ -698,6 +903,9 @@ namespace DeusO.AES70 {
       };
     }
 
+    /// <summary>
+    /// Encoder for a fixed length <c>Array</c>.
+    /// </summary>
     public static EncodeFunc<T[]> EncoderArrayFixedLen<T>(
       int N,
       EncodeFunc<T> encode)
@@ -711,6 +919,9 @@ namespace DeusO.AES70 {
       };
     }
 
+    /// <summary>
+    /// Encoder for a 2-dimensional <c>Array</c>.
+    /// </summary>
     public static EncodeFunc<T[,]> EncoderMatrix<T>(
       EncodeFunc<T> encode)
     {
@@ -732,6 +943,9 @@ namespace DeusO.AES70 {
       };
     }
 
+    /// <summary>
+    /// Encoder for a <c>Map</c>.
+    /// </summary>
     public static EncodeFunc<Dictionary<TKey, TValue>>
     EncoderMap<TKey,TValue>(
       EncodeFunc<TKey> encode_key, EncodeFunc<TValue> encode_value)
@@ -750,6 +964,9 @@ namespace DeusO.AES70 {
       };
     }
 
+    /// <summary>
+    /// Encoder for a <c>MultiMap</c>.
+    /// </summary>
     public static EncodeFunc<Dictionary<TKey, List<TValue>>>
     EncoderMultiMap<TKey, TValue>(
      EncodeFunc<TKey> encode_key, EncodeFunc<TValue> encode_value)
@@ -776,6 +993,9 @@ namespace DeusO.AES70 {
       };
     }
 
+    /// <summary>
+    /// Encoder for a <c>Class</c>.
+    /// </summary>
     public static EncodeFunc<T> EncodeClass<T>()
       where T : IDataType
     {

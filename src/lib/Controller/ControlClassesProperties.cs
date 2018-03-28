@@ -230,6 +230,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaRootPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -246,6 +249,9 @@ namespace DeusO.AES70.Controller {
       return (OcaRoot)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaRootProperties(OcaRoot o) : base((ObjectBase)o) { }
   }
   
@@ -714,6 +720,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaWorkerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -730,6 +739,9 @@ namespace DeusO.AES70.Controller {
       return (OcaWorker)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaWorkerProperties(OcaWorker o) : base((ObjectBase)o) { }
   }
   
@@ -775,6 +787,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -791,6 +806,9 @@ namespace DeusO.AES70.Controller {
       return (OcaActuator)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaActuatorProperties(OcaActuator o) : base((ObjectBase)o) { }
   }
   
@@ -933,6 +951,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaMutePropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -949,6 +970,9 @@ namespace DeusO.AES70.Controller {
       return (OcaMute)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaMuteProperties(OcaMute o) : base((ObjectBase)o) { }
   }
   
@@ -1091,6 +1115,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaPolarityPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -1107,6 +1134,9 @@ namespace DeusO.AES70.Controller {
       return (OcaPolarity)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaPolarityProperties(OcaPolarity o) : base((ObjectBase)o) { }
   }
   
@@ -1347,6 +1377,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaSwitchPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -1363,6 +1396,9 @@ namespace DeusO.AES70.Controller {
       return (OcaSwitch)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaSwitchProperties(OcaSwitch o) : base((ObjectBase)o) { }
   }
   
@@ -1515,6 +1551,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaGainPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -1531,6 +1570,9 @@ namespace DeusO.AES70.Controller {
       return (OcaGain)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaGainProperties(OcaGain o) : base((ObjectBase)o) { }
   }
   
@@ -1777,6 +1819,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaPanBalancePropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -1793,6 +1838,9 @@ namespace DeusO.AES70.Controller {
       return (OcaPanBalance)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaPanBalanceProperties(OcaPanBalance o) : base((ObjectBase)o) { }
   }
   
@@ -1945,6 +1993,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaDelayPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -1961,6 +2012,9 @@ namespace DeusO.AES70.Controller {
       return (OcaDelay)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaDelayProperties(OcaDelay o) : base((ObjectBase)o) { }
   }
   
@@ -2113,6 +2167,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaDelayExtendedPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -2129,6 +2186,9 @@ namespace DeusO.AES70.Controller {
       return (OcaDelayExtended)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaDelayExtendedProperties(OcaDelayExtended o) : base((ObjectBase)o) { }
   }
   
@@ -2281,6 +2341,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaFrequencyActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -2297,6 +2360,9 @@ namespace DeusO.AES70.Controller {
       return (OcaFrequencyActuator)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaFrequencyActuatorProperties(OcaFrequencyActuator o) : base((ObjectBase)o) { }
   }
   
@@ -2798,6 +2864,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaFilterClassicalPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -2814,6 +2883,9 @@ namespace DeusO.AES70.Controller {
       return (OcaFilterClassical)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaFilterClassicalProperties(OcaFilterClassical o) : base((ObjectBase)o) { }
   }
   
@@ -3327,6 +3399,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaFilterParametricPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -3343,6 +3418,9 @@ namespace DeusO.AES70.Controller {
       return (OcaFilterParametric)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaFilterParametricProperties(OcaFilterParametric o) : base((ObjectBase)o) { }
   }
   
@@ -3584,6 +3662,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaFilterPolynomialPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -3600,6 +3681,9 @@ namespace DeusO.AES70.Controller {
       return (OcaFilterPolynomial)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaFilterPolynomialProperties(OcaFilterPolynomial o) : base((ObjectBase)o) { }
   }
   
@@ -3922,6 +4006,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaFilterFIRPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -3938,6 +4025,9 @@ namespace DeusO.AES70.Controller {
       return (OcaFilterFIR)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaFilterFIRProperties(OcaFilterFIR o) : base((ObjectBase)o) { }
   }
   
@@ -4325,6 +4415,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaFilterArbitraryCurvePropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -4341,6 +4434,9 @@ namespace DeusO.AES70.Controller {
       return (OcaFilterArbitraryCurve)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaFilterArbitraryCurveProperties(OcaFilterArbitraryCurve o) : base((ObjectBase)o) { }
   }
   
@@ -5635,6 +5731,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaDynamicsPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -5651,6 +5750,9 @@ namespace DeusO.AES70.Controller {
       return (OcaDynamics)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaDynamicsProperties(OcaDynamics o) : base((ObjectBase)o) { }
   }
   
@@ -6069,6 +6171,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaDynamicsDetectorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -6085,6 +6190,9 @@ namespace DeusO.AES70.Controller {
       return (OcaDynamicsDetector)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaDynamicsDetectorProperties(OcaDynamicsDetector o) : base((ObjectBase)o) { }
   }
   
@@ -6691,6 +6799,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaDynamicsCurvePropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -6707,6 +6818,9 @@ namespace DeusO.AES70.Controller {
       return (OcaDynamicsCurve)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaDynamicsCurveProperties(OcaDynamicsCurve o) : base((ObjectBase)o) { }
   }
   
@@ -7461,6 +7575,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaSignalGeneratorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -7477,6 +7594,9 @@ namespace DeusO.AES70.Controller {
       return (OcaSignalGenerator)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaSignalGeneratorProperties(OcaSignalGenerator o) : base((ObjectBase)o) { }
   }
   
@@ -7526,6 +7646,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaSignalInputPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -7542,6 +7665,9 @@ namespace DeusO.AES70.Controller {
       return (OcaSignalInput)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaSignalInputProperties(OcaSignalInput o) : base((ObjectBase)o) { }
   }
   
@@ -7591,6 +7717,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaSignalOutputPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -7607,6 +7736,9 @@ namespace DeusO.AES70.Controller {
       return (OcaSignalOutput)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaSignalOutputProperties(OcaSignalOutput o) : base((ObjectBase)o) { }
   }
   
@@ -7759,6 +7891,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaTemperatureActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -7775,6 +7910,9 @@ namespace DeusO.AES70.Controller {
       return (OcaTemperatureActuator)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaTemperatureActuatorProperties(OcaTemperatureActuator o) : base((ObjectBase)o) { }
   }
   
@@ -7917,6 +8055,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaIdentificationActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -7933,6 +8074,9 @@ namespace DeusO.AES70.Controller {
       return (OcaIdentificationActuator)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaIdentificationActuatorProperties(OcaIdentificationActuator o) : base((ObjectBase)o) { }
   }
   
@@ -7978,6 +8122,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaSummingPointPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -7994,6 +8141,9 @@ namespace DeusO.AES70.Controller {
       return (OcaSummingPoint)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaSummingPointProperties(OcaSummingPoint o) : base((ObjectBase)o) { }
   }
   
@@ -8043,6 +8193,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaBasicActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -8059,6 +8212,9 @@ namespace DeusO.AES70.Controller {
       return (OcaBasicActuator)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaBasicActuatorProperties(OcaBasicActuator o) : base((ObjectBase)o) { }
   }
   
@@ -8201,6 +8357,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaBooleanActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -8217,6 +8376,9 @@ namespace DeusO.AES70.Controller {
       return (OcaBooleanActuator)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaBooleanActuatorProperties(OcaBooleanActuator o) : base((ObjectBase)o) { }
   }
   
@@ -8369,6 +8531,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaInt8ActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -8385,6 +8550,9 @@ namespace DeusO.AES70.Controller {
       return (OcaInt8Actuator)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaInt8ActuatorProperties(OcaInt8Actuator o) : base((ObjectBase)o) { }
   }
   
@@ -8537,6 +8705,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaInt16ActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -8553,6 +8724,9 @@ namespace DeusO.AES70.Controller {
       return (OcaInt16Actuator)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaInt16ActuatorProperties(OcaInt16Actuator o) : base((ObjectBase)o) { }
   }
   
@@ -8705,6 +8879,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaInt32ActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -8721,6 +8898,9 @@ namespace DeusO.AES70.Controller {
       return (OcaInt32Actuator)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaInt32ActuatorProperties(OcaInt32Actuator o) : base((ObjectBase)o) { }
   }
   
@@ -8873,6 +9053,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaInt64ActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -8889,6 +9072,9 @@ namespace DeusO.AES70.Controller {
       return (OcaInt64Actuator)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaInt64ActuatorProperties(OcaInt64Actuator o) : base((ObjectBase)o) { }
   }
   
@@ -9041,6 +9227,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaUint8ActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -9057,6 +9246,9 @@ namespace DeusO.AES70.Controller {
       return (OcaUint8Actuator)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaUint8ActuatorProperties(OcaUint8Actuator o) : base((ObjectBase)o) { }
   }
   
@@ -9209,6 +9401,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaUint16ActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -9225,6 +9420,9 @@ namespace DeusO.AES70.Controller {
       return (OcaUint16Actuator)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaUint16ActuatorProperties(OcaUint16Actuator o) : base((ObjectBase)o) { }
   }
   
@@ -9376,6 +9574,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaUint32ActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -9392,6 +9593,9 @@ namespace DeusO.AES70.Controller {
       return (OcaUint32Actuator)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaUint32ActuatorProperties(OcaUint32Actuator o) : base((ObjectBase)o) { }
   }
   
@@ -9544,6 +9748,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaUint64ActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -9560,6 +9767,9 @@ namespace DeusO.AES70.Controller {
       return (OcaUint64Actuator)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaUint64ActuatorProperties(OcaUint64Actuator o) : base((ObjectBase)o) { }
   }
   
@@ -9712,6 +9922,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaFloat32ActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -9728,6 +9941,9 @@ namespace DeusO.AES70.Controller {
       return (OcaFloat32Actuator)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaFloat32ActuatorProperties(OcaFloat32Actuator o) : base((ObjectBase)o) { }
   }
   
@@ -9880,6 +10096,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaFloat64ActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -9896,6 +10115,9 @@ namespace DeusO.AES70.Controller {
       return (OcaFloat64Actuator)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaFloat64ActuatorProperties(OcaFloat64Actuator o) : base((ObjectBase)o) { }
   }
   
@@ -10038,6 +10260,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaStringActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -10054,6 +10279,9 @@ namespace DeusO.AES70.Controller {
       return (OcaStringActuator)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaStringActuatorProperties(OcaStringActuator o) : base((ObjectBase)o) { }
   }
   
@@ -10194,6 +10422,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaBitstringActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -10210,6 +10441,9 @@ namespace DeusO.AES70.Controller {
       return (OcaBitstringActuator)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaBitstringActuatorProperties(OcaBitstringActuator o) : base((ObjectBase)o) { }
   }
   
@@ -10349,6 +10583,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -10365,6 +10602,9 @@ namespace DeusO.AES70.Controller {
       return (OcaSensor)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaSensorProperties(OcaSensor o) : base((ObjectBase)o) { }
   }
   
@@ -10512,6 +10752,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaLevelSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -10528,6 +10771,9 @@ namespace DeusO.AES70.Controller {
       return (OcaLevelSensor)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaLevelSensorProperties(OcaLevelSensor o) : base((ObjectBase)o) { }
   }
   
@@ -10672,6 +10918,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaAudioLevelSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -10688,6 +10937,9 @@ namespace DeusO.AES70.Controller {
       return (OcaAudioLevelSensor)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaAudioLevelSensorProperties(OcaAudioLevelSensor o) : base((ObjectBase)o) { }
   }
   
@@ -10835,6 +11087,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaTimeIntervalSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -10851,6 +11106,9 @@ namespace DeusO.AES70.Controller {
       return (OcaTimeIntervalSensor)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaTimeIntervalSensorProperties(OcaTimeIntervalSensor o) : base((ObjectBase)o) { }
   }
   
@@ -10998,6 +11256,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaFrequencySensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -11014,6 +11275,9 @@ namespace DeusO.AES70.Controller {
       return (OcaFrequencySensor)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaFrequencySensorProperties(OcaFrequencySensor o) : base((ObjectBase)o) { }
   }
   
@@ -11161,6 +11425,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaTemperatureSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -11177,6 +11444,9 @@ namespace DeusO.AES70.Controller {
       return (OcaTemperatureSensor)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaTemperatureSensorProperties(OcaTemperatureSensor o) : base((ObjectBase)o) { }
   }
   
@@ -11226,6 +11496,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaIdentificationSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -11242,6 +11515,9 @@ namespace DeusO.AES70.Controller {
       return (OcaIdentificationSensor)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaIdentificationSensorProperties(OcaIdentificationSensor o) : base((ObjectBase)o) { }
   }
   
@@ -11389,6 +11665,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaVoltageSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -11405,6 +11684,9 @@ namespace DeusO.AES70.Controller {
       return (OcaVoltageSensor)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaVoltageSensorProperties(OcaVoltageSensor o) : base((ObjectBase)o) { }
   }
   
@@ -11552,6 +11834,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaCurrentSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -11568,6 +11853,9 @@ namespace DeusO.AES70.Controller {
       return (OcaCurrentSensor)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaCurrentSensorProperties(OcaCurrentSensor o) : base((ObjectBase)o) { }
   }
   
@@ -11715,6 +12003,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaImpedanceSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -11731,6 +12022,9 @@ namespace DeusO.AES70.Controller {
       return (OcaImpedanceSensor)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaImpedanceSensorProperties(OcaImpedanceSensor o) : base((ObjectBase)o) { }
   }
   
@@ -11780,6 +12074,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaBasicSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -11796,6 +12093,9 @@ namespace DeusO.AES70.Controller {
       return (OcaBasicSensor)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaBasicSensorProperties(OcaBasicSensor o) : base((ObjectBase)o) { }
   }
   
@@ -11933,6 +12233,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaBooleanSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -11949,6 +12252,9 @@ namespace DeusO.AES70.Controller {
       return (OcaBooleanSensor)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaBooleanSensorProperties(OcaBooleanSensor o) : base((ObjectBase)o) { }
   }
   
@@ -12096,6 +12402,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaInt8SensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -12112,6 +12421,9 @@ namespace DeusO.AES70.Controller {
       return (OcaInt8Sensor)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaInt8SensorProperties(OcaInt8Sensor o) : base((ObjectBase)o) { }
   }
   
@@ -12259,6 +12571,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaInt16SensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -12275,6 +12590,9 @@ namespace DeusO.AES70.Controller {
       return (OcaInt16Sensor)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaInt16SensorProperties(OcaInt16Sensor o) : base((ObjectBase)o) { }
   }
   
@@ -12422,6 +12740,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaInt32SensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -12438,6 +12759,9 @@ namespace DeusO.AES70.Controller {
       return (OcaInt32Sensor)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaInt32SensorProperties(OcaInt32Sensor o) : base((ObjectBase)o) { }
   }
   
@@ -12585,6 +12909,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaInt64SensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -12601,6 +12928,9 @@ namespace DeusO.AES70.Controller {
       return (OcaInt64Sensor)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaInt64SensorProperties(OcaInt64Sensor o) : base((ObjectBase)o) { }
   }
   
@@ -12748,6 +13078,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaUint8SensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -12764,6 +13097,9 @@ namespace DeusO.AES70.Controller {
       return (OcaUint8Sensor)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaUint8SensorProperties(OcaUint8Sensor o) : base((ObjectBase)o) { }
   }
   
@@ -12911,6 +13247,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaUint16SensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -12927,6 +13266,9 @@ namespace DeusO.AES70.Controller {
       return (OcaUint16Sensor)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaUint16SensorProperties(OcaUint16Sensor o) : base((ObjectBase)o) { }
   }
   
@@ -13074,6 +13416,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaUint32SensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -13090,6 +13435,9 @@ namespace DeusO.AES70.Controller {
       return (OcaUint32Sensor)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaUint32SensorProperties(OcaUint32Sensor o) : base((ObjectBase)o) { }
   }
   
@@ -13237,6 +13585,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaUint64SensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -13253,6 +13604,9 @@ namespace DeusO.AES70.Controller {
       return (OcaUint64Sensor)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaUint64SensorProperties(OcaUint64Sensor o) : base((ObjectBase)o) { }
   }
   
@@ -13400,6 +13754,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaFloat32SensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -13416,6 +13773,9 @@ namespace DeusO.AES70.Controller {
       return (OcaFloat32Sensor)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaFloat32SensorProperties(OcaFloat32Sensor o) : base((ObjectBase)o) { }
   }
   
@@ -13563,6 +13923,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaFloat64SensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -13579,6 +13942,9 @@ namespace DeusO.AES70.Controller {
       return (OcaFloat64Sensor)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaFloat64SensorProperties(OcaFloat64Sensor o) : base((ObjectBase)o) { }
   }
   
@@ -13799,6 +14165,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaStringSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -13815,6 +14184,9 @@ namespace DeusO.AES70.Controller {
       return (OcaStringSensor)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaStringSensorProperties(OcaStringSensor o) : base((ObjectBase)o) { }
   }
   
@@ -13952,6 +14324,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaBitstringSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -13968,6 +14343,9 @@ namespace DeusO.AES70.Controller {
       return (OcaBitstringSensor)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaBitstringSensorProperties(OcaBitstringSensor o) : base((ObjectBase)o) { }
   }
   
@@ -14500,6 +14878,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaBlockPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -14516,6 +14897,9 @@ namespace DeusO.AES70.Controller {
       return (OcaBlock)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaBlockProperties(OcaBlock o) : base((ObjectBase)o) { }
   }
   
@@ -14882,6 +15266,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaBlockFactoryPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -14898,6 +15285,9 @@ namespace DeusO.AES70.Controller {
       return (OcaBlockFactory)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaBlockFactoryProperties(OcaBlockFactory o) : base((ObjectBase)o) { }
   }
   
@@ -15311,6 +15701,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaMatrixPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -15327,6 +15720,9 @@ namespace DeusO.AES70.Controller {
       return (OcaMatrix)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaMatrixProperties(OcaMatrix o) : base((ObjectBase)o) { }
   }
   
@@ -15544,6 +15940,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaAgentPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -15560,6 +15959,9 @@ namespace DeusO.AES70.Controller {
       return (OcaAgent)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaAgentProperties(OcaAgent o) : base((ObjectBase)o) { }
   }
   
@@ -15946,6 +16348,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaGrouperPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -15962,6 +16367,9 @@ namespace DeusO.AES70.Controller {
       return (OcaGrouper)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaGrouperProperties(OcaGrouper o) : base((ObjectBase)o) { }
   }
   
@@ -16601,6 +17009,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaNumericObserverPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -16617,6 +17028,9 @@ namespace DeusO.AES70.Controller {
       return (OcaNumericObserver)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaNumericObserverProperties(OcaNumericObserver o) : base((ObjectBase)o) { }
   }
   
@@ -16841,6 +17255,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaLibraryPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -16857,6 +17274,9 @@ namespace DeusO.AES70.Controller {
       return (OcaLibrary)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaLibraryProperties(OcaLibrary o) : base((ObjectBase)o) { }
   }
   
@@ -17466,6 +17886,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaPowerSupplyPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -17482,6 +17905,9 @@ namespace DeusO.AES70.Controller {
       return (OcaPowerSupply)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaPowerSupplyProperties(OcaPowerSupply o) : base((ObjectBase)o) { }
   }
   
@@ -17531,6 +17957,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaEventHandlerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -17547,6 +17976,9 @@ namespace DeusO.AES70.Controller {
       return (OcaEventHandler)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaEventHandlerProperties(OcaEventHandler o) : base((ObjectBase)o) { }
   }
   
@@ -18190,6 +18622,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaNumericObserverListPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -18206,6 +18641,9 @@ namespace DeusO.AES70.Controller {
       return (OcaNumericObserverList)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaNumericObserverListProperties(OcaNumericObserverList o) : base((ObjectBase)o) { }
   }
   
@@ -18849,6 +19287,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaTaskPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -18865,6 +19306,9 @@ namespace DeusO.AES70.Controller {
       return (OcaTask)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaTaskProperties(OcaTask o) : base((ObjectBase)o) { }
   }
   
@@ -19265,6 +19709,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaTaskFactoryPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -19281,6 +19728,9 @@ namespace DeusO.AES70.Controller {
       return (OcaTaskFactory)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaTaskFactoryProperties(OcaTaskFactory o) : base((ObjectBase)o) { }
   }
   
@@ -19493,6 +19943,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaTaskGroupPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -19509,6 +19962,9 @@ namespace DeusO.AES70.Controller {
       return (OcaTaskGroup)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaTaskGroupProperties(OcaTaskGroup o) : base((ObjectBase)o) { }
   }
   
@@ -19809,6 +20265,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaRamperTaskPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -19825,6 +20284,9 @@ namespace DeusO.AES70.Controller {
       return (OcaRamperTask)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaRamperTaskProperties(OcaRamperTask o) : base((ObjectBase)o) { }
   }
   
@@ -20193,6 +20655,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaMediaClock3PropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -20209,6 +20674,9 @@ namespace DeusO.AES70.Controller {
       return (OcaMediaClock3)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaMediaClock3Properties(OcaMediaClock3 o) : base((ObjectBase)o) { }
   }
   
@@ -20743,6 +21211,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaTimeSourcePropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -20759,6 +21230,9 @@ namespace DeusO.AES70.Controller {
       return (OcaTimeSource)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaTimeSourceProperties(OcaTimeSource o) : base((ObjectBase)o) { }
   }
   
@@ -20984,6 +21458,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaPhysicalPositionPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -21000,6 +21477,9 @@ namespace DeusO.AES70.Controller {
       return (OcaPhysicalPosition)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaPhysicalPositionProperties(OcaPhysicalPosition o) : base((ObjectBase)o) { }
   }
   
@@ -21536,6 +22016,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaApplicationNetworkPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -21552,6 +22035,9 @@ namespace DeusO.AES70.Controller {
       return (OcaApplicationNetwork)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaApplicationNetworkProperties(OcaApplicationNetwork o) : base((ObjectBase)o) { }
   }
   
@@ -21686,6 +22172,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaControlNetworkPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -21702,6 +22191,9 @@ namespace DeusO.AES70.Controller {
       return (OcaControlNetwork)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaControlNetworkProperties(OcaControlNetwork o) : base((ObjectBase)o) { }
   }
   
@@ -22545,6 +23037,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaMediaTransportNetworkPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -22561,6 +23056,9 @@ namespace DeusO.AES70.Controller {
       return (OcaMediaTransportNetwork)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaMediaTransportNetworkProperties(OcaMediaTransportNetwork o) : base((ObjectBase)o) { }
   }
   
@@ -22610,6 +23108,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -22626,6 +23127,9 @@ namespace DeusO.AES70.Controller {
       return (OcaManager)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaManagerProperties(OcaManager o) : base((ObjectBase)o) { }
   }
   
@@ -23717,6 +24221,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaDeviceManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -23733,6 +24240,9 @@ namespace DeusO.AES70.Controller {
       return (OcaDeviceManager)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaDeviceManagerProperties(OcaDeviceManager o) : base((ObjectBase)o) { }
   }
   
@@ -23787,6 +24297,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaSecurityManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -23803,6 +24316,9 @@ namespace DeusO.AES70.Controller {
       return (OcaSecurityManager)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaSecurityManagerProperties(OcaSecurityManager o) : base((ObjectBase)o) { }
   }
   
@@ -23942,6 +24458,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaFirmwareManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -23958,6 +24477,9 @@ namespace DeusO.AES70.Controller {
       return (OcaFirmwareManager)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaFirmwareManagerProperties(OcaFirmwareManager o) : base((ObjectBase)o) { }
   }
   
@@ -24017,6 +24539,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaSubscriptionManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -24033,6 +24558,9 @@ namespace DeusO.AES70.Controller {
       return (OcaSubscriptionManager)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaSubscriptionManagerProperties(OcaSubscriptionManager o) : base((ObjectBase)o) { }
   }
   
@@ -24413,6 +24941,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaPowerManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -24429,6 +24960,9 @@ namespace DeusO.AES70.Controller {
       return (OcaPowerManager)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaPowerManagerProperties(OcaPowerManager o) : base((ObjectBase)o) { }
   }
   
@@ -24802,6 +25336,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaNetworkManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -24818,6 +25355,9 @@ namespace DeusO.AES70.Controller {
       return (OcaNetworkManager)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaNetworkManagerProperties(OcaNetworkManager o) : base((ObjectBase)o) { }
   }
   
@@ -25117,6 +25657,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaMediaClockManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -25133,6 +25676,9 @@ namespace DeusO.AES70.Controller {
       return (OcaMediaClockManager)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaMediaClockManagerProperties(OcaMediaClockManager o) : base((ObjectBase)o) { }
   }
   
@@ -25287,6 +25833,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaLibraryManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -25303,6 +25852,9 @@ namespace DeusO.AES70.Controller {
       return (OcaLibraryManager)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaLibraryManagerProperties(OcaLibraryManager o) : base((ObjectBase)o) { }
   }
   
@@ -25352,6 +25904,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaAudioProcessingManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -25368,6 +25923,9 @@ namespace DeusO.AES70.Controller {
       return (OcaAudioProcessingManager)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaAudioProcessingManagerProperties(OcaAudioProcessingManager o) : base((ObjectBase)o) { }
   }
   
@@ -25588,6 +26146,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaDeviceTimeManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -25604,6 +26165,9 @@ namespace DeusO.AES70.Controller {
       return (OcaDeviceTimeManager)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaDeviceTimeManagerProperties(OcaDeviceTimeManager o) : base((ObjectBase)o) { }
   }
   
@@ -25974,6 +26538,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaTaskManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -25990,6 +26557,9 @@ namespace DeusO.AES70.Controller {
       return (OcaTaskManager)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaTaskManagerProperties(OcaTaskManager o) : base((ObjectBase)o) { }
   }
   
@@ -26206,6 +26776,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaCodingManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -26222,6 +26795,9 @@ namespace DeusO.AES70.Controller {
       return (OcaCodingManager)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaCodingManagerProperties(OcaCodingManager o) : base((ObjectBase)o) { }
   }
   
@@ -26271,6 +26847,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaDiagnosticManagerPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -26287,6 +26866,9 @@ namespace DeusO.AES70.Controller {
       return (OcaDiagnosticManager)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaDiagnosticManagerProperties(OcaDiagnosticManager o) : base((ObjectBase)o) { }
   }
   
@@ -26833,6 +27415,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaNetworkSignalChannelPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -26849,6 +27434,9 @@ namespace DeusO.AES70.Controller {
       return (OcaNetworkSignalChannel)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaNetworkSignalChannelProperties(OcaNetworkSignalChannel o) : base((ObjectBase)o) { }
   }
   
@@ -27544,6 +28132,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaNetworkPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -27560,6 +28151,9 @@ namespace DeusO.AES70.Controller {
       return (OcaNetwork)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaNetworkProperties(OcaNetwork o) : base((ObjectBase)o) { }
   }
   
@@ -28196,6 +28790,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaRamperPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -28212,6 +28809,9 @@ namespace DeusO.AES70.Controller {
       return (OcaRamper)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaRamperProperties(OcaRamper o) : base((ObjectBase)o) { }
   }
   
@@ -28516,6 +29116,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaMediaClockPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -28532,6 +29135,9 @@ namespace DeusO.AES70.Controller {
       return (OcaMediaClock)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaMediaClockProperties(OcaMediaClock o) : base((ObjectBase)o) { }
   }
   
@@ -29469,6 +30075,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaStreamNetworkPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -29485,6 +30094,9 @@ namespace DeusO.AES70.Controller {
       return (OcaStreamNetwork)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaStreamNetworkProperties(OcaStreamNetwork o) : base((ObjectBase)o) { }
   }
   
@@ -30031,6 +30643,9 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaStreamConnectorPropertiesBase(ObjectBase o) : base(o) { }
   }
   
@@ -30047,6 +30662,9 @@ namespace DeusO.AES70.Controller {
       return (OcaStreamConnector)o;
     }
   
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
     public OcaStreamConnectorProperties(OcaStreamConnector o) : base((ObjectBase)o) { }
   }
   

@@ -54,23 +54,39 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public Device device;
 
+    /// <summary>
+    /// Basic constructor.
+    /// </summary>
     public ObjectBase(Device device, uint ObjectNumber) {
       this.device = device;
       this.ObjectNumber = ObjectNumber;
     }
 
+    /// <summary>
+    /// Returns the <see cref='Device' /> instance this object belongs to.
+    /// </summary>
     public Device GetDevice() {
       return device;
     }
 
+    /// <summary>
+    /// Returns the OCA object number of this object.
+    /// </summary>
     public uint GetObjectNumber() {
       return ObjectNumber;
     }
 
+    /// <summary>
+    /// Returns the name of the given property.
+    /// </summary>
     public virtual string GetOcaPropertyName(OcaPropertyID id) {
       return null;
     }
 
+    /// <summary>
+    /// Returns a <see cref='ObjectTree' /> instance for the sub-tree starting at
+    /// this object. This method will fetch the full sub-tree.
+    /// </summary>
     public async Task<ObjectTree> GetAllChildren() {
       ObjectTree tree = new ObjectTree((IRemoteObject)this);
 
@@ -79,18 +95,32 @@ namespace DeusO.AES70.Controller {
       return tree;
     }
 
+    /// <summary>
+    /// Returns a list of all property names.
+    /// </summary>
     public virtual List<string> GetAllOcaPropertyNames() {
       return new List<string>();
     }
 
+    /// <summary>
+    /// Returns the <see cref='OcaPropertyID' /> by name.
+    /// </summary>
     public virtual OcaPropertyID? GetOcaPropertyID(string name) {
       return null;
     }
 
+    /// <summary>
+    /// Returns <c>true</c> if the given property is defined and
+    /// implemented by the remote object.
+    /// </summary>
     public virtual Task<bool> PropertyExists(OcaPropertyID id) {
       return Task.FromResult(false);
     }
 
+    /// <summary>
+    /// Returns <c>true</c> if the given property is defined and
+    /// implemented by the remote object.
+    /// </summary>
     public Task<bool> PropertyExists(string name) {
       OcaPropertyID? id = GetOcaPropertyID(name);
 
@@ -102,6 +132,9 @@ namespace DeusO.AES70.Controller {
     }
   }
 
+  /// <summary>
+  /// Base class for all Properties objects.
+  /// </summary>
   public class ObjectPropertiesBase : Base, INotifyPropertyChanged {
     protected ObjectBase o;
 
@@ -116,6 +149,9 @@ namespace DeusO.AES70.Controller {
       }
     }
 
+    /// <summary>
+    /// Basic constructor.
+    /// </summary>
     public ObjectPropertiesBase(ObjectBase o) {
       this.o = o;
     }
@@ -257,15 +293,24 @@ namespace DeusO.AES70.Controller {
       return _properties;
     }
 
+    /// <summary>
+    /// Creates a tree node for the given <c>Item</c> and parent node <c>Parent</c>.
+    /// </summary>
     public ObjectTree(IRemoteObject Item, ObjectTree Parent = null) {
       this.Item = Item;
       this.Parent = Parent;
     }
 
+    /// <summary>
+    /// Add an object as a child node. Returns the created <c>child</c>.
+    /// </summary>
     protected ObjectTree Add(IRemoteObject Item) {
       return Add(new ObjectTree(Item, this));
     }
 
+    /// <summary>
+    /// Add a child node. Returns the <c>child</c>.
+    /// </summary>
     protected ObjectTree Add(ObjectTree child) {
       if (Children == null) {
         Children = new List<ObjectTree>();
@@ -288,6 +333,9 @@ namespace DeusO.AES70.Controller {
       }
     }
 
+    /// <summary>
+    /// Fetch all children in the sub-tree.
+    /// </summary>
     public async Task FetchChildren() {
       if (!(Item is OcaBlock)) return;
 
@@ -328,11 +376,18 @@ namespace DeusO.AES70.Controller {
     }
   }
 
+  /// <summary>
+  /// Iterator implementation for <see cref='ObjectTree' /> trees. It can be used to iterate
+  /// the tree in depth-first order.
+  /// </summary>
   public class ObjectTreeIterator : IEnumerator<ObjectTree> {
     private ObjectTree start;
     private IEnumerator<ObjectTree> it;
     private int pos;
 
+    /// <summary>
+    /// Returns the current tree node.
+    /// </summary>
     public ObjectTree Current {
       get {
         if (pos == -1) return start;
@@ -345,6 +400,9 @@ namespace DeusO.AES70.Controller {
       get { return Current; }
     }
 
+    /// <summary>
+    /// Step forward.
+    /// </summary>
     public bool MoveNext() {
       if (it != null && it.MoveNext()) return true;
       pos ++;
@@ -356,11 +414,18 @@ namespace DeusO.AES70.Controller {
       }
     }
 
+    /// <summary>
+    /// Create an iterator starting at <c>start</c>. Will iterate the full
+    /// sub-tree below <c>start</c> inclusing <c>start</c> itself.
+    /// </summary>
     public ObjectTreeIterator(ObjectTree start) {
       this.start = start;
       Reset();
     }
 
+    /// <summary>
+    /// Reset the iterator.
+    /// </summary>
     public void Reset() {
       it = null;
       pos = -1;
