@@ -138,11 +138,20 @@ namespace DeusO.AES70 {
   
   using OcaStreamIndex = System.UInt16;
   
+  /// <summary>
   /// Subclass of <see cref="System.Tuple" /> used
   /// for representing optional arguments or parameters
   /// in AES70 messages.
+  /// </summary>
   public class Arguments<T1> : Tuple<T1> {
+    /// <summary>
+    /// Actual number of arguments. Cannot be bigger than <c>1</c>.
+    /// </summary>
     public byte Count;
+  
+    /// <summary>
+    /// Create an arguments object with the given arguments.
+    /// </summary>
     public Arguments(byte Count, T1 item1) : base(item1) {
       this.Count = Count;
     }
@@ -152,11 +161,20 @@ namespace DeusO.AES70 {
     }
   }
   
+  /// <summary>
   /// Subclass of <see cref="System.Tuple" /> used
   /// for representing optional arguments or parameters
   /// in AES70 messages.
+  /// </summary>
   public class Arguments<T1, T2> : Tuple<T1, T2> {
+    /// <summary>
+    /// Actual number of arguments. Cannot be bigger than <c>2</c>.
+    /// </summary>
     public byte Count;
+  
+    /// <summary>
+    /// Create an arguments object with the given arguments.
+    /// </summary>
     public Arguments(byte Count, T1 item1, T2 item2) : base(item1, item2) {
       this.Count = Count;
     }
@@ -166,11 +184,20 @@ namespace DeusO.AES70 {
     }
   }
   
+  /// <summary>
   /// Subclass of <see cref="System.Tuple" /> used
   /// for representing optional arguments or parameters
   /// in AES70 messages.
+  /// </summary>
   public class Arguments<T1, T2, T3> : Tuple<T1, T2, T3> {
+    /// <summary>
+    /// Actual number of arguments. Cannot be bigger than <c>3</c>.
+    /// </summary>
     public byte Count;
+  
+    /// <summary>
+    /// Create an arguments object with the given arguments.
+    /// </summary>
     public Arguments(byte Count, T1 item1, T2 item2, T3 item3) : base(item1, item2, item3) {
       this.Count = Count;
     }
@@ -180,11 +207,20 @@ namespace DeusO.AES70 {
     }
   }
   
+  /// <summary>
   /// Subclass of <see cref="System.Tuple" /> used
   /// for representing optional arguments or parameters
   /// in AES70 messages.
+  /// </summary>
   public class Arguments<T1, T2, T3, T4> : Tuple<T1, T2, T3, T4> {
+    /// <summary>
+    /// Actual number of arguments. Cannot be bigger than <c>4</c>.
+    /// </summary>
     public byte Count;
+  
+    /// <summary>
+    /// Create an arguments object with the given arguments.
+    /// </summary>
     public Arguments(byte Count, T1 item1, T2 item2, T3 item3, T4 item4) : base(item1, item2, item3, item4) {
       this.Count = Count;
     }
@@ -194,11 +230,20 @@ namespace DeusO.AES70 {
     }
   }
   
+  /// <summary>
   /// Subclass of <see cref="System.Tuple" /> used
   /// for representing optional arguments or parameters
   /// in AES70 messages.
+  /// </summary>
   public class Arguments<T1, T2, T3, T4, T5> : Tuple<T1, T2, T3, T4, T5> {
+    /// <summary>
+    /// Actual number of arguments. Cannot be bigger than <c>5</c>.
+    /// </summary>
     public byte Count;
+  
+    /// <summary>
+    /// Create an arguments object with the given arguments.
+    /// </summary>
     public Arguments(byte Count, T1 item1, T2 item2, T3 item3, T4 item4, T5 item5) : base(item1, item2, item3, item4, item5) {
       this.Count = Count;
     }
@@ -208,11 +253,20 @@ namespace DeusO.AES70 {
     }
   }
   
+  /// <summary>
   /// Subclass of <see cref="System.Tuple" /> used
   /// for representing optional arguments or parameters
   /// in AES70 messages.
+  /// </summary>
   public class Arguments<T1, T2, T3, T4, T5, T6> : Tuple<T1, T2, T3, T4, T5, T6> {
+    /// <summary>
+    /// Actual number of arguments. Cannot be bigger than <c>6</c>.
+    /// </summary>
     public byte Count;
+  
+    /// <summary>
+    /// Create an arguments object with the given arguments.
+    /// </summary>
     public Arguments(byte Count, T1 item1, T2 item2, T3 item3, T4 item4, T5 item5, T6 item6) : base(item1, item2, item3, item4, item5, item6) {
       this.Count = Count;
     }
@@ -222,11 +276,20 @@ namespace DeusO.AES70 {
     }
   }
   
+  /// <summary>
   /// Subclass of <see cref="System.Tuple" /> used
   /// for representing optional arguments or parameters
   /// in AES70 messages.
+  /// </summary>
   public class Arguments<T1, T2, T3, T4, T5, T6, T7> : Tuple<T1, T2, T3, T4, T5, T6, T7> {
+    /// <summary>
+    /// Actual number of arguments. Cannot be bigger than <c>7</c>.
+    /// </summary>
     public byte Count;
+  
+    /// <summary>
+    /// Create an arguments object with the given arguments.
+    /// </summary>
     public Arguments(byte Count, T1 item1, T2 item2, T3 item3, T4 item4, T5 item5, T6 item6, T7 item7) : base(item1, item2, item3, item4, item5, item6, item7) {
       this.Count = Count;
     }

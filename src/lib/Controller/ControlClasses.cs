@@ -235,7 +235,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaRootBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -748,7 +748,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaWorkerBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -1044,7 +1044,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaMuteBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -1238,7 +1238,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaPolarityBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -1666,7 +1666,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaSwitchBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -1886,7 +1886,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaGainBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -2166,7 +2166,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaPanBalanceBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -2384,7 +2384,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaDelayBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -2627,7 +2627,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaDelayExtendedBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -2842,7 +2842,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaFrequencyActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -3285,7 +3285,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaFilterClassicalBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -3769,7 +3769,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaFilterParametricBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -4087,7 +4087,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaFilterPolynomialBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -4398,7 +4398,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaFilterFIRBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -4707,7 +4707,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaFilterArbitraryCurveBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -5660,7 +5660,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaDynamicsBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -6125,7 +6125,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaDynamicsDetectorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -6690,7 +6690,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaDynamicsCurveBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -7365,7 +7365,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaSignalGeneratorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -7787,7 +7787,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaTemperatureActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -7981,7 +7981,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaIdentificationActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -8342,7 +8342,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaBooleanActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -8555,7 +8555,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaInt8ActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -8768,7 +8768,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaInt16ActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -8981,7 +8981,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaInt32ActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -9194,7 +9194,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaInt64ActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -9407,7 +9407,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaUint8ActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -9620,7 +9620,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaUint16ActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -9832,7 +9832,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaUint32ActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -10045,7 +10045,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaUint64ActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -10258,7 +10258,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaFloat32ActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -10471,7 +10471,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaFloat64ActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -10685,7 +10685,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaStringActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -10959,7 +10959,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaBitstringActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -11127,7 +11127,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaSensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -11313,7 +11313,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaLevelSensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -11508,7 +11508,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaAudioLevelSensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -11696,7 +11696,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaTimeIntervalSensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -11882,7 +11882,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaFrequencySensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -12068,7 +12068,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaTemperatureSensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -12377,7 +12377,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaVoltageSensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -12563,7 +12563,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaCurrentSensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -12749,7 +12749,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaImpedanceSensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -12999,7 +12999,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaBooleanSensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -13185,7 +13185,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaInt8SensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -13371,7 +13371,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaInt16SensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -13557,7 +13557,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaInt32SensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -13743,7 +13743,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaInt64SensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -13929,7 +13929,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaUint8SensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -14115,7 +14115,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaUint16SensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -14301,7 +14301,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaUint32SensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -14487,7 +14487,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaUint64SensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -14673,7 +14673,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaFloat32SensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -14859,7 +14859,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaFloat64SensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -15074,7 +15074,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaStringSensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -15295,7 +15295,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaBitstringSensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -15942,7 +15942,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaBlockBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -16412,7 +16412,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaBlockFactoryBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -17049,7 +17049,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaMatrixBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -17363,7 +17363,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaAgentBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -17967,7 +17967,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaGrouperBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -18588,7 +18588,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaNumericObserverBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -18991,7 +18991,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaLibraryBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -19335,7 +19335,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaPowerSupplyBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -20018,7 +20018,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaNumericObserverListBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -20589,7 +20589,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaTaskBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -21036,7 +21036,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaTaskFactoryBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -21352,7 +21352,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaTaskGroupBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -21643,7 +21643,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaRamperTaskBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -21999,7 +21999,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaMediaClock3Base.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -22411,7 +22411,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaTimeSourceBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -22698,7 +22698,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaPhysicalPositionBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -23089,7 +23089,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaApplicationNetworkBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -23278,7 +23278,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaControlNetworkBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -24213,7 +24213,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaMediaTransportNetworkBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -24943,7 +24943,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaDeviceManagerBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -25286,7 +25286,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaSecurityManagerBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -25635,7 +25635,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaFirmwareManagerBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -26101,7 +26101,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaSubscriptionManagerBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -26384,7 +26384,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaPowerManagerBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -26638,7 +26638,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaNetworkManagerBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -26871,7 +26871,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaMediaClockManagerBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -27198,7 +27198,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaLibraryManagerBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -27553,7 +27553,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaDeviceTimeManagerBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -27878,7 +27878,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaTaskManagerBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -28096,7 +28096,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaCodingManagerBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -28635,7 +28635,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaNetworkSignalChannelBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -29080,7 +29080,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaNetworkBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -29617,7 +29617,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaRamperBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -29991,7 +29991,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaMediaClockBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -30636,7 +30636,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaStreamNetworkBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -31102,7 +31102,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
-    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
+    /// returned. See <seealso cref='OcaStreamConnectorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
