@@ -18,7 +18,7 @@ public class DisconnectTest : DeviceTest {
 
     try {
       await t;
-    } catch (Exception e) {
+    } catch (Exception) {
       // good
       //Console.WriteLine("Got exception from GetAllObjects() call: {0}", e);
       return;
