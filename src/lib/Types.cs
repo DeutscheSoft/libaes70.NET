@@ -413,7 +413,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaVersion.Equal(Object)' />.
+    /// is compatible with <see cref='OcaVersion.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return Major.GetHashCode() ^ Minor.GetHashCode() ^ Build.GetHashCode() ^ Component.GetHashCode();
@@ -492,7 +492,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaClassIdentification.Equal(Object)' />.
+    /// is compatible with <see cref='OcaClassIdentification.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return ClassID.GetHashCode() ^ ClassVersion.GetHashCode();
@@ -578,7 +578,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaOPath.Equal(Object)' />.
+    /// is compatible with <see cref='OcaOPath.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return HostID.GetHashCode() ^ ONo.GetHashCode();
@@ -664,7 +664,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaObjectIdentification.Equal(Object)' />.
+    /// is compatible with <see cref='OcaObjectIdentification.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return ONo.GetHashCode() ^ ClassIdentification.GetHashCode();
@@ -744,7 +744,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaMethodID.Equal(Object)' />.
+    /// is compatible with <see cref='OcaMethodID.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return DefLevel.GetHashCode() ^ MethodIndex.GetHashCode();
@@ -824,7 +824,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaPropertyID.Equal(Object)' />.
+    /// is compatible with <see cref='OcaPropertyID.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return DefLevel.GetHashCode() ^ PropertyIndex.GetHashCode();
@@ -904,7 +904,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaEventID.Equal(Object)' />.
+    /// is compatible with <see cref='OcaEventID.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return DefLevel.GetHashCode() ^ EventIndex.GetHashCode();
@@ -999,7 +999,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaPropertyDescriptor.Equal(Object)' />.
+    /// is compatible with <see cref='OcaPropertyDescriptor.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return PropertyID.GetHashCode() ^ BaseDataType.GetHashCode() ^ GetterMethodID.GetHashCode() ^ SetterMethodID.GetHashCode();
@@ -1083,7 +1083,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaProperty.Equal(Object)' />.
+    /// is compatible with <see cref='OcaProperty.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return ONo.GetHashCode() ^ Descriptor.GetHashCode();
@@ -1241,7 +1241,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaManagerDescriptor.Equal(Object)' />.
+    /// is compatible with <see cref='OcaManagerDescriptor.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return ObjectNumber.GetHashCode() ^ Name.GetHashCode() ^ ClassID.GetHashCode() ^ ClassVersion.GetHashCode();
@@ -1387,7 +1387,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaModelGUID.Equal(Object)' />.
+    /// is compatible with <see cref='OcaModelGUID.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return Reserved.GetHashCode() ^ MfrCode.GetHashCode() ^ ModelCode.GetHashCode();
@@ -1482,7 +1482,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaModelDescription.Equal(Object)' />.
+    /// is compatible with <see cref='OcaModelDescription.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return Manufacturer.GetHashCode() ^ Name.GetHashCode() ^ Version.GetHashCode();
@@ -1609,7 +1609,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaEvent.Equal(Object)' />.
+    /// is compatible with <see cref='OcaEvent.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return EmitterONo.GetHashCode() ^ EventID.GetHashCode();
@@ -1688,7 +1688,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaMethod.Equal(Object)' />.
+    /// is compatible with <see cref='OcaMethod.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return ONo.GetHashCode() ^ MethodID.GetHashCode();
@@ -1861,7 +1861,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaMediaConnectorStatus.Equal(Object)' />.
+    /// is compatible with <see cref='OcaMediaConnectorStatus.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return ConnectorID.GetHashCode() ^ State.GetHashCode() ^ ErrorCode.GetHashCode();
@@ -1956,7 +1956,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaPortID.Equal(Object)' />.
+    /// is compatible with <see cref='OcaPortID.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return Mode.GetHashCode() ^ Index.GetHashCode();
@@ -2082,7 +2082,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaMediaConnection.Equal(Object)' />.
+    /// is compatible with <see cref='OcaMediaConnection.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return Secure.GetHashCode() ^ StreamParameters.GetHashCode() ^ StreamCastMode.GetHashCode();
@@ -2178,7 +2178,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaMediaCoding.Equal(Object)' />.
+    /// is compatible with <see cref='OcaMediaCoding.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return CodingSchemeID.GetHashCode() ^ CodecParameters.GetHashCode() ^ ClockONo.GetHashCode();
@@ -2324,7 +2324,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaMediaSourceConnector.Equal(Object)' />.
+    /// is compatible with <see cref='OcaMediaSourceConnector.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return IDInternal.GetHashCode() ^ IDExternal.GetHashCode() ^ Connection.GetHashCode() ^ Coding.GetHashCode() ^ PinCount.GetHashCode() ^ ChannelPinMap.GetHashCode() ^ AlignmentLevel.GetHashCode();
@@ -2487,7 +2487,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaMediaSinkConnector.Equal(Object)' />.
+    /// is compatible with <see cref='OcaMediaSinkConnector.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return IDInternal.GetHashCode() ^ IDExternal.GetHashCode() ^ Connection.GetHashCode() ^ Coding.GetHashCode() ^ PinCount.GetHashCode() ^ ChannelPinMap.GetHashCode() ^ AlignmentLevel.GetHashCode() ^ AlignmentGain.GetHashCode();
@@ -2651,7 +2651,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaDBr.Equal(Object)' />.
+    /// is compatible with <see cref='OcaDBr.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return Value.GetHashCode() ^ Ref.GetHashCode();
@@ -2733,7 +2733,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaImpedance.Equal(Object)' />.
+    /// is compatible with <see cref='OcaImpedance.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return Magnitude.GetHashCode() ^ Phase.GetHashCode();
@@ -2865,7 +2865,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaDelayValue.Equal(Object)' />.
+    /// is compatible with <see cref='OcaDelayValue.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return DelayValue.GetHashCode() ^ DelayUnit.GetHashCode();
@@ -2960,7 +2960,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaTransferFunction.Equal(Object)' />.
+    /// is compatible with <see cref='OcaTransferFunction.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return Frequency.GetHashCode() ^ Amplitude.GetHashCode() ^ Phase.GetHashCode();
@@ -3187,7 +3187,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaPilotToneDetectorSpec.Equal(Object)' />.
+    /// is compatible with <see cref='OcaPilotToneDetectorSpec.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return Threshold.GetHashCode() ^ Frequency.GetHashCode() ^ PollInterval.GetHashCode();
@@ -3475,7 +3475,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaBlockMember.Equal(Object)' />.
+    /// is compatible with <see cref='OcaBlockMember.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return MemberObjectIdentification.GetHashCode() ^ ContainerObjectNumber.GetHashCode();
@@ -3562,7 +3562,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaGlobalBlockTypeIdentifier.Equal(Object)' />.
+    /// is compatible with <see cref='OcaGlobalBlockTypeIdentifier.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return Authority.GetHashCode() ^ ID.GetHashCode();
@@ -3658,7 +3658,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaPort.Equal(Object)' />.
+    /// is compatible with <see cref='OcaPort.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return Owner.GetHashCode() ^ ID.GetHashCode() ^ Name.GetHashCode();
@@ -3743,7 +3743,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaSignalPath.Equal(Object)' />.
+    /// is compatible with <see cref='OcaSignalPath.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return SourcePort.GetHashCode() ^ SinkPort.GetHashCode();
@@ -3829,7 +3829,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaProtoObjectIdentification.Equal(Object)' />.
+    /// is compatible with <see cref='OcaProtoObjectIdentification.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return POno.GetHashCode() ^ ClassIdentification.GetHashCode();
@@ -3910,7 +3910,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaProtoPortID.Equal(Object)' />.
+    /// is compatible with <see cref='OcaProtoPortID.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return Mode.GetHashCode() ^ Index.GetHashCode();
@@ -4008,7 +4008,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaProtoPort.Equal(Object)' />.
+    /// is compatible with <see cref='OcaProtoPort.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return Owner.GetHashCode() ^ ProtoID.GetHashCode() ^ Name.GetHashCode();
@@ -4093,7 +4093,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaProtoSignalPath.Equal(Object)' />.
+    /// is compatible with <see cref='OcaProtoSignalPath.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return SourceProtoPort.GetHashCode() ^ SinkProtoPort.GetHashCode();
@@ -4211,7 +4211,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaObjectSearchResult.Equal(Object)' />.
+    /// is compatible with <see cref='OcaObjectSearchResult.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return ONo.GetHashCode() ^ ClassIdentification.GetHashCode() ^ ContainerPath.GetHashCode() ^ Role.GetHashCode() ^ Label.GetHashCode();
@@ -4333,7 +4333,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaGrouperGroup.Equal(Object)' />.
+    /// is compatible with <see cref='OcaGrouperGroup.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return Index.GetHashCode() ^ Name.GetHashCode() ^ ProxyONo.GetHashCode();
@@ -4430,7 +4430,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaGrouperCitizen.Equal(Object)' />.
+    /// is compatible with <see cref='OcaGrouperCitizen.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return Index.GetHashCode() ^ ObjectPath.GetHashCode() ^ Online.GetHashCode();
@@ -4510,7 +4510,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaGrouperEnrollment.Equal(Object)' />.
+    /// is compatible with <see cref='OcaGrouperEnrollment.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return GroupIndex.GetHashCode() ^ CitizenIndex.GetHashCode();
@@ -4783,7 +4783,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaTaskStatus.Equal(Object)' />.
+    /// is compatible with <see cref='OcaTaskStatus.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return State.GetHashCode() ^ Parameter.GetHashCode();
@@ -4974,7 +4974,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaLibVolIdentifier.Equal(Object)' />.
+    /// is compatible with <see cref='OcaLibVolIdentifier.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return Library.GetHashCode() ^ ID.GetHashCode();
@@ -5118,7 +5118,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaLibVolMetadata.Equal(Object)' />.
+    /// is compatible with <see cref='OcaLibVolMetadata.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return Name.GetHashCode() ^ Type.GetHashCode() ^ Access.GetHashCode() ^ Version.GetHashCode() ^ Creator.GetHashCode() ^ UpDate.GetHashCode();
@@ -5204,7 +5204,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaLibVol.Equal(Object)' />.
+    /// is compatible with <see cref='OcaLibVol.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return Metadata.GetHashCode() ^ Data.GetHashCode();
@@ -5297,7 +5297,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaLibVolData_ParamSet.Equal(Object)' />.
+    /// is compatible with <see cref='OcaLibVolData_ParamSet.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return TargetBlockType.GetHashCode() ^ ParData.GetHashCode();
@@ -5376,7 +5376,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaLibParamSetAssignment.Equal(Object)' />.
+    /// is compatible with <see cref='OcaLibParamSetAssignment.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return ParamSetIdentifier.GetHashCode() ^ TargetBlockONo.GetHashCode();
@@ -5489,7 +5489,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaNetworkSystemInterfaceDescriptor.Equal(Object)' />.
+    /// is compatible with <see cref='OcaNetworkSystemInterfaceDescriptor.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return SystemInterfaceParameters.GetHashCode() ^ MyNetworkAddress.GetHashCode();
@@ -5780,7 +5780,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaMediaClockRate.Equal(Object)' />.
+    /// is compatible with <see cref='OcaMediaClockRate.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return NominalRate.GetHashCode() ^ PullRange.GetHashCode() ^ Accuracy.GetHashCode() ^ JitterMax.GetHashCode();
@@ -6000,7 +6000,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaNetworkSystemInterfaceID.Equal(Object)' />.
+    /// is compatible with <see cref='OcaNetworkSystemInterfaceID.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return SystemInterfaceHandle.GetHashCode() ^ MyNetworkAddress.GetHashCode();
@@ -6078,7 +6078,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaNetworkStatistics.Equal(Object)' />.
+    /// is compatible with <see cref='OcaNetworkStatistics.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return rxPacketErrors.GetHashCode() ^ txPacketErrors.GetHashCode();
@@ -6197,7 +6197,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaStreamConnectorIdentification.Equal(Object)' />.
+    /// is compatible with <see cref='OcaStreamConnectorIdentification.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return HostID.GetHashCode() ^ NetworkAddress.GetHashCode() ^ NodeID.GetHashCode() ^ StreamConnectorID.GetHashCode();
@@ -6422,7 +6422,7 @@ namespace DeusO.AES70 {
   
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaStream.Equal(Object)' />.
+    /// is compatible with <see cref='OcaStream.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return ErrorNumber.GetHashCode() ^ IDAdvertised.GetHashCode() ^ Index.GetHashCode() ^ Label.GetHashCode() ^ LocalConnectorONo.GetHashCode() ^ Priority.GetHashCode() ^ RemoteConnectorIdentification.GetHashCode() ^ Secure.GetHashCode() ^ Status.GetHashCode() ^ StreamParameters.GetHashCode() ^ StreamType.GetHashCode();

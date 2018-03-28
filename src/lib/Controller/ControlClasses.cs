@@ -31256,7 +31256,15 @@ namespace DeusO.AES70.Controller {
     }
   }
   
-  public class OCC {
+  /// <summary>
+  /// Class which contains a factory for all control classes defined in the standard.
+  /// </summary>
+  public static class OCC {
+  
+    /// <summary>
+    /// Factory function which can be used to create objects of a given class.
+    /// This is the default set for <see cref='Device.AddFactory' />.
+    /// </summary>
     public static IRemoteObject CreateObject(ushort[] ClassID, Device device, uint ObjectNumber) {
       int length = ClassID.Length;
       switch ((int)ClassID[0]) {
