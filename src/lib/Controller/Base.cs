@@ -179,7 +179,7 @@ namespace DeusO.AES70.Controller {
       return new List<Task>();
     }
 
-    public virtual void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data,
+    protected virtual void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data,
                                                         OcaPropertyChangeType type) { }
 
     /// <summary>

@@ -13,6 +13,12 @@ using System.Threading.Tasks;
 using DeusO.AES70;
 
 namespace DeusO.AES70.Controller {
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaRoot' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaRootBase : ObjectBase
   {
     /// <summary>
@@ -31,6 +37,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaRootBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -200,6 +209,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 1) return null;
       if (id.DefLevel < 1) return base.GetOcaPropertyName(id);
@@ -219,9 +231,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -253,6 +265,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 1) return false;
       if (id.DefLevel < 1) return await base.PropertyExists(id);
@@ -300,18 +316,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaRoot : OcaRootBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaRootProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaRoot.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaRootProperties CreateProperties() {
       return new OcaRootProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaRoot</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaRoot(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaRootProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaRoot.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaRootProperties> FetchProperties() {
       OcaRootProperties p = CreateProperties();
@@ -328,6 +363,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaWorker' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaWorkerBase : OcaRootBase
   {
     /// <summary>
@@ -344,6 +385,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaWorkerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -676,6 +720,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 2) return null;
       if (id.DefLevel < 2) return base.GetOcaPropertyName(id);
@@ -695,9 +742,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -732,6 +779,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 2) return false;
       if (id.DefLevel < 2) return await base.PropertyExists(id);
@@ -770,18 +821,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaWorker : OcaWorkerBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaWorkerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaWorker.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaWorkerProperties CreateProperties() {
       return new OcaWorkerProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaWorker</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaWorker(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaWorkerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaWorker.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaWorkerProperties> FetchProperties() {
       OcaWorkerProperties p = CreateProperties();
@@ -798,6 +868,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaActuator' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaActuatorBase : OcaWorkerBase
   {
     /// <summary>
@@ -809,6 +885,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
   
@@ -821,18 +900,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaActuator : OcaActuatorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaActuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaActuatorProperties CreateProperties() {
       return new OcaActuatorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaActuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaActuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaActuatorProperties> FetchProperties() {
       OcaActuatorProperties p = CreateProperties();
@@ -849,6 +947,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaMute' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaMuteBase : OcaActuatorBase
   {
     /// <summary>
@@ -864,6 +968,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaMuteBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -913,6 +1020,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -924,9 +1034,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -949,6 +1059,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -978,18 +1092,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaMute : OcaMuteBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaMuteProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaMute.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaMuteProperties CreateProperties() {
       return new OcaMuteProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaMute</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaMute(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaMuteProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaMute.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaMuteProperties> FetchProperties() {
       OcaMuteProperties p = CreateProperties();
@@ -1006,6 +1139,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaPolarity' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaPolarityBase : OcaActuatorBase
   {
     /// <summary>
@@ -1021,6 +1160,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaPolarityBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -1070,6 +1212,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -1081,9 +1226,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -1106,6 +1251,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -1135,18 +1284,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaPolarity : OcaPolarityBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaPolarityProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaPolarity.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaPolarityProperties CreateProperties() {
       return new OcaPolarityProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaPolarity</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaPolarity(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaPolarityProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaPolarity.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaPolarityProperties> FetchProperties() {
       OcaPolarityProperties p = CreateProperties();
@@ -1163,6 +1331,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaSwitch' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaSwitchBase : OcaActuatorBase
   {
     /// <summary>
@@ -1178,6 +1352,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaSwitchBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -1457,6 +1634,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -1472,9 +1652,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -1502,6 +1682,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -1533,18 +1717,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSwitch : OcaSwitchBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaSwitchProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaSwitch.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaSwitchProperties CreateProperties() {
       return new OcaSwitchProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaSwitch</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaSwitch(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaSwitchProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaSwitch.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaSwitchProperties> FetchProperties() {
       OcaSwitchProperties p = CreateProperties();
@@ -1561,6 +1764,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaGain' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaGainBase : OcaActuatorBase
   {
     /// <summary>
@@ -1576,6 +1785,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaGainBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -1644,6 +1856,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -1655,9 +1870,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -1680,6 +1895,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -1709,18 +1928,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaGain : OcaGainBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaGainProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaGain.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaGainProperties CreateProperties() {
       return new OcaGainProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaGain</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaGain(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaGainProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaGain.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaGainProperties> FetchProperties() {
       OcaGainProperties p = CreateProperties();
@@ -1737,6 +1975,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaPanBalance' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaPanBalanceBase : OcaActuatorBase
   {
     /// <summary>
@@ -1752,6 +1996,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaPanBalanceBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -1885,6 +2132,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -1898,9 +2148,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -1926,6 +2176,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -1957,18 +2211,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaPanBalance : OcaPanBalanceBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaPanBalanceProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaPanBalance.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaPanBalanceProperties CreateProperties() {
       return new OcaPanBalanceProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaPanBalance</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaPanBalance(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaPanBalanceProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaPanBalance.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaPanBalanceProperties> FetchProperties() {
       OcaPanBalanceProperties p = CreateProperties();
@@ -1985,6 +2258,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaDelay' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaDelayBase : OcaActuatorBase
   {
     /// <summary>
@@ -2000,6 +2279,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaDelayBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -2068,6 +2350,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -2079,9 +2364,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -2104,6 +2389,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -2133,18 +2422,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDelay : OcaDelayBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaDelayProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaDelay.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaDelayProperties CreateProperties() {
       return new OcaDelayProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaDelay</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaDelay(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaDelayProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaDelay.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaDelayProperties> FetchProperties() {
       OcaDelayProperties p = CreateProperties();
@@ -2161,6 +2469,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaDelayExtended' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaDelayExtendedBase : OcaDelayBase
   {
     /// <summary>
@@ -2176,6 +2490,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaDelayExtendedBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -2274,6 +2591,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -2285,9 +2605,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -2310,6 +2630,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -2341,18 +2665,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDelayExtended : OcaDelayExtendedBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaDelayExtendedProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaDelayExtended.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaDelayExtendedProperties CreateProperties() {
       return new OcaDelayExtendedProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaDelayExtended</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaDelayExtended(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaDelayExtendedProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaDelayExtended.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaDelayExtendedProperties> FetchProperties() {
       OcaDelayExtendedProperties p = CreateProperties();
@@ -2369,6 +2712,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaFrequencyActuator' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaFrequencyActuatorBase : OcaActuatorBase
   {
     /// <summary>
@@ -2384,6 +2733,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaFrequencyActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -2452,6 +2804,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -2463,9 +2818,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -2488,6 +2843,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -2517,18 +2876,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFrequencyActuator : OcaFrequencyActuatorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaFrequencyActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaFrequencyActuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaFrequencyActuatorProperties CreateProperties() {
       return new OcaFrequencyActuatorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaFrequencyActuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaFrequencyActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaFrequencyActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaFrequencyActuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaFrequencyActuatorProperties> FetchProperties() {
       OcaFrequencyActuatorProperties p = CreateProperties();
@@ -2545,6 +2923,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaFilterClassical' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaFilterClassicalBase : OcaActuatorBase
   {
     /// <summary>
@@ -2560,6 +2944,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaFilterClassicalBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -2850,6 +3237,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -2869,9 +3259,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -2906,6 +3296,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -2945,18 +3339,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFilterClassical : OcaFilterClassicalBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaFilterClassicalProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaFilterClassical.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaFilterClassicalProperties CreateProperties() {
       return new OcaFilterClassicalProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaFilterClassical</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaFilterClassical(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaFilterClassicalProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaFilterClassical.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaFilterClassicalProperties> FetchProperties() {
       OcaFilterClassicalProperties p = CreateProperties();
@@ -2973,6 +3386,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaFilterParametric' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaFilterParametricBase : OcaActuatorBase
   {
     /// <summary>
@@ -2988,6 +3407,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaFilterParametricBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -3297,6 +3719,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -3316,9 +3741,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -3353,6 +3778,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -3390,18 +3819,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFilterParametric : OcaFilterParametricBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaFilterParametricProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaFilterParametric.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaFilterParametricProperties CreateProperties() {
       return new OcaFilterParametricProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaFilterParametric</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaFilterParametric(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaFilterParametricProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaFilterParametric.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaFilterParametricProperties> FetchProperties() {
       OcaFilterParametricProperties p = CreateProperties();
@@ -3418,6 +3866,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaFilterPolynomial' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaFilterPolynomialBase : OcaActuatorBase
   {
     /// <summary>
@@ -3433,6 +3887,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaFilterPolynomialBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -3580,6 +4037,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -3597,9 +4057,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -3629,6 +4089,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -3661,18 +4125,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFilterPolynomial : OcaFilterPolynomialBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaFilterPolynomialProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaFilterPolynomial.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaFilterPolynomialProperties CreateProperties() {
       return new OcaFilterPolynomialProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaFilterPolynomial</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaFilterPolynomial(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaFilterPolynomialProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaFilterPolynomial.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaFilterPolynomialProperties> FetchProperties() {
       OcaFilterPolynomialProperties p = CreateProperties();
@@ -3689,6 +4172,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaFilterFIR' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaFilterFIRBase : OcaActuatorBase
   {
     /// <summary>
@@ -3704,6 +4193,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaFilterFIRBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -3856,6 +4348,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -3871,9 +4366,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -3902,6 +4397,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -3935,18 +4434,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFilterFIR : OcaFilterFIRBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaFilterFIRProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaFilterFIR.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaFilterFIRProperties CreateProperties() {
       return new OcaFilterFIRProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaFilterFIR</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaFilterFIR(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaFilterFIRProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaFilterFIR.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaFilterFIRProperties> FetchProperties() {
       OcaFilterFIRProperties p = CreateProperties();
@@ -3963,6 +4481,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaFilterArbitraryCurve' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaFilterArbitraryCurveBase : OcaActuatorBase
   {
     /// <summary>
@@ -3978,6 +4502,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaFilterArbitraryCurveBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -4126,6 +4653,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -4143,9 +4673,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -4177,6 +4707,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -4213,18 +4747,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFilterArbitraryCurve : OcaFilterArbitraryCurveBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaFilterArbitraryCurveProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaFilterArbitraryCurve.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaFilterArbitraryCurveProperties CreateProperties() {
       return new OcaFilterArbitraryCurveProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaFilterArbitraryCurve</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaFilterArbitraryCurve(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaFilterArbitraryCurveProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaFilterArbitraryCurve.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaFilterArbitraryCurveProperties> FetchProperties() {
       OcaFilterArbitraryCurveProperties p = CreateProperties();
@@ -4241,6 +4794,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaDynamics' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaDynamicsBase : OcaActuatorBase
   {
     /// <summary>
@@ -4256,6 +4815,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaDynamicsBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -5022,6 +5584,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -5059,9 +5624,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -5123,6 +5688,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -5183,18 +5752,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDynamics : OcaDynamicsBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaDynamicsProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaDynamics.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaDynamicsProperties CreateProperties() {
       return new OcaDynamicsProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaDynamics</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaDynamics(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaDynamicsProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaDynamics.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaDynamicsProperties> FetchProperties() {
       OcaDynamicsProperties p = CreateProperties();
@@ -5211,6 +5799,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaDynamicsDetector' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaDynamicsDetectorBase : OcaActuatorBase
   {
     /// <summary>
@@ -5226,6 +5820,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaDynamicsDetectorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -5470,6 +6067,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -5487,9 +6087,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -5521,6 +6121,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -5556,18 +6160,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDynamicsDetector : OcaDynamicsDetectorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaDynamicsDetectorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaDynamicsDetector.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaDynamicsDetectorProperties CreateProperties() {
       return new OcaDynamicsDetectorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaDynamicsDetector</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaDynamicsDetector(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaDynamicsDetectorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaDynamicsDetector.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaDynamicsDetectorProperties> FetchProperties() {
       OcaDynamicsDetectorProperties p = CreateProperties();
@@ -5584,6 +6207,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaDynamicsCurve' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaDynamicsCurveBase : OcaActuatorBase
   {
     /// <summary>
@@ -5599,6 +6228,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaDynamicsCurveBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -5994,6 +6626,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -6015,9 +6650,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -6055,6 +6690,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -6133,18 +6772,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDynamicsCurve : OcaDynamicsCurveBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaDynamicsCurveProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaDynamicsCurve.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaDynamicsCurveProperties CreateProperties() {
       return new OcaDynamicsCurveProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaDynamicsCurve</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaDynamicsCurve(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaDynamicsCurveProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaDynamicsCurve.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaDynamicsCurveProperties> FetchProperties() {
       OcaDynamicsCurveProperties p = CreateProperties();
@@ -6161,6 +6819,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaSignalGenerator' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaSignalGeneratorBase : OcaActuatorBase
   {
     /// <summary>
@@ -6176,6 +6840,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaSignalGeneratorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -6628,6 +7295,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -6653,9 +7323,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -6699,6 +7369,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -6742,18 +7416,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSignalGenerator : OcaSignalGeneratorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaSignalGeneratorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaSignalGenerator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaSignalGeneratorProperties CreateProperties() {
       return new OcaSignalGeneratorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaSignalGenerator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaSignalGenerator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaSignalGeneratorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaSignalGenerator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaSignalGeneratorProperties> FetchProperties() {
       OcaSignalGeneratorProperties p = CreateProperties();
@@ -6770,6 +7463,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaSignalInput' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaSignalInputBase : OcaActuatorBase
   {
     /// <summary>
@@ -6785,6 +7484,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaSignalInputBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
   
@@ -6799,18 +7501,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSignalInput : OcaSignalInputBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaSignalInputProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaSignalInput.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaSignalInputProperties CreateProperties() {
       return new OcaSignalInputProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaSignalInput</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaSignalInput(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaSignalInputProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaSignalInput.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaSignalInputProperties> FetchProperties() {
       OcaSignalInputProperties p = CreateProperties();
@@ -6827,6 +7548,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaSignalOutput' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaSignalOutputBase : OcaActuatorBase
   {
     /// <summary>
@@ -6842,6 +7569,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaSignalOutputBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
   
@@ -6856,18 +7586,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSignalOutput : OcaSignalOutputBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaSignalOutputProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaSignalOutput.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaSignalOutputProperties CreateProperties() {
       return new OcaSignalOutputProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaSignalOutput</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaSignalOutput(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaSignalOutputProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaSignalOutput.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaSignalOutputProperties> FetchProperties() {
       OcaSignalOutputProperties p = CreateProperties();
@@ -6884,6 +7633,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaTemperatureActuator' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaTemperatureActuatorBase : OcaActuatorBase
   {
     /// <summary>
@@ -6899,6 +7654,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaTemperatureActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -6967,6 +7725,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -6978,9 +7739,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -7003,6 +7764,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -7032,18 +7797,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTemperatureActuator : OcaTemperatureActuatorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaTemperatureActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaTemperatureActuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaTemperatureActuatorProperties CreateProperties() {
       return new OcaTemperatureActuatorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaTemperatureActuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaTemperatureActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaTemperatureActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaTemperatureActuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaTemperatureActuatorProperties> FetchProperties() {
       OcaTemperatureActuatorProperties p = CreateProperties();
@@ -7060,6 +7844,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaIdentificationActuator' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaIdentificationActuatorBase : OcaActuatorBase
   {
     /// <summary>
@@ -7075,6 +7865,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaIdentificationActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -7124,6 +7917,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -7135,9 +7931,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -7160,6 +7956,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -7193,18 +7993,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaIdentificationActuator : OcaIdentificationActuatorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaIdentificationActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaIdentificationActuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaIdentificationActuatorProperties CreateProperties() {
       return new OcaIdentificationActuatorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaIdentificationActuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaIdentificationActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaIdentificationActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaIdentificationActuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaIdentificationActuatorProperties> FetchProperties() {
       OcaIdentificationActuatorProperties p = CreateProperties();
@@ -7221,6 +8040,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaSummingPoint' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaSummingPointBase : OcaActuatorBase
   {
     /// <summary>
@@ -7232,6 +8057,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaSummingPointBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
   
@@ -7243,18 +8071,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSummingPoint : OcaSummingPointBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaSummingPointProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaSummingPoint.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaSummingPointProperties CreateProperties() {
       return new OcaSummingPointProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaSummingPoint</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaSummingPoint(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaSummingPointProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaSummingPoint.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaSummingPointProperties> FetchProperties() {
       OcaSummingPointProperties p = CreateProperties();
@@ -7271,6 +8118,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaBasicActuator' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaBasicActuatorBase : OcaActuatorBase
   {
     /// <summary>
@@ -7286,6 +8139,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaBasicActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
   
@@ -7296,18 +8152,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBasicActuator : OcaBasicActuatorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaBasicActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaBasicActuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaBasicActuatorProperties CreateProperties() {
       return new OcaBasicActuatorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaBasicActuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaBasicActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaBasicActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaBasicActuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaBasicActuatorProperties> FetchProperties() {
       OcaBasicActuatorProperties p = CreateProperties();
@@ -7324,6 +8199,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaBooleanActuator' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaBooleanActuatorBase : OcaBasicActuatorBase
   {
     /// <summary>
@@ -7339,6 +8220,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaBooleanActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -7388,6 +8272,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -7399,9 +8286,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -7424,6 +8311,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -7453,18 +8344,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBooleanActuator : OcaBooleanActuatorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaBooleanActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaBooleanActuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaBooleanActuatorProperties CreateProperties() {
       return new OcaBooleanActuatorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaBooleanActuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaBooleanActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaBooleanActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaBooleanActuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaBooleanActuatorProperties> FetchProperties() {
       OcaBooleanActuatorProperties p = CreateProperties();
@@ -7481,6 +8391,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaInt8Actuator' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaInt8ActuatorBase : OcaBasicActuatorBase
   {
     /// <summary>
@@ -7496,6 +8412,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaInt8ActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -7564,6 +8483,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -7575,9 +8497,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -7600,6 +8522,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -7629,18 +8555,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt8Actuator : OcaInt8ActuatorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaInt8ActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaInt8Actuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaInt8ActuatorProperties CreateProperties() {
       return new OcaInt8ActuatorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaInt8Actuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaInt8Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaInt8ActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaInt8Actuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaInt8ActuatorProperties> FetchProperties() {
       OcaInt8ActuatorProperties p = CreateProperties();
@@ -7657,6 +8602,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaInt16Actuator' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaInt16ActuatorBase : OcaBasicActuatorBase
   {
     /// <summary>
@@ -7672,6 +8623,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaInt16ActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -7740,6 +8694,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -7751,9 +8708,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -7776,6 +8733,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -7805,18 +8766,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt16Actuator : OcaInt16ActuatorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaInt16ActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaInt16Actuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaInt16ActuatorProperties CreateProperties() {
       return new OcaInt16ActuatorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaInt16Actuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaInt16Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaInt16ActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaInt16Actuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaInt16ActuatorProperties> FetchProperties() {
       OcaInt16ActuatorProperties p = CreateProperties();
@@ -7833,6 +8813,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaInt32Actuator' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaInt32ActuatorBase : OcaBasicActuatorBase
   {
     /// <summary>
@@ -7848,6 +8834,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaInt32ActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -7916,6 +8905,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -7927,9 +8919,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -7952,6 +8944,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -7981,18 +8977,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt32Actuator : OcaInt32ActuatorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaInt32ActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaInt32Actuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaInt32ActuatorProperties CreateProperties() {
       return new OcaInt32ActuatorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaInt32Actuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaInt32Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaInt32ActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaInt32Actuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaInt32ActuatorProperties> FetchProperties() {
       OcaInt32ActuatorProperties p = CreateProperties();
@@ -8009,6 +9024,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaInt64Actuator' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaInt64ActuatorBase : OcaBasicActuatorBase
   {
     /// <summary>
@@ -8024,6 +9045,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaInt64ActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -8092,6 +9116,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -8103,9 +9130,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -8128,6 +9155,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -8157,18 +9188,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt64Actuator : OcaInt64ActuatorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaInt64ActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaInt64Actuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaInt64ActuatorProperties CreateProperties() {
       return new OcaInt64ActuatorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaInt64Actuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaInt64Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaInt64ActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaInt64Actuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaInt64ActuatorProperties> FetchProperties() {
       OcaInt64ActuatorProperties p = CreateProperties();
@@ -8185,6 +9235,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaUint8Actuator' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaUint8ActuatorBase : OcaBasicActuatorBase
   {
     /// <summary>
@@ -8200,6 +9256,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaUint8ActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -8268,6 +9327,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -8279,9 +9341,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -8304,6 +9366,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -8333,18 +9399,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint8Actuator : OcaUint8ActuatorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaUint8ActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaUint8Actuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaUint8ActuatorProperties CreateProperties() {
       return new OcaUint8ActuatorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaUint8Actuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaUint8Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaUint8ActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaUint8Actuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaUint8ActuatorProperties> FetchProperties() {
       OcaUint8ActuatorProperties p = CreateProperties();
@@ -8361,6 +9446,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaUint16Actuator' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaUint16ActuatorBase : OcaBasicActuatorBase
   {
     /// <summary>
@@ -8376,6 +9467,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaUint16ActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -8444,6 +9538,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -8455,9 +9552,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -8480,6 +9577,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -8509,18 +9610,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint16Actuator : OcaUint16ActuatorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaUint16ActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaUint16Actuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaUint16ActuatorProperties CreateProperties() {
       return new OcaUint16ActuatorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaUint16Actuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaUint16Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaUint16ActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaUint16Actuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaUint16ActuatorProperties> FetchProperties() {
       OcaUint16ActuatorProperties p = CreateProperties();
@@ -8537,6 +9657,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaUint32Actuator' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaUint32ActuatorBase : OcaBasicActuatorBase
   {
     /// <summary>
@@ -8551,6 +9677,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaUint32ActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -8619,6 +9748,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -8630,9 +9762,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -8655,6 +9787,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -8684,18 +9820,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint32Actuator : OcaUint32ActuatorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaUint32ActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaUint32Actuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaUint32ActuatorProperties CreateProperties() {
       return new OcaUint32ActuatorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaUint32Actuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaUint32Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaUint32ActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaUint32Actuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaUint32ActuatorProperties> FetchProperties() {
       OcaUint32ActuatorProperties p = CreateProperties();
@@ -8712,6 +9867,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaUint64Actuator' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaUint64ActuatorBase : OcaBasicActuatorBase
   {
     /// <summary>
@@ -8727,6 +9888,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaUint64ActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -8795,6 +9959,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -8806,9 +9973,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -8831,6 +9998,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -8860,18 +10031,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint64Actuator : OcaUint64ActuatorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaUint64ActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaUint64Actuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaUint64ActuatorProperties CreateProperties() {
       return new OcaUint64ActuatorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaUint64Actuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaUint64Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaUint64ActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaUint64Actuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaUint64ActuatorProperties> FetchProperties() {
       OcaUint64ActuatorProperties p = CreateProperties();
@@ -8888,6 +10078,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaFloat32Actuator' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaFloat32ActuatorBase : OcaBasicActuatorBase
   {
     /// <summary>
@@ -8903,6 +10099,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaFloat32ActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -8971,6 +10170,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -8982,9 +10184,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -9007,6 +10209,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -9036,18 +10242,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFloat32Actuator : OcaFloat32ActuatorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaFloat32ActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaFloat32Actuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaFloat32ActuatorProperties CreateProperties() {
       return new OcaFloat32ActuatorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaFloat32Actuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaFloat32Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaFloat32ActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaFloat32Actuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaFloat32ActuatorProperties> FetchProperties() {
       OcaFloat32ActuatorProperties p = CreateProperties();
@@ -9064,6 +10289,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaFloat64Actuator' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaFloat64ActuatorBase : OcaBasicActuatorBase
   {
     /// <summary>
@@ -9079,6 +10310,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaFloat64ActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -9147,6 +10381,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -9158,9 +10395,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -9183,6 +10420,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -9212,18 +10453,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFloat64Actuator : OcaFloat64ActuatorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaFloat64ActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaFloat64Actuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaFloat64ActuatorProperties CreateProperties() {
       return new OcaFloat64ActuatorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaFloat64Actuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaFloat64Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaFloat64ActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaFloat64Actuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaFloat64ActuatorProperties> FetchProperties() {
       OcaFloat64ActuatorProperties p = CreateProperties();
@@ -9240,6 +10500,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaStringActuator' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaStringActuatorBase : OcaBasicActuatorBase
   {
     /// <summary>
@@ -9255,6 +10521,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaStringActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -9322,6 +10591,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -9335,9 +10607,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -9362,6 +10634,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -9391,18 +10667,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaStringActuator : OcaStringActuatorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaStringActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaStringActuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaStringActuatorProperties CreateProperties() {
       return new OcaStringActuatorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaStringActuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaStringActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaStringActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaStringActuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaStringActuatorProperties> FetchProperties() {
       OcaStringActuatorProperties p = CreateProperties();
@@ -9419,6 +10714,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaBitstringActuator' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaBitstringActuatorBase : OcaBasicActuatorBase
   {
     /// <summary>
@@ -9434,6 +10735,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaBitstringActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -9561,6 +10865,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -9572,9 +10879,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -9597,6 +10904,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -9626,18 +10937,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBitstringActuator : OcaBitstringActuatorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaBitstringActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaBitstringActuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaBitstringActuatorProperties CreateProperties() {
       return new OcaBitstringActuatorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaBitstringActuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaBitstringActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaBitstringActuatorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaBitstringActuator.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaBitstringActuatorProperties> FetchProperties() {
       OcaBitstringActuatorProperties p = CreateProperties();
@@ -9654,6 +10984,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaSensor' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaSensorBase : OcaWorkerBase
   {
     /// <summary>
@@ -9670,6 +11006,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -9692,6 +11031,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -9703,9 +11045,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -9728,6 +11070,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -9757,18 +11103,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSensor : OcaSensorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaSensorProperties CreateProperties() {
       return new OcaSensorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaSensorProperties> FetchProperties() {
       OcaSensorProperties p = CreateProperties();
@@ -9785,6 +11150,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaLevelSensor' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaLevelSensorBase : OcaSensorBase
   {
     /// <summary>
@@ -9800,6 +11171,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaLevelSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -9841,6 +11215,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -9852,9 +11229,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -9877,6 +11254,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -9906,18 +11287,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaLevelSensor : OcaLevelSensorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaLevelSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaLevelSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaLevelSensorProperties CreateProperties() {
       return new OcaLevelSensorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaLevelSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaLevelSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaLevelSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaLevelSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaLevelSensorProperties> FetchProperties() {
       OcaLevelSensorProperties p = CreateProperties();
@@ -9934,6 +11334,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaAudioLevelSensor' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaAudioLevelSensorBase : OcaLevelSensorBase
   {
     /// <summary>
@@ -9949,6 +11355,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaAudioLevelSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -9999,6 +11408,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -10010,9 +11422,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -10035,6 +11447,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -10066,18 +11482,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaAudioLevelSensor : OcaAudioLevelSensorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaAudioLevelSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaAudioLevelSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaAudioLevelSensorProperties CreateProperties() {
       return new OcaAudioLevelSensorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaAudioLevelSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaAudioLevelSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaAudioLevelSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaAudioLevelSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaAudioLevelSensorProperties> FetchProperties() {
       OcaAudioLevelSensorProperties p = CreateProperties();
@@ -10094,6 +11529,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaTimeIntervalSensor' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaTimeIntervalSensorBase : OcaSensorBase
   {
     /// <summary>
@@ -10109,6 +11550,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaTimeIntervalSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -10150,6 +11594,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -10161,9 +11608,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -10186,6 +11633,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -10215,18 +11666,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTimeIntervalSensor : OcaTimeIntervalSensorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaTimeIntervalSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaTimeIntervalSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaTimeIntervalSensorProperties CreateProperties() {
       return new OcaTimeIntervalSensorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaTimeIntervalSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaTimeIntervalSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaTimeIntervalSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaTimeIntervalSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaTimeIntervalSensorProperties> FetchProperties() {
       OcaTimeIntervalSensorProperties p = CreateProperties();
@@ -10243,6 +11713,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaFrequencySensor' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaFrequencySensorBase : OcaSensorBase
   {
     /// <summary>
@@ -10258,6 +11734,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaFrequencySensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -10299,6 +11778,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -10310,9 +11792,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -10335,6 +11817,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -10364,18 +11850,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFrequencySensor : OcaFrequencySensorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaFrequencySensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaFrequencySensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaFrequencySensorProperties CreateProperties() {
       return new OcaFrequencySensorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaFrequencySensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaFrequencySensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaFrequencySensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaFrequencySensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaFrequencySensorProperties> FetchProperties() {
       OcaFrequencySensorProperties p = CreateProperties();
@@ -10392,6 +11897,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaTemperatureSensor' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaTemperatureSensorBase : OcaSensorBase
   {
     /// <summary>
@@ -10407,6 +11918,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaTemperatureSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -10448,6 +11962,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -10459,9 +11976,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -10484,6 +12001,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -10513,18 +12034,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTemperatureSensor : OcaTemperatureSensorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaTemperatureSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaTemperatureSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaTemperatureSensorProperties CreateProperties() {
       return new OcaTemperatureSensorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaTemperatureSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaTemperatureSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaTemperatureSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaTemperatureSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaTemperatureSensorProperties> FetchProperties() {
       OcaTemperatureSensorProperties p = CreateProperties();
@@ -10541,6 +12081,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaIdentificationSensor' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaIdentificationSensorBase : OcaSensorBase
   {
     /// <summary>
@@ -10556,6 +12102,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaIdentificationSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
   
@@ -10606,18 +12155,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaIdentificationSensor : OcaIdentificationSensorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaIdentificationSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaIdentificationSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaIdentificationSensorProperties CreateProperties() {
       return new OcaIdentificationSensorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaIdentificationSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaIdentificationSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaIdentificationSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaIdentificationSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaIdentificationSensorProperties> FetchProperties() {
       OcaIdentificationSensorProperties p = CreateProperties();
@@ -10634,6 +12202,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaVoltageSensor' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaVoltageSensorBase : OcaSensorBase
   {
     /// <summary>
@@ -10649,6 +12223,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaVoltageSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -10690,6 +12267,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -10701,9 +12281,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -10726,6 +12306,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -10755,18 +12339,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaVoltageSensor : OcaVoltageSensorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaVoltageSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaVoltageSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaVoltageSensorProperties CreateProperties() {
       return new OcaVoltageSensorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaVoltageSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaVoltageSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaVoltageSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaVoltageSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaVoltageSensorProperties> FetchProperties() {
       OcaVoltageSensorProperties p = CreateProperties();
@@ -10783,6 +12386,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaCurrentSensor' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaCurrentSensorBase : OcaSensorBase
   {
     /// <summary>
@@ -10798,6 +12407,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaCurrentSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -10839,6 +12451,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -10850,9 +12465,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -10875,6 +12490,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -10904,18 +12523,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaCurrentSensor : OcaCurrentSensorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaCurrentSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaCurrentSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaCurrentSensorProperties CreateProperties() {
       return new OcaCurrentSensorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaCurrentSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaCurrentSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaCurrentSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaCurrentSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaCurrentSensorProperties> FetchProperties() {
       OcaCurrentSensorProperties p = CreateProperties();
@@ -10932,6 +12570,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaImpedanceSensor' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaImpedanceSensorBase : OcaSensorBase
   {
     /// <summary>
@@ -10947,6 +12591,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaImpedanceSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -10988,6 +12635,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -10999,9 +12649,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -11024,6 +12674,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -11053,18 +12707,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaImpedanceSensor : OcaImpedanceSensorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaImpedanceSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaImpedanceSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaImpedanceSensorProperties CreateProperties() {
       return new OcaImpedanceSensorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaImpedanceSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaImpedanceSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaImpedanceSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaImpedanceSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaImpedanceSensorProperties> FetchProperties() {
       OcaImpedanceSensorProperties p = CreateProperties();
@@ -11081,6 +12754,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaBasicSensor' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaBasicSensorBase : OcaSensorBase
   {
     /// <summary>
@@ -11096,6 +12775,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaBasicSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
   
@@ -11106,18 +12788,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBasicSensor : OcaBasicSensorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaBasicSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaBasicSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaBasicSensorProperties CreateProperties() {
       return new OcaBasicSensorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaBasicSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaBasicSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaBasicSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaBasicSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaBasicSensorProperties> FetchProperties() {
       OcaBasicSensorProperties p = CreateProperties();
@@ -11134,6 +12835,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaBooleanSensor' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaBooleanSensorBase : OcaBasicSensorBase
   {
     /// <summary>
@@ -11149,6 +12856,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaBooleanSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -11171,6 +12881,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -11182,9 +12895,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -11207,6 +12920,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -11236,18 +12953,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBooleanSensor : OcaBooleanSensorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaBooleanSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaBooleanSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaBooleanSensorProperties CreateProperties() {
       return new OcaBooleanSensorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaBooleanSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaBooleanSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaBooleanSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaBooleanSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaBooleanSensorProperties> FetchProperties() {
       OcaBooleanSensorProperties p = CreateProperties();
@@ -11264,6 +13000,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaInt8Sensor' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaInt8SensorBase : OcaBasicSensorBase
   {
     /// <summary>
@@ -11279,6 +13021,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaInt8SensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -11320,6 +13065,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -11331,9 +13079,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -11356,6 +13104,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -11385,18 +13137,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt8Sensor : OcaInt8SensorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaInt8SensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaInt8Sensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaInt8SensorProperties CreateProperties() {
       return new OcaInt8SensorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaInt8Sensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaInt8Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaInt8SensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaInt8Sensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaInt8SensorProperties> FetchProperties() {
       OcaInt8SensorProperties p = CreateProperties();
@@ -11413,6 +13184,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaInt16Sensor' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaInt16SensorBase : OcaBasicSensorBase
   {
     /// <summary>
@@ -11428,6 +13205,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaInt16SensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -11469,6 +13249,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -11480,9 +13263,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -11505,6 +13288,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -11534,18 +13321,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt16Sensor : OcaInt16SensorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaInt16SensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaInt16Sensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaInt16SensorProperties CreateProperties() {
       return new OcaInt16SensorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaInt16Sensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaInt16Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaInt16SensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaInt16Sensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaInt16SensorProperties> FetchProperties() {
       OcaInt16SensorProperties p = CreateProperties();
@@ -11562,6 +13368,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaInt32Sensor' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaInt32SensorBase : OcaBasicSensorBase
   {
     /// <summary>
@@ -11577,6 +13389,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaInt32SensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -11618,6 +13433,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -11629,9 +13447,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -11654,6 +13472,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -11683,18 +13505,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt32Sensor : OcaInt32SensorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaInt32SensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaInt32Sensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaInt32SensorProperties CreateProperties() {
       return new OcaInt32SensorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaInt32Sensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaInt32Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaInt32SensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaInt32Sensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaInt32SensorProperties> FetchProperties() {
       OcaInt32SensorProperties p = CreateProperties();
@@ -11711,6 +13552,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaInt64Sensor' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaInt64SensorBase : OcaBasicSensorBase
   {
     /// <summary>
@@ -11726,6 +13573,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaInt64SensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -11767,6 +13617,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -11778,9 +13631,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -11803,6 +13656,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -11832,18 +13689,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt64Sensor : OcaInt64SensorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaInt64SensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaInt64Sensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaInt64SensorProperties CreateProperties() {
       return new OcaInt64SensorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaInt64Sensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaInt64Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaInt64SensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaInt64Sensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaInt64SensorProperties> FetchProperties() {
       OcaInt64SensorProperties p = CreateProperties();
@@ -11860,6 +13736,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaUint8Sensor' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaUint8SensorBase : OcaBasicSensorBase
   {
     /// <summary>
@@ -11875,6 +13757,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaUint8SensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -11916,6 +13801,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -11927,9 +13815,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -11952,6 +13840,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -11981,18 +13873,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint8Sensor : OcaUint8SensorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaUint8SensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaUint8Sensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaUint8SensorProperties CreateProperties() {
       return new OcaUint8SensorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaUint8Sensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaUint8Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaUint8SensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaUint8Sensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaUint8SensorProperties> FetchProperties() {
       OcaUint8SensorProperties p = CreateProperties();
@@ -12009,6 +13920,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaUint16Sensor' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaUint16SensorBase : OcaBasicSensorBase
   {
     /// <summary>
@@ -12024,6 +13941,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaUint16SensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -12065,6 +13985,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -12076,9 +13999,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -12101,6 +14024,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -12130,18 +14057,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint16Sensor : OcaUint16SensorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaUint16SensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaUint16Sensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaUint16SensorProperties CreateProperties() {
       return new OcaUint16SensorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaUint16Sensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaUint16Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaUint16SensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaUint16Sensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaUint16SensorProperties> FetchProperties() {
       OcaUint16SensorProperties p = CreateProperties();
@@ -12158,6 +14104,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaUint32Sensor' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaUint32SensorBase : OcaBasicSensorBase
   {
     /// <summary>
@@ -12173,6 +14125,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaUint32SensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -12214,6 +14169,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -12225,9 +14183,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -12250,6 +14208,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -12279,18 +14241,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint32Sensor : OcaUint32SensorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaUint32SensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaUint32Sensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaUint32SensorProperties CreateProperties() {
       return new OcaUint32SensorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaUint32Sensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaUint32Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaUint32SensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaUint32Sensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaUint32SensorProperties> FetchProperties() {
       OcaUint32SensorProperties p = CreateProperties();
@@ -12307,6 +14288,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaUint64Sensor' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaUint64SensorBase : OcaBasicSensorBase
   {
     /// <summary>
@@ -12322,6 +14309,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaUint64SensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -12363,6 +14353,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -12374,9 +14367,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -12399,6 +14392,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -12428,18 +14425,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint64Sensor : OcaUint64SensorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaUint64SensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaUint64Sensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaUint64SensorProperties CreateProperties() {
       return new OcaUint64SensorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaUint64Sensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaUint64Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaUint64SensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaUint64Sensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaUint64SensorProperties> FetchProperties() {
       OcaUint64SensorProperties p = CreateProperties();
@@ -12456,6 +14472,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaFloat32Sensor' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaFloat32SensorBase : OcaBasicSensorBase
   {
     /// <summary>
@@ -12471,6 +14493,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaFloat32SensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -12512,6 +14537,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -12523,9 +14551,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -12548,6 +14576,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -12577,18 +14609,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFloat32Sensor : OcaFloat32SensorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaFloat32SensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaFloat32Sensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaFloat32SensorProperties CreateProperties() {
       return new OcaFloat32SensorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaFloat32Sensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaFloat32Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaFloat32SensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaFloat32Sensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaFloat32SensorProperties> FetchProperties() {
       OcaFloat32SensorProperties p = CreateProperties();
@@ -12605,6 +14656,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaFloat64Sensor' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaFloat64SensorBase : OcaBasicSensorBase
   {
     /// <summary>
@@ -12620,6 +14677,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaFloat64SensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -12661,6 +14721,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -12672,9 +14735,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -12697,6 +14760,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -12726,18 +14793,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFloat64Sensor : OcaFloat64SensorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaFloat64SensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaFloat64Sensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaFloat64SensorProperties CreateProperties() {
       return new OcaFloat64SensorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaFloat64Sensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaFloat64Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaFloat64SensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaFloat64Sensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaFloat64SensorProperties> FetchProperties() {
       OcaFloat64SensorProperties p = CreateProperties();
@@ -12754,6 +14840,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaStringSensor' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaStringSensorBase : OcaBasicSensorBase
   {
     /// <summary>
@@ -12769,6 +14861,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaStringSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -12837,6 +14932,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -12850,9 +14948,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -12878,6 +14976,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -12909,18 +15011,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaStringSensor : OcaStringSensorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaStringSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaStringSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaStringSensorProperties CreateProperties() {
       return new OcaStringSensorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaStringSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaStringSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaStringSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaStringSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaStringSensorProperties> FetchProperties() {
       OcaStringSensorProperties p = CreateProperties();
@@ -12937,6 +15058,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaBitstringSensor' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaBitstringSensorBase : OcaBasicSensorBase
   {
     /// <summary>
@@ -12952,6 +15079,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaBitstringSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -13023,6 +15153,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
@@ -13034,9 +15167,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -13059,6 +15192,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
@@ -13088,18 +15225,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBitstringSensor : OcaBitstringSensorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaBitstringSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaBitstringSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaBitstringSensorProperties CreateProperties() {
       return new OcaBitstringSensorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaBitstringSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaBitstringSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaBitstringSensorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaBitstringSensor.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaBitstringSensorProperties> FetchProperties() {
       OcaBitstringSensorProperties p = CreateProperties();
@@ -13116,6 +15272,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaBlock' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaBlockBase : OcaWorkerBase
   {
     /// <summary>
@@ -13132,6 +15294,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaBlockBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -13623,6 +15788,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -13644,9 +15812,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -13684,6 +15852,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -13741,18 +15913,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBlock : OcaBlockBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaBlockProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaBlock.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaBlockProperties CreateProperties() {
       return new OcaBlockProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaBlock</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaBlock(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaBlockProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaBlock.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaBlockProperties> FetchProperties() {
       OcaBlockProperties p = CreateProperties();
@@ -13769,6 +15960,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaBlockFactory' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaBlockFactoryBase : OcaWorkerBase
   {
     /// <summary>
@@ -13777,6 +15974,9 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16[] ClassID = { 1, 1, 4 };
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaBlockFactoryBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -14055,6 +16255,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -14072,9 +16275,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -14106,6 +16309,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -14167,18 +16374,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBlockFactory : OcaBlockFactoryBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaBlockFactoryProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaBlockFactory.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaBlockFactoryProperties CreateProperties() {
       return new OcaBlockFactoryProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaBlockFactory</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaBlockFactory(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaBlockFactoryProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaBlockFactory.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaBlockFactoryProperties> FetchProperties() {
       OcaBlockFactoryProperties p = CreateProperties();
@@ -14195,6 +16421,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaMatrix' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaMatrixBase : OcaWorkerBase
   {
     /// <summary>
@@ -14210,6 +16442,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaMatrixBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -14647,6 +16882,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -14672,9 +16910,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -14714,6 +16952,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -14790,18 +17032,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaMatrix : OcaMatrixBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaMatrixProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaMatrix.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaMatrixProperties CreateProperties() {
       return new OcaMatrixProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaMatrix</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaMatrix(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaMatrixProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaMatrix.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaMatrixProperties> FetchProperties() {
       OcaMatrixProperties p = CreateProperties();
@@ -14818,6 +17079,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaAgent' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaAgentBase : OcaRootBase
   {
     /// <summary>
@@ -14833,6 +17100,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaAgentBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -14936,6 +17206,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 2) return null;
       if (id.DefLevel < 2) return base.GetOcaPropertyName(id);
@@ -14949,9 +17222,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -14977,6 +17250,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 2) return false;
       if (id.DefLevel < 2) return await base.PropertyExists(id);
@@ -15008,18 +17285,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaAgent : OcaAgentBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaAgentProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaAgent.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaAgentProperties CreateProperties() {
       return new OcaAgentProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaAgent</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaAgent(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaAgentProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaAgent.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaAgentProperties> FetchProperties() {
       OcaAgentProperties p = CreateProperties();
@@ -15036,6 +17332,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaGrouper' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaGrouperBase : OcaAgentBase
   {
     /// <summary>
@@ -15051,6 +17353,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaGrouperBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -15497,6 +17802,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -15516,9 +17824,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -15552,6 +17860,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -15668,18 +17980,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaGrouper : OcaGrouperBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaGrouperProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaGrouper.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaGrouperProperties CreateProperties() {
       return new OcaGrouperProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaGrouper</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaGrouper(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaGrouperProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaGrouper.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaGrouperProperties> FetchProperties() {
       OcaGrouperProperties p = CreateProperties();
@@ -15696,6 +18027,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaNumericObserver' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaNumericObserverBase : OcaAgentBase
   {
     /// <summary>
@@ -15711,6 +18048,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaNumericObserverBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -16077,6 +18417,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -16100,9 +18443,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -16143,6 +18486,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -16215,18 +18562,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaNumericObserver : OcaNumericObserverBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaNumericObserverProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaNumericObserver.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaNumericObserverProperties CreateProperties() {
       return new OcaNumericObserverProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaNumericObserver</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaNumericObserver(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaNumericObserverProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaNumericObserver.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaNumericObserverProperties> FetchProperties() {
       OcaNumericObserverProperties p = CreateProperties();
@@ -16243,6 +18609,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaLibrary' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaLibraryBase : OcaAgentBase
   {
     /// <summary>
@@ -16258,6 +18630,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaLibraryBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -16451,6 +18826,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -16466,9 +18844,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -16496,6 +18874,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -16544,18 +18926,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaLibrary : OcaLibraryBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaLibraryProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaLibrary.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaLibraryProperties CreateProperties() {
       return new OcaLibraryProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaLibrary</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaLibrary(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaLibraryProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaLibrary.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaLibraryProperties> FetchProperties() {
       OcaLibraryProperties p = CreateProperties();
@@ -16572,6 +18973,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaPowerSupply' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaPowerSupplyBase : OcaAgentBase
   {
     /// <summary>
@@ -16587,6 +18994,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 3;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaPowerSupplyBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -16750,6 +19160,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -16773,9 +19186,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -16816,6 +19229,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -16857,18 +19274,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaPowerSupply : OcaPowerSupplyBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaPowerSupplyProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaPowerSupply.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaPowerSupplyProperties CreateProperties() {
       return new OcaPowerSupplyProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaPowerSupply</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaPowerSupply(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaPowerSupplyProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaPowerSupply.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaPowerSupplyProperties> FetchProperties() {
       OcaPowerSupplyProperties p = CreateProperties();
@@ -16885,6 +19321,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaEventHandler' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaEventHandlerBase : OcaAgentBase
   {
     /// <summary>
@@ -16900,6 +19342,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaEventHandlerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -16941,18 +19386,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaEventHandler : OcaEventHandlerBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaEventHandlerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaEventHandler.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaEventHandlerProperties CreateProperties() {
       return new OcaEventHandlerProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaEventHandler</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaEventHandler(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaEventHandlerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaEventHandler.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaEventHandlerProperties> FetchProperties() {
       OcaEventHandlerProperties p = CreateProperties();
@@ -16969,6 +19433,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaNumericObserverList' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaNumericObserverListBase : OcaAgentBase
   {
     /// <summary>
@@ -16984,6 +19454,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaNumericObserverListBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -17366,6 +19839,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -17389,9 +19865,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -17432,6 +19908,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -17507,18 +19987,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaNumericObserverList : OcaNumericObserverListBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaNumericObserverListProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaNumericObserverList.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaNumericObserverListProperties CreateProperties() {
       return new OcaNumericObserverListProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaNumericObserverList</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaNumericObserverList(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaNumericObserverListProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaNumericObserverList.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaNumericObserverListProperties> FetchProperties() {
       OcaNumericObserverListProperties p = CreateProperties();
@@ -17535,6 +20034,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaTask' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaTaskBase : OcaAgentBase
   {
     /// <summary>
@@ -17546,6 +20051,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaTaskBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -17900,6 +20408,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -17923,9 +20434,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -17966,6 +20477,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -18023,18 +20538,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTask : OcaTaskBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaTaskProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaTask.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaTaskProperties CreateProperties() {
       return new OcaTaskProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaTask</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaTask(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaTaskProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaTask.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaTaskProperties> FetchProperties() {
       OcaTaskProperties p = CreateProperties();
@@ -18051,6 +20585,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaTaskFactory' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaTaskFactoryBase : OcaAgentBase
   {
     /// <summary>
@@ -18062,6 +20602,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaTaskFactoryBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -18316,6 +20859,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -18333,9 +20879,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -18367,6 +20913,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -18403,18 +20953,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTaskFactory : OcaTaskFactoryBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaTaskFactoryProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaTaskFactory.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaTaskFactoryProperties CreateProperties() {
       return new OcaTaskFactoryProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaTaskFactory</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaTaskFactory(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaTaskFactoryProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaTaskFactory.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaTaskFactoryProperties> FetchProperties() {
       OcaTaskFactoryProperties p = CreateProperties();
@@ -18431,6 +21000,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaTaskGroup' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaTaskGroupBase : OcaAgentBase
   {
     /// <summary>
@@ -18439,6 +21014,9 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16[] ClassID = { 1, 2, 14 };
     public static readonly new System.UInt16 ClassVersion = 1;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaTaskGroupBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -18594,6 +21172,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -18607,9 +21188,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -18635,6 +21216,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -18666,18 +21251,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTaskGroup : OcaTaskGroupBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaTaskGroupProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaTaskGroup.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaTaskGroupProperties CreateProperties() {
       return new OcaTaskGroupProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaTaskGroup</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaTaskGroup(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaTaskGroupProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaTaskGroup.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaTaskGroupProperties> FetchProperties() {
       OcaTaskGroupProperties p = CreateProperties();
@@ -18694,6 +21298,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaRamperTask' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaRamperTaskBase : OcaTaskBase
   {
     /// <summary>
@@ -18705,6 +21315,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaRamperTaskBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -18846,6 +21459,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
@@ -18861,9 +21477,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -18892,6 +21508,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
@@ -18937,18 +21557,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaRamperTask : OcaRamperTaskBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaRamperTaskProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaRamperTask.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaRamperTaskProperties CreateProperties() {
       return new OcaRamperTaskProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaRamperTask</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaRamperTask(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaRamperTaskProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaRamperTask.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaRamperTaskProperties> FetchProperties() {
       OcaRamperTaskProperties p = CreateProperties();
@@ -18965,6 +21604,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaMediaClock3' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaMediaClock3Base : OcaAgentBase
   {
     /// <summary>
@@ -18973,6 +21618,9 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16[] ClassID = { 1, 2, 15 };
     public static readonly new System.UInt16 ClassVersion = 1;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaMediaClock3Base(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -19158,6 +21806,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -19175,9 +21826,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -19208,6 +21859,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -19242,18 +21897,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaMediaClock3 : OcaMediaClock3Base, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaMediaClock3Properties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaMediaClock3.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaMediaClock3Properties CreateProperties() {
       return new OcaMediaClock3Properties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaMediaClock3</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaMediaClock3(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaMediaClock3Properties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaMediaClock3.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaMediaClock3Properties> FetchProperties() {
       OcaMediaClock3Properties p = CreateProperties();
@@ -19270,6 +21944,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaTimeSource' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaTimeSourceBase : OcaAgentBase
   {
     /// <summary>
@@ -19278,6 +21958,9 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16[] ClassID = { 1, 2, 16 };
     public static readonly new System.UInt16 ClassVersion = 1;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaTimeSourceBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -19524,6 +22207,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -19545,9 +22231,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -19585,6 +22271,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -19625,18 +22315,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTimeSource : OcaTimeSourceBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaTimeSourceProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaTimeSource.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaTimeSourceProperties CreateProperties() {
       return new OcaTimeSourceProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaTimeSource</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaTimeSource(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaTimeSourceProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaTimeSource.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaTimeSourceProperties> FetchProperties() {
       OcaTimeSourceProperties p = CreateProperties();
@@ -19653,6 +22362,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaPhysicalPosition' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaPhysicalPositionBase : OcaAgentBase
   {
     /// <summary>
@@ -19661,6 +22376,9 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16[] ClassID = { 1, 2, 17 };
     public static readonly new System.UInt16 ClassVersion = 1;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaPhysicalPositionBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -19777,6 +22495,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -19790,9 +22511,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -19818,6 +22539,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -19850,18 +22575,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaPhysicalPosition : OcaPhysicalPositionBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaPhysicalPositionProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaPhysicalPosition.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaPhysicalPositionProperties CreateProperties() {
       return new OcaPhysicalPositionProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaPhysicalPosition</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaPhysicalPosition(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaPhysicalPositionProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaPhysicalPosition.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaPhysicalPositionProperties> FetchProperties() {
       OcaPhysicalPositionProperties p = CreateProperties();
@@ -19878,6 +22622,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaApplicationNetwork' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaApplicationNetworkBase : OcaRootBase
   {
     /// <summary>
@@ -19889,6 +22639,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaApplicationNetworkBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -20123,6 +22876,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 2) return null;
       if (id.DefLevel < 2) return base.GetOcaPropertyName(id);
@@ -20144,9 +22900,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -20184,6 +22940,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 2) return false;
       if (id.DefLevel < 2) return await base.PropertyExists(id);
@@ -20224,18 +22984,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaApplicationNetwork : OcaApplicationNetworkBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaApplicationNetworkProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaApplicationNetwork.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaApplicationNetworkProperties CreateProperties() {
       return new OcaApplicationNetworkProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaApplicationNetwork</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaApplicationNetwork(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaApplicationNetworkProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaApplicationNetwork.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaApplicationNetworkProperties> FetchProperties() {
       OcaApplicationNetworkProperties p = CreateProperties();
@@ -20252,6 +23031,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaControlNetwork' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaControlNetworkBase : OcaApplicationNetworkBase
   {
     /// <summary>
@@ -20263,6 +23048,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaControlNetworkBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -20285,6 +23073,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -20296,9 +23087,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -20321,6 +23112,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -20347,18 +23142,37 @@ namespace DeusO.AES70.Controller {
   
   public class OcaControlNetwork : OcaControlNetworkBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaControlNetworkProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaControlNetwork.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaControlNetworkProperties CreateProperties() {
       return new OcaControlNetworkProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaControlNetwork</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaControlNetwork(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaControlNetworkProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaControlNetwork.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaControlNetworkProperties> FetchProperties() {
       OcaControlNetworkProperties p = CreateProperties();
@@ -20375,6 +23189,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaMediaTransportNetwork' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaMediaTransportNetworkBase : OcaApplicationNetworkBase
   {
     /// <summary>
@@ -20386,6 +23206,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaMediaTransportNetworkBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -21169,6 +23992,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -21194,9 +24020,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -21240,6 +24066,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -21280,18 +24110,37 @@ namespace DeusO.AES70.Controller {
   
   public class OcaMediaTransportNetwork : OcaMediaTransportNetworkBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaMediaTransportNetworkProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaMediaTransportNetwork.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaMediaTransportNetworkProperties CreateProperties() {
       return new OcaMediaTransportNetworkProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaMediaTransportNetwork</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaMediaTransportNetwork(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaMediaTransportNetworkProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaMediaTransportNetwork.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaMediaTransportNetworkProperties> FetchProperties() {
       OcaMediaTransportNetworkProperties p = CreateProperties();
@@ -21308,6 +24157,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaManager' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaManagerBase : OcaRootBase
   {
     /// <summary>
@@ -21323,6 +24178,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
   
@@ -21336,18 +24194,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaManager : OcaManagerBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaManagerProperties CreateProperties() {
       return new OcaManagerProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaManagerProperties> FetchProperties() {
       OcaManagerProperties p = CreateProperties();
@@ -21364,6 +24241,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaDeviceManager' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaDeviceManagerBase : OcaManagerBase
   {
     /// <summary>
@@ -21379,6 +24262,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaDeviceManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -21820,6 +24706,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -21857,9 +24746,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -21920,6 +24809,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -21975,18 +24868,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDeviceManager : OcaDeviceManagerBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaDeviceManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaDeviceManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaDeviceManagerProperties CreateProperties() {
       return new OcaDeviceManagerProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaDeviceManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaDeviceManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaDeviceManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaDeviceManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaDeviceManagerProperties> FetchProperties() {
       OcaDeviceManagerProperties p = CreateProperties();
@@ -22003,6 +24915,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaSecurityManager' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaSecurityManagerBase : OcaManagerBase
   {
     /// <summary>
@@ -22018,6 +24936,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaSecurityManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -22152,6 +25073,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -22163,9 +25087,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -22187,6 +25111,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -22205,18 +25133,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSecurityManager : OcaSecurityManagerBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaSecurityManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaSecurityManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaSecurityManagerProperties CreateProperties() {
       return new OcaSecurityManagerProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaSecurityManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaSecurityManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaSecurityManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaSecurityManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaSecurityManagerProperties> FetchProperties() {
       OcaSecurityManagerProperties p = CreateProperties();
@@ -22233,6 +25180,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaFirmwareManager' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaFirmwareManagerBase : OcaManagerBase
   {
     /// <summary>
@@ -22248,6 +25201,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaFirmwareManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -22464,6 +25420,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -22475,9 +25434,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -22500,6 +25459,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -22547,18 +25510,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFirmwareManager : OcaFirmwareManagerBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaFirmwareManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaFirmwareManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaFirmwareManagerProperties CreateProperties() {
       return new OcaFirmwareManagerProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaFirmwareManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaFirmwareManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaFirmwareManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaFirmwareManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaFirmwareManagerProperties> FetchProperties() {
       OcaFirmwareManagerProperties p = CreateProperties();
@@ -22575,6 +25557,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaSubscriptionManager' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaSubscriptionManagerBase : OcaManagerBase
   {
     /// <summary>
@@ -22590,6 +25578,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaSubscriptionManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -22893,6 +25884,9 @@ namespace DeusO.AES70.Controller {
       }
     }
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -22904,9 +25898,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -22928,6 +25922,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -22947,18 +25945,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSubscriptionManager : OcaSubscriptionManagerBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaSubscriptionManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaSubscriptionManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaSubscriptionManagerProperties CreateProperties() {
       return new OcaSubscriptionManagerProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaSubscriptionManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaSubscriptionManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaSubscriptionManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaSubscriptionManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaSubscriptionManagerProperties> FetchProperties() {
       OcaSubscriptionManagerProperties p = CreateProperties();
@@ -22975,6 +25992,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaPowerManager' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaPowerManagerBase : OcaManagerBase
   {
     /// <summary>
@@ -22990,6 +26013,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaPowerManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -23131,6 +26157,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -23150,9 +26179,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -23186,6 +26215,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -23223,18 +26256,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaPowerManager : OcaPowerManagerBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaPowerManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaPowerManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaPowerManagerProperties CreateProperties() {
       return new OcaPowerManagerProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaPowerManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaPowerManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaPowerManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaPowerManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaPowerManagerProperties> FetchProperties() {
       OcaPowerManagerProperties p = CreateProperties();
@@ -23251,6 +26303,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaNetworkManager' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaNetworkManagerBase : OcaManagerBase
   {
     /// <summary>
@@ -23267,6 +26325,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaNetworkManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -23350,6 +26411,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -23367,9 +26431,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -23401,6 +26465,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -23441,18 +26509,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaNetworkManager : OcaNetworkManagerBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaNetworkManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaNetworkManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaNetworkManagerProperties CreateProperties() {
       return new OcaNetworkManagerProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaNetworkManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaNetworkManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaNetworkManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaNetworkManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaNetworkManagerProperties> FetchProperties() {
       OcaNetworkManagerProperties p = CreateProperties();
@@ -23469,6 +26556,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaMediaClockManager' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaMediaClockManagerBase : OcaManagerBase
   {
     /// <summary>
@@ -23484,6 +26577,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaMediaClockManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -23548,6 +26644,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -23563,9 +26662,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -23594,6 +26693,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -23631,18 +26734,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaMediaClockManager : OcaMediaClockManagerBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaMediaClockManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaMediaClockManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaMediaClockManagerProperties CreateProperties() {
       return new OcaMediaClockManagerProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaMediaClockManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaMediaClockManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaMediaClockManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaMediaClockManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaMediaClockManagerProperties> FetchProperties() {
       OcaMediaClockManagerProperties p = CreateProperties();
@@ -23659,6 +26781,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaLibraryManager' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaLibraryManagerBase : OcaManagerBase
   {
     /// <summary>
@@ -23674,6 +26802,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaLibraryManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -23838,6 +26969,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -23853,9 +26987,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -23882,6 +27016,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -23913,18 +27051,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaLibraryManager : OcaLibraryManagerBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaLibraryManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaLibraryManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaLibraryManagerProperties CreateProperties() {
       return new OcaLibraryManagerProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaLibraryManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaLibraryManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaLibraryManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaLibraryManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaLibraryManagerProperties> FetchProperties() {
       OcaLibraryManagerProperties p = CreateProperties();
@@ -23941,6 +27098,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaAudioProcessingManager' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaAudioProcessingManagerBase : OcaManagerBase
   {
     /// <summary>
@@ -23956,6 +27119,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaAudioProcessingManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
   
@@ -23969,18 +27135,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaAudioProcessingManager : OcaAudioProcessingManagerBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaAudioProcessingManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaAudioProcessingManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaAudioProcessingManagerProperties CreateProperties() {
       return new OcaAudioProcessingManagerProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaAudioProcessingManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaAudioProcessingManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaAudioProcessingManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaAudioProcessingManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaAudioProcessingManagerProperties> FetchProperties() {
       OcaAudioProcessingManagerProperties p = CreateProperties();
@@ -23997,6 +27182,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaDeviceTimeManager' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaDeviceTimeManagerBase : OcaManagerBase
   {
     /// <summary>
@@ -24012,6 +27203,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaDeviceTimeManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -24128,6 +27322,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -24141,9 +27338,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -24169,6 +27366,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -24208,18 +27409,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDeviceTimeManager : OcaDeviceTimeManagerBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaDeviceTimeManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaDeviceTimeManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaDeviceTimeManagerProperties CreateProperties() {
       return new OcaDeviceTimeManagerProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaDeviceTimeManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaDeviceTimeManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaDeviceTimeManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaDeviceTimeManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaDeviceTimeManagerProperties> FetchProperties() {
       OcaDeviceTimeManagerProperties p = CreateProperties();
@@ -24236,6 +27456,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaTaskManager' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaTaskManagerBase : OcaManagerBase
   {
     /// <summary>
@@ -24251,6 +27477,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaTaskManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -24412,6 +27641,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -24429,9 +27661,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -24463,6 +27695,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -24513,18 +27749,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTaskManager : OcaTaskManagerBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaTaskManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaTaskManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaTaskManagerProperties CreateProperties() {
       return new OcaTaskManagerProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaTaskManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaTaskManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaTaskManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaTaskManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaTaskManagerProperties> FetchProperties() {
       OcaTaskManagerProperties p = CreateProperties();
@@ -24541,6 +27796,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaCodingManager' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaCodingManagerBase : OcaManagerBase
   {
     /// <summary>
@@ -24556,6 +27817,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaCodingManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -24597,6 +27861,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -24610,9 +27877,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -24638,6 +27905,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -24672,18 +27943,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaCodingManager : OcaCodingManagerBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaCodingManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaCodingManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaCodingManagerProperties CreateProperties() {
       return new OcaCodingManagerProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaCodingManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaCodingManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaCodingManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaCodingManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaCodingManagerProperties> FetchProperties() {
       OcaCodingManagerProperties p = CreateProperties();
@@ -24700,6 +27990,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaDiagnosticManager' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaDiagnosticManagerBase : OcaManagerBase
   {
     /// <summary>
@@ -24715,6 +28011,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaDiagnosticManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -24759,18 +28058,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDiagnosticManager : OcaDiagnosticManagerBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaDiagnosticManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaDiagnosticManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaDiagnosticManagerProperties CreateProperties() {
       return new OcaDiagnosticManagerProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaDiagnosticManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaDiagnosticManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaDiagnosticManagerProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaDiagnosticManager.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaDiagnosticManagerProperties> FetchProperties() {
       OcaDiagnosticManagerProperties p = CreateProperties();
@@ -24787,6 +28105,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaNetworkSignalChannel' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaNetworkSignalChannelBase : OcaWorkerBase
   {
     /// <summary>
@@ -24798,6 +28122,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaNetworkSignalChannelBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -25061,6 +28388,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -25082,9 +28412,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -25122,6 +28452,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -25170,18 +28504,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaNetworkSignalChannel : OcaNetworkSignalChannelBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaNetworkSignalChannelProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaNetworkSignalChannel.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaNetworkSignalChannelProperties CreateProperties() {
       return new OcaNetworkSignalChannelProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaNetworkSignalChannel</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaNetworkSignalChannel(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaNetworkSignalChannelProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaNetworkSignalChannel.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaNetworkSignalChannelProperties> FetchProperties() {
       OcaNetworkSignalChannelProperties p = CreateProperties();
@@ -25198,6 +28551,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaNetwork' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaNetworkBase : OcaAgentBase
   {
     /// <summary>
@@ -25209,6 +28568,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaNetworkBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -25465,6 +28827,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -25490,9 +28855,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -25536,6 +28901,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -25584,18 +28953,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaNetwork : OcaNetworkBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaNetworkProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaNetwork.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaNetworkProperties CreateProperties() {
       return new OcaNetworkProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaNetwork</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaNetwork(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaNetworkProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaNetwork.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaNetworkProperties> FetchProperties() {
       OcaNetworkProperties p = CreateProperties();
@@ -25612,6 +29000,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaRamper' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaRamperBase : OcaAgentBase
   {
     /// <summary>
@@ -25623,6 +29017,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaRamperBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -25967,6 +29364,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -25990,9 +29390,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -26033,6 +29433,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -26086,18 +29490,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaRamper : OcaRamperBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaRamperProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaRamper.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaRamperProperties CreateProperties() {
       return new OcaRamperProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaRamper</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaRamper(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaRamperProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaRamper.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaRamperProperties> FetchProperties() {
       OcaRamperProperties p = CreateProperties();
@@ -26114,6 +29537,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaMediaClock' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaMediaClockBase : OcaAgentBase
   {
     /// <summary>
@@ -26122,6 +29551,9 @@ namespace DeusO.AES70.Controller {
     public static readonly new System.UInt16[] ClassID = { 1, 2, 6 };
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaMediaClockBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -26303,6 +29735,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -26322,9 +29757,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -26357,6 +29792,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -26391,18 +29830,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaMediaClock : OcaMediaClockBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaMediaClockProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaMediaClock.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaMediaClockProperties CreateProperties() {
       return new OcaMediaClockProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaMediaClock</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaMediaClock(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaMediaClockProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaMediaClock.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaMediaClockProperties> FetchProperties() {
       OcaMediaClockProperties p = CreateProperties();
@@ -26419,6 +29877,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaStreamNetwork' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaStreamNetworkBase : OcaAgentBase
   {
     /// <summary>
@@ -26430,6 +29894,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaStreamNetworkBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -26899,6 +30366,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -26930,9 +30400,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -26985,6 +30455,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -27040,18 +30514,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaStreamNetwork : OcaStreamNetworkBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaStreamNetworkProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaStreamNetwork.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaStreamNetworkProperties CreateProperties() {
       return new OcaStreamNetworkProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaStreamNetwork</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaStreamNetwork(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaStreamNetworkProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaStreamNetwork.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaStreamNetworkProperties> FetchProperties() {
       OcaStreamNetworkProperties p = CreateProperties();
@@ -27068,6 +30561,12 @@ namespace DeusO.AES70.Controller {
     }
   }
   
+  
+  /// <summary>
+  /// Internal base class which implements the class hierarchy defined
+  /// by OCA. Only sub-classes of type <see cref='OcaStreamConnector' /> will be
+  /// created by the object discovery methods of a device.
+  /// </summary>
   public class OcaStreamConnectorBase : OcaAgentBase
   {
     /// <summary>
@@ -27079,6 +30578,9 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
+    /// <summary>
+    /// Not used directly.
+    /// </summary>
     public OcaStreamConnectorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
@@ -27338,6 +30840,9 @@ namespace DeusO.AES70.Controller {
     }
     
   
+    /// <summary>
+    /// Returns the name of the given OCA Property <c>id</c>.
+    /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
@@ -27359,9 +30864,9 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    /// Returns the <see cref="OcaPropertyID" /> for a certain name.
-    /// If the a property with the given name does not exist, null is
-    /// returned.
+    /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
+    /// If the a property with the given name does not exist, <c>null</c> is
+    /// returned. See <seealso cref='0.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
   
@@ -27399,6 +30904,10 @@ namespace DeusO.AES70.Controller {
       return ret;
     }
   
+    /// <summary>
+    /// Returns <c>true</c> or <c>false</c> depending on whether or not
+    /// the given property exists and is implemented by the remote object.
+    /// </summary>
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
@@ -27464,18 +30973,37 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaStreamConnector : OcaStreamConnectorBase, IRemoteObject
   {
+    /// <summary>
+    /// Creates a <see cref='OcaStreamConnectorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaStreamConnector.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     public OcaStreamConnectorProperties CreateProperties() {
       return new OcaStreamConnectorProperties(this);
     }
   
+    /// <summary>
+    /// Constructor for a <c>OcaStreamConnector</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
+    /// </summary>
     public OcaStreamConnector(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
+    /// <summary>
+    /// Creates a <see cref='OcaStreamConnectorProperties' /> instance for
+    /// this object. This is a low-level method, use
+    /// <see cref='OcaStreamConnector.FetchProperties()' /> or
+    /// <see cref='ObjectTree.FetchProperties()' /> instead.
+    /// </summary>
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
   
     /// <summary>
-    /// Creates and updates the properties object corresponding to this class.
+    /// Creates a properties object corresponding to this class. It will also
+    /// synchronize all properties, i.e. fetch them and keep them updated using
+    /// event notification handlers.
+    /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
+    /// of this method.
     /// </summary>
     public async Task<OcaStreamConnectorProperties> FetchProperties() {
       OcaStreamConnectorProperties p = CreateProperties();

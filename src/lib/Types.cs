@@ -20,354 +20,122 @@ namespace DeusO.AES70 {
    */
   
   
-  /// <summary>
-  /// General-purpose short index
-  /// </summary>
   using OcaUint8 = System.Byte;
   
-  /// <summary>
-  /// True or false
-  /// </summary>
   using OcaBoolean = System.Boolean;
   
-  /// <summary>
-  /// Generic 8 bit integer parameter
-  /// </summary>
   using OcaInt8 = System.SByte;
   
-  /// <summary>
-  /// Generic integer parameter
-  /// </summary>
   using OcaInt16 = System.Int16;
   
-  /// <summary>
-  /// Generic long integer parameter
-  /// </summary>
   using OcaInt32 = System.Int32;
   
-  /// <summary>
-  /// Generic long integer parameter
-  /// </summary>
   using OcaInt64 = System.Int64;
   
-  /// <summary>
-  /// General-purpose short index
-  /// </summary>
   using OcaUint16 = System.UInt16;
   
   using OcaUint32 = System.UInt32;
   
   using OcaUint64 = System.UInt64;
   
-  /// <summary>
-  /// Generic integer parameter
-  /// </summary>
   using OcaFloat32 = System.Single;
   
-  /// <summary>
-  /// Generic integer parameter
-  /// </summary>
   using OcaFloat64 = System.Double;
   
-  /// <summary>
-  /// General character string, UTF-8 encoded.
-  /// </summary>
   using OcaString = System.String;
   
-  /// <summary>
-  /// Representation of a bitmask that is used on the network to send
-  /// bitmask data.
-  /// </summary>
   using OcaBitstring = BitArray;
   
-  /// <summary>
-  /// Representation of a binary large object that is used on the network to
-  /// send large chunks of binary data.
-  /// </summary>
   // using OcaBlob = System.Byte[];
   
-  /// <summary>
-  /// Class identifier field. There is one of these for each level in the
-  /// ClassID. The normative definition of the Class identifier is given in
-  /// Part 1 of this standard, in the section entitled "Class identifiers".
-  /// The UML definition given here is intended to be identical, but in the
-  /// case of any discrepancy, Part 1 shall be definitive.
-  /// </summary>
   using OcaClassIDField = System.UInt16;
   
-  /// <summary>
-  /// Class identifier : vector that describes the class's ancestry. The
-  /// normative definition of the Class identifier is given in Part 1 of
-  /// this standard, in the section entitled "Class identifiers". The UML
-  /// definition given here is intended to be identical, but in the case of
-  /// any discrepancy, Part 1 shall be definitive..
-  /// </summary>
   // using OcaClassID = System.UInt16[];
   
-  /// <summary>
-  /// The datatype of a 16-bit bitset member
-  /// </summary>
   using OcaBitSetItem16 = System.UInt16;
   
-  /// <summary>
-  /// Class version number, ascending from 1.
-  /// </summary>
   using OcaClassVersionNumber = System.UInt16;
   
-  /// <summary>
-  /// Object number of an OCA object.
-  /// </summary>
   using OcaONo = System.UInt32;
   
-  /// <summary>
-  /// ID (name or address) of network host found by the discovery process.
-  /// </summary>
   // using OcaNetworkHostID = System.Byte[];
   
-  /// <summary>
-  /// Role-name path from a containing block up to an object. If the
-  /// containing block is the Root Block the path is an absolute path; if
-  /// not, it is a relative path.
-  /// </summary>
   // using OcaNamePath = System.String[];
   
-  /// <summary>
-  /// ONo path from a containing block up to an object. If the containing
-  /// block is the Root Block the path is an absolute path; if not, it is a
-  /// relative path.
-  /// </summary>
   // using OcaONoPath = System.UInt32[];
   
-  /// <summary>
-  /// Globally unique identifier of an organization. Equal to the
-  /// organization's IEEE OUI or CID. Note that the IEEE defines the OUI
-  /// space and the CID space as disjoint, the this OCA identifier is always
-  /// completely unique.
-  /// </summary>
   // using OcaOrganizationID = byte[/* 3 */];
   
-  /// <summary>
-  /// Base class for classes containing event data. This base class holds
-  /// the event data that every event must pass. If an event has additional
-  /// parameters they must be added in derived classes, and the derived
-  /// classes must take care of marshaling and unmarshaling the additional
-  /// data.
-  /// </summary>
   using OcaEventData = OcaEvent;
   
-  /// <summary>
-  /// Internal ID of media connector. Unique within its owner, which will be
-  /// an OcaMediaTransportNetwork instance.
-  /// </summary>
   using OcaMediaConnectorID = System.UInt16;
   
-  /// <summary>
-  /// A ratio expressed in dB. Typically used for gain settings.
-  /// </summary>
   using OcaDB = System.Single;
   
-  /// <summary>
-  /// An absolute level value for digital signals, expressed in dB relative
-  /// to the device maximum internal digital sample value. For example, a
-  /// digital signal whose peak sample value is 7dB below the maximum
-  /// digital sample value shall be said to have a peak level of -7 dBFS.
-  /// </summary>
   using OcaDBFS = System.Single;
   
-  /// <summary>
-  /// Media stream parameters. Definition is media transport type dependent.
-  /// Appropriate subclasses will be defined for specific X210 adaptations.
-  /// </summary>
   // using OcaMediaStreamParameters = System.Byte[];
   
-  /// <summary>
-  /// Codec parameters
-  /// </summary>
   using OcaMediaCodingSchemeID = System.UInt16;
   
-  /// <summary>
-  /// An absolute level expressed in dB relative to the nominal device
-  /// operating level. The nominal device operating level is a
-  /// device-specific signal level chosen as a normal or typical signal
-  /// amplitude for the device.
-  /// </summary>
   using OcaDBz = System.Single;
   
-  /// <summary>
-  /// An absolute analogue level expressed in dB re 1 volt. This datatype
-  /// may only be used for parameters that reflect analogue signal values,
-  /// e.g. pre-ADC input signals and post-DAC output signals.
-  /// </summary>
   using OcaDBV = System.Single;
   
-  /// <summary>
-  /// An absolute analogue level expressed in dB re 0.774 volts. This
-  /// datatype may only be used for parameters that reflect analogue signal
-  /// values, e.g. pre-ADC input signals and post-DAC output signals.
-  /// </summary>
   using OcaDBu = System.Single;
   
-  /// <summary>
-  /// Voltage in volts.
-  /// </summary>
   using OcaVoltage = System.Single;
   
-  /// <summary>
-  /// Current in amperes
-  /// </summary>
   using OcaCurrent = System.Single;
   
-  /// <summary>
-  /// Strong datatype for frequency in Hertz.
-  /// </summary>
   using OcaFrequency = System.Single;
   
-  /// <summary>
-  /// Strong datatype for frequency response.
-  /// </summary>
   using OcaFrequencyResponse = Dictionary<System.Single, System.Single>;
   
-  /// <summary>
-  /// Time of day in OCA standard format
-  /// </summary>
   using OcaTimeOfDay = System.UInt64;
   
-  /// <summary>
-  /// Strong datatype for time interval in seconds.
-  /// </summary>
   using OcaTimeInterval = System.Single;
   
-  /// <summary>
-  /// General-purpose period of time in milliseconds. As this type is mostly
-  /// used for management purposes an integer base type is used and it is
-  /// expressed in milliseconds.
-  /// </summary>
   using OcaPeriod = System.UInt32;
   
-  /// <summary>
-  /// Strong datatype for temperature in degrees Celsius.
-  /// </summary>
   using OcaTemperature = System.Single;
   
-  /// <summary>
-  /// Object number of an OCA object.
-  /// </summary>
   using OcaProtoONo = System.UInt32;
   
-  /// <summary>
-  /// Describes proto-member of a block factory
-  /// </summary>
   using OcaProtoMember = System.UInt32;
   
-  /// <summary>
-  /// Coordinate value (x or y) for OcaMatrix. Value is zero-relative, i.e.
-  /// the first row or column is number zero. A value of 65535 means all
-  /// rows or columns.
-  /// </summary>
   using OcaMatrixCoordinate = System.UInt16;
   
-  /// <summary>
-  /// A six-axis c1,c2,c3,c4,c5,c6) coordinate. For mechanical systems,
-  /// these axes shall be interpreted as follows:  c1 = X; axial
-  /// (fore-and-aft) position c2 = Y; lateral (side-to-side) position c3 =
-  /// Z; vertical position c4 = rX; rotation around the X-axis, also known
-  /// as Roll c5 = rY; rotation around the Y-axis, also known as Pitch c6 =
-  /// rZ; rotation around the Z-axis. also known as Yaw  Rotation angles are
-  /// measured according to the right-hand rule:  if the right hand "holds"
-  /// an axis with the thumb pointing in the direction of ascending
-  /// coordinate values, then the fingers point in the direction of
-  /// ascending angle values. For GPS systems, these axes shall be
-  /// interpreted as follows:  c1 = longitude c2 = latitude c3 = altitude rX
-  /// not used rY not used rZ not used 
-  /// </summary>
   // using OcaPositionAndRotation = System.Single[];
   
-  /// <summary>
-  /// ID of an OcaTaskGroup object.
-  /// </summary>
   using OcaTaskGroupID = System.UInt16;
   
-  /// <summary>
-  /// ID of an OcaTask slot.
-  /// </summary>
   using OcaTaskSlotID = System.UInt16;
   
-  /// <summary>
-  /// Unique identifier of a library volume within its library.
-  /// </summary>
   using OcaLibVolID = System.UInt32;
   
-  /// <summary>
-  /// Library volume data for a Patch volume. A Patch a collection of
-  /// ParamSet assignments. A ParamSet assigment is the description of a
-  /// binding of a ParamSet to a block instance. To "apply" a Patch is to
-  /// apply all of its assignments. To apply an assignment is to set all of
-  /// its ParamSet's parameter values into its block.
-  /// </summary>
   // using OcaLibVolData_Patch = OcaLibParamSetAssignment[];
   
-  /// <summary>
-  /// Generic host ID.
-  /// </summary>
   // using OcaApplicationNetworkServiceID = System.Byte[];
   
-  /// <summary>
-  /// Generic network address.
-  /// </summary>
   // using OcaNetworkAddress = System.Byte[];
   
-  /// <summary>
-  /// Codec parameters
-  /// </summary>
   using OcaSDPString = System.String;
   
-  /// <summary>
-  /// Clock offset in NTP format
-  /// </summary>
   using OcaTimeOffset = System.UInt64;
   
-  /// <summary>
-  /// ID (name or GUID) of network node. There may be one or more nodes per
-  /// host. Nodes offer media network services, and are what is discovered
-  /// by discovery processes. Each instance of OcaNetwork (or one of its
-  /// subclasses) is a node.
-  /// </summary>
   // using OcaNetworkNodeID = System.Byte[];
   
-  /// <summary>
-  /// An index of a pin of an OcaNetworkSignalChannel object. This is a CM2
-  /// class, deprecated as of OCA 1.4 .
-  /// </summary>
   using OcaStreamConnectorPinIndex = System.UInt16;
   
-  /// <summary>
-  /// External ID of a signal channel. Name or number, depending on
-  /// transport architecture being used. This datatype is deprecated as of
-  /// OCA 1.4
-  /// </summary>
   // using OcaNetworkSignalChannelID = System.Byte[];
   
-  /// <summary>
-  /// Public ID of a network stream connector. Name or number, depending on
-  /// transport architecture being used.
-  /// </summary>
   // using OcaStreamConnectorID = System.Byte[];
   
-  /// <summary>
-  /// Public ID of a stream. Name or number, depending on transport
-  /// architecture being used.
-  /// </summary>
   // using OcaStreamID = System.Byte[];
   
-  /// <summary>
-  /// Media stream parameters. Definition is media transport type dependent.
-  /// Appropriate subclasses will be defined for specific X210 adaptations.
-  /// </summary>
   // using OcaStreamParameters = System.Byte[];
   
-  /// <summary>
-  /// Internal handle of a stream.
-  /// </summary>
   using OcaStreamIndex = System.UInt16;
   
   /// Subclass of <see cref="System.Tuple" /> used
@@ -475,22 +243,70 @@ namespace DeusO.AES70 {
   /// Enum that describes all available base datatypes.
   /// </summary>
   public enum OcaBaseDataType : byte {
-      None = 0,
-      OcaBoolean = 1,
-      OcaInt8 = 2,
-      OcaInt16 = 3,
-      OcaInt32 = 4,
-      OcaInt64 = 5,
-      OcaUint8 = 6,
-      OcaUint16 = 7,
-      OcaUint32 = 8,
-      OcaUint64 = 9,
-      OcaFloat32 = 10,
-      OcaFloat64 = 11,
-      OcaString = 12,
-      OcaBitstring = 13,
-      OcaBlob = 14,
-      OcaBlobFixedLen = 15,
+    /// <summary>
+    /// Undefined
+    /// </summary>
+    None = 0,
+    /// <summary>
+    /// Generic 32 bit float
+    /// </summary>
+    OcaBoolean = 1,
+    /// <summary>
+    /// Generic UINT8
+    /// </summary>
+    OcaInt8 = 2,
+    /// <summary>
+    /// Generic UINT16
+    /// </summary>
+    OcaInt16 = 3,
+    /// <summary>
+    /// Generic UINT32
+    /// </summary>
+    OcaInt32 = 4,
+    /// <summary>
+    /// Generic UINT32
+    /// </summary>
+    OcaInt64 = 5,
+    /// <summary>
+    /// Generic UINT32
+    /// </summary>
+    OcaUint8 = 6,
+    /// <summary>
+    /// Generic UINT32
+    /// </summary>
+    OcaUint16 = 7,
+    /// <summary>
+    /// Generic UINT32
+    /// </summary>
+    OcaUint32 = 8,
+    /// <summary>
+    /// Generic UINT32
+    /// </summary>
+    OcaUint64 = 9,
+    /// <summary>
+    /// Generic 32 bit float
+    /// </summary>
+    OcaFloat32 = 10,
+    /// <summary>
+    /// Generic 32 bit float
+    /// </summary>
+    OcaFloat64 = 11,
+    /// <summary>
+    /// Character count + character array (UTF8)
+    /// </summary>
+    OcaString = 12,
+    /// <summary>
+    /// Bit count + bit array
+    /// </summary>
+    OcaBitstring = 13,
+    /// <summary>
+    /// Byte count + byte array
+    /// </summary>
+    OcaBlob = 14,
+    /// <summary>
+    /// Byte array
+    /// </summary>
+    OcaBlobFixedLen = 15,
   };
   
   
@@ -501,7 +317,10 @@ namespace DeusO.AES70 {
   /// device-specific and will be specified by subclassing this class.
   /// </summary>
   public enum OcaComponent : ushort {
-      BootLoader = 0,
+    /// <summary>
+    /// The boot loader image.
+    /// </summary>
+    BootLoader = 0,
   };
   
   /// <summary>
@@ -1075,33 +894,53 @@ namespace DeusO.AES70 {
   /// Standard status codes returned from method calls.
   /// </summary>
   public enum OcaStatus : byte {
-      OK = 0,
-      ProtocolVersionError = 1,
-      DeviceError = 2,
-      Locked = 3,
-      BadFormat = 4,
-      BadONo = 5,
-      ParameterError = 6,
-      ParameterOutOfRange = 7,
-      NotImplemented = 8,
-      InvalidRequest = 9,
-      ProcessingFailed = 10,
-      BadMethod = 11,
-      PartiallySucceeded = 12,
-      Timeout = 13,
-      BufferOverflow = 14,
+    OK = 0,
+    ProtocolVersionError = 1,
+    DeviceError = 2,
+    Locked = 3,
+    BadFormat = 4,
+    BadONo = 5,
+    ParameterError = 6,
+    ParameterOutOfRange = 7,
+    NotImplemented = 8,
+    InvalidRequest = 9,
+    ProcessingFailed = 10,
+    BadMethod = 11,
+    PartiallySucceeded = 12,
+    Timeout = 13,
+    BufferOverflow = 14,
   };
   
   /// <summary>
   /// Type of string comparison.
   /// </summary>
   public enum OcaStringComparisonType : byte {
-      Exact = 0,
-      Substring = 1,
-      Contains = 2,
-      ExactCaseInsensitive = 3,
-      SubstringCaseInsensitive = 4,
-      ContainsCaseInsensitive = 5,
+    /// <summary>
+    /// Exact comparison, Case-sensitive.
+    /// </summary>
+    Exact = 0,
+    /// <summary>
+    /// Match all strings whose initial substrings equal the given key.
+    /// Case-sensitive.
+    /// </summary>
+    Substring = 1,
+    /// <summary>
+    /// Match all strings that contain the given key. Case-sensitive.
+    /// </summary>
+    Contains = 2,
+    /// <summary>
+    /// Exact comparison. Case-insensitive.
+    /// </summary>
+    ExactCaseInsensitive = 3,
+    /// <summary>
+    /// Match all strings whose initial substrings equal the given key.
+    /// Case-insensitive.
+    /// </summary>
+    SubstringCaseInsensitive = 4,
+    /// <summary>
+    /// Match all strings that contain the given key. Case-insensitive.
+    /// </summary>
+    ContainsCaseInsensitive = 5,
   };
   
   /// <summary>
@@ -1209,11 +1048,30 @@ namespace DeusO.AES70 {
   /// the device is fully operational.
   /// </summary>
   public enum OcaDeviceState : ushort {
-      Operational = 0x0001,
-      Disabled = 0x0002,
-      Error = 0x0004,
-      Initializing = 0x0008,
-      Updating = 0x0010,
+    /// <summary>
+    /// The device is operational. This state 'logically follows' from the
+    /// fact that the 'Initializing' and 'Updating' flags are not set (since
+    /// this is not a bit flag itself).
+    /// </summary>
+    Operational = 0x0001,
+    /// <summary>
+    /// The device is disabled.
+    /// </summary>
+    Disabled = 0x0002,
+    /// <summary>
+    /// The device is in an error state.
+    /// </summary>
+    Error = 0x0004,
+    /// <summary>
+    /// The device is initializing. This bit flag cannot be combined with the
+    /// 'Updating' flag.
+    /// </summary>
+    Initializing = 0x0008,
+    /// <summary>
+    /// The device is upgrading firmware. This bit flag cannot be combined
+    /// with the 'Initializing' flag.
+    /// </summary>
+    Updating = 0x0010,
   };
   
   /// <summary>
@@ -1363,10 +1221,23 @@ namespace DeusO.AES70 {
   /// Enumeration of reasons for device reset.
   /// </summary>
   public enum OcaResetCause : byte {
-      PowerOn = 0,
-      InternalError = 1,
-      Upgrade = 2,
-      ExternalRequest = 3,
+    /// <summary>
+    /// Reset due to powering up.
+    /// </summary>
+    PowerOn = 0,
+    /// <summary>
+    /// Reset due to internal error.
+    /// </summary>
+    InternalError = 1,
+    /// <summary>
+    /// Reset following upgrade of firmware.
+    /// </summary>
+    Upgrade = 2,
+    /// <summary>
+    /// Reset due to an external request (i.e. Reset method of DeviceManager
+    /// or hardware reset pin).
+    /// </summary>
+    ExternalRequest = 3,
   };
   
   /// <summary>
@@ -1374,10 +1245,24 @@ namespace DeusO.AES70 {
   /// state is returned by the device's Power Manager on request.
   /// </summary>
   public enum OcaPowerState : byte {
-      None = 0,
-      Working = 1,
-      Standby = 2,
-      Off = 3,
+    /// <summary>
+    /// Unspecified state.
+    /// </summary>
+    None = 0,
+    /// <summary>
+    /// Power is on.
+    /// </summary>
+    Working = 1,
+    /// <summary>
+    /// The device is in standby mode, but may be awoken by a call to the
+    /// appropriate state-changing method of this class.
+    /// </summary>
+    Standby = 2,
+    /// <summary>
+    /// The device is off, but may (depending on implementation) be awoken by
+    /// a transport-dependent wakeup mechanism.
+    /// </summary>
+    Off = 3,
   };
   
   /// <summary>
@@ -1500,34 +1385,85 @@ namespace DeusO.AES70 {
   /// Enum describing property change type.
   /// </summary>
   public enum OcaPropertyChangeType : byte {
-      CurrentChanged = 1,
-      MinChanged = 2,
-      MaxChanged = 3,
-      ItemAdded = 4,
-      ItemChanged = 5,
-      ItemDeleted = 6,
+    /// <summary>
+    /// Current value has changed.
+    /// </summary>
+    CurrentChanged = 1,
+    /// <summary>
+    /// Minimum value has changed.
+    /// </summary>
+    MinChanged = 2,
+    /// <summary>
+    /// Maximum value has changed.
+    /// </summary>
+    MaxChanged = 3,
+    /// <summary>
+    /// An item has been added to a list or a map property.
+    /// </summary>
+    ItemAdded = 4,
+    /// <summary>
+    /// An item of a list or a map property has been changed.
+    /// </summary>
+    ItemChanged = 5,
+    /// <summary>
+    /// An item of a list or a map property has been deleted.
+    /// </summary>
+    ItemDeleted = 6,
   };
   
   /// <summary>
   /// Bitset describing which elements of a media connector have changed.
   /// </summary>
   public enum OcaMediaConnectorElement : ushort {
-      PinMap = 0x0001,
-      Connection = 0x0002,
-      Coding = 0x0004,
-      AlignmentLevel = 0x0008,
-      AlignmentGain = 0x0010,
+    /// <summary>
+    /// Channel pin map has changed.
+    /// </summary>
+    PinMap = 0x0001,
+    /// <summary>
+    /// Connection Descriptor has changed.
+    /// </summary>
+    Connection = 0x0002,
+    /// <summary>
+    /// Coding descriptor of the current connection descriptor has changed.
+    /// </summary>
+    Coding = 0x0004,
+    /// <summary>
+    /// Alignment level of the current connection descriptor has changed.
+    /// </summary>
+    AlignmentLevel = 0x0008,
+    /// <summary>
+    /// Alignment gain of the current connection descriptor has changed. Only
+    /// for OcaMediaSinkConnectors
+    /// </summary>
+    AlignmentGain = 0x0010,
   };
   
   /// <summary>
   /// Status options for a stream connector.
   /// </summary>
   public enum OcaMediaConnectorState : byte {
-      Stopped = 0,
-      SettingUp = 1,
-      Running = 2,
-      Paused = 3,
-      Fault = 4,
+    /// <summary>
+    /// Connector has no media connection and no media data is being
+    /// transferred.
+    /// </summary>
+    Stopped = 0,
+    /// <summary>
+    /// Stream connection is being set up. Media data is not flowing.
+    /// </summary>
+    SettingUp = 1,
+    /// <summary>
+    /// Media data is flowing since the connection is established.
+    /// </summary>
+    Running = 2,
+    /// <summary>
+    /// Media transfer is stopped. Existing connection is intact.
+    /// </summary>
+    Paused = 3,
+    /// <summary>
+    /// Data transfer has been halted due to errors. Working storage has not
+    /// been freed.
+    /// </summary>
+    Fault = 4,
   };
   
   /// <summary>
@@ -1602,8 +1538,14 @@ namespace DeusO.AES70 {
   /// Enum that describes whether a port is for input or output.
   /// </summary>
   public enum OcaPortMode : byte {
-      Input = 1,
-      Output = 2,
+    /// <summary>
+    /// Input port
+    /// </summary>
+    Input = 1,
+    /// <summary>
+    /// Output port
+    /// </summary>
+    Output = 2,
   };
   
   /// <summary>
@@ -1669,9 +1611,18 @@ namespace DeusO.AES70 {
   /// Type of media endpoint: unicast or multicast.
   /// </summary>
   public enum OcaMediaStreamCastMode : byte {
-      None = 0,
-      Unicast = 1,
-      Multicast = 2,
+    /// <summary>
+    /// Undefined streamcast mode
+    /// </summary>
+    None = 0,
+    /// <summary>
+    /// Unicast stream
+    /// </summary>
+    Unicast = 1,
+    /// <summary>
+    /// Multicast stream
+    /// </summary>
+    Multicast = 2,
   };
   
   /// <summary>
@@ -2110,13 +2061,37 @@ namespace DeusO.AES70 {
   /// StatusChange event.
   /// </summary>
   public enum OcaGrouperStatusChangeType : byte {
-      citizenAdded = 1,
-      citizenDeleted = 2,
-      citizenConnectionLost = 3,
-      citizenConnectionReEstablished = 4,
-      citizenError = 5,
-      enrollment = 6,
-      unEnrollment = 7,
+    /// <summary>
+    /// New citizen has been added to the Grouper and is now in the online
+    /// state.
+    /// </summary>
+    citizenAdded = 1,
+    /// <summary>
+    /// A citizen has been deleted from the Grouper.
+    /// </summary>
+    citizenDeleted = 2,
+    /// <summary>
+    /// Previously online citizen has lost its connection with the grouper and
+    /// is now in the offline state.
+    /// </summary>
+    citizenConnectionLost = 3,
+    /// <summary>
+    /// Previously offline citizen has lost its connection with the grouper
+    /// and is now in the online state.
+    /// </summary>
+    citizenConnectionReEstablished = 4,
+    /// <summary>
+    /// A citizen has failed to execute a requested parameter change.
+    /// </summary>
+    citizenError = 5,
+    /// <summary>
+    /// A citizen has enrolled in a group, and is now a member of that group.
+    /// </summary>
+    enrollment = 6,
+    /// <summary>
+    /// A member has been removed from a group.
+    /// </summary>
+    unEnrollment = 7,
   };
   
   /// <summary>
@@ -2130,16 +2105,25 @@ namespace DeusO.AES70 {
   /// means (e.g. UDP).
   /// </summary>
   public enum OcaNotificationDeliveryMode : byte {
-      Reliable = 1,
-      Fast = 2,
+    /// <summary>
+    /// Reliable delivery mode, e.g. TCP.
+    /// </summary>
+    Reliable = 1,
+    /// <summary>
+    /// Fast delivery mode, e.g. UDP.
+    /// </summary>
+    Fast = 2,
   };
   
   /// <summary>
   /// Enum describing OcaSubscriptionManager states.
   /// </summary>
   public enum OcaSubscriptionManagerState : byte {
-      Normal = 1,
-      EventsDisabled = 2,
+    Normal = 1,
+    /// <summary>
+    /// Events are disabled.
+    /// </summary>
+    EventsDisabled = 2,
   };
   
   /// <summary>
@@ -2266,30 +2250,54 @@ namespace DeusO.AES70 {
   /// Mute states
   /// </summary>
   public enum OcaMuteState : byte {
-      Muted = 1,
-      Unmuted = 2,
+    Muted = 1,
+    Unmuted = 2,
   };
   
   /// <summary>
   /// Polarity states
   /// </summary>
   public enum OcaPolarityState : byte {
-      NonInverted = 1,
-      Inverted = 2,
+    NonInverted = 1,
+    Inverted = 2,
   };
   
   /// <summary>
   /// Enumeration of types of delay units that are available in OCA.
   /// </summary>
   public enum OcaDelayUnit : byte {
-      Time = 1,
-      Distance = 2,
-      Samples = 3,
-      Microseconds = 4,
-      Milliseconds = 5,
-      Centimeters = 6,
-      Inches = 7,
-      Feet = 8,
+    /// <summary>
+    /// Time
+    /// </summary>
+    Time = 1,
+    /// <summary>
+    /// Distance
+    /// </summary>
+    Distance = 2,
+    /// <summary>
+    /// Samples
+    /// </summary>
+    Samples = 3,
+    /// <summary>
+    /// Samples
+    /// </summary>
+    Microseconds = 4,
+    /// <summary>
+    /// Samples
+    /// </summary>
+    Milliseconds = 5,
+    /// <summary>
+    /// Samples
+    /// </summary>
+    Centimeters = 6,
+    /// <summary>
+    /// Samples
+    /// </summary>
+    Inches = 7,
+    /// <summary>
+    /// Samples
+    /// </summary>
+    Feet = 8,
   };
   
   /// <summary>
@@ -2425,40 +2433,106 @@ namespace DeusO.AES70 {
   /// objects.
   /// </summary>
   public enum OcaClassicalFilterShape : byte {
-      Butterworth = 1,
-      Bessel = 2,
-      Chebyshev = 3,
-      LinkwitzRiley = 4,
+    /// <summary>
+    /// Butterworth
+    /// </summary>
+    Butterworth = 1,
+    /// <summary>
+    /// Bessel
+    /// </summary>
+    Bessel = 2,
+    /// <summary>
+    /// Linkwitz-Riley
+    /// </summary>
+    Chebyshev = 3,
+    /// <summary>
+    /// Linkwitz-Riley
+    /// </summary>
+    LinkwitzRiley = 4,
   };
   
   /// <summary>
   /// Enumeration of passband types that can be used by OCA objects.
   /// </summary>
   public enum OcaFilterPassband : byte {
-      HiPass = 1,
-      LowPass = 2,
-      BandPass = 3,
-      BandReject = 4,
-      AllPass = 5,
+    /// <summary>
+    /// High pass
+    /// </summary>
+    HiPass = 1,
+    /// <summary>
+    /// Low pass
+    /// </summary>
+    LowPass = 2,
+    /// <summary>
+    /// All pass
+    /// </summary>
+    BandPass = 3,
+    /// <summary>
+    /// All pass
+    /// </summary>
+    BandReject = 4,
+    /// <summary>
+    /// All pass
+    /// </summary>
+    AllPass = 5,
   };
   
   /// <summary>
   /// Enumeration of curve shapes used by OcaFilterParametric.
   /// </summary>
   public enum OcaParametricEQShape : byte {
-      None = 0,
-      PEQ = 1,
-      LowShelv = 2,
-      HighShelv = 3,
-      LowPass = 4,
-      HighPass = 5,
-      BandPass = 6,
-      AllPass = 7,
-      Notch = 8,
-      ToneControlLowFixed = 9,
-      ToneControlLowSliding = 10,
-      ToneControlHighFixed = 11,
-      ToneControlHighSliding = 12,
+    /// <summary>
+    /// No filter (i.e. flat frequency response)
+    /// </summary>
+    None = 0,
+    /// <summary>
+    /// PEQ
+    /// </summary>
+    PEQ = 1,
+    /// <summary>
+    /// Low Shelv
+    /// </summary>
+    LowShelv = 2,
+    /// <summary>
+    /// High Shelv
+    /// </summary>
+    HighShelv = 3,
+    /// <summary>
+    /// Low Pass
+    /// </summary>
+    LowPass = 4,
+    /// <summary>
+    /// High Pass
+    /// </summary>
+    HighPass = 5,
+    /// <summary>
+    /// Band Pass
+    /// </summary>
+    BandPass = 6,
+    /// <summary>
+    /// All Pass
+    /// </summary>
+    AllPass = 7,
+    /// <summary>
+    /// Notch
+    /// </summary>
+    Notch = 8,
+    /// <summary>
+    /// Notch
+    /// </summary>
+    ToneControlLowFixed = 9,
+    /// <summary>
+    /// Notch
+    /// </summary>
+    ToneControlLowSliding = 10,
+    /// <summary>
+    /// Notch
+    /// </summary>
+    ToneControlHighFixed = 11,
+    /// <summary>
+    /// Notch
+    /// </summary>
+    ToneControlHighSliding = 12,
   };
   
   /// <summary>
@@ -2466,11 +2540,28 @@ namespace DeusO.AES70 {
   /// OcaDynamics.
   /// </summary>
   public enum OcaDynamicsFunction : byte {
-      None = 0,
-      Compress = 1,
-      Limit = 2,
-      Expand = 3,
-      Gate = 4,
+    /// <summary>
+    /// No dynamic function.
+    /// </summary>
+    None = 0,
+    /// <summary>
+    /// Upward compress function (reduce gain when input is above the given
+    /// threshold).
+    /// </summary>
+    Compress = 1,
+    /// <summary>
+    /// Limit function (compress with a fixed ratio of 10:1 or greater).
+    /// </summary>
+    Limit = 2,
+    /// <summary>
+    /// Downward expand function (decrease gain when input is below the given
+    /// threshhold).
+    /// </summary>
+    Expand = 3,
+    /// <summary>
+    /// Gate function (expand with fixed 'infinite' downward expansion ratio).
+    /// </summary>
+    Gate = 4,
   };
   
   /// <summary>
@@ -2544,23 +2635,56 @@ namespace DeusO.AES70 {
   /// Enumeration of waveform types that can be used by OCA objects.
   /// </summary>
   public enum OcaWaveformType : byte {
-      None = 0,
-      DC = 1,
-      Sine = 2,
-      Square = 3,
-      Impulse = 4,
-      NoisePink = 5,
-      NoiseWhite = 6,
-      PolarityTest = 7,
+    /// <summary>
+    /// No signal.
+    /// </summary>
+    None = 0,
+    /// <summary>
+    /// Direct current.
+    /// </summary>
+    DC = 1,
+    /// <summary>
+    /// Sine wave.
+    /// </summary>
+    Sine = 2,
+    /// <summary>
+    /// Square wave.
+    /// </summary>
+    Square = 3,
+    /// <summary>
+    /// Impulse waveform.
+    /// </summary>
+    Impulse = 4,
+    /// <summary>
+    /// Pink noise waveform.
+    /// </summary>
+    NoisePink = 5,
+    /// <summary>
+    /// White noise waveform.
+    /// </summary>
+    NoiseWhite = 6,
+    /// <summary>
+    /// Polarity test waveform (asymmetrical).
+    /// </summary>
+    PolarityTest = 7,
   };
   
   /// <summary>
   /// Enumeration of waveform types that can be used by OCA objects.
   /// </summary>
   public enum OcaSweepType : byte {
-      Linear = 1,
-      Logarithmic = 2,
-      None = 0,
+    /// <summary>
+    /// Linear sweep.
+    /// </summary>
+    Linear = 1,
+    /// <summary>
+    /// Logarithmic sweep.
+    /// </summary>
+    Logarithmic = 2,
+    /// <summary>
+    /// No sweep.
+    /// </summary>
+    None = 0,
   };
   
   /// <summary>
@@ -2571,12 +2695,30 @@ namespace DeusO.AES70 {
   /// expressed in one of these units of measure is FLOAT.
   /// </summary>
   public enum OcaUnitOfMeasure : byte {
-      Ampere = 4,
-      DegreeCelsius = 2,
-      Hertz = 1,
-      None = 0,
-      Ohm = 5,
-      Volt = 3,
+    /// <summary>
+    /// Electric current in Amperes.
+    /// </summary>
+    Ampere = 4,
+    /// <summary>
+    /// Temperature in degree Celsius.
+    /// </summary>
+    DegreeCelsius = 2,
+    /// <summary>
+    /// Frequency in Hertz.
+    /// </summary>
+    Hertz = 1,
+    /// <summary>
+    /// No reading.
+    /// </summary>
+    None = 0,
+    /// <summary>
+    /// Resistance, magnitude of reactance, or magnitude of impedance in Ohms.
+    /// </summary>
+    Ohm = 5,
+    /// <summary>
+    /// Voltage in Volts.
+    /// </summary>
+    Volt = 3,
   };
   
   /// <summary>
@@ -2591,9 +2733,18 @@ namespace DeusO.AES70 {
   /// conversion is needed).
   /// </summary>
   public enum OcaPresentationUnit : byte {
-      dBu = 0,
-      dBV = 1,
-      V = 2,
+    /// <summary>
+    /// dB(0.775 VRMS) - voltage relative to 0.775 volts.
+    /// </summary>
+    dBu = 0,
+    /// <summary>
+    /// dB(1 VRMS) - voltage relative to 1 volt.
+    /// </summary>
+    dBV = 1,
+    /// <summary>
+    /// Voltage in plain volts.
+    /// </summary>
+    V = 2,
   };
   
   /// <summary>
@@ -2601,9 +2752,18 @@ namespace DeusO.AES70 {
   /// dynamics classes and for sensors.
   /// </summary>
   public enum OcaLevelDetectionLaw : byte {
-      None = 0,
-      RMS = 1,
-      Peak = 2,
+    /// <summary>
+    /// No detection (i.e. never trigger)
+    /// </summary>
+    None = 0,
+    /// <summary>
+    /// Detect RMS value.
+    /// </summary>
+    RMS = 1,
+    /// <summary>
+    /// Detect peak value.
+    /// </summary>
+    Peak = 2,
   };
   
   /// <summary>
@@ -2611,25 +2771,67 @@ namespace DeusO.AES70 {
   /// be trusted, and if not, why not.
   /// </summary>
   public enum OcaSensorReadingState : byte {
-      Unknown = 0,
-      Valid = 1,
-      Underrange = 2,
-      Overrange = 3,
-      Error = 4,
+    /// <summary>
+    /// Cannot determine validity of reading, or this feature is not
+    /// implemented.
+    /// </summary>
+    Unknown = 0,
+    /// <summary>
+    /// Sensor reading is valid.
+    /// </summary>
+    Valid = 1,
+    /// <summary>
+    /// Sensor is underrange, reading is not valid.
+    /// </summary>
+    Underrange = 2,
+    /// <summary>
+    /// Sensor is overrange, reading is not valid.
+    /// </summary>
+    Overrange = 3,
+    /// <summary>
+    /// Sensor is in an error state, reading is not valid.
+    /// </summary>
+    Error = 4,
   };
   
   /// <summary>
   /// Enumeration of level meter laws.
   /// </summary>
   public enum OcaLevelMeterLaw : byte {
-      VU = 1,
-      StandardVU = 2,
-      PPM1 = 3,
-      PPM2 = 4,
-      LKFS = 5,
-      RMS = 6,
-      Peak = 7,
-      ProprietaryValueBase = 128,
+    /// <summary>
+    /// Generic VU-style meter, characteristics defined by device.
+    /// </summary>
+    VU = 1,
+    /// <summary>
+    /// Classic VU meter per ANSI C16.5-1942, British Standard BS 6840, and
+    /// IEC 60268-17.
+    /// </summary>
+    StandardVU = 2,
+    /// <summary>
+    /// IEC 60268-10 Peak Programme Meter, type I (Germany).
+    /// </summary>
+    PPM1 = 3,
+    /// <summary>
+    /// IEC 60268-10 Peak Programme Meter, type II (BBC).
+    /// </summary>
+    PPM2 = 4,
+    /// <summary>
+    /// Loudness meter as defined by ITU BS1770.
+    /// </summary>
+    LKFS = 5,
+    /// <summary>
+    /// Simple RMS meter
+    /// </summary>
+    RMS = 6,
+    /// <summary>
+    /// Simple peak meter
+    /// </summary>
+    Peak = 7,
+    /// <summary>
+    /// Proprietery classes shall add values of this value or greater. Values
+    /// 0 to 127 are reserved.
+    /// </summary>
+    ProprietaryValueBase = 128,
   };
   
   /// <summary>
@@ -3244,11 +3446,26 @@ namespace DeusO.AES70 {
   /// Bitset that describes the contents of an OcaSearchResult
   /// </summary>
   public enum OcaObjectSearchResultFlags : ushort {
-      ONo = 0x0001,
-      ClassIdentification = 0x0002,
-      ContainerPath = 0x0004,
-      Role = 0x0008,
-      Label = 0x0010,
+    /// <summary>
+    /// Object number
+    /// </summary>
+    ONo = 0x0001,
+    /// <summary>
+    /// Class identification
+    /// </summary>
+    ClassIdentification = 0x0002,
+    /// <summary>
+    /// Container path
+    /// </summary>
+    ContainerPath = 0x0004,
+    /// <summary>
+    /// Role
+    /// </summary>
+    Role = 0x0008,
+    /// <summary>
+    /// Label
+    /// </summary>
+    Label = 0x0010,
   };
   
   /// <summary>
@@ -3461,71 +3678,137 @@ namespace DeusO.AES70 {
   /// OcaPositionAndOrientation field is used.
   /// </summary>
   public enum OcaPositionAndRotationFlags : ushort {
-      c1 = 1,
-      c2 = 2,
-      c3 = 4,
-      c4 = 8,
-      c5 = 16,
-      c6 = 32,
+    c1 = 1,
+    c2 = 2,
+    c3 = 4,
+    c4 = 8,
+    c5 = 16,
+    c6 = 32,
   };
   
   /// <summary>
   /// Select mode of OcaGrouper: master-slave or peer-to-peer
   /// </summary>
   public enum OcaGrouperMode : byte {
-      MasterSlave = 1,
-      PeerToPeer = 2,
+    /// <summary>
+    /// OcaGrouper is in master-slave mode.
+    /// </summary>
+    MasterSlave = 1,
+    /// <summary>
+    /// OcaGrouper is in peer-to-peer mode.
+    /// </summary>
+    PeerToPeer = 2,
   };
   
   /// <summary>
   /// Interpolation law for ramper to use.
   /// </summary>
   public enum OcaObserverState : byte {
-      NotTriggered = 0,
-      Triggered = 1,
+    /// <summary>
+    /// Observer is not triggered.
+    /// </summary>
+    NotTriggered = 0,
+    /// <summary>
+    /// Observer is triggered.
+    /// </summary>
+    Triggered = 1,
   };
   
   /// <summary>
   /// Enumeration of relational operators that can be used in OCA classes.
   /// </summary>
   public enum OcaRelationalOperator : byte {
-      None = 0,
-      Equality = 1,
-      Inequality = 2,
-      GreaterThan = 3,
-      GreaterThanOrEqual = 4,
-      LessThan = 5,
-      LessThanOrEqual = 6,
+    None = 0,
+    /// <summary>
+    /// The equality (==) operator.
+    /// </summary>
+    Equality = 1,
+    /// <summary>
+    /// The inequality (!=) operator.
+    /// </summary>
+    Inequality = 2,
+    /// <summary>
+    /// The greater than (&gt;) operator.
+    /// </summary>
+    GreaterThan = 3,
+    /// <summary>
+    /// The greater than or equal (&gt;=) operator.
+    /// </summary>
+    GreaterThanOrEqual = 4,
+    /// <summary>
+    /// The less than (&lt;) operator
+    /// </summary>
+    LessThan = 5,
+    /// <summary>
+    /// The less than or equal (&lt;=) operator.
+    /// </summary>
+    LessThanOrEqual = 6,
   };
   
   /// <summary>
   /// Type of power supply.
   /// </summary>
   public enum OcaPowerSupplyType : byte {
-      None = 0,
-      Mains = 1,
-      Battery = 2,
-      Phantom = 3,
-      Solar = 4,
+    /// <summary>
+    /// No power supply.
+    /// </summary>
+    None = 0,
+    /// <summary>
+    /// Mains-powered power supply.
+    /// </summary>
+    Mains = 1,
+    /// <summary>
+    /// Battery power supply.
+    /// </summary>
+    Battery = 2,
+    /// <summary>
+    /// Phantom power supply. Includes Power-over-Ethernet supplies.
+    /// </summary>
+    Phantom = 3,
+    /// <summary>
+    /// Solar power supply
+    /// </summary>
+    Solar = 4,
   };
   
   /// <summary>
   /// Physical location of a device power supply.
   /// </summary>
   public enum OcaPowerSupplyLocation : byte {
-      Unspecified = 1,
-      Internal = 2,
-      External = 3,
+    /// <summary>
+    /// Unspecified location
+    /// </summary>
+    Unspecified = 1,
+    /// <summary>
+    /// Power supply is physically inside the device.
+    /// </summary>
+    Internal = 2,
+    /// <summary>
+    /// Power supply is physically outside the device.
+    /// </summary>
+    External = 3,
   };
   
   /// <summary>
   /// Status of a device power supply.
   /// </summary>
   public enum OcaPowerSupplyState : byte {
-      Off = 0,
-      Unavailable = 1,
-      Available = 2,
-      Active = 3,
+    /// <summary>
+    /// Powered down.
+    /// </summary>
+    Off = 0,
+    /// <summary>
+    /// Power supply is turned on but not available for activation.
+    /// </summary>
+    Unavailable = 1,
+    /// <summary>
+    /// Power supply is fully available for activation.
+    /// </summary>
+    Available = 2,
+    /// <summary>
+    /// Power supply is currently supplying power to the device.
+    /// </summary>
+    Active = 3,
   };
   
   /// <summary>
@@ -3534,15 +3817,42 @@ namespace DeusO.AES70 {
   /// (e.g. completion).
   /// </summary>
   public enum OcaTaskState : byte {
-      None = 0,
-      NotPrepared = 1,
-      Disabled = 2,
-      Enabled = 3,
-      Running = 4,
-      Completed = 5,
-      Failed = 6,
-      Stopped = 7,
-      Aborted = 8,
+    /// <summary>
+    /// No (invalid) encoding.
+    /// </summary>
+    None = 0,
+    /// <summary>
+    /// Task is constructed but not initialized.
+    /// </summary>
+    NotPrepared = 1,
+    /// <summary>
+    /// Task is initialized but not available to run.
+    /// </summary>
+    Disabled = 2,
+    /// <summary>
+    /// Task is available for running.
+    /// </summary>
+    Enabled = 3,
+    /// <summary>
+    /// Task is running.
+    /// </summary>
+    Running = 4,
+    /// <summary>
+    /// Task has terminated successfully.
+    /// </summary>
+    Completed = 5,
+    /// <summary>
+    /// Task has terminated unsuccessfully.
+    /// </summary>
+    Failed = 6,
+    /// <summary>
+    /// Task was gracefully stopped by a Stop command.
+    /// </summary>
+    Stopped = 7,
+    /// <summary>
+    /// Task was forcibly terminated by an Abort command.
+    /// </summary>
+    Aborted = 8,
   };
   
   /// <summary>
@@ -3615,14 +3925,46 @@ namespace DeusO.AES70 {
   /// Commands controllers can send to OcaTasks to change their states
   /// </summary>
   public enum OcaTaskCommand : byte {
-      None = 0,
-      Prepare = 1,
-      Enable = 2,
-      Start = 3,
-      Stop = 4,
-      Abort = 5,
-      Disable = 6,
-      Clear = 7,
+    /// <summary>
+    /// No (invalid) encoding.
+    /// </summary>
+    None = 0,
+    /// <summary>
+    /// Initialize task. If successful, resulting task state is Disabled. In
+    /// this state, a prescheduled task will not automatically run, nor can
+    /// the task be started with a Start command.
+    /// </summary>
+    Prepare = 1,
+    /// <summary>
+    /// Make task available for scheduled or manual start. If successful,
+    /// resulting task state is Enabled. In this state, the task can be
+    /// started manually or at a scheduled time.
+    /// </summary>
+    Enable = 2,
+    /// <summary>
+    /// Start task execution immediately. If successful, resulting task state
+    /// is Running.
+    /// </summary>
+    Start = 3,
+    /// <summary>
+    /// Stop task gracefully. If successful, resulting task state is Stopped.
+    /// </summary>
+    Stop = 4,
+    /// <summary>
+    /// Unconditionally terminate task immediately. Resulting task status is
+    /// Aborted.
+    /// </summary>
+    Abort = 5,
+    /// <summary>
+    /// Place task into Disabled state. In this state, a prescheduled task
+    /// will not automatically run, nor can the task be started with a Start
+    /// command.
+    /// </summary>
+    Disable = 6,
+    /// <summary>
+    /// De-initialize task. Place it into the NotPrepared state.
+    /// </summary>
+    Clear = 7,
   };
   
   /// <summary>
@@ -3638,28 +3980,58 @@ namespace DeusO.AES70 {
   /// Abort command to each task individually. 
   /// </summary>
   public enum OcaTaskManagerState : byte {
-      None = 0,
-      Enabled = 1,
-      Disabled = 2,
+    /// <summary>
+    /// No (invalid) encoding.
+    /// </summary>
+    None = 0,
+    /// <summary>
+    /// Task processing is enabled. Tasks may be running.
+    /// </summary>
+    Enabled = 1,
+    /// <summary>
+    /// Task processing is disabled. No tasks are running.
+    /// </summary>
+    Disabled = 2,
   };
   
   /// <summary>
   /// Interpolation law for ramper to use.
   /// </summary>
   public enum OcaRamperInterpolationLaw : byte {
-      Linear = 1,
-      ReverseLinear = 2,
-      Sine = 3,
-      Exponential = 4,
+    /// <summary>
+    /// Linear interpolation law
+    /// </summary>
+    Linear = 1,
+    /// <summary>
+    /// Reverse linear interpolation law
+    /// </summary>
+    ReverseLinear = 2,
+    /// <summary>
+    /// Sine interpolation law
+    /// </summary>
+    Sine = 3,
+    /// <summary>
+    /// Exponential interpolation law
+    /// </summary>
+    Exponential = 4,
   };
   
   /// <summary>
   /// Enum that describes type of data in a library volume.
   /// </summary>
   public enum OcaLibVolType : byte {
-      None = 0,
-      ParamSet = 1,
-      Patch = 2,
+    /// <summary>
+    /// Empty library
+    /// </summary>
+    None = 0,
+    /// <summary>
+    /// ParamSet library
+    /// </summary>
+    ParamSet = 1,
+    /// <summary>
+    /// Patch library
+    /// </summary>
+    Patch = 2,
   };
   
   /// <summary>
@@ -3723,10 +4095,22 @@ namespace DeusO.AES70 {
   /// Library volume access modes
   /// </summary>
   public enum OcaLibAccess : byte {
-      None = 0,
-      ReadOnly = 1,
-      ReadExpand = 2,
-      Full = 3,
+    /// <summary>
+    /// The noble savage: Can't read, can't write.
+    /// </summary>
+    None = 0,
+    /// <summary>
+    /// Look but don't touch.
+    /// </summary>
+    ReadOnly = 1,
+    /// <summary>
+    /// Read and add, but no replacement or deletion.
+    /// </summary>
+    ReadExpand = 2,
+    /// <summary>
+    /// All operations allowed.
+    /// </summary>
+    Full = 3,
   };
   
   /// <summary>
@@ -4020,11 +4404,26 @@ namespace DeusO.AES70 {
   /// Types of layer 2 networks.
   /// </summary>
   public enum OcaNetworkLinkType : byte {
-      None = 0,
-      EthernetWired = 1,
-      EthernetWireless = 2,
-      USB = 3,
-      SerialP2P = 4,
+    /// <summary>
+    /// No network
+    /// </summary>
+    None = 0,
+    /// <summary>
+    /// Wired Ethernet
+    /// </summary>
+    EthernetWired = 1,
+    /// <summary>
+    /// Wireless Ethernet
+    /// </summary>
+    EthernetWireless = 2,
+    /// <summary>
+    /// USB
+    /// </summary>
+    USB = 3,
+    /// <summary>
+    /// Low-speed serial point-to-point
+    /// </summary>
+    SerialP2P = 4,
   };
   
   /// <summary>
@@ -4094,69 +4493,188 @@ namespace DeusO.AES70 {
   /// Network states.
   /// </summary>
   public enum OcaApplicationNetworkState : byte {
-      Unknown = 0,
-      NotReady = 1,
-      Readying = 2,
-      Ready = 3,
-      Running = 4,
-      Paused = 5,
-      Stopping = 6,
-      Stopped = 7,
-      Fault = 8,
+    /// <summary>
+    /// State is not known.
+    /// </summary>
+    Unknown = 0,
+    /// <summary>
+    /// Application network is not connected to host data network and is
+    /// therefore not ready for connection establishng or application data
+    /// transfer.
+    /// </summary>
+    NotReady = 1,
+    /// <summary>
+    /// Application network is in the process of connecting to the host data
+    /// network and is therefore not ready for connection establishing or
+    /// application data transfer.
+    /// </summary>
+    Readying = 2,
+    /// <summary>
+    /// Application network is connected to host data network and is ready for
+    /// connection establishing and application data transfer.
+    /// </summary>
+    Ready = 3,
+    /// <summary>
+    /// Application network is connected to host data network and is executing
+    /// connection establishment and application data transfer.
+    /// </summary>
+    Running = 4,
+    /// <summary>
+    /// All application data transfer is paused, but connections are still in
+    /// place.
+    /// </summary>
+    Paused = 5,
+    /// <summary>
+    /// Network is in the process of stopping all media application data
+    /// transport activity and is deleting all media transport connections.
+    /// </summary>
+    Stopping = 6,
+    /// <summary>
+    /// No application data transport connections exist, but application
+    /// network is still connected to host data network.
+    /// </summary>
+    Stopped = 7,
+    /// <summary>
+    /// Application network has ceased all activity due to an error, but
+    /// operating storage elements have not been freed.
+    /// </summary>
+    Fault = 8,
   };
   
   /// <summary>
   /// Command values for OcaMediaNetwork.Control().
   /// </summary>
   public enum OcaApplicationNetworkCommand : byte {
-      None = 0,
-      Prepare = 1,
-      Start = 2,
-      Pause = 3,
-      Stop = 4,
-      Reset = 5,
+    /// <summary>
+    /// No-op. State is not changed.
+    /// </summary>
+    None = 0,
+    /// <summary>
+    /// Open a connection to the host data network, but do not make any media
+    /// connections. Resulting state = Ready.
+    /// </summary>
+    Prepare = 1,
+    /// <summary>
+    /// Commence media data connection-making and data transfer. Resulting
+    /// state = Running.
+    /// </summary>
+    Start = 2,
+    /// <summary>
+    /// Temporarily halt all media data transfer, but preserve media
+    /// connections. Resulting state = Paused. nb To unpause, a Start command
+    /// should be used.
+    /// </summary>
+    Pause = 3,
+    /// <summary>
+    /// Cease data transfer and delete all media connections. Resulting state
+    /// = Stopped.
+    /// </summary>
+    Stop = 4,
+    /// <summary>
+    /// Cease all media transfer, delete all media transport connections, and
+    /// disconnect from the host data network. Resulting state = NotReady.
+    /// </summary>
+    Reset = 5,
   };
   
   /// <summary>
   /// Media transport protocols available.
   /// </summary>
   public enum OcaNetworkMediaProtocol : byte {
-      None = 0,
-      AV3 = 1,
-      AVBTP = 2,
-      Dante = 3,
-      Cobranet = 4,
-      AES67 = 5,
-      SMPTEAudio = 6,
-      LiveWire = 7,
-      ExtensionPoint = 65,
+    /// <summary>
+    /// No media protocol - the network does not do media transport.
+    /// </summary>
+    None = 0,
+    /// <summary>
+    /// AVnu AV3 - RTP over AVB
+    /// </summary>
+    AV3 = 1,
+    /// <summary>
+    /// IEEE 1722 / 1722.1
+    /// </summary>
+    AVBTP = 2,
+    /// <summary>
+    /// Pre-AV3 Dante with ATP transport
+    /// </summary>
+    Dante = 3,
+    /// <summary>
+    /// Cobranet
+    /// </summary>
+    Cobranet = 4,
+    /// <summary>
+    /// AES67 network.
+    /// </summary>
+    AES67 = 5,
+    /// <summary>
+    /// SMPTE 2022? Or 2071? (TBD)
+    /// </summary>
+    SMPTEAudio = 6,
+    /// <summary>
+    /// LiveWire media transport
+    /// </summary>
+    LiveWire = 7,
+    /// <summary>
+    /// Base value for addition of nonstandard (e.g. proprietary) protocol
+    /// options
+    /// </summary>
+    ExtensionPoint = 65,
   };
   
   /// <summary>
   /// Network control protocols available.
   /// </summary>
   public enum OcaNetworkControlProtocol : byte {
-      None = 0,
-      OCP01 = 1,
-      OCP02 = 2,
-      OCP03 = 3,
+    /// <summary>
+    /// No control protocol - the network does not do control.
+    /// </summary>
+    None = 0,
+    /// <summary>
+    /// OCP.1 - OCA protocol for TCP/IP networks
+    /// </summary>
+    OCP01 = 1,
+    /// <summary>
+    /// OCP.2 - OCA protocol for USB links.
+    /// </summary>
+    OCP02 = 2,
+    /// <summary>
+    /// OCP.3 - Character XML or JSON (tbd) version of OCA protocol, for
+    /// serial links and other purposes.
+    /// </summary>
+    OCP03 = 3,
   };
   
   /// <summary>
   /// Command values for OcaMediaNetwork.ControlConnector(...)
   /// </summary>
   public enum OcaMediaConnectorCommand : byte {
-      None = 0,
-      Start = 1,
-      Pause = 2,
+    /// <summary>
+    /// No-op. State is not changed.
+    /// </summary>
+    None = 0,
+    /// <summary>
+    /// Commence media data connection-making and data transfer. Resulting
+    /// state = Running.
+    /// </summary>
+    Start = 1,
+    /// <summary>
+    /// Pause transferring media data, but preserve media connections.
+    /// Resulting state = Paused.
+    /// </summary>
+    Pause = 2,
   };
   
   /// <summary>
   /// Lock states of media clocks.
   /// </summary>
   public enum OcaMediaClockAvailability : byte {
-      Unavailable = 0,
-      Available = 1,
+    /// <summary>
+    /// Media clock is unavailable.
+    /// </summary>
+    Unavailable = 0,
+    /// <summary>
+    /// Media clock is available.
+    /// </summary>
+    Available = 1,
   };
   
   /// <summary>
@@ -4242,62 +4760,134 @@ namespace DeusO.AES70 {
   /// Types of time references.
   /// </summary>
   public enum OcaTimeReferenceType : byte {
-      Undefined = 0,
-      Local = 1,
-      Private = 2,
-      GPS = 3,
-      Galileo = 4,
-      GLONASS = 5,
+    /// <summary>
+    /// Time reference is undefined.
+    /// </summary>
+    Undefined = 0,
+    /// <summary>
+    /// Time reference is internal to device.
+    /// </summary>
+    Local = 1,
+    /// <summary>
+    /// Time reference is private to the application.
+    /// </summary>
+    Private = 2,
+    /// <summary>
+    /// Time reference is the U.S. Global Positioning System (GPS).
+    /// </summary>
+    GPS = 3,
+    /// <summary>
+    /// Time reference is the European Galileo global positioning system.
+    /// </summary>
+    Galileo = 4,
+    /// <summary>
+    /// Time reference is the Russian GLONASS global positioning system.
+    /// </summary>
+    GLONASS = 5,
   };
   
   /// <summary>
   /// Types of time sources. See RFC7273 particularly sections 4.4-4.8 .
   /// </summary>
   public enum OcaTimeProtocol : byte {
-      Undefined = 0,
-      None = 1,
-      Private = 2,
-      NTP = 3,
-      SNTP = 4,
-      IEEE1588_2002 = 5,
-      IEEE1588_2008 = 6,
-      IEEE_AVB = 7,
-      AES11 = 8,
-      Genlock = 9,
+    /// <summary>
+    /// Time protocol is undefined.
+    /// </summary>
+    Undefined = 0,
+    /// <summary>
+    /// Time reference is inside device, so no network time protocol is used.
+    /// </summary>
+    None = 1,
+    /// <summary>
+    /// Time protocol is not a public standard.
+    /// </summary>
+    Private = 2,
+    /// <summary>
+    /// Time protocol is Network Time Protocol.
+    /// </summary>
+    NTP = 3,
+    /// <summary>
+    /// Time protocol is Simple Network Time Protocol.
+    /// </summary>
+    SNTP = 4,
+    /// <summary>
+    /// Time protocol is PTP (IEEE 1588), older version.
+    /// </summary>
+    IEEE1588_2002 = 5,
+    /// <summary>
+    /// Time protocol is PTP (IEEE 1588), newer version.
+    /// </summary>
+    IEEE1588_2008 = 6,
+    /// <summary>
+    /// Time protocol is IEEE 802.1as.
+    /// </summary>
+    IEEE_AVB = 7,
+    /// <summary>
+    /// Time protocol is AES11.
+    /// </summary>
+    AES11 = 8,
+    /// <summary>
+    /// Time protocol is Genlock
+    /// </summary>
+    Genlock = 9,
   };
   
   /// <summary>
   /// States of time sources
   /// </summary>
   public enum OcaTimeSourceAvailability : byte {
-      Unavailable = 0,
-      Available = 1,
+    /// <summary>
+    /// Time source is unavailable.
+    /// </summary>
+    Unavailable = 0,
+    /// <summary>
+    /// Time source is available.
+    /// </summary>
+    Available = 1,
   };
   
   /// <summary>
   /// Time mode of OcaTask agent.
   /// </summary>
   public enum OcaTimeMode : byte {
-      Absolute = 1,
-      Relative = 2,
+    /// <summary>
+    /// OcaRamper or OcaTask time mode is absolute.
+    /// </summary>
+    Absolute = 1,
+    /// <summary>
+    /// OcaRamper or OcaTask time mode is relative.
+    /// </summary>
+    Relative = 2,
   };
   
   /// <summary>
   /// Time units of OcaTask agent.
   /// </summary>
   public enum OcaTimeUnits : byte {
-      Seconds = 1,
-      Samples = 2,
+    Seconds = 1,
+    Samples = 2,
   };
   
   /// <summary>
   /// Synchronization statuses.
   /// </summary>
   public enum OcaTimeSourceSyncStatus : byte {
-      Undefined = 0,
-      Unsynchronized = 1,
-      Synchronizing = 2,
-      Synchronized = 3,
+    /// <summary>
+    /// Lock state is undefined.
+    /// </summary>
+    Undefined = 0,
+    /// <summary>
+    /// Time source is not synchronized to reference.
+    /// </summary>
+    Unsynchronized = 1,
+    /// <summary>
+    /// Time source is attempting to synchronize to reference.
+    /// </summary>
+    Synchronizing = 2,
+    /// <summary>
+    /// Time source is synchronized with reference.
+    /// </summary>
+    Synchronized = 3,
   };
   
   /// <summary>
@@ -4518,18 +5108,36 @@ namespace DeusO.AES70 {
   /// Type of media endpoint: unicast or multicast.
   /// </summary>
   public enum OcaStreamType : byte {
-      None = 0,
-      Unicast = 1,
-      Multicast = 2,
+    /// <summary>
+    /// Unknown media endpoint type.
+    /// </summary>
+    None = 0,
+    /// <summary>
+    /// Unicast stream.
+    /// </summary>
+    Unicast = 1,
+    /// <summary>
+    /// Multicast stream
+    /// </summary>
+    Multicast = 2,
   };
   
   /// <summary>
   /// Status options for a stream.
   /// </summary>
   public enum OcaStreamStatus : byte {
-      NotConnected = 0,
-      Connected = 1,
-      Paused = 2,
+    /// <summary>
+    /// Connection is not ready to transfer data.
+    /// </summary>
+    NotConnected = 0,
+    /// <summary>
+    /// Connection is ready for data transfer.
+    /// </summary>
+    Connected = 1,
+    /// <summary>
+    /// Connection is set up, but data transfer has been halted.
+    /// </summary>
+    Paused = 2,
   };
   
   /// <summary>
@@ -4701,30 +5309,67 @@ namespace DeusO.AES70 {
   /// Lock states of media clocks.
   /// </summary>
   public enum OcaMediaClockLockState : byte {
-      Undefined = 0,
-      Locked = 1,
-      Synchronizing = 2,
-      FreeRun = 3,
-      Stopped = 4,
+    /// <summary>
+    /// Lock state is undefined.
+    /// </summary>
+    Undefined = 0,
+    /// <summary>
+    /// Media clock is locked.
+    /// </summary>
+    Locked = 1,
+    /// <summary>
+    /// Media clock is attempting to lock.
+    /// </summary>
+    Synchronizing = 2,
+    /// <summary>
+    /// Media clock is free-running.
+    /// </summary>
+    FreeRun = 3,
+    /// <summary>
+    /// Media clock is stopped.
+    /// </summary>
+    Stopped = 4,
   };
   
   /// <summary>
   /// Types of media clocks.
   /// </summary>
   public enum OcaMediaClockType : byte {
-      None = 0,
-      Internal = 1,
-      Network = 2,
-      External = 3,
+    /// <summary>
+    /// No network
+    /// </summary>
+    None = 0,
+    /// <summary>
+    /// Internal media clock
+    /// </summary>
+    Internal = 1,
+    /// <summary>
+    /// Network media clock
+    /// </summary>
+    Network = 2,
+    /// <summary>
+    /// External media clock input on this device
+    /// </summary>
+    External = 3,
   };
   
   /// <summary>
   /// Command repertoire of OcaRamper's Control method.
   /// </summary>
   public enum OcaRamperCommand : byte {
-      Enable = 1,
-      Start = 2,
-      Halt = 3,
+    /// <summary>
+    /// Enable the ramper. Enter Enabled state.
+    /// </summary>
+    Enable = 1,
+    /// <summary>
+    /// Unconditionally start ramping now. Enter Ramping state.
+    /// </summary>
+    Start = 2,
+    /// <summary>
+    /// If Ramping, stop ramping. Return to Initialized or Scheduled state,
+    /// whichever is appropriate. Else return to
+    /// </summary>
+    Halt = 3,
   };
   
   /// <summary>
@@ -4743,40 +5388,95 @@ namespace DeusO.AES70 {
   /// Duration) is in the future. Otherwise, Initialized. 
   /// </summary>
   public enum OcaRamperState : byte {
-      NotInitialized = 1,
-      Iniitialized = 2,
-      Scheduled = 3,
-      Enabled = 4,
-      Ramping = 5,
+    /// <summary>
+    /// Ramper is not initialized and may not be started or enabled.
+    /// </summary>
+    NotInitialized = 1,
+    /// <summary>
+    /// Ramper is initialized sufficiently for nonscheduled ramps to work. A
+    /// nonscheduled ramp is one that has no defined start time and must be
+    /// started with the Start command.
+    /// </summary>
+    Iniitialized = 2,
+    /// <summary>
+    /// Ramper is initialized sufficiently for both nonscheduled and scheduled
+    /// ramps to work. A scheduled ramp is one that has a defined start time.
+    /// </summary>
+    Scheduled = 3,
+    /// <summary>
+    /// Ramper's timer is running and scheduled ramp will commence at the
+    /// designated future time.
+    /// </summary>
+    Enabled = 4,
+    /// <summary>
+    /// Ramper is currently executing a ramp.
+    /// </summary>
+    Ramping = 5,
   };
   
   /// <summary>
   /// Network status enum.
   /// </summary>
   public enum OcaNetworkStatus : byte {
-      Unknown = 0,
-      Ready = 1,
-      StartingUp = 2,
-      Stopped = 3,
+    /// <summary>
+    /// Status is not known for some reason.
+    /// </summary>
+    Unknown = 0,
+    /// <summary>
+    /// Network is ready for data transfer.
+    /// </summary>
+    Ready = 1,
+    /// <summary>
+    /// Network is starting up.
+    /// </summary>
+    StartingUp = 2,
+    /// <summary>
+    /// Network has been stopped by a call to the Stop() method. All media
+    /// connections and/or control sessions have been closed.
+    /// </summary>
+    Stopped = 3,
   };
   
   /// <summary>
   /// Status options for a stream connector.
   /// </summary>
   public enum OcaStreamConnectorStatus : byte {
-      NotAvailable = 0,
-      Idle = 1,
-      Connected = 2,
-      Paused = 3,
+    /// <summary>
+    /// Connector is not ready to transfer data.
+    /// </summary>
+    NotAvailable = 0,
+    /// <summary>
+    /// Connector is ready for data transfer but is not connected to any
+    /// streams.
+    /// </summary>
+    Idle = 1,
+    /// <summary>
+    /// Connector is connected to at least one stream.
+    /// </summary>
+    Connected = 2,
+    /// <summary>
+    /// Connector is connected to at least one stream but data transfer has
+    /// been halted by controller request.
+    /// </summary>
+    Paused = 3,
   };
   
   /// <summary>
   /// Status options for a stream.
   /// </summary>
   public enum OcaNetworkSignalChannelStatus : byte {
-      NotConnected = 0,
-      Connected = 1,
-      Muted = 2,
+    /// <summary>
+    /// Channel is not ready to transfer data.
+    /// </summary>
+    NotConnected = 0,
+    /// <summary>
+    /// Channel is ready for data transfer.
+    /// </summary>
+    Connected = 1,
+    /// <summary>
+    /// Channel is set up, but data transfer has been halted.
+    /// </summary>
+    Muted = 2,
   };
   
   /// <summary>
@@ -4785,8 +5485,17 @@ namespace DeusO.AES70 {
   /// "listener")
   /// </summary>
   public enum OcaNetworkMediaSourceOrSink : byte {
-      None = 0,
-      Source = 1,
-      Sink = 2,
+    /// <summary>
+    /// Port direction is undefined.
+    /// </summary>
+    None = 0,
+    /// <summary>
+    /// Port is source (= talker)
+    /// </summary>
+    Source = 1,
+    /// <summary>
+    /// Port is sink (=listener)
+    /// </summary>
+    Sink = 2,
   };
 }

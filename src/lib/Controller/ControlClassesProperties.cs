@@ -13,6 +13,11 @@ using System.Threading.Tasks;
 using DeusO.AES70;
 
 namespace DeusO.AES70.Controller {
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaRoot" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaRootProperties" />.
+  /// </summary>
   public class OcaRootPropertiesBase : ObjectPropertiesBase
   {
     /// <summary>
@@ -164,7 +169,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 1) return;
       if (ID.DefLevel < 1)
       {
@@ -234,6 +239,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaRootProperties : OcaRootPropertiesBase, IRemoteProperties<OcaRoot>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaRoot" /> object this properties object represents.
+    /// </summary>
     public OcaRoot GetObject() {
       return (OcaRoot)o;
     }
@@ -241,6 +249,11 @@ namespace DeusO.AES70.Controller {
     public OcaRootProperties(OcaRoot o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaWorker" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaWorkerProperties" />.
+  /// </summary>
   public class OcaWorkerPropertiesBase : OcaRootPropertiesBase
   {
     /// <summary>
@@ -601,7 +614,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 2) return;
       if (ID.DefLevel < 2)
       {
@@ -710,6 +723,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaWorkerProperties : OcaWorkerPropertiesBase, IRemoteProperties<OcaWorker>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaWorker" /> object this properties object represents.
+    /// </summary>
     public OcaWorker GetObject() {
       return (OcaWorker)o;
     }
@@ -717,6 +733,11 @@ namespace DeusO.AES70.Controller {
     public OcaWorkerProperties(OcaWorker o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaActuator" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaActuatorProperties" />.
+  /// </summary>
   public class OcaActuatorPropertiesBase : OcaWorkerPropertiesBase
   {
     /// <summary>
@@ -763,6 +784,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaActuatorProperties : OcaActuatorPropertiesBase, IRemoteProperties<OcaActuator>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaActuator" /> object this properties object represents.
+    /// </summary>
     public OcaActuator GetObject() {
       return (OcaActuator)o;
     }
@@ -770,6 +794,11 @@ namespace DeusO.AES70.Controller {
     public OcaActuatorProperties(OcaActuator o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaMute" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaMuteProperties" />.
+  /// </summary>
   public class OcaMutePropertiesBase : OcaActuatorPropertiesBase
   {
     /// <summary>
@@ -856,7 +885,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -913,6 +942,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaMuteProperties : OcaMutePropertiesBase, IRemoteProperties<OcaMute>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaMute" /> object this properties object represents.
+    /// </summary>
     public OcaMute GetObject() {
       return (OcaMute)o;
     }
@@ -920,6 +952,11 @@ namespace DeusO.AES70.Controller {
     public OcaMuteProperties(OcaMute o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaPolarity" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaPolarityProperties" />.
+  /// </summary>
   public class OcaPolarityPropertiesBase : OcaActuatorPropertiesBase
   {
     /// <summary>
@@ -1006,7 +1043,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -1063,6 +1100,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaPolarityProperties : OcaPolarityPropertiesBase, IRemoteProperties<OcaPolarity>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaPolarity" /> object this properties object represents.
+    /// </summary>
     public OcaPolarity GetObject() {
       return (OcaPolarity)o;
     }
@@ -1070,6 +1110,11 @@ namespace DeusO.AES70.Controller {
     public OcaPolarityProperties(OcaPolarity o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaSwitch" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaSwitchProperties" />.
+  /// </summary>
   public class OcaSwitchPropertiesBase : OcaActuatorPropertiesBase
   {
     /// <summary>
@@ -1241,7 +1286,7 @@ namespace DeusO.AES70.Controller {
     // private System.Boolean[] _PositionEnable;
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -1311,6 +1356,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSwitchProperties : OcaSwitchPropertiesBase, IRemoteProperties<OcaSwitch>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaSwitch" /> object this properties object represents.
+    /// </summary>
     public OcaSwitch GetObject() {
       return (OcaSwitch)o;
     }
@@ -1318,6 +1366,11 @@ namespace DeusO.AES70.Controller {
     public OcaSwitchProperties(OcaSwitch o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaGain" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaGainProperties" />.
+  /// </summary>
   public class OcaGainPropertiesBase : OcaActuatorPropertiesBase
   {
     /// <summary>
@@ -1414,7 +1467,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -1471,6 +1524,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaGainProperties : OcaGainPropertiesBase, IRemoteProperties<OcaGain>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaGain" /> object this properties object represents.
+    /// </summary>
     public OcaGain GetObject() {
       return (OcaGain)o;
     }
@@ -1478,6 +1534,11 @@ namespace DeusO.AES70.Controller {
     public OcaGainProperties(OcaGain o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaPanBalance" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaPanBalanceProperties" />.
+  /// </summary>
   public class OcaPanBalancePropertiesBase : OcaActuatorPropertiesBase
   {
     /// <summary>
@@ -1655,7 +1716,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -1725,6 +1786,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaPanBalanceProperties : OcaPanBalancePropertiesBase, IRemoteProperties<OcaPanBalance>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaPanBalance" /> object this properties object represents.
+    /// </summary>
     public OcaPanBalance GetObject() {
       return (OcaPanBalance)o;
     }
@@ -1732,6 +1796,11 @@ namespace DeusO.AES70.Controller {
     public OcaPanBalanceProperties(OcaPanBalance o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaDelay" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaDelayProperties" />.
+  /// </summary>
   public class OcaDelayPropertiesBase : OcaActuatorPropertiesBase
   {
     /// <summary>
@@ -1828,7 +1897,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -1885,6 +1954,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDelayProperties : OcaDelayPropertiesBase, IRemoteProperties<OcaDelay>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaDelay" /> object this properties object represents.
+    /// </summary>
     public OcaDelay GetObject() {
       return (OcaDelay)o;
     }
@@ -1892,6 +1964,11 @@ namespace DeusO.AES70.Controller {
     public OcaDelayProperties(OcaDelay o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaDelayExtended" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaDelayExtendedProperties" />.
+  /// </summary>
   public class OcaDelayExtendedPropertiesBase : OcaDelayPropertiesBase
   {
     /// <summary>
@@ -1988,7 +2065,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -2045,6 +2122,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDelayExtendedProperties : OcaDelayExtendedPropertiesBase, IRemoteProperties<OcaDelayExtended>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaDelayExtended" /> object this properties object represents.
+    /// </summary>
     public OcaDelayExtended GetObject() {
       return (OcaDelayExtended)o;
     }
@@ -2052,6 +2132,11 @@ namespace DeusO.AES70.Controller {
     public OcaDelayExtendedProperties(OcaDelayExtended o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaFrequencyActuator" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaFrequencyActuatorProperties" />.
+  /// </summary>
   public class OcaFrequencyActuatorPropertiesBase : OcaActuatorPropertiesBase
   {
     /// <summary>
@@ -2148,7 +2233,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -2205,6 +2290,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFrequencyActuatorProperties : OcaFrequencyActuatorPropertiesBase, IRemoteProperties<OcaFrequencyActuator>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaFrequencyActuator" /> object this properties object represents.
+    /// </summary>
     public OcaFrequencyActuator GetObject() {
       return (OcaFrequencyActuator)o;
     }
@@ -2212,6 +2300,11 @@ namespace DeusO.AES70.Controller {
     public OcaFrequencyActuatorProperties(OcaFrequencyActuator o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaFilterClassical" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaFilterClassicalProperties" />.
+  /// </summary>
   public class OcaFilterClassicalPropertiesBase : OcaActuatorPropertiesBase
   {
     /// <summary>
@@ -2605,7 +2698,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -2714,6 +2807,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFilterClassicalProperties : OcaFilterClassicalPropertiesBase, IRemoteProperties<OcaFilterClassical>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaFilterClassical" /> object this properties object represents.
+    /// </summary>
     public OcaFilterClassical GetObject() {
       return (OcaFilterClassical)o;
     }
@@ -2721,6 +2817,11 @@ namespace DeusO.AES70.Controller {
     public OcaFilterClassicalProperties(OcaFilterClassical o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaFilterParametric" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaFilterParametricProperties" />.
+  /// </summary>
   public class OcaFilterParametricPropertiesBase : OcaActuatorPropertiesBase
   {
     /// <summary>
@@ -3126,7 +3227,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -3235,6 +3336,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFilterParametricProperties : OcaFilterParametricPropertiesBase, IRemoteProperties<OcaFilterParametric>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaFilterParametric" /> object this properties object represents.
+    /// </summary>
     public OcaFilterParametric GetObject() {
       return (OcaFilterParametric)o;
     }
@@ -3242,6 +3346,11 @@ namespace DeusO.AES70.Controller {
     public OcaFilterParametricProperties(OcaFilterParametric o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaFilterPolynomial" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaFilterPolynomialProperties" />.
+  /// </summary>
   public class OcaFilterPolynomialPropertiesBase : OcaActuatorPropertiesBase
   {
     /// <summary>
@@ -3414,7 +3523,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -3484,6 +3593,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFilterPolynomialProperties : OcaFilterPolynomialPropertiesBase, IRemoteProperties<OcaFilterPolynomial>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaFilterPolynomial" /> object this properties object represents.
+    /// </summary>
     public OcaFilterPolynomial GetObject() {
       return (OcaFilterPolynomial)o;
     }
@@ -3491,6 +3603,11 @@ namespace DeusO.AES70.Controller {
     public OcaFilterPolynomialProperties(OcaFilterPolynomial o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaFilterFIR" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaFilterFIRProperties" />.
+  /// </summary>
   public class OcaFilterFIRPropertiesBase : OcaActuatorPropertiesBase
   {
     /// <summary>
@@ -3731,7 +3848,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -3814,6 +3931,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFilterFIRProperties : OcaFilterFIRPropertiesBase, IRemoteProperties<OcaFilterFIR>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaFilterFIR" /> object this properties object represents.
+    /// </summary>
     public OcaFilterFIR GetObject() {
       return (OcaFilterFIR)o;
     }
@@ -3821,6 +3941,11 @@ namespace DeusO.AES70.Controller {
     public OcaFilterFIRProperties(OcaFilterFIR o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaFilterArbitraryCurve" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaFilterArbitraryCurveProperties" />.
+  /// </summary>
   public class OcaFilterArbitraryCurvePropertiesBase : OcaActuatorPropertiesBase
   {
     /// <summary>
@@ -4113,7 +4238,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -4209,6 +4334,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFilterArbitraryCurveProperties : OcaFilterArbitraryCurvePropertiesBase, IRemoteProperties<OcaFilterArbitraryCurve>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaFilterArbitraryCurve" /> object this properties object represents.
+    /// </summary>
     public OcaFilterArbitraryCurve GetObject() {
       return (OcaFilterArbitraryCurve)o;
     }
@@ -4216,6 +4344,11 @@ namespace DeusO.AES70.Controller {
     public OcaFilterArbitraryCurveProperties(OcaFilterArbitraryCurve o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaDynamics" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaDynamicsProperties" />.
+  /// </summary>
   public class OcaDynamicsPropertiesBase : OcaActuatorPropertiesBase
   {
     /// <summary>
@@ -5285,7 +5418,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -5511,6 +5644,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDynamicsProperties : OcaDynamicsPropertiesBase, IRemoteProperties<OcaDynamics>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaDynamics" /> object this properties object represents.
+    /// </summary>
     public OcaDynamics GetObject() {
       return (OcaDynamics)o;
     }
@@ -5518,6 +5654,11 @@ namespace DeusO.AES70.Controller {
     public OcaDynamicsProperties(OcaDynamics o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaDynamicsDetector" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaDynamicsDetectorProperties" />.
+  /// </summary>
   public class OcaDynamicsDetectorPropertiesBase : OcaActuatorPropertiesBase
   {
     /// <summary>
@@ -5841,7 +5982,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -5937,6 +6078,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDynamicsDetectorProperties : OcaDynamicsDetectorPropertiesBase, IRemoteProperties<OcaDynamicsDetector>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaDynamicsDetector" /> object this properties object represents.
+    /// </summary>
     public OcaDynamicsDetector GetObject() {
       return (OcaDynamicsDetector)o;
     }
@@ -5944,6 +6088,11 @@ namespace DeusO.AES70.Controller {
     public OcaDynamicsDetectorProperties(OcaDynamicsDetector o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaDynamicsCurve" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaDynamicsCurveProperties" />.
+  /// </summary>
   public class OcaDynamicsCurvePropertiesBase : OcaActuatorPropertiesBase
   {
     /// <summary>
@@ -6429,7 +6578,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -6551,6 +6700,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDynamicsCurveProperties : OcaDynamicsCurvePropertiesBase, IRemoteProperties<OcaDynamicsCurve>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaDynamicsCurve" /> object this properties object represents.
+    /// </summary>
     public OcaDynamicsCurve GetObject() {
       return (OcaDynamicsCurve)o;
     }
@@ -6558,6 +6710,11 @@ namespace DeusO.AES70.Controller {
     public OcaDynamicsCurveProperties(OcaDynamicsCurve o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaSignalGenerator" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaSignalGeneratorProperties" />.
+  /// </summary>
   public class OcaSignalGeneratorPropertiesBase : OcaActuatorPropertiesBase
   {
     /// <summary>
@@ -7165,7 +7322,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -7313,6 +7470,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSignalGeneratorProperties : OcaSignalGeneratorPropertiesBase, IRemoteProperties<OcaSignalGenerator>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaSignalGenerator" /> object this properties object represents.
+    /// </summary>
     public OcaSignalGenerator GetObject() {
       return (OcaSignalGenerator)o;
     }
@@ -7320,6 +7480,11 @@ namespace DeusO.AES70.Controller {
     public OcaSignalGeneratorProperties(OcaSignalGenerator o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaSignalInput" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaSignalInputProperties" />.
+  /// </summary>
   public class OcaSignalInputPropertiesBase : OcaActuatorPropertiesBase
   {
     /// <summary>
@@ -7370,6 +7535,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSignalInputProperties : OcaSignalInputPropertiesBase, IRemoteProperties<OcaSignalInput>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaSignalInput" /> object this properties object represents.
+    /// </summary>
     public OcaSignalInput GetObject() {
       return (OcaSignalInput)o;
     }
@@ -7377,6 +7545,11 @@ namespace DeusO.AES70.Controller {
     public OcaSignalInputProperties(OcaSignalInput o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaSignalOutput" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaSignalOutputProperties" />.
+  /// </summary>
   public class OcaSignalOutputPropertiesBase : OcaActuatorPropertiesBase
   {
     /// <summary>
@@ -7427,6 +7600,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSignalOutputProperties : OcaSignalOutputPropertiesBase, IRemoteProperties<OcaSignalOutput>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaSignalOutput" /> object this properties object represents.
+    /// </summary>
     public OcaSignalOutput GetObject() {
       return (OcaSignalOutput)o;
     }
@@ -7434,6 +7610,11 @@ namespace DeusO.AES70.Controller {
     public OcaSignalOutputProperties(OcaSignalOutput o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaTemperatureActuator" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaTemperatureActuatorProperties" />.
+  /// </summary>
   public class OcaTemperatureActuatorPropertiesBase : OcaActuatorPropertiesBase
   {
     /// <summary>
@@ -7530,7 +7711,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -7587,6 +7768,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTemperatureActuatorProperties : OcaTemperatureActuatorPropertiesBase, IRemoteProperties<OcaTemperatureActuator>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaTemperatureActuator" /> object this properties object represents.
+    /// </summary>
     public OcaTemperatureActuator GetObject() {
       return (OcaTemperatureActuator)o;
     }
@@ -7594,6 +7778,11 @@ namespace DeusO.AES70.Controller {
     public OcaTemperatureActuatorProperties(OcaTemperatureActuator o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaIdentificationActuator" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaIdentificationActuatorProperties" />.
+  /// </summary>
   public class OcaIdentificationActuatorPropertiesBase : OcaActuatorPropertiesBase
   {
     /// <summary>
@@ -7680,7 +7869,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -7737,6 +7926,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaIdentificationActuatorProperties : OcaIdentificationActuatorPropertiesBase, IRemoteProperties<OcaIdentificationActuator>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaIdentificationActuator" /> object this properties object represents.
+    /// </summary>
     public OcaIdentificationActuator GetObject() {
       return (OcaIdentificationActuator)o;
     }
@@ -7744,6 +7936,11 @@ namespace DeusO.AES70.Controller {
     public OcaIdentificationActuatorProperties(OcaIdentificationActuator o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaSummingPoint" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaSummingPointProperties" />.
+  /// </summary>
   public class OcaSummingPointPropertiesBase : OcaActuatorPropertiesBase
   {
     /// <summary>
@@ -7790,6 +7987,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSummingPointProperties : OcaSummingPointPropertiesBase, IRemoteProperties<OcaSummingPoint>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaSummingPoint" /> object this properties object represents.
+    /// </summary>
     public OcaSummingPoint GetObject() {
       return (OcaSummingPoint)o;
     }
@@ -7797,6 +7997,11 @@ namespace DeusO.AES70.Controller {
     public OcaSummingPointProperties(OcaSummingPoint o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaBasicActuator" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaBasicActuatorProperties" />.
+  /// </summary>
   public class OcaBasicActuatorPropertiesBase : OcaActuatorPropertiesBase
   {
     /// <summary>
@@ -7847,6 +8052,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBasicActuatorProperties : OcaBasicActuatorPropertiesBase, IRemoteProperties<OcaBasicActuator>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaBasicActuator" /> object this properties object represents.
+    /// </summary>
     public OcaBasicActuator GetObject() {
       return (OcaBasicActuator)o;
     }
@@ -7854,6 +8062,11 @@ namespace DeusO.AES70.Controller {
     public OcaBasicActuatorProperties(OcaBasicActuator o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaBooleanActuator" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaBooleanActuatorProperties" />.
+  /// </summary>
   public class OcaBooleanActuatorPropertiesBase : OcaBasicActuatorPropertiesBase
   {
     /// <summary>
@@ -7940,7 +8153,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -7997,6 +8210,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBooleanActuatorProperties : OcaBooleanActuatorPropertiesBase, IRemoteProperties<OcaBooleanActuator>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaBooleanActuator" /> object this properties object represents.
+    /// </summary>
     public OcaBooleanActuator GetObject() {
       return (OcaBooleanActuator)o;
     }
@@ -8004,6 +8220,11 @@ namespace DeusO.AES70.Controller {
     public OcaBooleanActuatorProperties(OcaBooleanActuator o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaInt8Actuator" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaInt8ActuatorProperties" />.
+  /// </summary>
   public class OcaInt8ActuatorPropertiesBase : OcaBasicActuatorPropertiesBase
   {
     /// <summary>
@@ -8100,7 +8321,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -8157,6 +8378,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt8ActuatorProperties : OcaInt8ActuatorPropertiesBase, IRemoteProperties<OcaInt8Actuator>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaInt8Actuator" /> object this properties object represents.
+    /// </summary>
     public OcaInt8Actuator GetObject() {
       return (OcaInt8Actuator)o;
     }
@@ -8164,6 +8388,11 @@ namespace DeusO.AES70.Controller {
     public OcaInt8ActuatorProperties(OcaInt8Actuator o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaInt16Actuator" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaInt16ActuatorProperties" />.
+  /// </summary>
   public class OcaInt16ActuatorPropertiesBase : OcaBasicActuatorPropertiesBase
   {
     /// <summary>
@@ -8260,7 +8489,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -8317,6 +8546,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt16ActuatorProperties : OcaInt16ActuatorPropertiesBase, IRemoteProperties<OcaInt16Actuator>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaInt16Actuator" /> object this properties object represents.
+    /// </summary>
     public OcaInt16Actuator GetObject() {
       return (OcaInt16Actuator)o;
     }
@@ -8324,6 +8556,11 @@ namespace DeusO.AES70.Controller {
     public OcaInt16ActuatorProperties(OcaInt16Actuator o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaInt32Actuator" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaInt32ActuatorProperties" />.
+  /// </summary>
   public class OcaInt32ActuatorPropertiesBase : OcaBasicActuatorPropertiesBase
   {
     /// <summary>
@@ -8420,7 +8657,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -8477,6 +8714,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt32ActuatorProperties : OcaInt32ActuatorPropertiesBase, IRemoteProperties<OcaInt32Actuator>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaInt32Actuator" /> object this properties object represents.
+    /// </summary>
     public OcaInt32Actuator GetObject() {
       return (OcaInt32Actuator)o;
     }
@@ -8484,6 +8724,11 @@ namespace DeusO.AES70.Controller {
     public OcaInt32ActuatorProperties(OcaInt32Actuator o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaInt64Actuator" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaInt64ActuatorProperties" />.
+  /// </summary>
   public class OcaInt64ActuatorPropertiesBase : OcaBasicActuatorPropertiesBase
   {
     /// <summary>
@@ -8580,7 +8825,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -8637,6 +8882,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt64ActuatorProperties : OcaInt64ActuatorPropertiesBase, IRemoteProperties<OcaInt64Actuator>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaInt64Actuator" /> object this properties object represents.
+    /// </summary>
     public OcaInt64Actuator GetObject() {
       return (OcaInt64Actuator)o;
     }
@@ -8644,6 +8892,11 @@ namespace DeusO.AES70.Controller {
     public OcaInt64ActuatorProperties(OcaInt64Actuator o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaUint8Actuator" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaUint8ActuatorProperties" />.
+  /// </summary>
   public class OcaUint8ActuatorPropertiesBase : OcaBasicActuatorPropertiesBase
   {
     /// <summary>
@@ -8740,7 +8993,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -8797,6 +9050,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint8ActuatorProperties : OcaUint8ActuatorPropertiesBase, IRemoteProperties<OcaUint8Actuator>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaUint8Actuator" /> object this properties object represents.
+    /// </summary>
     public OcaUint8Actuator GetObject() {
       return (OcaUint8Actuator)o;
     }
@@ -8804,6 +9060,11 @@ namespace DeusO.AES70.Controller {
     public OcaUint8ActuatorProperties(OcaUint8Actuator o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaUint16Actuator" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaUint16ActuatorProperties" />.
+  /// </summary>
   public class OcaUint16ActuatorPropertiesBase : OcaBasicActuatorPropertiesBase
   {
     /// <summary>
@@ -8900,7 +9161,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -8957,6 +9218,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint16ActuatorProperties : OcaUint16ActuatorPropertiesBase, IRemoteProperties<OcaUint16Actuator>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaUint16Actuator" /> object this properties object represents.
+    /// </summary>
     public OcaUint16Actuator GetObject() {
       return (OcaUint16Actuator)o;
     }
@@ -8964,6 +9228,11 @@ namespace DeusO.AES70.Controller {
     public OcaUint16ActuatorProperties(OcaUint16Actuator o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaUint32Actuator" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaUint32ActuatorProperties" />.
+  /// </summary>
   public class OcaUint32ActuatorPropertiesBase : OcaBasicActuatorPropertiesBase
   {
     /// <summary>
@@ -9059,7 +9328,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -9116,6 +9385,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint32ActuatorProperties : OcaUint32ActuatorPropertiesBase, IRemoteProperties<OcaUint32Actuator>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaUint32Actuator" /> object this properties object represents.
+    /// </summary>
     public OcaUint32Actuator GetObject() {
       return (OcaUint32Actuator)o;
     }
@@ -9123,6 +9395,11 @@ namespace DeusO.AES70.Controller {
     public OcaUint32ActuatorProperties(OcaUint32Actuator o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaUint64Actuator" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaUint64ActuatorProperties" />.
+  /// </summary>
   public class OcaUint64ActuatorPropertiesBase : OcaBasicActuatorPropertiesBase
   {
     /// <summary>
@@ -9219,7 +9496,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -9276,6 +9553,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint64ActuatorProperties : OcaUint64ActuatorPropertiesBase, IRemoteProperties<OcaUint64Actuator>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaUint64Actuator" /> object this properties object represents.
+    /// </summary>
     public OcaUint64Actuator GetObject() {
       return (OcaUint64Actuator)o;
     }
@@ -9283,6 +9563,11 @@ namespace DeusO.AES70.Controller {
     public OcaUint64ActuatorProperties(OcaUint64Actuator o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaFloat32Actuator" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaFloat32ActuatorProperties" />.
+  /// </summary>
   public class OcaFloat32ActuatorPropertiesBase : OcaBasicActuatorPropertiesBase
   {
     /// <summary>
@@ -9379,7 +9664,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -9436,6 +9721,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFloat32ActuatorProperties : OcaFloat32ActuatorPropertiesBase, IRemoteProperties<OcaFloat32Actuator>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaFloat32Actuator" /> object this properties object represents.
+    /// </summary>
     public OcaFloat32Actuator GetObject() {
       return (OcaFloat32Actuator)o;
     }
@@ -9443,6 +9731,11 @@ namespace DeusO.AES70.Controller {
     public OcaFloat32ActuatorProperties(OcaFloat32Actuator o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaFloat64Actuator" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaFloat64ActuatorProperties" />.
+  /// </summary>
   public class OcaFloat64ActuatorPropertiesBase : OcaBasicActuatorPropertiesBase
   {
     /// <summary>
@@ -9539,7 +9832,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -9596,6 +9889,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFloat64ActuatorProperties : OcaFloat64ActuatorPropertiesBase, IRemoteProperties<OcaFloat64Actuator>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaFloat64Actuator" /> object this properties object represents.
+    /// </summary>
     public OcaFloat64Actuator GetObject() {
       return (OcaFloat64Actuator)o;
     }
@@ -9603,6 +9899,11 @@ namespace DeusO.AES70.Controller {
     public OcaFloat64ActuatorProperties(OcaFloat64Actuator o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaStringActuator" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaStringActuatorProperties" />.
+  /// </summary>
   public class OcaStringActuatorPropertiesBase : OcaBasicActuatorPropertiesBase
   {
     /// <summary>
@@ -9689,7 +9990,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -9746,6 +10047,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaStringActuatorProperties : OcaStringActuatorPropertiesBase, IRemoteProperties<OcaStringActuator>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaStringActuator" /> object this properties object represents.
+    /// </summary>
     public OcaStringActuator GetObject() {
       return (OcaStringActuator)o;
     }
@@ -9753,6 +10057,11 @@ namespace DeusO.AES70.Controller {
     public OcaStringActuatorProperties(OcaStringActuator o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaBitstringActuator" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaBitstringActuatorProperties" />.
+  /// </summary>
   public class OcaBitstringActuatorPropertiesBase : OcaBasicActuatorPropertiesBase
   {
     /// <summary>
@@ -9837,7 +10146,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -9894,6 +10203,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBitstringActuatorProperties : OcaBitstringActuatorPropertiesBase, IRemoteProperties<OcaBitstringActuator>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaBitstringActuator" /> object this properties object represents.
+    /// </summary>
     public OcaBitstringActuator GetObject() {
       return (OcaBitstringActuator)o;
     }
@@ -9901,6 +10213,11 @@ namespace DeusO.AES70.Controller {
     public OcaBitstringActuatorProperties(OcaBitstringActuator o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaSensor" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaSensorProperties" />.
+  /// </summary>
   public class OcaSensorPropertiesBase : OcaWorkerPropertiesBase
   {
     /// <summary>
@@ -9984,7 +10301,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -10041,6 +10358,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSensorProperties : OcaSensorPropertiesBase, IRemoteProperties<OcaSensor>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaSensor" /> object this properties object represents.
+    /// </summary>
     public OcaSensor GetObject() {
       return (OcaSensor)o;
     }
@@ -10048,6 +10368,11 @@ namespace DeusO.AES70.Controller {
     public OcaSensorProperties(OcaSensor o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaLevelSensor" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaLevelSensorProperties" />.
+  /// </summary>
   public class OcaLevelSensorPropertiesBase : OcaSensorPropertiesBase
   {
     /// <summary>
@@ -10139,7 +10464,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -10196,6 +10521,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaLevelSensorProperties : OcaLevelSensorPropertiesBase, IRemoteProperties<OcaLevelSensor>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaLevelSensor" /> object this properties object represents.
+    /// </summary>
     public OcaLevelSensor GetObject() {
       return (OcaLevelSensor)o;
     }
@@ -10203,6 +10531,11 @@ namespace DeusO.AES70.Controller {
     public OcaLevelSensorProperties(OcaLevelSensor o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaAudioLevelSensor" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaAudioLevelSensorProperties" />.
+  /// </summary>
   public class OcaAudioLevelSensorPropertiesBase : OcaLevelSensorPropertiesBase
   {
     /// <summary>
@@ -10291,7 +10624,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -10348,6 +10681,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaAudioLevelSensorProperties : OcaAudioLevelSensorPropertiesBase, IRemoteProperties<OcaAudioLevelSensor>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaAudioLevelSensor" /> object this properties object represents.
+    /// </summary>
     public OcaAudioLevelSensor GetObject() {
       return (OcaAudioLevelSensor)o;
     }
@@ -10355,6 +10691,11 @@ namespace DeusO.AES70.Controller {
     public OcaAudioLevelSensorProperties(OcaAudioLevelSensor o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaTimeIntervalSensor" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaTimeIntervalSensorProperties" />.
+  /// </summary>
   public class OcaTimeIntervalSensorPropertiesBase : OcaSensorPropertiesBase
   {
     /// <summary>
@@ -10446,7 +10787,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -10503,6 +10844,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTimeIntervalSensorProperties : OcaTimeIntervalSensorPropertiesBase, IRemoteProperties<OcaTimeIntervalSensor>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaTimeIntervalSensor" /> object this properties object represents.
+    /// </summary>
     public OcaTimeIntervalSensor GetObject() {
       return (OcaTimeIntervalSensor)o;
     }
@@ -10510,6 +10854,11 @@ namespace DeusO.AES70.Controller {
     public OcaTimeIntervalSensorProperties(OcaTimeIntervalSensor o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaFrequencySensor" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaFrequencySensorProperties" />.
+  /// </summary>
   public class OcaFrequencySensorPropertiesBase : OcaSensorPropertiesBase
   {
     /// <summary>
@@ -10601,7 +10950,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -10658,6 +11007,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFrequencySensorProperties : OcaFrequencySensorPropertiesBase, IRemoteProperties<OcaFrequencySensor>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaFrequencySensor" /> object this properties object represents.
+    /// </summary>
     public OcaFrequencySensor GetObject() {
       return (OcaFrequencySensor)o;
     }
@@ -10665,6 +11017,11 @@ namespace DeusO.AES70.Controller {
     public OcaFrequencySensorProperties(OcaFrequencySensor o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaTemperatureSensor" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaTemperatureSensorProperties" />.
+  /// </summary>
   public class OcaTemperatureSensorPropertiesBase : OcaSensorPropertiesBase
   {
     /// <summary>
@@ -10756,7 +11113,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -10813,6 +11170,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTemperatureSensorProperties : OcaTemperatureSensorPropertiesBase, IRemoteProperties<OcaTemperatureSensor>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaTemperatureSensor" /> object this properties object represents.
+    /// </summary>
     public OcaTemperatureSensor GetObject() {
       return (OcaTemperatureSensor)o;
     }
@@ -10820,6 +11180,11 @@ namespace DeusO.AES70.Controller {
     public OcaTemperatureSensorProperties(OcaTemperatureSensor o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaIdentificationSensor" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaIdentificationSensorProperties" />.
+  /// </summary>
   public class OcaIdentificationSensorPropertiesBase : OcaSensorPropertiesBase
   {
     /// <summary>
@@ -10870,6 +11235,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaIdentificationSensorProperties : OcaIdentificationSensorPropertiesBase, IRemoteProperties<OcaIdentificationSensor>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaIdentificationSensor" /> object this properties object represents.
+    /// </summary>
     public OcaIdentificationSensor GetObject() {
       return (OcaIdentificationSensor)o;
     }
@@ -10877,6 +11245,11 @@ namespace DeusO.AES70.Controller {
     public OcaIdentificationSensorProperties(OcaIdentificationSensor o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaVoltageSensor" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaVoltageSensorProperties" />.
+  /// </summary>
   public class OcaVoltageSensorPropertiesBase : OcaSensorPropertiesBase
   {
     /// <summary>
@@ -10968,7 +11341,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -11025,6 +11398,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaVoltageSensorProperties : OcaVoltageSensorPropertiesBase, IRemoteProperties<OcaVoltageSensor>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaVoltageSensor" /> object this properties object represents.
+    /// </summary>
     public OcaVoltageSensor GetObject() {
       return (OcaVoltageSensor)o;
     }
@@ -11032,6 +11408,11 @@ namespace DeusO.AES70.Controller {
     public OcaVoltageSensorProperties(OcaVoltageSensor o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaCurrentSensor" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaCurrentSensorProperties" />.
+  /// </summary>
   public class OcaCurrentSensorPropertiesBase : OcaSensorPropertiesBase
   {
     /// <summary>
@@ -11123,7 +11504,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -11180,6 +11561,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaCurrentSensorProperties : OcaCurrentSensorPropertiesBase, IRemoteProperties<OcaCurrentSensor>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaCurrentSensor" /> object this properties object represents.
+    /// </summary>
     public OcaCurrentSensor GetObject() {
       return (OcaCurrentSensor)o;
     }
@@ -11187,6 +11571,11 @@ namespace DeusO.AES70.Controller {
     public OcaCurrentSensorProperties(OcaCurrentSensor o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaImpedanceSensor" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaImpedanceSensorProperties" />.
+  /// </summary>
   public class OcaImpedanceSensorPropertiesBase : OcaSensorPropertiesBase
   {
     /// <summary>
@@ -11278,7 +11667,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -11335,6 +11724,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaImpedanceSensorProperties : OcaImpedanceSensorPropertiesBase, IRemoteProperties<OcaImpedanceSensor>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaImpedanceSensor" /> object this properties object represents.
+    /// </summary>
     public OcaImpedanceSensor GetObject() {
       return (OcaImpedanceSensor)o;
     }
@@ -11342,6 +11734,11 @@ namespace DeusO.AES70.Controller {
     public OcaImpedanceSensorProperties(OcaImpedanceSensor o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaBasicSensor" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaBasicSensorProperties" />.
+  /// </summary>
   public class OcaBasicSensorPropertiesBase : OcaSensorPropertiesBase
   {
     /// <summary>
@@ -11392,6 +11789,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBasicSensorProperties : OcaBasicSensorPropertiesBase, IRemoteProperties<OcaBasicSensor>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaBasicSensor" /> object this properties object represents.
+    /// </summary>
     public OcaBasicSensor GetObject() {
       return (OcaBasicSensor)o;
     }
@@ -11399,6 +11799,11 @@ namespace DeusO.AES70.Controller {
     public OcaBasicSensorProperties(OcaBasicSensor o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaBooleanSensor" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaBooleanSensorProperties" />.
+  /// </summary>
   public class OcaBooleanSensorPropertiesBase : OcaBasicSensorPropertiesBase
   {
     /// <summary>
@@ -11480,7 +11885,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -11537,6 +11942,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBooleanSensorProperties : OcaBooleanSensorPropertiesBase, IRemoteProperties<OcaBooleanSensor>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaBooleanSensor" /> object this properties object represents.
+    /// </summary>
     public OcaBooleanSensor GetObject() {
       return (OcaBooleanSensor)o;
     }
@@ -11544,6 +11952,11 @@ namespace DeusO.AES70.Controller {
     public OcaBooleanSensorProperties(OcaBooleanSensor o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaInt8Sensor" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaInt8SensorProperties" />.
+  /// </summary>
   public class OcaInt8SensorPropertiesBase : OcaBasicSensorPropertiesBase
   {
     /// <summary>
@@ -11635,7 +12048,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -11692,6 +12105,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt8SensorProperties : OcaInt8SensorPropertiesBase, IRemoteProperties<OcaInt8Sensor>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaInt8Sensor" /> object this properties object represents.
+    /// </summary>
     public OcaInt8Sensor GetObject() {
       return (OcaInt8Sensor)o;
     }
@@ -11699,6 +12115,11 @@ namespace DeusO.AES70.Controller {
     public OcaInt8SensorProperties(OcaInt8Sensor o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaInt16Sensor" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaInt16SensorProperties" />.
+  /// </summary>
   public class OcaInt16SensorPropertiesBase : OcaBasicSensorPropertiesBase
   {
     /// <summary>
@@ -11790,7 +12211,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -11847,6 +12268,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt16SensorProperties : OcaInt16SensorPropertiesBase, IRemoteProperties<OcaInt16Sensor>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaInt16Sensor" /> object this properties object represents.
+    /// </summary>
     public OcaInt16Sensor GetObject() {
       return (OcaInt16Sensor)o;
     }
@@ -11854,6 +12278,11 @@ namespace DeusO.AES70.Controller {
     public OcaInt16SensorProperties(OcaInt16Sensor o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaInt32Sensor" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaInt32SensorProperties" />.
+  /// </summary>
   public class OcaInt32SensorPropertiesBase : OcaBasicSensorPropertiesBase
   {
     /// <summary>
@@ -11945,7 +12374,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -12002,6 +12431,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt32SensorProperties : OcaInt32SensorPropertiesBase, IRemoteProperties<OcaInt32Sensor>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaInt32Sensor" /> object this properties object represents.
+    /// </summary>
     public OcaInt32Sensor GetObject() {
       return (OcaInt32Sensor)o;
     }
@@ -12009,6 +12441,11 @@ namespace DeusO.AES70.Controller {
     public OcaInt32SensorProperties(OcaInt32Sensor o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaInt64Sensor" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaInt64SensorProperties" />.
+  /// </summary>
   public class OcaInt64SensorPropertiesBase : OcaBasicSensorPropertiesBase
   {
     /// <summary>
@@ -12100,7 +12537,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -12157,6 +12594,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt64SensorProperties : OcaInt64SensorPropertiesBase, IRemoteProperties<OcaInt64Sensor>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaInt64Sensor" /> object this properties object represents.
+    /// </summary>
     public OcaInt64Sensor GetObject() {
       return (OcaInt64Sensor)o;
     }
@@ -12164,6 +12604,11 @@ namespace DeusO.AES70.Controller {
     public OcaInt64SensorProperties(OcaInt64Sensor o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaUint8Sensor" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaUint8SensorProperties" />.
+  /// </summary>
   public class OcaUint8SensorPropertiesBase : OcaBasicSensorPropertiesBase
   {
     /// <summary>
@@ -12255,7 +12700,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -12312,6 +12757,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint8SensorProperties : OcaUint8SensorPropertiesBase, IRemoteProperties<OcaUint8Sensor>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaUint8Sensor" /> object this properties object represents.
+    /// </summary>
     public OcaUint8Sensor GetObject() {
       return (OcaUint8Sensor)o;
     }
@@ -12319,6 +12767,11 @@ namespace DeusO.AES70.Controller {
     public OcaUint8SensorProperties(OcaUint8Sensor o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaUint16Sensor" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaUint16SensorProperties" />.
+  /// </summary>
   public class OcaUint16SensorPropertiesBase : OcaBasicSensorPropertiesBase
   {
     /// <summary>
@@ -12410,7 +12863,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -12467,6 +12920,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint16SensorProperties : OcaUint16SensorPropertiesBase, IRemoteProperties<OcaUint16Sensor>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaUint16Sensor" /> object this properties object represents.
+    /// </summary>
     public OcaUint16Sensor GetObject() {
       return (OcaUint16Sensor)o;
     }
@@ -12474,6 +12930,11 @@ namespace DeusO.AES70.Controller {
     public OcaUint16SensorProperties(OcaUint16Sensor o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaUint32Sensor" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaUint32SensorProperties" />.
+  /// </summary>
   public class OcaUint32SensorPropertiesBase : OcaBasicSensorPropertiesBase
   {
     /// <summary>
@@ -12565,7 +13026,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -12622,6 +13083,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint32SensorProperties : OcaUint32SensorPropertiesBase, IRemoteProperties<OcaUint32Sensor>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaUint32Sensor" /> object this properties object represents.
+    /// </summary>
     public OcaUint32Sensor GetObject() {
       return (OcaUint32Sensor)o;
     }
@@ -12629,6 +13093,11 @@ namespace DeusO.AES70.Controller {
     public OcaUint32SensorProperties(OcaUint32Sensor o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaUint64Sensor" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaUint64SensorProperties" />.
+  /// </summary>
   public class OcaUint64SensorPropertiesBase : OcaBasicSensorPropertiesBase
   {
     /// <summary>
@@ -12720,7 +13189,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -12777,6 +13246,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint64SensorProperties : OcaUint64SensorPropertiesBase, IRemoteProperties<OcaUint64Sensor>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaUint64Sensor" /> object this properties object represents.
+    /// </summary>
     public OcaUint64Sensor GetObject() {
       return (OcaUint64Sensor)o;
     }
@@ -12784,6 +13256,11 @@ namespace DeusO.AES70.Controller {
     public OcaUint64SensorProperties(OcaUint64Sensor o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaFloat32Sensor" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaFloat32SensorProperties" />.
+  /// </summary>
   public class OcaFloat32SensorPropertiesBase : OcaBasicSensorPropertiesBase
   {
     /// <summary>
@@ -12875,7 +13352,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -12932,6 +13409,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFloat32SensorProperties : OcaFloat32SensorPropertiesBase, IRemoteProperties<OcaFloat32Sensor>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaFloat32Sensor" /> object this properties object represents.
+    /// </summary>
     public OcaFloat32Sensor GetObject() {
       return (OcaFloat32Sensor)o;
     }
@@ -12939,6 +13419,11 @@ namespace DeusO.AES70.Controller {
     public OcaFloat32SensorProperties(OcaFloat32Sensor o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaFloat64Sensor" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaFloat64SensorProperties" />.
+  /// </summary>
   public class OcaFloat64SensorPropertiesBase : OcaBasicSensorPropertiesBase
   {
     /// <summary>
@@ -13030,7 +13515,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -13087,6 +13572,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFloat64SensorProperties : OcaFloat64SensorPropertiesBase, IRemoteProperties<OcaFloat64Sensor>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaFloat64Sensor" /> object this properties object represents.
+    /// </summary>
     public OcaFloat64Sensor GetObject() {
       return (OcaFloat64Sensor)o;
     }
@@ -13094,6 +13582,11 @@ namespace DeusO.AES70.Controller {
     public OcaFloat64SensorProperties(OcaFloat64Sensor o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaStringSensor" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaStringSensorProperties" />.
+  /// </summary>
   public class OcaStringSensorPropertiesBase : OcaBasicSensorPropertiesBase
   {
     /// <summary>
@@ -13245,7 +13738,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -13315,6 +13808,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaStringSensorProperties : OcaStringSensorPropertiesBase, IRemoteProperties<OcaStringSensor>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaStringSensor" /> object this properties object represents.
+    /// </summary>
     public OcaStringSensor GetObject() {
       return (OcaStringSensor)o;
     }
@@ -13322,6 +13818,11 @@ namespace DeusO.AES70.Controller {
     public OcaStringSensorProperties(OcaStringSensor o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaBitstringSensor" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaBitstringSensorProperties" />.
+  /// </summary>
   public class OcaBitstringSensorPropertiesBase : OcaBasicSensorPropertiesBase
   {
     /// <summary>
@@ -13403,7 +13904,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
       {
@@ -13460,6 +13961,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBitstringSensorProperties : OcaBitstringSensorPropertiesBase, IRemoteProperties<OcaBitstringSensor>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaBitstringSensor" /> object this properties object represents.
+    /// </summary>
     public OcaBitstringSensor GetObject() {
       return (OcaBitstringSensor)o;
     }
@@ -13467,6 +13971,11 @@ namespace DeusO.AES70.Controller {
     public OcaBitstringSensorProperties(OcaBitstringSensor o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaBlock" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaBlockProperties" />.
+  /// </summary>
   public class OcaBlockPropertiesBase : OcaWorkerPropertiesBase
   {
     /// <summary>
@@ -13878,7 +14387,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -14000,6 +14509,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBlockProperties : OcaBlockPropertiesBase, IRemoteProperties<OcaBlock>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaBlock" /> object this properties object represents.
+    /// </summary>
     public OcaBlock GetObject() {
       return (OcaBlock)o;
     }
@@ -14007,6 +14519,11 @@ namespace DeusO.AES70.Controller {
     public OcaBlockProperties(OcaBlock o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaBlockFactory" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaBlockFactoryProperties" />.
+  /// </summary>
   public class OcaBlockFactoryPropertiesBase : OcaWorkerPropertiesBase
   {
     /// <summary>
@@ -14278,7 +14795,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -14374,6 +14891,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBlockFactoryProperties : OcaBlockFactoryPropertiesBase, IRemoteProperties<OcaBlockFactory>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaBlockFactory" /> object this properties object represents.
+    /// </summary>
     public OcaBlockFactory GetObject() {
       return (OcaBlockFactory)o;
     }
@@ -14381,6 +14901,11 @@ namespace DeusO.AES70.Controller {
     public OcaBlockFactoryProperties(OcaBlockFactory o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaMatrix" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaMatrixProperties" />.
+  /// </summary>
   public class OcaMatrixPropertiesBase : OcaWorkerPropertiesBase
   {
     /// <summary>
@@ -14699,7 +15224,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -14795,6 +15320,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaMatrixProperties : OcaMatrixPropertiesBase, IRemoteProperties<OcaMatrix>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaMatrix" /> object this properties object represents.
+    /// </summary>
     public OcaMatrix GetObject() {
       return (OcaMatrix)o;
     }
@@ -14802,6 +15330,11 @@ namespace DeusO.AES70.Controller {
     public OcaMatrixProperties(OcaMatrix o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaAgent" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaAgentProperties" />.
+  /// </summary>
   public class OcaAgentPropertiesBase : OcaRootPropertiesBase
   {
     /// <summary>
@@ -14950,7 +15483,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 2) return;
       if (ID.DefLevel < 2)
       {
@@ -15020,6 +15553,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaAgentProperties : OcaAgentPropertiesBase, IRemoteProperties<OcaAgent>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaAgent" /> object this properties object represents.
+    /// </summary>
     public OcaAgent GetObject() {
       return (OcaAgent)o;
     }
@@ -15027,6 +15563,11 @@ namespace DeusO.AES70.Controller {
     public OcaAgentProperties(OcaAgent o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaGrouper" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaGrouperProperties" />.
+  /// </summary>
   public class OcaGrouperPropertiesBase : OcaAgentPropertiesBase
   {
     /// <summary>
@@ -15318,7 +15859,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -15414,6 +15955,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaGrouperProperties : OcaGrouperPropertiesBase, IRemoteProperties<OcaGrouper>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaGrouper" /> object this properties object represents.
+    /// </summary>
     public OcaGrouper GetObject() {
       return (OcaGrouper)o;
     }
@@ -15421,6 +15965,11 @@ namespace DeusO.AES70.Controller {
     public OcaGrouperProperties(OcaGrouper o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaNumericObserver" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaNumericObserverProperties" />.
+  /// </summary>
   public class OcaNumericObserverPropertiesBase : OcaAgentPropertiesBase
   {
     /// <summary>
@@ -15926,7 +16475,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -16061,6 +16610,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaNumericObserverProperties : OcaNumericObserverPropertiesBase, IRemoteProperties<OcaNumericObserver>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaNumericObserver" /> object this properties object represents.
+    /// </summary>
     public OcaNumericObserver GetObject() {
       return (OcaNumericObserver)o;
     }
@@ -16068,6 +16620,11 @@ namespace DeusO.AES70.Controller {
     public OcaNumericObserverProperties(OcaNumericObserver o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaLibrary" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaLibraryProperties" />.
+  /// </summary>
   public class OcaLibraryPropertiesBase : OcaAgentPropertiesBase
   {
     /// <summary>
@@ -16223,7 +16780,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -16293,6 +16850,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaLibraryProperties : OcaLibraryPropertiesBase, IRemoteProperties<OcaLibrary>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaLibrary" /> object this properties object represents.
+    /// </summary>
     public OcaLibrary GetObject() {
       return (OcaLibrary)o;
     }
@@ -16300,6 +16860,11 @@ namespace DeusO.AES70.Controller {
     public OcaLibraryProperties(OcaLibrary o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaPowerSupply" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaPowerSupplyProperties" />.
+  /// </summary>
   public class OcaPowerSupplyPropertiesBase : OcaAgentPropertiesBase
   {
     /// <summary>
@@ -16775,7 +17340,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -16910,6 +17475,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaPowerSupplyProperties : OcaPowerSupplyPropertiesBase, IRemoteProperties<OcaPowerSupply>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaPowerSupply" /> object this properties object represents.
+    /// </summary>
     public OcaPowerSupply GetObject() {
       return (OcaPowerSupply)o;
     }
@@ -16917,6 +17485,11 @@ namespace DeusO.AES70.Controller {
     public OcaPowerSupplyProperties(OcaPowerSupply o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaEventHandler" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaEventHandlerProperties" />.
+  /// </summary>
   public class OcaEventHandlerPropertiesBase : OcaAgentPropertiesBase
   {
     /// <summary>
@@ -16967,6 +17540,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaEventHandlerProperties : OcaEventHandlerPropertiesBase, IRemoteProperties<OcaEventHandler>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaEventHandler" /> object this properties object represents.
+    /// </summary>
     public OcaEventHandler GetObject() {
       return (OcaEventHandler)o;
     }
@@ -16974,6 +17550,11 @@ namespace DeusO.AES70.Controller {
     public OcaEventHandlerProperties(OcaEventHandler o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaNumericObserverList" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaNumericObserverListProperties" />.
+  /// </summary>
   public class OcaNumericObserverListPropertiesBase : OcaAgentPropertiesBase
   {
     /// <summary>
@@ -17483,7 +18064,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -17618,6 +18199,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaNumericObserverListProperties : OcaNumericObserverListPropertiesBase, IRemoteProperties<OcaNumericObserverList>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaNumericObserverList" /> object this properties object represents.
+    /// </summary>
     public OcaNumericObserverList GetObject() {
       return (OcaNumericObserverList)o;
     }
@@ -17625,6 +18209,11 @@ namespace DeusO.AES70.Controller {
     public OcaNumericObserverListProperties(OcaNumericObserverList o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaTask" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaTaskProperties" />.
+  /// </summary>
   public class OcaTaskPropertiesBase : OcaAgentPropertiesBase
   {
     /// <summary>
@@ -18134,7 +18723,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -18269,6 +18858,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTaskProperties : OcaTaskPropertiesBase, IRemoteProperties<OcaTask>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaTask" /> object this properties object represents.
+    /// </summary>
     public OcaTask GetObject() {
       return (OcaTask)o;
     }
@@ -18276,6 +18868,11 @@ namespace DeusO.AES70.Controller {
     public OcaTaskProperties(OcaTask o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaTaskFactory" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaTaskFactoryProperties" />.
+  /// </summary>
   public class OcaTaskFactoryPropertiesBase : OcaAgentPropertiesBase
   {
     /// <summary>
@@ -18581,7 +19178,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -18677,6 +19274,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTaskFactoryProperties : OcaTaskFactoryPropertiesBase, IRemoteProperties<OcaTaskFactory>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaTaskFactory" /> object this properties object represents.
+    /// </summary>
     public OcaTaskFactory GetObject() {
       return (OcaTaskFactory)o;
     }
@@ -18684,6 +19284,11 @@ namespace DeusO.AES70.Controller {
     public OcaTaskFactoryProperties(OcaTaskFactory o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaTaskGroup" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaTaskGroupProperties" />.
+  /// </summary>
   public class OcaTaskGroupPropertiesBase : OcaAgentPropertiesBase
   {
     /// <summary>
@@ -18827,7 +19432,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -18897,6 +19502,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTaskGroupProperties : OcaTaskGroupPropertiesBase, IRemoteProperties<OcaTaskGroup>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaTaskGroup" /> object this properties object represents.
+    /// </summary>
     public OcaTaskGroup GetObject() {
       return (OcaTaskGroup)o;
     }
@@ -18904,6 +19512,11 @@ namespace DeusO.AES70.Controller {
     public OcaTaskGroupProperties(OcaTaskGroup o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaRamperTask" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaRamperTaskProperties" />.
+  /// </summary>
   public class OcaRamperTaskPropertiesBase : OcaTaskPropertiesBase
   {
     /// <summary>
@@ -19122,7 +19735,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
       {
@@ -19205,6 +19818,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaRamperTaskProperties : OcaRamperTaskPropertiesBase, IRemoteProperties<OcaRamperTask>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaRamperTask" /> object this properties object represents.
+    /// </summary>
     public OcaRamperTask GetObject() {
       return (OcaRamperTask)o;
     }
@@ -19212,6 +19828,11 @@ namespace DeusO.AES70.Controller {
     public OcaRamperTaskProperties(OcaRamperTask o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaMediaClock3" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaMediaClock3Properties" />.
+  /// </summary>
   public class OcaMediaClock3PropertiesBase : OcaAgentPropertiesBase
   {
     /// <summary>
@@ -19497,7 +20118,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -19581,6 +20202,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaMediaClock3Properties : OcaMediaClock3PropertiesBase, IRemoteProperties<OcaMediaClock3>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaMediaClock3" /> object this properties object represents.
+    /// </summary>
     public OcaMediaClock3 GetObject() {
       return (OcaMediaClock3)o;
     }
@@ -19588,6 +20212,11 @@ namespace DeusO.AES70.Controller {
     public OcaMediaClock3Properties(OcaMediaClock3 o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaTimeSource" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaTimeSourceProperties" />.
+  /// </summary>
   public class OcaTimeSourcePropertiesBase : OcaAgentPropertiesBase
   {
     /// <summary>
@@ -20001,7 +20630,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -20123,6 +20752,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTimeSourceProperties : OcaTimeSourcePropertiesBase, IRemoteProperties<OcaTimeSource>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaTimeSource" /> object this properties object represents.
+    /// </summary>
     public OcaTimeSource GetObject() {
       return (OcaTimeSource)o;
     }
@@ -20130,6 +20762,11 @@ namespace DeusO.AES70.Controller {
     public OcaTimeSourceProperties(OcaTimeSource o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaPhysicalPosition" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaPhysicalPositionProperties" />.
+  /// </summary>
   public class OcaPhysicalPositionPropertiesBase : OcaAgentPropertiesBase
   {
     /// <summary>
@@ -20286,7 +20923,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -20356,6 +20993,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaPhysicalPositionProperties : OcaPhysicalPositionPropertiesBase, IRemoteProperties<OcaPhysicalPosition>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaPhysicalPosition" /> object this properties object represents.
+    /// </summary>
     public OcaPhysicalPosition GetObject() {
       return (OcaPhysicalPosition)o;
     }
@@ -20363,6 +21003,11 @@ namespace DeusO.AES70.Controller {
     public OcaPhysicalPositionProperties(OcaPhysicalPosition o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaApplicationNetwork" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaApplicationNetworkProperties" />.
+  /// </summary>
   public class OcaApplicationNetworkPropertiesBase : OcaRootPropertiesBase
   {
     /// <summary>
@@ -20778,7 +21423,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 2) return;
       if (ID.DefLevel < 2)
       {
@@ -20900,6 +21545,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaApplicationNetworkProperties : OcaApplicationNetworkPropertiesBase, IRemoteProperties<OcaApplicationNetwork>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaApplicationNetwork" /> object this properties object represents.
+    /// </summary>
     public OcaApplicationNetwork GetObject() {
       return (OcaApplicationNetwork)o;
     }
@@ -20907,6 +21555,11 @@ namespace DeusO.AES70.Controller {
     public OcaApplicationNetworkProperties(OcaApplicationNetwork o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaControlNetwork" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaControlNetworkProperties" />.
+  /// </summary>
   public class OcaControlNetworkPropertiesBase : OcaApplicationNetworkPropertiesBase
   {
     /// <summary>
@@ -20985,7 +21638,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -21042,6 +21695,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaControlNetworkProperties : OcaControlNetworkPropertiesBase, IRemoteProperties<OcaControlNetwork>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaControlNetwork" /> object this properties object represents.
+    /// </summary>
     public OcaControlNetwork GetObject() {
       return (OcaControlNetwork)o;
     }
@@ -21049,6 +21705,11 @@ namespace DeusO.AES70.Controller {
     public OcaControlNetworkProperties(OcaControlNetwork o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaMediaTransportNetwork" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaMediaTransportNetworkProperties" />.
+  /// </summary>
   public class OcaMediaTransportNetworkPropertiesBase : OcaApplicationNetworkPropertiesBase
   {
     /// <summary>
@@ -21743,7 +22404,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -21893,6 +22554,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaMediaTransportNetworkProperties : OcaMediaTransportNetworkPropertiesBase, IRemoteProperties<OcaMediaTransportNetwork>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaMediaTransportNetwork" /> object this properties object represents.
+    /// </summary>
     public OcaMediaTransportNetwork GetObject() {
       return (OcaMediaTransportNetwork)o;
     }
@@ -21900,6 +22564,11 @@ namespace DeusO.AES70.Controller {
     public OcaMediaTransportNetworkProperties(OcaMediaTransportNetwork o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaManager" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaManagerProperties" />.
+  /// </summary>
   public class OcaManagerPropertiesBase : OcaRootPropertiesBase
   {
     /// <summary>
@@ -21950,6 +22619,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaManagerProperties : OcaManagerPropertiesBase, IRemoteProperties<OcaManager>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaManager" /> object this properties object represents.
+    /// </summary>
     public OcaManager GetObject() {
       return (OcaManager)o;
     }
@@ -21957,6 +22629,11 @@ namespace DeusO.AES70.Controller {
     public OcaManagerProperties(OcaManager o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaDeviceManager" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaDeviceManagerProperties" />.
+  /// </summary>
   public class OcaDeviceManagerPropertiesBase : OcaManagerPropertiesBase
   {
     /// <summary>
@@ -22836,7 +23513,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -23049,6 +23726,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDeviceManagerProperties : OcaDeviceManagerPropertiesBase, IRemoteProperties<OcaDeviceManager>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaDeviceManager" /> object this properties object represents.
+    /// </summary>
     public OcaDeviceManager GetObject() {
       return (OcaDeviceManager)o;
     }
@@ -23056,6 +23736,11 @@ namespace DeusO.AES70.Controller {
     public OcaDeviceManagerProperties(OcaDeviceManager o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaSecurityManager" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaSecurityManagerProperties" />.
+  /// </summary>
   public class OcaSecurityManagerPropertiesBase : OcaManagerPropertiesBase
   {
     /// <summary>
@@ -23111,6 +23796,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSecurityManagerProperties : OcaSecurityManagerPropertiesBase, IRemoteProperties<OcaSecurityManager>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaSecurityManager" /> object this properties object represents.
+    /// </summary>
     public OcaSecurityManager GetObject() {
       return (OcaSecurityManager)o;
     }
@@ -23118,6 +23806,11 @@ namespace DeusO.AES70.Controller {
     public OcaSecurityManagerProperties(OcaSecurityManager o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaFirmwareManager" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaFirmwareManagerProperties" />.
+  /// </summary>
   public class OcaFirmwareManagerPropertiesBase : OcaManagerPropertiesBase
   {
     /// <summary>
@@ -23201,7 +23894,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -23258,6 +23951,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFirmwareManagerProperties : OcaFirmwareManagerPropertiesBase, IRemoteProperties<OcaFirmwareManager>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaFirmwareManager" /> object this properties object represents.
+    /// </summary>
     public OcaFirmwareManager GetObject() {
       return (OcaFirmwareManager)o;
     }
@@ -23265,6 +23961,11 @@ namespace DeusO.AES70.Controller {
     public OcaFirmwareManagerProperties(OcaFirmwareManager o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaSubscriptionManager" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaSubscriptionManagerProperties" />.
+  /// </summary>
   public class OcaSubscriptionManagerPropertiesBase : OcaManagerPropertiesBase
   {
     /// <summary>
@@ -23325,6 +24026,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSubscriptionManagerProperties : OcaSubscriptionManagerPropertiesBase, IRemoteProperties<OcaSubscriptionManager>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaSubscriptionManager" /> object this properties object represents.
+    /// </summary>
     public OcaSubscriptionManager GetObject() {
       return (OcaSubscriptionManager)o;
     }
@@ -23332,6 +24036,11 @@ namespace DeusO.AES70.Controller {
     public OcaSubscriptionManagerProperties(OcaSubscriptionManager o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaPowerManager" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaPowerManagerProperties" />.
+  /// </summary>
   public class OcaPowerManagerPropertiesBase : OcaManagerPropertiesBase
   {
     /// <summary>
@@ -23617,7 +24326,7 @@ namespace DeusO.AES70.Controller {
     // private OcaPowerState? _TargetState;
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -23713,6 +24422,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaPowerManagerProperties : OcaPowerManagerPropertiesBase, IRemoteProperties<OcaPowerManager>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaPowerManager" /> object this properties object represents.
+    /// </summary>
     public OcaPowerManager GetObject() {
       return (OcaPowerManager)o;
     }
@@ -23720,6 +24432,11 @@ namespace DeusO.AES70.Controller {
     public OcaPowerManagerProperties(OcaPowerManager o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaNetworkManager" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaNetworkManagerProperties" />.
+  /// </summary>
   public class OcaNetworkManagerPropertiesBase : OcaManagerPropertiesBase
   {
     /// <summary>
@@ -23998,7 +24715,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -24094,6 +24811,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaNetworkManagerProperties : OcaNetworkManagerPropertiesBase, IRemoteProperties<OcaNetworkManager>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaNetworkManager" /> object this properties object represents.
+    /// </summary>
     public OcaNetworkManager GetObject() {
       return (OcaNetworkManager)o;
     }
@@ -24101,6 +24821,11 @@ namespace DeusO.AES70.Controller {
     public OcaNetworkManagerProperties(OcaNetworkManager o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaMediaClockManager" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaMediaClockManagerProperties" />.
+  /// </summary>
   public class OcaMediaClockManagerPropertiesBase : OcaManagerPropertiesBase
   {
     /// <summary>
@@ -24318,7 +25043,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -24401,6 +25126,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaMediaClockManagerProperties : OcaMediaClockManagerPropertiesBase, IRemoteProperties<OcaMediaClockManager>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaMediaClockManager" /> object this properties object represents.
+    /// </summary>
     public OcaMediaClockManager GetObject() {
       return (OcaMediaClockManager)o;
     }
@@ -24408,6 +25136,11 @@ namespace DeusO.AES70.Controller {
     public OcaMediaClockManagerProperties(OcaMediaClockManager o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaLibraryManager" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaLibraryManagerProperties" />.
+  /// </summary>
   public class OcaLibraryManagerPropertiesBase : OcaManagerPropertiesBase
   {
     /// <summary>
@@ -24506,7 +25239,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -24563,6 +25296,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaLibraryManagerProperties : OcaLibraryManagerPropertiesBase, IRemoteProperties<OcaLibraryManager>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaLibraryManager" /> object this properties object represents.
+    /// </summary>
     public OcaLibraryManager GetObject() {
       return (OcaLibraryManager)o;
     }
@@ -24570,6 +25306,11 @@ namespace DeusO.AES70.Controller {
     public OcaLibraryManagerProperties(OcaLibraryManager o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaAudioProcessingManager" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaAudioProcessingManagerProperties" />.
+  /// </summary>
   public class OcaAudioProcessingManagerPropertiesBase : OcaManagerPropertiesBase
   {
     /// <summary>
@@ -24620,6 +25361,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaAudioProcessingManagerProperties : OcaAudioProcessingManagerPropertiesBase, IRemoteProperties<OcaAudioProcessingManager>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaAudioProcessingManager" /> object this properties object represents.
+    /// </summary>
     public OcaAudioProcessingManager GetObject() {
       return (OcaAudioProcessingManager)o;
     }
@@ -24627,6 +25371,11 @@ namespace DeusO.AES70.Controller {
     public OcaAudioProcessingManagerProperties(OcaAudioProcessingManager o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaDeviceTimeManager" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaDeviceTimeManagerProperties" />.
+  /// </summary>
   public class OcaDeviceTimeManagerPropertiesBase : OcaManagerPropertiesBase
   {
     /// <summary>
@@ -24778,7 +25527,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -24848,6 +25597,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDeviceTimeManagerProperties : OcaDeviceTimeManagerPropertiesBase, IRemoteProperties<OcaDeviceTimeManager>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaDeviceTimeManager" /> object this properties object represents.
+    /// </summary>
     public OcaDeviceTimeManager GetObject() {
       return (OcaDeviceTimeManager)o;
     }
@@ -24855,6 +25607,11 @@ namespace DeusO.AES70.Controller {
     public OcaDeviceTimeManagerProperties(OcaDeviceTimeManager o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaTaskManager" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaTaskManagerProperties" />.
+  /// </summary>
   public class OcaTaskManagerPropertiesBase : OcaManagerPropertiesBase
   {
     /// <summary>
@@ -25130,7 +25887,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -25226,6 +25983,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTaskManagerProperties : OcaTaskManagerPropertiesBase, IRemoteProperties<OcaTaskManager>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaTaskManager" /> object this properties object represents.
+    /// </summary>
     public OcaTaskManager GetObject() {
       return (OcaTaskManager)o;
     }
@@ -25233,6 +25993,11 @@ namespace DeusO.AES70.Controller {
     public OcaTaskManagerProperties(OcaTaskManager o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaCodingManager" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaCodingManagerProperties" />.
+  /// </summary>
   public class OcaCodingManagerPropertiesBase : OcaManagerPropertiesBase
   {
     /// <summary>
@@ -25380,7 +26145,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -25450,6 +26215,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaCodingManagerProperties : OcaCodingManagerPropertiesBase, IRemoteProperties<OcaCodingManager>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaCodingManager" /> object this properties object represents.
+    /// </summary>
     public OcaCodingManager GetObject() {
       return (OcaCodingManager)o;
     }
@@ -25457,6 +26225,11 @@ namespace DeusO.AES70.Controller {
     public OcaCodingManagerProperties(OcaCodingManager o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaDiagnosticManager" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaDiagnosticManagerProperties" />.
+  /// </summary>
   public class OcaDiagnosticManagerPropertiesBase : OcaManagerPropertiesBase
   {
     /// <summary>
@@ -25507,6 +26280,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDiagnosticManagerProperties : OcaDiagnosticManagerPropertiesBase, IRemoteProperties<OcaDiagnosticManager>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaDiagnosticManager" /> object this properties object represents.
+    /// </summary>
     public OcaDiagnosticManager GetObject() {
       return (OcaDiagnosticManager)o;
     }
@@ -25514,6 +26290,11 @@ namespace DeusO.AES70.Controller {
     public OcaDiagnosticManagerProperties(OcaDiagnosticManager o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaNetworkSignalChannel" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaNetworkSignalChannelProperties" />.
+  /// </summary>
   public class OcaNetworkSignalChannelPropertiesBase : OcaWorkerPropertiesBase
   {
     /// <summary>
@@ -25939,7 +26720,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -26061,6 +26842,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaNetworkSignalChannelProperties : OcaNetworkSignalChannelPropertiesBase, IRemoteProperties<OcaNetworkSignalChannel>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaNetworkSignalChannel" /> object this properties object represents.
+    /// </summary>
     public OcaNetworkSignalChannel GetObject() {
       return (OcaNetworkSignalChannel)o;
     }
@@ -26068,6 +26852,11 @@ namespace DeusO.AES70.Controller {
     public OcaNetworkSignalChannelProperties(OcaNetworkSignalChannel o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaNetwork" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaNetworkProperties" />.
+  /// </summary>
   public class OcaNetworkPropertiesBase : OcaAgentPropertiesBase
   {
     /// <summary>
@@ -26616,7 +27405,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -26764,6 +27553,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaNetworkProperties : OcaNetworkPropertiesBase, IRemoteProperties<OcaNetwork>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaNetwork" /> object this properties object represents.
+    /// </summary>
     public OcaNetwork GetObject() {
       return (OcaNetwork)o;
     }
@@ -26771,6 +27563,11 @@ namespace DeusO.AES70.Controller {
     public OcaNetworkProperties(OcaNetwork o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaRamper" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaRamperProperties" />.
+  /// </summary>
   public class OcaRamperPropertiesBase : OcaAgentPropertiesBase
   {
     /// <summary>
@@ -27273,7 +28070,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -27408,6 +28205,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaRamperProperties : OcaRamperPropertiesBase, IRemoteProperties<OcaRamper>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaRamper" /> object this properties object represents.
+    /// </summary>
     public OcaRamper GetObject() {
       return (OcaRamper)o;
     }
@@ -27415,6 +28215,11 @@ namespace DeusO.AES70.Controller {
     public OcaRamperProperties(OcaRamper o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaMediaClock" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaMediaClockProperties" />.
+  /// </summary>
   public class OcaMediaClockPropertiesBase : OcaAgentPropertiesBase
   {
     /// <summary>
@@ -27637,7 +28442,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -27720,6 +28525,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaMediaClockProperties : OcaMediaClockPropertiesBase, IRemoteProperties<OcaMediaClock>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaMediaClock" /> object this properties object represents.
+    /// </summary>
     public OcaMediaClock GetObject() {
       return (OcaMediaClock)o;
     }
@@ -27727,6 +28535,11 @@ namespace DeusO.AES70.Controller {
     public OcaMediaClockProperties(OcaMediaClock o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaStreamNetwork" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaStreamNetworkProperties" />.
+  /// </summary>
   public class OcaStreamNetworkPropertiesBase : OcaAgentPropertiesBase
   {
     /// <summary>
@@ -28478,7 +29291,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -28665,6 +29478,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaStreamNetworkProperties : OcaStreamNetworkPropertiesBase, IRemoteProperties<OcaStreamNetwork>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaStreamNetwork" /> object this properties object represents.
+    /// </summary>
     public OcaStreamNetwork GetObject() {
       return (OcaStreamNetwork)o;
     }
@@ -28672,6 +29488,11 @@ namespace DeusO.AES70.Controller {
     public OcaStreamNetworkProperties(OcaStreamNetwork o) : base((ObjectBase)o) { }
   }
   
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaStreamConnector" />.
+  /// This class will not be used directly, but rather it sub-class 
+  /// <see cref="OcaStreamConnectorProperties" />.
+  /// </summary>
   public class OcaStreamConnectorPropertiesBase : OcaAgentPropertiesBase
   {
     /// <summary>
@@ -29097,7 +29918,7 @@ namespace DeusO.AES70.Controller {
     }
   
   
-    public override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
       {
@@ -29219,6 +30040,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaStreamConnectorProperties : OcaStreamConnectorPropertiesBase, IRemoteProperties<OcaStreamConnector>
   {
+    /// <summary>
+    /// Returns the <see cref="OcaStreamConnector" /> object this properties object represents.
+    /// </summary>
     public OcaStreamConnector GetObject() {
       return (OcaStreamConnector)o;
     }
