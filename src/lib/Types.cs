@@ -156,6 +156,9 @@ namespace DeusO.AES70 {
       this.Count = Count;
     }
   
+    /// <summary>
+    /// Returns the first argument.
+    /// </summary>
     static public implicit operator T1(Arguments<T1> args) {
       return args.Item1;
     }
@@ -179,6 +182,9 @@ namespace DeusO.AES70 {
       this.Count = Count;
     }
   
+    /// <summary>
+    /// Returns the first argument.
+    /// </summary>
     static public implicit operator T1(Arguments<T1, T2> args) {
       return args.Item1;
     }
@@ -202,6 +208,9 @@ namespace DeusO.AES70 {
       this.Count = Count;
     }
   
+    /// <summary>
+    /// Returns the first argument.
+    /// </summary>
     static public implicit operator T1(Arguments<T1, T2, T3> args) {
       return args.Item1;
     }
@@ -225,6 +234,9 @@ namespace DeusO.AES70 {
       this.Count = Count;
     }
   
+    /// <summary>
+    /// Returns the first argument.
+    /// </summary>
     static public implicit operator T1(Arguments<T1, T2, T3, T4> args) {
       return args.Item1;
     }
@@ -248,6 +260,9 @@ namespace DeusO.AES70 {
       this.Count = Count;
     }
   
+    /// <summary>
+    /// Returns the first argument.
+    /// </summary>
     static public implicit operator T1(Arguments<T1, T2, T3, T4, T5> args) {
       return args.Item1;
     }
@@ -271,6 +286,9 @@ namespace DeusO.AES70 {
       this.Count = Count;
     }
   
+    /// <summary>
+    /// Returns the first argument.
+    /// </summary>
     static public implicit operator T1(Arguments<T1, T2, T3, T4, T5, T6> args) {
       return args.Item1;
     }
@@ -294,6 +312,9 @@ namespace DeusO.AES70 {
       this.Count = Count;
     }
   
+    /// <summary>
+    /// Returns the first argument.
+    /// </summary>
     static public implicit operator T1(Arguments<T1, T2, T3, T4, T5, T6, T7> args) {
       return args.Item1;
     }

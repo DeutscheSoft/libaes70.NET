@@ -16,11 +16,17 @@ namespace DeusO.AES70 {
     public abstract void WriteMessage(PDUType[] a);
     public abstract Task<uint> FlushAsync();
 
+    /// <summary>
+    /// Write a message.
+    /// </summary>
     public Task WriteAsync(PDUType[] a) {
       WriteMessage(a);
       return FlushAsync();
     }
 
+    /// <summary>
+    /// Write a message.
+    /// </summary>
     public Task WriteAsync(PDUType pdu) {
       PDUType[] message = { pdu };
 
@@ -28,21 +34,38 @@ namespace DeusO.AES70 {
     }
   }
 
+  /// <summary>
+  /// Connection base class for <see cref='System.IO.Stream' />
+  /// objects.
+  /// </summary>
   public class StreamConnection : Connection {
     protected System.IO.Stream stream;
 
+    /// <summary>
+    /// Create a StreamConnection for the given stream.
+    /// </summary>
     public StreamConnection(System.IO.Stream stream) {
       this.stream = stream;
     }
 
+    /// <summary>
+    /// Read a message.
+    /// </summary>
     public override Task<PDUType[]> ReadAsync() {
       return parser.ReadAsync(stream);
     }
 
+    /// <summary>
+    /// Write a message. Does not write it to the
+    /// stream until <see cref='FlushAsync' /> is called.
+    /// </summary>
     public override void WriteMessage(PDUType[] a) {
       writer.CreateMessage(a);
     }
 
+    /// <summary>
+    /// Write data to the stream.
+    /// </summary>
     public override Task<uint> FlushAsync() {
       return writer.WriteAsync(stream);
     }
@@ -54,6 +77,9 @@ namespace DeusO.AES70 {
   public class TCPConnection : StreamConnection, IDisposable {
     TcpClient client;
 
+    /// <summary>
+    /// Creates a TCPConnection for the given <c>TcpClient</c>.
+    /// </summary>
     public TCPConnection(TcpClient client) : base(client.GetStream()) {
       this.client = client;
     }
@@ -72,7 +98,14 @@ namespace DeusO.AES70 {
       return new TCPConnection(client);
     }
 
+    /// <summary>
+    /// Message callback will be called when a message arrives on this connection.
+    /// </summary>
     public delegate void MessageCallback(PDUType[] message, object state);
+
+    /// <summary>
+    /// Close callback will be called when the connection was closed.
+    /// </summary>
     public delegate void CloseCallback(object state, Exception e);
 
     private object CallbackState;
@@ -137,11 +170,14 @@ namespace DeusO.AES70 {
       con.KeepaliveTimeout();
     }
 
+    /// <summary>
+    /// Send a keepalive message.
+    /// </summary>
     public void SendKeepalive() {
       SendMessage(keepalive_msg);
     }
 
-    public void KeepaliveTimeout() {
+    internal void KeepaliveTimeout() {
       OnClosed(new Exception("Timeout."));
       Close();
     }
@@ -303,11 +339,16 @@ namespace DeusO.AES70 {
       SendMessage(a);
     }
 
+    /// <summary>
+    /// Close the connection.
+    /// </summary>
     public void Close() {
       client.Close();
     }
 
-
+    /// <summary>
+    /// Release all resources.
+    /// </summary>
     public void Dispose() {
       Close();
     }
