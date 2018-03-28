@@ -43,3 +43,4 @@ release:
 	rm -rf ../libaes70.NET-$(DATE) || 0
 	(cd .. && git clone libaes70.NET libaes70.NET-$(DATE))
 	rm -rf ../libaes70.NET-$(DATE)/.git
+	(cd .. && zip -r libaes70.NET-$(DATE).zip libaes70.NET-$(DATE))
