@@ -15072,6 +15072,11 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 4 };
   
+    /// <summary>
+    /// Identifies the interface version of the class. Any change to the class
+    /// definition leads to a higher class version. This property is an
+    /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private OcaProtoPort[] _ProtoPorts;
@@ -19909,6 +19914,11 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 14 };
   
+    /// <summary>
+    /// Identifies the interface version of the class. Any change to the class
+    /// definition leads to a higher class version. This property is an
+    /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
     private System.UInt16? _ID;
@@ -20471,6 +20481,11 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 15 };
   
+    /// <summary>
+    /// Identifies the interface version of the class. Any change to the class
+    /// definition leads to a higher class version. This property is an
+    /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
     private OcaMediaClockAvailability? _Availability;
@@ -20861,6 +20876,11 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 16 };
   
+    /// <summary>
+    /// Identifies the interface version of the class. Any change to the class
+    /// definition leads to a higher class version. This property is an
+    /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
     private OcaTimeSourceAvailability? _Availability;
@@ -21420,6 +21440,11 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 17 };
   
+    /// <summary>
+    /// Identifies the interface version of the class. Any change to the class
+    /// definition leads to a higher class version. This property is an
+    /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
     private System.Single[] _PositionAndRotation;
@@ -29022,6 +29047,11 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 6 };
   
+    /// <summary>
+    /// Identifies the interface version of the class. Any change to the class
+    /// definition leads to a higher class version. This property is an
+    /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     private OcaMediaClockType? _Type;

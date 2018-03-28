@@ -21,6 +21,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaRootBase : ObjectBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This is a
@@ -29,6 +30,7 @@ namespace DeusO.AES70.Controller {
     /// ClassID.
     /// </summary>
     public static readonly System.UInt16[] ClassID = { 1 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property will be
@@ -371,6 +373,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaWorkerBase : OcaRootBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This is a
@@ -378,6 +381,7 @@ namespace DeusO.AES70.Controller {
     /// override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -876,10 +880,12 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaActuatorBase : OcaWorkerBase
   {
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1 };
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
@@ -955,12 +961,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaMuteBase : OcaActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 2 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -1147,12 +1155,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaPolarityBase : OcaActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 3 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -1339,12 +1349,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSwitchBase : OcaActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 4 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -1772,12 +1784,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaGainBase : OcaActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 5 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -1983,12 +1997,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaPanBalanceBase : OcaActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 6 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -2266,12 +2282,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDelayBase : OcaActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 7 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -2477,12 +2495,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDelayExtendedBase : OcaDelayBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 7, 1 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -2720,12 +2740,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFrequencyActuatorBase : OcaActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 8 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -2931,12 +2953,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFilterClassicalBase : OcaActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 9 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -3394,12 +3418,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFilterParametricBase : OcaActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 10 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -3874,12 +3900,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFilterPolynomialBase : OcaActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 11 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -4180,12 +4208,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFilterFIRBase : OcaActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 12 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -4489,12 +4519,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFilterArbitraryCurveBase : OcaActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 13 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -4802,12 +4834,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDynamicsBase : OcaActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 14 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -5807,12 +5841,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDynamicsDetectorBase : OcaActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 15 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -6215,12 +6251,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDynamicsCurveBase : OcaActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 16 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -6827,12 +6865,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSignalGeneratorBase : OcaActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 17 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -7471,12 +7511,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSignalInputBase : OcaActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 18 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -7556,12 +7598,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSignalOutputBase : OcaActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 19 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -7641,12 +7685,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTemperatureActuatorBase : OcaActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 20 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -7852,12 +7898,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaIdentificationActuatorBase : OcaActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 21 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -8048,10 +8096,12 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSummingPointBase : OcaActuatorBase
   {
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 22 };
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
@@ -8126,12 +8176,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBasicActuatorBase : OcaActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -8207,12 +8259,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBooleanActuatorBase : OcaBasicActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 1 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -8399,12 +8453,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt8ActuatorBase : OcaBasicActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 2 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -8610,12 +8666,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt16ActuatorBase : OcaBasicActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 3 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -8821,12 +8879,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt32ActuatorBase : OcaBasicActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 4 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -9032,12 +9092,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt64ActuatorBase : OcaBasicActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 5 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -9243,12 +9305,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint8ActuatorBase : OcaBasicActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 6 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -9454,12 +9518,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint16ActuatorBase : OcaBasicActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 7 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -9665,12 +9731,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint32ActuatorBase : OcaBasicActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 8 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version.
@@ -9875,12 +9943,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint64ActuatorBase : OcaBasicActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 9 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -10086,12 +10156,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFloat32ActuatorBase : OcaBasicActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 10 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -10297,12 +10369,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFloat64ActuatorBase : OcaBasicActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 11 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -10508,12 +10582,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaStringActuatorBase : OcaBasicActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 12 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -10722,12 +10798,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBitstringActuatorBase : OcaBasicActuatorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 13 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -10992,6 +11070,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSensorBase : OcaWorkerBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This is a
@@ -10999,6 +11078,7 @@ namespace DeusO.AES70.Controller {
     /// override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -11158,12 +11238,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaLevelSensorBase : OcaSensorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 2 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -11342,12 +11424,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaAudioLevelSensorBase : OcaLevelSensorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 2, 1 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -11537,12 +11621,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTimeIntervalSensorBase : OcaSensorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 3 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -11721,12 +11807,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFrequencySensorBase : OcaSensorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 4 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -11905,12 +11993,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTemperatureSensorBase : OcaSensorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 5 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -12089,12 +12179,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaIdentificationSensorBase : OcaSensorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 6 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -12210,12 +12302,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaVoltageSensorBase : OcaSensorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 7 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -12394,12 +12488,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaCurrentSensorBase : OcaSensorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 8 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -12578,12 +12674,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaImpedanceSensorBase : OcaSensorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 10 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -12762,12 +12860,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBasicSensorBase : OcaSensorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -12843,12 +12943,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBooleanSensorBase : OcaBasicSensorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 1 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -13008,12 +13110,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt8SensorBase : OcaBasicSensorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 2 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -13192,12 +13296,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt16SensorBase : OcaBasicSensorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 3 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -13376,12 +13482,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt32SensorBase : OcaBasicSensorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 4 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -13560,12 +13668,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt64SensorBase : OcaBasicSensorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 5 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -13744,12 +13854,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint8SensorBase : OcaBasicSensorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 6 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -13928,12 +14040,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint16SensorBase : OcaBasicSensorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 7 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -14112,12 +14226,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint32SensorBase : OcaBasicSensorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 8 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -14296,12 +14412,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint64SensorBase : OcaBasicSensorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 9 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -14480,12 +14598,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFloat32SensorBase : OcaBasicSensorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 10 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -14664,12 +14784,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFloat64SensorBase : OcaBasicSensorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 11 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -14848,12 +14970,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaStringSensorBase : OcaBasicSensorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 12 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -15066,12 +15190,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBitstringSensorBase : OcaBasicSensorBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 13 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -15280,6 +15406,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBlockBase : OcaWorkerBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This is a
@@ -15287,6 +15414,7 @@ namespace DeusO.AES70.Controller {
     /// override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 3 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -15968,10 +16096,17 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBlockFactoryBase : OcaWorkerBase
   {
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 4 };
+  
+    /// <summary>
+    /// Identifies the interface version of the class. Any change to the class
+    /// definition leads to a higher class version. This property is an
+    /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     /// <summary>
@@ -16429,12 +16564,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaMatrixBase : OcaWorkerBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 5 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -17087,12 +17224,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaAgentBase : OcaRootBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -17340,12 +17479,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaGrouperBase : OcaAgentBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 2 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -18035,12 +18176,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaNumericObserverBase : OcaAgentBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 4 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -18617,12 +18760,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaLibraryBase : OcaAgentBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 5 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -18981,12 +19126,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaPowerSupplyBase : OcaAgentBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 7 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -19329,12 +19476,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaEventHandlerBase : OcaAgentBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 8 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -19441,12 +19590,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaNumericObserverListBase : OcaAgentBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 9 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -20042,10 +20193,12 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTaskBase : OcaAgentBase
   {
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 12 };
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
@@ -20593,10 +20746,12 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTaskFactoryBase : OcaAgentBase
   {
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 13 };
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
@@ -21008,10 +21163,17 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTaskGroupBase : OcaAgentBase
   {
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 14 };
+  
+    /// <summary>
+    /// Identifies the interface version of the class. Any change to the class
+    /// definition leads to a higher class version. This property is an
+    /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
     /// <summary>
@@ -21306,10 +21468,12 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaRamperTaskBase : OcaTaskBase
   {
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 12, 1 };
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
@@ -21612,10 +21776,17 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaMediaClock3Base : OcaAgentBase
   {
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 15 };
+  
+    /// <summary>
+    /// Identifies the interface version of the class. Any change to the class
+    /// definition leads to a higher class version. This property is an
+    /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
     /// <summary>
@@ -21952,10 +22123,17 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTimeSourceBase : OcaAgentBase
   {
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 16 };
+  
+    /// <summary>
+    /// Identifies the interface version of the class. Any change to the class
+    /// definition leads to a higher class version. This property is an
+    /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
     /// <summary>
@@ -22370,10 +22548,17 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaPhysicalPositionBase : OcaAgentBase
   {
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 17 };
+  
+    /// <summary>
+    /// Identifies the interface version of the class. Any change to the class
+    /// definition leads to a higher class version. This property is an
+    /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
     /// <summary>
@@ -22630,10 +22815,12 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaApplicationNetworkBase : OcaRootBase
   {
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 4 };
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
@@ -23039,10 +23226,12 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaControlNetworkBase : OcaApplicationNetworkBase
   {
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 4, 1 };
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
@@ -23197,10 +23386,12 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaMediaTransportNetworkBase : OcaApplicationNetworkBase
   {
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 4, 2 };
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
@@ -24165,12 +24356,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaManagerBase : OcaRootBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -24249,12 +24442,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDeviceManagerBase : OcaManagerBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 1 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -24923,12 +25118,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSecurityManagerBase : OcaManagerBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 2 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -25188,12 +25385,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFirmwareManagerBase : OcaManagerBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 3 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -25565,12 +25764,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSubscriptionManagerBase : OcaManagerBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 4 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -26000,12 +26201,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaPowerManagerBase : OcaManagerBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 5 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -26311,12 +26514,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaNetworkManagerBase : OcaManagerBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 6 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -26564,12 +26769,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaMediaClockManagerBase : OcaManagerBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 7 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -26789,12 +26996,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaLibraryManagerBase : OcaManagerBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 8 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -27106,12 +27315,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaAudioProcessingManagerBase : OcaManagerBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 9 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -27190,12 +27401,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDeviceTimeManagerBase : OcaManagerBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 10 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -27464,12 +27677,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTaskManagerBase : OcaManagerBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 11 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -27804,12 +28019,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaCodingManagerBase : OcaManagerBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 12 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -27998,12 +28215,14 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDiagnosticManagerBase : OcaManagerBase
   {
+  
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
     /// property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 13 };
+  
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -28113,10 +28332,12 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaNetworkSignalChannelBase : OcaWorkerBase
   {
+  
     /// <summary>
     /// ID of this class
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 6 };
+  
     /// <summary>
     /// Version number of this class
     /// </summary>
@@ -28559,10 +28780,12 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaNetworkBase : OcaAgentBase
   {
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 1 };
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
@@ -29008,10 +29231,12 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaRamperBase : OcaAgentBase
   {
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 3 };
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
@@ -29545,10 +29770,17 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaMediaClockBase : OcaAgentBase
   {
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 6 };
+  
+    /// <summary>
+    /// Identifies the interface version of the class. Any change to the class
+    /// definition leads to a higher class version. This property is an
+    /// override of the OcaRoot property.
+    /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
     /// <summary>
@@ -29885,10 +30117,12 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaStreamNetworkBase : OcaAgentBase
   {
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 10 };
+  
     /// <summary>
     /// This property is an override of the OcaRoot property.
     /// </summary>
@@ -30569,10 +30803,12 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaStreamConnectorBase : OcaAgentBase
   {
+  
     /// <summary>
     /// ID of this class
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 11 };
+  
     /// <summary>
     /// Version number of this class
     /// </summary>
