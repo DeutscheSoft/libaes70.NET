@@ -1388,18 +1388,57 @@ namespace DeusO.AES70 {
   }
   
   public static class OcaManagerDefaultObjectNumbers {
+    /// <summary>
+    /// The object number of the <see cref='OcaDeviceManager' />.
+    /// </summary>
     public const uint DeviceManager = 1;
+    /// <summary>
+    /// The object number of the <see cref='OcaSecurityManager' />.
+    /// </summary>
     public const uint SecurityManager = 2;
+    /// <summary>
+    /// The object number of the <see cref='OcaFirmwareManager' />.
+    /// </summary>
     public const uint FirmwareManager = 3;
+    /// <summary>
+    /// The object number of the <see cref='OcaSubscriptionManager' />.
+    /// </summary>
     public const uint SubscriptionManager = 4;
+    /// <summary>
+    /// The object number of the <see cref='OcaPowerManager' />.
+    /// </summary>
     public const uint PowerManager = 5;
+    /// <summary>
+    /// The object number of the <see cref='OcaNetworkManager' />.
+    /// </summary>
     public const uint NetworkManager = 6;
+    /// <summary>
+    /// The object number of the <see cref='OcaMediaClockManager' />.
+    /// </summary>
     public const uint MediaClockManager = 7;
+    /// <summary>
+    /// The object number of the <see cref='OcaLibraryManager' />.
+    /// </summary>
     public const uint LibraryManager = 8;
+    /// <summary>
+    /// The object number of the <see cref='OcaAudioProcessingManager' />.
+    /// </summary>
     public const uint AudioProcessingManager = 9;
+    /// <summary>
+    /// The object number of the <see cref='OcaDeviceTimeManager' />.
+    /// </summary>
     public const uint DeviceTimeManager = 10;
+    /// <summary>
+    /// The object number of the <see cref='OcaTaskManager' />.
+    /// </summary>
     public const uint TaskManager = 11;
+    /// <summary>
+    /// The object number of the <see cref='OcaCodingManager' />.
+    /// </summary>
     public const uint CodingManager = 12;
+    /// <summary>
+    /// The object number of the <see cref='OcaDiagnosticManager' />.
+    /// </summary>
     public const uint DiagnosticManager = 13;
   }
   
@@ -2126,18 +2165,19 @@ namespace DeusO.AES70 {
   /// <summary>
   /// A single-channel or multichannel connection between a local media
   /// connector (i.e. OcaMedia(Source/Sink)Connector instance) of an
-  /// OcaMediaTransportNetwork object in this node and another ("remote")
-  /// media source or sink. Normally, the remote source or sink is in
-  /// another node. The remote end may or may not be an OCA-compliant
-  /// device. A connection is unidirectional. Its direction is determined by
-  /// the connector that owns the connection. Its direction is either: 
-  /// Outbound: A signal flow from a source connector to an external
-  /// destination; or Inbound: A signal flow from an external source to a
-  /// sink connector.  An <see cref="DeusO.AES70.OcaMediaConnection" />
-  /// object may represent a connection to either a unicast or a multicast
-  /// stream. Any given OcaMedia(Source/Sink)Connector object will only have
-  /// one media connection. In non-OCA documents, connections are sometimes
-  /// referred to as streams or flows.
+  /// <see cref="DeusO.AES70.OcaMediaTransportNetwork" /> object in this
+  /// node and another ("remote") media source or sink. Normally, the remote
+  /// source or sink is in another node. The remote end may or may not be an
+  /// OCA-compliant device. A connection is unidirectional. Its direction is
+  /// determined by the connector that owns the connection. Its direction is
+  /// either:  Outbound: A signal flow from a source connector to an
+  /// external destination; or Inbound: A signal flow from an external
+  /// source to a sink connector.  An
+  /// <see cref="DeusO.AES70.OcaMediaConnection" /> object may represent a
+  /// connection to either a unicast or a multicast stream. Any given
+  /// OcaMedia(Source/Sink)Connector object will only have one media
+  /// connection. In non-OCA documents, connections are sometimes referred
+  /// to as streams or flows.
   /// </summary>
   public class OcaMediaConnection : OCP1.IDataType {
   
@@ -2247,8 +2287,9 @@ namespace DeusO.AES70 {
     public System.String CodecParameters;
   
     /// <summary>
-    /// Object number of OcaMediaClock3 object to use for this coding scheme.
-    /// May be zero if no OcaMediaClock3 object is used.
+    /// Object number of <see cref="DeusO.AES70.OcaMediaClock3" /> object to
+    /// use for this coding scheme. May be zero if no
+    /// <see cref="DeusO.AES70.OcaMediaClock3" /> object is used.
     /// </summary>
     public System.UInt32 ClockONo;
   
@@ -2364,10 +2405,9 @@ namespace DeusO.AES70 {
     /// <summary>
     /// Map of stream pins (source channels) to OCA ports (input ports) of the
     /// owning OcaMediaNetwork object. This defines what source channels are
-    /// sent to the network. A pin is identified by an
-    /// <see cref="DeusO.AES70.OcaUint16" /> with value 1..MaxPinCount. Not
-    /// having a certain pin identifier in this map means that the pin is
-    /// empty (i.e. not carrying a source channel).
+    /// sent to the network. A pin is identified by an OcaUint16 with value
+    /// 1..MaxPinCount. Not having a certain pin identifier in this map means
+    /// that the pin is empty (i.e. not carrying a source channel).
     /// </summary>
     public Dictionary<System.UInt16, OcaPortID> ChannelPinMap;
   
@@ -2517,12 +2557,11 @@ namespace DeusO.AES70 {
     /// received from the network are sent to what OCA ports. A pin can only
     /// carry one network channel, but can be sent to multiple ports. That is
     /// why this data member is a multimap, a pin identifier can map to
-    /// multiple ports. A pin is identified by an
-    /// <see cref="DeusO.AES70.OcaUint16" /> with value 1..MaxPinCount. Not
-    /// having a certain pin identifier in this map means that the pin is
-    /// empty (i.e. not carrying a sink channel). A pin identifier cannot be
-    /// part of the map more than MaxChannelsPerPin times, unless
-    /// MaxChannelsPerPin is zero.
+    /// multiple ports. A pin is identified by an OcaUint16 with value
+    /// 1..MaxPinCount. Not having a certain pin identifier in this map means
+    /// that the pin is empty (i.e. not carrying a sink channel). A pin
+    /// identifier cannot be part of the map more than MaxChannelsPerPin
+    /// times, unless MaxChannelsPerPin is zero.
     /// </summary>
     public Dictionary<System.UInt16, List<OcaPortID>> ChannelPinMap;
   
@@ -2716,7 +2755,8 @@ namespace DeusO.AES70 {
   };
   
   /// <summary>
-  /// Enum describing OcaSubscriptionManager states.
+  /// Enum describing <see cref="DeusO.AES70.OcaSubscriptionManager" />
+  /// states.
   /// </summary>
   public enum OcaSubscriptionManagerState : byte {
     /// <summary>
@@ -2741,8 +2781,8 @@ namespace DeusO.AES70 {
     public System.Single Value;
   
     /// <summary>
-    /// Reference level in dBz. See the definition of
-    /// <see cref="DeusO.AES70.OcaDBz" /> for an explanation of the dBz unit.
+    /// Reference level in dBz. See the definition of OcaDBz for an
+    /// explanation of the dBz unit.
     /// </summary>
     public System.Single Ref;
   
@@ -2807,6 +2847,9 @@ namespace DeusO.AES70 {
       return Value.GetHashCode() ^ Ref.GetHashCode();
     }
   
+    /// <summary>
+    /// Returns the numerical value.
+    /// </summary>
     static public implicit operator float(OcaDBr v)
     {
       return v.Value;
@@ -4717,11 +4760,11 @@ namespace DeusO.AES70 {
   /// </summary>
   public enum OcaGrouperMode : byte {
     /// <summary>
-    /// OcaGrouper is in master-slave mode.
+    /// <see cref="DeusO.AES70.OcaGrouper" /> is in master-slave mode.
     /// </summary>
     MasterSlave = 1,
     /// <summary>
-    /// OcaGrouper is in peer-to-peer mode.
+    /// <see cref="DeusO.AES70.OcaGrouper" /> is in peer-to-peer mode.
     /// </summary>
     PeerToPeer = 2,
   };
@@ -4841,9 +4884,9 @@ namespace DeusO.AES70 {
   };
   
   /// <summary>
-  /// States of OcaTask object. State values change as a result of the
-  /// object's having received a comment or encountering processing events
-  /// (e.g. completion).
+  /// States of <see cref="DeusO.AES70.OcaTask" /> object. State values
+  /// change as a result of the object's having received a comment or
+  /// encountering processing events (e.g. completion).
   /// </summary>
   public enum OcaTaskState : byte {
     /// <summary>
@@ -5021,16 +5064,18 @@ namespace DeusO.AES70 {
   };
   
   /// <summary>
-  /// States of OcaTaskManager object. These states represent the overall
-  /// state of task processing in the device.  Device task processing state
-  /// is Enabled by default. In Enabled state, tasks may be running.  
-  /// Device task processing state may be Disabled by the OcaTaskManager
-  /// Disable command.  The Disable command will succeed only if no tasks
-  /// are running.   Tasks may be stopped by:  passing the OcaTaskManager a
-  /// Stop or Abort command, which will stop all tasks in the device; or
-  /// passing a Stop or Abort command to each OcaTaskGroup agent, which will
-  /// stop all the tasks in the given task groups; or  passing a Stop or
-  /// Abort command to each task individually. 
+  /// States of <see cref="DeusO.AES70.OcaTaskManager" /> object. These
+  /// states represent the overall state of task processing in the device. 
+  /// Device task processing state is Enabled by default. In Enabled state,
+  /// tasks may be running.   Device task processing state may be Disabled
+  /// by the <see cref="DeusO.AES70.OcaTaskManager" /> Disable command.  The
+  /// Disable command will succeed only if no tasks are running.   Tasks may
+  /// be stopped by:  passing the <see cref="DeusO.AES70.OcaTaskManager" />
+  /// a Stop or Abort command, which will stop all tasks in the device; or
+  /// passing a Stop or Abort command to each
+  /// <see cref="DeusO.AES70.OcaTaskGroup" /> agent, which will stop all the
+  /// tasks in the given task groups; or  passing a Stop or Abort command to
+  /// each task individually. 
   /// </summary>
   public enum OcaTaskManagerState : byte {
     /// <summary>
@@ -5188,7 +5233,8 @@ namespace DeusO.AES70 {
   };
   
   /// <summary>
-  /// Descriptor of a library volume. See 03 OcaLibrary for explanation.
+  /// Descriptor of a library volume. See 03
+  /// <see cref="DeusO.AES70.OcaLibrary" /> for explanation.
   /// </summary>
   public class OcaLibVolMetadata : OCP1.IDataType {
   
@@ -5314,7 +5360,7 @@ namespace DeusO.AES70 {
   
   /// <summary>
   /// Library volume. template. Template parameter is datatype of the
-  /// volume. See 03 OcaLibrary for explanation.
+  /// volume. See 03 <see cref="DeusO.AES70.OcaLibrary" /> for explanation.
   /// </summary>
   public class OcaLibVol : OCP1.IDataType {
   
@@ -6065,21 +6111,23 @@ namespace DeusO.AES70 {
   };
   
   /// <summary>
-  /// Time mode of OcaTask agent.
+  /// Time mode of <see cref="DeusO.AES70.OcaTask" /> agent.
   /// </summary>
   public enum OcaTimeMode : byte {
     /// <summary>
-    /// OcaRamper or OcaTask time mode is absolute.
+    /// <see cref="DeusO.AES70.OcaRamper" /> or
+    /// <see cref="DeusO.AES70.OcaTask" /> time mode is absolute.
     /// </summary>
     Absolute = 1,
     /// <summary>
-    /// OcaRamper or OcaTask time mode is relative.
+    /// <see cref="DeusO.AES70.OcaRamper" /> or
+    /// <see cref="DeusO.AES70.OcaTask" /> time mode is relative.
     /// </summary>
     Relative = 2,
   };
   
   /// <summary>
-  /// Time units of OcaTask agent.
+  /// Time units of <see cref="DeusO.AES70.OcaTask" /> agent.
   /// </summary>
   public enum OcaTimeUnits : byte {
     /// <summary>
@@ -6285,14 +6333,19 @@ namespace DeusO.AES70 {
   /// transport network type, and media transport implementation. Normal
   /// usage scenarios are:  Unicast input or output: The
   /// <see cref="DeusO.AES70.OcaStream" /> object is instantiated in an
-  /// OcaStreamConnector object in the local device, and it links to an
-  /// OcaStreamConnector object in a remote device.  Multicast input: The
-  /// <see cref="DeusO.AES70.OcaStream" /> object is instantiated in an
-  /// OcaStreamConnector object in the local device, and, it may or may not
-  /// link to an OcaStreamConnector object in a remote device.  Multicast
-  /// output: The <see cref="DeusO.AES70.OcaStream" /> object is
-  /// instantiated in an OcaStreamConnector object in the local device, but
-  /// in this case does not link to any specific remote connector object.  
+  /// <see cref="DeusO.AES70.OcaStreamConnector" /> object in the local
+  /// device, and it links to an
+  /// <see cref="DeusO.AES70.OcaStreamConnector" /> object in a remote
+  /// device.  Multicast input: The <see cref="DeusO.AES70.OcaStream" />
+  /// object is instantiated in an
+  /// <see cref="DeusO.AES70.OcaStreamConnector" /> object in the local
+  /// device, and, it may or may not link to an
+  /// <see cref="DeusO.AES70.OcaStreamConnector" /> object in a remote
+  /// device.  Multicast output: The <see cref="DeusO.AES70.OcaStream" />
+  /// object is instantiated in an
+  /// <see cref="DeusO.AES70.OcaStreamConnector" /> object in the local
+  /// device, but in this case does not link to any specific remote
+  /// connector object.  
   /// </summary>
   public class OcaStreamConnectorIdentification : OCP1.IDataType {
   
@@ -6435,17 +6488,21 @@ namespace DeusO.AES70 {
   
   /// <summary>
   /// A single-channel or multichannel signal flow between a local stream
-  /// connector (i.e. OcaStreamConnector instance) of an OcaStreamNetwork
-  /// object in this node and another ("remote") stream connector. Normally,
-  /// the remote stream connector is in another node. Each stream is
-  /// unidirectional. With respect to the OcaStreamNetwork object in
-  /// question, a stream is either:  Outbound: A signal flow from an output
-  /// connector port in the OcaStreamNetwork object to an external
-  /// destination; or Inbound: A signal flow from an external source to an
-  /// input connector in the OcaStreamNetwork object.  An
+  /// connector (i.e. <see cref="DeusO.AES70.OcaStreamConnector" />
+  /// instance) of an <see cref="DeusO.AES70.OcaStreamNetwork" /> object in
+  /// this node and another ("remote") stream connector. Normally, the
+  /// remote stream connector is in another node. Each stream is
+  /// unidirectional. With respect to the
+  /// <see cref="DeusO.AES70.OcaStreamNetwork" /> object in question, a
+  /// stream is either:  Outbound: A signal flow from an output connector
+  /// port in the <see cref="DeusO.AES70.OcaStreamNetwork" /> object to an
+  /// external destination; or Inbound: A signal flow from an external
+  /// source to an input connector in the
+  /// <see cref="DeusO.AES70.OcaStreamNetwork" /> object.  An
   /// <see cref="DeusO.AES70.OcaStream" /> object may represent either a
-  /// unicast or a multicast stream. Any given OcaStreamConnector object may
-  /// support multiple outbound flows, but not multiple inbound flows.
+  /// unicast or a multicast stream. Any given
+  /// <see cref="DeusO.AES70.OcaStreamConnector" /> object may support
+  /// multiple outbound flows, but not multiple inbound flows.
   /// </summary>
   public class OcaStream : OCP1.IDataType {
   
@@ -6470,9 +6527,9 @@ namespace DeusO.AES70 {
     public System.String Label;
   
     /// <summary>
-    /// Object number of OcaStreamConnector object to which this stream is
-    /// connected. A value of zero means the stream is not connected to any
-    /// connector in this device.
+    /// Object number of <see cref="DeusO.AES70.OcaStreamConnector" /> object
+    /// to which this stream is connected. A value of zero means the stream is
+    /// not connected to any connector in this device.
     /// </summary>
     public System.UInt32 LocalConnectorONo;
   

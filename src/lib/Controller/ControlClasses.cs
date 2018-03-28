@@ -378,14 +378,14 @@ namespace DeusO.AES70.Controller {
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This is a
     /// class property instead of an object property. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -882,12 +882,14 @@ namespace DeusO.AES70.Controller {
   {
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1 };
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -965,14 +967,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 2 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -1159,14 +1162,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 3 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -1353,14 +1357,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 4 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -1788,14 +1793,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 5 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -2001,14 +2007,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 6 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -2286,14 +2293,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 7 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -2499,14 +2507,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 7, 1 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -2744,14 +2753,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 8 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -2957,14 +2967,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 9 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -3422,14 +3433,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 10 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -3904,14 +3916,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 11 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -4212,14 +4225,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 12 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -4523,14 +4537,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 13 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -4838,14 +4853,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 14 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -5780,9 +5796,10 @@ namespace DeusO.AES70.Controller {
   /// A multipurpose dynamics processor. Can be configured as compressor,
   /// limiter, expander, or gate. This class is expected to handle the
   /// majority of the basic cases. More complex devices may be described in
-  /// a different manner, using one or more OcaDynamicsDetector and
-  /// OcaDynamicsCurve objects, in conjunction with other Worker objects as
-  /// needed.
+  /// a different manner, using one or more
+  /// <see cref="DeusO.AES70.OcaDynamicsDetector" /> and
+  /// <see cref="DeusO.AES70.OcaDynamicsCurve" /> objects, in conjunction
+  /// with other Worker objects as needed.
   /// </summary>
   public class OcaDynamics : OcaDynamicsBase, IRemoteObject
   {
@@ -5845,14 +5862,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 15 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -6255,14 +6273,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 16 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -6869,14 +6888,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 17 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -7515,14 +7535,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 18 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -7537,9 +7558,9 @@ namespace DeusO.AES70.Controller {
   /// <summary>
   /// A set of one or more non-network signal inputs. Number of channels is
   /// set at construction time. This class has no native properties or
-  /// methods - they are all inherited from OcaWorker and above. It is
-  /// defined as a separate class as an aid to enumeration and signal flow
-  /// definition.
+  /// methods - they are all inherited from
+  /// <see cref="DeusO.AES70.OcaWorker" /> and above. It is defined as a
+  /// separate class as an aid to enumeration and signal flow definition.
   /// </summary>
   public class OcaSignalInput : OcaSignalInputBase, IRemoteObject
   {
@@ -7602,14 +7623,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 19 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -7624,9 +7646,9 @@ namespace DeusO.AES70.Controller {
   /// <summary>
   /// A set of one or more non-network signal outputs. Number of channels is
   /// set at construction time. This class has no native properties or
-  /// methods - they are all inherited from OcaWorker and above. It is
-  /// defined as a separate class as an aid to enumeration and signal flow
-  /// definition.
+  /// methods - they are all inherited from
+  /// <see cref="DeusO.AES70.OcaWorker" /> and above. It is defined as a
+  /// separate class as an aid to enumeration and signal flow definition.
   /// </summary>
   public class OcaSignalOutput : OcaSignalOutputBase, IRemoteObject
   {
@@ -7689,14 +7711,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 20 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -7902,14 +7925,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 21 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -8098,12 +8122,14 @@ namespace DeusO.AES70.Controller {
   {
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 22 };
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
@@ -8180,14 +8206,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -8263,14 +8290,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 1 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -8457,14 +8485,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 2 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -8670,14 +8699,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 3 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -8883,14 +8913,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 4 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -9096,14 +9127,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 5 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -9309,14 +9341,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 6 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -9522,14 +9555,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 7 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -9735,7 +9769,8 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 8 };
   
@@ -9947,14 +9982,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 9 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -10160,14 +10196,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 10 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -10373,14 +10410,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 11 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -10586,14 +10624,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 12 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -10802,14 +10841,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 13 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -11075,14 +11115,14 @@ namespace DeusO.AES70.Controller {
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This is a
     /// class property instead of an object property. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -11242,14 +11282,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 2 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -11428,14 +11469,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 2, 1 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -11560,9 +11602,9 @@ namespace DeusO.AES70.Controller {
   }
   
   /// <summary>
-  /// Child of OcaLevelSensor that returns an audio meter reading in dB
-  /// relative to a known reference level, and whose value has been
-  /// calculated by the selected averaging algorithm.
+  /// Child of <see cref="DeusO.AES70.OcaLevelSensor" /> that returns an
+  /// audio meter reading in dB relative to a known reference level, and
+  /// whose value has been calculated by the selected averaging algorithm.
   /// </summary>
   public class OcaAudioLevelSensor : OcaAudioLevelSensorBase, IRemoteObject
   {
@@ -11625,14 +11667,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 3 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -11811,14 +11854,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 4 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -11997,14 +12041,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 5 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -12183,14 +12228,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 6 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -12306,14 +12352,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 7 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
@@ -12492,14 +12539,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 8 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
@@ -12678,14 +12726,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 10 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
@@ -12864,14 +12913,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -12947,14 +12997,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 1 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -13114,14 +13165,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 2 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -13300,14 +13352,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 3 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -13486,14 +13539,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 4 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -13672,14 +13726,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 5 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -13858,14 +13913,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 6 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -14044,14 +14100,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 7 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -14230,14 +14287,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 8 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -14416,14 +14474,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 9 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -14602,14 +14661,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 10 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -14788,14 +14848,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 11 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -14974,14 +15035,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 12 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -15194,14 +15256,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 13 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -15411,14 +15474,14 @@ namespace DeusO.AES70.Controller {
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This is a
     /// class property instead of an object property. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 3 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -16098,14 +16161,15 @@ namespace DeusO.AES70.Controller {
   {
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 4 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -16568,14 +16632,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 5 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -17138,34 +17203,37 @@ namespace DeusO.AES70.Controller {
   /// must be the same for all members, and is referred to as the member
   /// class. Members are sometimes referred to as cells of the matrix. 3.
   /// One additional instance of the member class, called the matrix proxy.
-  /// Thus, the OcaMatrix instance is a container for the two-dimensional
-  /// collection of its members. Once a matrix is set up, the controller may
-  /// get and set member properties by the following procedures: Get To get
-  /// a property value of member (x1, y1): 1. Controller calls
-  /// OcaMatrix.SetXY(x1, y1). This action: - locks the OcaMatrix instance,
-  /// and - posts x1 and y1 as coordinates of the object whose property
-  /// value is to be retrieved. 2. Controller calls the matrix proxy's Get
-  /// method for the property value desired. This action causes the
-  /// OcaMatrix instance to: - decode the posted x1 and y1 values into a
-  /// member ONo. - call the given Get method for the object identified by
-  /// the decoded ONo. - aggregate the OcaResult from each Get call into a
-  /// consolidated OcaResult. - unlock the OcaMatrix instance. - return the
+  /// Thus, the <see cref="DeusO.AES70.OcaMatrix" /> instance is a container
+  /// for the two-dimensional collection of its members. Once a matrix is
+  /// set up, the controller may get and set member properties by the
+  /// following procedures: Get To get a property value of member (x1, y1):
+  /// 1. Controller calls OcaMatrix.SetXY(x1, y1). This action: - locks the
+  /// <see cref="DeusO.AES70.OcaMatrix" /> instance, and - posts x1 and y1
+  /// as coordinates of the object whose property value is to be retrieved.
+  /// 2. Controller calls the matrix proxy's Get method for the property
+  /// value desired. This action causes the
+  /// <see cref="DeusO.AES70.OcaMatrix" /> instance to: - decode the posted
+  /// x1 and y1 values into a member ONo. - call the given Get method for
+  /// the object identified by the decoded ONo. - aggregate the OcaResult
+  /// from each Get call into a consolidated OcaResult. - unlock the
+  /// <see cref="DeusO.AES70.OcaMatrix" /> instance. - return the
   /// consolidated OcaResult to the controller. Set  To set a property value
   /// of member (x1, y1), or of row (0, y1) or column (x1, 0) or whole
   /// matrix (0,0) 1. Controller calls OcaMatrix.SetXY(x1, y1). This action:
-  /// - locks the OcaMatrix instance, and - posts x1 and y1 as coordinates
-  /// of the object whose property value is to be changed. 2. Controller
-  /// calls the matrix proxy's Set method for the target property. This
-  /// action causes the OcaMatrix instance to: - decode the posted x1 and y1
-  /// values into a list of target member ONos, as follows: If x1 &gt; 0 and
-  /// y1 &gt; 0, the list will be the single ONo of the addressed cell. If
-  /// x1 = 0 and y1 &gt; 0, the list will be the list of ONos of the cells
-  /// in row y1 . If x1 &gt; 0 and y1 = 0, the list will be the list of ONos
-  /// of the cells in column x1. If x1 = 0 and y1 = 0, the list will be the
-  /// list of ONos of all cells of the matrix. - call the given Set method
-  /// for each target member in the ONo list. - aggregate the OcaResult from
-  /// each Set call into a consolidated OcaResult. - unlock the OcaMatrix
-  /// instance.
+  /// - locks the <see cref="DeusO.AES70.OcaMatrix" /> instance, and - posts
+  /// x1 and y1 as coordinates of the object whose property value is to be
+  /// changed. 2. Controller calls the matrix proxy's Set method for the
+  /// target property. This action causes the
+  /// <see cref="DeusO.AES70.OcaMatrix" /> instance to: - decode the posted
+  /// x1 and y1 values into a list of target member ONos, as follows: If x1
+  /// &gt; 0 and y1 &gt; 0, the list will be the single ONo of the addressed
+  /// cell. If x1 = 0 and y1 &gt; 0, the list will be the list of ONos of
+  /// the cells in row y1 . If x1 &gt; 0 and y1 = 0, the list will be the
+  /// list of ONos of the cells in column x1. If x1 = 0 and y1 = 0, the list
+  /// will be the list of ONos of all cells of the matrix. - call the given
+  /// Set method for each target member in the ONo list. - aggregate the
+  /// OcaResult from each Set call into a consolidated OcaResult. - unlock
+  /// the <see cref="DeusO.AES70.OcaMatrix" /> instance.
   /// </summary>
   public class OcaMatrix : OcaMatrixBase, IRemoteObject
   {
@@ -17228,14 +17296,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -17483,14 +17552,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 2 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -18054,12 +18124,12 @@ namespace DeusO.AES70.Controller {
   /// underrange conditions proactively, so that citizens are never asked to
   /// assume out of range values.  For any given grouper instance, all of
   /// its citizens will all be of the same class. Applications may have a
-  /// number of grouper instances, one for each citizen class -- an OcaGain
-  /// grouper, an <see cref="DeusO.AES70.OcaFrequency" /> grouper, etc. For
-  /// controlling each group, the grouper creates a proxy object of the same
-  /// class as its citizens, so that the same controller logic can be used
-  /// for either a group or an individual worker. It may be helpful to
-  /// visualize a grouper as a matrix whose rows are groups, columns are
+  /// number of grouper instances, one for each citizen class -- an
+  /// <see cref="DeusO.AES70.OcaGain" /> grouper, an OcaFrequency grouper,
+  /// etc. For controlling each group, the grouper creates a proxy object of
+  /// the same class as its citizens, so that the same controller logic can
+  /// be used for either a group or an individual worker. It may be helpful
+  /// to visualize a grouper as a matrix whose rows are groups, columns are
   /// citizens, and each cell contains information relating to the
   /// membership of the citizen in the group. This information is called the
   /// citizen's enrollment in the group. Mechanism Each Grouper is an
@@ -18090,11 +18160,12 @@ namespace DeusO.AES70.Controller {
   /// instance creates an object known as a group proxy. Thus, there is one
   /// group proxy instance per group. The class of the group proxy is the
   /// same as the Grouper's citizen class. For example, for a group of
-  /// OcaGain actuators, the group proxy is an OcaGain object. The purpose
-  /// of the group proxy is to allow controllers to access the group's
-  /// setpoint (for actuator groups) or reading (for sensor groups) in the
-  /// same way as they would access individual workers of the citizen class.
-  /// In peer-to-peer mode, no group proxy is created. Instead, the group
+  /// <see cref="DeusO.AES70.OcaGain" /> actuators, the group proxy is an
+  /// <see cref="DeusO.AES70.OcaGain" /> object. The purpose of the group
+  /// proxy is to allow controllers to access the group's setpoint (for
+  /// actuator groups) or reading (for sensor groups) in the same way as
+  /// they would access individual workers of the citizen class. In
+  /// peer-to-peer mode, no group proxy is created. Instead, the group
   /// setpoint is changed whenever any member's setpoint is changed. In
   /// effect, all the group's members behave as though they were group
   /// proxies. Adding Citizens New citizens may be added to a Grouper
@@ -18110,14 +18181,15 @@ namespace DeusO.AES70.Controller {
   ///  The group's saturation rules, which control handling of overrange
   /// conditions; and  Each member's aggregation rules, which determine the
   /// algorithms by which aggregate values are computed.    Scope of the
-  /// OcaGrouper Class Many aspects of groupers will vary from product to
-  /// product. OcaGrouper is an abstract class that defines common concepts
-  /// and terms for groupers, a canonical control interface, and most
-  /// aspects of membership management . However it but stops short of
-  /// specifying actual semantics. Implementations will need to define (at
-  /// least):  Saturation rules Aggregation rules Error-handling mechanisms
-  /// (e.g. what happens when a grouper loses its connection to a citizen,
-  /// and what happens when it later re-attaches) 
+  /// <see cref="DeusO.AES70.OcaGrouper" /> Class Many aspects of groupers
+  /// will vary from product to product.
+  /// <see cref="DeusO.AES70.OcaGrouper" /> is an abstract class that
+  /// defines common concepts and terms for groupers, a canonical control
+  /// interface, and most aspects of membership management . However it but
+  /// stops short of specifying actual semantics. Implementations will need
+  /// to define (at least):  Saturation rules Aggregation rules
+  /// Error-handling mechanisms (e.g. what happens when a grouper loses its
+  /// connection to a citizen, and what happens when it later re-attaches) 
   /// </summary>
   public class OcaGrouper : OcaGrouperBase, IRemoteObject
   {
@@ -18180,14 +18252,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 4 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -18672,30 +18745,30 @@ namespace DeusO.AES70.Controller {
   /// <summary>
   /// Observer of a scalar numeric or boolean property ("target property")
   /// of a specified object. Does not work for array, list, map, struct, or
-  /// string properties. OcaNumericObserver emits an Observation event under
-  /// certain conditions. There are three kinds of conditions:  Numeric
-  /// comparison. The target property value meets a certain comparison
-  /// condition. A selection of comparison operators is available. Such
-  /// observations are called "asynchronous observations".  Timer expiry.
-  /// The value of the Period property, if nonzero, is a the time interval
-  /// for the recurrent timed emission of Observation events. Such events
-  /// ("periodic observations") are emitted regardless of the target
-  /// property's value.  Combination of (1) and (2). If a numeric comparison
-  /// and a nonzero period are both specified, then the Observation event is
-  /// emitted when the timer expires and the numeric comparison is true.
-  /// Such observations are called "conditional-periodic observations". 
-  /// This is a weakly typed class. Its threshold is specified as an
-  /// <see cref="DeusO.AES70.OcaFloat64" /> number.  For unsigned integer
-  /// targets, the threshold and target are both coerced to
-  /// <see cref="DeusO.AES70.OcaUint64" /> before comparing.  For signed
-  /// integer targets, the threshold and target are both coerced to
-  /// <see cref="DeusO.AES70.OcaInt64" /> before comparing.  For boolean
-  /// values, the threshold hreshold and target are both coerced to
-  /// OcaUint8, True is assigned the value One, False is assigned the value
-  /// Zero.  Note that this coercion may result in rounding errors if the
-  /// observed datatype is of type <see cref="DeusO.AES70.OcaUint64" /> or
-  /// OcaUint64. An OcaNumericObserver instance and the property it observes
-  /// are bound at the time the OcaNumericObserver instance is constructed.
+  /// string properties. <see cref="DeusO.AES70.OcaNumericObserver" /> emits
+  /// an Observation event under certain conditions. There are three kinds
+  /// of conditions:  Numeric comparison. The target property value meets a
+  /// certain comparison condition. A selection of comparison operators is
+  /// available. Such observations are called "asynchronous observations". 
+  /// Timer expiry. The value of the Period property, if nonzero, is a the
+  /// time interval for the recurrent timed emission of Observation events.
+  /// Such events ("periodic observations") are emitted regardless of the
+  /// target property's value.  Combination of (1) and (2). If a numeric
+  /// comparison and a nonzero period are both specified, then the
+  /// Observation event is emitted when the timer expires and the numeric
+  /// comparison is true. Such observations are called "conditional-periodic
+  /// observations".  This is a weakly typed class. Its threshold is
+  /// specified as an OcaFloat64 number.  For unsigned integer targets, the
+  /// threshold and target are both coerced to OcaUint64 before comparing. 
+  /// For signed integer targets, the threshold and target are both coerced
+  /// to OcaInt64 before comparing.  For boolean values, the threshold
+  /// hreshold and target are both coerced to OcaUint8, True is assigned the
+  /// value One, False is assigned the value Zero.  Note that this coercion
+  /// may result in rounding errors if the observed datatype is of type
+  /// OcaUint64 or OcaUint64. An
+  /// <see cref="DeusO.AES70.OcaNumericObserver" /> instance and the
+  /// property it observes are bound at the time the
+  /// <see cref="DeusO.AES70.OcaNumericObserver" /> instance is constructed.
   /// For static devices, construction will occur during manufacture, or
   /// possibly during a subsequent hardware configuration step. For
   /// reconfigurable devices, construction might be done by online
@@ -18764,14 +18837,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 5 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -19130,14 +19204,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 7 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 3;
   
@@ -19480,14 +19555,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 8 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -19594,14 +19670,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 9 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -20105,30 +20182,30 @@ namespace DeusO.AES70.Controller {
   /// OcaNumericObserver, and differs from that class only in that it
   /// observes a set of properties rather than a single property. Does not
   /// work for array, list, map, struct, or string properties.
-  /// OcaNumericObserverList emits an Observation event under certain
-  /// conditions. There are three kinds of conditions:  Numeric comparison.
-  /// A target property value meets a certain comparison condition. A
-  /// selection of comparison operators is available. Such observations are
-  /// called "asynchronous observations".  Timer expiry. The value of the
-  /// Period property, if nonzero, is a the time interval for the recurrent
-  /// timed emission of Observation events. Such events ("periodic
-  /// observations") are emitted regardless of the target property's value. 
-  /// Combination of (1) and (2). If a numeric comparison and a nonzero
-  /// period are both specified, then the Observation event is emitted when
-  /// the timer expires and the numeric comparison is true for at least one
-  /// of the observed properties. Such observations are called
+  /// <see cref="DeusO.AES70.OcaNumericObserverList" /> emits an Observation
+  /// event under certain conditions. There are three kinds of conditions: 
+  /// Numeric comparison. A target property value meets a certain comparison
+  /// condition. A selection of comparison operators is available. Such
+  /// observations are called "asynchronous observations".  Timer expiry.
+  /// The value of the Period property, if nonzero, is a the time interval
+  /// for the recurrent timed emission of Observation events. Such events
+  /// ("periodic observations") are emitted regardless of the target
+  /// property's value.  Combination of (1) and (2). If a numeric comparison
+  /// and a nonzero period are both specified, then the Observation event is
+  /// emitted when the timer expires and the numeric comparison is true for
+  /// at least one of the observed properties. Such observations are called
   /// "conditional-periodic observations".  This is a weakly typed class.
-  /// Its threshold is specified as an <see cref="DeusO.AES70.OcaFloat64" />
-  /// number.  For unsigned integer targets, the threshold and target are
-  /// both coerced to <see cref="DeusO.AES70.OcaUint64" /> before comparing.
-  ///  For signed integer targets, the threshold and target are both coerced
-  /// to <see cref="DeusO.AES70.OcaInt64" /> before comparing.  For boolean
+  /// Its threshold is specified as an OcaFloat64 number.  For unsigned
+  /// integer targets, the threshold and target are both coerced to
+  /// OcaUint64 before comparing.  For signed integer targets, the threshold
+  /// and target are both coerced to OcaInt64 before comparing.  For boolean
   /// values, the threshold hreshold and target are both coerced to
   /// OcaUint8, True is assigned the value One, False is assigned the value
   /// Zero.  Note that this coercion may result in rounding errors if the
-  /// observed datatype is of type <see cref="DeusO.AES70.OcaUint64" /> or
-  /// OcaUint64. An OcaNumericObserver instance and the property it observes
-  /// are bound at the time the OcaNumericObserver instance is constructed.
+  /// observed datatype is of type OcaUint64 or OcaUint64. An
+  /// <see cref="DeusO.AES70.OcaNumericObserver" /> instance and the
+  /// property it observes are bound at the time the
+  /// <see cref="DeusO.AES70.OcaNumericObserver" /> instance is constructed.
   /// For static devices, construction will occur during manufacture, or
   /// possibly during a subsequent hardware configuration step. For
   /// reconfigurable devices, construction might be done by online
@@ -20195,12 +20272,14 @@ namespace DeusO.AES70.Controller {
   {
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 12 };
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
@@ -20399,10 +20478,10 @@ namespace DeusO.AES70.Controller {
     
     /// <summary>
     /// Gets object number of clock source (OcaTimeSource if
-    /// TimeUnits=seconds, or OcaMediaClock3 if TimeUnits=samples) . A zero
-    /// value indicates the clock source is the device's internal time or
-    /// sample clock. The return value indicates whether the object number was
-    /// successfully retrieved.
+    /// TimeUnits=seconds, or <see cref="DeusO.AES70.OcaMediaClock3" /> if
+    /// TimeUnits=samples) . A zero value indicates the clock source is the
+    /// device's internal time or sample clock. The return value indicates
+    /// whether the object number was successfully retrieved.
     /// </summary>
     public async Task<System.UInt32> GetClockONo()
     {
@@ -20421,10 +20500,10 @@ namespace DeusO.AES70.Controller {
     
     /// <summary>
     /// Sets object number of clock source (OcaTimeSource if
-    /// TimeUnits=seconds, or OcaMediaClock3 if TimeUnits=samples) . A zero
-    /// value indicates the clock source is the device's internal time or
-    /// sample clock. The return value indicates whether the object number was
-    /// successfully set.
+    /// TimeUnits=seconds, or <see cref="DeusO.AES70.OcaMediaClock3" /> if
+    /// TimeUnits=samples) . A zero value indicates the clock source is the
+    /// device's internal time or sample clock. The return value indicates
+    /// whether the object number was successfully set.
     /// </summary>
     public async Task SetClockONo(System.UInt32 ClockONo)
     {
@@ -20674,20 +20753,22 @@ namespace DeusO.AES70.Controller {
   ///  Device action that starts, executes, and (normally) stops Use cases  
   /// Ramper Show control cues MIDI notes Paging system calls Cue-oriented
   /// mixer actions (maybe only rampers, maybe not)   Simple tasks   Simple
-  /// tasks are relatively featureless actions that start/run/stop. OcaTask
-  /// would be the root class with no features other than run parameters,
-  /// status, etc. Subclasses would be defined to have specific attributes
-  /// (e.g. OcaRamper has Goal value)   Complex tasks   Complex tasks are
-  /// tasks with multiple control parameters of various types. For example,
-  /// a MIDI note task would need pitch, volume, and other parameters.
-  /// Complex tasks should not be implemented by subclassing OcaTask,
-  /// because the resulting subclasses would be too complex and too
-  /// numerous.  Instead, we propose to define a kind of task (OcaBlockTask)
-  /// that links to a block. The block can then contain the complex features
-  /// in the usual way.   Slots   Some (although not all) devices
-  /// preallocate resources for task execution. We call these resources
-  /// "slots". Slots are recorded in the collection Slots of OcaTaskManager.
-  /// A task may be automatically or manually assigned to a slot. 
+  /// tasks are relatively featureless actions that start/run/stop.
+  /// <see cref="DeusO.AES70.OcaTask" /> would be the root class with no
+  /// features other than run parameters, status, etc. Subclasses would be
+  /// defined to have specific attributes (e.g.
+  /// <see cref="DeusO.AES70.OcaRamper" /> has Goal value)   Complex tasks  
+  /// Complex tasks are tasks with multiple control parameters of various
+  /// types. For example, a MIDI note task would need pitch, volume, and
+  /// other parameters. Complex tasks should not be implemented by
+  /// subclassing OcaTask, because the resulting subclasses would be too
+  /// complex and too numerous.  Instead, we propose to define a kind of
+  /// task (OcaBlockTask) that links to a block. The block can then contain
+  /// the complex features in the usual way.   Slots   Some (although not
+  /// all) devices preallocate resources for task execution. We call these
+  /// resources "slots". Slots are recorded in the collection Slots of
+  /// OcaTaskManager. A task may be automatically or manually assigned to a
+  /// slot. 
   /// </summary>
   public class OcaTask : OcaTaskBase, IRemoteObject
   {
@@ -20748,12 +20829,14 @@ namespace DeusO.AES70.Controller {
   {
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 13 };
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
@@ -21103,8 +21186,9 @@ namespace DeusO.AES70.Controller {
   }
   
   /// <summary>
-  /// Base class for constructors of OcaTask objects. Used by the OcaBlock
-  /// method ConstructMemberUsingFactory(...) to create tasks.
+  /// Base class for constructors of <see cref="DeusO.AES70.OcaTask" />
+  /// objects. Used by the <see cref="DeusO.AES70.OcaBlock" /> method
+  /// ConstructMemberUsingFactory(...) to create tasks.
   /// </summary>
   public class OcaTaskFactory : OcaTaskFactoryBase, IRemoteObject
   {
@@ -21165,14 +21249,15 @@ namespace DeusO.AES70.Controller {
   {
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 14 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
@@ -21470,12 +21555,14 @@ namespace DeusO.AES70.Controller {
   {
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 12, 1 };
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
@@ -21711,13 +21798,12 @@ namespace DeusO.AES70.Controller {
   /// properties. Subclass of OcaTask, q.v. Contains timer features to allow
   /// ramps to start immediately or at any time in the future. This is a
   /// weakly typed class. All ramping parameters are specified as a
-  /// <see cref="DeusO.AES70.OcaFloat64" /> numbers.  For unsigned integer
-  /// targets, the ramping parameters are coerced to
-  /// <see cref="DeusO.AES70.OcaUint64" /> before comparing.  For signed
-  /// integer targets, the ramping parameters are coerced to
-  /// <see cref="DeusO.AES70.OcaInt64" /> before comparing.  For boolean
-  /// values, the the ramping parameters are coerced to OcaUint8. True is
-  /// assigned the value One, False is assigned the value Zero. 
+  /// OcaFloat64 numbers.  For unsigned integer targets, the ramping
+  /// parameters are coerced to OcaUint64 before comparing.  For signed
+  /// integer targets, the ramping parameters are coerced to OcaInt64 before
+  /// comparing.  For boolean values, the the ramping parameters are coerced
+  /// to OcaUint8. True is assigned the value One, False is assigned the
+  /// value Zero. 
   /// </summary>
   public class OcaRamperTask : OcaRamperTaskBase, IRemoteObject
   {
@@ -21778,14 +21864,15 @@ namespace DeusO.AES70.Controller {
   {
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 15 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
@@ -21843,8 +21930,8 @@ namespace DeusO.AES70.Controller {
     
     /// <summary>
     /// Gets the current clock rate and the ONo of the associated
-    /// OcaTimeSource object. The return value indicates whether the value was
-    /// successfully retrieved.
+    /// <see cref="DeusO.AES70.OcaTimeSource" /> object. The return value
+    /// indicates whether the value was successfully retrieved.
     /// </summary>
     public async Task<Arguments<OcaMediaClockRate, System.UInt32>> GetCurrentRate()
     {
@@ -21878,9 +21965,10 @@ namespace DeusO.AES70.Controller {
     }
     
     /// <summary>
-    /// Sets the clock rate and the ONo of the associated OcaTimeSource
-    /// object. The return value indicates whether the value was successfully
-    /// set. Optional method, may not be supported in all implementations.
+    /// Sets the clock rate and the ONo of the associated
+    /// <see cref="DeusO.AES70.OcaTimeSource" /> object. The return value
+    /// indicates whether the value was successfully set. Optional method, may
+    /// not be supported in all implementations.
     /// </summary>
     public async Task SetCurrentRate(OcaMediaClockRate Rate, System.UInt32 TimeSourceONo)
     {
@@ -21909,8 +21997,8 @@ namespace DeusO.AES70.Controller {
     
     /// <summary>
     /// Gets the offset of this media clock's time from that of the associated
-    /// OcaTimeSource object. The return value indicates whether the value was
-    /// successfully retrieved.
+    /// <see cref="DeusO.AES70.OcaTimeSource" /> object. The return value
+    /// indicates whether the value was successfully retrieved.
     /// </summary>
     public async Task<System.UInt64> GetOffset()
     {
@@ -21929,9 +22017,9 @@ namespace DeusO.AES70.Controller {
     
     /// <summary>
     /// Sets the offset of this media clock's time from that of the associated
-    /// OcaTimeSource object. The return value indicates whether the value was
-    /// successfully set. Optional method, may not be supported in all
-    /// implementations.
+    /// <see cref="DeusO.AES70.OcaTimeSource" /> object. The return value
+    /// indicates whether the value was successfully set. Optional method, may
+    /// not be supported in all implementations.
     /// </summary>
     public async Task SetOffset(System.UInt64 Offset)
     {
@@ -22125,14 +22213,15 @@ namespace DeusO.AES70.Controller {
   {
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 16 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
@@ -22550,14 +22639,15 @@ namespace DeusO.AES70.Controller {
   {
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 17 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
@@ -22817,12 +22907,14 @@ namespace DeusO.AES70.Controller {
   {
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 4 };
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
@@ -23228,12 +23320,14 @@ namespace DeusO.AES70.Controller {
   {
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 4, 1 };
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
@@ -23391,12 +23485,14 @@ namespace DeusO.AES70.Controller {
   {
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 4, 2 };
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
@@ -24366,14 +24462,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -24452,14 +24549,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 1 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -25128,14 +25226,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 2 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -25395,14 +25494,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 3 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -25774,14 +25874,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 4 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -26147,8 +26248,8 @@ namespace DeusO.AES70.Controller {
   /// device.  Must be instantiated once in every device that supports
   /// subscriptions.  May be instantiated at most once in any device.  If
   /// instantiated, must have object number 4.  Absence of an
-  /// OcaSubscriptionManager object signifies that the device does not
-  /// support event subscriptions.
+  /// <see cref="DeusO.AES70.OcaSubscriptionManager" /> object signifies
+  /// that the device does not support event subscriptions.
   /// </summary>
   public class OcaSubscriptionManager : OcaSubscriptionManagerBase, IRemoteObject
   {
@@ -26211,14 +26312,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 5 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -26524,15 +26626,16 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 6 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property. Version 2 adds the control and media
-    /// transport network properties and methods.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property. Version 2
+    /// adds the control and media transport network properties and methods.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -26542,9 +26645,10 @@ namespace DeusO.AES70.Controller {
     public OcaNetworkManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
-    /// Gets the list of object numbers of OcaNetwork instances in this
-    /// device. Return value indicates whether the list was successfully
-    /// retrieved. Deprecated as of OCA 1.2
+    /// Gets the list of object numbers of
+    /// <see cref="DeusO.AES70.OcaNetwork" /> instances in this device. Return
+    /// value indicates whether the list was successfully retrieved.
+    /// Deprecated as of OCA 1.2
     /// </summary>
     public async Task<System.UInt32[]> GetNetworks()
     {
@@ -26562,9 +26666,10 @@ namespace DeusO.AES70.Controller {
     }
     
     /// <summary>
-    /// Gets the list of object numbers of OcaStreamNetwork instances in this
-    /// device. Return value indicates whether list was successfully
-    /// retrieved. Deprecated as of OCA 1.4.
+    /// Gets the list of object numbers of
+    /// <see cref="DeusO.AES70.OcaStreamNetwork" /> instances in this device.
+    /// Return value indicates whether list was successfully retrieved.
+    /// Deprecated as of OCA 1.4.
     /// </summary>
     public async Task<System.UInt32[]> GetStreamNetworks()
     {
@@ -26582,9 +26687,10 @@ namespace DeusO.AES70.Controller {
     }
     
     /// <summary>
-    /// Gets the list of object numbers of OcaControlNetwork instances in this
-    /// device. Return value indicates whether list was successfully
-    /// retrieved. Introduced in version 1.4.
+    /// Gets the list of object numbers of
+    /// <see cref="DeusO.AES70.OcaControlNetwork" /> instances in this device.
+    /// Return value indicates whether list was successfully retrieved.
+    /// Introduced in version 1.4.
     /// </summary>
     public async Task<System.UInt32[]> GetControlNetworks()
     {
@@ -26602,8 +26708,9 @@ namespace DeusO.AES70.Controller {
     }
     
     /// <summary>
-    /// Gets the list of object numbers of OcaMediaTransportNetwork instances
-    /// in this device. Return value indicates whether list was successfully
+    /// Gets the list of object numbers of
+    /// <see cref="DeusO.AES70.OcaMediaTransportNetwork" /> instances in this
+    /// device. Return value indicates whether list was successfully
     /// retrieved. Introduced in version 1.4.
     /// </summary>
     public async Task<System.UInt32[]> GetMediaTransportNetworks()
@@ -26779,14 +26886,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 7 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -26796,9 +26904,10 @@ namespace DeusO.AES70.Controller {
     public OcaMediaClockManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
   
     /// <summary>
-    /// Gets the list of object numbers of OcaMediaClock instances in this
-    /// device. Return value indicates whether list was successfully
-    /// retrieved. Note: In AES70-2017, this method is deprecated.
+    /// Gets the list of object numbers of
+    /// <see cref="DeusO.AES70.OcaMediaClock" /> instances in this device.
+    /// Return value indicates whether list was successfully retrieved. Note:
+    /// In AES70-2017, this method is deprecated.
     /// </summary>
     public async Task<System.UInt32[]> GetClocks()
     {
@@ -26816,10 +26925,10 @@ namespace DeusO.AES70.Controller {
     }
     
     /// <summary>
-    /// Gets the list of media clock types supported by OcaMediaClock objects
-    /// in the device. Return value indicates whether the list was
-    /// successfully retrieved. Note : In AES70-2017, this method is
-    /// deprecated.
+    /// Gets the list of media clock types supported by
+    /// <see cref="DeusO.AES70.OcaMediaClock" /> objects in the device. Return
+    /// value indicates whether the list was successfully retrieved. Note : In
+    /// AES70-2017, this method is deprecated.
     /// </summary>
     public async Task<OcaMediaClockType[]> GetMediaClockTypesSupported()
     {
@@ -26837,9 +26946,9 @@ namespace DeusO.AES70.Controller {
     }
     
     /// <summary>
-    /// Gets the list of object numbers of OcaMediaClock3 instances in this
-    /// device. Return value indicates whether list was successfully
-    /// retrieved.
+    /// Gets the list of object numbers of
+    /// <see cref="DeusO.AES70.OcaMediaClock3" /> instances in this device.
+    /// Return value indicates whether list was successfully retrieved.
     /// </summary>
     public async Task<System.UInt32[]> GetClock3s()
     {
@@ -27006,14 +27115,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 8 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -27325,14 +27435,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 9 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -27411,14 +27522,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 10 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -27475,9 +27587,9 @@ namespace DeusO.AES70.Controller {
     }
     
     /// <summary>
-    /// Returns list of object numbers of OcaTimeSource instances in this
-    /// device. Return value indicates whether list was successfully
-    /// retrieved.
+    /// Returns list of object numbers of
+    /// <see cref="DeusO.AES70.OcaTimeSource" /> instances in this device.
+    /// Return value indicates whether list was successfully retrieved.
     /// </summary>
     public async Task<System.UInt32[]> GetTimeSources()
     {
@@ -27620,11 +27732,12 @@ namespace DeusO.AES70.Controller {
   /// clock, and that collects the device's time source objects.  Must be
   /// instantiated once in every device that has more than one time source
   /// object. In this context, a "time source object" is an instance of
-  /// OcaTimeSource or a subclass of it.    If instantiated, object number
-  /// must be 10.  Note: The clock value is accessible via Get and Set
-  /// methods, but has not been defined as a public property because its
-  /// value is volatile and should not cause property-change events. The
-  /// property TimeSources was added in version 2 of this class.
+  /// <see cref="DeusO.AES70.OcaTimeSource" /> or a subclass of it.    If
+  /// instantiated, object number must be 10.  Note: The clock value is
+  /// accessible via Get and Set methods, but has not been defined as a
+  /// public property because its value is volatile and should not cause
+  /// property-change events. The property TimeSources was added in version
+  /// 2 of this class.
   /// </summary>
   public class OcaDeviceTimeManager : OcaDeviceTimeManagerBase, IRemoteObject
   {
@@ -27687,14 +27800,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 11 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
@@ -27951,19 +28065,23 @@ namespace DeusO.AES70.Controller {
   }
   
   /// <summary>
-  /// Optional manager that collects OcaTask and OcaTaskGroup objects. Tasks
-  /// are device actions that start, execute, and (normally) stop.  May be
-  /// instantiated once in any device.    If instantiated, object number
-  /// must be 11.  OcaTaskManager offers global control over tasks in the
-  /// device.  Device task processing state is Enabled by default. In
-  /// Enabled state, tasks may be running.   Device task processing state
-  /// may be Disabled by the OcaTaskManager Disable command.  The Disable
-  /// command will succeed only if no tasks are running.   Tasks may be
-  /// stopped by:  passing the OcaTaskManager a Stop or Abort command, which
-  /// will stop all tasks in the device; or passing a Stop or Abort command
-  /// to each OcaTaskGroup agent, which will stop all the tasks in the given
-  /// task groups; or  passing a Stop or Abort command to each task
-  /// individually.  Locking the OcaTaskManager object blocks all task
+  /// Optional manager that collects <see cref="DeusO.AES70.OcaTask" /> and
+  /// <see cref="DeusO.AES70.OcaTaskGroup" /> objects. Tasks are device
+  /// actions that start, execute, and (normally) stop.  May be instantiated
+  /// once in any device.    If instantiated, object number must be 11. 
+  /// <see cref="DeusO.AES70.OcaTaskManager" /> offers global control over
+  /// tasks in the device.  Device task processing state is Enabled by
+  /// default. In Enabled state, tasks may be running.   Device task
+  /// processing state may be Disabled by the
+  /// <see cref="DeusO.AES70.OcaTaskManager" /> Disable command.  The
+  /// Disable command will succeed only if no tasks are running.   Tasks may
+  /// be stopped by:  passing the <see cref="DeusO.AES70.OcaTaskManager" />
+  /// a Stop or Abort command, which will stop all tasks in the device; or
+  /// passing a Stop or Abort command to each
+  /// <see cref="DeusO.AES70.OcaTaskGroup" /> agent, which will stop all the
+  /// tasks in the given task groups; or  passing a Stop or Abort command to
+  /// each task individually.  Locking the
+  /// <see cref="DeusO.AES70.OcaTaskManager" /> object blocks all task
   /// starting and stopping commands from controllers other than the one
   /// that owns the lock, and prevents automatic activation of prescheduled
   /// tasks. Locking does not affect execution of running tasks.
@@ -28029,14 +28147,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 12 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
@@ -28225,14 +28344,15 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
-    /// property is an override of the OcaRoot property.
+    /// property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 13 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
   
@@ -28276,10 +28396,10 @@ namespace DeusO.AES70.Controller {
   
   /// <summary>
   /// Optional manager that provides application diagnostic aids. Unlike
-  /// other manager classes, OcaDiagnosticManager may be subclassed to
-  /// provide proprietary application diagnostic enhancements.  May be
-  /// instantiated once in any device.  If instantiated, object number must
-  /// be 13. 
+  /// other manager classes, <see cref="DeusO.AES70.OcaDiagnosticManager" />
+  /// may be subclassed to provide proprietary application diagnostic
+  /// enhancements.  May be instantiated once in any device.  If
+  /// instantiated, object number must be 13. 
   /// </summary>
   public class OcaDiagnosticManager : OcaDiagnosticManagerBase, IRemoteObject
   {
@@ -28724,10 +28844,12 @@ namespace DeusO.AES70.Controller {
   /// version 3 of Connection Management (CM3) Worker that allows connection
   /// of one or more internal signal paths to a network signal channel.  For
   /// stream-oriented media connection management such as used by AVB, this
-  /// worker will be linked to an OcaStreamConnector object and to the
-  /// appropriate OcaStreamNetwork object.  For channel-oriented media
-  /// connection management, such as the Dante name-based routing mechanism,
-  /// this worker will be linked only to the OcaStreamNetwork object. 
+  /// worker will be linked to an
+  /// <see cref="DeusO.AES70.OcaStreamConnector" /> object and to the
+  /// appropriate <see cref="DeusO.AES70.OcaStreamNetwork" /> object.  For
+  /// channel-oriented media connection management, such as the Dante
+  /// name-based routing mechanism, this worker will be linked only to the
+  /// <see cref="DeusO.AES70.OcaStreamNetwork" /> object. 
   /// </summary>
   public class OcaNetworkSignalChannel : OcaNetworkSignalChannelBase, IRemoteObject
   {
@@ -28788,12 +28910,14 @@ namespace DeusO.AES70.Controller {
   {
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 1 };
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -29173,12 +29297,14 @@ namespace DeusO.AES70.Controller {
   }
   
   /// <summary>
-  /// DEPRECATED CLASS Replaced by class OcaControlNetwork in version 3 of
+  /// DEPRECATED CLASS Replaced by class
+  /// <see cref="DeusO.AES70.OcaControlNetwork" /> in version 3 of
   /// Connection Management (CM3) Abstract base class for defining network
   /// classes to which this device belongs. This class is to be used for
   /// control and monitoring networks only. For media transport networks,
   /// and for networks that combine media transport and control, the
-  /// OcaStreamNetwork class should be used instead.
+  /// <see cref="DeusO.AES70.OcaStreamNetwork" /> class should be used
+  /// instead.
   /// </summary>
   public class OcaNetwork : OcaNetworkBase, IRemoteObject
   {
@@ -29239,12 +29365,14 @@ namespace DeusO.AES70.Controller {
   {
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 3 };
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -29705,17 +29833,16 @@ namespace DeusO.AES70.Controller {
   }
   
   /// <summary>
-  /// DEPRECATED CLASS Replaced by OcaRamperTask Agent that gradually
-  /// changes a property setting from one value to another. Works on a
-  /// scalar numeric or boolean property of a specified object. Does not
-  /// work for array, list, map, struct, or string properties. Contains
-  /// timer features to allow ramps to start immediately or at any time in
-  /// the future. This is a weakly typed class. All ramping parameters are
-  /// specified as a <see cref="DeusO.AES70.OcaFloat64" /> numbers.  For
-  /// unsigned integer targets, the ramping parameters are coerced to
-  /// <see cref="DeusO.AES70.OcaUint64" /> before comparing.  For signed
-  /// integer targets, the ramping parameters are coerced to
-  /// <see cref="DeusO.AES70.OcaInt64" /> before comparing.  For boolean
+  /// DEPRECATED CLASS Replaced by <see cref="DeusO.AES70.OcaRamperTask" />
+  /// Agent that gradually changes a property setting from one value to
+  /// another. Works on a scalar numeric or boolean property of a specified
+  /// object. Does not work for array, list, map, struct, or string
+  /// properties. Contains timer features to allow ramps to start
+  /// immediately or at any time in the future. This is a weakly typed
+  /// class. All ramping parameters are specified as a OcaFloat64 numbers. 
+  /// For unsigned integer targets, the ramping parameters are coerced to
+  /// OcaUint64 before comparing.  For signed integer targets, the ramping
+  /// parameters are coerced to OcaInt64 before comparing.  For boolean
   /// values, the the ramping parameters are coerced to OcaUint8. True is
   /// assigned the value One, False is assigned the value Zero. 
   /// </summary>
@@ -29778,14 +29905,15 @@ namespace DeusO.AES70.Controller {
   {
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 6 };
   
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
-    /// override of the OcaRoot property.
+    /// override of the <see cref="DeusO.AES70.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -30063,8 +30191,8 @@ namespace DeusO.AES70.Controller {
   }
   
   /// <summary>
-  /// DEPRECATED CLASS Replaced by OcaMediaClock3 A media clock, internal or
-  /// external.
+  /// DEPRECATED CLASS Replaced by <see cref="DeusO.AES70.OcaMediaClock3" />
+  /// A media clock, internal or external.
   /// </summary>
   public class OcaMediaClock : OcaMediaClockBase, IRemoteObject
   {
@@ -30125,12 +30253,14 @@ namespace DeusO.AES70.Controller {
   {
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 10 };
   
     /// <summary>
-    /// This property is an override of the OcaRoot property.
+    /// This property is an override of the <see cref="DeusO.AES70.OcaRoot" />
+    /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
@@ -30344,14 +30474,17 @@ namespace DeusO.AES70.Controller {
     }
     
     /// <summary>
-    /// Gets the list of object numbers of Source OcaStreamConnector objects
-    /// owned by this network. Return status indicates success of the
-    /// operation. If the value of the network's MediaProtocol property is
-    /// NONE, this method will return the status value InvalidRequest. Members
-    /// are added to and deleted from this list when OcaStreamConnector
-    /// objects' Owner properties are updated, or when OcaStreamConnector
-    /// objects are deleted. For reconfigurable devices, such changes may be
-    /// initiated by controllers during device operation.
+    /// Gets the list of object numbers of Source
+    /// <see cref="DeusO.AES70.OcaStreamConnector" /> objects owned by this
+    /// network. Return status indicates success of the operation. If the
+    /// value of the network's MediaProtocol property is NONE, this method
+    /// will return the status value InvalidRequest. Members are added to and
+    /// deleted from this list when
+    /// <see cref="DeusO.AES70.OcaStreamConnector" /> objects' Owner
+    /// properties are updated, or when
+    /// <see cref="DeusO.AES70.OcaStreamConnector" /> objects are deleted. For
+    /// reconfigurable devices, such changes may be initiated by controllers
+    /// during device operation.
     /// </summary>
     public async Task<System.UInt32[]> GetStreamConnectorsSource()
     {
@@ -30369,14 +30502,17 @@ namespace DeusO.AES70.Controller {
     }
     
     /// <summary>
-    /// Sets the list of object numbers of Source OcaStreamConnector objects
-    /// owned by this network. Return status indicates success of the
-    /// operation. If the value of the network's MediaProtocol property is
-    /// NONE, this method will return the status value InvalidRequest. Members
-    /// are added to and deleted from this list when OcaStreamConnector
-    /// objects' Owner properties are updated, or when OcaStreamConnector
-    /// objects are deleted. For reconfigurable devices, such changes may be
-    /// initiated by controllers during device operation.
+    /// Sets the list of object numbers of Source
+    /// <see cref="DeusO.AES70.OcaStreamConnector" /> objects owned by this
+    /// network. Return status indicates success of the operation. If the
+    /// value of the network's MediaProtocol property is NONE, this method
+    /// will return the status value InvalidRequest. Members are added to and
+    /// deleted from this list when
+    /// <see cref="DeusO.AES70.OcaStreamConnector" /> objects' Owner
+    /// properties are updated, or when
+    /// <see cref="DeusO.AES70.OcaStreamConnector" /> objects are deleted. For
+    /// reconfigurable devices, such changes may be initiated by controllers
+    /// during device operation.
     /// </summary>
     public async Task SetStreamConnectorsSource(System.UInt32[] StreamConnectors)
     {
@@ -30402,14 +30538,17 @@ namespace DeusO.AES70.Controller {
     }
     
     /// <summary>
-    /// Gets the list of object numbers of Sink OcaStreamConnector objects
-    /// owned by this network. Return status indicates success of the
-    /// operation. If the value of the network's MediaProtocol property is
-    /// NONE, this method will return the status value InvalidRequest. Members
-    /// are added to and deleted from this list when OcaStreamConnector
-    /// objects' Owner properties are updated, or when OcaStreamConnector
-    /// objects are deleted. For reconfigurable devices, such changes may be
-    /// initiated by controllers during device operation.
+    /// Gets the list of object numbers of Sink
+    /// <see cref="DeusO.AES70.OcaStreamConnector" /> objects owned by this
+    /// network. Return status indicates success of the operation. If the
+    /// value of the network's MediaProtocol property is NONE, this method
+    /// will return the status value InvalidRequest. Members are added to and
+    /// deleted from this list when
+    /// <see cref="DeusO.AES70.OcaStreamConnector" /> objects' Owner
+    /// properties are updated, or when
+    /// <see cref="DeusO.AES70.OcaStreamConnector" /> objects are deleted. For
+    /// reconfigurable devices, such changes may be initiated by controllers
+    /// during device operation.
     /// </summary>
     public async Task<System.UInt32[]> GetStreamConnectorsSink()
     {
@@ -30427,14 +30566,17 @@ namespace DeusO.AES70.Controller {
     }
     
     /// <summary>
-    /// Sets the list of object numbers of Sink OcaStreamConnector objects
-    /// owned by this network. Return status indicates success of the
-    /// operation. If the value of the network's MediaProtocol property is
-    /// NONE, this method will return the status value InvalidRequest. Members
-    /// are added to and deleted from this list when OcaStreamConnector
-    /// objects' Owner properties are updated, or when OcaStreamConnector
-    /// objects are deleted. For reconfigurable devices, such changes may be
-    /// initiated by controllers during device operation.
+    /// Sets the list of object numbers of Sink
+    /// <see cref="DeusO.AES70.OcaStreamConnector" /> objects owned by this
+    /// network. Return status indicates success of the operation. If the
+    /// value of the network's MediaProtocol property is NONE, this method
+    /// will return the status value InvalidRequest. Members are added to and
+    /// deleted from this list when
+    /// <see cref="DeusO.AES70.OcaStreamConnector" /> objects' Owner
+    /// properties are updated, or when
+    /// <see cref="DeusO.AES70.OcaStreamConnector" /> objects are deleted. For
+    /// reconfigurable devices, such changes may be initiated by controllers
+    /// during device operation.
     /// </summary>
     public async Task SetStreamConnectorsSink(System.UInt32[] StreamConnectors)
     {
@@ -30460,14 +30602,17 @@ namespace DeusO.AES70.Controller {
     }
     
     /// <summary>
-    /// Gets the list of object numbers of Source OcaNetworkSignalChannel
-    /// objects owned by this network. Return status indicates success of the
-    /// operation. If the value of the network's MediaProtocol property is
-    /// NONE, this method will return the status value InvalidRequest. Members
-    /// are added to and deleted from this list when OcaNetworkSignalChannel
-    /// objects' Owner properties are updated, or when OcaNetworkSignalChannel
-    /// objects are deleted. For reconfigurable devices, such changes may be
-    /// initiated by controllers during device operation.
+    /// Gets the list of object numbers of Source
+    /// <see cref="DeusO.AES70.OcaNetworkSignalChannel" /> objects owned by
+    /// this network. Return status indicates success of the operation. If the
+    /// value of the network's MediaProtocol property is NONE, this method
+    /// will return the status value InvalidRequest. Members are added to and
+    /// deleted from this list when
+    /// <see cref="DeusO.AES70.OcaNetworkSignalChannel" /> objects' Owner
+    /// properties are updated, or when
+    /// <see cref="DeusO.AES70.OcaNetworkSignalChannel" /> objects are
+    /// deleted. For reconfigurable devices, such changes may be initiated by
+    /// controllers during device operation.
     /// </summary>
     public async Task<System.UInt32[]> GetSignalChannelsSource()
     {
@@ -30485,14 +30630,17 @@ namespace DeusO.AES70.Controller {
     }
     
     /// <summary>
-    /// Sets the list of object numbers of Source OcaNetworkSignalChannel
-    /// objects owned by this network. Return status indicates success of the
-    /// operation. If the value of the network's MediaProtocol property is
-    /// NONE, this method will return the status value InvalidRequest. Members
-    /// are added to and deleted from this list when OcaNetworkSignalChannel
-    /// objects' Owner properties are updated, or when OcaNetworkSignalChannel
-    /// objects are deleted. For reconfigurable devices, such changes may be
-    /// initiated by controllers during device operation.
+    /// Sets the list of object numbers of Source
+    /// <see cref="DeusO.AES70.OcaNetworkSignalChannel" /> objects owned by
+    /// this network. Return status indicates success of the operation. If the
+    /// value of the network's MediaProtocol property is NONE, this method
+    /// will return the status value InvalidRequest. Members are added to and
+    /// deleted from this list when
+    /// <see cref="DeusO.AES70.OcaNetworkSignalChannel" /> objects' Owner
+    /// properties are updated, or when
+    /// <see cref="DeusO.AES70.OcaNetworkSignalChannel" /> objects are
+    /// deleted. For reconfigurable devices, such changes may be initiated by
+    /// controllers during device operation.
     /// </summary>
     public async Task SetSignalChannelsSource(System.UInt32[] SignalChannels)
     {
@@ -30518,14 +30666,17 @@ namespace DeusO.AES70.Controller {
     }
     
     /// <summary>
-    /// Gets the list of object numbers of Sink OcaNetworkSignalChannel
-    /// objects owned by this network. Return status indicates success of the
-    /// operation. If the value of the network's MediaProtocol property is
-    /// NONE, this method will return the status value InvalidRequest. Members
-    /// are added to and deleted from this list when OcaNetworkSignalChannel
-    /// objects' Owner properties are updated, or when OcaNetworkSignalChannel
-    /// objects are deleted. For reconfigurable devices, such changes may be
-    /// initiated by controllers during device operation.
+    /// Gets the list of object numbers of Sink
+    /// <see cref="DeusO.AES70.OcaNetworkSignalChannel" /> objects owned by
+    /// this network. Return status indicates success of the operation. If the
+    /// value of the network's MediaProtocol property is NONE, this method
+    /// will return the status value InvalidRequest. Members are added to and
+    /// deleted from this list when
+    /// <see cref="DeusO.AES70.OcaNetworkSignalChannel" /> objects' Owner
+    /// properties are updated, or when
+    /// <see cref="DeusO.AES70.OcaNetworkSignalChannel" /> objects are
+    /// deleted. For reconfigurable devices, such changes may be initiated by
+    /// controllers during device operation.
     /// </summary>
     public async Task<System.UInt32[]> GetSignalChannelsSink()
     {
@@ -30543,14 +30694,17 @@ namespace DeusO.AES70.Controller {
     }
     
     /// <summary>
-    /// Sets the list of object numbers of Sink OcaNetworkSignalChannel
-    /// objects owned by this network. Return status indicates success of the
-    /// operation. If the value of the network's MediaProtocol property is
-    /// NONE, this method will return the status value InvalidRequest. Members
-    /// are added to and deleted from this list when OcaNetworkSignalChannel
-    /// objects' Owner properties are updated, or when OcaNetworkSignalChannel
-    /// objects are deleted. For reconfigurable devices, such changes may be
-    /// initiated by controllers during device operation.
+    /// Sets the list of object numbers of Sink
+    /// <see cref="DeusO.AES70.OcaNetworkSignalChannel" /> objects owned by
+    /// this network. Return status indicates success of the operation. If the
+    /// value of the network's MediaProtocol property is NONE, this method
+    /// will return the status value InvalidRequest. Members are added to and
+    /// deleted from this list when
+    /// <see cref="DeusO.AES70.OcaNetworkSignalChannel" /> objects' Owner
+    /// properties are updated, or when
+    /// <see cref="DeusO.AES70.OcaNetworkSignalChannel" /> objects are
+    /// deleted. For reconfigurable devices, such changes may be initiated by
+    /// controllers during device operation.
     /// </summary>
     public async Task SetSignalChannelsSink(System.UInt32[] SignalChannels)
     {
@@ -30744,13 +30898,14 @@ namespace DeusO.AES70.Controller {
   }
   
   /// <summary>
-  /// DEPRECATED CLASS Replaced by class OcaMediaTransportNetwork in version
-  /// 3 of Connection Management (CM3) Abstract base class for defining
-  /// network classes to which this device belongs. May be a media transport
+  /// DEPRECATED CLASS Replaced by class
+  /// <see cref="DeusO.AES70.OcaMediaTransportNetwork" /> in version 3 of
+  /// Connection Management (CM3) Abstract base class for defining network
+  /// classes to which this device belongs. May be a media transport
   /// network, a control and monitoring network, or a network that does
-  /// both. There shall be one OcaStreamNetwork instance for each network to
-  /// which the device belongs. This class may be subclassed to support
-  /// networks of various types.
+  /// both. There shall be one <see cref="DeusO.AES70.OcaStreamNetwork" />
+  /// instance for each network to which the device belongs. This class may
+  /// be subclassed to support networks of various types.
   /// </summary>
   public class OcaStreamNetwork : OcaStreamNetworkBase, IRemoteObject
   {
@@ -30902,7 +31057,8 @@ namespace DeusO.AES70.Controller {
     }
     
     /// <summary>
-    /// Gets the object number of the OcaStreamNetwork object to which this
+    /// Gets the object number of the
+    /// <see cref="DeusO.AES70.OcaStreamNetwork" /> object to which this
     /// connector belongs. Return status indicates success of operation.
     /// </summary>
     public async Task<System.UInt32> GetOwnerNetwork()
@@ -30921,9 +31077,9 @@ namespace DeusO.AES70.Controller {
     }
     
     /// <summary>
-    /// Gets the list of object numbers of OcaNetworkSignalChannel objects
-    /// connected to this connector. Return status indicates success of
-    /// operation.
+    /// Gets the list of object numbers of
+    /// <see cref="DeusO.AES70.OcaNetworkSignalChannel" /> objects connected
+    /// to this connector. Return status indicates success of operation.
     /// </summary>
     public async Task<Dictionary<System.UInt16, System.UInt32>> GetPins()
     {
@@ -31025,7 +31181,8 @@ namespace DeusO.AES70.Controller {
     }
     
     /// <summary>
-    /// Sets the object number of the OcaStreamNetwork object to which this
+    /// Sets the object number of the
+    /// <see cref="DeusO.AES70.OcaStreamNetwork" /> object to which this
     /// connector belongs. Return status indicates success of operation. Only
     /// implemented for reconfigurable devices.
     /// </summary>
@@ -31202,16 +31359,18 @@ namespace DeusO.AES70.Controller {
   /// one media channel of the stream to the interior of the device. A
   /// signal channel therefore is a Worker that contains exactly one
   /// <see cref="DeusO.AES70.OcaPort" /> data object. Each
-  /// OcaStreamConnector object belongs to a particular instance of
-  /// OcaStreamNetwork or a subclass of OcaStreamNetwork . Each
-  /// OcaStreamConnector is linked to its network through the Owner
-  /// property.  When a controller creates an OcaStreamConnector object
-  /// dynamically, the controller must store the Object Number of the
-  /// corresponding OcaStreamNetwork object in the Owner property.  Upon
-  /// receiving the Owner property change, the OcaStreamConnector object
-  /// must register itself with the given stream network object via some
-  /// internal means.  This class may be subclassed to support various
-  /// network types.  
+  /// <see cref="DeusO.AES70.OcaStreamConnector" /> object belongs to a
+  /// particular instance of <see cref="DeusO.AES70.OcaStreamNetwork" /> or
+  /// a subclass of <see cref="DeusO.AES70.OcaStreamNetwork" /> . Each
+  /// <see cref="DeusO.AES70.OcaStreamConnector" /> is linked to its network
+  /// through the Owner property.  When a controller creates an
+  /// <see cref="DeusO.AES70.OcaStreamConnector" /> object dynamically, the
+  /// controller must store the Object Number of the corresponding
+  /// <see cref="DeusO.AES70.OcaStreamNetwork" /> object in the Owner
+  /// property.  Upon receiving the Owner property change, the
+  /// <see cref="DeusO.AES70.OcaStreamConnector" /> object must register
+  /// itself with the given stream network object via some internal means. 
+  /// This class may be subclassed to support various network types.  
   /// </summary>
   public class OcaStreamConnector : OcaStreamConnectorBase, IRemoteObject
   {
