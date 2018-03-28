@@ -15,6 +15,7 @@ TEST_FILES = src/tests/microblink.cs\
 	     src/tests/print_tree.cs\
 	     src/tests/print_tree2.cs
 
+DATE=`date +%F`
 
 MCS = mcs -debug
 MONO = mono -O=-all -runtime=v4.5 --debug
@@ -37,3 +38,8 @@ tests: build/encoding_tests.exe build/connect.exe
 
 verify: tests
 	mono -O=-all build/encoding_tests.exe
+
+release:
+	rm -rf ../libaes70.NET-$(DATE) || 0
+	(cd .. && git clone libaes70.NET libaes70.NET-$(DATE))
+	rm -rf ../libaes70.NET-$(DATE)/.git
