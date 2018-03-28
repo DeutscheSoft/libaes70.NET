@@ -9,7 +9,15 @@ namespace DeusO.AES70 {
   /// Base class for representing all connection types.
   /// </summary>
   public abstract class Connection {
+
+    /// <summary>
+    /// The message parser of this connection.
+    /// </summary>
     protected MessageParser parser = new MessageParser();
+
+    /// <summary>
+    /// The message writer of this connection.
+    /// </summary>
     protected MessageWriter writer = new MessageWriter();
 
     /// <summary>
