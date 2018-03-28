@@ -5,20 +5,62 @@ using System.Threading.Tasks;
 
 namespace DeusO.AES70.Controller {
 
+  /// <summary>
+  /// Interface implemented by all remote objects.
+  /// </summary>
   public interface IRemoteObject {
+    /// <summary>
+    /// Creates a property object.
+    /// </summary>
     ObjectPropertiesBase CreateProperties();
+
+    /// <summary>
+    /// Creates a property object and synchronizes all properties.
+    /// </summary>
     Task<ObjectPropertiesBase> FetchProperties();
+
+    /// <summary>
+    /// Returns the device object.
+    /// </summary>
     Device GetDevice();
+
+    /// <summary>
+    /// Returns the OCA object number.
+    /// </summary>
     uint GetObjectNumber();
+
+    /// <summary>
+    /// Returns the list of all property names.
+    /// </summary>
     List<string> GetAllOcaPropertyNames();
+
+    /// <summary>
+    /// Returns <true> if the given property is defined
+    /// and implemented by the remote object.
+    /// </summary>
     Task<bool> PropertyExists(OcaPropertyID id);
+
+    /// <summary>
+    /// Returns <true> if the given property is defined
+    /// and implemented by the remote object.
+    /// </summary>
     Task<bool> PropertyExists(string name);
   }
 
+  /// <summary>
+  /// Interface implemented by all remote property objects.
+  /// </summary>
   public interface IRemoteProperties<T> {
+    /// <summary>
+    /// Returns the corresponding remote object instance.
+    /// </summary>
     T GetObject();
   }
 
+  /// <summary>
+  /// Generic base class used both for remote objects and their
+  /// property objects.
+  /// </summary>
   public class Base {
     protected readonly object EventLock = new object();
 
