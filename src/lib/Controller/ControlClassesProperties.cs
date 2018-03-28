@@ -214,7 +214,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -687,7 +687,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -745,7 +745,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -894,7 +894,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -1044,7 +1044,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -1291,7 +1291,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -1452,7 +1452,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -1705,7 +1705,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -1866,7 +1866,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -2026,7 +2026,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -2186,7 +2186,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -2691,7 +2691,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -3212,7 +3212,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -3464,7 +3464,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -3793,7 +3793,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -4187,7 +4187,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -5479,7 +5479,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -5915,7 +5915,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -6527,7 +6527,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -7287,7 +7287,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -7352,7 +7352,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -7409,7 +7409,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -7568,7 +7568,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -7718,7 +7718,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -7772,7 +7772,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -7829,7 +7829,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -7978,7 +7978,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -8138,7 +8138,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -8298,7 +8298,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -8458,7 +8458,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -8618,7 +8618,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -8778,7 +8778,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -8938,7 +8938,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -9097,7 +9097,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -9257,7 +9257,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -9417,7 +9417,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -9577,7 +9577,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -9727,7 +9727,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -9875,7 +9875,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -10022,7 +10022,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -10177,7 +10177,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -10329,7 +10329,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -10484,7 +10484,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -10639,7 +10639,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -10794,7 +10794,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -10852,7 +10852,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -11006,7 +11006,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -11161,7 +11161,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -11316,7 +11316,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -11374,7 +11374,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -11518,7 +11518,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -11673,7 +11673,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -11828,7 +11828,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -11983,7 +11983,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -12138,7 +12138,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -12293,7 +12293,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -12448,7 +12448,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -12603,7 +12603,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -12758,7 +12758,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -12913,7 +12913,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -13068,7 +13068,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -13295,7 +13295,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -13441,7 +13441,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -13976,7 +13976,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -14352,7 +14352,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -14773,7 +14773,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -15000,7 +15000,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -15392,7 +15392,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -16036,7 +16036,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -16273,7 +16273,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -16885,7 +16885,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -16949,7 +16949,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -17593,7 +17593,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -18244,7 +18244,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -18655,7 +18655,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -18877,7 +18877,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -19184,7 +19184,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -19560,7 +19560,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -20099,7 +20099,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -20336,7 +20336,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -20876,7 +20876,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -21023,7 +21023,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -21867,7 +21867,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -21932,7 +21932,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -23018,7 +23018,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -23093,7 +23093,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -23239,7 +23239,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -23307,7 +23307,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -23691,7 +23691,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -24072,7 +24072,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -24380,7 +24380,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -24544,7 +24544,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -24602,7 +24602,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -24828,7 +24828,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -25204,7 +25204,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -25430,7 +25430,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -25489,7 +25489,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -26037,7 +26037,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -26738,7 +26738,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -27383,7 +27383,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -27699,7 +27699,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -28636,7 +28636,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
@@ -29195,7 +29195,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns a dictionary containing all OCA properties and their values.
     /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to <see cref="null" />.
+    /// getter are set to null.
     /// </summary>
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();

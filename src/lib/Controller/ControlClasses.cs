@@ -278,7 +278,7 @@ namespace DeusO.AES70.Controller {
     }
   
     /// <summary>
-    //  Returns true if this object exists in the device.
+    ///  Returns true if this object exists in the device.
     /// </summary>
     public async Task<bool> Exists() {
       try {

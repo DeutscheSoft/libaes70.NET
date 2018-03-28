@@ -207,7 +207,7 @@ namespace DeusO.AES70.Controller {
   /// Object representing an object tree.
   /// </summary>
   /// <remarks>
-  /// This tree implements <see cref="IEnumerable<IRemoteObject>" />. The iteration
+  /// This tree implements <see cref="IEnumerable&lt;IRemoteObject&gt;" />. The iteration
   /// traverses the tree in depth-first order.
   /// </remarks>
   public class ObjectTree : IEnumerable<ObjectTree> {
