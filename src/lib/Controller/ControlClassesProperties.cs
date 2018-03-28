@@ -169,6 +169,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 1) return;
       if (ID.DefLevel < 1)
@@ -620,6 +623,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 2) return;
       if (ID.DefLevel < 2)
@@ -903,6 +909,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -1067,6 +1076,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -1308,14 +1320,12 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    /// <summary>
-    /// Vector of booleans which enable or disable corresponding switch
-    /// positions. Default values are a construction parameter. The usual
-    /// default value is True.
-    /// </summary>
     // private System.Boolean[] _PositionEnable;
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -1503,6 +1513,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -1758,6 +1771,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -1945,6 +1961,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -2119,6 +2138,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -2293,6 +2315,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -2764,6 +2789,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -3299,6 +3327,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -3445,14 +3476,8 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
-    /// <summary>
-    /// Numerator - "A"
-    /// </summary>
     // private System.Single[] _A;
   
-    /// <summary>
-    /// Denominator - "B"
-    /// </summary>
     // private System.Single[] _B;
   
     private System.Single? _SampleRate;
@@ -3601,6 +3626,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -3932,6 +3960,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -4328,6 +4359,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -5514,6 +5548,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -6084,6 +6121,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -6686,6 +6726,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -7436,6 +7479,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -7843,6 +7889,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -8007,6 +8056,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -8309,6 +8361,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -8483,6 +8538,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -8657,6 +8715,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -8831,6 +8892,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -9005,6 +9069,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -9179,6 +9246,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -9353,6 +9423,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -9526,6 +9599,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -9700,6 +9776,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -9874,6 +9953,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -10048,6 +10130,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -10142,9 +10227,6 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
-    /// <summary>
-    /// Value.
-    /// </summary>
     // private System.String _Setting;
   
     private System.UInt16? _MaxLen;
@@ -10212,6 +10294,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -10374,6 +10459,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -10535,6 +10623,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -10704,6 +10795,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -10870,6 +10964,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -11039,6 +11136,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -11208,6 +11308,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -11377,6 +11480,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -11617,6 +11723,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -11786,6 +11895,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -11955,6 +12067,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -12185,6 +12300,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -12354,6 +12472,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -12523,6 +12644,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -12692,6 +12816,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -12861,6 +12988,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -13030,6 +13160,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -13199,6 +13332,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -13368,6 +13504,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -13537,6 +13676,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -13706,6 +13848,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -13875,6 +14020,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -14104,6 +14252,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -14276,6 +14427,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 5) return;
       if (ID.DefLevel < 5)
@@ -14765,6 +14919,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -15179,6 +15336,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -15312,29 +15472,12 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
-    /// <summary>
-    /// Active column index. The active column is the column to which matrix
-    /// proxy method calls will be reflected. Value is zero-relative, i.e. the
-    /// first column is number zero. A value of 65535 means all columns in the
-    /// matrix.
-    /// </summary>
     // private System.UInt16? _X;
   
-    /// <summary>
-    /// Active row index. The active row is the row to which matrix proxy
-    /// changes will be reflected. Value is zero-relative, i.e. the first row
-    /// is number zero. A value of 65535 means all rows in the matrix.
-    /// </summary>
     // private System.UInt16? _Y;
   
-    /// <summary>
-    /// Number of columns in the matrix. Readonly in some cases.
-    /// </summary>
     // private System.UInt16? _xSize;
   
-    /// <summary>
-    /// Number of rows in the matrix. Readonly in some cases.
-    /// </summary>
     // private System.UInt16? _ySize;
   
     private System.UInt32[,] _Members;
@@ -15614,6 +15757,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -15879,6 +16025,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 2) return;
       if (ID.DefLevel < 2)
@@ -16184,10 +16333,6 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    /// <summary>
-    /// List of grouper's enrollments, i.e. which citizen(s) belong to which
-    /// group(s).
-    /// </summary>
     // private OcaGrouperEnrollment[] _Enrollments;
   
     private OcaGrouperMode? _Mode;
@@ -16261,6 +16406,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -16883,6 +17031,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -17055,9 +17206,6 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
-    /// <summary>
-    /// Datatype of library volumes: Patches or ParamSets .
-    /// </summary>
     // private OcaLibVolType? _DataType;
   
     private OcaLibAccess? _Access;
@@ -17194,6 +17342,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -17760,6 +17911,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -18496,6 +18650,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -19161,6 +19318,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -19622,6 +19782,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -19882,6 +20045,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -20191,6 +20357,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 4) return;
       if (ID.DefLevel < 4)
@@ -20373,9 +20542,6 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    /// <summary>
-    /// ONo of time source that drives this media clock.
-    /// </summary>
     // private System.UInt32? _TimeSourceONo;
   
     private System.UInt64? _Offset;
@@ -20580,6 +20746,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -21098,6 +21267,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -21397,6 +21569,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -21903,6 +22078,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 2) return;
       if (ID.DefLevel < 2)
@@ -22124,6 +22302,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -22896,6 +23077,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -23748,10 +23932,6 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    /// <summary>
-    /// True iff device is working on something and is not available for OCA
-    /// command activity. Readonly.
-    /// </summary>
     // private System.Boolean? _Busy;
   
     private OcaResetCause? _ResetCause;
@@ -24017,6 +24197,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -24267,9 +24450,6 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
-    /// <summary>
-    /// Indicates whether the OCA control data in the system is secured.
-    /// </summary>
     // private System.Boolean? _secureControlData;
   
   
@@ -24410,6 +24590,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -24504,14 +24687,6 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
-    /// <summary>
-    /// Events enabled or disabled. When events are disabled, (1) Only
-    /// notification from the subscription manager itself are sent to
-    /// subscribers, and (2) the subscription manager saves the object numbers
-    /// of all objects that raise events while notifications are disabled. The
-    /// saved numbers are eventually returned by the SynchronizeState event
-    /// that occurs when notifications are re-enabled.
-    /// </summary>
     // private OcaSubscriptionManagerState? _State;
   
   
@@ -24847,13 +25022,12 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    /// <summary>
-    /// Power state to which the device is transitioning. If no transition is
-    /// in progress, has value None. Readonly.
-    /// </summary>
     // private OcaPowerState? _TargetState;
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -25249,6 +25423,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -25583,6 +25760,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -25703,14 +25883,8 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
   
-    /// <summary>
-    /// List of all patch library object numbers in the device.
-    /// </summary>
     // private System.UInt32[] _PatchLibraries;
   
-    /// <summary>
-    /// List of all parset library object numbers in the device.
-    /// </summary>
     // private System.UInt32[] _ParsetLibraries;
   
     private System.UInt16? _CurrentPatch;
@@ -25785,6 +25959,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -26085,6 +26262,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -26451,6 +26631,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -26715,6 +26898,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -27302,6 +27488,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -27993,6 +28182,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -28664,6 +28856,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -28967,14 +29162,8 @@ namespace DeusO.AES70.Controller {
       }
     }
   
-    /// <summary>
-    /// List of supported rates
-    /// </summary>
     // private OcaMediaClockRate[] _RatesSupported;
   
-    /// <summary>
-    /// Current clock rate
-    /// </summary>
     // private OcaMediaClockRate _CurrentRate;
   
     private OcaMediaClockLockState? _LockState;
@@ -29042,6 +29231,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -29897,6 +30089,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
@@ -30530,6 +30725,9 @@ namespace DeusO.AES70.Controller {
     }
   
   
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
     protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
       if (ID.DefLevel > 3) return;
       if (ID.DefLevel < 3)
