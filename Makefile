@@ -20,6 +20,13 @@ DATE=`date +%F`
 MCS = mcs -debug
 MONO = mono -O=-all -runtime=v4.5 --debug
 
+docs/AES70.xml:
+	$(MCS) $(LIBRARY_FILES) /doc:docs/AES70.xml -t:library
+
+doc: build/AES70.dll docs/AES70.xml
+	monodocer -assembly:build/AES70.dll -importslashdoc:docs/AES70.xml -path:docs/xml -pretty
+	mdoc export-html -o docs/html docs/xml
+
 build/AES70.dll: $(LIBRARY_FILES) Makefile
 	$(MCS) -t:library $(LIBRARY_FILES) -out:$@
 
