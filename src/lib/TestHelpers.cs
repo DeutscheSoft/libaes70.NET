@@ -15,69 +15,69 @@ namespace DeusO.AES70 {
     public static System.Boolean RandomBoolean(Random random) {
       return (random.Next() & 1) == 0;
     }
-    
+
     public static byte RandomUInt8(Random random) {
       return (byte)random.Next();
     }
-    
+
     public static ushort RandomUInt16(Random random) {
       return (ushort)random.Next();
     }
-    
+
     public static uint RandomUInt32(Random random) {
       return (uint)random.Next();
     }
-    
+
     public static ulong RandomUInt64(Random random) {
       var tmp = new byte[8];
       random.NextBytes(tmp);
       return (ulong)System.BitConverter.ToInt64(tmp, 0);
     }
-    
+
     public static sbyte RandomInt8(Random random) {
       return (sbyte)RandomUInt8(random);
     }
-    
+
     public static short RandomInt16(Random random) {
       return (short)RandomUInt16(random);
     }
-    
+
     public static int RandomInt32(Random random) {
       return (int)RandomUInt32(random);
     }
-    
+
     public static long RandomInt64(Random random) {
       return (long)RandomUInt64(random);
     }
-    
+
     public static float RandomSingle(Random random) {
       return (float)random.NextDouble();
     }
-    
+
     public static double RandomDouble(Random random) {
       return random.NextDouble();
     }
-    
+
     public static byte[] RandomBlob(Random random, ushort len) {
       var tmp = new byte[len];
       random.NextBytes(tmp);
       return tmp;
     }
-    
+
     public static byte[] RandomBlob(Random random) {
       return RandomBlob(random, (ushort)(random.Next() & 0xffff));
     }
-    
+
     public static string RandomString(Random random) {
       return System.Text.Encoding.ASCII.GetString(RandomBlob(random));
     }
-    
+
     public static BitArray RandomBitstring(Random random) {
       return new BitArray(RandomBlob(random, (ushort)(random.Next() & 0xfff)));
     }
-    
+
     public delegate T RandomFunc<T>(Random random);
-    
+
     public static RandomFunc<BitArray> RandomBitstringFixedLen(ushort len) {
       return (Random random) => {
         var ret = new BitArray((int)len);
@@ -87,11 +87,11 @@ namespace DeusO.AES70 {
         return ret;
       };
     }
-    
+
     public static RandomFunc<byte[]> RandomBlobFixedLen(ushort len) {
       return (Random random) => RandomBlob(random, len);
     }
-    
+
     public static RandomFunc<T[]> RandomArray<T>(RandomFunc<T> gen) {
       return (Random random) => {
         int n = RandomUInt16(random) & 0xfff;
@@ -102,7 +102,7 @@ namespace DeusO.AES70 {
         return ret;
       };
     }
-    
+
     public static RandomFunc<T[]> RandomArrayFixedLen<T>(int N, RandomFunc<T> gen) {
       return (Random random) => {
         var ret = new T[N];
@@ -112,7 +112,7 @@ namespace DeusO.AES70 {
         return ret;
       };
     }
-    
+
     public static RandomFunc<T[,]> RandomMatrix<T>(RandomFunc<T> gen) {
       return (Random random) => {
         int n = RandomUInt16(random) & 0xff;
@@ -126,7 +126,7 @@ namespace DeusO.AES70 {
         return ret;
       };
     }
-    
+
     public static RandomFunc<Dictionary<TKey, TValue>>
       RandomMap<TKey, TValue>(RandomFunc<TKey> gen_key,
                               RandomFunc<TValue> gen_value) {
@@ -143,7 +143,7 @@ namespace DeusO.AES70 {
         return ret;
       };
     }
-    
+
     public static RandomFunc<Dictionary<TKey, List<TValue>>>
       RandomMultiMap<TKey, TValue>(RandomFunc<TKey> gen_key,
                               RandomFunc<TValue> gen_value) {
@@ -152,33 +152,25 @@ namespace DeusO.AES70 {
         var ret = new Dictionary<TKey, List<TValue>>(n);
         for (ushort i = 0; i < n; i++) {
           var tmp = new List<TValue>();
-    
+
           do {
             tmp.Add(gen_value(random));
           } while (RandomBoolean(random));
-    
+
           TKey key;
-    
+
           do {
             key = gen_key(random);
           } while (ret.ContainsKey(key));
-    
+
           ret.Add(key, tmp);
         }
         return ret;
       };
     }
-    
+
     public static OcaBaseDataType RandomOcaBaseDataType(Random random) {
       return (OcaBaseDataType)Enum.ToObject(typeof(OcaBaseDataType), random.Next() % 16);
-    }
-    public static OcaPortMode RandomOcaPortMode(Random random) {
-      return (OcaPortMode)Enum.ToObject(typeof(OcaPortMode), random.Next() % 2);
-    }
-    public static OcaPortID RandomOcaPortID(Random random) {
-      OcaPortMode Mode = TestHelpers.RandomOcaPortMode(random);
-      System.UInt16 Index = TestHelpers.RandomUInt16(random);
-      return new OcaPortID(Mode, Index);
     }
     public static OcaComponent RandomOcaComponent(Random random) {
       return (OcaComponent)Enum.ToObject(typeof(OcaComponent), random.Next() % 1);
@@ -290,6 +282,14 @@ namespace DeusO.AES70 {
       OcaMediaConnectorState State = TestHelpers.RandomOcaMediaConnectorState(random);
       System.UInt16 ErrorCode = TestHelpers.RandomUInt16(random);
       return new OcaMediaConnectorStatus(ConnectorID, State, ErrorCode);
+    }
+    public static OcaPortMode RandomOcaPortMode(Random random) {
+      return (OcaPortMode)Enum.ToObject(typeof(OcaPortMode), random.Next() % 2);
+    }
+    public static OcaPortID RandomOcaPortID(Random random) {
+      OcaPortMode Mode = TestHelpers.RandomOcaPortMode(random);
+      System.UInt16 Index = TestHelpers.RandomUInt16(random);
+      return new OcaPortID(Mode, Index);
     }
     public static OcaMediaStreamCastMode RandomOcaMediaStreamCastMode(Random random) {
       return (OcaMediaStreamCastMode)Enum.ToObject(typeof(OcaMediaStreamCastMode), random.Next() % 3);
@@ -410,10 +410,10 @@ namespace DeusO.AES70 {
       System.UInt32 ContainerObjectNumber = TestHelpers.RandomUInt32(random);
       return new OcaBlockMember(MemberObjectIdentification, ContainerObjectNumber);
     }
-    public static OcaGlobalBlockTypeIdentifier RandomOcaGlobalBlockTypeIdentifier(Random random) {
+    public static OcaGlobalTypeIdentifier RandomOcaGlobalTypeIdentifier(Random random) {
       byte[/* 3 */] Authority = TestHelpers.RandomBlobFixedLen(3)(random);
       System.UInt32 ID = TestHelpers.RandomUInt32(random);
-      return new OcaGlobalBlockTypeIdentifier(Authority, ID);
+      return new OcaGlobalTypeIdentifier(Authority, ID);
     }
     public static OcaPort RandomOcaPort(Random random) {
       System.UInt32 Owner = TestHelpers.RandomUInt32(random);

@@ -18,126 +18,126 @@ namespace DeusO.AES70 {
    * type information.
    *
    */
-  
-  
+
+
   using OcaUint8 = System.Byte;
-  
+
   using OcaBoolean = System.Boolean;
-  
+
   using OcaInt8 = System.SByte;
-  
+
   using OcaInt16 = System.Int16;
-  
+
   using OcaInt32 = System.Int32;
-  
+
   using OcaInt64 = System.Int64;
-  
+
   using OcaUint16 = System.UInt16;
-  
+
   using OcaUint32 = System.UInt32;
-  
+
   using OcaUint64 = System.UInt64;
-  
+
   using OcaFloat32 = System.Single;
-  
+
   using OcaFloat64 = System.Double;
-  
+
   using OcaString = System.String;
-  
+
   using OcaBitstring = BitArray;
-  
+
   // using OcaBlob = System.Byte[];
-  
+
   using OcaClassIDField = System.UInt16;
-  
+
   // using OcaClassID = System.UInt16[];
-  
+
   using OcaBitSetItem16 = System.UInt16;
-  
+
   using OcaClassVersionNumber = System.UInt16;
-  
+
   using OcaONo = System.UInt32;
-  
+
   // using OcaNetworkHostID = System.Byte[];
-  
+
   // using OcaNamePath = System.String[];
-  
+
   // using OcaONoPath = System.UInt32[];
-  
+
   // using OcaOrganizationID = byte[/* 3 */];
-  
+
   using OcaEventData = OcaEvent;
-  
+
   using OcaMediaConnectorID = System.UInt16;
-  
+
   using OcaDB = System.Single;
-  
+
   using OcaDBFS = System.Single;
-  
+
   // using OcaMediaStreamParameters = System.Byte[];
-  
+
   using OcaMediaCodingSchemeID = System.UInt16;
-  
+
   using OcaDBz = System.Single;
-  
+
   using OcaDBV = System.Single;
-  
+
   using OcaDBu = System.Single;
-  
+
   using OcaVoltage = System.Single;
-  
+
   using OcaCurrent = System.Single;
-  
+
   using OcaFrequency = System.Single;
-  
+
   using OcaFrequencyResponse = Dictionary<System.Single, System.Single>;
-  
+
   using OcaTimeOfDay = System.UInt64;
-  
+
   using OcaTimeInterval = System.Single;
-  
+
   using OcaPeriod = System.UInt32;
-  
+
   using OcaTemperature = System.Single;
-  
+
   using OcaProtoONo = System.UInt32;
-  
+
   using OcaProtoMember = System.UInt32;
-  
+
   using OcaMatrixCoordinate = System.UInt16;
-  
+
   // using OcaPositionAndRotation = System.Single[];
-  
+
   using OcaTaskGroupID = System.UInt16;
-  
+
   using OcaTaskSlotID = System.UInt16;
-  
+
   using OcaLibVolID = System.UInt32;
-  
+
   // using OcaLibVolData_Patch = OcaLibParamSetAssignment[];
-  
+
   // using OcaApplicationNetworkServiceID = System.Byte[];
-  
+
   // using OcaNetworkAddress = System.Byte[];
-  
+
   using OcaSDPString = System.String;
-  
+
   using OcaTimeOffset = System.UInt64;
-  
+
   // using OcaNetworkNodeID = System.Byte[];
-  
+
   using OcaStreamConnectorPinIndex = System.UInt16;
-  
+
   // using OcaNetworkSignalChannelID = System.Byte[];
-  
+
   // using OcaStreamConnectorID = System.Byte[];
-  
+
   // using OcaStreamID = System.Byte[];
-  
+
   // using OcaStreamParameters = System.Byte[];
-  
+
   using OcaStreamIndex = System.UInt16;
-  
+
   /// <summary>
   /// Subclass of <see cref="System.Tuple" /> used
   /// for representing optional arguments or parameters
@@ -148,14 +148,14 @@ namespace DeusO.AES70 {
     /// Actual number of arguments. Cannot be bigger than <c>1</c>.
     /// </summary>
     public byte Count;
-  
+
     /// <summary>
     /// Create an arguments object with the given arguments.
     /// </summary>
     public Arguments(byte Count, T1 item1) : base(item1) {
       this.Count = Count;
     }
-  
+
     /// <summary>
     /// Returns the first argument.
     /// </summary>
@@ -163,7 +163,7 @@ namespace DeusO.AES70 {
       return args.Item1;
     }
   }
-  
+
   /// <summary>
   /// Subclass of <see cref="System.Tuple" /> used
   /// for representing optional arguments or parameters
@@ -174,14 +174,14 @@ namespace DeusO.AES70 {
     /// Actual number of arguments. Cannot be bigger than <c>2</c>.
     /// </summary>
     public byte Count;
-  
+
     /// <summary>
     /// Create an arguments object with the given arguments.
     /// </summary>
     public Arguments(byte Count, T1 item1, T2 item2) : base(item1, item2) {
       this.Count = Count;
     }
-  
+
     /// <summary>
     /// Returns the first argument.
     /// </summary>
@@ -189,7 +189,7 @@ namespace DeusO.AES70 {
       return args.Item1;
     }
   }
-  
+
   /// <summary>
   /// Subclass of <see cref="System.Tuple" /> used
   /// for representing optional arguments or parameters
@@ -200,14 +200,14 @@ namespace DeusO.AES70 {
     /// Actual number of arguments. Cannot be bigger than <c>3</c>.
     /// </summary>
     public byte Count;
-  
+
     /// <summary>
     /// Create an arguments object with the given arguments.
     /// </summary>
     public Arguments(byte Count, T1 item1, T2 item2, T3 item3) : base(item1, item2, item3) {
       this.Count = Count;
     }
-  
+
     /// <summary>
     /// Returns the first argument.
     /// </summary>
@@ -215,7 +215,7 @@ namespace DeusO.AES70 {
       return args.Item1;
     }
   }
-  
+
   /// <summary>
   /// Subclass of <see cref="System.Tuple" /> used
   /// for representing optional arguments or parameters
@@ -226,14 +226,14 @@ namespace DeusO.AES70 {
     /// Actual number of arguments. Cannot be bigger than <c>4</c>.
     /// </summary>
     public byte Count;
-  
+
     /// <summary>
     /// Create an arguments object with the given arguments.
     /// </summary>
     public Arguments(byte Count, T1 item1, T2 item2, T3 item3, T4 item4) : base(item1, item2, item3, item4) {
       this.Count = Count;
     }
-  
+
     /// <summary>
     /// Returns the first argument.
     /// </summary>
@@ -241,7 +241,7 @@ namespace DeusO.AES70 {
       return args.Item1;
     }
   }
-  
+
   /// <summary>
   /// Subclass of <see cref="System.Tuple" /> used
   /// for representing optional arguments or parameters
@@ -252,14 +252,14 @@ namespace DeusO.AES70 {
     /// Actual number of arguments. Cannot be bigger than <c>5</c>.
     /// </summary>
     public byte Count;
-  
+
     /// <summary>
     /// Create an arguments object with the given arguments.
     /// </summary>
     public Arguments(byte Count, T1 item1, T2 item2, T3 item3, T4 item4, T5 item5) : base(item1, item2, item3, item4, item5) {
       this.Count = Count;
     }
-  
+
     /// <summary>
     /// Returns the first argument.
     /// </summary>
@@ -267,7 +267,7 @@ namespace DeusO.AES70 {
       return args.Item1;
     }
   }
-  
+
   /// <summary>
   /// Subclass of <see cref="System.Tuple" /> used
   /// for representing optional arguments or parameters
@@ -278,14 +278,14 @@ namespace DeusO.AES70 {
     /// Actual number of arguments. Cannot be bigger than <c>6</c>.
     /// </summary>
     public byte Count;
-  
+
     /// <summary>
     /// Create an arguments object with the given arguments.
     /// </summary>
     public Arguments(byte Count, T1 item1, T2 item2, T3 item3, T4 item4, T5 item5, T6 item6) : base(item1, item2, item3, item4, item5, item6) {
       this.Count = Count;
     }
-  
+
     /// <summary>
     /// Returns the first argument.
     /// </summary>
@@ -293,7 +293,7 @@ namespace DeusO.AES70 {
       return args.Item1;
     }
   }
-  
+
   /// <summary>
   /// Subclass of <see cref="System.Tuple" /> used
   /// for representing optional arguments or parameters
@@ -304,14 +304,14 @@ namespace DeusO.AES70 {
     /// Actual number of arguments. Cannot be bigger than <c>7</c>.
     /// </summary>
     public byte Count;
-  
+
     /// <summary>
     /// Create an arguments object with the given arguments.
     /// </summary>
     public Arguments(byte Count, T1 item1, T2 item2, T3 item3, T4 item4, T5 item5, T6 item6, T7 item7) : base(item1, item2, item3, item4, item5, item6, item7) {
       this.Count = Count;
     }
-  
+
     /// <summary>
     /// Returns the first argument.
     /// </summary>
@@ -319,10 +319,10 @@ namespace DeusO.AES70 {
       return args.Item1;
     }
   }
-  
-  
-  
-  
+
+
+
+
   /// <summary>
   /// Enum that describes all available base datatypes.
   /// </summary>
@@ -392,9 +392,9 @@ namespace DeusO.AES70 {
     /// </summary>
     OcaBlobFixedLen = 15,
   };
-  
-  
-  
+
+
+
   /// <summary>
   /// Enumeration (16-bit) for of software &amp; firmware components in the
   /// device. Except for the boot loader, all other values of this enum are
@@ -406,36 +406,36 @@ namespace DeusO.AES70 {
     /// </summary>
     BootLoader = 0,
   };
-  
+
   /// <summary>
   /// Representation of a version number of a (hardware/software) component
   /// of a device in the form of Major.Minor.Build (e.g. 1.0.123).
   /// </summary>
   public struct OcaVersion : OCP1.IDataType {
-  
+
     /// <summary>
     /// The major version number.
     /// </summary>
     public System.UInt32 Major;
-  
+
     /// <summary>
     /// The minor version number.
     /// </summary>
     public System.UInt32 Minor;
-  
+
     /// <summary>
     /// The build number. May be 0 if it is not used (e.g. for a hardware
     /// component).
     /// </summary>
     public System.UInt32 Build;
-  
+
     /// <summary>
     /// The component.
     /// </summary>
     public OcaComponent Component;
-  
-  
-  
+
+
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -445,7 +445,7 @@ namespace DeusO.AES70 {
       this.Build = Build;
       this.Component = Component;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaVersion' />.
     /// </summary>
@@ -462,14 +462,14 @@ namespace DeusO.AES70 {
       v = new OcaVersion(Major, Minor, Build, Component);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaVersion' />.
     /// </summary>
     public uint OCP1EncodedLength() {
       return 14;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -480,7 +480,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncoderEnum16<OcaComponent>(buffer, pos, Component);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaVersion' /> and all their properties
@@ -489,12 +489,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaVersion tmp = (OcaVersion)o;
-  
+
       return Major.Equals(tmp.Major) && Minor.Equals(tmp.Minor) && Build.Equals(tmp.Build) && Component.Equals(tmp.Component);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaVersion.Equals(Object)' />.
@@ -502,30 +502,30 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Major.GetHashCode() ^ Minor.GetHashCode() ^ Build.GetHashCode() ^ Component.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// This was not documented in the OCA standard.
   /// </summary>
   public class OcaClassIdentification : OCP1.IDataType {
-  
+
     /// <summary>
     /// This was not documented in the OCA standard.
     /// </summary>
     public System.UInt16[] ClassID;
-  
+
     /// <summary>
     /// Version number of the class.
     /// </summary>
     public System.UInt16 ClassVersion;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaClassIdentification() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -533,7 +533,7 @@ namespace DeusO.AES70 {
       this.ClassID = ClassID;
       this.ClassVersion = ClassVersion;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaClassIdentification' />.
     /// </summary>
@@ -546,7 +546,7 @@ namespace DeusO.AES70 {
       v = new OcaClassIdentification(ClassID, ClassVersion);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaClassIdentification' />.
     /// </summary>
@@ -556,7 +556,7 @@ namespace DeusO.AES70 {
       bytes += 2;
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -565,7 +565,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt16(buffer, pos, ClassVersion);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaClassIdentification' /> and all their properties
@@ -574,12 +574,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaClassIdentification tmp = (OcaClassIdentification)o;
-  
+
       return ClassID.Equals(tmp.ClassID) && ClassVersion.Equals(tmp.ClassVersion);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaClassIdentification.Equals(Object)' />.
@@ -587,31 +587,31 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return ClassID.GetHashCode() ^ ClassVersion.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Object address. Composite of network address in which object resides,
   /// and object number.
   /// </summary>
   public class OcaOPath : OCP1.IDataType {
-  
+
     /// <summary>
     /// Host ID of device that contains the referenced object.
     /// </summary>
     public System.Byte[] HostID;
-  
+
     /// <summary>
     /// Object number of referenced object.
     /// </summary>
     public System.UInt32 ONo;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaOPath() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -619,7 +619,7 @@ namespace DeusO.AES70 {
       this.HostID = HostID;
       this.ONo = ONo;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaOPath' />.
     /// </summary>
@@ -632,7 +632,7 @@ namespace DeusO.AES70 {
       v = new OcaOPath(HostID, ONo);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaOPath' />.
     /// </summary>
@@ -642,7 +642,7 @@ namespace DeusO.AES70 {
       bytes += 4;
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -651,7 +651,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt32(buffer, pos, ONo);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaOPath' /> and all their properties
@@ -660,12 +660,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaOPath tmp = (OcaOPath)o;
-  
+
       return HostID.Equals(tmp.HostID) && ONo.Equals(tmp.ONo);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaOPath.Equals(Object)' />.
@@ -673,31 +673,31 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return HostID.GetHashCode() ^ ONo.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Object identification. Composite of object number and object's class.
   /// Used mainly in discovery processes.
   /// </summary>
   public class OcaObjectIdentification : OCP1.IDataType {
-  
+
     /// <summary>
     /// Object number of referenced object.
     /// </summary>
     public System.UInt32 ONo;
-  
+
     /// <summary>
     /// Class identification of referenced object.
     /// </summary>
     public OcaClassIdentification ClassIdentification;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaObjectIdentification() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -705,7 +705,7 @@ namespace DeusO.AES70 {
       this.ONo = ONo;
       this.ClassIdentification = ClassIdentification;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaObjectIdentification' />.
     /// </summary>
@@ -718,7 +718,7 @@ namespace DeusO.AES70 {
       v = new OcaObjectIdentification(ONo, ClassIdentification);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaObjectIdentification' />.
     /// </summary>
@@ -728,7 +728,7 @@ namespace DeusO.AES70 {
       bytes += ClassIdentification.OCP1EncodedLength();
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -737,7 +737,7 @@ namespace DeusO.AES70 {
       pos = ClassIdentification.OCP1Encode(buffer, pos);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaObjectIdentification' /> and all their properties
@@ -746,12 +746,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaObjectIdentification tmp = (OcaObjectIdentification)o;
-  
+
       return ONo.Equals(tmp.ONo) && ClassIdentification.Equals(tmp.ClassIdentification);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaObjectIdentification.Equals(Object)' />.
@@ -759,28 +759,28 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return ONo.GetHashCode() ^ ClassIdentification.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Representation of an OCA method ID. A class may define at most 255
   /// methods of its own. Additional methods may be inherited, so the total
   /// number may exceed 255.
   /// </summary>
   public struct OcaMethodID : OCP1.IDataType {
-  
+
     /// <summary>
     /// Level in tree of class which defines this method (1=root)
     /// </summary>
     public System.UInt16 DefLevel;
-  
+
     /// <summary>
     /// Index of the method (in the class description).
     /// </summary>
     public System.UInt16 MethodIndex;
-  
-  
-  
+
+
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -788,7 +788,7 @@ namespace DeusO.AES70 {
       this.DefLevel = DefLevel;
       this.MethodIndex = MethodIndex;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaMethodID' />.
     /// </summary>
@@ -801,14 +801,14 @@ namespace DeusO.AES70 {
       v = new OcaMethodID(DefLevel, MethodIndex);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaMethodID' />.
     /// </summary>
     public uint OCP1EncodedLength() {
       return 4;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -817,7 +817,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt16(buffer, pos, MethodIndex);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaMethodID' /> and all their properties
@@ -826,12 +826,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaMethodID tmp = (OcaMethodID)o;
-  
+
       return DefLevel.Equals(tmp.DefLevel) && MethodIndex.Equals(tmp.MethodIndex);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaMethodID.Equals(Object)' />.
@@ -839,28 +839,28 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return DefLevel.GetHashCode() ^ MethodIndex.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Representation of an OCA property ID. A class may define at most 255
   /// properties of its own. Additional properties may be inherited, so the
   /// total number may exceed 255.
   /// </summary>
   public struct OcaPropertyID : OCP1.IDataType {
-  
+
     /// <summary>
     /// Level in tree of class which defines this property (1=root)
     /// </summary>
     public System.UInt16 DefLevel;
-  
+
     /// <summary>
     /// Index of the property (in the class description).
     /// </summary>
     public System.UInt16 PropertyIndex;
-  
-  
-  
+
+
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -868,7 +868,7 @@ namespace DeusO.AES70 {
       this.DefLevel = DefLevel;
       this.PropertyIndex = PropertyIndex;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaPropertyID' />.
     /// </summary>
@@ -881,14 +881,14 @@ namespace DeusO.AES70 {
       v = new OcaPropertyID(DefLevel, PropertyIndex);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaPropertyID' />.
     /// </summary>
     public uint OCP1EncodedLength() {
       return 4;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -897,7 +897,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt16(buffer, pos, PropertyIndex);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaPropertyID' /> and all their properties
@@ -906,12 +906,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaPropertyID tmp = (OcaPropertyID)o;
-  
+
       return DefLevel.Equals(tmp.DefLevel) && PropertyIndex.Equals(tmp.PropertyIndex);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaPropertyID.Equals(Object)' />.
@@ -919,28 +919,28 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return DefLevel.GetHashCode() ^ PropertyIndex.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Representation of an OCA event ID. A class may define at most 255
   /// events of its own. Additional events may be inherited, so the total
   /// number may exceed 255.
   /// </summary>
   public struct OcaEventID : OCP1.IDataType {
-  
+
     /// <summary>
     /// Level in tree of class which defines this event (1=root)
     /// </summary>
     public System.UInt16 DefLevel;
-  
+
     /// <summary>
     /// Index of the event (in the class description).
     /// </summary>
     public System.UInt16 EventIndex;
-  
-  
-  
+
+
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -948,7 +948,7 @@ namespace DeusO.AES70 {
       this.DefLevel = DefLevel;
       this.EventIndex = EventIndex;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaEventID' />.
     /// </summary>
@@ -961,14 +961,14 @@ namespace DeusO.AES70 {
       v = new OcaEventID(DefLevel, EventIndex);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaEventID' />.
     /// </summary>
     public uint OCP1EncodedLength() {
       return 4;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -977,7 +977,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt16(buffer, pos, EventIndex);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaEventID' /> and all their properties
@@ -986,12 +986,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaEventID tmp = (OcaEventID)o;
-  
+
       return DefLevel.Equals(tmp.DefLevel) && EventIndex.Equals(tmp.EventIndex);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaEventID.Equals(Object)' />.
@@ -999,38 +999,38 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return DefLevel.GetHashCode() ^ EventIndex.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Description of an OCA property, including property ID, Get and Set
   /// method IDs, and datatype.
   /// </summary>
   public struct OcaPropertyDescriptor : OCP1.IDataType {
-  
+
     /// <summary>
     /// This was not documented in the OCA standard.
     /// </summary>
     public OcaPropertyID PropertyID;
-  
+
     /// <summary>
     /// The base datatype of the property. Chosen from an enum datatype that
     /// represents the available set of basedatatypes.
     /// </summary>
     public OcaBaseDataType BaseDataType;
-  
+
     /// <summary>
     /// Method ID of GET method
     /// </summary>
     public OcaMethodID GetterMethodID;
-  
+
     /// <summary>
     /// Method ID of SET method
     /// </summary>
     public OcaMethodID SetterMethodID;
-  
-  
-  
+
+
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -1040,7 +1040,7 @@ namespace DeusO.AES70 {
       this.GetterMethodID = GetterMethodID;
       this.SetterMethodID = SetterMethodID;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaPropertyDescriptor' />.
     /// </summary>
@@ -1057,14 +1057,14 @@ namespace DeusO.AES70 {
       v = new OcaPropertyDescriptor(PropertyID, BaseDataType, GetterMethodID, SetterMethodID);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaPropertyDescriptor' />.
     /// </summary>
     public uint OCP1EncodedLength() {
       return 13;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -1075,7 +1075,7 @@ namespace DeusO.AES70 {
       pos = SetterMethodID.OCP1Encode(buffer, pos);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaPropertyDescriptor' /> and all their properties
@@ -1084,12 +1084,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaPropertyDescriptor tmp = (OcaPropertyDescriptor)o;
-  
+
       return PropertyID.Equals(tmp.PropertyID) && BaseDataType.Equals(tmp.BaseDataType) && GetterMethodID.Equals(tmp.GetterMethodID) && SetterMethodID.Equals(tmp.SetterMethodID);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaPropertyDescriptor.Equals(Object)' />.
@@ -1097,32 +1097,32 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return PropertyID.GetHashCode() ^ BaseDataType.GetHashCode() ^ GetterMethodID.GetHashCode() ^ SetterMethodID.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Template for complete identification of an OCA property instance,
   /// including object number, property ID, Get and Set method IDs, and
   /// datatype.
   /// </summary>
   public class OcaProperty : OCP1.IDataType {
-  
+
     /// <summary>
     /// Object number
     /// </summary>
     public System.UInt32 ONo;
-  
+
     /// <summary>
     /// Property descriptor.
     /// </summary>
     public OcaPropertyDescriptor Descriptor;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaProperty() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -1130,7 +1130,7 @@ namespace DeusO.AES70 {
       this.ONo = ONo;
       this.Descriptor = Descriptor;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaProperty' />.
     /// </summary>
@@ -1143,14 +1143,14 @@ namespace DeusO.AES70 {
       v = new OcaProperty(ONo, Descriptor);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaProperty' />.
     /// </summary>
     public uint OCP1EncodedLength() {
       return 17;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -1159,7 +1159,7 @@ namespace DeusO.AES70 {
       pos = Descriptor.OCP1Encode(buffer, pos);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaProperty' /> and all their properties
@@ -1168,12 +1168,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaProperty tmp = (OcaProperty)o;
-  
+
       return ONo.Equals(tmp.ONo) && Descriptor.Equals(tmp.Descriptor);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaProperty.Equals(Object)' />.
@@ -1181,9 +1181,9 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return ONo.GetHashCode() ^ Descriptor.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Standard status codes returned from method calls.
   /// </summary>
@@ -1249,7 +1249,7 @@ namespace DeusO.AES70 {
     /// </summary>
     BufferOverflow = 14,
   };
-  
+
   /// <summary>
   /// Type of string comparison.
   /// </summary>
@@ -1281,38 +1281,38 @@ namespace DeusO.AES70 {
     /// </summary>
     ContainsCaseInsensitive = 5,
   };
-  
+
   /// <summary>
   /// Structure that describes a manager instance.
   /// </summary>
   public class OcaManagerDescriptor : OCP1.IDataType {
-  
+
     /// <summary>
     /// Object number of this manager instance.
     /// </summary>
     public System.UInt32 ObjectNumber;
-  
+
     /// <summary>
     /// Name of the manager instance.
     /// </summary>
     public System.String Name;
-  
+
     /// <summary>
     /// ClassID of the class from which the manager instance was created.
     /// </summary>
     public System.UInt16[] ClassID;
-  
+
     /// <summary>
     /// Version number of the class from which this instance was created.
     /// </summary>
     public System.UInt16 ClassVersion;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaManagerDescriptor() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -1322,7 +1322,7 @@ namespace DeusO.AES70 {
       this.ClassID = ClassID;
       this.ClassVersion = ClassVersion;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaManagerDescriptor' />.
     /// </summary>
@@ -1339,7 +1339,7 @@ namespace DeusO.AES70 {
       v = new OcaManagerDescriptor(ObjectNumber, Name, ClassID, ClassVersion);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaManagerDescriptor' />.
     /// </summary>
@@ -1351,7 +1351,7 @@ namespace DeusO.AES70 {
       bytes += 2;
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -1362,7 +1362,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt16(buffer, pos, ClassVersion);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaManagerDescriptor' /> and all their properties
@@ -1371,12 +1371,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaManagerDescriptor tmp = (OcaManagerDescriptor)o;
-  
+
       return ObjectNumber.Equals(tmp.ObjectNumber) && Name.Equals(tmp.Name) && ClassID.Equals(tmp.ClassID) && ClassVersion.Equals(tmp.ClassVersion);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaManagerDescriptor.Equals(Object)' />.
@@ -1384,9 +1384,9 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return ObjectNumber.GetHashCode() ^ Name.GetHashCode() ^ ClassID.GetHashCode() ^ ClassVersion.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Object numbers for the manager classes.
   /// </summary>
@@ -1444,7 +1444,7 @@ namespace DeusO.AES70 {
     /// </summary>
     public const uint DiagnosticManager = 13;
   }
-  
+
   /// <summary>
   /// Bitset defining bit flags that indicate the device states CAP devices
   /// can be in. The state is returned by the device's Device Manager on
@@ -1478,34 +1478,34 @@ namespace DeusO.AES70 {
     /// </summary>
     Updating = 0x0010,
   };
-  
+
   /// <summary>
   /// 64 bit device type GUID.
   /// </summary>
   public class OcaModelGUID : OCP1.IDataType {
-  
+
     /// <summary>
     /// 8 reserved bits.
     /// </summary>
     public byte[/* 1 */] Reserved;
-  
+
     /// <summary>
     /// IEEE Manufacturer code. Unique worldwide.
     /// </summary>
     public byte[/* 3 */] MfrCode;
-  
+
     /// <summary>
     /// Model code. Unique within the given manufacturer's products. May be
     /// set freely by the manufacturer.
     /// </summary>
     public byte[/* 4 */] ModelCode;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaModelGUID() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -1514,7 +1514,7 @@ namespace DeusO.AES70 {
       this.MfrCode = MfrCode;
       this.ModelCode = ModelCode;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaModelGUID' />.
     /// </summary>
@@ -1529,7 +1529,7 @@ namespace DeusO.AES70 {
       v = new OcaModelGUID(Reserved, MfrCode, ModelCode);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaModelGUID' />.
     /// </summary>
@@ -1540,7 +1540,7 @@ namespace DeusO.AES70 {
       bytes += OCP1.EncodedLengthBlobFixedLen(4)(ModelCode);
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -1550,7 +1550,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncoderBlobFixedLen(4)(buffer, pos, ModelCode);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaModelGUID' /> and all their properties
@@ -1559,12 +1559,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaModelGUID tmp = (OcaModelGUID)o;
-  
+
       return Reserved.Equals(tmp.Reserved) && MfrCode.Equals(tmp.MfrCode) && ModelCode.Equals(tmp.ModelCode);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaModelGUID.Equals(Object)' />.
@@ -1572,35 +1572,35 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Reserved.GetHashCode() ^ MfrCode.GetHashCode() ^ ModelCode.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Friendly description of this particular product model.
   /// </summary>
   public class OcaModelDescription : OCP1.IDataType {
-  
+
     /// <summary>
     /// Name of manufacturer.
     /// </summary>
     public System.String Manufacturer;
-  
+
     /// <summary>
     /// Name of this model (whatever the manufacturer wants to call it).
     /// </summary>
     public System.String Name;
-  
+
     /// <summary>
     /// Text name for the version of this model, e.g. "1.2.1a".
     /// </summary>
     public System.String Version;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaModelDescription() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -1609,7 +1609,7 @@ namespace DeusO.AES70 {
       this.Name = Name;
       this.Version = Version;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaModelDescription' />.
     /// </summary>
@@ -1624,7 +1624,7 @@ namespace DeusO.AES70 {
       v = new OcaModelDescription(Manufacturer, Name, Version);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaModelDescription' />.
     /// </summary>
@@ -1635,7 +1635,7 @@ namespace DeusO.AES70 {
       bytes += OCP1.EncodedLengthString(Version);
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -1645,7 +1645,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeString(buffer, pos, Version);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaModelDescription' /> and all their properties
@@ -1654,12 +1654,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaModelDescription tmp = (OcaModelDescription)o;
-  
+
       return Manufacturer.Equals(tmp.Manufacturer) && Name.Equals(tmp.Name) && Version.Equals(tmp.Version);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaModelDescription.Equals(Object)' />.
@@ -1667,9 +1667,9 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Manufacturer.GetHashCode() ^ Name.GetHashCode() ^ Version.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Enumeration of reasons for device reset.
   /// </summary>
@@ -1692,7 +1692,7 @@ namespace DeusO.AES70 {
     /// </summary>
     ExternalRequest = 3,
   };
-  
+
   /// <summary>
   /// Enumeration defining the power states that OCA devices can be in. The
   /// state is returned by the device's Power Manager on request.
@@ -1717,25 +1717,25 @@ namespace DeusO.AES70 {
     /// </summary>
     Off = 3,
   };
-  
+
   /// <summary>
   /// Representation of an OCA event, i.e. the unique combination of emitter
   /// ONo and the EventID.
   /// </summary>
   public struct OcaEvent : OCP1.IDataType {
-  
+
     /// <summary>
     /// Object number of the emitter.
     /// </summary>
     public System.UInt32 EmitterONo;
-  
+
     /// <summary>
     /// Event ID of the subscribed event.
     /// </summary>
     public OcaEventID EventID;
-  
-  
-  
+
+
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -1743,7 +1743,7 @@ namespace DeusO.AES70 {
       this.EmitterONo = EmitterONo;
       this.EventID = EventID;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaEvent' />.
     /// </summary>
@@ -1756,14 +1756,14 @@ namespace DeusO.AES70 {
       v = new OcaEvent(EmitterONo, EventID);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaEvent' />.
     /// </summary>
     public uint OCP1EncodedLength() {
       return 8;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -1772,7 +1772,7 @@ namespace DeusO.AES70 {
       pos = EventID.OCP1Encode(buffer, pos);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaEvent' /> and all their properties
@@ -1781,12 +1781,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaEvent tmp = (OcaEvent)o;
-  
+
       return EmitterONo.Equals(tmp.EmitterONo) && EventID.Equals(tmp.EventID);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaEvent.Equals(Object)' />.
@@ -1794,27 +1794,27 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return EmitterONo.GetHashCode() ^ EventID.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Representation of an OCA method, i.e. the unique combination of an ONo
   /// and a MethodID.
   /// </summary>
   public struct OcaMethod : OCP1.IDataType {
-  
+
     /// <summary>
     /// The object number
     /// </summary>
     public System.UInt32 ONo;
-  
+
     /// <summary>
     /// The method ID
     /// </summary>
     public OcaMethodID MethodID;
-  
-  
-  
+
+
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -1822,7 +1822,7 @@ namespace DeusO.AES70 {
       this.ONo = ONo;
       this.MethodID = MethodID;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaMethod' />.
     /// </summary>
@@ -1835,14 +1835,14 @@ namespace DeusO.AES70 {
       v = new OcaMethod(ONo, MethodID);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaMethod' />.
     /// </summary>
     public uint OCP1EncodedLength() {
       return 8;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -1851,7 +1851,7 @@ namespace DeusO.AES70 {
       pos = MethodID.OCP1Encode(buffer, pos);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaMethod' /> and all their properties
@@ -1860,12 +1860,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaMethod tmp = (OcaMethod)o;
-  
+
       return ONo.Equals(tmp.ONo) && MethodID.Equals(tmp.MethodID);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaMethod.Equals(Object)' />.
@@ -1873,9 +1873,9 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return ONo.GetHashCode() ^ MethodID.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Enum describing property change type.
   /// </summary>
@@ -1905,7 +1905,7 @@ namespace DeusO.AES70 {
     /// </summary>
     ItemDeleted = 6,
   };
-  
+
   /// <summary>
   /// Bitset describing which elements of a media connector have changed.
   /// </summary>
@@ -1932,7 +1932,7 @@ namespace DeusO.AES70 {
     /// </summary>
     AlignmentGain = 0x0010,
   };
-  
+
   /// <summary>
   /// Status options for a stream connector.
   /// </summary>
@@ -1960,30 +1960,30 @@ namespace DeusO.AES70 {
     /// </summary>
     Fault = 4,
   };
-  
+
   /// <summary>
   /// Represents the current status of a media (source or sink) connector.
   /// </summary>
   public struct OcaMediaConnectorStatus : OCP1.IDataType {
-  
+
     /// <summary>
     /// ID of the connector for which this status is valid
     /// </summary>
     public System.UInt16 ConnectorID;
-  
+
     /// <summary>
     /// Connector state
     /// </summary>
     public OcaMediaConnectorState State;
-  
+
     /// <summary>
     /// Indicates what type of error the connector is in (only relevant if the
     /// State is Fault).
     /// </summary>
     public System.UInt16 ErrorCode;
-  
-  
-  
+
+
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -1992,7 +1992,7 @@ namespace DeusO.AES70 {
       this.State = State;
       this.ErrorCode = ErrorCode;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaMediaConnectorStatus' />.
     /// </summary>
@@ -2007,14 +2007,14 @@ namespace DeusO.AES70 {
       v = new OcaMediaConnectorStatus(ConnectorID, State, ErrorCode);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaMediaConnectorStatus' />.
     /// </summary>
     public uint OCP1EncodedLength() {
       return 5;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -2024,7 +2024,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt16(buffer, pos, ErrorCode);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaMediaConnectorStatus' /> and all their properties
@@ -2033,12 +2033,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaMediaConnectorStatus tmp = (OcaMediaConnectorStatus)o;
-  
+
       return ConnectorID.Equals(tmp.ConnectorID) && State.Equals(tmp.State) && ErrorCode.Equals(tmp.ErrorCode);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaMediaConnectorStatus.Equals(Object)' />.
@@ -2046,13 +2046,13 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return ConnectorID.GetHashCode() ^ State.GetHashCode() ^ ErrorCode.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// This was not documented in the OCA standard.
   /// </summary>
-  
+
   /// <summary>
   /// Enum that describes whether a port is for input or output.
   /// </summary>
@@ -2066,26 +2066,26 @@ namespace DeusO.AES70 {
     /// </summary>
     Output = 2,
   };
-  
+
   /// <summary>
   /// Unique identifier of input or output port within a given worker or
   /// block class. Port numbers are ordinals starting at 1, and there are
   /// separate numbering spaces for input and output ports.
   /// </summary>
   public struct OcaPortID : OCP1.IDataType {
-  
+
     /// <summary>
     /// Enum that indicates whether the port is for input or output.
     /// </summary>
     public OcaPortMode Mode;
-  
+
     /// <summary>
     /// Index of port within given input or output set of specified object.
     /// </summary>
     public System.UInt16 Index;
-  
-  
-  
+
+
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -2093,7 +2093,7 @@ namespace DeusO.AES70 {
       this.Mode = Mode;
       this.Index = Index;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaPortID' />.
     /// </summary>
@@ -2106,14 +2106,14 @@ namespace DeusO.AES70 {
       v = new OcaPortID(Mode, Index);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaPortID' />.
     /// </summary>
     public uint OCP1EncodedLength() {
       return 3;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -2122,7 +2122,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt16(buffer, pos, Index);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaPortID' /> and all their properties
@@ -2131,12 +2131,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaPortID tmp = (OcaPortID)o;
-  
+
       return Mode.Equals(tmp.Mode) && Index.Equals(tmp.Index);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaPortID.Equals(Object)' />.
@@ -2144,9 +2144,9 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Mode.GetHashCode() ^ Index.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Type of media endpoint: unicast or multicast.
   /// </summary>
@@ -2164,7 +2164,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Multicast = 2,
   };
-  
+
   /// <summary>
   /// A single-channel or multichannel connection between a local media
   /// connector (i.e. OcaMedia(Source/Sink)Connector instance) of an
@@ -2183,28 +2183,28 @@ namespace DeusO.AES70 {
   /// to as streams or flows.
   /// </summary>
   public class OcaMediaConnection : OCP1.IDataType {
-  
+
     /// <summary>
     /// True iff connection is secure.
     /// </summary>
     public System.Boolean Secure;
-  
+
     /// <summary>
     /// Stream parameters (encoding, sampling, etc). Details TBD
     /// </summary>
     public System.Byte[] StreamParameters;
-  
+
     /// <summary>
     /// Unicast or multicast
     /// </summary>
     public OcaMediaStreamCastMode StreamCastMode;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaMediaConnection() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -2213,7 +2213,7 @@ namespace DeusO.AES70 {
       this.StreamParameters = StreamParameters;
       this.StreamCastMode = StreamCastMode;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaMediaConnection' />.
     /// </summary>
@@ -2228,7 +2228,7 @@ namespace DeusO.AES70 {
       v = new OcaMediaConnection(Secure, StreamParameters, StreamCastMode);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaMediaConnection' />.
     /// </summary>
@@ -2239,7 +2239,7 @@ namespace DeusO.AES70 {
       bytes += 1;
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -2249,7 +2249,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncoderEnum8<OcaMediaStreamCastMode>(buffer, pos, StreamCastMode);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaMediaConnection' /> and all their properties
@@ -2258,12 +2258,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaMediaConnection tmp = (OcaMediaConnection)o;
-  
+
       return Secure.Equals(tmp.Secure) && StreamParameters.Equals(tmp.StreamParameters) && StreamCastMode.Equals(tmp.StreamCastMode);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaMediaConnection.Equals(Object)' />.
@@ -2271,37 +2271,37 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Secure.GetHashCode() ^ StreamParameters.GetHashCode() ^ StreamCastMode.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Codec ID + Coding parameters
   /// </summary>
   public class OcaMediaCoding : OCP1.IDataType {
-  
+
     /// <summary>
     /// ID of coding scheme to use.
     /// </summary>
     public System.UInt16 CodingSchemeID;
-  
+
     /// <summary>
     /// Coding parameters. Content is coding-scheme-dependent.
     /// </summary>
     public System.String CodecParameters;
-  
+
     /// <summary>
     /// Object number of <see cref="DeusO.AES70.Controller.OcaMediaClock3" />
     /// object to use for this coding scheme. May be zero if no
     /// <see cref="DeusO.AES70.Controller.OcaMediaClock3" /> object is used.
     /// </summary>
     public System.UInt32 ClockONo;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaMediaCoding() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -2310,7 +2310,7 @@ namespace DeusO.AES70 {
       this.CodecParameters = CodecParameters;
       this.ClockONo = ClockONo;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaMediaCoding' />.
     /// </summary>
@@ -2325,7 +2325,7 @@ namespace DeusO.AES70 {
       v = new OcaMediaCoding(CodingSchemeID, CodecParameters, ClockONo);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaMediaCoding' />.
     /// </summary>
@@ -2336,7 +2336,7 @@ namespace DeusO.AES70 {
       bytes += 4;
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -2346,7 +2346,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt32(buffer, pos, ClockONo);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaMediaCoding' /> and all their properties
@@ -2355,12 +2355,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaMediaCoding tmp = (OcaMediaCoding)o;
-  
+
       return CodingSchemeID.Equals(tmp.CodingSchemeID) && CodecParameters.Equals(tmp.CodecParameters) && ClockONo.Equals(tmp.ClockONo);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaMediaCoding.Equals(Object)' />.
@@ -2368,43 +2368,43 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return CodingSchemeID.GetHashCode() ^ CodecParameters.GetHashCode() ^ ClockONo.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Media source (i.e. output) connector. Connects to an outbound stream.
   /// Collected by OcaMediaTransportNetwork.
   /// </summary>
   public class OcaMediaSourceConnector : OCP1.IDataType {
-  
+
     /// <summary>
     /// Internal ID.
     /// </summary>
     public System.UInt16 IDInternal;
-  
+
     /// <summary>
     /// Public name of connector. May be published to the media transport
     /// network, depending on the type of network.
     /// </summary>
     public System.String IDExternal;
-  
+
     /// <summary>
     /// Descriptor of the stream connection to this connector. If there is no
     /// stream connected to this controller, (i.e. property Connected =
     /// FALSE), the value of this property is undefined.
     /// </summary>
     public OcaMediaConnection Connection;
-  
+
     /// <summary>
     /// Specification of coding used by this connector.
     /// </summary>
     public OcaMediaCoding Coding;
-  
+
     /// <summary>
     /// Number of pins in this connector.
     /// </summary>
     public System.UInt16 PinCount;
-  
+
     /// <summary>
     /// Map of stream pins (source channels) to OCA ports (input ports) of the
     /// owning OcaMediaNetwork object. This defines what source channels are
@@ -2413,20 +2413,20 @@ namespace DeusO.AES70 {
     /// that the pin is empty (i.e. not carrying a source channel).
     /// </summary>
     public Dictionary<System.UInt16, OcaPortID> ChannelPinMap;
-  
+
     /// <summary>
     /// Alignment level of the interface. Note that the dBFS value is
     /// referenced to the interface's fullscale value, not to device's
     /// internal fullscale value.
     /// </summary>
     public System.Single AlignmentLevel;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaMediaSourceConnector() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -2439,7 +2439,7 @@ namespace DeusO.AES70 {
       this.ChannelPinMap = ChannelPinMap;
       this.AlignmentLevel = AlignmentLevel;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaMediaSourceConnector' />.
     /// </summary>
@@ -2462,7 +2462,7 @@ namespace DeusO.AES70 {
       v = new OcaMediaSourceConnector(IDInternal, IDExternal, Connection, Coding, PinCount, ChannelPinMap, AlignmentLevel);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaMediaSourceConnector' />.
     /// </summary>
@@ -2477,7 +2477,7 @@ namespace DeusO.AES70 {
       bytes += 4;
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -2491,7 +2491,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeSingle(buffer, pos, AlignmentLevel);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaMediaSourceConnector' /> and all their properties
@@ -2500,12 +2500,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaMediaSourceConnector tmp = (OcaMediaSourceConnector)o;
-  
+
       return IDInternal.Equals(tmp.IDInternal) && IDExternal.Equals(tmp.IDExternal) && Connection.Equals(tmp.Connection) && Coding.Equals(tmp.Coding) && PinCount.Equals(tmp.PinCount) && ChannelPinMap.Equals(tmp.ChannelPinMap) && AlignmentLevel.Equals(tmp.AlignmentLevel);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaMediaSourceConnector.Equals(Object)' />.
@@ -2513,47 +2513,47 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return IDInternal.GetHashCode() ^ IDExternal.GetHashCode() ^ Connection.GetHashCode() ^ Coding.GetHashCode() ^ PinCount.GetHashCode() ^ ChannelPinMap.GetHashCode() ^ AlignmentLevel.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// This was not documented in the OCA standard.
   /// </summary>
-  
+
   /// <summary>
   /// Media sink (i.e. input) connector. Connects to an inbound stream.
   /// Collected by OcaMediaTransportNetwork.
   /// </summary>
   public class OcaMediaSinkConnector : OCP1.IDataType {
-  
+
     /// <summary>
     /// Internal ID.
     /// </summary>
     public System.UInt16 IDInternal;
-  
+
     /// <summary>
     /// Public name of connector. May be published to the media transport
     /// network, depending on the type of network.
     /// </summary>
     public System.String IDExternal;
-  
+
     /// <summary>
     /// Descriptor of the stream connection to this connector. If there is no
     /// stream connected to this controller, (i.e. property Connected =
     /// FALSE), the value of this property is undefined.
     /// </summary>
     public OcaMediaConnection Connection;
-  
+
     /// <summary>
     /// Specification of coding used by this connector.
     /// </summary>
     public OcaMediaCoding Coding;
-  
+
     /// <summary>
     /// Number of pins in this connector.
     /// </summary>
     public System.UInt16 PinCount;
-  
+
     /// <summary>
     /// Map of stream pins (sink channels) to OCA ports (output ports) of the
     /// owning OcaMediaNetwork object. This defines what pins that are
@@ -2567,26 +2567,26 @@ namespace DeusO.AES70 {
     /// times, unless MaxChannelsPerPin is zero.
     /// </summary>
     public Dictionary<System.UInt16, List<OcaPortID>> ChannelPinMap;
-  
+
     /// <summary>
     /// Alignment level of the interface. Note that the dBFS value is
     /// referenced to the interface's fullscale value, not to device's
     /// internal fullscale value.
     /// </summary>
     public System.Single AlignmentLevel;
-  
+
     /// <summary>
     /// Alignment gain for the connector. This value will be applied to all
     /// signals incoming through all pins.
     /// </summary>
     public System.Single AlignmentGain;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaMediaSinkConnector() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -2600,7 +2600,7 @@ namespace DeusO.AES70 {
       this.AlignmentLevel = AlignmentLevel;
       this.AlignmentGain = AlignmentGain;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaMediaSinkConnector' />.
     /// </summary>
@@ -2625,7 +2625,7 @@ namespace DeusO.AES70 {
       v = new OcaMediaSinkConnector(IDInternal, IDExternal, Connection, Coding, PinCount, ChannelPinMap, AlignmentLevel, AlignmentGain);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaMediaSinkConnector' />.
     /// </summary>
@@ -2641,7 +2641,7 @@ namespace DeusO.AES70 {
       bytes += 4;
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -2656,7 +2656,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeSingle(buffer, pos, AlignmentGain);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaMediaSinkConnector' /> and all their properties
@@ -2665,12 +2665,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaMediaSinkConnector tmp = (OcaMediaSinkConnector)o;
-  
+
       return IDInternal.Equals(tmp.IDInternal) && IDExternal.Equals(tmp.IDExternal) && Connection.Equals(tmp.Connection) && Coding.Equals(tmp.Coding) && PinCount.Equals(tmp.PinCount) && ChannelPinMap.Equals(tmp.ChannelPinMap) && AlignmentLevel.Equals(tmp.AlignmentLevel) && AlignmentGain.Equals(tmp.AlignmentGain);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaMediaSinkConnector.Equals(Object)' />.
@@ -2678,26 +2678,26 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return IDInternal.GetHashCode() ^ IDExternal.GetHashCode() ^ Connection.GetHashCode() ^ Coding.GetHashCode() ^ PinCount.GetHashCode() ^ ChannelPinMap.GetHashCode() ^ AlignmentLevel.GetHashCode() ^ AlignmentGain.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// This was not documented in the OCA standard.
   /// </summary>
-  
+
   /// <summary>
   /// Event data for events returning object lists, for example the
   /// SynchronizeState event defined in OcaSubscriptionManager.
   /// </summary>
-  
+
   /// <summary>
   /// Event data for event OcaNumericObserver.Observation
   /// </summary>
-  
+
   /// <summary>
   /// Event data for event OcaNumericObserver.Observation
   /// </summary>
-  
+
   /// <summary>
   /// Enum describing status change types, as used in OcaGrouper's
   /// StatusChange event.
@@ -2735,12 +2735,12 @@ namespace DeusO.AES70 {
     /// </summary>
     unEnrollment = 7,
   };
-  
+
   /// <summary>
   /// Class that defines the event data parameter for the StatusChange event
   /// defined in OcaGrouper.
   /// </summary>
-  
+
   /// <summary>
   /// Enum for subscriptions that specifies whether its notification
   /// messages are to be delivered by reliable means (e.g. TCP) or fast
@@ -2756,7 +2756,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Fast = 2,
   };
-  
+
   /// <summary>
   /// Enum describing
   /// <see cref="DeusO.AES70.Controller.OcaSubscriptionManager" /> states.
@@ -2771,26 +2771,26 @@ namespace DeusO.AES70 {
     /// </summary>
     EventsDisabled = 2,
   };
-  
+
   /// <summary>
   /// An absolute level expressed in dB above the given absolute reference
   /// level.
   /// </summary>
   public struct OcaDBr : OCP1.IDataType {
-  
+
     /// <summary>
     /// Absolute level in decibels relative to value of Ref property.
     /// </summary>
     public System.Single Value;
-  
+
     /// <summary>
     /// Reference level in dBz. See the definition of OcaDBz for an
     /// explanation of the dBz unit.
     /// </summary>
     public System.Single Ref;
-  
-  
-  
+
+
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -2798,7 +2798,7 @@ namespace DeusO.AES70 {
       this.Value = Value;
       this.Ref = Ref;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaDBr' />.
     /// </summary>
@@ -2811,14 +2811,14 @@ namespace DeusO.AES70 {
       v = new OcaDBr(Value, Ref);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaDBr' />.
     /// </summary>
     public uint OCP1EncodedLength() {
       return 8;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -2827,7 +2827,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeSingle(buffer, pos, Ref);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaDBr' /> and all their properties
@@ -2836,12 +2836,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaDBr tmp = (OcaDBr)o;
-  
+
       return Value.Equals(tmp.Value) && Ref.Equals(tmp.Ref);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaDBr.Equals(Object)' />.
@@ -2849,7 +2849,7 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Value.GetHashCode() ^ Ref.GetHashCode();
     }
-  
+
     /// <summary>
     /// Returns the numerical value.
     /// </summary>
@@ -2858,24 +2858,24 @@ namespace DeusO.AES70 {
       return v.Value;
     }
   }
-  
+
   /// <summary>
   /// Complex impedance. Expressed as a magnitude and phase.
   /// </summary>
   public struct OcaImpedance : OCP1.IDataType {
-  
+
     /// <summary>
     /// Impedance magnitude in ohms.
     /// </summary>
     public System.Single Magnitude;
-  
+
     /// <summary>
     /// Impedance phase in radians.
     /// </summary>
     public System.Single Phase;
-  
-  
-  
+
+
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -2883,7 +2883,7 @@ namespace DeusO.AES70 {
       this.Magnitude = Magnitude;
       this.Phase = Phase;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaImpedance' />.
     /// </summary>
@@ -2896,14 +2896,14 @@ namespace DeusO.AES70 {
       v = new OcaImpedance(Magnitude, Phase);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaImpedance' />.
     /// </summary>
     public uint OCP1EncodedLength() {
       return 8;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -2912,7 +2912,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeSingle(buffer, pos, Phase);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaImpedance' /> and all their properties
@@ -2921,12 +2921,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaImpedance tmp = (OcaImpedance)o;
-  
+
       return Magnitude.Equals(tmp.Magnitude) && Phase.Equals(tmp.Phase);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaImpedance.Equals(Object)' />.
@@ -2934,9 +2934,9 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Magnitude.GetHashCode() ^ Phase.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Mute states
   /// </summary>
@@ -2950,7 +2950,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Unmuted = 2,
   };
-  
+
   /// <summary>
   /// Polarity states
   /// </summary>
@@ -2964,7 +2964,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Inverted = 2,
   };
-  
+
   /// <summary>
   /// Enumeration of types of delay units that are available in OCA.
   /// </summary>
@@ -3002,24 +3002,24 @@ namespace DeusO.AES70 {
     /// </summary>
     Feet = 8,
   };
-  
+
   /// <summary>
   /// Multifield descriptor that defines a delay value element.
   /// </summary>
   public struct OcaDelayValue : OCP1.IDataType {
-  
+
     /// <summary>
     /// The delay value.
     /// </summary>
     public System.Single DelayValue;
-  
+
     /// <summary>
     /// The unit of the delay value.
     /// </summary>
     public OcaDelayUnit DelayUnit;
-  
-  
-  
+
+
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -3027,7 +3027,7 @@ namespace DeusO.AES70 {
       this.DelayValue = DelayValue;
       this.DelayUnit = DelayUnit;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaDelayValue' />.
     /// </summary>
@@ -3040,14 +3040,14 @@ namespace DeusO.AES70 {
       v = new OcaDelayValue(DelayValue, DelayUnit);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaDelayValue' />.
     /// </summary>
     public uint OCP1EncodedLength() {
       return 5;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -3056,7 +3056,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncoderEnum8<OcaDelayUnit>(buffer, pos, DelayUnit);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaDelayValue' /> and all their properties
@@ -3065,12 +3065,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaDelayValue tmp = (OcaDelayValue)o;
-  
+
       return DelayValue.Equals(tmp.DelayValue) && DelayUnit.Equals(tmp.DelayUnit);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaDelayValue.Equals(Object)' />.
@@ -3078,35 +3078,35 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return DelayValue.GetHashCode() ^ DelayUnit.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// A complex (i.e. magnitude + phase) transfer function.
   /// </summary>
   public class OcaTransferFunction : OCP1.IDataType {
-  
+
     /// <summary>
     /// Frequencies
     /// </summary>
     public System.Single[] Frequency;
-  
+
     /// <summary>
     /// Amplitude (not in dB)
     /// </summary>
     public System.Single[] Amplitude;
-  
+
     /// <summary>
     /// Phase in radians.
     /// </summary>
     public System.Single[] Phase;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaTransferFunction() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -3115,7 +3115,7 @@ namespace DeusO.AES70 {
       this.Amplitude = Amplitude;
       this.Phase = Phase;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaTransferFunction' />.
     /// </summary>
@@ -3130,7 +3130,7 @@ namespace DeusO.AES70 {
       v = new OcaTransferFunction(Frequency, Amplitude, Phase);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaTransferFunction' />.
     /// </summary>
@@ -3141,7 +3141,7 @@ namespace DeusO.AES70 {
       bytes += 2 + (uint)Phase.Length * 4;
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -3151,7 +3151,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, Phase);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaTransferFunction' /> and all their properties
@@ -3160,12 +3160,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaTransferFunction tmp = (OcaTransferFunction)o;
-  
+
       return Frequency.Equals(tmp.Frequency) && Amplitude.Equals(tmp.Amplitude) && Phase.Equals(tmp.Phase);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaTransferFunction.Equals(Object)' />.
@@ -3173,9 +3173,9 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Frequency.GetHashCode() ^ Amplitude.GetHashCode() ^ Phase.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Enumeration of classicalr filter types that can be used by OCA
   /// objects.
@@ -3198,7 +3198,7 @@ namespace DeusO.AES70 {
     /// </summary>
     LinkwitzRiley = 4,
   };
-  
+
   /// <summary>
   /// Enumeration of passband types that can be used by OCA objects.
   /// </summary>
@@ -3224,7 +3224,7 @@ namespace DeusO.AES70 {
     /// </summary>
     AllPass = 5,
   };
-  
+
   /// <summary>
   /// Enumeration of curve shapes used by OcaFilterParametric.
   /// </summary>
@@ -3282,7 +3282,7 @@ namespace DeusO.AES70 {
     /// </summary>
     ToneControlHighSliding = 12,
   };
-  
+
   /// <summary>
   /// Enumeration of the types of dynamics functions available from class
   /// OcaDynamics.
@@ -3311,33 +3311,33 @@ namespace DeusO.AES70 {
     /// </summary>
     Gate = 4,
   };
-  
+
   /// <summary>
   /// Multifield descriptor for a pilot tone detector element.
   /// </summary>
   public class OcaPilotToneDetectorSpec : OCP1.IDataType {
-  
+
     /// <summary>
     /// Tone level threshold in dB.
     /// </summary>
     public OcaDBr Threshold;
-  
+
     /// <summary>
     /// Frequency of the measured tone (in Hz).
     /// </summary>
     public System.Single Frequency;
-  
+
     /// <summary>
     /// Poll interval in milliseconds.
     /// </summary>
     public System.UInt32 PollInterval;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaPilotToneDetectorSpec() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -3346,7 +3346,7 @@ namespace DeusO.AES70 {
       this.Frequency = Frequency;
       this.PollInterval = PollInterval;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaPilotToneDetectorSpec' />.
     /// </summary>
@@ -3361,14 +3361,14 @@ namespace DeusO.AES70 {
       v = new OcaPilotToneDetectorSpec(Threshold, Frequency, PollInterval);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaPilotToneDetectorSpec' />.
     /// </summary>
     public uint OCP1EncodedLength() {
       return 16;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -3378,7 +3378,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt32(buffer, pos, PollInterval);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaPilotToneDetectorSpec' /> and all their properties
@@ -3387,12 +3387,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaPilotToneDetectorSpec tmp = (OcaPilotToneDetectorSpec)o;
-  
+
       return Threshold.Equals(tmp.Threshold) && Frequency.Equals(tmp.Frequency) && PollInterval.Equals(tmp.PollInterval);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaPilotToneDetectorSpec.Equals(Object)' />.
@@ -3400,9 +3400,9 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Threshold.GetHashCode() ^ Frequency.GetHashCode() ^ PollInterval.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Enumeration of waveform types that can be used by OCA objects.
   /// </summary>
@@ -3440,7 +3440,7 @@ namespace DeusO.AES70 {
     /// </summary>
     PolarityTest = 7,
   };
-  
+
   /// <summary>
   /// Enumeration of waveform types that can be used by OCA objects.
   /// </summary>
@@ -3458,7 +3458,7 @@ namespace DeusO.AES70 {
     /// </summary>
     None = 0,
   };
-  
+
   /// <summary>
   /// Enumeration of units of measure that can be used in OCA classes. Only
   /// SI (base or derived) units are specified, so that internal
@@ -3492,7 +3492,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Volt = 3,
   };
-  
+
   /// <summary>
   /// Enumeration of presentation units that can be used in OCA classes.
   /// Property values of OCA objects are always in SI units (unless
@@ -3518,7 +3518,7 @@ namespace DeusO.AES70 {
     /// </summary>
     V = 2,
   };
-  
+
   /// <summary>
   /// Enumeration of the types of level detector characteristics. Used in
   /// dynamics classes and for sensors.
@@ -3537,7 +3537,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Peak = 2,
   };
-  
+
   /// <summary>
   /// Enum that describes whether an OcaSensor's current reading value can
   /// be trusted, and if not, why not.
@@ -3565,7 +3565,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Error = 4,
   };
-  
+
   /// <summary>
   /// Enumeration of level meter laws.
   /// </summary>
@@ -3605,28 +3605,28 @@ namespace DeusO.AES70 {
     /// </summary>
     ProprietaryValueBase = 128,
   };
-  
+
   /// <summary>
   /// Describes an object that is a member of a block.
   /// </summary>
   public class OcaBlockMember : OCP1.IDataType {
-  
+
     /// <summary>
     /// Object identification of a block member.
     /// </summary>
     public OcaObjectIdentification MemberObjectIdentification;
-  
+
     /// <summary>
     /// Object number of a the block that contains the member.
     /// </summary>
     public System.UInt32 ContainerObjectNumber;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaBlockMember() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -3634,7 +3634,7 @@ namespace DeusO.AES70 {
       this.MemberObjectIdentification = MemberObjectIdentification;
       this.ContainerObjectNumber = ContainerObjectNumber;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaBlockMember' />.
     /// </summary>
@@ -3647,7 +3647,7 @@ namespace DeusO.AES70 {
       v = new OcaBlockMember(MemberObjectIdentification, ContainerObjectNumber);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaBlockMember' />.
     /// </summary>
@@ -3657,7 +3657,7 @@ namespace DeusO.AES70 {
       bytes += 4;
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -3666,7 +3666,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt32(buffer, pos, ContainerObjectNumber);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaBlockMember' /> and all their properties
@@ -3675,12 +3675,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaBlockMember tmp = (OcaBlockMember)o;
-  
+
       return MemberObjectIdentification.Equals(tmp.MemberObjectIdentification) && ContainerObjectNumber.Equals(tmp.ContainerObjectNumber);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaBlockMember.Equals(Object)' />.
@@ -3688,55 +3688,55 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return MemberObjectIdentification.GetHashCode() ^ ContainerObjectNumber.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Unique identifier of type of reusable block.
   /// </summary>
-  public class OcaGlobalBlockTypeIdentifier : OCP1.IDataType {
-  
+  public class OcaGlobalTypeIdentifier : OCP1.IDataType {
+
     /// <summary>
     /// Unique identifier of organization that has authority over this
     /// reusable block type. A zero value indicates a nonexistent global block
     /// type.
     /// </summary>
     public byte[/* 3 */] Authority;
-  
+
     /// <summary>
     /// ID of reusable block type within given Authority.
     /// </summary>
     public System.UInt32 ID;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
-    public OcaGlobalBlockTypeIdentifier() { }
-  
+    public OcaGlobalTypeIdentifier() { }
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
-    public OcaGlobalBlockTypeIdentifier(byte[/* 3 */] Authority, System.UInt32 ID) {
+    public OcaGlobalTypeIdentifier(byte[/* 3 */] Authority, System.UInt32 ID) {
       this.Authority = Authority;
       this.ID = ID;
     }
-  
+
     /// <summary>
-    /// Decode one instance of <see cref='OcaGlobalBlockTypeIdentifier' />.
+    /// Decode one instance of <see cref='OcaGlobalTypeIdentifier' />.
     /// </summary>
     public static uint OCP1Decode(System.Byte[] buffer, uint pos,
-                                  out OcaGlobalBlockTypeIdentifier v) {
+                                  out OcaGlobalTypeIdentifier v) {
       byte[/* 3 */] Authority;
       System.UInt32 ID;
       pos = OCP1.DecoderBlobFixedLen(3)(buffer, pos, out Authority);
       pos = OCP1.DecodeUInt32(buffer, pos, out ID);
-      v = new OcaGlobalBlockTypeIdentifier(Authority, ID);
+      v = new OcaGlobalTypeIdentifier(Authority, ID);
       return pos;
     }
-  
+
     /// <summary>
-    /// Returns the length of the encoding of <see cref='OcaGlobalBlockTypeIdentifier' />.
+    /// Returns the length of the encoding of <see cref='OcaGlobalTypeIdentifier' />.
     /// </summary>
     public uint OCP1EncodedLength() {
       uint bytes = 0;
@@ -3744,7 +3744,7 @@ namespace DeusO.AES70 {
       bytes += 4;
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -3753,58 +3753,58 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt32(buffer, pos, ID);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
-    /// also of class <see cref='OcaGlobalBlockTypeIdentifier' /> and all their properties
+    /// also of class <see cref='OcaGlobalTypeIdentifier' /> and all their properties
     /// are equal.
     /// </summary>
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
-      OcaGlobalBlockTypeIdentifier tmp = (OcaGlobalBlockTypeIdentifier)o;
-  
+
+      OcaGlobalTypeIdentifier tmp = (OcaGlobalTypeIdentifier)o;
+
       return Authority.Equals(tmp.Authority) && ID.Equals(tmp.ID);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
-    /// is compatible with <see cref='OcaGlobalBlockTypeIdentifier.Equals(Object)' />.
+    /// is compatible with <see cref='OcaGlobalTypeIdentifier.Equals(Object)' />.
     /// </summary>
     public override int GetHashCode() {
       return Authority.GetHashCode() ^ ID.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Representation of an OCA (input or output) port that is used in the
   /// signal path representation of an OCA device.
   /// </summary>
   public class OcaPort : OCP1.IDataType {
-  
+
     /// <summary>
     /// Object number of the object that owns the port.
     /// </summary>
     public System.UInt32 Owner;
-  
+
     /// <summary>
     /// ID of the port.
     /// </summary>
     public OcaPortID ID;
-  
+
     /// <summary>
     /// Port ID of the port.
     /// </summary>
     public System.String Name;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaPort() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -3813,7 +3813,7 @@ namespace DeusO.AES70 {
       this.ID = ID;
       this.Name = Name;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaPort' />.
     /// </summary>
@@ -3828,7 +3828,7 @@ namespace DeusO.AES70 {
       v = new OcaPort(Owner, ID, Name);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaPort' />.
     /// </summary>
@@ -3839,7 +3839,7 @@ namespace DeusO.AES70 {
       bytes += OCP1.EncodedLengthString(Name);
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -3849,7 +3849,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeString(buffer, pos, Name);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaPort' /> and all their properties
@@ -3858,12 +3858,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaPort tmp = (OcaPort)o;
-  
+
       return Owner.Equals(tmp.Owner) && ID.Equals(tmp.ID) && Name.Equals(tmp.Name);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaPort.Equals(Object)' />.
@@ -3871,30 +3871,30 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Owner.GetHashCode() ^ ID.GetHashCode() ^ Name.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Signal path between two object ports in the same device.
   /// </summary>
   public class OcaSignalPath : OCP1.IDataType {
-  
+
     /// <summary>
     /// Source port (i.e. output port) of the signal path.
     /// </summary>
     public OcaPort SourcePort;
-  
+
     /// <summary>
     /// Sink port (i.e. input port) of the signal path.
     /// </summary>
     public OcaPort SinkPort;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaSignalPath() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -3902,7 +3902,7 @@ namespace DeusO.AES70 {
       this.SourcePort = SourcePort;
       this.SinkPort = SinkPort;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaSignalPath' />.
     /// </summary>
@@ -3915,7 +3915,7 @@ namespace DeusO.AES70 {
       v = new OcaSignalPath(SourcePort, SinkPort);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaSignalPath' />.
     /// </summary>
@@ -3925,7 +3925,7 @@ namespace DeusO.AES70 {
       bytes += SinkPort.OCP1EncodedLength();
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -3934,7 +3934,7 @@ namespace DeusO.AES70 {
       pos = SinkPort.OCP1Encode(buffer, pos);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaSignalPath' /> and all their properties
@@ -3943,12 +3943,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaSignalPath tmp = (OcaSignalPath)o;
-  
+
       return SourcePort.Equals(tmp.SourcePort) && SinkPort.Equals(tmp.SinkPort);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaSignalPath.Equals(Object)' />.
@@ -3956,31 +3956,31 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return SourcePort.GetHashCode() ^ SinkPort.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Prototype object identification. Composite of prototype object number
   /// and prototype object's class identification. Used in OcaBlockFactory.
   /// </summary>
   public class OcaProtoObjectIdentification : OCP1.IDataType {
-  
+
     /// <summary>
     /// Prototype object number of referenced prototype object.
     /// </summary>
     public System.UInt32 POno;
-  
+
     /// <summary>
     /// Class identification of referenced object.
     /// </summary>
     public OcaClassIdentification ClassIdentification;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaProtoObjectIdentification() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -3988,7 +3988,7 @@ namespace DeusO.AES70 {
       this.POno = POno;
       this.ClassIdentification = ClassIdentification;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaProtoObjectIdentification' />.
     /// </summary>
@@ -4001,7 +4001,7 @@ namespace DeusO.AES70 {
       v = new OcaProtoObjectIdentification(POno, ClassIdentification);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaProtoObjectIdentification' />.
     /// </summary>
@@ -4011,7 +4011,7 @@ namespace DeusO.AES70 {
       bytes += ClassIdentification.OCP1EncodedLength();
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -4020,7 +4020,7 @@ namespace DeusO.AES70 {
       pos = ClassIdentification.OCP1Encode(buffer, pos);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaProtoObjectIdentification' /> and all their properties
@@ -4029,12 +4029,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaProtoObjectIdentification tmp = (OcaProtoObjectIdentification)o;
-  
+
       return POno.Equals(tmp.POno) && ClassIdentification.Equals(tmp.ClassIdentification);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaProtoObjectIdentification.Equals(Object)' />.
@@ -4042,29 +4042,29 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return POno.GetHashCode() ^ ClassIdentification.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Unique identifier of prototype input or output port within a block
   /// factory. Prototype port numbers are ordinals starting at 1, and there
   /// are separate numbering spaces for input and output ports.
   /// </summary>
   public struct OcaProtoPortID : OCP1.IDataType {
-  
+
     /// <summary>
     /// Enum that indicates whether the prototype port is an for input or
     /// output.
     /// </summary>
     public OcaPortMode Mode;
-  
+
     /// <summary>
     /// Number of the proto port within input or output group. 1-based.
     /// </summary>
     public System.UInt16 Index;
-  
-  
-  
+
+
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -4072,7 +4072,7 @@ namespace DeusO.AES70 {
       this.Mode = Mode;
       this.Index = Index;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaProtoPortID' />.
     /// </summary>
@@ -4085,14 +4085,14 @@ namespace DeusO.AES70 {
       v = new OcaProtoPortID(Mode, Index);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaProtoPortID' />.
     /// </summary>
     public uint OCP1EncodedLength() {
       return 3;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -4101,7 +4101,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt16(buffer, pos, Index);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaProtoPortID' /> and all their properties
@@ -4110,12 +4110,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaProtoPortID tmp = (OcaProtoPortID)o;
-  
+
       return Mode.Equals(tmp.Mode) && Index.Equals(tmp.Index);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaProtoPortID.Equals(Object)' />.
@@ -4123,38 +4123,38 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Mode.GetHashCode() ^ Index.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Representation of an OCA (input or output) proto-port that is used in
   /// the proto-signal path representation of an OCA device.
   /// </summary>
   public class OcaProtoPort : OCP1.IDataType {
-  
+
     /// <summary>
     /// Proto-object number of the proto-member that owns the proto-port. The
     /// value of 0 (zero) is special, and refers to the block itself, rather
     /// than to any of its members.
     /// </summary>
     public System.UInt32 Owner;
-  
+
     /// <summary>
     /// ID of the proto-port.
     /// </summary>
     public OcaProtoPortID ProtoID;
-  
+
     /// <summary>
     /// Name of the proto-port.
     /// </summary>
     public System.String Name;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaProtoPort() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -4163,7 +4163,7 @@ namespace DeusO.AES70 {
       this.ProtoID = ProtoID;
       this.Name = Name;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaProtoPort' />.
     /// </summary>
@@ -4178,7 +4178,7 @@ namespace DeusO.AES70 {
       v = new OcaProtoPort(Owner, ProtoID, Name);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaProtoPort' />.
     /// </summary>
@@ -4189,7 +4189,7 @@ namespace DeusO.AES70 {
       bytes += OCP1.EncodedLengthString(Name);
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -4199,7 +4199,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeString(buffer, pos, Name);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaProtoPort' /> and all their properties
@@ -4208,12 +4208,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaProtoPort tmp = (OcaProtoPort)o;
-  
+
       return Owner.Equals(tmp.Owner) && ProtoID.Equals(tmp.ProtoID) && Name.Equals(tmp.Name);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaProtoPort.Equals(Object)' />.
@@ -4221,30 +4221,30 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Owner.GetHashCode() ^ ProtoID.GetHashCode() ^ Name.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Proto-signal path between two proto-member ports in a factory.
   /// </summary>
   public class OcaProtoSignalPath : OCP1.IDataType {
-  
+
     /// <summary>
     /// Source proto-port (i.e. output port) of the proto-signal path.
     /// </summary>
     public OcaProtoPort SourceProtoPort;
-  
+
     /// <summary>
     /// Sink proto-port (i.e. input port) of the proto-signal path.
     /// </summary>
     public OcaProtoPort SinkProtoPort;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaProtoSignalPath() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -4252,7 +4252,7 @@ namespace DeusO.AES70 {
       this.SourceProtoPort = SourceProtoPort;
       this.SinkProtoPort = SinkProtoPort;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaProtoSignalPath' />.
     /// </summary>
@@ -4265,7 +4265,7 @@ namespace DeusO.AES70 {
       v = new OcaProtoSignalPath(SourceProtoPort, SinkProtoPort);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaProtoSignalPath' />.
     /// </summary>
@@ -4275,7 +4275,7 @@ namespace DeusO.AES70 {
       bytes += SinkProtoPort.OCP1EncodedLength();
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -4284,7 +4284,7 @@ namespace DeusO.AES70 {
       pos = SinkProtoPort.OCP1Encode(buffer, pos);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaProtoSignalPath' /> and all their properties
@@ -4293,12 +4293,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaProtoSignalPath tmp = (OcaProtoSignalPath)o;
-  
+
       return SourceProtoPort.Equals(tmp.SourceProtoPort) && SinkProtoPort.Equals(tmp.SinkProtoPort);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaProtoSignalPath.Equals(Object)' />.
@@ -4306,9 +4306,9 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return SourceProtoPort.GetHashCode() ^ SinkProtoPort.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Result of object search via the Find...() methods of OcaBlock. Dynamic
   /// format, form used depends on type of search and options. The FieldMap
@@ -4316,38 +4316,38 @@ namespace DeusO.AES70 {
   /// should be returned as nonnull.
   /// </summary>
   public class OcaObjectSearchResult : OCP1.IDataType {
-  
+
     /// <summary>
     /// ONo of object found
     /// </summary>
     public System.UInt32 ONo;
-  
+
     /// <summary>
     /// Class identification (class ID + class version) of object found
     /// </summary>
     public OcaClassIdentification ClassIdentification;
-  
+
     /// <summary>
     /// Chain of ONos leading from root to this object's container
     /// </summary>
     public System.UInt32[] ContainerPath;
-  
+
     /// <summary>
     /// Object role in device
     /// </summary>
     public System.String Role;
-  
+
     /// <summary>
     /// Object user-specified label
     /// </summary>
     public System.String Label;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaObjectSearchResult() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -4358,7 +4358,7 @@ namespace DeusO.AES70 {
       this.Role = Role;
       this.Label = Label;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaObjectSearchResult' />.
     /// </summary>
@@ -4377,7 +4377,7 @@ namespace DeusO.AES70 {
       v = new OcaObjectSearchResult(ONo, ClassIdentification, ContainerPath, Role, Label);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaObjectSearchResult' />.
     /// </summary>
@@ -4390,7 +4390,7 @@ namespace DeusO.AES70 {
       bytes += OCP1.EncodedLengthString(Label);
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -4402,7 +4402,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeString(buffer, pos, Label);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaObjectSearchResult' /> and all their properties
@@ -4411,12 +4411,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaObjectSearchResult tmp = (OcaObjectSearchResult)o;
-  
+
       return ONo.Equals(tmp.ONo) && ClassIdentification.Equals(tmp.ClassIdentification) && ContainerPath.Equals(tmp.ContainerPath) && Role.Equals(tmp.Role) && Label.Equals(tmp.Label);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaObjectSearchResult.Equals(Object)' />.
@@ -4424,9 +4424,9 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return ONo.GetHashCode() ^ ClassIdentification.GetHashCode() ^ ContainerPath.GetHashCode() ^ Role.GetHashCode() ^ Label.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Bitset that describes the contents of an OcaSearchResult
   /// </summary>
@@ -4452,34 +4452,34 @@ namespace DeusO.AES70 {
     /// </summary>
     Label = 0x0010,
   };
-  
+
   /// <summary>
   /// Describes a group in a grouper.
   /// </summary>
   public class OcaGrouperGroup : OCP1.IDataType {
-  
+
     /// <summary>
     /// Index of group in Grouper
     /// </summary>
     public System.UInt16 Index;
-  
+
     /// <summary>
     /// Name of the group.
     /// </summary>
     public System.String Name;
-  
+
     /// <summary>
     /// Object number of the group's proxy. The proxy's class is the same as
     /// the Grouper's citizen class.
     /// </summary>
     public System.UInt32 ProxyONo;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaGrouperGroup() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -4488,7 +4488,7 @@ namespace DeusO.AES70 {
       this.Name = Name;
       this.ProxyONo = ProxyONo;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaGrouperGroup' />.
     /// </summary>
@@ -4503,7 +4503,7 @@ namespace DeusO.AES70 {
       v = new OcaGrouperGroup(Index, Name, ProxyONo);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaGrouperGroup' />.
     /// </summary>
@@ -4514,7 +4514,7 @@ namespace DeusO.AES70 {
       bytes += 4;
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -4524,7 +4524,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt32(buffer, pos, ProxyONo);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaGrouperGroup' /> and all their properties
@@ -4533,12 +4533,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaGrouperGroup tmp = (OcaGrouperGroup)o;
-  
+
       return Index.Equals(tmp.Index) && Name.Equals(tmp.Name) && ProxyONo.Equals(tmp.ProxyONo);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaGrouperGroup.Equals(Object)' />.
@@ -4546,37 +4546,37 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Index.GetHashCode() ^ Name.GetHashCode() ^ ProxyONo.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Describes a citizen of a grouper. Refers to a specific worker object
   /// somewhere in the media network.
   /// </summary>
   public class OcaGrouperCitizen : OCP1.IDataType {
-  
+
     /// <summary>
     /// Index of citizen in Grouper
     /// </summary>
     public System.UInt16 Index;
-  
+
     /// <summary>
     /// Object path (= hostname + object number) of the worker object that is
     /// the citizen of the grouper.
     /// </summary>
     public OcaOPath ObjectPath;
-  
+
     /// <summary>
     /// True iff connection from grouper to citizen is healthy.
     /// </summary>
     public System.Boolean Online;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaGrouperCitizen() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -4585,7 +4585,7 @@ namespace DeusO.AES70 {
       this.ObjectPath = ObjectPath;
       this.Online = Online;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaGrouperCitizen' />.
     /// </summary>
@@ -4600,7 +4600,7 @@ namespace DeusO.AES70 {
       v = new OcaGrouperCitizen(Index, ObjectPath, Online);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaGrouperCitizen' />.
     /// </summary>
@@ -4611,7 +4611,7 @@ namespace DeusO.AES70 {
       bytes += 1;
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -4621,7 +4621,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeBoolean(buffer, pos, Online);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaGrouperCitizen' /> and all their properties
@@ -4630,12 +4630,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaGrouperCitizen tmp = (OcaGrouperCitizen)o;
-  
+
       return Index.Equals(tmp.Index) && ObjectPath.Equals(tmp.ObjectPath) && Online.Equals(tmp.Online);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaGrouperCitizen.Equals(Object)' />.
@@ -4643,28 +4643,28 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Index.GetHashCode() ^ ObjectPath.GetHashCode() ^ Online.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Describes the enrollment of a citizen into a group.
   /// </summary>
   public struct OcaGrouperEnrollment : OCP1.IDataType {
-  
+
     /// <summary>
     /// Grouper's index of group in which the citizen identified by
     /// CitizenIndex is enrolled.
     /// </summary>
     public System.UInt16 GroupIndex;
-  
+
     /// <summary>
     /// Grouper's index of a citizen enrolled in the group identified by
     /// GroupIndex.
     /// </summary>
     public System.UInt16 CitizenIndex;
-  
-  
-  
+
+
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -4672,7 +4672,7 @@ namespace DeusO.AES70 {
       this.GroupIndex = GroupIndex;
       this.CitizenIndex = CitizenIndex;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaGrouperEnrollment' />.
     /// </summary>
@@ -4685,14 +4685,14 @@ namespace DeusO.AES70 {
       v = new OcaGrouperEnrollment(GroupIndex, CitizenIndex);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaGrouperEnrollment' />.
     /// </summary>
     public uint OCP1EncodedLength() {
       return 4;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -4701,7 +4701,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt16(buffer, pos, CitizenIndex);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaGrouperEnrollment' /> and all their properties
@@ -4710,12 +4710,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaGrouperEnrollment tmp = (OcaGrouperEnrollment)o;
-  
+
       return GroupIndex.Equals(tmp.GroupIndex) && CitizenIndex.Equals(tmp.CitizenIndex);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaGrouperEnrollment.Equals(Object)' />.
@@ -4723,9 +4723,9 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return GroupIndex.GetHashCode() ^ CitizenIndex.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// BItset that specifies which fields in OcaPositionAndOrientation are
   /// used. A "1" value signifies that the corresponding
@@ -4757,7 +4757,7 @@ namespace DeusO.AES70 {
     /// </summary>
     c6 = 32,
   };
-  
+
   /// <summary>
   /// Select mode of OcaGrouper: master-slave or peer-to-peer
   /// </summary>
@@ -4773,7 +4773,7 @@ namespace DeusO.AES70 {
     /// </summary>
     PeerToPeer = 2,
   };
-  
+
   /// <summary>
   /// Interpolation law for ramper to use.
   /// </summary>
@@ -4787,7 +4787,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Triggered = 1,
   };
-  
+
   /// <summary>
   /// Enumeration of relational operators that can be used in OCA classes.
   /// </summary>
@@ -4821,7 +4821,7 @@ namespace DeusO.AES70 {
     /// </summary>
     LessThanOrEqual = 6,
   };
-  
+
   /// <summary>
   /// Type of power supply.
   /// </summary>
@@ -4847,7 +4847,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Solar = 4,
   };
-  
+
   /// <summary>
   /// Physical location of a device power supply.
   /// </summary>
@@ -4865,7 +4865,7 @@ namespace DeusO.AES70 {
     /// </summary>
     External = 3,
   };
-  
+
   /// <summary>
   /// Status of a device power supply.
   /// </summary>
@@ -4887,7 +4887,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Active = 3,
   };
-  
+
   /// <summary>
   /// States of <see cref="DeusO.AES70.Controller.OcaTask" /> object. State
   /// values change as a result of the object's having received a comment or
@@ -4931,33 +4931,33 @@ namespace DeusO.AES70 {
     /// </summary>
     Aborted = 8,
   };
-  
+
   /// <summary>
   /// Status of an OcaTask: task state plus a nonspecific blob named
   /// Parameter which the application can use, or not.  The initial value of
   /// Parameter is null.  The controller sets the value of Parameter via the
   /// Control() method.  If the task's state changes due to an internal
   /// event (examples: task duration value reached; or failure due to an
-  /// error), Parameter is not changed. 
+  /// error), Parameter is not changed.
   /// </summary>
   public class OcaTaskStatus : OCP1.IDataType {
-  
+
     /// <summary>
     /// State of the task - running, stopped, etc.
     /// </summary>
     public OcaTaskState State;
-  
+
     /// <summary>
     /// Application-specific state parameter.
     /// </summary>
     public System.Byte[] Parameter;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaTaskStatus() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -4965,7 +4965,7 @@ namespace DeusO.AES70 {
       this.State = State;
       this.Parameter = Parameter;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaTaskStatus' />.
     /// </summary>
@@ -4978,7 +4978,7 @@ namespace DeusO.AES70 {
       v = new OcaTaskStatus(State, Parameter);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaTaskStatus' />.
     /// </summary>
@@ -4988,7 +4988,7 @@ namespace DeusO.AES70 {
       bytes += OCP1.EncodedLengthBlob(Parameter);
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -4997,7 +4997,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeBlob(buffer, pos, Parameter);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaTaskStatus' /> and all their properties
@@ -5006,12 +5006,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaTaskStatus tmp = (OcaTaskStatus)o;
-  
+
       return State.Equals(tmp.State) && Parameter.Equals(tmp.Parameter);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaTaskStatus.Equals(Object)' />.
@@ -5019,9 +5019,9 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return State.GetHashCode() ^ Parameter.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Commands controllers can send to OcaTasks to change their states
   /// </summary>
@@ -5067,14 +5067,14 @@ namespace DeusO.AES70 {
     /// </summary>
     Clear = 7,
   };
-  
+
   /// <summary>
   /// States of <see cref="DeusO.AES70.Controller.OcaTaskManager" /> object.
   /// These states represent the overall state of task processing in the
   /// device.  Device task processing state is Enabled by default. In
   /// Enabled state, tasks may be running.   Device task processing state
   /// may be Disabled by the
-  /// <see cref="DeusO.AES70.Controller.OcaTaskManager" /> Disable command. 
+  /// <see cref="DeusO.AES70.Controller.OcaTaskManager" /> Disable command.
   /// The Disable command will succeed only if no tasks are running.   Tasks
   /// may be stopped by:  passing the
   /// <see cref="DeusO.AES70.Controller.OcaTaskManager" /> a Stop or Abort
@@ -5082,7 +5082,7 @@ namespace DeusO.AES70 {
   /// Abort command to each
   /// <see cref="DeusO.AES70.Controller.OcaTaskGroup" /> agent, which will
   /// stop all the tasks in the given task groups; or  passing a Stop or
-  /// Abort command to each task individually. 
+  /// Abort command to each task individually.
   /// </summary>
   public enum OcaTaskManagerState : byte {
     /// <summary>
@@ -5098,7 +5098,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Disabled = 2,
   };
-  
+
   /// <summary>
   /// Interpolation law for ramper to use.
   /// </summary>
@@ -5120,7 +5120,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Exponential = 4,
   };
-  
+
   /// <summary>
   /// Enum that describes type of data in a library volume.
   /// </summary>
@@ -5138,24 +5138,24 @@ namespace DeusO.AES70 {
     /// </summary>
     Patch = 2,
   };
-  
+
   /// <summary>
   /// Unique identifier of a library volume within the device.
   /// </summary>
   public struct OcaLibVolIdentifier : OCP1.IDataType {
-  
+
     /// <summary>
     /// Library that holds the LibVol in question.
     /// </summary>
     public System.UInt32 Library;
-  
+
     /// <summary>
     /// ID of LibVol within the given library.
     /// </summary>
     public System.UInt32 ID;
-  
-  
-  
+
+
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -5163,7 +5163,7 @@ namespace DeusO.AES70 {
       this.Library = Library;
       this.ID = ID;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaLibVolIdentifier' />.
     /// </summary>
@@ -5176,14 +5176,14 @@ namespace DeusO.AES70 {
       v = new OcaLibVolIdentifier(Library, ID);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaLibVolIdentifier' />.
     /// </summary>
     public uint OCP1EncodedLength() {
       return 8;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -5192,7 +5192,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt32(buffer, pos, ID);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaLibVolIdentifier' /> and all their properties
@@ -5201,12 +5201,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaLibVolIdentifier tmp = (OcaLibVolIdentifier)o;
-  
+
       return Library.Equals(tmp.Library) && ID.Equals(tmp.ID);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaLibVolIdentifier.Equals(Object)' />.
@@ -5214,9 +5214,9 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Library.GetHashCode() ^ ID.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Library volume access modes
   /// </summary>
@@ -5238,49 +5238,49 @@ namespace DeusO.AES70 {
     /// </summary>
     Full = 3,
   };
-  
+
   /// <summary>
   /// Descriptor of a library volume. See 03
   /// <see cref="DeusO.AES70.Controller.OcaLibrary" /> for explanation.
   /// </summary>
   public class OcaLibVolMetadata : OCP1.IDataType {
-  
+
     /// <summary>
     /// Name of library volume
     /// </summary>
     public System.String Name;
-  
+
     /// <summary>
     /// This was not documented in the OCA standard.
     /// </summary>
     public OcaLibVolType Type;
-  
+
     /// <summary>
     /// Access mode of library volume - readonly or readwrite.
     /// </summary>
     public OcaLibAccess Access;
-  
+
     /// <summary>
     /// Version number of library volume.
     /// </summary>
     public System.UInt32 Version;
-  
+
     /// <summary>
     /// Name of creator of library volume.
     /// </summary>
     public System.String Creator;
-  
+
     /// <summary>
     /// Latet update timestamp.
     /// </summary>
     public System.UInt64 UpDate;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaLibVolMetadata() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -5292,7 +5292,7 @@ namespace DeusO.AES70 {
       this.Creator = Creator;
       this.UpDate = UpDate;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaLibVolMetadata' />.
     /// </summary>
@@ -5313,7 +5313,7 @@ namespace DeusO.AES70 {
       v = new OcaLibVolMetadata(Name, Type, Access, Version, Creator, UpDate);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaLibVolMetadata' />.
     /// </summary>
@@ -5327,7 +5327,7 @@ namespace DeusO.AES70 {
       bytes += 8;
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -5340,7 +5340,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt64(buffer, pos, UpDate);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaLibVolMetadata' /> and all their properties
@@ -5349,12 +5349,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaLibVolMetadata tmp = (OcaLibVolMetadata)o;
-  
+
       return Name.Equals(tmp.Name) && Type.Equals(tmp.Type) && Access.Equals(tmp.Access) && Version.Equals(tmp.Version) && Creator.Equals(tmp.Creator) && UpDate.Equals(tmp.UpDate);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaLibVolMetadata.Equals(Object)' />.
@@ -5362,32 +5362,32 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Name.GetHashCode() ^ Type.GetHashCode() ^ Access.GetHashCode() ^ Version.GetHashCode() ^ Creator.GetHashCode() ^ UpDate.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Library volume. template. Template parameter is datatype of the
   /// volume. See 03 <see cref="DeusO.AES70.Controller.OcaLibrary" /> for
   /// explanation.
   /// </summary>
   public class OcaLibVol : OCP1.IDataType {
-  
+
     /// <summary>
     /// Descriptor of library volume
     /// </summary>
     public OcaLibVolMetadata Metadata;
-  
+
     /// <summary>
     /// Contents of library volume
     /// </summary>
     public System.Byte[] Data;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaLibVol() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -5395,7 +5395,7 @@ namespace DeusO.AES70 {
       this.Metadata = Metadata;
       this.Data = Data;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaLibVol' />.
     /// </summary>
@@ -5408,7 +5408,7 @@ namespace DeusO.AES70 {
       v = new OcaLibVol(Metadata, Data);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaLibVol' />.
     /// </summary>
@@ -5418,7 +5418,7 @@ namespace DeusO.AES70 {
       bytes += OCP1.EncodedLengthBlob(Data);
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -5427,7 +5427,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeBlob(buffer, pos, Data);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaLibVol' /> and all their properties
@@ -5436,12 +5436,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaLibVol tmp = (OcaLibVol)o;
-  
+
       return Metadata.Equals(tmp.Metadata) && Data.Equals(tmp.Data);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaLibVol.Equals(Object)' />.
@@ -5449,9 +5449,9 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return Metadata.GetHashCode() ^ Data.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Library volume data for a Parset (short for Parameter Set) volume. A
   /// Parset is a collection of operating parameter settings that can be
@@ -5462,25 +5462,25 @@ namespace DeusO.AES70 {
   /// a unique identifier set at time of manufacture.
   /// </summary>
   public class OcaLibVolData_ParamSet : OCP1.IDataType {
-  
+
     /// <summary>
     /// Block type to which this paramset applies. A block's type is a the
     /// object number of its factory or, for factory-defined blocks, a unique
     /// identifier set at time of manufacture
     /// </summary>
     public System.UInt32 TargetBlockType;
-  
+
     /// <summary>
     /// ParamSet payload
     /// </summary>
     public System.Byte[] ParData;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaLibVolData_ParamSet() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -5488,7 +5488,7 @@ namespace DeusO.AES70 {
       this.TargetBlockType = TargetBlockType;
       this.ParData = ParData;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaLibVolData_ParamSet' />.
     /// </summary>
@@ -5501,7 +5501,7 @@ namespace DeusO.AES70 {
       v = new OcaLibVolData_ParamSet(TargetBlockType, ParData);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaLibVolData_ParamSet' />.
     /// </summary>
@@ -5511,7 +5511,7 @@ namespace DeusO.AES70 {
       bytes += OCP1.EncodedLengthBlob(ParData);
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -5520,7 +5520,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeBlob(buffer, pos, ParData);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaLibVolData_ParamSet' /> and all their properties
@@ -5529,12 +5529,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaLibVolData_ParamSet tmp = (OcaLibVolData_ParamSet)o;
-  
+
       return TargetBlockType.Equals(tmp.TargetBlockType) && ParData.Equals(tmp.ParData);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaLibVolData_ParamSet.Equals(Object)' />.
@@ -5542,27 +5542,27 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return TargetBlockType.GetHashCode() ^ ParData.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// A ParamSet assigment is the description of a binding of a ParamSet to
   /// a block instance.
   /// </summary>
   public struct OcaLibParamSetAssignment : OCP1.IDataType {
-  
+
     /// <summary>
     /// Identifier of the library volume that holds the paramset.
     /// </summary>
     public System.UInt16 ParamSetIdentifier;
-  
+
     /// <summary>
     /// Object number of the block to which the paramset assignment applies.
     /// </summary>
     public System.UInt32 TargetBlockONo;
-  
-  
-  
+
+
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -5570,7 +5570,7 @@ namespace DeusO.AES70 {
       this.ParamSetIdentifier = ParamSetIdentifier;
       this.TargetBlockONo = TargetBlockONo;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaLibParamSetAssignment' />.
     /// </summary>
@@ -5583,14 +5583,14 @@ namespace DeusO.AES70 {
       v = new OcaLibParamSetAssignment(ParamSetIdentifier, TargetBlockONo);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaLibParamSetAssignment' />.
     /// </summary>
     public uint OCP1EncodedLength() {
       return 6;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -5599,7 +5599,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt32(buffer, pos, TargetBlockONo);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaLibParamSetAssignment' /> and all their properties
@@ -5608,12 +5608,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaLibParamSetAssignment tmp = (OcaLibParamSetAssignment)o;
-  
+
       return ParamSetIdentifier.Equals(tmp.ParamSetIdentifier) && TargetBlockONo.Equals(tmp.TargetBlockONo);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaLibParamSetAssignment.Equals(Object)' />.
@@ -5621,9 +5621,9 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return ParamSetIdentifier.GetHashCode() ^ TargetBlockONo.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Types of layer 2 networks.
   /// </summary>
@@ -5649,30 +5649,30 @@ namespace DeusO.AES70 {
     /// </summary>
     SerialP2P = 4,
   };
-  
+
   /// <summary>
   /// Descriptor of a system interface used by a network. Format is data
   /// network type dependent.
   /// </summary>
   public class OcaNetworkSystemInterfaceDescriptor : OCP1.IDataType {
-  
+
     /// <summary>
     /// Parameters for the operating system interface the network uses to do
     /// I/O.
     /// </summary>
     public System.Byte[] SystemInterfaceParameters;
-  
+
     /// <summary>
     /// The data network address that corresponds to this system interface.
     /// </summary>
     public System.Byte[] MyNetworkAddress;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaNetworkSystemInterfaceDescriptor() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -5680,7 +5680,7 @@ namespace DeusO.AES70 {
       this.SystemInterfaceParameters = SystemInterfaceParameters;
       this.MyNetworkAddress = MyNetworkAddress;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaNetworkSystemInterfaceDescriptor' />.
     /// </summary>
@@ -5693,7 +5693,7 @@ namespace DeusO.AES70 {
       v = new OcaNetworkSystemInterfaceDescriptor(SystemInterfaceParameters, MyNetworkAddress);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaNetworkSystemInterfaceDescriptor' />.
     /// </summary>
@@ -5703,7 +5703,7 @@ namespace DeusO.AES70 {
       bytes += OCP1.EncodedLengthBlob(MyNetworkAddress);
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -5712,7 +5712,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeBlob(buffer, pos, MyNetworkAddress);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaNetworkSystemInterfaceDescriptor' /> and all their properties
@@ -5721,12 +5721,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaNetworkSystemInterfaceDescriptor tmp = (OcaNetworkSystemInterfaceDescriptor)o;
-  
+
       return SystemInterfaceParameters.Equals(tmp.SystemInterfaceParameters) && MyNetworkAddress.Equals(tmp.MyNetworkAddress);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaNetworkSystemInterfaceDescriptor.Equals(Object)' />.
@@ -5734,9 +5734,9 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return SystemInterfaceParameters.GetHashCode() ^ MyNetworkAddress.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Network states.
   /// </summary>
@@ -5788,7 +5788,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Fault = 8,
   };
-  
+
   /// <summary>
   /// Command values for OcaMediaNetwork.Control().
   /// </summary>
@@ -5824,7 +5824,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Reset = 5,
   };
-  
+
   /// <summary>
   /// Media transport protocols available.
   /// </summary>
@@ -5867,7 +5867,7 @@ namespace DeusO.AES70 {
     /// </summary>
     ExtensionPoint = 65,
   };
-  
+
   /// <summary>
   /// Network control protocols available.
   /// </summary>
@@ -5890,7 +5890,7 @@ namespace DeusO.AES70 {
     /// </summary>
     OCP03 = 3,
   };
-  
+
   /// <summary>
   /// Command values for OcaMediaNetwork.ControlConnector(...)
   /// </summary>
@@ -5910,7 +5910,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Pause = 2,
   };
-  
+
   /// <summary>
   /// Lock states of media clocks.
   /// </summary>
@@ -5924,41 +5924,41 @@ namespace DeusO.AES70 {
     /// </summary>
     Available = 1,
   };
-  
+
   /// <summary>
   /// Media clock nominal rate and associated parameters.
   /// </summary>
   public class OcaMediaClockRate : OCP1.IDataType {
-  
+
     /// <summary>
     /// Nominal clock rate, in hertz.
     /// </summary>
     public System.Single NominalRate;
-  
+
     /// <summary>
     /// Pull range in hertz. Not all clock types will specify this. Use IEEE
     /// NaN for unspecified value (OcaFrequency is IEEE floating-point).
     /// </summary>
     public System.Single PullRange;
-  
+
     /// <summary>
     /// Accuracy in ppm. Not all clock types will specify this. Use IEEE NaN
     /// for unspecified value.
     /// </summary>
     public System.Single Accuracy;
-  
+
     /// <summary>
     /// Maximum jitter in ppm. Not all clock types will specify this. Use IEEE
     /// NaN for unspecified value.
     /// </summary>
     public System.Single JitterMax;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaMediaClockRate() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -5968,7 +5968,7 @@ namespace DeusO.AES70 {
       this.Accuracy = Accuracy;
       this.JitterMax = JitterMax;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaMediaClockRate' />.
     /// </summary>
@@ -5985,14 +5985,14 @@ namespace DeusO.AES70 {
       v = new OcaMediaClockRate(NominalRate, PullRange, Accuracy, JitterMax);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaMediaClockRate' />.
     /// </summary>
     public uint OCP1EncodedLength() {
       return 16;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -6003,7 +6003,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeSingle(buffer, pos, JitterMax);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaMediaClockRate' /> and all their properties
@@ -6012,12 +6012,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaMediaClockRate tmp = (OcaMediaClockRate)o;
-  
+
       return NominalRate.Equals(tmp.NominalRate) && PullRange.Equals(tmp.PullRange) && Accuracy.Equals(tmp.Accuracy) && JitterMax.Equals(tmp.JitterMax);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaMediaClockRate.Equals(Object)' />.
@@ -6025,9 +6025,9 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return NominalRate.GetHashCode() ^ PullRange.GetHashCode() ^ Accuracy.GetHashCode() ^ JitterMax.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Types of time references.
   /// </summary>
@@ -6057,7 +6057,7 @@ namespace DeusO.AES70 {
     /// </summary>
     GLONASS = 5,
   };
-  
+
   /// <summary>
   /// Types of time sources. See RFC7273 particularly sections 4.4-4.8 .
   /// </summary>
@@ -6103,7 +6103,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Genlock = 9,
   };
-  
+
   /// <summary>
   /// States of time sources
   /// </summary>
@@ -6117,7 +6117,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Available = 1,
   };
-  
+
   /// <summary>
   /// Time mode of <see cref="DeusO.AES70.Controller.OcaTask" /> agent.
   /// </summary>
@@ -6133,7 +6133,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Relative = 2,
   };
-  
+
   /// <summary>
   /// Time units of <see cref="DeusO.AES70.Controller.OcaTask" /> agent.
   /// </summary>
@@ -6147,7 +6147,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Samples = 2,
   };
-  
+
   /// <summary>
   /// Synchronization statuses.
   /// </summary>
@@ -6169,29 +6169,29 @@ namespace DeusO.AES70 {
     /// </summary>
     Synchronized = 3,
   };
-  
+
   /// <summary>
   /// ID of a system interface used by a network. Format is data network
   /// type dependent.
   /// </summary>
   public class OcaNetworkSystemInterfaceID : OCP1.IDataType {
-  
+
     /// <summary>
     /// Operating system handle for the interface the network uses to do I/O.
     /// </summary>
     public System.Byte[] SystemInterfaceHandle;
-  
+
     /// <summary>
     /// The data network address that corresponds to this system interface.
     /// </summary>
     public System.Byte[] MyNetworkAddress;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaNetworkSystemInterfaceID() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -6199,7 +6199,7 @@ namespace DeusO.AES70 {
       this.SystemInterfaceHandle = SystemInterfaceHandle;
       this.MyNetworkAddress = MyNetworkAddress;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaNetworkSystemInterfaceID' />.
     /// </summary>
@@ -6212,7 +6212,7 @@ namespace DeusO.AES70 {
       v = new OcaNetworkSystemInterfaceID(SystemInterfaceHandle, MyNetworkAddress);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaNetworkSystemInterfaceID' />.
     /// </summary>
@@ -6222,7 +6222,7 @@ namespace DeusO.AES70 {
       bytes += OCP1.EncodedLengthBlob(MyNetworkAddress);
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -6231,7 +6231,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeBlob(buffer, pos, MyNetworkAddress);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaNetworkSystemInterfaceID' /> and all their properties
@@ -6240,12 +6240,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaNetworkSystemInterfaceID tmp = (OcaNetworkSystemInterfaceID)o;
-  
+
       return SystemInterfaceHandle.Equals(tmp.SystemInterfaceHandle) && MyNetworkAddress.Equals(tmp.MyNetworkAddress);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaNetworkSystemInterfaceID.Equals(Object)' />.
@@ -6253,26 +6253,26 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return SystemInterfaceHandle.GetHashCode() ^ MyNetworkAddress.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Historical statistics of the network.
   /// </summary>
   public struct OcaNetworkStatistics : OCP1.IDataType {
-  
+
     /// <summary>
     /// The number of receiver packet errors.
     /// </summary>
     public System.UInt32 rxPacketErrors;
-  
+
     /// <summary>
     /// The number of transmitter packet errors.
     /// </summary>
     public System.UInt32 txPacketErrors;
-  
-  
-  
+
+
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -6280,7 +6280,7 @@ namespace DeusO.AES70 {
       this.rxPacketErrors = rxPacketErrors;
       this.txPacketErrors = txPacketErrors;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaNetworkStatistics' />.
     /// </summary>
@@ -6293,14 +6293,14 @@ namespace DeusO.AES70 {
       v = new OcaNetworkStatistics(rxPacketErrors, txPacketErrors);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaNetworkStatistics' />.
     /// </summary>
     public uint OCP1EncodedLength() {
       return 8;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -6309,7 +6309,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt32(buffer, pos, txPacketErrors);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaNetworkStatistics' /> and all their properties
@@ -6318,12 +6318,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaNetworkStatistics tmp = (OcaNetworkStatistics)o;
-  
+
       return rxPacketErrors.Equals(tmp.rxPacketErrors) && txPacketErrors.Equals(tmp.txPacketErrors);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaNetworkStatistics.Equals(Object)' />.
@@ -6331,9 +6331,9 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return rxPacketErrors.GetHashCode() ^ txPacketErrors.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// A signal source or sink connector at the far end of a stream -
   /// normally, in another device. Not all of the fields of this datatype
@@ -6353,37 +6353,37 @@ namespace DeusO.AES70 {
   /// <see cref="DeusO.AES70.OcaStream" /> object is instantiated in an
   /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> object in the
   /// local device, but in this case does not link to any specific remote
-  /// connector object.  
+  /// connector object.
   /// </summary>
   public class OcaStreamConnectorIdentification : OCP1.IDataType {
-  
+
     /// <summary>
     /// Public name or binary ID of host in which this connector resides.
     /// </summary>
     public System.Byte[] HostID;
-  
+
     /// <summary>
     /// Network address of host in which this connector resides.
     /// </summary>
     public System.Byte[] NetworkAddress;
-  
+
     /// <summary>
     /// Public name or binary ID of node within the host to which this
     /// connector belongs.
     /// </summary>
     public System.Byte[] NodeID;
-  
+
     /// <summary>
     /// Public name or binary ID of this stream connector.
     /// </summary>
     public System.Byte[] StreamConnectorID;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaStreamConnectorIdentification() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -6393,7 +6393,7 @@ namespace DeusO.AES70 {
       this.NodeID = NodeID;
       this.StreamConnectorID = StreamConnectorID;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaStreamConnectorIdentification' />.
     /// </summary>
@@ -6410,7 +6410,7 @@ namespace DeusO.AES70 {
       v = new OcaStreamConnectorIdentification(HostID, NetworkAddress, NodeID, StreamConnectorID);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaStreamConnectorIdentification' />.
     /// </summary>
@@ -6422,7 +6422,7 @@ namespace DeusO.AES70 {
       bytes += OCP1.EncodedLengthBlob(StreamConnectorID);
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -6433,7 +6433,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeBlob(buffer, pos, StreamConnectorID);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaStreamConnectorIdentification' /> and all their properties
@@ -6442,12 +6442,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaStreamConnectorIdentification tmp = (OcaStreamConnectorIdentification)o;
-  
+
       return HostID.Equals(tmp.HostID) && NetworkAddress.Equals(tmp.NetworkAddress) && NodeID.Equals(tmp.NodeID) && StreamConnectorID.Equals(tmp.StreamConnectorID);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaStreamConnectorIdentification.Equals(Object)' />.
@@ -6455,9 +6455,9 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return HostID.GetHashCode() ^ NetworkAddress.GetHashCode() ^ NodeID.GetHashCode() ^ StreamConnectorID.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Type of media endpoint: unicast or multicast.
   /// </summary>
@@ -6475,7 +6475,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Multicast = 2,
   };
-  
+
   /// <summary>
   /// Status options for a stream.
   /// </summary>
@@ -6493,7 +6493,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Paused = 2,
   };
-  
+
   /// <summary>
   /// A single-channel or multichannel signal flow between a local stream
   /// connector (i.e.
@@ -6515,27 +6515,27 @@ namespace DeusO.AES70 {
   /// support multiple outbound flows, but not multiple inbound flows.
   /// </summary>
   public class OcaStream : OCP1.IDataType {
-  
+
     /// <summary>
     /// Index of most recent error encountered.
     /// </summary>
     public System.UInt16 ErrorNumber;
-  
+
     /// <summary>
     /// Public identifier of this stream.
     /// </summary>
     public System.Byte[] IDAdvertised;
-  
+
     /// <summary>
     /// Index of this stream. Unique within owner OcaNetwork2 object.
     /// </summary>
     public System.UInt16 Index;
-  
+
     /// <summary>
     /// Arbitrary user-settable name for this stream.
     /// </summary>
     public System.String Label;
-  
+
     /// <summary>
     /// Object number of
     /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> object to
@@ -6543,44 +6543,44 @@ namespace DeusO.AES70 {
     /// not connected to any connector in this device.
     /// </summary>
     public System.UInt32 LocalConnectorONo;
-  
+
     /// <summary>
     /// Traffic priority of stream. Values are network implementation
     /// dependant.
     /// </summary>
     public System.UInt16 Priority;
-  
+
     /// <summary>
     /// Full identifier of the connector at the far end of this stream.
     /// </summary>
     public OcaStreamConnectorIdentification RemoteConnectorIdentification;
-  
+
     /// <summary>
     /// True iff connection is secure.
     /// </summary>
     public System.Boolean Secure;
-  
+
     /// <summary>
     /// Current status of the stream.
     /// </summary>
     public OcaStreamStatus Status;
-  
+
     /// <summary>
     /// Stream parameters (encoding, sampling, etc). Details TBD
     /// </summary>
     public System.Byte[] StreamParameters;
-  
+
     /// <summary>
     /// Unicast or multicast
     /// </summary>
     public OcaStreamType StreamType;
-  
-  
+
+
     /// <summary>
     /// Default constructor. Leaves all properties uninitialized.
     /// </summary>
     public OcaStream() { }
-  
+
     /// <summary>
     /// Initializes all properties to the given value.
     /// </summary>
@@ -6597,7 +6597,7 @@ namespace DeusO.AES70 {
       this.StreamParameters = StreamParameters;
       this.StreamType = StreamType;
     }
-  
+
     /// <summary>
     /// Decode one instance of <see cref='OcaStream' />.
     /// </summary>
@@ -6628,7 +6628,7 @@ namespace DeusO.AES70 {
       v = new OcaStream(ErrorNumber, IDAdvertised, Index, Label, LocalConnectorONo, Priority, RemoteConnectorIdentification, Secure, Status, StreamParameters, StreamType);
       return pos;
     }
-  
+
     /// <summary>
     /// Returns the length of the encoding of <see cref='OcaStream' />.
     /// </summary>
@@ -6647,7 +6647,7 @@ namespace DeusO.AES70 {
       bytes += 1;
       return bytes;
     }
-  
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -6665,7 +6665,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncoderEnum8<OcaStreamType>(buffer, pos, StreamType);
       return pos;
     }
-  
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaStream' /> and all their properties
@@ -6674,12 +6674,12 @@ namespace DeusO.AES70 {
     public override bool Equals(Object o) {
       if (o == null || GetType() != o.GetType())
         return false;
-  
+
       OcaStream tmp = (OcaStream)o;
-  
+
       return ErrorNumber.Equals(tmp.ErrorNumber) && IDAdvertised.Equals(tmp.IDAdvertised) && Index.Equals(tmp.Index) && Label.Equals(tmp.Label) && LocalConnectorONo.Equals(tmp.LocalConnectorONo) && Priority.Equals(tmp.Priority) && RemoteConnectorIdentification.Equals(tmp.RemoteConnectorIdentification) && Secure.Equals(tmp.Secure) && Status.Equals(tmp.Status) && StreamParameters.Equals(tmp.StreamParameters) && StreamType.Equals(tmp.StreamType);
     }
-  
+
     /// <summary>
     /// Returns a hash value for this object. This method
     /// is compatible with <see cref='OcaStream.Equals(Object)' />.
@@ -6687,9 +6687,9 @@ namespace DeusO.AES70 {
     public override int GetHashCode() {
       return ErrorNumber.GetHashCode() ^ IDAdvertised.GetHashCode() ^ Index.GetHashCode() ^ Label.GetHashCode() ^ LocalConnectorONo.GetHashCode() ^ Priority.GetHashCode() ^ RemoteConnectorIdentification.GetHashCode() ^ Secure.GetHashCode() ^ Status.GetHashCode() ^ StreamParameters.GetHashCode() ^ StreamType.GetHashCode();
     }
-  
+
   }
-  
+
   /// <summary>
   /// Lock states of media clocks.
   /// </summary>
@@ -6715,7 +6715,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Stopped = 4,
   };
-  
+
   /// <summary>
   /// Types of media clocks.
   /// </summary>
@@ -6737,7 +6737,7 @@ namespace DeusO.AES70 {
     /// </summary>
     External = 3,
   };
-  
+
   /// <summary>
   /// Command repertoire of OcaRamper's Control method.
   /// </summary>
@@ -6756,21 +6756,21 @@ namespace DeusO.AES70 {
     /// </summary>
     Halt = 3,
   };
-  
+
   /// <summary>
   /// States of the ramper. Here are the rules for ramper state change:  A
   /// freshly-constructed ramper's state is NotInitialized.    A ramper
-  /// becomes Initialized when : The ramper is NotInitialized; AND 
+  /// becomes Initialized when : The ramper is NotInitialized; AND
   /// TargetProperty has been set to a valid value; AND  Goal has been set;
   /// AND  Duration has been set.    A ramper becomes Scheduled when It is
   /// Initialized; AND Tstart and TimeMode have been set; AND (Tstart +
   /// Duration) is in the future.    A ramper becomes Enabled when it is
   /// Scheduled AND receives an Enable command.    A ramper becomes Ramping
   /// when: It is Enabled and the ramp start time is reached; OR It is
-  /// Initialized, Scheduled, or Enabled and a Start command is received.   
+  /// Initialized, Scheduled, or Enabled and a Start command is received.
   /// Completion of a ramp or Receipt of a Halt command causes the state to
   /// become: Scheduled, if Tstart, Time Mode have been set; AND (Tstart +
-  /// Duration) is in the future. Otherwise, Initialized. 
+  /// Duration) is in the future. Otherwise, Initialized.
   /// </summary>
   public enum OcaRamperState : byte {
     /// <summary>
@@ -6798,7 +6798,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Ramping = 5,
   };
-  
+
   /// <summary>
   /// Network status enum.
   /// </summary>
@@ -6821,7 +6821,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Stopped = 3,
   };
-  
+
   /// <summary>
   /// Status options for a stream connector.
   /// </summary>
@@ -6845,7 +6845,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Paused = 3,
   };
-  
+
   /// <summary>
   /// Status options for a stream.
   /// </summary>
@@ -6863,7 +6863,7 @@ namespace DeusO.AES70 {
     /// </summary>
     Muted = 2,
   };
-  
+
   /// <summary>
   /// enum that describes whether a port is a source (= sends program into
   /// the network; "talker") or sink (=receives program from the network;

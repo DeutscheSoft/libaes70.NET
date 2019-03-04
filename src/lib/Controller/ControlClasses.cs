@@ -13,7 +13,7 @@ using System.Threading.Tasks;
 using DeusO.AES70;
 
 namespace DeusO.AES70.Controller {
-  
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaRoot' /> will be
@@ -21,7 +21,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaRootBase : ObjectBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This is a
@@ -30,7 +30,7 @@ namespace DeusO.AES70.Controller {
     /// ClassID.
     /// </summary>
     public static readonly System.UInt16[] ClassID = { 1 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property will be
@@ -38,12 +38,12 @@ namespace DeusO.AES70.Controller {
     /// ClassVersion.
     /// </summary>
     public static readonly System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaRootBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the class identification, a structure that contains the ClassID
     /// and ClassVersion. The return value indicates whether the property was
@@ -54,16 +54,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaClassIdentification ClassIdentification;
       OcaClassIdentification.OCP1Decode(response.parameters.data, 0, out ClassIdentification);
       return ClassIdentification;
     }
-    
+
     /// <summary>
     /// Gets the value of the Lockable property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -73,16 +73,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Boolean lockable;
       OCP1.DecodeBoolean(response.parameters.data, 0, out lockable);
       return lockable;
     }
-    
+
     /// <summary>
     /// Locks the object totally, so that it can only be accessed for reading
     /// or writing by the lockholder. If the device is read-only locked (by a
@@ -96,13 +96,13 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Unlocks the object so that it can be freely accessed again. This
     /// method can only succeed if it is called by the lockholder. The return
@@ -113,13 +113,13 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Returns value of Role property. The return value indicates whether the
     /// operation succeeded.
@@ -129,16 +129,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.String Role;
       OCP1.DecodeString(response.parameters.data, 0, out Role);
       return Role;
     }
-    
+
     /// <summary>
     /// Locks the object so that its objects only be modified by the
     /// lockholder, but others can still retrieve property values. If the
@@ -153,23 +153,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     private event EventHandler<Tuple<OcaPropertyID, System.Byte[], OcaPropertyChangeType>> _OcaPropertyChanged;
-    
+
     private void _OcaPropertyChangedHandler(object sender, Parameters p) {
       var handler = _OcaPropertyChanged;
-    
+
       if (handler == null) return;
-    
+
       uint pos = 0;
-    
+
       OcaPropertyID PropertyID;
       System.Byte[] PropertyValue;
       OcaPropertyChangeType ChangeType;
@@ -179,10 +179,10 @@ namespace DeusO.AES70.Controller {
       Buffer.BlockCopy(p.data, (int)pos, PropertyValue, 0, len);
       pos += (uint)len;
       pos = OCP1.DecoderEnum8<OcaPropertyChangeType>(p.data, pos, out ChangeType);
-    
+
       handler(this, new Tuple<OcaPropertyID, System.Byte[], OcaPropertyChangeType>(PropertyID, PropertyValue, ChangeType));
     }
-    
+
     /// <summary>
     /// General event that is emitted when a property changes. In each setter
     /// method (of derived classes) this event must be raised with the proper
@@ -210,14 +210,14 @@ namespace DeusO.AES70.Controller {
         }
       }
     }
-  
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 1) return null;
       if (id.DefLevel < 1) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "ClassID";
       if (id.PropertyIndex == 2)
@@ -228,17 +228,17 @@ namespace DeusO.AES70.Controller {
         return "Lockable";
       if (id.PropertyIndex == 5)
         return "Role";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaRootBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "ClassID":
         return new OcaPropertyID(1, 1);
@@ -251,10 +251,10 @@ namespace DeusO.AES70.Controller {
       case "Role":
         return new OcaPropertyID(1, 5);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -266,7 +266,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Role");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -274,10 +274,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 1) return false;
       if (id.DefLevel < 1) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 4) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 2), p);
       } else     if (id.PropertyIndex == 5) {
@@ -285,16 +285,16 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
     /// <summary>
     ///  Returns true if this object exists in the device.
     /// </summary>
@@ -310,7 +310,7 @@ namespace DeusO.AES70.Controller {
       }
     }
   }
-  
+
   /// <summary>
   /// The abstract root class of which all OCA classes derive. It offers
   /// basic OCA functionality such as locking an object and generalized data
@@ -327,12 +327,12 @@ namespace DeusO.AES70.Controller {
     public OcaRootProperties CreateProperties() {
       return new OcaRootProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaRoot</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaRoot(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaRootProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -342,7 +342,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -355,7 +355,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -364,8 +364,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaWorker' /> will be
@@ -373,7 +373,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaWorkerBase : OcaRootBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This is a
@@ -382,7 +382,7 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -390,12 +390,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaWorkerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value of the Enabled property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -405,16 +405,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Boolean enabled;
       OCP1.DecodeBoolean(response.parameters.data, 0, out enabled);
       return enabled;
     }
-    
+
     /// <summary>
     /// Sets the value of the Enabled property. The return value indicates
     /// whether the property was successfully set.
@@ -424,24 +424,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeBoolean(buffer, pos, enabled);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Adds an input or output port.. The return value indicates whether the
     /// port was successfully added.
@@ -451,29 +451,29 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthString(Label);
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeString(buffer, pos, Label);
         pos = OCP1.EncoderEnum8<OcaPortMode>(buffer, pos, Mode);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaPortID ID;
       OcaPortID.OCP1Decode(response.parameters.data, 0, out ID);
       return ID;
     }
-    
+
     /// <summary>
     /// Deletes an input or output port.. The return value indicates whether
     /// the port was successfully deleted.
@@ -483,24 +483,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 3;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeClass<OcaPortID>()(buffer, pos, ID);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the list of ports owned by the Worker object. The return value
     /// indicates whether the list was successfully retrieved.
@@ -510,16 +510,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaPort[] OcaPorts;
       OCP1.DecoderArray<OcaPort>(OcaPort.OCP1Decode)(response.parameters.data, 0, out OcaPorts);
       return OcaPorts;
     }
-    
+
     /// <summary>
     /// Gets the name of the designated port. The return value indicates
     /// whether the name was successfully retrieved.
@@ -529,27 +529,27 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 3;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeClass<OcaPortID>()(buffer, pos, PortID);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.String Name;
       OCP1.DecodeString(response.parameters.data, 0, out Name);
       return Name;
     }
-    
+
     /// <summary>
     /// Sets the name of the designated port. The return value indicates
     /// whether the name was successfully set.
@@ -559,26 +559,26 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 3;
         bytes += OCP1.EncodedLengthString(Name);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeClass<OcaPortID>()(buffer, pos, PortID);
         pos = OCP1.EncodeString(buffer, pos, Name);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the Label property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -588,16 +588,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.String label;
       OCP1.DecodeString(response.parameters.data, 0, out label);
       return label;
     }
-    
+
     /// <summary>
     /// Sets the value of the Label property. The return value indicates
     /// whether the property was successfully set.
@@ -607,24 +607,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthString(label);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeString(buffer, pos, label);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 9), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the Owner property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -634,16 +634,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 10), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32 owner;
       OCP1.DecodeUInt32(response.parameters.data, 0, out owner);
       return owner;
     }
-    
+
     /// <summary>
     /// Gets the value of the Latency property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -653,16 +653,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 11), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Single latency;
       OCP1.DecodeSingle(response.parameters.data, 0, out latency);
       return latency;
     }
-    
+
     /// <summary>
     /// Sets the value of the Latency property. The return value indicates
     /// whether the property was successfully set.
@@ -672,24 +672,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, latency);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 12), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Returns path from the given object down to root. The return value
     /// indicates whether the operation succeeded. Added in version 2.
@@ -699,40 +699,40 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 13), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.String[] NamePath = default(System.String[]);
         System.UInt32[] ONoPath = default(System.UInt32[]);
         do {
           if (count > 2)
             count = 2;
-    
+
           if (count == 0) break;
           pos = OCP1.DecoderArray<System.String>(OCP1.DecodeString)(p.data, pos, out NamePath);
           if (count == 1) break;
           pos = OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(p.data, pos, out ONoPath);
         } while (false);
-    
+
         return new Arguments<System.String[], System.UInt32[]>(count, NamePath, ONoPath);
       }
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 2) return null;
       if (id.DefLevel < 2) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Enabled";
       if (id.PropertyIndex == 2)
@@ -743,17 +743,17 @@ namespace DeusO.AES70.Controller {
         return "Owner";
       if (id.PropertyIndex == 5)
         return "Latency";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaWorkerBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Enabled":
         return new OcaPropertyID(2, 1);
@@ -766,10 +766,10 @@ namespace DeusO.AES70.Controller {
       case "Latency":
         return new OcaPropertyID(2, 5);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -784,7 +784,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Latency");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -792,10 +792,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 2) return false;
       if (id.DefLevel < 2) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 1), p);
       } else     if (id.PropertyIndex == 2) {
@@ -809,18 +809,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Abstract base class for classes that represent the device's
   /// application and support functions.
@@ -836,12 +836,12 @@ namespace DeusO.AES70.Controller {
     public OcaWorkerProperties CreateProperties() {
       return new OcaWorkerProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaWorker</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaWorker(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaWorkerProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -851,7 +851,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -864,7 +864,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -873,8 +873,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaActuator' /> will be
@@ -882,27 +882,27 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaActuatorBase : OcaWorkerBase
   {
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1 };
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
-  
+
+
   }
-  
+
   /// <summary>
   /// Abstract base class for all actuators (i.e. devices that affect the
   /// routing and/or content of the audio signal, or provide ancillary
@@ -919,12 +919,12 @@ namespace DeusO.AES70.Controller {
     public OcaActuatorProperties CreateProperties() {
       return new OcaActuatorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaActuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaActuatorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -934,7 +934,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -947,7 +947,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -956,8 +956,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaMute' /> will be
@@ -965,7 +965,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaMuteBase : OcaActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -973,7 +973,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 2 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -981,12 +981,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaMuteBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the current mute state. The return value indicates whether the
     /// state was successfully retrieved.
@@ -996,16 +996,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaMuteState state;
       OCP1.DecoderEnum8<OcaMuteState>(response.parameters.data, 0, out state);
       return state;
     }
-    
+
     /// <summary>
     /// Sets the mute state (i.e. value of the State property). The return
     /// value indicates whether the state was successfully set.
@@ -1015,53 +1015,53 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaMuteState>(buffer, pos, state);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "State";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaMuteBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "State":
         return new OcaPropertyID(4, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -1072,7 +1072,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("State");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -1080,27 +1080,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Signal mute.
   /// </summary>
@@ -1115,12 +1115,12 @@ namespace DeusO.AES70.Controller {
     public OcaMuteProperties CreateProperties() {
       return new OcaMuteProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaMute</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaMute(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaMuteProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -1130,7 +1130,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -1143,7 +1143,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -1152,8 +1152,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaPolarity' /> will be
@@ -1161,7 +1161,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaPolarityBase : OcaActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -1169,7 +1169,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 3 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -1177,12 +1177,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaPolarityBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the current inverter state. The return value indicates whether
     /// the state was successfully retrieved.
@@ -1192,16 +1192,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaPolarityState state;
       OCP1.DecoderEnum8<OcaPolarityState>(response.parameters.data, 0, out state);
       return state;
     }
-    
+
     /// <summary>
     /// Sets the inversion state (i.e. value of the State property). The
     /// return value indicates whether the state was successfully set.
@@ -1211,53 +1211,53 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaPolarityState>(buffer, pos, state);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "State";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaPolarityBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "State":
         return new OcaPropertyID(4, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -1268,7 +1268,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("State");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -1276,27 +1276,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Signal inverter
   /// </summary>
@@ -1311,12 +1311,12 @@ namespace DeusO.AES70.Controller {
     public OcaPolarityProperties CreateProperties() {
       return new OcaPolarityProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaPolarity</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaPolarity(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaPolarityProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -1326,7 +1326,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -1339,7 +1339,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -1348,8 +1348,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaSwitch' /> will be
@@ -1357,7 +1357,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSwitchBase : OcaActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -1365,7 +1365,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 4 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -1373,12 +1373,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaSwitchBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value of the Position property and, optionally, its
     /// implementation min and max. The return value indicates whether the
@@ -1389,23 +1389,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.UInt16 position = default(System.UInt16);
         System.UInt16 minPosition = default(System.UInt16);
         System.UInt16 maxPosition = default(System.UInt16);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeUInt16(p.data, pos, out position);
           if (count == 1) break;
@@ -1413,11 +1413,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeUInt16(p.data, pos, out maxPosition);
         } while (false);
-    
+
         return new Arguments<System.UInt16, System.UInt16, System.UInt16>(count, position, minPosition, maxPosition);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the Position property. The return value indicates
     /// whether the property was successfully set.
@@ -1427,24 +1427,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, position);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the name assigned to a given switch position. The return value
     /// indicates whether the name was successfully retrieved.
@@ -1454,27 +1454,27 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, Index);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.String Name;
       OCP1.DecodeString(response.parameters.data, 0, out Name);
       return Name;
     }
-    
+
     /// <summary>
     /// Assigns a name to a given switch position. The return value indicates
     /// whether the name was successfully assigned.
@@ -1484,26 +1484,26 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
         bytes += OCP1.EncodedLengthString(Name);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, Index);
         pos = OCP1.EncodeString(buffer, pos, Name);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets list of names assigned to the switch's positions. The return
     /// value indicates whether the names were successfully retrieved.
@@ -1513,16 +1513,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.String[] Names;
       OCP1.DecoderArray<System.String>(OCP1.DecodeString)(response.parameters.data, 0, out Names);
       return Names;
     }
-    
+
     /// <summary>
     /// Assigns names to the switch's positions. The return value indicates
     /// whether the names were successfully assigned.
@@ -1532,24 +1532,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthArray<System.String>(OCP1.EncodedLengthString)(Names);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderArray<System.String>(OCP1.EncodeString)(buffer, pos, Names);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the Enabled flag assigned to a given switch position. The return
     /// value indicates whether the flag was successfully retrieved.
@@ -1559,27 +1559,27 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, Index);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Boolean enabled;
       OCP1.DecodeBoolean(response.parameters.data, 0, out enabled);
       return enabled;
     }
-    
+
     /// <summary>
     /// Sets the Enabled flag assigned to a given switch position. The return
     /// value indicates whether the flag was successfully set.
@@ -1589,26 +1589,26 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, Index);
         pos = OCP1.EncodeBoolean(buffer, pos, enabled);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets list of Enabled flags assigned to the switch's positions. The
     /// return value indicates whether the flags were successfully retrieved.
@@ -1618,16 +1618,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Boolean[] enableds;
       OCP1.DecoderArray<System.Boolean>(OCP1.DecodeBoolean)(response.parameters.data, 0, out enableds);
       return enableds;
     }
-    
+
     /// <summary>
     /// Sets list of Enabled flags for the switch's positions. The return
     /// value indicates whether the flags were successfully set.
@@ -1637,49 +1637,49 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2 + (uint)enableds.Length * 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderArray<System.Boolean>(OCP1.EncodeBoolean)(buffer, pos, enableds);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 10), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Position";
       if (id.PropertyIndex == 2)
         return "PositionNames";
       if (id.PropertyIndex == 3)
         return "PositionEnable";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaSwitchBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Position":
         return new OcaPropertyID(4, 1);
@@ -1688,10 +1688,10 @@ namespace DeusO.AES70.Controller {
       case "PositionEnable":
         return new OcaPropertyID(4, 3);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -1703,7 +1703,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("PositionNames");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -1711,10 +1711,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     if (id.PropertyIndex == 2) {
@@ -1722,18 +1722,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// (n)-position single-pole switch.
   /// </summary>
@@ -1748,12 +1748,12 @@ namespace DeusO.AES70.Controller {
     public OcaSwitchProperties CreateProperties() {
       return new OcaSwitchProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaSwitch</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaSwitch(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaSwitchProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -1763,7 +1763,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -1776,7 +1776,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -1785,8 +1785,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaGain' /> will be
@@ -1794,7 +1794,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaGainBase : OcaActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -1802,7 +1802,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 5 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -1810,12 +1810,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaGainBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Gain property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -1825,23 +1825,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Gain = default(System.Single);
         System.Single minGain = default(System.Single);
         System.Single maxGain = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Gain);
           if (count == 1) break;
@@ -1849,11 +1849,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxGain);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Gain, minGain, maxGain);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the Gain property. The return value indicates
     /// whether the property was successfully set.
@@ -1863,53 +1863,53 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Gain);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Gain";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaGainBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Gain":
         return new OcaPropertyID(4, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -1920,7 +1920,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Gain");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -1928,27 +1928,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Gain (or attenuation) element.
   /// </summary>
@@ -1963,12 +1963,12 @@ namespace DeusO.AES70.Controller {
     public OcaGainProperties CreateProperties() {
       return new OcaGainProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaGain</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaGain(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaGainProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -1978,7 +1978,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -1991,7 +1991,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -2000,8 +2000,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaPanBalance' /> will be
@@ -2009,7 +2009,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaPanBalanceBase : OcaActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -2017,7 +2017,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 6 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -2025,12 +2025,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaPanBalanceBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Position property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -2040,23 +2040,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Position = default(System.Single);
         System.Single minPosition = default(System.Single);
         System.Single maxPosition = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Position);
           if (count == 1) break;
@@ -2064,11 +2064,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxPosition);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Position, minPosition, maxPosition);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the Position property. The return value indicates
     /// whether the property was successfully set.
@@ -2078,24 +2078,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Position);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value and limits of the MidpointGain property. The return
     /// value indicates whether the data was successfully retrieved.
@@ -2105,23 +2105,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Gain = default(System.Single);
         System.Single minGain = default(System.Single);
         System.Single maxGain = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Gain);
           if (count == 1) break;
@@ -2129,11 +2129,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxGain);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Gain, minGain, maxGain);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the MidpointGain property. The return value
     /// indicates whether the property was successfully set.
@@ -2143,57 +2143,57 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Gain);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Position";
       if (id.PropertyIndex == 2)
         return "MidpointGain";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaPanBalanceBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Position":
         return new OcaPropertyID(4, 1);
       case "MidpointGain":
         return new OcaPropertyID(4, 2);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -2205,7 +2205,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("MidpointGain");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -2213,10 +2213,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     if (id.PropertyIndex == 2) {
@@ -2224,18 +2224,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Pan or Balance control.
   /// </summary>
@@ -2250,12 +2250,12 @@ namespace DeusO.AES70.Controller {
     public OcaPanBalanceProperties CreateProperties() {
       return new OcaPanBalanceProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaPanBalance</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaPanBalance(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaPanBalanceProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -2265,7 +2265,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -2278,7 +2278,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -2287,8 +2287,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaDelay' /> will be
@@ -2296,7 +2296,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDelayBase : OcaActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -2304,7 +2304,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 7 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -2312,12 +2312,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaDelayBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value of the DelayTime property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -2327,23 +2327,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Time = default(System.Single);
         System.Single minTime = default(System.Single);
         System.Single maxTime = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Time);
           if (count == 1) break;
@@ -2351,11 +2351,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxTime);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Time, minTime, maxTime);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the DelayTime property. The return value indicates
     /// whether the property was successfully set.
@@ -2365,53 +2365,53 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, delayTime);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "DelayTime";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaDelayBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "DelayTime":
         return new OcaPropertyID(4, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -2422,7 +2422,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("DelayTime");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -2430,27 +2430,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Signal delay - basic version.
   /// </summary>
@@ -2465,12 +2465,12 @@ namespace DeusO.AES70.Controller {
     public OcaDelayProperties CreateProperties() {
       return new OcaDelayProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaDelay</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaDelay(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaDelayProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -2480,7 +2480,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -2493,7 +2493,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -2502,8 +2502,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaDelayExtended' /> will be
@@ -2511,7 +2511,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDelayExtendedBase : OcaDelayBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -2519,7 +2519,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 7, 1 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -2527,12 +2527,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaDelayExtendedBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value of the DelayValue property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -2542,23 +2542,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         OcaDelayValue Value = default(OcaDelayValue);
         OcaDelayValue minValue = default(OcaDelayValue);
         OcaDelayValue maxValue = default(OcaDelayValue);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OcaDelayValue.OCP1Decode(p.data, pos, out Value);
           if (count == 1) break;
@@ -2566,11 +2566,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OcaDelayValue.OCP1Decode(p.data, pos, out maxValue);
         } while (false);
-    
+
         return new Arguments<OcaDelayValue, OcaDelayValue, OcaDelayValue>(count, Value, minValue, maxValue);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the DelayValue property. The return value indicates
     /// whether the property was successfully set.
@@ -2580,24 +2580,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 5;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeClass<OcaDelayValue>()(buffer, pos, Value);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Return current delay setting, converted to given units. The return
     /// value indicates whether the method has succeeded.
@@ -2607,56 +2607,56 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaDelayUnit>(buffer, pos, UoM);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaDelayValue Value;
       OcaDelayValue.OCP1Decode(response.parameters.data, 0, out Value);
       return Value;
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "DelayValue";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaDelayExtendedBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "DelayValue":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -2667,7 +2667,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("DelayValue");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -2675,27 +2675,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Signal delay - extended version. Allows setting delay value in various
   /// units. Note that the inherited property 04p01 DelayTime is also
@@ -2712,12 +2712,12 @@ namespace DeusO.AES70.Controller {
     public OcaDelayExtendedProperties CreateProperties() {
       return new OcaDelayExtendedProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaDelayExtended</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaDelayExtended(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaDelayExtendedProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -2727,7 +2727,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -2740,7 +2740,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -2749,8 +2749,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaFrequencyActuator' /> will be
@@ -2758,7 +2758,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFrequencyActuatorBase : OcaActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -2766,7 +2766,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 8 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -2774,12 +2774,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaFrequencyActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value of the Frequency property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -2789,23 +2789,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Frequency = default(System.Single);
         System.Single minFrequency = default(System.Single);
         System.Single maxFrequency = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Frequency);
           if (count == 1) break;
@@ -2813,11 +2813,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxFrequency);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Frequency, minFrequency, maxFrequency);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the Frequency property. The return value indicates
     /// whether the property was successfully set.
@@ -2827,53 +2827,53 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Frequency);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Frequency";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaFrequencyActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Frequency":
         return new OcaPropertyID(4, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -2884,7 +2884,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Frequency");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -2892,27 +2892,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Simple frequency actuator.
   /// </summary>
@@ -2927,12 +2927,12 @@ namespace DeusO.AES70.Controller {
     public OcaFrequencyActuatorProperties CreateProperties() {
       return new OcaFrequencyActuatorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaFrequencyActuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaFrequencyActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaFrequencyActuatorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -2942,7 +2942,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -2955,7 +2955,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -2964,8 +2964,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaFilterClassical' /> will be
@@ -2973,7 +2973,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFilterClassicalBase : OcaActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -2981,7 +2981,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 9 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -2989,12 +2989,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaFilterClassicalBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value of the Frequency property. The return value indicates
     /// if the property was successfully retrieved.
@@ -3004,23 +3004,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Frequency = default(System.Single);
         System.Single minFrequency = default(System.Single);
         System.Single maxFrequency = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Frequency);
           if (count == 1) break;
@@ -3028,11 +3028,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxFrequency);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Frequency, minFrequency, maxFrequency);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the Frequency property. The return value indicates
     /// if the property was successfully set.
@@ -3042,24 +3042,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, frequency);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Returns the passband specification of the filter object. The return
     /// value indicates if the specification was successfully retrieved.
@@ -3069,16 +3069,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaFilterPassband Passband;
       OCP1.DecoderEnum8<OcaFilterPassband>(response.parameters.data, 0, out Passband);
       return Passband;
     }
-    
+
     /// <summary>
     /// Sets the passband specification of the filter object. The return value
     /// indicates if the specification was successfully set.
@@ -3088,24 +3088,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaFilterPassband>(buffer, pos, Passband);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Returns the Shape property of the filter. The return value indicates
     /// if the property was successfully retrieved.
@@ -3115,16 +3115,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaClassicalFilterShape Shape;
       OCP1.DecoderEnum8<OcaClassicalFilterShape>(response.parameters.data, 0, out Shape);
       return Shape;
     }
-    
+
     /// <summary>
     /// Sets the Shape property of the filter. The return value indicates if
     /// the property was successfully set.
@@ -3134,24 +3134,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaClassicalFilterShape>(buffer, pos, Shape);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Returns the order of the filter. The return value indicates if the
     /// property was successfully retrieved.
@@ -3161,23 +3161,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.UInt16 Order = default(System.UInt16);
         System.UInt16 minOrder = default(System.UInt16);
         System.UInt16 maxOrder = default(System.UInt16);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeUInt16(p.data, pos, out Order);
           if (count == 1) break;
@@ -3185,11 +3185,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeUInt16(p.data, pos, out maxOrder);
         } while (false);
-    
+
         return new Arguments<System.UInt16, System.UInt16, System.UInt16>(count, Order, minOrder, maxOrder);
       }
     }
-    
+
     /// <summary>
     /// Sets the order of the filter. The return value indicates if the
     /// property was successfully set.
@@ -3199,24 +3199,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, Order);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Returns the filter parameter. The return value indicates if the
     /// property was successfully retrieved.
@@ -3226,23 +3226,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Parameter = default(System.Single);
         System.Single minParameter = default(System.Single);
         System.Single maxParameter = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Parameter);
           if (count == 1) break;
@@ -3250,11 +3250,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxParameter);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Parameter, minParameter, maxParameter);
       }
     }
-    
+
     /// <summary>
     /// Sets the filter parameter. The return value indicates if the parameter
     /// was successfully set.
@@ -3264,32 +3264,32 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Parameter);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 10), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Frequency";
       if (id.PropertyIndex == 2)
@@ -3300,17 +3300,17 @@ namespace DeusO.AES70.Controller {
         return "Order";
       if (id.PropertyIndex == 5)
         return "Parameter";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaFilterClassicalBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Frequency":
         return new OcaPropertyID(4, 1);
@@ -3323,10 +3323,10 @@ namespace DeusO.AES70.Controller {
       case "Parameter":
         return new OcaPropertyID(4, 5);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -3341,7 +3341,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Parameter");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -3349,10 +3349,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     if (id.PropertyIndex == 2) {
@@ -3366,18 +3366,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// A classical analog-style filter - highpass, lowpass, bandpass, etc.,
   /// with shape characteristics such as Butterworth, Chebyshev, Bessel, and
@@ -3394,12 +3394,12 @@ namespace DeusO.AES70.Controller {
     public OcaFilterClassicalProperties CreateProperties() {
       return new OcaFilterClassicalProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaFilterClassical</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaFilterClassical(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaFilterClassicalProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -3409,7 +3409,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -3422,7 +3422,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -3431,8 +3431,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaFilterParametric' /> will be
@@ -3440,7 +3440,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFilterParametricBase : OcaActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -3448,7 +3448,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 10 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -3456,12 +3456,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaFilterParametricBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the equalizer frequency setpoint. The return value indicates
     /// whether the data was successfully retrieved.
@@ -3471,23 +3471,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Frequency = default(System.Single);
         System.Single minFrequency = default(System.Single);
         System.Single maxFrequency = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Frequency);
           if (count == 1) break;
@@ -3495,11 +3495,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxFrequency);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Frequency, minFrequency, maxFrequency);
       }
     }
-    
+
     /// <summary>
     /// Sets the equalizer frequency. The return value indicates whether the
     /// value was successfully set.
@@ -3509,24 +3509,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Frequency);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the curve shape of the equalizer. The return value indicates
     /// whether the data was successfully retrieved.
@@ -3536,16 +3536,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaParametricEQShape type;
       OCP1.DecoderEnum8<OcaParametricEQShape>(response.parameters.data, 0, out type);
       return type;
     }
-    
+
     /// <summary>
     /// Sets the curve shape shape of the equalizer. The return value
     /// indicates whether the shape was successfully set.
@@ -3555,24 +3555,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaParametricEQShape>(buffer, pos, type);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the width parameter property of the equalizer. The return value
     /// indicates whether the data was successfully retrieved.
@@ -3582,23 +3582,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Width = default(System.Single);
         System.Single minWidth = default(System.Single);
         System.Single maxWidth = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Width);
           if (count == 1) break;
@@ -3606,11 +3606,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxWidth);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Width, minWidth, maxWidth);
       }
     }
-    
+
     /// <summary>
     /// Sets the width parameter property of the equalizer. The return value
     /// indicates whether the Q was successfully set.
@@ -3620,24 +3620,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Width);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Returns the in-band gain of the equalizer. The return value indicates
     /// whether the data was successfully retrieved.
@@ -3647,23 +3647,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single gain = default(System.Single);
         System.Single minGain = default(System.Single);
         System.Single maxGain = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out gain);
           if (count == 1) break;
@@ -3671,11 +3671,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxGain);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, gain, minGain, maxGain);
       }
     }
-    
+
     /// <summary>
     /// Sets the in-band gain of the equalizer. The return value indicates
     /// whether the gain was successfully set.
@@ -3685,24 +3685,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, gain);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Returns the shape parameter of the equalizer. The return value
     /// indicates whether the data was successfully retrieved.
@@ -3712,23 +3712,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single shape = default(System.Single);
         System.Single minShape = default(System.Single);
         System.Single maxShape = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out shape);
           if (count == 1) break;
@@ -3736,11 +3736,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxShape);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, shape, minShape, maxShape);
       }
     }
-    
+
     /// <summary>
     /// Sets the shape parameter of the equalizer. The return value indicates
     /// whether the parameter was successfully set.
@@ -3750,32 +3750,32 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, shape);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 10), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Frequency";
       if (id.PropertyIndex == 2)
@@ -3786,17 +3786,17 @@ namespace DeusO.AES70.Controller {
         return "InBandGain";
       if (id.PropertyIndex == 5)
         return "ShapeParameter";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaFilterParametricBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Frequency":
         return new OcaPropertyID(4, 1);
@@ -3809,10 +3809,10 @@ namespace DeusO.AES70.Controller {
       case "ShapeParameter":
         return new OcaPropertyID(4, 5);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -3827,7 +3827,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("ShapeParameter");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -3835,10 +3835,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     if (id.PropertyIndex == 2) {
@@ -3852,18 +3852,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// A parametric equalizer section with various shape options.
   /// </summary>
@@ -3878,12 +3878,12 @@ namespace DeusO.AES70.Controller {
     public OcaFilterParametricProperties CreateProperties() {
       return new OcaFilterParametricProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaFilterParametric</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaFilterParametric(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaFilterParametricProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -3893,7 +3893,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -3906,7 +3906,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -3915,8 +3915,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaFilterPolynomial' /> will be
@@ -3924,7 +3924,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFilterPolynomialBase : OcaActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -3932,7 +3932,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 11 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -3940,12 +3940,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaFilterPolynomialBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Returns the polynomial coefficients used.
     /// </summary>
@@ -3954,32 +3954,32 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single[] A = default(System.Single[]);
         System.Single[] B = default(System.Single[]);
         do {
           if (count > 2)
             count = 2;
-    
+
           if (count == 0) break;
           pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out A);
           if (count == 1) break;
           pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out B);
         } while (false);
-    
+
         return new Arguments<System.Single[], System.Single[]>(count, A, B);
       }
     }
-    
+
     /// <summary>
     /// Sets the polynomial coefficients.
     /// </summary>
@@ -3988,26 +3988,26 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2 + (uint)A.Length * 4;
         bytes += 2 + (uint)B.Length * 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, A);
         pos = OCP1.EncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, B);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the filter sampling rate.
     /// </summary>
@@ -4016,23 +4016,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Rate = default(System.Single);
         System.Single minRate = default(System.Single);
         System.Single maxRate = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Rate);
           if (count == 1) break;
@@ -4040,11 +4040,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxRate);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Rate, minRate, maxRate);
       }
     }
-    
+
     /// <summary>
     /// Sets the filter sampling rate.
     /// </summary>
@@ -4053,24 +4053,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Rate);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the maximum allowable order (= max number of array elements in
     /// numerator and for denominator arrays)
@@ -4080,24 +4080,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Byte Order;
       OCP1.DecodeUInt8(response.parameters.data, 0, out Order);
       return Order;
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "A";
       if (id.PropertyIndex == 2)
@@ -4106,17 +4106,17 @@ namespace DeusO.AES70.Controller {
         return "SampleRate";
       if (id.PropertyIndex == 4)
         return "MaxOrder";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaFilterPolynomialBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "A":
         return new OcaPropertyID(4, 1);
@@ -4127,10 +4127,10 @@ namespace DeusO.AES70.Controller {
       case "MaxOrder":
         return new OcaPropertyID(4, 4);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -4142,7 +4142,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("MaxOrder");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -4150,10 +4150,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 3) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
       } else     if (id.PropertyIndex == 4) {
@@ -4161,18 +4161,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// A generic Z-domain rational polynomial filter section: A(0) + A(1)z +
   /// A(2)z^2 + A(3)z^3 + ... B(0) + B(1)z + B(2)z^2 + B(3)z^3 + ...
@@ -4188,12 +4188,12 @@ namespace DeusO.AES70.Controller {
     public OcaFilterPolynomialProperties CreateProperties() {
       return new OcaFilterPolynomialProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaFilterPolynomial</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaFilterPolynomial(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaFilterPolynomialProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -4203,7 +4203,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -4216,7 +4216,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -4225,8 +4225,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaFilterFIR' /> will be
@@ -4234,7 +4234,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFilterFIRBase : OcaActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -4242,7 +4242,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 12 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -4250,12 +4250,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaFilterFIRBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the length of the FIR filter. The return value indicates whether
     /// the value was successfully retrieved.
@@ -4265,23 +4265,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.UInt32 Length = default(System.UInt32);
         System.UInt32 minLength = default(System.UInt32);
         System.UInt32 maxLength = default(System.UInt32);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeUInt32(p.data, pos, out Length);
           if (count == 1) break;
@@ -4289,11 +4289,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeUInt32(p.data, pos, out maxLength);
         } while (false);
-    
+
         return new Arguments<System.UInt32, System.UInt32, System.UInt32>(count, Length, minLength, maxLength);
       }
     }
-    
+
     /// <summary>
     /// Gets the coefficients of the FIR filter. The return value indicates
     /// whether the coefficients were successfully retrieved.
@@ -4303,16 +4303,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Single[] Coefficients;
       OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(response.parameters.data, 0, out Coefficients);
       return Coefficients;
     }
-    
+
     /// <summary>
     /// Sets the value of the properties of the FIR filter. The return value
     /// indicates whether the properties were successfully set.
@@ -4322,24 +4322,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2 + (uint)Coefficients.Length * 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, Coefficients);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the sample rate of the FIR filter. The return value indicates
     /// whether the data was successfully retrieved.
@@ -4349,23 +4349,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Rate = default(System.Single);
         System.Single minRate = default(System.Single);
         System.Single maxRate = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Rate);
           if (count == 1) break;
@@ -4373,11 +4373,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxRate);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Rate, minRate, maxRate);
       }
     }
-    
+
     /// <summary>
     /// Sets the sample rate of the FIR filter. The return value indicates
     /// whether the rate was successfully set.
@@ -4387,49 +4387,49 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Rate);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Length";
       if (id.PropertyIndex == 2)
         return "Coefficients";
       if (id.PropertyIndex == 3)
         return "SampleRate";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaFilterFIRBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Length":
         return new OcaPropertyID(4, 1);
@@ -4438,10 +4438,10 @@ namespace DeusO.AES70.Controller {
       case "SampleRate":
         return new OcaPropertyID(4, 3);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -4454,7 +4454,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("SampleRate");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -4462,10 +4462,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     if (id.PropertyIndex == 2) {
@@ -4475,18 +4475,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// A finite impulse response (FIR) filter.
   /// </summary>
@@ -4501,12 +4501,12 @@ namespace DeusO.AES70.Controller {
     public OcaFilterFIRProperties CreateProperties() {
       return new OcaFilterFIRProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaFilterFIR</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaFilterFIR(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaFilterFIRProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -4516,7 +4516,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -4529,7 +4529,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -4538,8 +4538,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaFilterArbitraryCurve' /> will be
@@ -4547,7 +4547,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFilterArbitraryCurveBase : OcaActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -4555,7 +4555,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 13 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -4563,12 +4563,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaFilterArbitraryCurveBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Returns the complex transfer function.
     /// </summary>
@@ -4577,16 +4577,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaTransferFunction TransferFunction;
       OcaTransferFunction.OCP1Decode(response.parameters.data, 0, out TransferFunction);
       return TransferFunction;
     }
-    
+
     /// <summary>
     /// Sets the complex transfer function.
     /// </summary>
@@ -4595,24 +4595,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += TransferFunction.OCP1EncodedLength();
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeClass<OcaTransferFunction>()(buffer, pos, TransferFunction);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the filter sampling rate.
     /// </summary>
@@ -4621,23 +4621,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Rate = default(System.Single);
         System.Single minRate = default(System.Single);
         System.Single maxRate = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Rate);
           if (count == 1) break;
@@ -4645,11 +4645,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxRate);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Rate, minRate, maxRate);
       }
     }
-    
+
     /// <summary>
     /// Sets the filter sampling rate.
     /// </summary>
@@ -4658,24 +4658,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Rate);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Returns the minimum number of required points in the specified
     /// transfer function.
@@ -4685,16 +4685,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32 Min;
       OCP1.DecodeUInt32(response.parameters.data, 0, out Min);
       return Min;
     }
-    
+
     /// <summary>
     /// Returns the maximum number of allowed points in the specified transfer
     /// function.
@@ -4704,24 +4704,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32 Max;
       OCP1.DecodeUInt32(response.parameters.data, 0, out Max);
       return Max;
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "TransferFunction";
       if (id.PropertyIndex == 2)
@@ -4730,17 +4730,17 @@ namespace DeusO.AES70.Controller {
         return "TFMinLength";
       if (id.PropertyIndex == 4)
         return "TFMaxLength";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaFilterArbitraryCurveBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "TransferFunction":
         return new OcaPropertyID(4, 1);
@@ -4751,10 +4751,10 @@ namespace DeusO.AES70.Controller {
       case "TFMaxLength":
         return new OcaPropertyID(4, 4);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -4768,7 +4768,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("TFMaxLength");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -4776,10 +4776,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     if (id.PropertyIndex == 2) {
@@ -4791,18 +4791,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// An arbitrary-curve filter, with transfer function specified as
   /// amplitude and phase versus frequency.
@@ -4818,12 +4818,12 @@ namespace DeusO.AES70.Controller {
     public OcaFilterArbitraryCurveProperties CreateProperties() {
       return new OcaFilterArbitraryCurveProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaFilterArbitraryCurve</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaFilterArbitraryCurve(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaFilterArbitraryCurveProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -4833,7 +4833,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -4846,7 +4846,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -4855,8 +4855,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaDynamics' /> will be
@@ -4864,7 +4864,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDynamicsBase : OcaActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -4872,7 +4872,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 14 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -4880,12 +4880,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaDynamicsBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value of the Triggered property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -4895,16 +4895,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Boolean triggered;
       OCP1.DecodeBoolean(response.parameters.data, 0, out triggered);
       return triggered;
     }
-    
+
     /// <summary>
     /// Gets the value of the DynamicGain property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -4914,16 +4914,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Single Gain;
       OCP1.DecodeSingle(response.parameters.data, 0, out Gain);
       return Gain;
     }
-    
+
     /// <summary>
     /// Sets the value of the Function property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -4933,16 +4933,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaDynamicsFunction Func;
       OCP1.DecoderEnum8<OcaDynamicsFunction>(response.parameters.data, 0, out Func);
       return Func;
     }
-    
+
     /// <summary>
     /// Sets the value of the Function property. The return value indicates
     /// whether the property was successfully set.
@@ -4952,24 +4952,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaDynamicsFunction>(buffer, pos, Func);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the Ratio property. The return value indicates
     /// whether the property was successfully retrieved. GetRatio() is a
@@ -4980,23 +4980,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Ratio = default(System.Single);
         System.Single minRatio = default(System.Single);
         System.Single maxRatio = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Ratio);
           if (count == 1) break;
@@ -5004,11 +5004,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxRatio);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Ratio, minRatio, maxRatio);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the Ratio property. The return value indicates
     /// whether the property was successfully set. SetRatio() is a DEPRECATED
@@ -5019,24 +5019,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Ratio);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the Threshold property. The return value indicates
     /// if the value was successfully retrieved.
@@ -5046,23 +5046,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         OcaDBr Threshold = default(OcaDBr);
         System.Single minThreshold = default(System.Single);
         System.Single maxThreshold = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OcaDBr.OCP1Decode(p.data, pos, out Threshold);
           if (count == 1) break;
@@ -5070,11 +5070,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxThreshold);
         } while (false);
-    
+
         return new Arguments<OcaDBr, System.Single, System.Single>(count, Threshold, minThreshold, maxThreshold);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the Threshold property. The return value indicates
     /// if the value was successfully set.
@@ -5084,24 +5084,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 8;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeClass<OcaDBr>()(buffer, pos, threshold);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the ThresholdPresentationUnits property. The return
     /// value indicates if the value was successfully retrieved.
@@ -5111,16 +5111,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaPresentationUnit Units;
       OCP1.DecoderEnum8<OcaPresentationUnit>(response.parameters.data, 0, out Units);
       return Units;
     }
-    
+
     /// <summary>
     /// Sets the value of the ThresholdPresentationUnits property. The return
     /// value indicates if the value was successfully set.
@@ -5130,24 +5130,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaPresentationUnit>(buffer, pos, Units);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 10), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Sets the value of the DetectorLaw property. The return value indicates
     /// if the value was successfully set.
@@ -5157,16 +5157,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 11), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaLevelDetectionLaw Law;
       OCP1.DecoderEnum8<OcaLevelDetectionLaw>(response.parameters.data, 0, out Law);
       return Law;
     }
-    
+
     /// <summary>
     /// Sets the value of the DetectorLaw property. The return value indicates
     /// if the value was successfully set.
@@ -5176,24 +5176,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaLevelDetectionLaw>(buffer, pos, Law);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 12), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the AttackTime property. The return value indicates
     /// if the value was successfully retrieved.
@@ -5203,23 +5203,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 13), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Time = default(System.Single);
         System.Single minTime = default(System.Single);
         System.Single maxTime = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Time);
           if (count == 1) break;
@@ -5227,11 +5227,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxTime);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Time, minTime, maxTime);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the AttackTime property. The return value indicates
     /// if the value was successfully set.
@@ -5241,24 +5241,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Time);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 14), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the ReleaseTime property. The return value indicates
     /// if the value was successfully retrieved.
@@ -5268,23 +5268,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 15), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Time = default(System.Single);
         System.Single minTime = default(System.Single);
         System.Single maxTime = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Time);
           if (count == 1) break;
@@ -5292,11 +5292,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxTime);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Time, minTime, maxTime);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the ReleaseTime property. The return value indicates
     /// if the value was successfully set.
@@ -5306,24 +5306,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Time);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 16), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the HoldTime property. The return value indicates if
     /// the value was successfully retrieved.
@@ -5333,23 +5333,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 17), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Time = default(System.Single);
         System.Single minTime = default(System.Single);
         System.Single maxTime = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Time);
           if (count == 1) break;
@@ -5357,11 +5357,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxTime);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Time, minTime, maxTime);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the HoldTime property. The return value indicates if
     /// the value was successfully set.
@@ -5371,24 +5371,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Time);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 18), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the DynamicGainFLoor property. The return value
     /// indicates if the value was successfully retrieved.
@@ -5398,23 +5398,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 19), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Limit = default(System.Single);
         System.Single minLimit = default(System.Single);
         System.Single maxLimit = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Limit);
           if (count == 1) break;
@@ -5422,11 +5422,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxLimit);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Limit, minLimit, maxLimit);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the DynamicGainFloor property. The return value
     /// indicates if the value was successfully set.
@@ -5436,24 +5436,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Limit);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 20), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the DynamicGainCeiling property. The return value
     /// indicates if the value was successfully retrieved.
@@ -5463,23 +5463,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 21), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Limit = default(System.Single);
         System.Single minLimit = default(System.Single);
         System.Single maxLimit = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Limit);
           if (count == 1) break;
@@ -5487,11 +5487,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxLimit);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Limit, minLimit, maxLimit);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the DynamicGainCeiling property. The return value
     /// indicates if the value was successfully set.
@@ -5501,24 +5501,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Limit);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 22), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the KneeParameter property. The return value
     /// indicates if the value was successfully retrieved.
@@ -5528,23 +5528,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 23), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Parameter = default(System.Single);
         System.Single minParameter = default(System.Single);
         System.Single maxParameter = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Parameter);
           if (count == 1) break;
@@ -5552,11 +5552,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxParameter);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Parameter, minParameter, maxParameter);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the KneeParameter property. The return value
     /// indicates if the value was successfully set.
@@ -5566,24 +5566,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Parameter);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 24), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the Slope property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -5593,23 +5593,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 25), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Slope = default(System.Single);
         System.Single minSlope = default(System.Single);
         System.Single maxSlope = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Slope);
           if (count == 1) break;
@@ -5617,11 +5617,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxSlope);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Slope, minSlope, maxSlope);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the Slope property. The return value indicates
     /// whether the property was successfully set.
@@ -5631,32 +5631,32 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Slope);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 26), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Triggered";
       if (id.PropertyIndex == 2)
@@ -5685,17 +5685,17 @@ namespace DeusO.AES70.Controller {
         return "KneeParameter";
       if (id.PropertyIndex == 14)
         return "Slope";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaDynamicsBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Triggered":
         return new OcaPropertyID(4, 1);
@@ -5726,10 +5726,10 @@ namespace DeusO.AES70.Controller {
       case "Slope":
         return new OcaPropertyID(4, 14);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -5753,7 +5753,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Slope");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -5761,10 +5761,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     if (id.PropertyIndex == 2) {
@@ -5796,18 +5796,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// A multipurpose dynamics processor. Can be configured as compressor,
   /// limiter, expander, or gate. This class is expected to handle the
@@ -5828,12 +5828,12 @@ namespace DeusO.AES70.Controller {
     public OcaDynamicsProperties CreateProperties() {
       return new OcaDynamicsProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaDynamics</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaDynamics(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaDynamicsProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -5843,7 +5843,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -5856,7 +5856,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -5865,8 +5865,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaDynamicsDetector' /> will be
@@ -5874,7 +5874,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDynamicsDetectorBase : OcaActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -5882,7 +5882,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 15 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -5890,12 +5890,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaDynamicsDetectorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value of the Law property. Return status indicates whether
     /// the value was successfully retrieved.
@@ -5905,16 +5905,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaLevelDetectionLaw Law;
       OCP1.DecoderEnum8<OcaLevelDetectionLaw>(response.parameters.data, 0, out Law);
       return Law;
     }
-    
+
     /// <summary>
     /// Sets the value of the Law property. Return status indicates whether
     /// the value was successfully set.
@@ -5924,24 +5924,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaLevelDetectionLaw>(buffer, pos, Law);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the AttackTime property. The return value indicates
     /// if the value was successfully retrieved.
@@ -5951,23 +5951,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Time = default(System.Single);
         System.Single minTime = default(System.Single);
         System.Single maxTime = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Time);
           if (count == 1) break;
@@ -5975,11 +5975,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxTime);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Time, minTime, maxTime);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the AttackTime property. The return value indicates
     /// whether the property was successfully set.
@@ -5989,24 +5989,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Time);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the ReleaseTime property. The return value indicates
     /// if the value was successfully retrieved.
@@ -6016,23 +6016,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Time = default(System.Single);
         System.Single minTime = default(System.Single);
         System.Single maxTime = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Time);
           if (count == 1) break;
@@ -6040,11 +6040,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxTime);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Time, minTime, maxTime);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the ReleaseTime property. The return value indicates
     /// whether the property was successfully set.
@@ -6054,24 +6054,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Time);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the HoldTime property. The return value indicates if
     /// the value was successfully retrieved.
@@ -6081,23 +6081,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Time = default(System.Single);
         System.Single minTime = default(System.Single);
         System.Single maxTime = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Time);
           if (count == 1) break;
@@ -6105,11 +6105,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxTime);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Time, minTime, maxTime);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the HoldTime property. The return value indicates
     /// whether the property was successfully set.
@@ -6119,32 +6119,32 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Time);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Law";
       if (id.PropertyIndex == 2)
@@ -6153,17 +6153,17 @@ namespace DeusO.AES70.Controller {
         return "ReleaseTime";
       if (id.PropertyIndex == 4)
         return "HoldTime";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaDynamicsDetectorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Law":
         return new OcaPropertyID(4, 1);
@@ -6174,10 +6174,10 @@ namespace DeusO.AES70.Controller {
       case "HoldTime":
         return new OcaPropertyID(4, 4);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -6191,7 +6191,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("HoldTime");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -6199,10 +6199,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     if (id.PropertyIndex == 2) {
@@ -6214,18 +6214,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Dynamics element : side-chain detector.
   /// </summary>
@@ -6240,12 +6240,12 @@ namespace DeusO.AES70.Controller {
     public OcaDynamicsDetectorProperties CreateProperties() {
       return new OcaDynamicsDetectorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaDynamicsDetector</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaDynamicsDetector(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaDynamicsDetectorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -6255,7 +6255,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -6268,7 +6268,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -6277,8 +6277,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaDynamicsCurve' /> will be
@@ -6286,7 +6286,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDynamicsCurveBase : OcaActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -6294,7 +6294,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 16 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -6302,12 +6302,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaDynamicsCurveBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the number of curve segments. The return value indicates whether
     /// the value was successfully retrieved.
@@ -6317,23 +6317,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Byte n = default(System.Byte);
         System.Byte minN = default(System.Byte);
         System.Byte maxN = default(System.Byte);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeUInt8(p.data, pos, out n);
           if (count == 1) break;
@@ -6341,11 +6341,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeUInt8(p.data, pos, out maxN);
         } while (false);
-    
+
         return new Arguments<System.Byte, System.Byte, System.Byte>(count, n, minN, maxN);
       }
     }
-    
+
     /// <summary>
     /// Sets the number of curve segments. The return value indicates whether
     /// the data was successfully set. If this method increases the value of
@@ -6357,24 +6357,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt8(buffer, pos, Slope);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the list of Threshold values. The return value indicates whether
     /// the data was successfully retrieved.
@@ -6384,23 +6384,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         OcaDBr[] Threshold = default(OcaDBr[]);
         System.Single minThreshold = default(System.Single);
         System.Single maxThreshold = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecoderArray<OcaDBr>(OcaDBr.OCP1Decode)(p.data, pos, out Threshold);
           if (count == 1) break;
@@ -6408,11 +6408,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxThreshold);
         } while (false);
-    
+
         return new Arguments<OcaDBr[], System.Single, System.Single>(count, Threshold, minThreshold, maxThreshold);
       }
     }
-    
+
     /// <summary>
     /// Sets the list of Threshold values. The return value indicates whether
     /// the values were successfully set.
@@ -6422,24 +6422,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2 + (uint)Threshold.Length * 8;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderArray<OcaDBr>(OCP1.EncodeClass<OcaDBr>())(buffer, pos, Threshold);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the list of Slope values. The return value indicates whether the
     /// list was successfully retrieved.
@@ -6449,23 +6449,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single[] slope = default(System.Single[]);
         System.Single[] minSlope = default(System.Single[]);
         System.Single[] maxSlope = default(System.Single[]);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out slope);
           if (count == 1) break;
@@ -6473,11 +6473,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out maxSlope);
         } while (false);
-    
+
         return new Arguments<System.Single[], System.Single[], System.Single[]>(count, slope, minSlope, maxSlope);
       }
     }
-    
+
     /// <summary>
     /// Sets the list of Slope values. The return value indicates whether the
     /// values were successfully set.
@@ -6487,24 +6487,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2 + (uint)slope.Length * 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, slope);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the list of KneeParameter valuess. The return value indicates
     /// whether the list was successfully retrieved.
@@ -6514,23 +6514,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single[] parameter = default(System.Single[]);
         System.Single[] minParameter = default(System.Single[]);
         System.Single[] maxParameter = default(System.Single[]);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out parameter);
           if (count == 1) break;
@@ -6538,11 +6538,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out maxParameter);
         } while (false);
-    
+
         return new Arguments<System.Single[], System.Single[], System.Single[]>(count, parameter, minParameter, maxParameter);
       }
     }
-    
+
     /// <summary>
     /// Sets the list of KneeParameter values. The return value indicates
     /// whether the values were successfully set.
@@ -6552,24 +6552,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2 + (uint)parameter.Length * 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, parameter);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the DynamicGainCeiling property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -6579,23 +6579,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single gain = default(System.Single);
         System.Single minGain = default(System.Single);
         System.Single maxGain = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out gain);
           if (count == 1) break;
@@ -6603,11 +6603,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxGain);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, gain, minGain, maxGain);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the DynamicGainCeiling property. The return value
     /// indicates whether the data was successfully set.
@@ -6617,24 +6617,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, gain);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 10), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the DynamicGainFloor property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -6644,23 +6644,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 11), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Gain = default(System.Single);
         System.Single minGain = default(System.Single);
         System.Single maxGain = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Gain);
           if (count == 1) break;
@@ -6668,11 +6668,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxGain);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Gain, minGain, maxGain);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the DynamicGainFloor property. The return value
     /// indicates whether the data was successfully set.
@@ -6682,32 +6682,32 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Gain);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 12), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "nSegments";
       if (id.PropertyIndex == 2)
@@ -6720,17 +6720,17 @@ namespace DeusO.AES70.Controller {
         return "DynamicGainFloor";
       if (id.PropertyIndex == 6)
         return "DynamicGainCeiling";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaDynamicsCurveBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "nSegments":
         return new OcaPropertyID(4, 1);
@@ -6745,10 +6745,10 @@ namespace DeusO.AES70.Controller {
       case "DynamicGainCeiling":
         return new OcaPropertyID(4, 6);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -6764,7 +6764,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("DynamicGainCeiling");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -6772,10 +6772,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     if (id.PropertyIndex == 2) {
@@ -6791,18 +6791,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Dynamic compression / expansion curve. Curve means a function that
   /// expresses the relationship of output level to input level. The
@@ -6856,12 +6856,12 @@ namespace DeusO.AES70.Controller {
     public OcaDynamicsCurveProperties CreateProperties() {
       return new OcaDynamicsCurveProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaDynamicsCurve</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaDynamicsCurve(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaDynamicsCurveProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -6871,7 +6871,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -6884,7 +6884,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -6893,8 +6893,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaSignalGenerator' /> will be
@@ -6902,7 +6902,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSignalGeneratorBase : OcaActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -6910,7 +6910,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 17 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -6918,12 +6918,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaSignalGeneratorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value of the Frequency1 property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -6933,23 +6933,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single frequency = default(System.Single);
         System.Single minFrequency = default(System.Single);
         System.Single maxFrequency = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out frequency);
           if (count == 1) break;
@@ -6957,11 +6957,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxFrequency);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, frequency, minFrequency, maxFrequency);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the Frequency1 property. The return value indicates
     /// whether the property was successfully set.
@@ -6971,24 +6971,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, frequency);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the Frequency2 property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -6998,23 +6998,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single frequency = default(System.Single);
         System.Single minFrequency = default(System.Single);
         System.Single maxFrequency = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out frequency);
           if (count == 1) break;
@@ -7022,11 +7022,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxFrequency);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, frequency, minFrequency, maxFrequency);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the Frequency2 property. The return value indicates
     /// whether the property was successfully set.
@@ -7036,24 +7036,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, frequency);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the Level property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -7063,23 +7063,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Level = default(System.Single);
         System.Single minLevel = default(System.Single);
         System.Single maxLevel = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Level);
           if (count == 1) break;
@@ -7087,11 +7087,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxLevel);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Level, minLevel, maxLevel);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the Level property. The return value indicates
     /// whether the property was successfully set.
@@ -7101,24 +7101,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Level);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the Waveform property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -7128,16 +7128,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaWaveformType waveform;
       OCP1.DecoderEnum8<OcaWaveformType>(response.parameters.data, 0, out waveform);
       return waveform;
     }
-    
+
     /// <summary>
     /// Sets the value of the Waveform property. The return value indicates
     /// whether the property was successfully set.
@@ -7147,24 +7147,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaWaveformType>(buffer, pos, waveform);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the SweepType property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -7174,16 +7174,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaSweepType sweepType;
       OCP1.DecoderEnum8<OcaSweepType>(response.parameters.data, 0, out sweepType);
       return sweepType;
     }
-    
+
     /// <summary>
     /// Sets the value of the SweepType property. The return value indicates
     /// whether the property was successfully set.
@@ -7193,24 +7193,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaSweepType>(buffer, pos, sweepType);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 10), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the SweepTime property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -7220,23 +7220,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 11), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single sweepTime = default(System.Single);
         System.Single minSweepTime = default(System.Single);
         System.Single maxSweepTime = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out sweepTime);
           if (count == 1) break;
@@ -7244,11 +7244,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxSweepTime);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, sweepTime, minSweepTime, maxSweepTime);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the SweepTime property. The return value indicates
     /// whether the property was successfully set.
@@ -7258,24 +7258,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, sweepTime);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 12), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the SweepRepeat property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -7285,16 +7285,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 13), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Boolean sweepRepeat;
       OCP1.DecodeBoolean(response.parameters.data, 0, out sweepRepeat);
       return sweepRepeat;
     }
-    
+
     /// <summary>
     /// Sets the value of the SweepRepeat property. The return value indicates
     /// whether the property was successfully set.
@@ -7304,24 +7304,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeBoolean(buffer, pos, sweepRepeat);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 14), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the Generating property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -7331,16 +7331,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 15), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Boolean generating;
       OCP1.DecodeBoolean(response.parameters.data, 0, out generating);
       return generating;
     }
-    
+
     /// <summary>
     /// Starts the signal generator. The return value indicates whether the
     /// signal generator was successfully started.
@@ -7350,13 +7350,13 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 16), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Stops the signal generator. The return value indicates whether the
     /// signal generator was successfully stopped.
@@ -7366,21 +7366,21 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 17), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Frequency1";
       if (id.PropertyIndex == 2)
@@ -7397,17 +7397,17 @@ namespace DeusO.AES70.Controller {
         return "SweepRepeat";
       if (id.PropertyIndex == 8)
         return "Generating";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaSignalGeneratorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Frequency1":
         return new OcaPropertyID(4, 1);
@@ -7426,10 +7426,10 @@ namespace DeusO.AES70.Controller {
       case "Generating":
         return new OcaPropertyID(4, 8);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -7447,7 +7447,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Generating");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -7455,10 +7455,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     if (id.PropertyIndex == 2) {
@@ -7478,18 +7478,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Multiwaveform signal generator with optional sweep capability.
   /// </summary>
@@ -7504,12 +7504,12 @@ namespace DeusO.AES70.Controller {
     public OcaSignalGeneratorProperties CreateProperties() {
       return new OcaSignalGeneratorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaSignalGenerator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaSignalGenerator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaSignalGeneratorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -7519,7 +7519,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -7532,7 +7532,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -7541,8 +7541,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaSignalInput' /> will be
@@ -7550,7 +7550,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSignalInputBase : OcaActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -7558,7 +7558,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 18 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -7566,15 +7566,15 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaSignalInputBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
-  
+
+
   }
-  
+
   /// <summary>
   /// A set of one or more non-network signal inputs. Number of channels is
   /// set at construction time. This class has no native properties or
@@ -7594,12 +7594,12 @@ namespace DeusO.AES70.Controller {
     public OcaSignalInputProperties CreateProperties() {
       return new OcaSignalInputProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaSignalInput</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaSignalInput(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaSignalInputProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -7609,7 +7609,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -7622,7 +7622,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -7631,8 +7631,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaSignalOutput' /> will be
@@ -7640,7 +7640,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSignalOutputBase : OcaActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -7648,7 +7648,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 19 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -7656,15 +7656,15 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaSignalOutputBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
-  
+
+
   }
-  
+
   /// <summary>
   /// A set of one or more non-network signal outputs. Number of channels is
   /// set at construction time. This class has no native properties or
@@ -7684,12 +7684,12 @@ namespace DeusO.AES70.Controller {
     public OcaSignalOutputProperties CreateProperties() {
       return new OcaSignalOutputProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaSignalOutput</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaSignalOutput(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaSignalOutputProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -7699,7 +7699,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -7712,7 +7712,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -7721,8 +7721,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaTemperatureActuator' /> will be
@@ -7730,7 +7730,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTemperatureActuatorBase : OcaActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -7738,7 +7738,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 20 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -7746,12 +7746,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaTemperatureActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value of the Temperature property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -7761,23 +7761,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single temperature = default(System.Single);
         System.Single minTemperature = default(System.Single);
         System.Single maxTemperature = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out temperature);
           if (count == 1) break;
@@ -7785,11 +7785,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxTemperature);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, temperature, minTemperature, maxTemperature);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the Temperature property. The return value indicates
     /// whether the property was successfully set.
@@ -7799,53 +7799,53 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, temperature);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Temperature";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaTemperatureActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Temperature":
         return new OcaPropertyID(4, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -7856,7 +7856,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Temperature");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -7864,27 +7864,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// A temperature actuator. Works in Celsius.
   /// </summary>
@@ -7899,12 +7899,12 @@ namespace DeusO.AES70.Controller {
     public OcaTemperatureActuatorProperties CreateProperties() {
       return new OcaTemperatureActuatorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaTemperatureActuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaTemperatureActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaTemperatureActuatorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -7914,7 +7914,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -7927,7 +7927,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -7936,8 +7936,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaIdentificationActuator' /> will be
@@ -7945,7 +7945,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaIdentificationActuatorBase : OcaActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -7953,7 +7953,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 21 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -7961,12 +7961,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaIdentificationActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the current identification indicator activity state. The return
     /// value indicates whether the state was successfully retrieved.
@@ -7976,16 +7976,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Boolean active;
       OCP1.DecodeBoolean(response.parameters.data, 0, out active);
       return active;
     }
-    
+
     /// <summary>
     /// Sets the Active state (i.e. value of the Active property). The return
     /// value indicates whether the state was successfully set.
@@ -7995,53 +7995,53 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeBoolean(buffer, pos, active);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "active";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaIdentificationActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "active":
         return new OcaPropertyID(4, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -8052,7 +8052,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("active");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -8060,33 +8060,33 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Represents a function that turns on some kind of human-detectable
   /// indicator for purposes of device identification during network setup.
   /// Physical form of indicator is not defined by OCA, so it could be
   /// anything, e.g.  LED Foghorn Smoke emitter Little waving robot hand
-  /// wearing white glove Jack-in-the-box popout et cetera 
+  /// wearing white glove Jack-in-the-box popout et cetera
   /// </summary>
   public class OcaIdentificationActuator : OcaIdentificationActuatorBase, IRemoteObject
   {
@@ -8099,12 +8099,12 @@ namespace DeusO.AES70.Controller {
     public OcaIdentificationActuatorProperties CreateProperties() {
       return new OcaIdentificationActuatorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaIdentificationActuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaIdentificationActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaIdentificationActuatorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -8114,7 +8114,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -8127,7 +8127,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -8136,8 +8136,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaSummingPoint' /> will be
@@ -8145,27 +8145,27 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSummingPointBase : OcaActuatorBase
   {
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 22 };
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaSummingPointBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
-  
+
+
   }
-  
+
   /// <summary>
   /// Actuator with no control parameters, used as a simple node to
   /// represent summations in block signal flows.
@@ -8181,12 +8181,12 @@ namespace DeusO.AES70.Controller {
     public OcaSummingPointProperties CreateProperties() {
       return new OcaSummingPointProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaSummingPoint</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaSummingPoint(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaSummingPointProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -8196,7 +8196,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -8209,7 +8209,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -8218,8 +8218,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaBasicActuator' /> will be
@@ -8227,7 +8227,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBasicActuatorBase : OcaActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -8235,7 +8235,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -8243,15 +8243,15 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaBasicActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
-  
+
+
   }
-  
+
   /// <summary>
   /// Abstract base class for weakly typed actuators.
   /// </summary>
@@ -8266,12 +8266,12 @@ namespace DeusO.AES70.Controller {
     public OcaBasicActuatorProperties CreateProperties() {
       return new OcaBasicActuatorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaBasicActuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaBasicActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaBasicActuatorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -8281,7 +8281,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -8294,7 +8294,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -8303,8 +8303,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaBooleanActuator' /> will be
@@ -8312,7 +8312,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBooleanActuatorBase : OcaBasicActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -8320,7 +8320,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 1 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -8328,12 +8328,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaBooleanActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the Setting property. The return value indicates whether the data
     /// was successfully retrieved.
@@ -8343,16 +8343,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Boolean Setting;
       OCP1.DecodeBoolean(response.parameters.data, 0, out Setting);
       return Setting;
     }
-    
+
     /// <summary>
     /// Sets the Setting property. The return value indicates whether the
     /// property was successfully set.
@@ -8362,53 +8362,53 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeBoolean(buffer, pos, Setting);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Setting";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaBooleanActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Setting":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -8419,7 +8419,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Setting");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -8427,27 +8427,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic boolean actuator.
   /// </summary>
@@ -8462,12 +8462,12 @@ namespace DeusO.AES70.Controller {
     public OcaBooleanActuatorProperties CreateProperties() {
       return new OcaBooleanActuatorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaBooleanActuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaBooleanActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaBooleanActuatorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -8477,7 +8477,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -8490,7 +8490,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -8499,8 +8499,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaInt8Actuator' /> will be
@@ -8508,7 +8508,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt8ActuatorBase : OcaBasicActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -8516,7 +8516,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 2 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -8524,12 +8524,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaInt8ActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -8539,23 +8539,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.SByte Setting = default(System.SByte);
         System.SByte minSetting = default(System.SByte);
         System.SByte maxSetting = default(System.SByte);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeInt8(p.data, pos, out Setting);
           if (count == 1) break;
@@ -8563,11 +8563,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeInt8(p.data, pos, out maxSetting);
         } while (false);
-    
+
         return new Arguments<System.SByte, System.SByte, System.SByte>(count, Setting, minSetting, maxSetting);
       }
     }
-    
+
     /// <summary>
     /// Sets the Setting property. The return value indicates whether the
     /// property was successfully set.
@@ -8577,53 +8577,53 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeInt8(buffer, pos, Setting);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Setting";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaInt8ActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Setting":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -8634,7 +8634,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Setting");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -8642,27 +8642,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic int8 actuator.
   /// </summary>
@@ -8677,12 +8677,12 @@ namespace DeusO.AES70.Controller {
     public OcaInt8ActuatorProperties CreateProperties() {
       return new OcaInt8ActuatorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaInt8Actuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaInt8Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaInt8ActuatorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -8692,7 +8692,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -8705,7 +8705,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -8714,8 +8714,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaInt16Actuator' /> will be
@@ -8723,7 +8723,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt16ActuatorBase : OcaBasicActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -8731,7 +8731,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 3 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -8739,12 +8739,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaInt16ActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -8754,23 +8754,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Int16 Setting = default(System.Int16);
         System.Int16 minSetting = default(System.Int16);
         System.Int16 maxSetting = default(System.Int16);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeInt16(p.data, pos, out Setting);
           if (count == 1) break;
@@ -8778,11 +8778,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeInt16(p.data, pos, out maxSetting);
         } while (false);
-    
+
         return new Arguments<System.Int16, System.Int16, System.Int16>(count, Setting, minSetting, maxSetting);
       }
     }
-    
+
     /// <summary>
     /// Sets the Setting property. The return value indicates whether the
     /// property was successfully set.
@@ -8792,53 +8792,53 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeInt16(buffer, pos, Setting);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Setting";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaInt16ActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Setting":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -8849,7 +8849,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Setting");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -8857,27 +8857,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic int16 actuator.
   /// </summary>
@@ -8892,12 +8892,12 @@ namespace DeusO.AES70.Controller {
     public OcaInt16ActuatorProperties CreateProperties() {
       return new OcaInt16ActuatorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaInt16Actuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaInt16Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaInt16ActuatorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -8907,7 +8907,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -8920,7 +8920,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -8929,8 +8929,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaInt32Actuator' /> will be
@@ -8938,7 +8938,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt32ActuatorBase : OcaBasicActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -8946,7 +8946,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 4 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -8954,12 +8954,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaInt32ActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -8969,23 +8969,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Int32 Setting = default(System.Int32);
         System.Int32 minSetting = default(System.Int32);
         System.Int32 maxSetting = default(System.Int32);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeInt32(p.data, pos, out Setting);
           if (count == 1) break;
@@ -8993,11 +8993,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeInt32(p.data, pos, out maxSetting);
         } while (false);
-    
+
         return new Arguments<System.Int32, System.Int32, System.Int32>(count, Setting, minSetting, maxSetting);
       }
     }
-    
+
     /// <summary>
     /// Sets the Setting property. The return value indicates whether the
     /// property was successfully set.
@@ -9007,53 +9007,53 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeInt32(buffer, pos, Setting);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Setting";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaInt32ActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Setting":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -9064,7 +9064,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Setting");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -9072,27 +9072,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic int32 actuator.
   /// </summary>
@@ -9107,12 +9107,12 @@ namespace DeusO.AES70.Controller {
     public OcaInt32ActuatorProperties CreateProperties() {
       return new OcaInt32ActuatorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaInt32Actuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaInt32Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaInt32ActuatorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -9122,7 +9122,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -9135,7 +9135,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -9144,8 +9144,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaInt64Actuator' /> will be
@@ -9153,7 +9153,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt64ActuatorBase : OcaBasicActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -9161,7 +9161,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 5 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -9169,12 +9169,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaInt64ActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -9184,23 +9184,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Int64 Setting = default(System.Int64);
         System.Int64 minSetting = default(System.Int64);
         System.Int64 maxSetting = default(System.Int64);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeInt64(p.data, pos, out Setting);
           if (count == 1) break;
@@ -9208,11 +9208,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeInt64(p.data, pos, out maxSetting);
         } while (false);
-    
+
         return new Arguments<System.Int64, System.Int64, System.Int64>(count, Setting, minSetting, maxSetting);
       }
     }
-    
+
     /// <summary>
     /// Sets the Setting property. The return value indicates whether the
     /// property was successfully set.
@@ -9222,53 +9222,53 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 8;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeInt64(buffer, pos, Value);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Setting";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaInt64ActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Setting":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -9279,7 +9279,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Setting");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -9287,27 +9287,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic int64 actuator.
   /// </summary>
@@ -9322,12 +9322,12 @@ namespace DeusO.AES70.Controller {
     public OcaInt64ActuatorProperties CreateProperties() {
       return new OcaInt64ActuatorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaInt64Actuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaInt64Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaInt64ActuatorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -9337,7 +9337,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -9350,7 +9350,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -9359,8 +9359,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaUint8Actuator' /> will be
@@ -9368,7 +9368,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint8ActuatorBase : OcaBasicActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -9376,7 +9376,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 6 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -9384,12 +9384,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaUint8ActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -9399,23 +9399,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Byte Setting = default(System.Byte);
         System.Byte minSetting = default(System.Byte);
         System.Byte maxSetting = default(System.Byte);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeUInt8(p.data, pos, out Setting);
           if (count == 1) break;
@@ -9423,11 +9423,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeUInt8(p.data, pos, out maxSetting);
         } while (false);
-    
+
         return new Arguments<System.Byte, System.Byte, System.Byte>(count, Setting, minSetting, maxSetting);
       }
     }
-    
+
     /// <summary>
     /// Sets the Setting property. The return value indicates whether the
     /// property was successfully set.
@@ -9437,53 +9437,53 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt8(buffer, pos, Setting);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Setting";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaUint8ActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Setting":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -9494,7 +9494,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Setting");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -9502,27 +9502,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic uint8 actuator.
   /// </summary>
@@ -9537,12 +9537,12 @@ namespace DeusO.AES70.Controller {
     public OcaUint8ActuatorProperties CreateProperties() {
       return new OcaUint8ActuatorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaUint8Actuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaUint8Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaUint8ActuatorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -9552,7 +9552,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -9565,7 +9565,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -9574,8 +9574,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaUint16Actuator' /> will be
@@ -9583,7 +9583,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint16ActuatorBase : OcaBasicActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -9591,7 +9591,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 7 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -9599,12 +9599,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaUint16ActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -9614,23 +9614,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.UInt16 Setting = default(System.UInt16);
         System.UInt16 minSetting = default(System.UInt16);
         System.UInt16 maxSetting = default(System.UInt16);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeUInt16(p.data, pos, out Setting);
           if (count == 1) break;
@@ -9638,11 +9638,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeUInt16(p.data, pos, out maxSetting);
         } while (false);
-    
+
         return new Arguments<System.UInt16, System.UInt16, System.UInt16>(count, Setting, minSetting, maxSetting);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the Setting property. The return value indicates
     /// whether the property was successfully set.
@@ -9652,53 +9652,53 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, Setting);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Setting";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaUint16ActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Setting":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -9709,7 +9709,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Setting");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -9717,27 +9717,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic uint16 actuator.
   /// </summary>
@@ -9752,12 +9752,12 @@ namespace DeusO.AES70.Controller {
     public OcaUint16ActuatorProperties CreateProperties() {
       return new OcaUint16ActuatorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaUint16Actuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaUint16Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaUint16ActuatorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -9767,7 +9767,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -9780,7 +9780,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -9789,8 +9789,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaUint32Actuator' /> will be
@@ -9798,7 +9798,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint32ActuatorBase : OcaBasicActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -9806,18 +9806,18 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 8 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaUint32ActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -9827,23 +9827,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.UInt32 Setting = default(System.UInt32);
         System.UInt32 minSetting = default(System.UInt32);
         System.UInt32 maxSetting = default(System.UInt32);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeUInt32(p.data, pos, out Setting);
           if (count == 1) break;
@@ -9851,11 +9851,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeUInt32(p.data, pos, out maxSetting);
         } while (false);
-    
+
         return new Arguments<System.UInt32, System.UInt32, System.UInt32>(count, Setting, minSetting, maxSetting);
       }
     }
-    
+
     /// <summary>
     /// Sets the Setting property. The return value indicates whether the
     /// property was successfully set.
@@ -9865,53 +9865,53 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt32(buffer, pos, Setting);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Setting";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaUint32ActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Setting":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -9922,7 +9922,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Setting");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -9930,27 +9930,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic uint32 actuator.
   /// </summary>
@@ -9965,12 +9965,12 @@ namespace DeusO.AES70.Controller {
     public OcaUint32ActuatorProperties CreateProperties() {
       return new OcaUint32ActuatorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaUint32Actuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaUint32Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaUint32ActuatorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -9980,7 +9980,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -9993,7 +9993,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -10002,8 +10002,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaUint64Actuator' /> will be
@@ -10011,7 +10011,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint64ActuatorBase : OcaBasicActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -10019,7 +10019,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 9 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -10027,12 +10027,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaUint64ActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Gain property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -10042,23 +10042,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.UInt64 Setting = default(System.UInt64);
         System.UInt64 minSetting = default(System.UInt64);
         System.UInt64 maxSetting = default(System.UInt64);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeUInt64(p.data, pos, out Setting);
           if (count == 1) break;
@@ -10066,11 +10066,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeUInt64(p.data, pos, out maxSetting);
         } while (false);
-    
+
         return new Arguments<System.UInt64, System.UInt64, System.UInt64>(count, Setting, minSetting, maxSetting);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the Level property. The return value indicates
     /// whether the property was successfully set.
@@ -10080,53 +10080,53 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 8;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt64(buffer, pos, Setting);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Setting";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaUint64ActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Setting":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -10137,7 +10137,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Setting");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -10145,27 +10145,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic Uint64 actuator.
   /// </summary>
@@ -10180,12 +10180,12 @@ namespace DeusO.AES70.Controller {
     public OcaUint64ActuatorProperties CreateProperties() {
       return new OcaUint64ActuatorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaUint64Actuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaUint64Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaUint64ActuatorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -10195,7 +10195,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -10208,7 +10208,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -10217,8 +10217,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaFloat32Actuator' /> will be
@@ -10226,7 +10226,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFloat32ActuatorBase : OcaBasicActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -10234,7 +10234,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 10 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -10242,12 +10242,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaFloat32ActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -10257,23 +10257,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Setting = default(System.Single);
         System.Single minSetting = default(System.Single);
         System.Single maxSetting = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Setting);
           if (count == 1) break;
@@ -10281,11 +10281,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxSetting);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Setting, minSetting, maxSetting);
       }
     }
-    
+
     /// <summary>
     /// Sets the Setting property. The return value indicates whether the
     /// property was successfully set.
@@ -10295,53 +10295,53 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Setting);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Setting";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaFloat32ActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Setting":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -10352,7 +10352,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Setting");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -10360,27 +10360,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic float32 actuator.
   /// </summary>
@@ -10395,12 +10395,12 @@ namespace DeusO.AES70.Controller {
     public OcaFloat32ActuatorProperties CreateProperties() {
       return new OcaFloat32ActuatorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaFloat32Actuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaFloat32Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaFloat32ActuatorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -10410,7 +10410,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -10423,7 +10423,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -10432,8 +10432,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaFloat64Actuator' /> will be
@@ -10441,7 +10441,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFloat64ActuatorBase : OcaBasicActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -10449,7 +10449,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 11 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -10457,12 +10457,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaFloat64ActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -10472,23 +10472,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Double Setting = default(System.Double);
         System.Double minSetting = default(System.Double);
         System.Double maxSetting = default(System.Double);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeDouble(p.data, pos, out Setting);
           if (count == 1) break;
@@ -10496,11 +10496,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeDouble(p.data, pos, out maxSetting);
         } while (false);
-    
+
         return new Arguments<System.Double, System.Double, System.Double>(count, Setting, minSetting, maxSetting);
       }
     }
-    
+
     /// <summary>
     /// Sets the value of the Level property. The return value indicates
     /// whether the property was successfully set.
@@ -10510,53 +10510,53 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 8;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeDouble(buffer, pos, Setting);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Setting";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaFloat64ActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Setting":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -10567,7 +10567,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Setting");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -10575,27 +10575,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic Float64 actuator.
   /// </summary>
@@ -10610,12 +10610,12 @@ namespace DeusO.AES70.Controller {
     public OcaFloat64ActuatorProperties CreateProperties() {
       return new OcaFloat64ActuatorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaFloat64Actuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaFloat64Actuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaFloat64ActuatorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -10625,7 +10625,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -10638,7 +10638,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -10647,8 +10647,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaStringActuator' /> will be
@@ -10656,7 +10656,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaStringActuatorBase : OcaBasicActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -10664,7 +10664,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 12 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -10672,12 +10672,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaStringActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and max length of the Value property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -10687,16 +10687,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.String Value;
       OCP1.DecodeString(response.parameters.data, 0, out Value);
       return Value;
     }
-    
+
     /// <summary>
     /// Sets the value of the Value property. The return value indicates
     /// whether the property was successfully set.
@@ -10706,24 +10706,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthString(Value);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeString(buffer, pos, Value);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the maximum string length that this object can handle.
     /// </summary>
@@ -10732,49 +10732,49 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt16 Len;
       OCP1.DecodeUInt16(response.parameters.data, 0, out Len);
       return Len;
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Setting";
       if (id.PropertyIndex == 2)
         return "MaxLen";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaStringActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Setting":
         return new OcaPropertyID(5, 1);
       case "MaxLen":
         return new OcaPropertyID(5, 2);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -10785,7 +10785,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("MaxLen");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -10793,27 +10793,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 2) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 3), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// String actuator.
   /// </summary>
@@ -10828,12 +10828,12 @@ namespace DeusO.AES70.Controller {
     public OcaStringActuatorProperties CreateProperties() {
       return new OcaStringActuatorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaStringActuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaStringActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaStringActuatorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -10843,7 +10843,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -10856,7 +10856,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -10865,8 +10865,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaBitstringActuator' /> will be
@@ -10874,7 +10874,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBitstringActuatorBase : OcaBasicActuatorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -10882,7 +10882,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1, 13 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -10890,12 +10890,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaBitstringActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the number of bits in the string. The return value indicates
     /// whether the property was successfully gathered.
@@ -10905,16 +10905,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt16 nrBits;
       OCP1.DecodeUInt16(response.parameters.data, 0, out nrBits);
       return nrBits;
     }
-    
+
     /// <summary>
     /// Gets the bit value of the given bit. The return value indicates
     /// whether the property was successfully gathered.
@@ -10924,27 +10924,27 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, bitNr);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Boolean Value;
       OCP1.DecodeBoolean(response.parameters.data, 0, out Value);
       return Value;
     }
-    
+
     /// <summary>
     /// Sets the bit value of the given bit. The return value indicates
     /// whether the property was successfully set.
@@ -10954,26 +10954,26 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, bitNr);
         pos = OCP1.EncodeBoolean(buffer, pos, Value);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the entire bitstring.The return value indicates whether the
     /// property was successfully gathered.
@@ -10983,16 +10983,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       BitArray BitString;
       OCP1.DecodeBitstring(response.parameters.data, 0, out BitString);
       return BitString;
     }
-    
+
     /// <summary>
     /// Sets the entire bitstring. The return value indicates whether the
     /// property was successfully set.
@@ -11002,53 +11002,53 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 3;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeBitstring(buffer, pos, BitString);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Bitstring";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaBitstringActuatorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Bitstring":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -11059,7 +11059,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Bitstring");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -11067,27 +11067,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 4), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Bitstring actuator. Maximum bitstring length is 65,536 bits.
   /// </summary>
@@ -11102,12 +11102,12 @@ namespace DeusO.AES70.Controller {
     public OcaBitstringActuatorProperties CreateProperties() {
       return new OcaBitstringActuatorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaBitstringActuator</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaBitstringActuator(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaBitstringActuatorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -11117,7 +11117,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -11130,7 +11130,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -11139,8 +11139,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaSensor' /> will be
@@ -11148,7 +11148,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSensorBase : OcaWorkerBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This is a
@@ -11157,7 +11157,7 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -11165,12 +11165,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the current reading state of the sensor. The return value
     /// indicates whether the state was successfully retrived.
@@ -11180,45 +11180,45 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaSensorReadingState state;
       OCP1.DecoderEnum8<OcaSensorReadingState>(response.parameters.data, 0, out state);
       return state;
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "ReadingState";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaSensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "ReadingState":
         return new OcaPropertyID(3, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -11229,7 +11229,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("ReadingState");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -11237,27 +11237,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Abstract base class for all sensor classes.
   /// </summary>
@@ -11272,12 +11272,12 @@ namespace DeusO.AES70.Controller {
     public OcaSensorProperties CreateProperties() {
       return new OcaSensorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaSensorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -11287,7 +11287,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -11300,7 +11300,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -11309,8 +11309,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaLevelSensor' /> will be
@@ -11318,7 +11318,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaLevelSensorBase : OcaSensorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -11326,7 +11326,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 2 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -11334,12 +11334,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaLevelSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -11349,23 +11349,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Reading = default(System.Single);
         System.Single minReading = default(System.Single);
         System.Single maxReading = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Reading);
           if (count == 1) break;
@@ -11373,40 +11373,40 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxReading);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Reading, minReading, maxReading);
       }
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Reading";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaLevelSensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Reading":
         return new OcaPropertyID(4, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -11417,7 +11417,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Reading");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -11425,27 +11425,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Signal level sensor.
   /// </summary>
@@ -11460,12 +11460,12 @@ namespace DeusO.AES70.Controller {
     public OcaLevelSensorProperties CreateProperties() {
       return new OcaLevelSensorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaLevelSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaLevelSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaLevelSensorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -11475,7 +11475,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -11488,7 +11488,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -11497,8 +11497,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaAudioLevelSensor' /> will be
@@ -11506,7 +11506,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaAudioLevelSensorBase : OcaLevelSensorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -11514,7 +11514,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 2, 1 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -11522,12 +11522,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaAudioLevelSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value of the Law property. The return value indicates whether
     /// the property was successfully retrieved.
@@ -11537,16 +11537,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaLevelMeterLaw law;
       OCP1.DecoderEnum8<OcaLevelMeterLaw>(response.parameters.data, 0, out law);
       return law;
     }
-    
+
     /// <summary>
     /// Sets the value of the Law property. The return value indicates whether
     /// the property was successfully set. Only implemented for objects whose
@@ -11557,53 +11557,53 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaLevelMeterLaw>(buffer, pos, law);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Law";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaAudioLevelSensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Law":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -11614,7 +11614,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Law");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -11622,27 +11622,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Child of <see cref="DeusO.AES70.Controller.OcaLevelSensor" /> that
   /// returns an audio meter reading in dB relative to a known reference
@@ -11660,12 +11660,12 @@ namespace DeusO.AES70.Controller {
     public OcaAudioLevelSensorProperties CreateProperties() {
       return new OcaAudioLevelSensorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaAudioLevelSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaAudioLevelSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaAudioLevelSensorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -11675,7 +11675,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -11688,7 +11688,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -11697,8 +11697,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaTimeIntervalSensor' /> will be
@@ -11706,7 +11706,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTimeIntervalSensorBase : OcaSensorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -11714,7 +11714,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 3 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -11722,12 +11722,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaTimeIntervalSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -11737,23 +11737,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Reading = default(System.Single);
         System.Single minReading = default(System.Single);
         System.Single maxReading = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Reading);
           if (count == 1) break;
@@ -11761,40 +11761,40 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxReading);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Reading, minReading, maxReading);
       }
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Reading";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaTimeIntervalSensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Reading":
         return new OcaPropertyID(4, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -11805,7 +11805,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Reading");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -11813,27 +11813,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Time interval sensor.
   /// </summary>
@@ -11848,12 +11848,12 @@ namespace DeusO.AES70.Controller {
     public OcaTimeIntervalSensorProperties CreateProperties() {
       return new OcaTimeIntervalSensorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaTimeIntervalSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaTimeIntervalSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaTimeIntervalSensorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -11863,7 +11863,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -11876,7 +11876,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -11885,8 +11885,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaFrequencySensor' /> will be
@@ -11894,7 +11894,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFrequencySensorBase : OcaSensorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -11902,7 +11902,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 4 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -11910,12 +11910,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaFrequencySensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -11925,23 +11925,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Reading = default(System.Single);
         System.Single minReading = default(System.Single);
         System.Single maxReading = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Reading);
           if (count == 1) break;
@@ -11949,40 +11949,40 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxReading);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Reading, minReading, maxReading);
       }
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Reading";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaFrequencySensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Reading":
         return new OcaPropertyID(4, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -11993,7 +11993,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Reading");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -12001,27 +12001,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Frequency sensor.
   /// </summary>
@@ -12036,12 +12036,12 @@ namespace DeusO.AES70.Controller {
     public OcaFrequencySensorProperties CreateProperties() {
       return new OcaFrequencySensorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaFrequencySensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaFrequencySensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaFrequencySensorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -12051,7 +12051,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -12064,7 +12064,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -12073,8 +12073,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaTemperatureSensor' /> will be
@@ -12082,7 +12082,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTemperatureSensorBase : OcaSensorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -12090,7 +12090,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 5 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -12098,12 +12098,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaTemperatureSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -12113,23 +12113,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Reading = default(System.Single);
         System.Single minReading = default(System.Single);
         System.Single maxReading = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Reading);
           if (count == 1) break;
@@ -12137,40 +12137,40 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxReading);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Reading, minReading, maxReading);
       }
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Reading";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaTemperatureSensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Reading":
         return new OcaPropertyID(4, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -12181,7 +12181,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Reading");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -12189,27 +12189,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic temperature sensor.
   /// </summary>
@@ -12224,12 +12224,12 @@ namespace DeusO.AES70.Controller {
     public OcaTemperatureSensorProperties CreateProperties() {
       return new OcaTemperatureSensorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaTemperatureSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaTemperatureSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaTemperatureSensorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -12239,7 +12239,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -12252,7 +12252,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -12261,8 +12261,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaIdentificationSensor' /> will be
@@ -12270,7 +12270,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaIdentificationSensorBase : OcaSensorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -12278,7 +12278,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 6 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -12286,23 +12286,23 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaIdentificationSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
-  
+
+
     private event EventHandler _Identify;
-    
+
     private void _IdentifyHandler(object sender, Parameters p) {
       var handler = _Identify;
-    
+
       if (handler == null) return;
-    
+
       handler(this, null);
     }
-    
+
     /// <summary>
     /// Event that is emitted when someone actuates the device identification
     /// control.
@@ -12329,9 +12329,9 @@ namespace DeusO.AES70.Controller {
         }
       }
     }
-  
+
   }
-  
+
   /// <summary>
   /// Sensor for device identification mechanism. The idea of this mechanism
   /// is that there is some kind of control -- a pushbutton, for instance --
@@ -12349,12 +12349,12 @@ namespace DeusO.AES70.Controller {
     public OcaIdentificationSensorProperties CreateProperties() {
       return new OcaIdentificationSensorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaIdentificationSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaIdentificationSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaIdentificationSensorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -12364,7 +12364,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -12377,7 +12377,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -12386,8 +12386,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaVoltageSensor' /> will be
@@ -12395,7 +12395,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaVoltageSensorBase : OcaSensorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -12403,7 +12403,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 7 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -12411,12 +12411,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaVoltageSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -12426,23 +12426,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Reading = default(System.Single);
         System.Single minReading = default(System.Single);
         System.Single maxReading = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Reading);
           if (count == 1) break;
@@ -12450,40 +12450,40 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxReading);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Reading, minReading, maxReading);
       }
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Reading";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaVoltageSensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Reading":
         return new OcaPropertyID(4, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -12494,7 +12494,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Reading");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -12502,27 +12502,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic voltage sensor.
   /// </summary>
@@ -12537,12 +12537,12 @@ namespace DeusO.AES70.Controller {
     public OcaVoltageSensorProperties CreateProperties() {
       return new OcaVoltageSensorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaVoltageSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaVoltageSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaVoltageSensorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -12552,7 +12552,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -12565,7 +12565,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -12574,8 +12574,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaCurrentSensor' /> will be
@@ -12583,7 +12583,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaCurrentSensorBase : OcaSensorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -12591,7 +12591,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 8 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -12599,12 +12599,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaCurrentSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -12614,23 +12614,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Reading = default(System.Single);
         System.Single minReading = default(System.Single);
         System.Single maxReading = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Reading);
           if (count == 1) break;
@@ -12638,40 +12638,40 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxReading);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Reading, minReading, maxReading);
       }
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Reading";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaCurrentSensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Reading":
         return new OcaPropertyID(4, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -12682,7 +12682,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Reading");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -12690,27 +12690,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic current sensor.
   /// </summary>
@@ -12725,12 +12725,12 @@ namespace DeusO.AES70.Controller {
     public OcaCurrentSensorProperties CreateProperties() {
       return new OcaCurrentSensorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaCurrentSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaCurrentSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaCurrentSensorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -12740,7 +12740,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -12753,7 +12753,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -12762,8 +12762,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaImpedanceSensor' /> will be
@@ -12771,7 +12771,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaImpedanceSensorBase : OcaSensorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -12779,7 +12779,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 10 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -12787,12 +12787,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaImpedanceSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -12802,23 +12802,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         OcaImpedance Reading = default(OcaImpedance);
         OcaImpedance minReading = default(OcaImpedance);
         OcaImpedance maxReading = default(OcaImpedance);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OcaImpedance.OCP1Decode(p.data, pos, out Reading);
           if (count == 1) break;
@@ -12826,40 +12826,40 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OcaImpedance.OCP1Decode(p.data, pos, out maxReading);
         } while (false);
-    
+
         return new Arguments<OcaImpedance, OcaImpedance, OcaImpedance>(count, Reading, minReading, maxReading);
       }
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Reading";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaImpedanceSensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Reading":
         return new OcaPropertyID(4, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -12870,7 +12870,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Reading");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -12878,27 +12878,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic impedance sensor. Value is complex (magnitude and phase).
   /// </summary>
@@ -12913,12 +12913,12 @@ namespace DeusO.AES70.Controller {
     public OcaImpedanceSensorProperties CreateProperties() {
       return new OcaImpedanceSensorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaImpedanceSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaImpedanceSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaImpedanceSensorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -12928,7 +12928,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -12941,7 +12941,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -12950,8 +12950,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaBasicSensor' /> will be
@@ -12959,7 +12959,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBasicSensorBase : OcaSensorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -12967,7 +12967,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -12975,15 +12975,15 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaBasicSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
-  
+
+
   }
-  
+
   /// <summary>
   /// Abstract base class for weakly typed sensors.
   /// </summary>
@@ -12998,12 +12998,12 @@ namespace DeusO.AES70.Controller {
     public OcaBasicSensorProperties CreateProperties() {
       return new OcaBasicSensorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaBasicSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaBasicSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaBasicSensorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -13013,7 +13013,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -13026,7 +13026,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -13035,8 +13035,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaBooleanSensor' /> will be
@@ -13044,7 +13044,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBooleanSensorBase : OcaBasicSensorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -13052,7 +13052,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 1 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -13060,12 +13060,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaBooleanSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the Reading property. The return value indicates whether the data
     /// was successfully retrieved.
@@ -13075,45 +13075,45 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Boolean Reading;
       OCP1.DecodeBoolean(response.parameters.data, 0, out Reading);
       return Reading;
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Reading";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaBooleanSensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Reading":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -13124,7 +13124,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Reading");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -13132,27 +13132,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic boolean sensor.
   /// </summary>
@@ -13167,12 +13167,12 @@ namespace DeusO.AES70.Controller {
     public OcaBooleanSensorProperties CreateProperties() {
       return new OcaBooleanSensorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaBooleanSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaBooleanSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaBooleanSensorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -13182,7 +13182,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -13195,7 +13195,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -13204,8 +13204,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaInt8Sensor' /> will be
@@ -13213,7 +13213,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt8SensorBase : OcaBasicSensorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -13221,7 +13221,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 2 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -13229,12 +13229,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaInt8SensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -13244,23 +13244,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.SByte Reading = default(System.SByte);
         System.SByte minReading = default(System.SByte);
         System.SByte maxReading = default(System.SByte);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeInt8(p.data, pos, out Reading);
           if (count == 1) break;
@@ -13268,40 +13268,40 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeInt8(p.data, pos, out maxReading);
         } while (false);
-    
+
         return new Arguments<System.SByte, System.SByte, System.SByte>(count, Reading, minReading, maxReading);
       }
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Reading";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaInt8SensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Reading":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -13312,7 +13312,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Reading");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -13320,27 +13320,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic int8 sensor.
   /// </summary>
@@ -13355,12 +13355,12 @@ namespace DeusO.AES70.Controller {
     public OcaInt8SensorProperties CreateProperties() {
       return new OcaInt8SensorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaInt8Sensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaInt8Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaInt8SensorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -13370,7 +13370,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -13383,7 +13383,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -13392,8 +13392,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaInt16Sensor' /> will be
@@ -13401,7 +13401,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt16SensorBase : OcaBasicSensorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -13409,7 +13409,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 3 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -13417,12 +13417,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaInt16SensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -13432,23 +13432,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Int16 Reading = default(System.Int16);
         System.Int16 minReading = default(System.Int16);
         System.Int16 maxReading = default(System.Int16);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeInt16(p.data, pos, out Reading);
           if (count == 1) break;
@@ -13456,40 +13456,40 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeInt16(p.data, pos, out maxReading);
         } while (false);
-    
+
         return new Arguments<System.Int16, System.Int16, System.Int16>(count, Reading, minReading, maxReading);
       }
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Reading";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaInt16SensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Reading":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -13500,7 +13500,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Reading");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -13508,27 +13508,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic int16 sensor.
   /// </summary>
@@ -13543,12 +13543,12 @@ namespace DeusO.AES70.Controller {
     public OcaInt16SensorProperties CreateProperties() {
       return new OcaInt16SensorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaInt16Sensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaInt16Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaInt16SensorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -13558,7 +13558,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -13571,7 +13571,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -13580,8 +13580,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaInt32Sensor' /> will be
@@ -13589,7 +13589,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt32SensorBase : OcaBasicSensorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -13597,7 +13597,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 4 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -13605,12 +13605,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaInt32SensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -13620,23 +13620,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Int32 Reading = default(System.Int32);
         System.Int32 minReading = default(System.Int32);
         System.Int32 maxReading = default(System.Int32);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeInt32(p.data, pos, out Reading);
           if (count == 1) break;
@@ -13644,40 +13644,40 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeInt32(p.data, pos, out maxReading);
         } while (false);
-    
+
         return new Arguments<System.Int32, System.Int32, System.Int32>(count, Reading, minReading, maxReading);
       }
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Reading";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaInt32SensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Reading":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -13688,7 +13688,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Reading");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -13696,27 +13696,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic int32 sensor.
   /// </summary>
@@ -13731,12 +13731,12 @@ namespace DeusO.AES70.Controller {
     public OcaInt32SensorProperties CreateProperties() {
       return new OcaInt32SensorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaInt32Sensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaInt32Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaInt32SensorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -13746,7 +13746,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -13759,7 +13759,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -13768,8 +13768,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaInt64Sensor' /> will be
@@ -13777,7 +13777,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaInt64SensorBase : OcaBasicSensorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -13785,7 +13785,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 5 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -13793,12 +13793,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaInt64SensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -13808,23 +13808,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Int64 Reading = default(System.Int64);
         System.Int64 minReading = default(System.Int64);
         System.Int64 maxReading = default(System.Int64);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeInt64(p.data, pos, out Reading);
           if (count == 1) break;
@@ -13832,40 +13832,40 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeInt64(p.data, pos, out maxReading);
         } while (false);
-    
+
         return new Arguments<System.Int64, System.Int64, System.Int64>(count, Reading, minReading, maxReading);
       }
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Reading";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaInt64SensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Reading":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -13876,7 +13876,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Reading");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -13884,27 +13884,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic int64 sensor.
   /// </summary>
@@ -13919,12 +13919,12 @@ namespace DeusO.AES70.Controller {
     public OcaInt64SensorProperties CreateProperties() {
       return new OcaInt64SensorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaInt64Sensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaInt64Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaInt64SensorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -13934,7 +13934,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -13947,7 +13947,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -13956,8 +13956,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaUint8Sensor' /> will be
@@ -13965,7 +13965,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint8SensorBase : OcaBasicSensorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -13973,7 +13973,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 6 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -13981,12 +13981,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaUint8SensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -13996,23 +13996,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Byte Reading = default(System.Byte);
         System.Byte minReading = default(System.Byte);
         System.Byte maxReading = default(System.Byte);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeUInt8(p.data, pos, out Reading);
           if (count == 1) break;
@@ -14020,40 +14020,40 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeUInt8(p.data, pos, out maxReading);
         } while (false);
-    
+
         return new Arguments<System.Byte, System.Byte, System.Byte>(count, Reading, minReading, maxReading);
       }
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Reading";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaUint8SensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Reading":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -14064,7 +14064,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Reading");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -14072,27 +14072,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic uint8 sensor.
   /// </summary>
@@ -14107,12 +14107,12 @@ namespace DeusO.AES70.Controller {
     public OcaUint8SensorProperties CreateProperties() {
       return new OcaUint8SensorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaUint8Sensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaUint8Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaUint8SensorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -14122,7 +14122,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -14135,7 +14135,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -14144,8 +14144,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaUint16Sensor' /> will be
@@ -14153,7 +14153,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint16SensorBase : OcaBasicSensorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -14161,7 +14161,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 7 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -14169,12 +14169,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaUint16SensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -14184,23 +14184,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.UInt16 Reading = default(System.UInt16);
         System.UInt16 minReading = default(System.UInt16);
         System.UInt16 maxReading = default(System.UInt16);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeUInt16(p.data, pos, out Reading);
           if (count == 1) break;
@@ -14208,40 +14208,40 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeUInt16(p.data, pos, out maxReading);
         } while (false);
-    
+
         return new Arguments<System.UInt16, System.UInt16, System.UInt16>(count, Reading, minReading, maxReading);
       }
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Reading";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaUint16SensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Reading":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -14252,7 +14252,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Reading");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -14260,27 +14260,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic uint16 sensor.
   /// </summary>
@@ -14295,12 +14295,12 @@ namespace DeusO.AES70.Controller {
     public OcaUint16SensorProperties CreateProperties() {
       return new OcaUint16SensorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaUint16Sensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaUint16Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaUint16SensorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -14310,7 +14310,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -14323,7 +14323,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -14332,8 +14332,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaUint32Sensor' /> will be
@@ -14341,7 +14341,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint32SensorBase : OcaBasicSensorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -14349,7 +14349,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 8 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -14357,12 +14357,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaUint32SensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -14372,23 +14372,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.UInt32 Reading = default(System.UInt32);
         System.UInt32 minReading = default(System.UInt32);
         System.UInt32 maxReading = default(System.UInt32);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeUInt32(p.data, pos, out Reading);
           if (count == 1) break;
@@ -14396,40 +14396,40 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeUInt32(p.data, pos, out maxReading);
         } while (false);
-    
+
         return new Arguments<System.UInt32, System.UInt32, System.UInt32>(count, Reading, minReading, maxReading);
       }
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Reading";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaUint32SensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Reading":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -14440,7 +14440,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Reading");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -14448,27 +14448,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic uint32 sensor.
   /// </summary>
@@ -14483,12 +14483,12 @@ namespace DeusO.AES70.Controller {
     public OcaUint32SensorProperties CreateProperties() {
       return new OcaUint32SensorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaUint32Sensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaUint32Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaUint32SensorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -14498,7 +14498,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -14511,7 +14511,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -14520,8 +14520,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaUint64Sensor' /> will be
@@ -14529,7 +14529,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaUint64SensorBase : OcaBasicSensorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -14537,7 +14537,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 9 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -14545,12 +14545,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaUint64SensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -14560,23 +14560,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.UInt64 Reading = default(System.UInt64);
         System.UInt64 minReading = default(System.UInt64);
         System.UInt64 maxReading = default(System.UInt64);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeUInt64(p.data, pos, out Reading);
           if (count == 1) break;
@@ -14584,40 +14584,40 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeUInt64(p.data, pos, out maxReading);
         } while (false);
-    
+
         return new Arguments<System.UInt64, System.UInt64, System.UInt64>(count, Reading, minReading, maxReading);
       }
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Reading";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaUint64SensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Reading":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -14628,7 +14628,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Reading");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -14636,27 +14636,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic Uint64 sensor.
   /// </summary>
@@ -14671,12 +14671,12 @@ namespace DeusO.AES70.Controller {
     public OcaUint64SensorProperties CreateProperties() {
       return new OcaUint64SensorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaUint64Sensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaUint64Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaUint64SensorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -14686,7 +14686,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -14699,7 +14699,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -14708,8 +14708,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaFloat32Sensor' /> will be
@@ -14717,7 +14717,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFloat32SensorBase : OcaBasicSensorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -14725,7 +14725,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 10 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -14733,12 +14733,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaFloat32SensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -14748,23 +14748,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Reading = default(System.Single);
         System.Single minReading = default(System.Single);
         System.Single maxReading = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Reading);
           if (count == 1) break;
@@ -14772,40 +14772,40 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxReading);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Reading, minReading, maxReading);
       }
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Reading";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaFloat32SensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Reading":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -14816,7 +14816,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Reading");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -14824,27 +14824,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic float32 sensor.
   /// </summary>
@@ -14859,12 +14859,12 @@ namespace DeusO.AES70.Controller {
     public OcaFloat32SensorProperties CreateProperties() {
       return new OcaFloat32SensorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaFloat32Sensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaFloat32Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaFloat32SensorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -14874,7 +14874,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -14887,7 +14887,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -14896,8 +14896,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaFloat64Sensor' /> will be
@@ -14905,7 +14905,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFloat64SensorBase : OcaBasicSensorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -14913,7 +14913,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 11 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -14921,12 +14921,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaFloat64SensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
@@ -14936,23 +14936,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Double Reading = default(System.Double);
         System.Double minReading = default(System.Double);
         System.Double maxReading = default(System.Double);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeDouble(p.data, pos, out Reading);
           if (count == 1) break;
@@ -14960,40 +14960,40 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeDouble(p.data, pos, out maxReading);
         } while (false);
-    
+
         return new Arguments<System.Double, System.Double, System.Double>(count, Reading, minReading, maxReading);
       }
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Reading";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaFloat64SensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Reading":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -15004,7 +15004,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Reading");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -15012,27 +15012,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Basic Float64 sensor.
   /// </summary>
@@ -15047,12 +15047,12 @@ namespace DeusO.AES70.Controller {
     public OcaFloat64SensorProperties CreateProperties() {
       return new OcaFloat64SensorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaFloat64Sensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaFloat64Sensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaFloat64SensorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -15062,7 +15062,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -15075,7 +15075,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -15084,8 +15084,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaStringSensor' /> will be
@@ -15093,7 +15093,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaStringSensorBase : OcaBasicSensorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -15101,7 +15101,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 12 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -15109,12 +15109,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaStringSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the entire string. Return status indicates success or failure of
     /// the retrieval.
@@ -15124,16 +15124,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.String String;
       OCP1.DecodeString(response.parameters.data, 0, out String);
       return String;
     }
-    
+
     /// <summary>
     /// Gets the maximum number of bytes that may be returned. Returned status
     /// indicates success or failure of the retrieval.
@@ -15143,16 +15143,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt16 maxLen;
       OCP1.DecodeUInt16(response.parameters.data, 0, out maxLen);
       return maxLen;
     }
-    
+
     /// <summary>
     /// Sets the maximum number of bytes that the object may return. Returned
     /// status indicates success or failure of the set.
@@ -15162,57 +15162,57 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, maxLen);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "String";
       if (id.PropertyIndex == 2)
         return "MaxLen";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaStringSensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "String":
         return new OcaPropertyID(5, 1);
       case "MaxLen":
         return new OcaPropertyID(5, 2);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -15224,7 +15224,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("MaxLen");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -15232,10 +15232,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
       } else     if (id.PropertyIndex == 2) {
@@ -15243,18 +15243,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Text string sensor.
   /// </summary>
@@ -15269,12 +15269,12 @@ namespace DeusO.AES70.Controller {
     public OcaStringSensorProperties CreateProperties() {
       return new OcaStringSensorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaStringSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaStringSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaStringSensorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -15284,7 +15284,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -15297,7 +15297,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -15306,8 +15306,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaBitstringSensor' /> will be
@@ -15315,7 +15315,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBitstringSensorBase : OcaBasicSensorBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -15323,7 +15323,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 13 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -15331,12 +15331,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaBitstringSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the number of bits of the bitmask data. Returned status indicates
     /// success or failure of the retrieval.
@@ -15346,16 +15346,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt16 NrBits;
       OCP1.DecodeUInt16(response.parameters.data, 0, out NrBits);
       return NrBits;
     }
-    
+
     /// <summary>
     /// Gets the value of the given bit. Return status indicates success or
     /// failure of the retrieval.
@@ -15365,27 +15365,27 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, bitNr);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Byte bit;
       OCP1.DecodeUInt8(response.parameters.data, 0, out bit);
       return bit;
     }
-    
+
     /// <summary>
     /// Gets the entire bitstring. Return status indicates success or failure
     /// of the retrieval.
@@ -15395,45 +15395,45 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       BitArray BitString;
       OCP1.DecodeBitstring(response.parameters.data, 0, out BitString);
       return BitString;
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 5) return null;
       if (id.DefLevel < 5) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "BitString";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaBitstringSensorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "BitString":
         return new OcaPropertyID(5, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -15444,7 +15444,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("BitString");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -15452,27 +15452,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 5) return false;
       if (id.DefLevel < 5) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 3), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Bit string sensor.
   /// </summary>
@@ -15487,12 +15487,12 @@ namespace DeusO.AES70.Controller {
     public OcaBitstringSensorProperties CreateProperties() {
       return new OcaBitstringSensorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaBitstringSensor</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaBitstringSensor(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaBitstringSensorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -15502,7 +15502,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -15515,7 +15515,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -15524,8 +15524,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaBlock' /> will be
@@ -15533,7 +15533,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBlockBase : OcaWorkerBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This is a
@@ -15542,7 +15542,7 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 3 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -15550,12 +15550,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaBlockBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the block type. For statically-defined blocks, the block type is
     /// a Uint32 with a value corresponding to the unique configuration of
@@ -15568,16 +15568,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32 Type;
       OCP1.DecodeUInt32(response.parameters.data, 0, out Type);
       return Type;
     }
-    
+
     /// <summary>
     /// Invokes a factory to construct an instance of the given class, then
     /// adds it to the block. The return value indicates whether the member
@@ -15588,27 +15588,27 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt32(buffer, pos, FactoryONo);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32 ObjectNumber;
       OCP1.DecodeUInt32(response.parameters.data, 0, out ObjectNumber);
       return ObjectNumber;
     }
-    
+
     /// <summary>
     /// Removes a member from the block and destroys the object. . Deletes all
     /// signal paths attached to its ports. The return value indicates whether
@@ -15619,24 +15619,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt32(buffer, pos, ObjectNumber);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the list of block members. Does not recurse inner blocks. Each
     /// inner block is included in the returned list as a single object -- its
@@ -15648,16 +15648,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaObjectIdentification[] Members;
       OCP1.DecoderArray<OcaObjectIdentification>(OcaObjectIdentification.OCP1Decode)(response.parameters.data, 0, out Members);
       return Members;
     }
-    
+
     /// <summary>
     /// Gets the list of block members. Recurses inner blocks. Each inner
     /// block is included in the returned list as a single object, amd its
@@ -15669,16 +15669,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaBlockMember[] Members;
       OCP1.DecoderArray<OcaBlockMember>(OcaBlockMember.OCP1Decode)(response.parameters.data, 0, out Members);
       return Members;
     }
-    
+
     /// <summary>
     /// Adds a signal path to the block. The return value indicates whether
     /// the signal path was successfully added.
@@ -15688,27 +15688,27 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += Path.OCP1EncodedLength();
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeClass<OcaSignalPath>()(buffer, pos, Path);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt16 Index;
       OCP1.DecodeUInt16(response.parameters.data, 0, out Index);
       return Index;
     }
-    
+
     /// <summary>
     /// Deletes a signal path from the block. The return value indicates
     /// whether the signal path was successfully added.
@@ -15718,24 +15718,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, Index);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the map of signal paths in the block. Does not recurse inner
     /// blocks. The return value indicates whether the list was successfully
@@ -15746,16 +15746,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       Dictionary<System.UInt16, OcaSignalPath> Members;
       OCP1.DecoderMap<System.UInt16, OcaSignalPath>(OCP1.DecodeUInt16, OcaSignalPath.OCP1Decode)(response.parameters.data, 0, out Members);
       return Members;
     }
-    
+
     /// <summary>
     /// Gets the mapof signal paths in the block. Recurses inner blocks. The
     /// return value indicates whether the list was successfully retrieved.
@@ -15765,35 +15765,35 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       Dictionary<System.UInt16, OcaSignalPath> Members;
       OCP1.DecoderMap<System.UInt16, OcaSignalPath>(OCP1.DecodeUInt16, OcaSignalPath.OCP1Decode)(response.parameters.data, 0, out Members);
       return Members;
     }
-    
+
     /// <summary>
     /// Gets the identifier of the paramset most recently applied to this
     /// block.
     /// </summary>
-    public async Task<System.UInt16> GetMostRecentParamSetIdentifier()
+    public async Task<OcaLibVolIdentifier> GetMostRecentParamSetIdentifier()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
-      System.UInt16 Identifier;
-      OCP1.DecodeUInt16(response.parameters.data, 0, out Identifier);
+
+      OcaLibVolIdentifier Identifier;
+      OcaLibVolIdentifier.OCP1Decode(response.parameters.data, 0, out Identifier);
       return Identifier;
     }
-    
+
     /// <summary>
     /// Applies the referenced paramset to this block, and sets the
     /// MostRecentParamSet property. The return value indicates whether the
@@ -15804,16 +15804,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt16 Identifier;
       OCP1.DecodeUInt16(response.parameters.data, 0, out Identifier);
       return Identifier;
     }
-    
+
     /// <summary>
     /// Returns a paramset library volume data block which represents the
     /// current state of the block -- i.e. a "snapshot".
@@ -15823,16 +15823,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaLibVolData_ParamSet Data;
       OcaLibVolData_ParamSet.OCP1Decode(response.parameters.data, 0, out Data);
       return Data;
     }
-    
+
     /// <summary>
     /// Stores a paramset library volume data block which represents the
     /// current state of the block ("snapshot") in the given library. Replaces
@@ -15843,45 +15843,45 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, LibVolIdentifier);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the global blocktype. The return value indicates whether the type
     /// was successfully retrieved. If this block has no global blocktype, the
     /// Authority field of the returned GlobalType parameter will be zero.
     /// Added in version 2 of this class.
     /// </summary>
-    public async Task<OcaGlobalBlockTypeIdentifier> GetGlobalType()
+    public async Task<OcaGlobalTypeIdentifier> GetGlobalType()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
-      OcaGlobalBlockTypeIdentifier GlobalType;
-      OcaGlobalBlockTypeIdentifier.OCP1Decode(response.parameters.data, 0, out GlobalType);
+
+      OcaGlobalTypeIdentifier GlobalType;
+      OcaGlobalTypeIdentifier.OCP1Decode(response.parameters.data, 0, out GlobalType);
       return GlobalType;
     }
-    
+
     /// <summary>
     /// Gets the block's ONo map. The return value indicates whether the map
     /// was successfully retrieved. Added in version 2 of this class.
@@ -15891,16 +15891,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 16), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       Dictionary<System.UInt32, System.UInt32> ONoMap;
       OCP1.DecoderMap<System.UInt32, System.UInt32>(OCP1.DecodeUInt32, OCP1.DecodeUInt32)(response.parameters.data, 0, out ONoMap);
       return ONoMap;
     }
-    
+
     /// <summary>
     /// Returns object identifications of all objects in the block that match
     /// the given Role search string and Class ID. Return value indicates
@@ -15911,33 +15911,33 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthString(SearchName);
         bytes += 1;
         bytes += OCP1.EncodedLengthArray<System.UInt16>(OCP1.EncodedLengthUInt16)(SearchClassID);
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeString(buffer, pos, SearchName);
         pos = OCP1.EncoderEnum8<OcaStringComparisonType>(buffer, pos, NameComparisonType);
         pos = OCP1.EncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, SearchClassID);
         pos = OCP1.EncoderEnum16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
-      
+
         p = new Parameters(4, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 17), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaObjectSearchResult[] Result;
       OCP1.DecoderArray<OcaObjectSearchResult>(OcaObjectSearchResult.OCP1Decode)(response.parameters.data, 0, out Result);
       return Result;
     }
-    
+
     /// <summary>
     /// Returns block member descriptors of all objects in the block and all
     /// contained blocks that match the given Role search string and Class ID.
@@ -15948,33 +15948,33 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthString(SearchName);
         bytes += 1;
         bytes += OCP1.EncodedLengthArray<System.UInt16>(OCP1.EncodedLengthUInt16)(SearchClassID);
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeString(buffer, pos, SearchName);
         pos = OCP1.EncoderEnum8<OcaStringComparisonType>(buffer, pos, NameComparisonType);
         pos = OCP1.EncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, SearchClassID);
         pos = OCP1.EncoderEnum16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
-      
+
         p = new Parameters(4, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 18), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaObjectSearchResult[] Result;
       OCP1.DecoderArray<OcaObjectSearchResult>(OcaObjectSearchResult.OCP1Decode)(response.parameters.data, 0, out Result);
       return Result;
     }
-    
+
     /// <summary>
     /// Returns object identifications of all objects with the given name
     /// path. Added in version 2 of this class.
@@ -15984,29 +15984,29 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthArray<System.String>(OCP1.EncodedLengthString)(SearchPath);
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderArray<System.String>(OCP1.EncodeString)(buffer, pos, SearchPath);
         pos = OCP1.EncoderEnum16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 20), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaObjectSearchResult[] Result;
       OCP1.DecoderArray<OcaObjectSearchResult>(OcaObjectSearchResult.OCP1Decode)(response.parameters.data, 0, out Result);
       return Result;
     }
-    
+
     /// <summary>
     /// Returns block member descriptors of all objects in the block and all
     /// contained blocks that match the given Label search string and Class
@@ -16017,41 +16017,41 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthString(SearchName);
         bytes += 1;
         bytes += OCP1.EncodedLengthArray<System.UInt16>(OCP1.EncodedLengthUInt16)(SearchClassID);
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeString(buffer, pos, SearchName);
         pos = OCP1.EncoderEnum8<OcaStringComparisonType>(buffer, pos, NameComparisonType);
         pos = OCP1.EncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, SearchClassID);
         pos = OCP1.EncoderEnum16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
-      
+
         p = new Parameters(4, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 19), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaObjectSearchResult[] Result;
       OCP1.DecoderArray<OcaObjectSearchResult>(OcaObjectSearchResult.OCP1Decode)(response.parameters.data, 0, out Result);
       return Result;
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Type";
       if (id.PropertyIndex == 2)
@@ -16064,17 +16064,17 @@ namespace DeusO.AES70.Controller {
         return "GlobalType";
       if (id.PropertyIndex == 6)
         return "ONoMap";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaBlockBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Type":
         return new OcaPropertyID(3, 1);
@@ -16089,10 +16089,10 @@ namespace DeusO.AES70.Controller {
       case "ONoMap":
         return new OcaPropertyID(3, 6);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -16108,7 +16108,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("ONoMap");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -16116,10 +16116,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
       } else     if (id.PropertyIndex == 2) {
@@ -16135,34 +16135,34 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
-    
+
+
     /// <summary>
     /// Fetch all members of this block and construct
     /// objects of the corresponding class for them.
     /// </summary>
     public async Task<OcaRoot[]> GetChildren() {
-      var members = await GetMembers(); 
-    
+      var members = await GetMembers();
+
       var children = new OcaRoot[members.Length];
-    
+
       for (int i = 0; i < members.Length; i++) {
         children[i] = (OcaRoot)device.CreateObject(members[i]);
       }
-    
+
       return children;
     }
   }
-  
+
   /// <summary>
   /// A block is an object with three aspects: - It can contain other
   /// blocks. - It can contain workers. - It can contain agents. - It can
@@ -16184,12 +16184,12 @@ namespace DeusO.AES70.Controller {
     public OcaBlockProperties CreateProperties() {
       return new OcaBlockProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaBlock</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaBlock(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaBlockProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -16199,7 +16199,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -16212,7 +16212,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -16221,8 +16221,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaBlockFactory' /> will be
@@ -16230,13 +16230,13 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaBlockFactoryBase : OcaWorkerBase
   {
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 4 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -16244,12 +16244,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaBlockFactoryBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Defines a proto-port in the factory. If proto-port already exists, it
     /// is replaced with the one from this call. The return value indicates
@@ -16260,29 +16260,29 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthString(name);
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeString(buffer, pos, name);
         pos = OCP1.EncoderEnum8<OcaPortMode>(buffer, pos, portmode);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaProtoPortID id;
       OcaProtoPortID.OCP1Decode(response.parameters.data, 0, out id);
       return id;
     }
-    
+
     /// <summary>
     /// Deletes a proto-port from the factory. The return value indicates
     /// whether the proto-port was successfully deleted.
@@ -16292,24 +16292,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 3;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeClass<OcaProtoPortID>()(buffer, pos, ProtoPortID);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the factory's list of proto-ports. The return value indicates
     /// whether the list was successfully retrieved.
@@ -16319,16 +16319,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaProtoPort[] Ports;
       OCP1.DecoderArray<OcaProtoPort>(OcaProtoPort.OCP1Decode)(response.parameters.data, 0, out Ports);
       return Ports;
     }
-    
+
     /// <summary>
     /// Defines a proto-member which will be instantiated by a specified
     /// factory when the block is built. The return value indicates whether
@@ -16339,27 +16339,27 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt32(buffer, pos, FactoryONo);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32 ProtoObjectNumber;
       OCP1.DecodeUInt32(response.parameters.data, 0, out ProtoObjectNumber);
       return ProtoObjectNumber;
     }
-    
+
     /// <summary>
     /// Deletes a proto-member from the factory. Deletes all proto-signal
     /// paths attached to its ports. The return value indicates whether the
@@ -16370,24 +16370,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt32(buffer, pos, ProtoObjectNumber);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the factory's list of proto-members. Does not recurse inner
     /// proto-blocks. The return value indicates whether the list was
@@ -16398,16 +16398,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaProtoObjectIdentification[] Members;
       OCP1.DecoderArray<OcaProtoObjectIdentification>(OcaProtoObjectIdentification.OCP1Decode)(response.parameters.data, 0, out Members);
       return Members;
     }
-    
+
     /// <summary>
     /// Defines a proto-signal path in the factory. The return value indicates
     /// whether the proto-signal path was successfully defined.
@@ -16417,27 +16417,27 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += Path.OCP1EncodedLength();
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeClass<OcaProtoSignalPath>()(buffer, pos, Path);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt16 Index;
       OCP1.DecodeUInt16(response.parameters.data, 0, out Index);
       return Index;
     }
-    
+
     /// <summary>
     /// Deletes a proto-signal path from the factory. The return value
     /// indicates whether the signal path was successfully added.
@@ -16447,16 +16447,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt16 Index;
       OCP1.DecodeUInt16(response.parameters.data, 0, out Index);
       return Index;
     }
-    
+
     /// <summary>
     /// Gets the factory's list of proto-signal paths. Map key is proto-signal
     /// path ID. Does not recurse inner proto-blocks. The return value
@@ -16467,72 +16467,72 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       Dictionary<System.UInt16, OcaProtoSignalPath> Members;
       OCP1.DecoderMap<System.UInt16, OcaProtoSignalPath>(OCP1.DecodeUInt16, OcaProtoSignalPath.OCP1Decode)(response.parameters.data, 0, out Members);
       return Members;
     }
-    
+
     /// <summary>
     /// Gets the global type identifier for blocks created by this factory.
     /// The return value indicates whether the identifier was successfully
     /// retrieved. Added in version 2 of this class.
     /// </summary>
-    public async Task<OcaGlobalBlockTypeIdentifier> GetGlobalType()
+    public async Task<OcaGlobalTypeIdentifier> GetGlobalType()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
-      OcaGlobalBlockTypeIdentifier GlobalType;
-      OcaGlobalBlockTypeIdentifier.OCP1Decode(response.parameters.data, 0, out GlobalType);
+
+      OcaGlobalTypeIdentifier GlobalType;
+      OcaGlobalTypeIdentifier.OCP1Decode(response.parameters.data, 0, out GlobalType);
       return GlobalType;
     }
-    
+
     /// <summary>
     /// Sets the global type identifier for blocks created by this factory.
     /// The return value indicates whether the identifier was successfully
     /// set. Added in version 2 of this class.
     /// </summary>
-    public async Task SetGlobalType(OcaGlobalBlockTypeIdentifier GlobalType)
+    public async Task SetGlobalType(OcaGlobalTypeIdentifier GlobalType)
     {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += GlobalType.OCP1EncodedLength();
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
-        pos = OCP1.EncodeClass<OcaGlobalBlockTypeIdentifier>()(buffer, pos, GlobalType);
-      
+
+        pos = OCP1.EncodeClass<OcaGlobalTypeIdentifier>()(buffer, pos, GlobalType);
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "ProtoPorts";
       if (id.PropertyIndex == 2)
@@ -16541,17 +16541,17 @@ namespace DeusO.AES70.Controller {
         return "ProtoSignalPaths";
       if (id.PropertyIndex == 4)
         return "GlobalType";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaBlockFactoryBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "ProtoPorts":
         return new OcaPropertyID(3, 1);
@@ -16562,10 +16562,10 @@ namespace DeusO.AES70.Controller {
       case "GlobalType":
         return new OcaPropertyID(3, 4);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -16579,7 +16579,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("GlobalType");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -16587,10 +16587,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
       } else     if (id.PropertyIndex == 2) {
@@ -16602,18 +16602,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Factory to create custom block instances. Used only in reconfigurable
   /// devices. The idea is that you instantiate a factory once, populate it
@@ -16654,12 +16654,12 @@ namespace DeusO.AES70.Controller {
     public OcaBlockFactoryProperties CreateProperties() {
       return new OcaBlockFactoryProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaBlockFactory</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaBlockFactory(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaBlockFactoryProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -16669,7 +16669,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -16682,7 +16682,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -16691,8 +16691,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaMatrix' /> will be
@@ -16700,7 +16700,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaMatrixBase : OcaWorkerBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -16708,7 +16708,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 5 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -16716,12 +16716,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaMatrixBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets coordinates of the currently active area (cell, row, column, or
     /// whole matrix). The returned status indicates whether the operation was
@@ -16732,32 +16732,32 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.UInt16 x = default(System.UInt16);
         System.UInt16 y = default(System.UInt16);
         do {
           if (count > 2)
             count = 2;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeUInt16(p.data, pos, out x);
           if (count == 1) break;
           pos = OCP1.DecodeUInt16(p.data, pos, out y);
         } while (false);
-    
+
         return new Arguments<System.UInt16, System.UInt16>(count, x, y);
       }
     }
-    
+
     /// <summary>
     /// Sets the currently active area (cell, row, column, or whole matrix).
     /// The returned status indicates whether the operation was successful.
@@ -16767,26 +16767,26 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, x);
         pos = OCP1.EncodeUInt16(buffer, pos, y);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the matrix size. The returned status indicates whether the
     /// operation was successful.
@@ -16796,16 +16796,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.UInt16 xSize = default(System.UInt16);
         System.UInt16 ySize = default(System.UInt16);
         System.UInt16 minXSize = default(System.UInt16);
@@ -16815,7 +16815,7 @@ namespace DeusO.AES70.Controller {
         do {
           if (count > 6)
             count = 6;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeUInt16(p.data, pos, out xSize);
           if (count == 1) break;
@@ -16829,11 +16829,11 @@ namespace DeusO.AES70.Controller {
           if (count == 5) break;
           pos = OCP1.DecodeUInt16(p.data, pos, out maxYSize);
         } while (false);
-    
+
         return new Arguments<System.UInt16, System.UInt16, System.UInt16, System.UInt16, System.UInt16, System.UInt16>(count, xSize, ySize, minXSize, maxXSize, minYSize, maxYSize);
       }
     }
-    
+
     /// <summary>
     /// Sets the matrix size. The returned status indicates whether the
     /// operation was successful. This method will not be available for
@@ -16844,26 +16844,26 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, xSize);
         pos = OCP1.EncodeUInt16(buffer, pos, ySize);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Retrieves the 2D array of member object numbers. Cells for which no
     /// member has been defined will return Zero as the object number.
@@ -16873,16 +16873,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32[,] members;
       OCP1.DecoderMatrix<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out members);
       return members;
     }
-    
+
     /// <summary>
     /// Sets the entire 2D array of member object numbers. Row and column size
     /// of the members parameter must be equal to the current size of the
@@ -16893,24 +16893,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthMatrix<System.UInt32>(OCP1.EncodedLengthUInt32)(members);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderMatrix<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, members);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Retrieves the object number of the member at position (x,y). If no
     /// member is defined at this position, returns an object number value of
@@ -16921,29 +16921,29 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, x);
         pos = OCP1.EncodeUInt16(buffer, pos, y);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32 memberONo;
       OCP1.DecodeUInt32(response.parameters.data, 0, out memberONo);
       return memberONo;
     }
-    
+
     /// <summary>
     /// Installs a particular object as a member at position (x,y). If another
     /// object was at this position, it is removed.
@@ -16953,28 +16953,28 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
         bytes += 2;
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, x);
         pos = OCP1.EncodeUInt16(buffer, pos, y);
         pos = OCP1.EncodeUInt32(buffer, pos, memberONo);
-      
+
         p = new Parameters(3, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the object number of the matrix proxy.
     /// </summary>
@@ -16983,16 +16983,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32 ONo;
       OCP1.DecodeUInt32(response.parameters.data, 0, out ONo);
       return ONo;
     }
-    
+
     /// <summary>
     /// Sets the object number of the matrix proxy.
     /// </summary>
@@ -17001,24 +17001,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt32(buffer, pos, ONo);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the number of ports per row. These are input ports.
     /// </summary>
@@ -17027,16 +17027,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Byte Ports;
       OCP1.DecodeUInt8(response.parameters.data, 0, out Ports);
       return Ports;
     }
-    
+
     /// <summary>
     /// Sets the number of ports per row. These must be input ports.
     /// </summary>
@@ -17045,24 +17045,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt8(buffer, pos, Ports);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the number of ports per output channel. These are output ports.
     /// </summary>
@@ -17071,16 +17071,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Byte Ports;
       OCP1.DecodeUInt8(response.parameters.data, 0, out Ports);
       return Ports;
     }
-    
+
     /// <summary>
     /// Sets the number of ports per column. These must be output ports.
     /// </summary>
@@ -17089,24 +17089,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt8(buffer, pos, Ports);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Sets the currently active area (cell, row, column, or whole matrix)
     /// and locks it. Fails if the referenced members cannot all be locked.
@@ -17117,26 +17117,26 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, x);
         pos = OCP1.EncodeUInt16(buffer, pos, y);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Unlocks the currently active area of the matrix. Fails if all the
     /// members of the currently active area cannot be unlocked. Failure is
@@ -17149,21 +17149,21 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 16), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "X";
       if (id.PropertyIndex == 2)
@@ -17180,17 +17180,17 @@ namespace DeusO.AES70.Controller {
         return "PortsPerRow";
       if (id.PropertyIndex == 8)
         return "PortsPerColumn";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaMatrixBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "X":
         return new OcaPropertyID(3, 1);
@@ -17209,10 +17209,10 @@ namespace DeusO.AES70.Controller {
       case "PortsPerColumn":
         return new OcaPropertyID(3, 8);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -17226,7 +17226,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("PortsPerColumn");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -17234,10 +17234,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 5) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
       } else     if (id.PropertyIndex == 6) {
@@ -17249,18 +17249,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// A matrix is a rectangular array of identical objects ("members") that
   /// is coordinate addressable and has sets of common input and output
@@ -17320,12 +17320,12 @@ namespace DeusO.AES70.Controller {
     public OcaMatrixProperties CreateProperties() {
       return new OcaMatrixProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaMatrix</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaMatrix(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaMatrixProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -17335,7 +17335,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -17348,7 +17348,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -17357,8 +17357,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaAgent' /> will be
@@ -17366,7 +17366,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaAgentBase : OcaRootBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -17374,7 +17374,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -17382,12 +17382,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaAgentBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value of the Label property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -17397,16 +17397,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.String Label;
       OCP1.DecodeString(response.parameters.data, 0, out Label);
       return Label;
     }
-    
+
     /// <summary>
     /// Sets the value of the Label property. The return value indicates
     /// whether the property was successfully set.
@@ -17416,24 +17416,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthString(Label);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeString(buffer, pos, Label);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the Owner property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -17443,16 +17443,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32 owner;
       OCP1.DecodeUInt32(response.parameters.data, 0, out owner);
       return owner;
     }
-    
+
     /// <summary>
     /// Returns path from the given object down to root. The return value
     /// indicates whether the operation succeeded. Added in version 2.
@@ -17462,65 +17462,65 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.String[] NamePath = default(System.String[]);
         System.UInt32[] ONoPath = default(System.UInt32[]);
         do {
           if (count > 2)
             count = 2;
-    
+
           if (count == 0) break;
           pos = OCP1.DecoderArray<System.String>(OCP1.DecodeString)(p.data, pos, out NamePath);
           if (count == 1) break;
           pos = OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(p.data, pos, out ONoPath);
         } while (false);
-    
+
         return new Arguments<System.String[], System.UInt32[]>(count, NamePath, ONoPath);
       }
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 2) return null;
       if (id.DefLevel < 2) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Label";
       if (id.PropertyIndex == 2)
         return "Owner";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaAgentBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Label":
         return new OcaPropertyID(2, 1);
       case "Owner":
         return new OcaPropertyID(2, 2);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -17532,7 +17532,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Owner");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -17540,10 +17540,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 2) return false;
       if (id.DefLevel < 2) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 1), p);
       } else     if (id.PropertyIndex == 2) {
@@ -17551,18 +17551,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Abstract base class for defining agents.
   /// </summary>
@@ -17577,12 +17577,12 @@ namespace DeusO.AES70.Controller {
     public OcaAgentProperties CreateProperties() {
       return new OcaAgentProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaAgent</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaAgent(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaAgentProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -17592,7 +17592,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -17605,7 +17605,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -17614,8 +17614,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaGrouper' /> will be
@@ -17623,7 +17623,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaGrouperBase : OcaAgentBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -17631,7 +17631,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 2 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -17639,12 +17639,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaGrouperBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Adds a group to the grouper and returns its object number. (The
     /// group's network address will be the same as the grouper's). The return
@@ -17655,43 +17655,43 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthString(Name);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeString(buffer, pos, Name);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.UInt16 Index = default(System.UInt16);
         System.UInt32 ProxyONo = default(System.UInt32);
         do {
           if (count > 2)
             count = 2;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeUInt16(p.data, pos, out Index);
           if (count == 1) break;
           pos = OCP1.DecodeUInt32(p.data, pos, out ProxyONo);
         } while (false);
-    
+
         return new Arguments<System.UInt16, System.UInt32>(count, Index, ProxyONo);
       }
     }
-    
+
     /// <summary>
     /// Deletes a group from the grouper. The return value indicates whether
     /// the group was successfully deleted. Note: index values of deleted
@@ -17702,24 +17702,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, Index);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the count of groups owned by this grouper. The return value
     /// indicates whether the count was successfully retrieved.
@@ -17729,16 +17729,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt16 Count;
       OCP1.DecodeUInt16(response.parameters.data, 0, out Count);
       return Count;
     }
-    
+
     /// <summary>
     /// Gets the list of groups owned by this grouper. The return value
     /// indicates whether the list was successfully retrieved.
@@ -17748,16 +17748,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaGrouperGroup[] GroupList;
       OCP1.DecoderArray<OcaGrouperGroup>(OcaGrouperGroup.OCP1Decode)(response.parameters.data, 0, out GroupList);
       return GroupList;
     }
-    
+
     /// <summary>
     /// Adds a target to the group. The return value indicates whether the
     /// target was successfully added. This method does not enroll the new
@@ -17770,27 +17770,27 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += Citizen.OCP1EncodedLength();
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeClass<OcaGrouperCitizen>()(buffer, pos, Citizen);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt16 CitizenIndex;
       OCP1.DecodeUInt16(response.parameters.data, 0, out CitizenIndex);
       return CitizenIndex;
     }
-    
+
     /// <summary>
     /// Delete a citizen from the grouper (and therefore from all of its
     /// groups). The return value indicates whether the citizen was
@@ -17802,24 +17802,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, Index);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the count of citizens registered in this grouper. The return
     /// value indicates whether the count was successfully retrieved.
@@ -17829,16 +17829,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt16 Count;
       OCP1.DecodeUInt16(response.parameters.data, 0, out Count);
       return Count;
     }
-    
+
     /// <summary>
     /// Gets the list of citizens registered in this grouper. The return value
     /// indicates whether the list was successfully retrieved.
@@ -17848,16 +17848,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaGrouperCitizen[] List;
       OCP1.DecoderArray<OcaGrouperCitizen>(OcaGrouperCitizen.OCP1Decode)(response.parameters.data, 0, out List);
       return List;
     }
-    
+
     /// <summary>
     /// Gets membership status for given target in given group. The return
     /// value indicates whether the status was successfully retrieved.
@@ -17867,27 +17867,27 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeClass<OcaGrouperEnrollment>()(buffer, pos, Enrollment);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Boolean IsMember;
       OCP1.DecodeBoolean(response.parameters.data, 0, out IsMember);
       return IsMember;
     }
-    
+
     /// <summary>
     /// Sets membership status for given target in given group. The return
     /// value indicates whether the status was successfully set.
@@ -17897,26 +17897,26 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeClass<OcaGrouperEnrollment>()(buffer, pos, Enrollment);
         pos = OCP1.EncodeBoolean(buffer, pos, IsMember);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the list of members of the given group. The return value
     /// indicates whether the list was successfully retrieved.
@@ -17926,27 +17926,27 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, Index);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaGrouperCitizen[] Members;
       OCP1.DecoderArray<OcaGrouperCitizen>(OcaGrouperCitizen.OCP1Decode)(response.parameters.data, 0, out Members);
       return Members;
     }
-    
+
     /// <summary>
     /// Gets the value of the ActuatorOrSensor property. The return value
     /// indicates whether the value was successfully retrieved.
@@ -17956,16 +17956,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Boolean ActuatorOrSensor;
       OCP1.DecodeBoolean(response.parameters.data, 0, out ActuatorOrSensor);
       return ActuatorOrSensor;
     }
-    
+
     /// <summary>
     /// Sets the value of the ActuatorOrSensor property. The return value
     /// indicates whether the value was successfully set.
@@ -17975,24 +17975,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeBoolean(buffer, pos, ActuatorOrSensor);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the Mode property. The return value indicates
     /// whether the value was successfully retrieved.
@@ -18002,16 +18002,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaGrouperMode Mode;
       OCP1.DecoderEnum8<OcaGrouperMode>(response.parameters.data, 0, out Mode);
       return Mode;
     }
-    
+
     /// <summary>
     /// Sets the value of the Mode property. The return value indicates
     /// whether the value was successfully set.
@@ -18021,50 +18021,50 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaGrouperMode>(buffer, pos, Mode);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     private event EventHandler<Tuple<System.UInt16, System.UInt16, OcaGrouperStatusChangeType>> _StatusChange;
-    
+
     private void _StatusChangeHandler(object sender, Parameters p) {
       var handler = _StatusChange;
-    
+
       if (handler == null) return;
-    
+
       uint pos = 0;
-    
+
       System.UInt16 groupIndex;
       System.UInt16 citizenIndex;
       OcaGrouperStatusChangeType changeType;
       pos = OCP1.DecodeUInt16(p.data, pos, out groupIndex);
       pos = OCP1.DecodeUInt16(p.data, pos, out citizenIndex);
       pos = OCP1.DecoderEnum8<OcaGrouperStatusChangeType>(p.data, pos, out changeType);
-    
+
       handler(this, new Tuple<System.UInt16, System.UInt16, OcaGrouperStatusChangeType>(groupIndex, citizenIndex, changeType));
     }
-    
+
     /// <summary>
     /// Event that is emitted whenever key aspects of a group's status change.
     /// Status events include:  Citizen joins grouper Citizen leaves grouper
     /// Citizen fails to execute grouper value change request Connection to
     /// online citizen is lost Connection to offline citizen is reestablished
-    /// Citizen enrolls in group Citizen de-enrolls from group 
+    /// Citizen enrolls in group Citizen de-enrolls from group
     /// </summary>
     public event EventHandler<Tuple<System.UInt16, System.UInt16, OcaGrouperStatusChangeType>> StatusChange
     {
@@ -18088,14 +18088,14 @@ namespace DeusO.AES70.Controller {
         }
       }
     }
-  
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "ActuatorOrSensor";
       if (id.PropertyIndex == 2)
@@ -18106,17 +18106,17 @@ namespace DeusO.AES70.Controller {
         return "Enrollments";
       if (id.PropertyIndex == 5)
         return "Mode";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaGrouperBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "ActuatorOrSensor":
         return new OcaPropertyID(3, 1);
@@ -18129,10 +18129,10 @@ namespace DeusO.AES70.Controller {
       case "Mode":
         return new OcaPropertyID(3, 5);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -18146,7 +18146,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Mode");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -18154,10 +18154,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
       } else     if (id.PropertyIndex == 2) {
@@ -18169,18 +18169,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Concept  A grouper is an object responsible for aggregating property
   /// values. An actuator grouper allows control of many actuator objects
@@ -18265,7 +18265,7 @@ namespace DeusO.AES70.Controller {
   /// it but stops short of specifying actual semantics. Implementations
   /// will need to define (at least):  Saturation rules Aggregation rules
   /// Error-handling mechanisms (e.g. what happens when a grouper loses its
-  /// connection to a citizen, and what happens when it later re-attaches) 
+  /// connection to a citizen, and what happens when it later re-attaches)
   /// </summary>
   public class OcaGrouper : OcaGrouperBase, IRemoteObject
   {
@@ -18278,12 +18278,12 @@ namespace DeusO.AES70.Controller {
     public OcaGrouperProperties CreateProperties() {
       return new OcaGrouperProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaGrouper</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaGrouper(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaGrouperProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -18293,7 +18293,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -18306,7 +18306,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -18315,8 +18315,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaNumericObserver' /> will be
@@ -18324,7 +18324,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaNumericObserverBase : OcaAgentBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -18332,7 +18332,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 4 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -18340,12 +18340,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaNumericObserverBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value of the observed property that was reported by the most
     /// recently emitted Observation event. If the numeric observer has never
@@ -18358,16 +18358,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Double Observation;
       OCP1.DecodeDouble(response.parameters.data, 0, out Observation);
       return Observation;
     }
-    
+
     /// <summary>
     /// Gets the observer's state. The return value indicates whether the
     /// state was successfully retrieved.
@@ -18377,16 +18377,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaObserverState state;
       OCP1.DecoderEnum8<OcaObserverState>(response.parameters.data, 0, out state);
       return state;
     }
-    
+
     /// <summary>
     /// Gets the identification of the property that the observer observes.
     /// The return value indicates whether the identification was successfully
@@ -18397,16 +18397,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaProperty property;
       OcaProperty.OCP1Decode(response.parameters.data, 0, out property);
       return property;
     }
-    
+
     /// <summary>
     /// Sets the identification of the property that the observer observes.
     /// The return value indicates whether the identification was successfully
@@ -18417,24 +18417,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 17;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeClass<OcaProperty>()(buffer, pos, property);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the Threshold property. The return value indicates
     /// whether the threshold value was successfully retrieved.
@@ -18444,16 +18444,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Double Threshold;
       OCP1.DecodeDouble(response.parameters.data, 0, out Threshold);
       return Threshold;
     }
-    
+
     /// <summary>
     /// Sets the value of the Threshold property. The return value indicates
     /// whether the threshold value was successfully set.
@@ -18463,24 +18463,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 8;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeDouble(buffer, pos, Threshold);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the Operator property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -18490,16 +18490,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaRelationalOperator operator_;
       OCP1.DecoderEnum8<OcaRelationalOperator>(response.parameters.data, 0, out operator_);
       return operator_;
     }
-    
+
     /// <summary>
     /// Sets the value of the Operator property. The return value indicates
     /// whether the operator was successfully set.
@@ -18509,24 +18509,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaRelationalOperator>(buffer, pos, operator_);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the TwoWay property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -18536,16 +18536,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Boolean twoWay;
       OCP1.DecodeBoolean(response.parameters.data, 0, out twoWay);
       return twoWay;
     }
-    
+
     /// <summary>
     /// Sets the value of the TwoWay property. The return value indicates
     /// whether the property was successfully set.
@@ -18555,24 +18555,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeBoolean(buffer, pos, twoWay);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the Hysteresis property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -18582,16 +18582,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Double hysteresis;
       OCP1.DecodeDouble(response.parameters.data, 0, out hysteresis);
       return hysteresis;
     }
-    
+
     /// <summary>
     /// Sets the value of the Hysteresis property. The return value indicates
     /// whether the property was successfully set.
@@ -18601,24 +18601,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 8;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeDouble(buffer, pos, hysteresis);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the Period property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -18628,16 +18628,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Single period;
       OCP1.DecodeSingle(response.parameters.data, 0, out period);
       return period;
     }
-    
+
     /// <summary>
     /// Sets the value of the Period property. The return value indicates
     /// whether the property was successfully set.
@@ -18647,42 +18647,42 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, period);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     private event EventHandler<Tuple<OcaEvent, System.Double>> _Observation;
-    
+
     private void _ObservationHandler(object sender, Parameters p) {
       var handler = _Observation;
-    
+
       if (handler == null) return;
-    
+
       uint pos = 0;
-    
+
       OcaEvent Event;
       System.Double Reading;
       pos = OcaEvent.OCP1Decode(p.data, pos, out Event);
       pos = OCP1.DecodeDouble(p.data, pos, out Reading);
-    
+
       handler(this, new Tuple<OcaEvent, System.Double>(Event, Reading));
     }
-    
+
     /// <summary>
     /// Event emitted to signal an asynchronous, periodic, or
     /// conditional-periodic observation.
@@ -18709,14 +18709,14 @@ namespace DeusO.AES70.Controller {
         }
       }
     }
-  
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "State";
       if (id.PropertyIndex == 2)
@@ -18731,17 +18731,17 @@ namespace DeusO.AES70.Controller {
         return "Hysteresis";
       if (id.PropertyIndex == 7)
         return "Period";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaNumericObserverBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "State":
         return new OcaPropertyID(3, 1);
@@ -18758,10 +18758,10 @@ namespace DeusO.AES70.Controller {
       case "Period":
         return new OcaPropertyID(3, 7);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -18778,7 +18778,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Period");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -18786,10 +18786,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
       } else     if (id.PropertyIndex == 2) {
@@ -18807,18 +18807,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Observer of a scalar numeric or boolean property ("target property")
   /// of a specified object. Does not work for array, list, map, struct, or
@@ -18827,7 +18827,7 @@ namespace DeusO.AES70.Controller {
   /// Observation event under certain conditions. There are three kinds of
   /// conditions:  Numeric comparison. The target property value meets a
   /// certain comparison condition. A selection of comparison operators is
-  /// available. Such observations are called "asynchronous observations". 
+  /// available. Such observations are called "asynchronous observations".
   /// Timer expiry. The value of the Period property, if nonzero, is a the
   /// time interval for the recurrent timed emission of Observation events.
   /// Such events ("periodic observations") are emitted regardless of the
@@ -18837,7 +18837,7 @@ namespace DeusO.AES70.Controller {
   /// comparison is true. Such observations are called "conditional-periodic
   /// observations".  This is a weakly typed class. Its threshold is
   /// specified as an OcaFloat64 number.  For unsigned integer targets, the
-  /// threshold and target are both coerced to OcaUint64 before comparing. 
+  /// threshold and target are both coerced to OcaUint64 before comparing.
   /// For signed integer targets, the threshold and target are both coerced
   /// to OcaInt64 before comparing.  For boolean values, the threshold
   /// hreshold and target are both coerced to OcaUint8, True is assigned the
@@ -18865,12 +18865,12 @@ namespace DeusO.AES70.Controller {
     public OcaNumericObserverProperties CreateProperties() {
       return new OcaNumericObserverProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaNumericObserver</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaNumericObserver(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaNumericObserverProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -18880,7 +18880,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -18893,7 +18893,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -18902,8 +18902,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaLibrary' /> will be
@@ -18911,7 +18911,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaLibraryBase : OcaAgentBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -18919,7 +18919,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 5 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -18927,12 +18927,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaLibraryBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Adds a volume to the library and returns its volume ID. The return
     /// value indicates whether the volume was successfully added.
@@ -18942,27 +18942,27 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += Volume.OCP1EncodedLength();
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeClass<OcaLibVol>()(buffer, pos, Volume);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32 ID;
       OCP1.DecodeUInt32(response.parameters.data, 0, out ID);
       return ID;
     }
-    
+
     /// <summary>
     /// Replaces a volume in the library at the given volume ID. The return
     /// value indicates whether the volume was successfully replaced.
@@ -18972,26 +18972,26 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
         bytes += Volume.OCP1EncodedLength();
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt32(buffer, pos, ID);
         pos = OCP1.EncodeClass<OcaLibVol>()(buffer, pos, Volume);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Deletes a volume from the library. The return value indicates whether
     /// the group was successfully deleted.
@@ -19001,24 +19001,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt32(buffer, pos, ID);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Retrieves a library volume. The return value indicates whether the
     /// volume was successfully retrieved.
@@ -19028,16 +19028,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaLibVol Volume;
       OcaLibVol.OCP1Decode(response.parameters.data, 0, out Volume);
       return Volume;
     }
-    
+
     /// <summary>
     /// Gets the count of volumes in this library. The return value indicates
     /// whether the count was successfully retrieved.
@@ -19047,16 +19047,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt16 Count;
       OCP1.DecodeUInt16(response.parameters.data, 0, out Count);
       return Count;
     }
-    
+
     /// <summary>
     /// Gets the list of volumes held in this library. The return value
     /// indicates whether the list was successfully retrieved.
@@ -19066,16 +19066,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       Dictionary<System.UInt32, OcaLibVol> Volumes;
       OCP1.DecoderMap<System.UInt32, OcaLibVol>(OCP1.DecodeUInt32, OcaLibVol.OCP1Decode)(response.parameters.data, 0, out Volumes);
       return Volumes;
     }
-    
+
     /// <summary>
     /// Gets allowed access mode for this library. The return value indicates
     /// whether the property was successfully retrieved.
@@ -19085,16 +19085,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaLibAccess Access;
       OCP1.DecoderEnum8<OcaLibAccess>(response.parameters.data, 0, out Access);
       return Access;
     }
-    
+
     /// <summary>
     /// Sets allowed access mode for this library. The return value indicates
     /// whether the property was successfully set. Not implemented for static,
@@ -19105,49 +19105,49 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaLibAccess>(buffer, pos, Access);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "DataType";
       if (id.PropertyIndex == 2)
         return "Access";
       if (id.PropertyIndex == 3)
         return "Volumes";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaLibraryBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "DataType":
         return new OcaPropertyID(3, 1);
@@ -19156,10 +19156,10 @@ namespace DeusO.AES70.Controller {
       case "Volumes":
         return new OcaPropertyID(3, 3);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -19171,7 +19171,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Volumes");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -19179,10 +19179,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 2) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
       } else     if (id.PropertyIndex == 3) {
@@ -19190,18 +19190,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// A library is an agent that holds a collection of datasets. We refer to
   /// each dataset as a Volume. There are two kinds of volumes: ParamSet
@@ -19220,7 +19220,7 @@ namespace DeusO.AES70.Controller {
   /// of Patch and ParamSet libraries. If a device implements a Patch
   /// library, it must also implement at least one ParamSet library.
   /// However, the reverse is not true: a device may implement one or more
-  /// ParamSet libraries without a Patch library.  
+  /// ParamSet libraries without a Patch library.
   /// </summary>
   public class OcaLibrary : OcaLibraryBase, IRemoteObject
   {
@@ -19233,12 +19233,12 @@ namespace DeusO.AES70.Controller {
     public OcaLibraryProperties CreateProperties() {
       return new OcaLibraryProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaLibrary</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaLibrary(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaLibraryProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -19248,7 +19248,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -19261,7 +19261,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -19270,8 +19270,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaPowerSupply' /> will be
@@ -19279,7 +19279,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaPowerSupplyBase : OcaAgentBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -19287,7 +19287,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 7 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -19295,12 +19295,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 3;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaPowerSupplyBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the type of the power supply. Return value indicates whether the
     /// data was successfully retrieved.
@@ -19310,16 +19310,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaPowerSupplyType type;
       OCP1.DecoderEnum8<OcaPowerSupplyType>(response.parameters.data, 0, out type);
       return type;
     }
-    
+
     /// <summary>
     /// Gets the power supply's model information text. Return value indicates
     /// whether the data was successfully retrieved.
@@ -19329,16 +19329,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.String info;
       OCP1.DecodeString(response.parameters.data, 0, out info);
       return info;
     }
-    
+
     /// <summary>
     /// Gets the state of the power supply. Return value indicates whether the
     /// data was successfully retrieved.
@@ -19348,16 +19348,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaPowerSupplyState state;
       OCP1.DecoderEnum8<OcaPowerSupplyState>(response.parameters.data, 0, out state);
       return state;
     }
-    
+
     /// <summary>
     /// Changes the power supply's state. Return value indicates whether the
     /// state was successfully changed.
@@ -19367,24 +19367,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaPowerSupplyState>(buffer, pos, state);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of property Charging. Return value indicates whether
     /// the value was successfully retrieved.
@@ -19394,16 +19394,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Boolean charging;
       OCP1.DecodeBoolean(response.parameters.data, 0, out charging);
       return charging;
     }
-    
+
     /// <summary>
     /// Gets the available load fraction. Return value indicates whether the
     /// data was successfully retrieved.
@@ -19413,16 +19413,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Single fraction;
       OCP1.DecodeSingle(response.parameters.data, 0, out fraction);
       return fraction;
     }
-    
+
     /// <summary>
     /// Gets the available storage fraction. Return value indicates whether
     /// the data was successfully retrieved.
@@ -19432,16 +19432,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Single fraction;
       OCP1.DecodeSingle(response.parameters.data, 0, out fraction);
       return fraction;
     }
-    
+
     /// <summary>
     /// Gets the power supply physical location. Return value indicates
     /// whether the data was successfully retrieved.
@@ -19451,24 +19451,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaPowerSupplyLocation Location;
       OCP1.DecoderEnum8<OcaPowerSupplyLocation>(response.parameters.data, 0, out Location);
       return Location;
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Type";
       if (id.PropertyIndex == 2)
@@ -19483,17 +19483,17 @@ namespace DeusO.AES70.Controller {
         return "StorageFractionAvailable";
       if (id.PropertyIndex == 7)
         return "Location";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaPowerSupplyBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Type":
         return new OcaPropertyID(3, 1);
@@ -19510,10 +19510,10 @@ namespace DeusO.AES70.Controller {
       case "Location":
         return new OcaPropertyID(3, 7);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -19530,7 +19530,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Location");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -19538,10 +19538,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
       } else     if (id.PropertyIndex == 2) {
@@ -19559,18 +19559,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// A power supply.
   /// </summary>
@@ -19585,12 +19585,12 @@ namespace DeusO.AES70.Controller {
     public OcaPowerSupplyProperties CreateProperties() {
       return new OcaPowerSupplyProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaPowerSupply</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaPowerSupply(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaPowerSupplyProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -19600,7 +19600,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -19613,7 +19613,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -19622,8 +19622,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaEventHandler' /> will be
@@ -19631,7 +19631,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaEventHandlerBase : OcaAgentBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -19639,7 +19639,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 8 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -19647,12 +19647,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaEventHandlerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Generic empty callback method for events. Application developers can
     /// override this method in a derived class to add behavior.
@@ -19662,29 +19662,29 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthBlob(Context);
         bytes += 8;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeBlob(buffer, pos, Context);
         pos = OCP1.EncodeClass<OcaEvent>()(buffer, pos, eventData);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
   }
-  
+
   /// <summary>
   /// Base class for event handler objects. Application developers can
   /// derive from this class and add specific callback methods that perform
@@ -19701,12 +19701,12 @@ namespace DeusO.AES70.Controller {
     public OcaEventHandlerProperties CreateProperties() {
       return new OcaEventHandlerProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaEventHandler</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaEventHandler(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaEventHandlerProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -19716,7 +19716,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -19729,7 +19729,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -19738,8 +19738,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaNumericObserverList' /> will be
@@ -19747,7 +19747,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaNumericObserverListBase : OcaAgentBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -19755,7 +19755,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 9 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -19763,12 +19763,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaNumericObserverListBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the values of the observed property that were reported by the
     /// most recently emitted Observation event. If the numeric observer has
@@ -19785,16 +19785,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Double[] Observation;
       OCP1.DecoderArray<System.Double>(OCP1.DecodeDouble)(response.parameters.data, 0, out Observation);
       return Observation;
     }
-    
+
     /// <summary>
     /// Gets the observer's state. The return value indicates whether the
     /// state was successfully retrieved.
@@ -19804,16 +19804,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaObserverState state;
       OCP1.DecoderEnum8<OcaObserverState>(response.parameters.data, 0, out state);
       return state;
     }
-    
+
     /// <summary>
     /// Gets the identifications of the properties that the observer observes.
     /// The order of property identifications in the returned list is
@@ -19827,16 +19827,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaProperty[] property;
       OCP1.DecoderArray<OcaProperty>(OcaProperty.OCP1Decode)(response.parameters.data, 0, out property);
       return property;
     }
-    
+
     /// <summary>
     /// Sets the identifications of the properties that the observer observes.
     /// The order of property identifications supplied determines the order of
@@ -19850,24 +19850,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2 + (uint)property.Length * 17;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderArray<OcaProperty>(OCP1.EncodeClass<OcaProperty>())(buffer, pos, property);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the Threshold property. The return value indicates
     /// whether the threshold value was successfully retrieved.
@@ -19877,16 +19877,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Double Threshold;
       OCP1.DecodeDouble(response.parameters.data, 0, out Threshold);
       return Threshold;
     }
-    
+
     /// <summary>
     /// Sets the value of the Threshold property. The return value indicates
     /// whether the threshold value was successfully set.
@@ -19896,24 +19896,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 8;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeDouble(buffer, pos, Threshold);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the Operator property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -19923,16 +19923,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaRelationalOperator operator_;
       OCP1.DecoderEnum8<OcaRelationalOperator>(response.parameters.data, 0, out operator_);
       return operator_;
     }
-    
+
     /// <summary>
     /// Sets the value of the Operator property. The return value indicates
     /// whether the operator was successfully set.
@@ -19942,24 +19942,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaRelationalOperator>(buffer, pos, operator_);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the TwoWay property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -19969,16 +19969,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Boolean twoWay;
       OCP1.DecodeBoolean(response.parameters.data, 0, out twoWay);
       return twoWay;
     }
-    
+
     /// <summary>
     /// Sets the value of the TwoWay property. The return value indicates
     /// whether the property was successfully set.
@@ -19988,24 +19988,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeBoolean(buffer, pos, twoWay);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the Hysteresis property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -20015,16 +20015,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Double hysteresis;
       OCP1.DecodeDouble(response.parameters.data, 0, out hysteresis);
       return hysteresis;
     }
-    
+
     /// <summary>
     /// Sets the value of the Hysteresis property. The return value indicates
     /// whether the property was successfully set.
@@ -20034,24 +20034,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 8;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeDouble(buffer, pos, hysteresis);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the Period property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -20061,16 +20061,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Single period;
       OCP1.DecodeSingle(response.parameters.data, 0, out period);
       return period;
     }
-    
+
     /// <summary>
     /// Sets the value of the Period property. The return value indicates
     /// whether the property was successfully set.
@@ -20080,42 +20080,42 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, period);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     private event EventHandler<Tuple<OcaEvent, System.Double[]>> _Observation;
-    
+
     private void _ObservationHandler(object sender, Parameters p) {
       var handler = _Observation;
-    
+
       if (handler == null) return;
-    
+
       uint pos = 0;
-    
+
       OcaEvent Event;
       System.Double[] Reading;
       pos = OcaEvent.OCP1Decode(p.data, pos, out Event);
       pos = OCP1.DecoderArray<System.Double>(OCP1.DecodeDouble)(p.data, pos, out Reading);
-    
+
       handler(this, new Tuple<OcaEvent, System.Double[]>(Event, Reading));
     }
-    
+
     /// <summary>
     /// Event emitted to signal an asynchronous, periodic, or
     /// conditional-periodic observation. This event returns the complete list
@@ -20148,14 +20148,14 @@ namespace DeusO.AES70.Controller {
         }
       }
     }
-  
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "State";
       if (id.PropertyIndex == 2)
@@ -20170,17 +20170,17 @@ namespace DeusO.AES70.Controller {
         return "Hysteresis";
       if (id.PropertyIndex == 7)
         return "Period";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaNumericObserverListBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "State":
         return new OcaPropertyID(3, 1);
@@ -20197,10 +20197,10 @@ namespace DeusO.AES70.Controller {
       case "Period":
         return new OcaPropertyID(3, 7);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -20217,7 +20217,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Period");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -20225,10 +20225,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
       } else     if (id.PropertyIndex == 2) {
@@ -20246,18 +20246,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Observer of a scalar numeric or boolean property ("target property")
   /// of a set of specified objects. This class is a subclass of
@@ -20268,7 +20268,7 @@ namespace DeusO.AES70.Controller {
   /// Observation event under certain conditions. There are three kinds of
   /// conditions:  Numeric comparison. A target property value meets a
   /// certain comparison condition. A selection of comparison operators is
-  /// available. Such observations are called "asynchronous observations". 
+  /// available. Such observations are called "asynchronous observations".
   /// Timer expiry. The value of the Period property, if nonzero, is a the
   /// time interval for the recurrent timed emission of Observation events.
   /// Such events ("periodic observations") are emitted regardless of the
@@ -20306,12 +20306,12 @@ namespace DeusO.AES70.Controller {
     public OcaNumericObserverListProperties CreateProperties() {
       return new OcaNumericObserverListProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaNumericObserverList</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaNumericObserverList(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaNumericObserverListProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -20321,7 +20321,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -20334,7 +20334,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -20343,8 +20343,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaTask' /> will be
@@ -20352,24 +20352,24 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTaskBase : OcaAgentBase
   {
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 12 };
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaTaskBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Executes the given command. The return value indicates whether the
     /// command was successfully executed.
@@ -20379,26 +20379,26 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
         bytes += OCP1.EncodedLengthBlob(StateParameter);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaTaskCommand>(buffer, pos, Command);
         pos = OCP1.EncodeBlob(buffer, pos, StateParameter);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets current status of ramper. The return value indicates whether the
     /// status was successfully retrieved.
@@ -20408,16 +20408,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaTaskStatus State;
       OcaTaskStatus.OCP1Decode(response.parameters.data, 0, out State);
       return State;
     }
-    
+
     /// <summary>
     /// Gets task slot index. The return value indicates whether the value was
     /// successfully retrieved. Returns zero if task is not assigned to a
@@ -20428,16 +20428,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt16 ID;
       OCP1.DecodeUInt16(response.parameters.data, 0, out ID);
       return ID;
     }
-    
+
     /// <summary>
     /// Sets task slot index. The return value indicates whether the value was
     /// successfully set. If a value of zero is provided, removes task from
@@ -20448,24 +20448,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, ID);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets task time mode (absolute or relative). The return value indicates
     /// whether the time mode was successfully retrieved.
@@ -20475,16 +20475,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaTimeMode TimeMode;
       OCP1.DecoderEnum8<OcaTimeMode>(response.parameters.data, 0, out TimeMode);
       return TimeMode;
     }
-    
+
     /// <summary>
     /// Sets task time mode (absolute or relative). The return value indicates
     /// whether the time mode was successfully set.
@@ -20494,24 +20494,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaTimeMode>(buffer, pos, TimeMode);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets task time units (seconds or samples). The return value indicates
     /// whether the time mode was successfully retrieved.
@@ -20521,16 +20521,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaTimeUnits TimeUnits;
       OCP1.DecoderEnum8<OcaTimeUnits>(response.parameters.data, 0, out TimeUnits);
       return TimeUnits;
     }
-    
+
     /// <summary>
     /// Sets task time units (seconds or samples). The return value indicates
     /// whether the time units were successfully set.
@@ -20540,24 +20540,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaTimeUnits>(buffer, pos, TimeUnits);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets object number of clock source (OcaTimeSource if
     /// TimeUnits=seconds, or
@@ -20571,16 +20571,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32 ClockONo;
       OCP1.DecodeUInt32(response.parameters.data, 0, out ClockONo);
       return ClockONo;
     }
-    
+
     /// <summary>
     /// Sets object number of clock source (OcaTimeSource if
     /// TimeUnits=seconds, or
@@ -20594,24 +20594,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt32(buffer, pos, ClockONo);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets task start time. The return value indicates whether the start
     /// time was successfully retrieved.
@@ -20621,16 +20621,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt64 StartTime;
       OCP1.DecodeUInt64(response.parameters.data, 0, out StartTime);
       return StartTime;
     }
-    
+
     /// <summary>
     /// Sets task start time. The return value indicates whether the start
     /// time was successfully set.
@@ -20640,24 +20640,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 8;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt64(buffer, pos, TimeMode);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets task duration. The return value indicates whether the duration
     /// was successfully retrieved.
@@ -20667,23 +20667,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Duration = default(System.Single);
         System.Single miinDuration = default(System.Single);
         System.Single maxDuration = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Duration);
           if (count == 1) break;
@@ -20691,11 +20691,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxDuration);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Duration, miinDuration, maxDuration);
       }
     }
-    
+
     /// <summary>
     /// Sets task duration. The return value indicates whether the duration
     /// was successfully set.
@@ -20705,32 +20705,32 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Duration);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Status";
       if (id.PropertyIndex == 2)
@@ -20745,17 +20745,17 @@ namespace DeusO.AES70.Controller {
         return "StartTime";
       if (id.PropertyIndex == 7)
         return "Duration";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaTaskBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Status":
         return new OcaPropertyID(3, 1);
@@ -20772,10 +20772,10 @@ namespace DeusO.AES70.Controller {
       case "Duration":
         return new OcaPropertyID(3, 7);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -20792,7 +20792,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Duration");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -20800,10 +20800,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
       } else     if (id.PropertyIndex == 2) {
@@ -20821,27 +20821,27 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
-  ///  Device action that starts, executes, and (normally) stops Use cases  
+  ///  Device action that starts, executes, and (normally) stops Use cases
   /// Ramper Show control cues MIDI notes Paging system calls Cue-oriented
   /// mixer actions (maybe only rampers, maybe not)   Simple tasks   Simple
   /// tasks are relatively featureless actions that start/run/stop.
   /// <see cref="DeusO.AES70.Controller.OcaTask" /> would be the root class
   /// with no features other than run parameters, status, etc. Subclasses
   /// would be defined to have specific attributes (e.g.
-  /// <see cref="DeusO.AES70.Controller.OcaRamper" /> has Goal value)  
+  /// <see cref="DeusO.AES70.Controller.OcaRamper" /> has Goal value)
   /// Complex tasks   Complex tasks are tasks with multiple control
   /// parameters of various types. For example, a MIDI note task would need
   /// pitch, volume, and other parameters. Complex tasks should not be
@@ -20852,7 +20852,7 @@ namespace DeusO.AES70.Controller {
   /// (although not all) devices preallocate resources for task execution.
   /// We call these resources "slots". Slots are recorded in the collection
   /// Slots of OcaTaskManager. A task may be automatically or manually
-  /// assigned to a slot. 
+  /// assigned to a slot.
   /// </summary>
   public class OcaTask : OcaTaskBase, IRemoteObject
   {
@@ -20865,12 +20865,12 @@ namespace DeusO.AES70.Controller {
     public OcaTaskProperties CreateProperties() {
       return new OcaTaskProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaTask</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaTask(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaTaskProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -20880,7 +20880,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -20893,7 +20893,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -20902,8 +20902,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaTaskFactory' /> will be
@@ -20911,24 +20911,24 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTaskFactoryBase : OcaAgentBase
   {
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 13 };
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaTaskFactoryBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Executes the given command. The return value indicates whether the
     /// command was successfully executed.
@@ -20938,24 +20938,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaTaskCommand>(buffer, pos, Command);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets current state of ramper. The return value indicates whether the
     /// state was successfully retrieved.
@@ -20965,16 +20965,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaTaskState State;
       OCP1.DecoderEnum8<OcaTaskState>(response.parameters.data, 0, out State);
       return State;
     }
-    
+
     /// <summary>
     /// Gets task slot ID. The return value indicates whether the value was
     /// successfully retrieved. Returns zero if task is not assigned to a
@@ -20985,16 +20985,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt16 ID;
       OCP1.DecodeUInt16(response.parameters.data, 0, out ID);
       return ID;
     }
-    
+
     /// <summary>
     /// Sets task slot ID. The return value indicates whether the value was
     /// successfully set. If a value of zero is provided, removes task from
@@ -21005,24 +21005,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, ID);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets task time mode (absolute or relative). The return value indicates
     /// whether the time mode was successfully retrieved.
@@ -21032,16 +21032,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaTimeMode TimeMode;
       OCP1.DecoderEnum8<OcaTimeMode>(response.parameters.data, 0, out TimeMode);
       return TimeMode;
     }
-    
+
     /// <summary>
     /// Sets task time mode (absolute or relative). The return value indicates
     /// whether the time mode was successfully set.
@@ -21051,24 +21051,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaTimeMode>(buffer, pos, TimeMode);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets task start time. The return value indicates whether the start
     /// time was successfully retrieved.
@@ -21078,16 +21078,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt64 StartTime;
       OCP1.DecodeUInt64(response.parameters.data, 0, out StartTime);
       return StartTime;
     }
-    
+
     /// <summary>
     /// Sets task start time. The return value indicates whether the start
     /// time was successfully set.
@@ -21097,24 +21097,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 8;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt64(buffer, pos, TimeMode);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets task duration. The return value indicates whether the duration
     /// was successfully retrieved.
@@ -21124,23 +21124,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Duration = default(System.Single);
         System.Single miinDuration = default(System.Single);
         System.Single maxDuration = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Duration);
           if (count == 1) break;
@@ -21148,11 +21148,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxDuration);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Duration, miinDuration, maxDuration);
       }
     }
-    
+
     /// <summary>
     /// Sets task duration. The return value indicates whether the duration
     /// was successfully set.
@@ -21162,32 +21162,32 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Duration);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Slot";
       if (id.PropertyIndex == 2)
@@ -21196,17 +21196,17 @@ namespace DeusO.AES70.Controller {
         return "StartTime";
       if (id.PropertyIndex == 4)
         return "Duration";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaTaskFactoryBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Slot":
         return new OcaPropertyID(3, 1);
@@ -21217,10 +21217,10 @@ namespace DeusO.AES70.Controller {
       case "Duration":
         return new OcaPropertyID(3, 4);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -21234,7 +21234,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Duration");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -21242,10 +21242,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
       } else     if (id.PropertyIndex == 2) {
@@ -21257,18 +21257,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Base class for constructors of
   /// <see cref="DeusO.AES70.Controller.OcaTask" /> objects. Used by the
@@ -21286,12 +21286,12 @@ namespace DeusO.AES70.Controller {
     public OcaTaskFactoryProperties CreateProperties() {
       return new OcaTaskFactoryProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaTaskFactory</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaTaskFactory(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaTaskFactoryProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -21301,7 +21301,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -21314,7 +21314,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -21323,8 +21323,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaTaskGroup' /> will be
@@ -21332,13 +21332,13 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTaskGroupBase : OcaAgentBase
   {
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 14 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -21346,12 +21346,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaTaskGroupBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Performs the requested command. The return value indicates whether the
     /// operation was successful.
@@ -21361,26 +21361,26 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
         bytes += OCP1.EncodedLengthBlob(StateParameter);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaTaskCommand>(buffer, pos, Command);
         pos = OCP1.EncodeBlob(buffer, pos, StateParameter);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Adds a task to the task group. The return value indicates whether the
     /// task was successfully added. Optional method, may not be supported in
@@ -21391,24 +21391,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt32(buffer, pos, TaskONo);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Deletes a task from the task group. The return value indicates whether
     /// the task was successfully deleted. Optional method, may not be
@@ -21419,24 +21419,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt32(buffer, pos, TaskONo);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Retrieves the list of ONos of the tasks in the task group. The return
     /// value indicates whether the list was successfully retrieved. Optional
@@ -21447,16 +21447,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32[] TaskONos;
       OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out TaskONos);
       return TaskONos;
     }
-    
+
     /// <summary>
     /// Gets the value of the ID property. The return value indicates whether
     /// the value was successfully retrieved.
@@ -21466,16 +21466,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt16 ID;
       OCP1.DecodeUInt16(response.parameters.data, 0, out ID);
       return ID;
     }
-    
+
     /// <summary>
     /// Sets the value of the ID property. The return value indicates whether
     /// the value was successfully set. Optional method, may not be supported
@@ -21486,57 +21486,57 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, ID);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "ID";
       if (id.PropertyIndex == 2)
         return "Tasks";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaTaskGroupBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "ID":
         return new OcaPropertyID(3, 1);
       case "Tasks":
         return new OcaPropertyID(3, 2);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -21548,7 +21548,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Tasks");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -21556,10 +21556,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
       } else     if (id.PropertyIndex == 2) {
@@ -21567,18 +21567,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// A group of tasks that may be started and stopped as a unit.
   /// </summary>
@@ -21593,12 +21593,12 @@ namespace DeusO.AES70.Controller {
     public OcaTaskGroupProperties CreateProperties() {
       return new OcaTaskGroupProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaTaskGroup</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaTaskGroup(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaTaskGroupProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -21608,7 +21608,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -21621,7 +21621,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -21630,8 +21630,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaRamperTask' /> will be
@@ -21639,24 +21639,24 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaRamperTaskBase : OcaTaskBase
   {
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 12, 1 };
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaRamperTaskBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets definition of ramped property. The return value indicates whether
     /// the object number was successfully retrieved.
@@ -21666,16 +21666,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaProperty property;
       OcaProperty.OCP1Decode(response.parameters.data, 0, out property);
       return property;
     }
-    
+
     /// <summary>
     /// Defines property to be ramped. The return value indicates whether the
     /// definition was successful.
@@ -21685,24 +21685,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 17;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeClass<OcaProperty>()(buffer, pos, property);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Retrieves interpolation law setting. The return value indicates
     /// whether the setting was successfully retrieved.
@@ -21712,16 +21712,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaRamperInterpolationLaw law;
       OCP1.DecoderEnum8<OcaRamperInterpolationLaw>(response.parameters.data, 0, out law);
       return law;
     }
-    
+
     /// <summary>
     /// Sets ramp interpolation law. The return value indicates whether the
     /// law was successfully set.
@@ -21731,24 +21731,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaRamperInterpolationLaw>(buffer, pos, law);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Retrieves ramp goal value. The return value indicates whether the
     /// duration was successfully retrieved.
@@ -21758,16 +21758,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Double goal;
       OCP1.DecodeDouble(response.parameters.data, 0, out goal);
       return goal;
     }
-    
+
     /// <summary>
     /// Sets ramp goal value. The return value indicates whether the duration
     /// was successfully set.
@@ -21777,49 +21777,49 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 8;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeDouble(buffer, pos, goal);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 4) return null;
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "RampedProperty";
       if (id.PropertyIndex == 2)
         return "InterpolationLaw";
       if (id.PropertyIndex == 3)
         return "Goal";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaRamperTaskBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "RampedProperty":
         return new OcaPropertyID(4, 1);
@@ -21828,10 +21828,10 @@ namespace DeusO.AES70.Controller {
       case "Goal":
         return new OcaPropertyID(4, 3);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -21844,7 +21844,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Goal");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -21852,10 +21852,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 4) return false;
       if (id.DefLevel < 4) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     if (id.PropertyIndex == 2) {
@@ -21865,18 +21865,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Agent that gradually changes a property setting from one value to
   /// another. Works on a scalar numeric or boolean property of a specified
@@ -21889,7 +21889,7 @@ namespace DeusO.AES70.Controller {
   /// integer targets, the ramping parameters are coerced to OcaInt64 before
   /// comparing.  For boolean values, the the ramping parameters are coerced
   /// to OcaUint8. True is assigned the value One, False is assigned the
-  /// value Zero. 
+  /// value Zero.
   /// </summary>
   public class OcaRamperTask : OcaRamperTaskBase, IRemoteObject
   {
@@ -21902,12 +21902,12 @@ namespace DeusO.AES70.Controller {
     public OcaRamperTaskProperties CreateProperties() {
       return new OcaRamperTaskProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaRamperTask</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaRamperTask(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaRamperTaskProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -21917,7 +21917,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -21930,7 +21930,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -21939,8 +21939,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaMediaClock3' /> will be
@@ -21948,13 +21948,13 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaMediaClock3Base : OcaAgentBase
   {
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 15 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -21962,12 +21962,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaMediaClock3Base(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value of the Availability property. The return value
     /// indicates whether the value was successfully retrieved.
@@ -21977,16 +21977,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaMediaClockAvailability Availability;
       OCP1.DecoderEnum8<OcaMediaClockAvailability>(response.parameters.data, 0, out Availability);
       return Availability;
     }
-    
+
     /// <summary>
     /// Sets the value of the Availability property. The return value
     /// indicates whether the value was successfully set. Optional method, may
@@ -21997,24 +21997,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaMediaClockAvailability>(buffer, pos, Availability);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the current clock rate and the ONo of the associated
     /// <see cref="DeusO.AES70.Controller.OcaTimeSource" /> object. The return
@@ -22025,32 +22025,32 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         OcaMediaClockRate Rate = default(OcaMediaClockRate);
         System.UInt32 TimeSourceONo = default(System.UInt32);
         do {
           if (count > 2)
             count = 2;
-    
+
           if (count == 0) break;
           pos = OcaMediaClockRate.OCP1Decode(p.data, pos, out Rate);
           if (count == 1) break;
           pos = OCP1.DecodeUInt32(p.data, pos, out TimeSourceONo);
         } while (false);
-    
+
         return new Arguments<OcaMediaClockRate, System.UInt32>(count, Rate, TimeSourceONo);
       }
     }
-    
+
     /// <summary>
     /// Sets the clock rate and the ONo of the associated
     /// <see cref="DeusO.AES70.Controller.OcaTimeSource" /> object. The return
@@ -22062,26 +22062,26 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 16;
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeClass<OcaMediaClockRate>()(buffer, pos, Rate);
         pos = OCP1.EncodeUInt32(buffer, pos, TimeSourceONo);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the offset of this media clock's time from that of the associated
     /// <see cref="DeusO.AES70.Controller.OcaTimeSource" /> object. The return
@@ -22092,16 +22092,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt64 Offset;
       OCP1.DecodeUInt64(response.parameters.data, 0, out Offset);
       return Offset;
     }
-    
+
     /// <summary>
     /// Sets the offset of this media clock's time from that of the associated
     /// <see cref="DeusO.AES70.Controller.OcaTimeSource" /> object. The return
@@ -22113,24 +22113,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 8;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt64(buffer, pos, Offset);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the list of supported media clock rates for the given time
     /// source. The return value indicates whether the list was successfully
@@ -22141,24 +22141,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       Dictionary<System.UInt32, OcaMediaClockRate[]> Rates;
       OCP1.DecoderMap<System.UInt32, OcaMediaClockRate[]>(OCP1.DecodeUInt32, OCP1.DecoderArray<OcaMediaClockRate>(OcaMediaClockRate.OCP1Decode))(response.parameters.data, 0, out Rates);
       return Rates;
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Availability";
       if (id.PropertyIndex == 2)
@@ -22167,17 +22167,17 @@ namespace DeusO.AES70.Controller {
         return "Offset";
       if (id.PropertyIndex == 4)
         return "CurrentRate";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaMediaClock3Base.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Availability":
         return new OcaPropertyID(3, 1);
@@ -22188,10 +22188,10 @@ namespace DeusO.AES70.Controller {
       case "CurrentRate":
         return new OcaPropertyID(3, 4);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -22204,7 +22204,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("CurrentRate");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -22212,10 +22212,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
       } else     if (id.PropertyIndex == 3) {
@@ -22225,18 +22225,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// A media clock, internal or external. OCA Connection Management 3
   /// (OCA-CM3) version.
@@ -22252,12 +22252,12 @@ namespace DeusO.AES70.Controller {
     public OcaMediaClock3Properties CreateProperties() {
       return new OcaMediaClock3Properties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaMediaClock3</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaMediaClock3(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaMediaClock3Properties' /> instance for
     /// this object. This is a low-level method, use
@@ -22267,7 +22267,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -22280,7 +22280,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -22289,8 +22289,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaTimeSource' /> will be
@@ -22298,13 +22298,13 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTimeSourceBase : OcaAgentBase
   {
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 16 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -22312,12 +22312,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaTimeSourceBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value of the Availability property. The return value
     /// indicates whether the value was successfully retrieved.
@@ -22327,16 +22327,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaTimeSourceAvailability Availability;
       OCP1.DecoderEnum8<OcaTimeSourceAvailability>(response.parameters.data, 0, out Availability);
       return Availability;
     }
-    
+
     /// <summary>
     /// Gets the value of the Protocol property. The return value indicates
     /// whether the value was successfully retrieved.
@@ -22346,16 +22346,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaTimeProtocol Protocol;
       OCP1.DecoderEnum8<OcaTimeProtocol>(response.parameters.data, 0, out Protocol);
       return Protocol;
     }
-    
+
     /// <summary>
     /// Sets the value of the Protocol property. The return value indicates
     /// whether the value was successfully set.
@@ -22365,24 +22365,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaTimeProtocol>(buffer, pos, Protocol);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the Parameters property. The return value indicates
     /// whether the value was successfully retrieved.
@@ -22392,16 +22392,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.String Parameters;
       OCP1.DecodeString(response.parameters.data, 0, out Parameters);
       return Parameters;
     }
-    
+
     /// <summary>
     /// Sets the value of the Parameters property. The return value indicates
     /// whether the value was successfully set. Optional method, may not be
@@ -22412,24 +22412,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthString(Parameters);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeString(buffer, pos, Parameters);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the time reference type. The return value indicates whether the
     /// value was successfully retrieved.
@@ -22439,16 +22439,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaTimeReferenceType ReferenceType;
       OCP1.DecoderEnum8<OcaTimeReferenceType>(response.parameters.data, 0, out ReferenceType);
       return ReferenceType;
     }
-    
+
     /// <summary>
     /// Sets the time reference type. The return value indicates whether the
     /// value was successfully set. Optional method, may not be supported in
@@ -22459,24 +22459,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaTimeReferenceType>(buffer, pos, ReferenceType);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the timing source ID. The return value indicates whether the
     /// value was successfully retrieved. Optional method, not required for
@@ -22487,16 +22487,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.String ID;
       OCP1.DecodeString(response.parameters.data, 0, out ID);
       return ID;
     }
-    
+
     /// <summary>
     /// Sets the time reference ID. The return value indicates whether the ID
     /// was successfully set. Optional method, not required for all time
@@ -22507,24 +22507,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthString(ID);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeString(buffer, pos, ID);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the synchronization status of this time source. The return value
     /// indicates whether the value was successfully retrieved.
@@ -22534,16 +22534,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaTimeSourceSyncStatus SyncStatus;
       OCP1.DecoderEnum8<OcaTimeSourceSyncStatus>(response.parameters.data, 0, out SyncStatus);
       return SyncStatus;
     }
-    
+
     /// <summary>
     /// Resets this time source. Changes Availability to Unavailable, then
     /// initiates a new synchronization sequence. The return value indicates
@@ -22554,21 +22554,21 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Availability";
       if (id.PropertyIndex == 2)
@@ -22581,17 +22581,17 @@ namespace DeusO.AES70.Controller {
         return "ReferenceID";
       if (id.PropertyIndex == 6)
         return "SyncStatus";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaTimeSourceBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Availability":
         return new OcaPropertyID(3, 1);
@@ -22606,10 +22606,10 @@ namespace DeusO.AES70.Controller {
       case "SyncStatus":
         return new OcaPropertyID(3, 6);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -22625,7 +22625,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("SyncStatus");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -22633,10 +22633,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
       } else     if (id.PropertyIndex == 2) {
@@ -22652,18 +22652,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// A time source, internal or external. See RFC 7273 for a detailed
   /// discussion of time sources.
@@ -22679,12 +22679,12 @@ namespace DeusO.AES70.Controller {
     public OcaTimeSourceProperties CreateProperties() {
       return new OcaTimeSourceProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaTimeSource</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaTimeSource(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaTimeSourceProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -22694,7 +22694,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -22707,7 +22707,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -22716,8 +22716,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaPhysicalPosition' /> will be
@@ -22725,13 +22725,13 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaPhysicalPositionBase : OcaAgentBase
   {
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 17 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -22739,12 +22739,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaPhysicalPositionBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Retrieves value of property PositionAndRotation. Result indicates
     /// whether retrieval was successful.
@@ -22754,23 +22754,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single[] PositionAndRotation = default(System.Single[]);
         System.Single[] minPositionAndRotation = default(System.Single[]);
         System.Single[] maxPositionAndRotation = default(System.Single[]);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecoderArrayFixedLen<System.Single>(6, OCP1.DecodeSingle)(p.data, pos, out PositionAndRotation);
           if (count == 1) break;
@@ -22778,11 +22778,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecoderArrayFixedLen<System.Single>(6, OCP1.DecodeSingle)(p.data, pos, out maxPositionAndRotation);
         } while (false);
-    
+
         return new Arguments<System.Single[], System.Single[], System.Single[]>(count, PositionAndRotation, minPositionAndRotation, maxPositionAndRotation);
       }
     }
-    
+
     /// <summary>
     /// Sets value of property PositionAndRotation. Result indicates whether
     /// setting was successful. This is an optional method, not implemented
@@ -22793,24 +22793,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 24;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderArrayFixedLen<System.Single>(6, OCP1.EncodeSingle)(buffer, pos, PositionAndRotation);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Retrieves value of property PositionAndRotationFlags. Result indicates
     /// whether retrieval was successful.
@@ -22820,16 +22820,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaPositionAndRotationFlags Flags;
       OCP1.DecoderEnum16<OcaPositionAndRotationFlags>(response.parameters.data, 0, out Flags);
       return Flags;
     }
-    
+
     /// <summary>
     /// Sets value of property PositionAndRotationFlags. Result indicates
     /// whether setting was successful. This is an optional method, only
@@ -22840,57 +22840,57 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum16<OcaPositionAndRotationFlags>(buffer, pos, Flags);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "PositionAndRotation";
       if (id.PropertyIndex == 2)
         return "PositionAndRotationFlags";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaPhysicalPositionBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "PositionAndRotation":
         return new OcaPropertyID(3, 1);
       case "PositionAndRotationFlags":
         return new OcaPropertyID(3, 2);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -22902,7 +22902,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("PositionAndRotationFlags");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -22910,10 +22910,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
       } else     if (id.PropertyIndex == 2) {
@@ -22921,18 +22921,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Physical position of device or an element of it. Three position
   /// coordinates, three rotation coordinates.
@@ -22948,12 +22948,12 @@ namespace DeusO.AES70.Controller {
     public OcaPhysicalPositionProperties CreateProperties() {
       return new OcaPhysicalPositionProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaPhysicalPosition</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaPhysicalPosition(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaPhysicalPositionProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -22963,7 +22963,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -22976,7 +22976,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -22985,8 +22985,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaApplicationNetwork' /> will be
@@ -22994,24 +22994,24 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaApplicationNetworkBase : OcaRootBase
   {
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 4 };
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaApplicationNetworkBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the network's user-specified label. Return status indicates
     /// whether the operation was successful.
@@ -23021,16 +23021,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.String Label;
       OCP1.DecodeString(response.parameters.data, 0, out Label);
       return Label;
     }
-    
+
     /// <summary>
     /// Sets the network's user-specified label. Return status indicates
     /// whether the operation was successful.
@@ -23040,24 +23040,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthString(Label);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeString(buffer, pos, Label);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the ONo of this network's containing block. Return status
     /// indicates whether the operation was successful.
@@ -23067,16 +23067,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32 Owner;
       OCP1.DecodeUInt32(response.parameters.data, 0, out Owner);
       return Owner;
     }
-    
+
     /// <summary>
     /// Gets the network's IDAdvertised. Return status indicates whether the
     /// operation was successful.
@@ -23086,16 +23086,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Byte[] Name;
       OCP1.DecodeBlob(response.parameters.data, 0, out Name);
       return Name;
     }
-    
+
     /// <summary>
     /// Sets the network's IDAdvertised. Return status indicates whether the
     /// operation was successful.
@@ -23105,24 +23105,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthBlob(Name);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeBlob(buffer, pos, Name);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Retrieves the list of this network's system interface descriptor.
     /// Return status indicates whether the list was successfully retrieved.
@@ -23132,16 +23132,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaNetworkSystemInterfaceDescriptor[] SystemInterfaces;
       OCP1.DecoderArray<OcaNetworkSystemInterfaceDescriptor>(OcaNetworkSystemInterfaceDescriptor.OCP1Decode)(response.parameters.data, 0, out SystemInterfaces);
       return SystemInterfaces;
     }
-    
+
     /// <summary>
     /// Retrieves the network's state. Return status indicates whether the
     /// status was successfully retrieved.
@@ -23151,16 +23151,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaApplicationNetworkState State;
       OCP1.DecoderEnum8<OcaApplicationNetworkState>(response.parameters.data, 0, out State);
       return State;
     }
-    
+
     /// <summary>
     /// Retrieves the most recent error code. Return status indicates whether
     /// the operation was successful. Note that a second parameter 'Reset'
@@ -23171,16 +23171,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt16 ErrorCode;
       OCP1.DecodeUInt16(response.parameters.data, 0, out ErrorCode);
       return ErrorCode;
     }
-    
+
     /// <summary>
     /// Control the application network. Return value indicates success of
     /// command execution.
@@ -23190,24 +23190,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaApplicationNetworkCommand>(buffer, pos, Command);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 9), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Returns path from given object down to root. The return value
     /// indicates whether the operation succeeded.
@@ -23217,40 +23217,40 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 10), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.String[] NamePath = default(System.String[]);
         System.UInt32[] ONoPath = default(System.UInt32[]);
         do {
           if (count > 2)
             count = 2;
-    
+
           if (count == 0) break;
           pos = OCP1.DecoderArray<System.String>(OCP1.DecodeString)(p.data, pos, out NamePath);
           if (count == 1) break;
           pos = OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(p.data, pos, out ONoPath);
         } while (false);
-    
+
         return new Arguments<System.String[], System.UInt32[]>(count, NamePath, ONoPath);
       }
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 2) return null;
       if (id.DefLevel < 2) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Label";
       if (id.PropertyIndex == 2)
@@ -23263,17 +23263,17 @@ namespace DeusO.AES70.Controller {
         return "State";
       if (id.PropertyIndex == 6)
         return "ErrorCode";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaApplicationNetworkBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Label":
         return new OcaPropertyID(2, 1);
@@ -23288,10 +23288,10 @@ namespace DeusO.AES70.Controller {
       case "ErrorCode":
         return new OcaPropertyID(2, 6);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -23307,7 +23307,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("ErrorCode");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -23315,10 +23315,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 2) return false;
       if (id.DefLevel < 2) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 1), p);
       } else     if (id.PropertyIndex == 2) {
@@ -23334,18 +23334,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Abstract base class from which the application network classes
   /// inherit.
@@ -23361,12 +23361,12 @@ namespace DeusO.AES70.Controller {
     public OcaApplicationNetworkProperties CreateProperties() {
       return new OcaApplicationNetworkProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaApplicationNetwork</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaApplicationNetwork(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaApplicationNetworkProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -23376,7 +23376,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -23389,7 +23389,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -23398,8 +23398,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaControlNetwork' /> will be
@@ -23407,24 +23407,24 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaControlNetworkBase : OcaApplicationNetworkBase
   {
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 4, 1 };
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaControlNetworkBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the network's Protocol property. Return status indicates whether
     /// the operation was successful.
@@ -23434,45 +23434,45 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaNetworkControlProtocol Protocol;
       OCP1.DecoderEnum8<OcaNetworkControlProtocol>(response.parameters.data, 0, out Protocol);
       return Protocol;
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Protocol";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaControlNetworkBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Protocol":
         return new OcaPropertyID(3, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -23483,7 +23483,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Protocol");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -23491,27 +23491,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// This was not documented in the OCA standard.
   /// </summary>
@@ -23526,12 +23526,12 @@ namespace DeusO.AES70.Controller {
     public OcaControlNetworkProperties CreateProperties() {
       return new OcaControlNetworkProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaControlNetwork</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaControlNetwork(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaControlNetworkProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -23541,7 +23541,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -23554,7 +23554,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -23563,8 +23563,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaMediaTransportNetwork' /> will be
@@ -23572,24 +23572,24 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaMediaTransportNetworkBase : OcaApplicationNetworkBase
   {
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 4, 2 };
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaMediaTransportNetworkBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the network's Protocol property. Return status indicates whether
     /// the operation was successful.
@@ -23599,16 +23599,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaNetworkMediaProtocol Protocol;
       OCP1.DecoderEnum8<OcaNetworkMediaProtocol>(response.parameters.data, 0, out Protocol);
       return Protocol;
     }
-    
+
     /// <summary>
     /// Gets the list of ports owned by the MediaTransportNetwork object
     /// (representing the source and sink network channels). The return value
@@ -23619,16 +23619,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaPort[] OcaPorts;
       OCP1.DecoderArray<OcaPort>(OcaPort.OCP1Decode)(response.parameters.data, 0, out OcaPorts);
       return OcaPorts;
     }
-    
+
     /// <summary>
     /// Gets the name of the designated port. The return value indicates
     /// whether the name was successfully retrieved.
@@ -23638,27 +23638,27 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 3;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeClass<OcaPortID>()(buffer, pos, PortID);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.String Name;
       OCP1.DecodeString(response.parameters.data, 0, out Name);
       return Name;
     }
-    
+
     /// <summary>
     /// Sets the name of the designated port. The return value indicates
     /// whether the name was successfully set.
@@ -23668,26 +23668,26 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 3;
         bytes += OCP1.EncodedLengthString(Name);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeClass<OcaPortID>()(buffer, pos, PortID);
         pos = OCP1.EncodeString(buffer, pos, Name);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the maximum number of source connectors this media transport
     /// network supports.
@@ -23697,16 +23697,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt16 MaxSourceConnectors;
       OCP1.DecodeUInt16(response.parameters.data, 0, out MaxSourceConnectors);
       return MaxSourceConnectors;
     }
-    
+
     /// <summary>
     /// Gets the maximum number of source connectors this media transport
     /// network supports.
@@ -23716,16 +23716,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt16 MaxSinkConnectors;
       OCP1.DecodeUInt16(response.parameters.data, 0, out MaxSinkConnectors);
       return MaxSinkConnectors;
     }
-    
+
     /// <summary>
     /// Gets the maximum number of ports per pin this media transport network
     /// supports.
@@ -23735,16 +23735,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt16 MaxPins;
       OCP1.DecodeUInt16(response.parameters.data, 0, out MaxPins);
       return MaxPins;
     }
-    
+
     /// <summary>
     /// Gets the maximum number of pins (channels) per connector this media
     /// transport network supports.
@@ -23754,16 +23754,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt16 MaxPins;
       OCP1.DecodeUInt16(response.parameters.data, 0, out MaxPins);
       return MaxPins;
     }
-    
+
     /// <summary>
     /// Gets the descriptors of all the source (output) connectors collected
     /// by this network object. Return status indicates success of the
@@ -23774,16 +23774,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaMediaSourceConnector[] Connectors;
       OCP1.DecoderArray<OcaMediaSourceConnector>(OcaMediaSourceConnector.OCP1Decode)(response.parameters.data, 0, out Connectors);
       return Connectors;
     }
-    
+
     /// <summary>
     /// Retrieves the descriptor of a given source connector. Return status
     /// indicates the success of the operation.
@@ -23793,27 +23793,27 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, ID);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaMediaSourceConnector Connector;
       OcaMediaSourceConnector.OCP1Decode(response.parameters.data, 0, out Connector);
       return Connector;
     }
-    
+
     /// <summary>
     /// Gets the descriptors of all the sink (output) connectors collected by
     /// this network object. Return status indicates success of the operation.
@@ -23823,16 +23823,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaMediaSinkConnector[] Connectors;
       OCP1.DecoderArray<OcaMediaSinkConnector>(OcaMediaSinkConnector.OCP1Decode)(response.parameters.data, 0, out Connectors);
       return Connectors;
     }
-    
+
     /// <summary>
     /// Retrieves the descriptor of a given sink connector. Return status
     /// indicates the success of the operation.
@@ -23842,27 +23842,27 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, ID);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaMediaSinkConnector Connector;
       OcaMediaSinkConnector.OCP1Decode(response.parameters.data, 0, out Connector);
       return Connector;
     }
-    
+
     /// <summary>
     /// Gets the status of all the source and sink connectors collected by
     /// this network object. Return status indicates success of the operation.
@@ -23872,16 +23872,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaMediaConnectorStatus[] Statuses;
       OCP1.DecoderArray<OcaMediaConnectorStatus>(OcaMediaConnectorStatus.OCP1Decode)(response.parameters.data, 0, out Statuses);
       return Statuses;
     }
-    
+
     /// <summary>
     /// Gets the status of a single connector. Return status indicates success
     /// of the operation.
@@ -23891,27 +23891,27 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, ConnectorID);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaMediaConnectorStatus Status;
       OcaMediaConnectorStatus.OCP1Decode(response.parameters.data, 0, out Status);
       return Status;
     }
-    
+
     /// <summary>
     /// Adds a source connector to this network. Parameters of the new
     /// connector are given in the Connector parameter; device returns the
@@ -23925,29 +23925,29 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += Connector.OCP1EncodedLength();
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeClass<OcaMediaSourceConnector>()(buffer, pos, Connector);
         pos = OCP1.EncoderEnum8<OcaMediaConnectorState>(buffer, pos, InitialStatus);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaMediaSourceConnector Connector_;
       OcaMediaSourceConnector.OCP1Decode(response.parameters.data, 0, out Connector_);
       return Connector_;
     }
-    
+
     /// <summary>
     /// Adds a sinkconnector to this network. Parameters of the new connector
     /// are given in the Connector parameter; device returns the same
@@ -23963,29 +23963,29 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 5;
         bytes += Connector.OCP1EncodedLength();
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeClass<OcaMediaConnectorStatus>()(buffer, pos, InitialStatus);
         pos = OCP1.EncodeClass<OcaMediaSinkConnector>()(buffer, pos, Connector);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 16), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaMediaSinkConnector Connector_;
       OcaMediaSinkConnector.OCP1Decode(response.parameters.data, 0, out Connector_);
       return Connector_;
     }
-    
+
     /// <summary>
     /// Change the state of a given connector. Return status indicates the
     /// success of the operation.
@@ -23995,26 +23995,26 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, ConnectorID);
         pos = OCP1.EncoderEnum8<OcaMediaConnectorCommand>(buffer, pos, Command);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 17), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Sets a source connector's channel pin map. Return status indicates the
     /// success of the operation.
@@ -24024,26 +24024,26 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
         bytes += 2 + (uint)ChannelPinMap.Count * 5;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, ConnectorID);
         pos = OCP1.EncoderMap<System.UInt16, OcaPortID>(OCP1.EncodeUInt16, OCP1.EncodeClass<OcaPortID>())(buffer, pos, ChannelPinMap);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 18), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Sets a sink connector's channel pin map. Return status indicates the
     /// success of the operation.
@@ -24053,26 +24053,26 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
         bytes += OCP1.EncodedLengthMultiMap<System.UInt16, OcaPortID>(OCP1.EncodedLengthUInt16, OCP1.EncodedLengthClass<OcaPortID>())(ChannelPinMap);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, ConnectorID);
         pos = OCP1.EncoderMultiMap<System.UInt16, OcaPortID>(OCP1.EncodeUInt16, OCP1.EncodeClass<OcaPortID>())(buffer, pos, ChannelPinMap);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 19), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Sets a connector's Connection property. Return status indicates the
     /// success of the operation.
@@ -24082,26 +24082,26 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
         bytes += Connection.OCP1EncodedLength();
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, ConnectorID);
         pos = OCP1.EncodeClass<OcaMediaConnection>()(buffer, pos, Connection);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 20), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Sets the Coding field of the connection descriptor of the referenced
     /// connector. Return status indicates the success of the operation.
@@ -24111,26 +24111,26 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
         bytes += Coding.OCP1EncodedLength();
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, ConnectorID);
         pos = OCP1.EncodeClass<OcaMediaCoding>()(buffer, pos, Coding);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 21), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Deletes a connector from this network. Return status indicates the
     /// success of the operation.
@@ -24140,24 +24140,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, ID);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 22), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the default, min, and max alignment levels for
     /// OcaMedia{Source|Sink}Connectors attached to this network. Return
@@ -24168,23 +24168,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 23), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Level = default(System.Single);
         System.Single MinLevel = default(System.Single);
         System.Single MaxLevel = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Level);
           if (count == 1) break;
@@ -24192,11 +24192,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out MaxLevel);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Level, MinLevel, MaxLevel);
       }
     }
-    
+
     /// <summary>
     /// Gets the default, min, and max alignment gains for
     /// OcaMediaSinkConnectors attached to this network. Return status
@@ -24207,23 +24207,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 24), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Gain = default(System.Single);
         System.Single minGain = default(System.Single);
         System.Single maxGain = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Gain);
           if (count == 1) break;
@@ -24231,31 +24231,31 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxGain);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Gain, minGain, maxGain);
       }
     }
-    
-  
+
+
     private event EventHandler<Tuple<OcaMediaSourceConnector, OcaPropertyChangeType, OcaMediaConnectorElement>> _SourceConnectorChanged;
-    
+
     private void _SourceConnectorChangedHandler(object sender, Parameters p) {
       var handler = _SourceConnectorChanged;
-    
+
       if (handler == null) return;
-    
+
       uint pos = 0;
-    
+
       OcaMediaSourceConnector SourceConnector;
       OcaPropertyChangeType ChangeType;
       OcaMediaConnectorElement ChangedElement;
       pos = OcaMediaSourceConnector.OCP1Decode(p.data, pos, out SourceConnector);
       pos = OCP1.DecoderEnum8<OcaPropertyChangeType>(p.data, pos, out ChangeType);
       pos = OCP1.DecoderEnum16<OcaMediaConnectorElement>(p.data, pos, out ChangedElement);
-    
+
       handler(this, new Tuple<OcaMediaSourceConnector, OcaPropertyChangeType, OcaMediaConnectorElement>(SourceConnector, ChangeType, ChangedElement));
     }
-    
+
     /// <summary>
     /// Event indicating that a media source connector has changed. The change
     /// type indicates if the connector was added, deleted or changed.
@@ -24282,26 +24282,26 @@ namespace DeusO.AES70.Controller {
         }
       }
     }
-  
+
     private event EventHandler<Tuple<OcaMediaSinkConnector, OcaPropertyChangeType, OcaMediaConnectorElement>> _SinkConnectorChanged;
-    
+
     private void _SinkConnectorChangedHandler(object sender, Parameters p) {
       var handler = _SinkConnectorChanged;
-    
+
       if (handler == null) return;
-    
+
       uint pos = 0;
-    
+
       OcaMediaSinkConnector SinkConnector;
       OcaPropertyChangeType ChangeType;
       OcaMediaConnectorElement ChangedElement;
       pos = OcaMediaSinkConnector.OCP1Decode(p.data, pos, out SinkConnector);
       pos = OCP1.DecoderEnum8<OcaPropertyChangeType>(p.data, pos, out ChangeType);
       pos = OCP1.DecoderEnum16<OcaMediaConnectorElement>(p.data, pos, out ChangedElement);
-    
+
       handler(this, new Tuple<OcaMediaSinkConnector, OcaPropertyChangeType, OcaMediaConnectorElement>(SinkConnector, ChangeType, ChangedElement));
     }
-    
+
     /// <summary>
     /// Event indicating that a media sink connector has changed. The change
     /// type indicates if the connector was added, deleted or changed.
@@ -24328,22 +24328,22 @@ namespace DeusO.AES70.Controller {
         }
       }
     }
-  
+
     private event EventHandler<Tuple<OcaMediaConnectorStatus>> _ConnectorStatusChanged;
-    
+
     private void _ConnectorStatusChangedHandler(object sender, Parameters p) {
       var handler = _ConnectorStatusChanged;
-    
+
       if (handler == null) return;
-    
+
       uint pos = 0;
-    
+
       OcaMediaConnectorStatus ConnectorStatus;
       pos = OcaMediaConnectorStatus.OCP1Decode(p.data, pos, out ConnectorStatus);
-    
+
       handler(this, new Tuple<OcaMediaConnectorStatus>(ConnectorStatus));
     }
-    
+
     /// <summary>
     /// Event indicating that the status of a source or sink connector has
     /// changed.
@@ -24370,14 +24370,14 @@ namespace DeusO.AES70.Controller {
         }
       }
     }
-  
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Protocol";
       if (id.PropertyIndex == 2)
@@ -24394,17 +24394,17 @@ namespace DeusO.AES70.Controller {
         return "AlignmentLevel";
       if (id.PropertyIndex == 8)
         return "AlignmentGain";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaMediaTransportNetworkBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Protocol":
         return new OcaPropertyID(3, 1);
@@ -24423,10 +24423,10 @@ namespace DeusO.AES70.Controller {
       case "AlignmentGain":
         return new OcaPropertyID(3, 8);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -24444,7 +24444,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("AlignmentGain");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -24452,10 +24452,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
       } else     if (id.PropertyIndex == 2) {
@@ -24475,18 +24475,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// This was not documented in the OCA standard.
   /// </summary>
@@ -24501,12 +24501,12 @@ namespace DeusO.AES70.Controller {
     public OcaMediaTransportNetworkProperties CreateProperties() {
       return new OcaMediaTransportNetworkProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaMediaTransportNetwork</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaMediaTransportNetwork(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaMediaTransportNetworkProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -24516,7 +24516,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -24529,7 +24529,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -24538,8 +24538,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaManager' /> will be
@@ -24547,7 +24547,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaManagerBase : OcaRootBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -24555,7 +24555,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -24563,15 +24563,15 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
-  
+
+
   }
-  
+
   /// <summary>
   /// Abstract base class for classes that represent non-audio (i.e. control
   /// and monitoring) functions. All concrete manager objects are lockable
@@ -24589,12 +24589,12 @@ namespace DeusO.AES70.Controller {
     public OcaManagerProperties CreateProperties() {
       return new OcaManagerProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaManagerProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -24604,7 +24604,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -24617,7 +24617,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -24626,8 +24626,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaDeviceManager' /> will be
@@ -24635,7 +24635,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDeviceManagerBase : OcaManagerBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -24643,7 +24643,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 1 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -24651,12 +24651,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaDeviceManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value of the <see cref="DeusO.AES70.OcaVersion" /> property.
     /// The return value indicates whether the property was successfully
@@ -24667,16 +24667,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt16 OcaVersion;
       OCP1.DecodeUInt16(response.parameters.data, 0, out OcaVersion);
       return OcaVersion;
     }
-    
+
     /// <summary>
     /// Gets the model GUID. The return value indicates whether the GUID was
     /// successfully retrieved.
@@ -24686,16 +24686,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaModelGUID GUID;
       OcaModelGUID.OCP1Decode(response.parameters.data, 0, out GUID);
       return GUID;
     }
-    
+
     /// <summary>
     /// Gets the value of the SerialNumber property. The return value
     /// indicates whether the property was successfully retrieved.
@@ -24705,16 +24705,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.String serialNumber;
       OCP1.DecodeString(response.parameters.data, 0, out serialNumber);
       return serialNumber;
     }
-    
+
     /// <summary>
     /// Gets the device name. The return value indicates whether the property
     /// was successfully retrieved.
@@ -24724,16 +24724,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.String Name;
       OCP1.DecodeString(response.parameters.data, 0, out Name);
       return Name;
     }
-    
+
     /// <summary>
     /// Sets the device name. The return value indicates whether the property
     /// was successfully set.
@@ -24743,24 +24743,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthString(Name);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeString(buffer, pos, Name);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the model description. The return value indicates whether the
     /// description was successfully retrieved.
@@ -24770,16 +24770,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaModelDescription Description;
       OcaModelDescription.OCP1Decode(response.parameters.data, 0, out Description);
       return Description;
     }
-    
+
     /// <summary>
     /// Gets the value of the Role property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -24789,16 +24789,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.String role;
       OCP1.DecodeString(response.parameters.data, 0, out role);
       return role;
     }
-    
+
     /// <summary>
     /// Sets the value of the Role property. The return value indicates
     /// whether the property was successfully set.
@@ -24808,24 +24808,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthString(role);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeString(buffer, pos, role);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the UserInventoryCode property. The return value
     /// indicates whether the property was successfully retrieved.
@@ -24835,16 +24835,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.String Code;
       OCP1.DecodeString(response.parameters.data, 0, out Code);
       return Code;
     }
-    
+
     /// <summary>
     /// Sets the value of the UserInventoryCode property. The return value
     /// indicates whether the property was successfully set.
@@ -24854,24 +24854,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthString(Code);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeString(buffer, pos, Code);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the Enabled property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -24881,16 +24881,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Boolean enabled;
       OCP1.DecodeBoolean(response.parameters.data, 0, out enabled);
       return enabled;
     }
-    
+
     /// <summary>
     /// Sets the value of the Enabled property. The return value indicates
     /// whether the property was successfully set.
@@ -24900,24 +24900,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeBoolean(buffer, pos, enabled);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the State property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -24927,16 +24927,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaDeviceState state;
       OCP1.DecoderEnum16<OcaDeviceState>(response.parameters.data, 0, out state);
       return state;
     }
-    
+
     /// <summary>
     /// Sets the value of the reset key of the device. The return value
     /// indicates whether the property was successfully set. Note that the
@@ -24949,26 +24949,26 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthBlobFixedLen(16)(Key);
         bytes += OCP1.EncodedLengthBlob(Address);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderBlobFixedLen(16)(buffer, pos, Key);
         pos = OCP1.EncodeBlob(buffer, pos, Address);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the ResetCause property. The return value indicates
     /// whether the property was successfully retrieved.
@@ -24978,16 +24978,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaResetCause resetCause;
       OCP1.DecoderEnum8<OcaResetCause>(response.parameters.data, 0, out resetCause);
       return resetCause;
     }
-    
+
     /// <summary>
     /// Clears the ResetCause property, i.e. resets it to the default value
     /// 'PowerOn'. Must be used after the reset cause has been read out to
@@ -25003,13 +25003,13 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 16), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of property Message. Return value indicates whether
     /// value was successfully retrieved.
@@ -25019,16 +25019,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 17), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.String Message;
       OCP1.DecodeString(response.parameters.data, 0, out Message);
       return Message;
     }
-    
+
     /// <summary>
     /// Set arbitrary text message into Message property. The return value
     /// indicates whether the value was successfully set.
@@ -25038,24 +25038,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthString(Text);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeString(buffer, pos, Text);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 18), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Retrive the list of descriptors of managers instantiated in this
     /// device. The return value indicates whether the retrieval was
@@ -25066,16 +25066,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 19), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaManagerDescriptor[] Managers;
       OCP1.DecoderArray<OcaManagerDescriptor>(OcaManagerDescriptor.OCP1Decode)(response.parameters.data, 0, out Managers);
       return Managers;
     }
-    
+
     /// <summary>
     /// Gets the value of property DeviceRevisionID. Return value indicates
     /// whether value was successfully retrieved.
@@ -25085,24 +25085,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 20), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.String ID;
       OCP1.DecodeString(response.parameters.data, 0, out ID);
       return ID;
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "ModelGUID";
       if (id.PropertyIndex == 2)
@@ -25131,17 +25131,17 @@ namespace DeusO.AES70.Controller {
         return "Managers";
       if (id.PropertyIndex == 14)
         return "DeviceRevisionID";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaDeviceManagerBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "ModelGUID":
         return new OcaPropertyID(3, 1);
@@ -25172,10 +25172,10 @@ namespace DeusO.AES70.Controller {
       case "DeviceRevisionID":
         return new OcaPropertyID(3, 14);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -25198,7 +25198,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("DeviceRevisionID");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -25206,10 +25206,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
       } else     if (id.PropertyIndex == 2) {
@@ -25239,22 +25239,22 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Mandatory manager that contains information relevant to the whole
   /// device.  Must be instantiated once in every device.  Must have object
-  /// number 1. 
+  /// number 1.
   /// </summary>
   public class OcaDeviceManager : OcaDeviceManagerBase, IRemoteObject
   {
@@ -25267,12 +25267,12 @@ namespace DeusO.AES70.Controller {
     public OcaDeviceManagerProperties CreateProperties() {
       return new OcaDeviceManagerProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaDeviceManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaDeviceManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaDeviceManagerProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -25282,7 +25282,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -25295,7 +25295,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -25304,8 +25304,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaSecurityManager' /> will be
@@ -25313,7 +25313,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSecurityManagerBase : OcaManagerBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -25321,7 +25321,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 2 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -25329,12 +25329,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaSecurityManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Adds a pre-shared key (identified by the passed identity) to the
     /// device. By having multiple PSKs the device is able to participate in
@@ -25348,26 +25348,26 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthString(identity);
         bytes += OCP1.EncodedLengthBlob(key);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeString(buffer, pos, identity);
         pos = OCP1.EncodeBlob(buffer, pos, key);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Changes the pre-shared key identified by the passed identity. Note
     /// that changing a PSK over the network will only work if the controller
@@ -25379,26 +25379,26 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthString(identity);
         bytes += OCP1.EncodedLengthBlob(newKey);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeString(buffer, pos, identity);
         pos = OCP1.EncodeBlob(buffer, pos, newKey);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Deletes a pre-shared key (identified by the passed identity) on the
     /// device. After deleting the pre-shared key the device will no longer be
@@ -25412,24 +25412,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthString(identity);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeString(buffer, pos, identity);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Disables security of control data (OCA messages). After calling this
     /// method all OCA messages can be sent and received both on insecure and
@@ -25441,13 +25441,13 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Enables security of control data (OCA messages). After calling this
     /// method all OCA messages are sent and received using a secure
@@ -25459,42 +25459,42 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "secureControlData";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaSecurityManagerBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "secureControlData":
         return new OcaPropertyID(3, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -25504,7 +25504,7 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -25512,18 +25512,18 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       return false;
     }
-  
+
   }
-  
+
   /// <summary>
   /// Manager that collects and controls security settings (including
   /// security keys).  Must be instantiated in every device that supports
   /// secure control and monitoring; otherwise, is optional.  May be
   /// instantiated at most once in any device.  If instantiated, object
-  /// number must be 2. 
+  /// number must be 2.
   /// </summary>
   public class OcaSecurityManager : OcaSecurityManagerBase, IRemoteObject
   {
@@ -25536,12 +25536,12 @@ namespace DeusO.AES70.Controller {
     public OcaSecurityManagerProperties CreateProperties() {
       return new OcaSecurityManagerProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaSecurityManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaSecurityManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaSecurityManagerProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -25551,7 +25551,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -25564,7 +25564,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -25573,8 +25573,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaFirmwareManager' /> will be
@@ -25582,7 +25582,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaFirmwareManagerBase : OcaManagerBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -25590,7 +25590,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 3 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -25598,12 +25598,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaFirmwareManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value of the ComponentVersions property. The return value
     /// indicates whether the property was successfully retrieved.
@@ -25613,16 +25613,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaVersion[] componentVersions;
       OCP1.DecoderArray<OcaVersion>(OcaVersion.OCP1Decode)(response.parameters.data, 0, out componentVersions);
       return componentVersions;
     }
-    
+
     /// <summary>
     /// Marks the start of the update process of an OCA device, meaning one or
     /// more components will be updated. If the method succeeds the device
@@ -25636,13 +25636,13 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Starts an active update of a software/firmware image on the device.
     /// This generic interface can be used to update any component which can
@@ -25659,24 +25659,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum16<OcaComponent>(buffer, pos, component);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Adds a new part of the software/firmware image to the upgrade memory
     /// as part of the active update. Where this data is stored, is up to the
@@ -25690,26 +25690,26 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
         bytes += OCP1.EncodedLengthBlob(imageData);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt32(buffer, pos, id);
         pos = OCP1.EncodeBlob(buffer, pos, imageData);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Verifies the entire host processor image using the passed verification
     /// data.
@@ -25719,24 +25719,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthBlob(verifyData);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeBlob(buffer, pos, verifyData);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Ends the active software/firmware image update. This is needed to let
     /// the device know that the current active component has finished, and
@@ -25749,13 +25749,13 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Begin a passive software/firmware component update. This generic
     /// interface can be used for any component that can be passively updated,
@@ -25774,28 +25774,28 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
         bytes += OCP1.EncodedLengthBlob(serverAddress);
         bytes += OCP1.EncodedLengthString(updateFileName);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum16<OcaComponent>(buffer, pos, component);
         pos = OCP1.EncodeBlob(buffer, pos, serverAddress);
         pos = OCP1.EncodeString(buffer, pos, updateFileName);
-      
+
         p = new Parameters(3, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Ends the current update process in which one or more components haven
     /// been updated (actively or passively). This action will trigger the
@@ -25810,42 +25810,42 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "ComponentVersions";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaFirmwareManagerBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "ComponentVersions":
         return new OcaPropertyID(3, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -25856,7 +25856,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("ComponentVersions");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -25864,27 +25864,27 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Optional manager that manages versions of the different firmware and
   /// software images of the device.  May be instantiated at most once in
@@ -25917,12 +25917,12 @@ namespace DeusO.AES70.Controller {
     public OcaFirmwareManagerProperties CreateProperties() {
       return new OcaFirmwareManagerProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaFirmwareManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaFirmwareManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaFirmwareManagerProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -25932,7 +25932,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -25945,7 +25945,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -25954,8 +25954,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaSubscriptionManager' /> will be
@@ -25963,7 +25963,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaSubscriptionManagerBase : OcaManagerBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -25971,7 +25971,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 4 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -25979,12 +25979,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaSubscriptionManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Removes all subscriptions to the given event with the given OcaMethod.
     /// The return value indicates whether the subscription(s) was (were)
@@ -25995,26 +25995,26 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 8;
         bytes += 8;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeClass<OcaEvent>()(buffer, pos, Event);
         pos = OCP1.EncodeClass<OcaMethod>()(buffer, pos, Subscriber);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Adds a subscription to an event. The subscription is added for the
     /// session on which the command came in. If a subscription identical to
@@ -26029,32 +26029,32 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 8;
         bytes += 8;
         bytes += OCP1.EncodedLengthBlob(SubscriberContext);
         bytes += 1;
         bytes += OCP1.EncodedLengthBlob(DestinationInformation);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeClass<OcaEvent>()(buffer, pos, Event);
         pos = OCP1.EncodeClass<OcaMethod>()(buffer, pos, Subscriber);
         pos = OCP1.EncodeBlob(buffer, pos, SubscriberContext);
         pos = OCP1.EncoderEnum8<OcaNotificationDeliveryMode>(buffer, pos, NotificationDeliveryMode);
         pos = OCP1.EncodeBlob(buffer, pos, DestinationInformation);
-      
+
         p = new Parameters(5, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Temporarily disables emitting of event notifications (to all
     /// subscribers, not just to the subscriber calling this method). Events
@@ -26074,13 +26074,13 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Re-enables the sending of event notifications to all subscribers. When
     /// events are re-enabled, the subscription manager will raise the
@@ -26097,13 +26097,13 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Adds a subscription to the PropertyChanged event in the object Emitter
     /// for changes of the property Property. If the NotificationDeliveryMode
@@ -26120,34 +26120,34 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
         bytes += 4;
         bytes += 8;
         bytes += OCP1.EncodedLengthBlob(SubscriberContext);
         bytes += 1;
         bytes += OCP1.EncodedLengthBlob(DestinationInformation);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt32(buffer, pos, Emitter);
         pos = OCP1.EncodeClass<OcaPropertyID>()(buffer, pos, Property);
         pos = OCP1.EncodeClass<OcaMethod>()(buffer, pos, Subscriber);
         pos = OCP1.EncodeBlob(buffer, pos, SubscriberContext);
         pos = OCP1.EncoderEnum8<OcaNotificationDeliveryMode>(buffer, pos, NotificationDeliveryMode);
         pos = OCP1.EncodeBlob(buffer, pos, DestinationInformation);
-      
+
         p = new Parameters(6, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Removes any subscription to a PropertyChanged event with the given
     /// Emitter, Property, Subscriber, SubscriberContext,
@@ -26160,28 +26160,28 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
         bytes += 4;
         bytes += 8;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt32(buffer, pos, Emitter);
         pos = OCP1.EncodeClass<OcaPropertyID>()(buffer, pos, Property);
         pos = OCP1.EncodeClass<OcaMethod>()(buffer, pos, Subscriber);
-      
+
         p = new Parameters(3, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Returns maximum byte length of payload of subscriber context parameter
     /// that this device supports. This returned value shall be either zero or
@@ -26195,27 +26195,27 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt16 Max;
       OCP1.DecodeUInt16(response.parameters.data, 0, out Max);
       return Max;
     }
-    
-  
+
+
     private event EventHandler _NotificationsDisabled;
-    
+
     private void _NotificationsDisabledHandler(object sender, Parameters p) {
       var handler = _NotificationsDisabled;
-    
+
       if (handler == null) return;
-    
+
       handler(this, null);
     }
-    
+
     /// <summary>
     /// Event that is raised when the value of the State property changes from
     /// Normal to EventsDisabled.
@@ -26242,22 +26242,22 @@ namespace DeusO.AES70.Controller {
         }
       }
     }
-  
+
     private event EventHandler<Tuple<System.UInt32[]>> _SynchronizeState;
-    
+
     private void _SynchronizeStateHandler(object sender, Parameters p) {
       var handler = _SynchronizeState;
-    
+
       if (handler == null) return;
-    
+
       uint pos = 0;
-    
+
       System.UInt32[] objectList;
       pos = OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(p.data, pos, out objectList);
-    
+
       handler(this, new Tuple<System.UInt32[]>(objectList));
     }
-    
+
     /// <summary>
     /// Event that is raised when the value of the State property changes from
     /// EventsDisabled to Normal. Event data includes a lists of which objects
@@ -26285,35 +26285,35 @@ namespace DeusO.AES70.Controller {
         }
       }
     }
-  
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "State";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaSubscriptionManagerBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "State":
         return new OcaPropertyID(3, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -26323,7 +26323,7 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -26331,12 +26331,12 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       return false;
     }
-  
+
   }
-  
+
   /// <summary>
   /// Manager that collects and controls the event subscriptions of the
   /// device.  Must be instantiated once in every device that supports
@@ -26356,12 +26356,12 @@ namespace DeusO.AES70.Controller {
     public OcaSubscriptionManagerProperties CreateProperties() {
       return new OcaSubscriptionManagerProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaSubscriptionManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaSubscriptionManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaSubscriptionManagerProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -26371,7 +26371,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -26384,7 +26384,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -26393,8 +26393,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaPowerManager' /> will be
@@ -26402,7 +26402,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaPowerManagerBase : OcaManagerBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -26410,7 +26410,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 5 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -26418,12 +26418,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaPowerManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Retrieve the value of property 03p01 State, the current power state of
     /// the device. Return value indicates whether the value was successfully
@@ -26434,16 +26434,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaPowerState State;
       OCP1.DecoderEnum8<OcaPowerState>(response.parameters.data, 0, out State);
       return State;
     }
-    
+
     /// <summary>
     /// Change the device power state. The return value indicates whether the
     /// requested change has been successfully made.
@@ -26453,24 +26453,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaPowerState>(buffer, pos, State);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Retrieves list of object number(s) of all power supply(ies). Return
     /// value indicates whether the data was successfully retrieved.
@@ -26480,16 +26480,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32[] psuList;
       OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out psuList);
       return psuList;
     }
-    
+
     /// <summary>
     /// Retrieves list of object number(s) of active power supply(ies). Return
     /// value indicates whether the data was successfully retrieved.
@@ -26499,16 +26499,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32[] psuList;
       OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out psuList);
       return psuList;
     }
-    
+
     /// <summary>
     /// Deactivate one power supply and activate another. An option switch
     /// indicates whether the previously active power supply is to be turned
@@ -26521,28 +26521,28 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
         bytes += 4;
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt32(buffer, pos, oldPsu);
         pos = OCP1.EncodeUInt32(buffer, pos, newPsu);
         pos = OCP1.EncodeBoolean(buffer, pos, powerOffOld);
-      
+
         p = new Parameters(3, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the AutoState property. The return value indicates
     /// whether the value was successfully retrieved.
@@ -26552,24 +26552,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Boolean state;
       OCP1.DecodeBoolean(response.parameters.data, 0, out state);
       return state;
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "State";
       if (id.PropertyIndex == 2)
@@ -26580,17 +26580,17 @@ namespace DeusO.AES70.Controller {
         return "AutoState";
       if (id.PropertyIndex == 5)
         return "TargetState";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaPowerManagerBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "State":
         return new OcaPropertyID(3, 1);
@@ -26603,10 +26603,10 @@ namespace DeusO.AES70.Controller {
       case "TargetState":
         return new OcaPropertyID(3, 5);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -26620,7 +26620,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("AutoState");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -26628,10 +26628,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
       } else     if (id.PropertyIndex == 2) {
@@ -26643,22 +26643,22 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Optional manager that manages power settings and state.  May be
   /// instantiated once in any device.  If instantiated, object number must
-  /// be 5. 
+  /// be 5.
   /// </summary>
   public class OcaPowerManager : OcaPowerManagerBase, IRemoteObject
   {
@@ -26671,12 +26671,12 @@ namespace DeusO.AES70.Controller {
     public OcaPowerManagerProperties CreateProperties() {
       return new OcaPowerManagerProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaPowerManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaPowerManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaPowerManagerProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -26686,7 +26686,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -26699,7 +26699,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -26708,8 +26708,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaNetworkManager' /> will be
@@ -26717,7 +26717,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaNetworkManagerBase : OcaManagerBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -26725,7 +26725,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 6 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -26734,12 +26734,12 @@ namespace DeusO.AES70.Controller {
     /// properties and methods.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaNetworkManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the list of object numbers of
     /// <see cref="DeusO.AES70.Controller.OcaNetwork" /> instances in this
@@ -26751,16 +26751,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32[] Networks;
       OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out Networks);
       return Networks;
     }
-    
+
     /// <summary>
     /// Gets the list of object numbers of
     /// <see cref="DeusO.AES70.Controller.OcaStreamNetwork" /> instances in
@@ -26772,16 +26772,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32[] StreamNetworks;
       OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out StreamNetworks);
       return StreamNetworks;
     }
-    
+
     /// <summary>
     /// Gets the list of object numbers of
     /// <see cref="DeusO.AES70.Controller.OcaControlNetwork" /> instances in
@@ -26793,16 +26793,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32[] ControlNetworks;
       OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out ControlNetworks);
       return ControlNetworks;
     }
-    
+
     /// <summary>
     /// Gets the list of object numbers of
     /// <see cref="DeusO.AES70.Controller.OcaMediaTransportNetwork" />
@@ -26814,24 +26814,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32[] MediaTransportNetworks;
       OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out MediaTransportNetworks);
       return MediaTransportNetworks;
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Networks";
       if (id.PropertyIndex == 2)
@@ -26840,17 +26840,17 @@ namespace DeusO.AES70.Controller {
         return "ControlNetworks";
       if (id.PropertyIndex == 4)
         return "MediaTransportNetworks";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaNetworkManagerBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Networks":
         return new OcaPropertyID(3, 1);
@@ -26861,10 +26861,10 @@ namespace DeusO.AES70.Controller {
       case "MediaTransportNetworks":
         return new OcaPropertyID(3, 4);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -26878,7 +26878,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("MediaTransportNetworks");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -26886,10 +26886,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
       } else     if (id.PropertyIndex == 2) {
@@ -26901,25 +26901,25 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Optional manager that collects all media transport and control
   /// networks to which the device belongs.  Must be instantiated once in
   /// every device that has more than one network object. In this context,
   /// "network object" shall mean an instance of OcaNetwork,
   /// OcaStreamNetwork, OcaApplicationNetwork, or any subclass of these
-  /// classes.   If instantiated, must have object number 6. 
+  /// classes.   If instantiated, must have object number 6.
   /// </summary>
   public class OcaNetworkManager : OcaNetworkManagerBase, IRemoteObject
   {
@@ -26932,12 +26932,12 @@ namespace DeusO.AES70.Controller {
     public OcaNetworkManagerProperties CreateProperties() {
       return new OcaNetworkManagerProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaNetworkManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaNetworkManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaNetworkManagerProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -26947,7 +26947,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -26960,7 +26960,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -26969,8 +26969,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaMediaClockManager' /> will be
@@ -26978,7 +26978,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaMediaClockManagerBase : OcaManagerBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -26986,7 +26986,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 7 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -26994,12 +26994,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaMediaClockManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the list of object numbers of
     /// <see cref="DeusO.AES70.Controller.OcaMediaClock" /> instances in this
@@ -27011,16 +27011,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32[] Clocks;
       OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out Clocks);
       return Clocks;
     }
-    
+
     /// <summary>
     /// Gets the list of media clock types supported by
     /// <see cref="DeusO.AES70.Controller.OcaMediaClock" /> objects in the
@@ -27032,16 +27032,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaMediaClockType[] MediaClockTypes;
       OCP1.DecoderArray<OcaMediaClockType>(OCP1.DecoderEnum8<OcaMediaClockType>)(response.parameters.data, 0, out MediaClockTypes);
       return MediaClockTypes;
     }
-    
+
     /// <summary>
     /// Gets the list of object numbers of
     /// <see cref="DeusO.AES70.Controller.OcaMediaClock3" /> instances in this
@@ -27053,41 +27053,41 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32[] Clocks;
       OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out Clocks);
       return Clocks;
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "ClockSourceTypesSupported";
       if (id.PropertyIndex == 2)
         return "Clocks";
       if (id.PropertyIndex == 3)
         return "Clock3s";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaMediaClockManagerBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "ClockSourceTypesSupported":
         return new OcaPropertyID(3, 1);
@@ -27096,10 +27096,10 @@ namespace DeusO.AES70.Controller {
       case "Clock3s":
         return new OcaPropertyID(3, 3);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -27112,7 +27112,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Clock3s");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -27120,10 +27120,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
       } else     if (id.PropertyIndex == 2) {
@@ -27133,24 +27133,24 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Optional manager that collects all media clocks the device uses.  Must
   /// be instantiated once for every device that has more than one media
   /// clock object. In this context, "media clock" means an instance of
   /// OcaMediaClock, OcaMediaClock3, or any subclass of these classes.    If
-  /// instantiated, object number must be 7. 
+  /// instantiated, object number must be 7.
   /// </summary>
   public class OcaMediaClockManager : OcaMediaClockManagerBase, IRemoteObject
   {
@@ -27163,12 +27163,12 @@ namespace DeusO.AES70.Controller {
     public OcaMediaClockManagerProperties CreateProperties() {
       return new OcaMediaClockManagerProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaMediaClockManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaMediaClockManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaMediaClockManagerProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -27178,7 +27178,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -27191,7 +27191,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -27200,8 +27200,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaLibraryManager' /> will be
@@ -27209,7 +27209,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaLibraryManagerBase : OcaManagerBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -27217,7 +27217,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 8 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -27225,12 +27225,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaLibraryManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Adds a library to the device. Return value indicates whether the
     /// library was successfully added.
@@ -27240,27 +27240,27 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaLibVolType>(buffer, pos, Type);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32 ID;
       OCP1.DecodeUInt32(response.parameters.data, 0, out ID);
       return ID;
     }
-    
+
     /// <summary>
     /// Deletes a library from the device.
     /// </summary>
@@ -27269,24 +27269,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt32(buffer, pos, ID);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Returns the number of libraries of the given type that are
     /// instantiated in the device..
@@ -27296,27 +27296,27 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaLibVolType>(buffer, pos, Type);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt16 Count;
       OCP1.DecodeUInt16(response.parameters.data, 0, out Count);
       return Count;
     }
-    
+
     /// <summary>
     /// Returns the list of object numbers of libraries of libraries of the
     /// given type that are instantiated in the device.
@@ -27326,97 +27326,97 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaLibVolType>(buffer, pos, Type);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32[] Libraries;
       OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out Libraries);
       return Libraries;
     }
-    
+
     /// <summary>
     /// Return the identifier of the most recently applied patch. The return
     /// value indicates whether the method succeeded.
     /// </summary>
-    public async Task<System.UInt16> GetCurrentPatch()
+    public async Task<OcaLibVolIdentifier> GetCurrentPatch()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
-      System.UInt16 ID;
-      OCP1.DecodeUInt16(response.parameters.data, 0, out ID);
+
+      OcaLibVolIdentifier ID;
+      OcaLibVolIdentifier.OCP1Decode(response.parameters.data, 0, out ID);
       return ID;
     }
-    
+
     /// <summary>
     /// Apply a patch to the device.
     /// </summary>
-    public async Task SetCurrentPatch(System.UInt16 ID)
+    public async Task SetCurrentPatch(OcaLibVolIdentifier ID)
     {
       Parameters p;
       {
         uint bytes = 0;
-    
-        bytes += 2;
-    
+
+        bytes += 8;
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
-        pos = OCP1.EncodeUInt16(buffer, pos, ID);
-      
+
+        pos = OCP1.EncodeClass<OcaLibVolIdentifier>()(buffer, pos, ID);
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "PatchLibraries";
       if (id.PropertyIndex == 2)
         return "ParsetLibraries";
       if (id.PropertyIndex == 3)
         return "CurrentPatch";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaLibraryManagerBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "PatchLibraries":
         return new OcaPropertyID(3, 1);
@@ -27425,10 +27425,10 @@ namespace DeusO.AES70.Controller {
       case "CurrentPatch":
         return new OcaPropertyID(3, 3);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -27439,7 +27439,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("CurrentPatch");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -27447,31 +27447,31 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 3) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Optional manager for handling device presets -- patch and parset
   /// libraries.  May be instantiated once in any device.    If
-  /// instantiated, object number must be 8. 
+  /// instantiated, object number must be 8.
   /// </summary>
   public class OcaLibraryManager : OcaLibraryManagerBase, IRemoteObject
   {
@@ -27484,12 +27484,12 @@ namespace DeusO.AES70.Controller {
     public OcaLibraryManagerProperties CreateProperties() {
       return new OcaLibraryManagerProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaLibraryManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaLibraryManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaLibraryManagerProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -27499,7 +27499,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -27512,7 +27512,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -27521,8 +27521,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaAudioProcessingManager' /> will be
@@ -27530,7 +27530,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaAudioProcessingManagerBase : OcaManagerBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -27538,7 +27538,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 9 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -27546,20 +27546,20 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaAudioProcessingManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
-  
+
+
   }
-  
+
   /// <summary>
   /// Placeholder for optional manager that in future versions of the
   /// standard will hold various global audio processing parameters.  May be
   /// instantiated once in any device.    If instantiated, object number
-  /// must be 9. 
+  /// must be 9.
   /// </summary>
   public class OcaAudioProcessingManager : OcaAudioProcessingManagerBase, IRemoteObject
   {
@@ -27572,12 +27572,12 @@ namespace DeusO.AES70.Controller {
     public OcaAudioProcessingManagerProperties CreateProperties() {
       return new OcaAudioProcessingManagerProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaAudioProcessingManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaAudioProcessingManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaAudioProcessingManagerProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -27587,7 +27587,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -27600,7 +27600,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -27609,8 +27609,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaDeviceTimeManager' /> will be
@@ -27618,7 +27618,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDeviceTimeManagerBase : OcaManagerBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -27626,7 +27626,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 10 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -27634,12 +27634,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaDeviceTimeManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Get current value of device time-of-day clock. Return value indicates
     /// whether value was successfully retrieved.
@@ -27649,16 +27649,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt64 DeviceTime;
       OCP1.DecodeUInt64(response.parameters.data, 0, out DeviceTime);
       return DeviceTime;
     }
-    
+
     /// <summary>
     /// Set device time-of-day clock. Return value indicates whether value was
     /// successfully set. Not available if a time source is identified in
@@ -27669,24 +27669,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 8;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt64(buffer, pos, DeviceTime);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Returns list of object numbers of
     /// <see cref="DeusO.AES70.Controller.OcaTimeSource" /> instances in this
@@ -27698,16 +27698,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32[] TimeSourceONos;
       OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out TimeSourceONos);
       return TimeSourceONos;
     }
-    
+
     /// <summary>
     /// Retrieves ONo of current time source object, or zero if none. Return
     /// value indicates whether value was successfully retrieved.
@@ -27717,16 +27717,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32 TimeSourceONo;
       OCP1.DecodeUInt32(response.parameters.data, 0, out TimeSourceONo);
       return TimeSourceONo;
     }
-    
+
     /// <summary>
     /// Sets ONo of current time source object, or zero if none. Return value
     /// indicates whether value was successfully retrieved.
@@ -27736,57 +27736,57 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt32(buffer, pos, TimeSourceONo);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "TimeSources";
       if (id.PropertyIndex == 1)
         return "CurrentDeviceTimeSource";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaDeviceTimeManagerBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "TimeSources":
         return new OcaPropertyID(3, 1);
       case "CurrentDeviceTimeSource":
         return new OcaPropertyID(3, 1);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -27798,7 +27798,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("CurrentDeviceTimeSource");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -27806,10 +27806,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
       } else     if (id.PropertyIndex == 1) {
@@ -27817,18 +27817,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Manager that allows controlling and monitoring a device's time-of-day
   /// clock, and that collects the device's time source objects.  Must be
@@ -27852,12 +27852,12 @@ namespace DeusO.AES70.Controller {
     public OcaDeviceTimeManagerProperties CreateProperties() {
       return new OcaDeviceTimeManagerProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaDeviceTimeManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaDeviceTimeManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaDeviceTimeManagerProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -27867,7 +27867,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -27880,7 +27880,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -27889,8 +27889,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaTaskManager' /> will be
@@ -27898,7 +27898,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaTaskManagerBase : OcaManagerBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -27906,7 +27906,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 11 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -27914,12 +27914,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaTaskManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Controls all tasks in device. Return value indicates whether tasks
     /// were successfully controlled.
@@ -27929,24 +27929,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaTaskCommand>(buffer, pos, Command);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets value of property State. Return value indicates whether value was
     /// successfully retrieved.
@@ -27956,16 +27956,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaTaskManagerState State;
       OCP1.DecoderEnum8<OcaTaskManagerState>(response.parameters.data, 0, out State);
       return State;
     }
-    
+
     /// <summary>
     /// Gets list of ONos of tasks in device. Return value indicates whether
     /// list was successfully retrieved.
@@ -27975,16 +27975,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       Dictionary<System.UInt32, System.UInt32> Tasks;
       OCP1.DecoderMap<System.UInt32, System.UInt32>(OCP1.DecodeUInt32, OCP1.DecodeUInt32)(response.parameters.data, 0, out Tasks);
       return Tasks;
     }
-    
+
     /// <summary>
     /// Gets list of ONos of tasks in device. Return value indicates whether
     /// list was successfully retrieved.
@@ -27994,16 +27994,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       Dictionary<System.UInt16, System.UInt32> Groups;
       OCP1.DecoderMap<System.UInt16, System.UInt32>(OCP1.DecodeUInt16, OCP1.DecodeUInt32)(response.parameters.data, 0, out Groups);
       return Groups;
     }
-    
+
     /// <summary>
     /// Adds task slot to device. Return value indicates whether slot was
     /// successfully added. Not implemented if device does not use slots.
@@ -28013,24 +28013,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, SlotID);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Deletes task slot from device. Return value indicates whether slot was
     /// successfully deleted. Not implemented if device does not use slots.
@@ -28040,24 +28040,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, SlotID);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets value of property Slots. Return value indicates whether the value
     /// was successfully retrieved. Not implemented if device does not use
@@ -28068,24 +28068,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       Dictionary<System.UInt16, System.UInt16> Slots;
       OCP1.DecoderMap<System.UInt16, System.UInt16>(OCP1.DecodeUInt16, OCP1.DecodeUInt16)(response.parameters.data, 0, out Slots);
       return Slots;
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "State";
       if (id.PropertyIndex == 2)
@@ -28094,17 +28094,17 @@ namespace DeusO.AES70.Controller {
         return "TaskGroups";
       if (id.PropertyIndex == 4)
         return "Slots";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaTaskManagerBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "State":
         return new OcaPropertyID(3, 1);
@@ -28115,10 +28115,10 @@ namespace DeusO.AES70.Controller {
       case "Slots":
         return new OcaPropertyID(3, 4);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -28132,7 +28132,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Slots");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -28140,10 +28140,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
       } else     if (id.PropertyIndex == 2) {
@@ -28155,18 +28155,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Optional manager that collects
   /// <see cref="DeusO.AES70.Controller.OcaTask" /> and
@@ -28177,7 +28177,7 @@ namespace DeusO.AES70.Controller {
   /// offers global control over tasks in the device.  Device task
   /// processing state is Enabled by default. In Enabled state, tasks may be
   /// running.   Device task processing state may be Disabled by the
-  /// <see cref="DeusO.AES70.Controller.OcaTaskManager" /> Disable command. 
+  /// <see cref="DeusO.AES70.Controller.OcaTaskManager" /> Disable command.
   /// The Disable command will succeed only if no tasks are running.   Tasks
   /// may be stopped by:  passing the
   /// <see cref="DeusO.AES70.Controller.OcaTaskManager" /> a Stop or Abort
@@ -28203,12 +28203,12 @@ namespace DeusO.AES70.Controller {
     public OcaTaskManagerProperties CreateProperties() {
       return new OcaTaskManagerProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaTaskManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaTaskManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaTaskManagerProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -28218,7 +28218,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -28231,7 +28231,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -28240,8 +28240,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaCodingManager' /> will be
@@ -28249,7 +28249,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaCodingManagerBase : OcaManagerBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -28257,7 +28257,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 12 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -28265,12 +28265,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaCodingManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Retrieves the map of available encoding schemes, indexed by scheme ID.
     /// Return value indicates success of the retrieval.
@@ -28280,16 +28280,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       Dictionary<System.UInt16, System.String> Schemes;
       OCP1.DecoderMap<System.UInt16, System.String>(OCP1.DecodeUInt16, OCP1.DecodeString)(response.parameters.data, 0, out Schemes);
       return Schemes;
     }
-    
+
     /// <summary>
     /// Retrieves the map of available decoding schemes, indexed by scheme ID.
     /// Return value indicates success of the retrieval.
@@ -28299,49 +28299,49 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       Dictionary<System.UInt16, System.String> Schemes;
       OCP1.DecoderMap<System.UInt16, System.String>(OCP1.DecodeUInt16, OCP1.DecodeString)(response.parameters.data, 0, out Schemes);
       return Schemes;
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "AvailableEncodingSchemes";
       if (id.PropertyIndex == 2)
         return "AvailableDecodingSchemes";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaCodingManagerBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "AvailableEncodingSchemes":
         return new OcaPropertyID(3, 1);
       case "AvailableDecodingSchemes":
         return new OcaPropertyID(3, 2);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -28353,7 +28353,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("AvailableDecodingSchemes");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -28361,10 +28361,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
       } else     if (id.PropertyIndex == 2) {
@@ -28372,23 +28372,23 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// Optional manager that collects all media decoders/encoders (Codecs)
   /// which the device owns.  Must be instantiated in every device that
   /// implements more than one media encoding scheme and/or more than one
-  /// media decoding scheme.    If instantiated, object number must be 12. 
+  /// media decoding scheme.    If instantiated, object number must be 12.
   /// </summary>
   public class OcaCodingManager : OcaCodingManagerBase, IRemoteObject
   {
@@ -28401,12 +28401,12 @@ namespace DeusO.AES70.Controller {
     public OcaCodingManagerProperties CreateProperties() {
       return new OcaCodingManagerProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaCodingManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaCodingManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaCodingManagerProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -28416,7 +28416,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -28429,7 +28429,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -28438,8 +28438,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaDiagnosticManager' /> will be
@@ -28447,7 +28447,7 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaDiagnosticManagerBase : OcaManagerBase
   {
-  
+
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
     /// the object number, which identifies the instantiated object. This
@@ -28455,7 +28455,7 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 3, 13 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -28463,12 +28463,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaDiagnosticManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Retrieves a text description of the given object's lock status. Return
     /// value indicates success of the retrieval.
@@ -28478,37 +28478,37 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt32(buffer, pos, ONo);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.String StatusDescription;
       OCP1.DecodeString(response.parameters.data, 0, out StatusDescription);
       return StatusDescription;
     }
-    
-  
+
+
   }
-  
+
   /// <summary>
   /// Optional manager that provides application diagnostic aids. Unlike
   /// other manager classes,
   /// <see cref="DeusO.AES70.Controller.OcaDiagnosticManager" /> may be
   /// subclassed to provide proprietary application diagnostic enhancements.
   ///  May be instantiated once in any device.  If instantiated, object
-  /// number must be 13. 
+  /// number must be 13.
   /// </summary>
   public class OcaDiagnosticManager : OcaDiagnosticManagerBase, IRemoteObject
   {
@@ -28521,12 +28521,12 @@ namespace DeusO.AES70.Controller {
     public OcaDiagnosticManagerProperties CreateProperties() {
       return new OcaDiagnosticManagerProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaDiagnosticManager</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaDiagnosticManager(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaDiagnosticManagerProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -28536,7 +28536,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -28549,7 +28549,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -28558,8 +28558,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaNetworkSignalChannel' /> will be
@@ -28567,22 +28567,22 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaNetworkSignalChannelBase : OcaWorkerBase
   {
-  
+
     /// <summary>
     /// ID of this class
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 1, 6 };
-  
+
     /// <summary>
     /// Version number of this class
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaNetworkSignalChannelBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Adds the object number of the stream connector object to which this
     /// media port belongs, and specifies on what index of the stream
@@ -28594,26 +28594,26 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt32(buffer, pos, Connector);
         pos = OCP1.EncodeUInt16(buffer, pos, Index);
-      
+
         p = new Parameters(2, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the object number of the stream connector object to which this
     /// media port belongs, if any. If port does not belong to a stream
@@ -28624,16 +28624,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       Dictionary<System.UInt32, System.UInt16> ConnectorPins;
       OCP1.DecoderMap<System.UInt32, System.UInt16>(OCP1.DecodeUInt32, OCP1.DecodeUInt16)(response.parameters.data, 0, out ConnectorPins);
       return ConnectorPins;
     }
-    
+
     /// <summary>
     /// Gets the value of the IDAdvertised property. Return status indicates
     /// success of operation.
@@ -28643,16 +28643,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Byte[] IDAdvertised;
       OCP1.DecodeBlob(response.parameters.data, 0, out IDAdvertised);
       return IDAdvertised;
     }
-    
+
     /// <summary>
     /// Gets the object number of the stream network object to which this
     /// media port belongs. Return status indicates success of operation.
@@ -28662,16 +28662,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32 Network;
       OCP1.DecodeUInt32(response.parameters.data, 0, out Network);
       return Network;
     }
-    
+
     /// <summary>
     /// Gets the remote channel ID to which this channel is connected. Empty
     /// if the channel is not connected (at least not directly to another
@@ -28683,16 +28683,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Byte[] RemoteChannelID;
       OCP1.DecodeBlob(response.parameters.data, 0, out RemoteChannelID);
       return RemoteChannelID;
     }
-    
+
     /// <summary>
     /// Gets the value of the SourceOrSink property. Return status indicates
     /// success of operation.
@@ -28702,16 +28702,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaNetworkMediaSourceOrSink SourceOrSink;
       OCP1.DecoderEnum8<OcaNetworkMediaSourceOrSink>(response.parameters.data, 0, out SourceOrSink);
       return SourceOrSink;
     }
-    
+
     /// <summary>
     /// Gets the value of the Status property. Return status indicates success
     /// of operation.
@@ -28721,16 +28721,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaNetworkSignalChannelStatus Status;
       OCP1.DecoderEnum8<OcaNetworkSignalChannelStatus>(response.parameters.data, 0, out Status);
       return Status;
     }
-    
+
     /// <summary>
     /// Removes this channel from the passed stream connector. Return status
     /// indicates success of operation.
@@ -28740,24 +28740,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt32(buffer, pos, Connector);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Sets the value of the IDAdvertised property. Return status indicates
     /// success of operation.
@@ -28767,24 +28767,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthBlob(IDAdvertised);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeBlob(buffer, pos, IDAdvertised);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Sets the object number of the stream network object to which this
     /// media port belongs. Return status indicates success of operation. Only
@@ -28795,24 +28795,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt32(buffer, pos, Network);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Sets the remote channel ID to which this channel must be connected.
     /// Only used for channel-oriented connection management. For
@@ -28825,32 +28825,32 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthBlob(RemoteChannelID);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeBlob(buffer, pos, RemoteChannelID);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 3)
         return "ConnectorPins";
       if (id.PropertyIndex == 1)
@@ -28863,17 +28863,17 @@ namespace DeusO.AES70.Controller {
         return "SourceOrSink";
       if (id.PropertyIndex == 6)
         return "Status";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaNetworkSignalChannelBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "ConnectorPins":
         return new OcaPropertyID(3, 3);
@@ -28888,10 +28888,10 @@ namespace DeusO.AES70.Controller {
       case "Status":
         return new OcaPropertyID(3, 6);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -28907,7 +28907,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Status");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -28915,10 +28915,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 3) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
       } else     if (id.PropertyIndex == 1) {
@@ -28934,18 +28934,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// DEPRECATED CLASS Replaced by features of the
   /// <see cref="DeusO.AES70.OcaMediaSinkConnector" /> and
@@ -28958,7 +28958,7 @@ namespace DeusO.AES70.Controller {
   /// the appropriate <see cref="DeusO.AES70.Controller.OcaStreamNetwork" />
   /// object.  For channel-oriented media connection management, such as the
   /// Dante name-based routing mechanism, this worker will be linked only to
-  /// the <see cref="DeusO.AES70.Controller.OcaStreamNetwork" /> object. 
+  /// the <see cref="DeusO.AES70.Controller.OcaStreamNetwork" /> object.
   /// </summary>
   public class OcaNetworkSignalChannel : OcaNetworkSignalChannelBase, IRemoteObject
   {
@@ -28971,12 +28971,12 @@ namespace DeusO.AES70.Controller {
     public OcaNetworkSignalChannelProperties CreateProperties() {
       return new OcaNetworkSignalChannelProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaNetworkSignalChannel</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaNetworkSignalChannel(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaNetworkSignalChannelProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -28986,7 +28986,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -28999,7 +28999,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -29008,8 +29008,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaNetwork' /> will be
@@ -29017,24 +29017,24 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaNetworkBase : OcaAgentBase
   {
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 1 };
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaNetworkBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the network's link type (wired Ethernet, USB, etc.). Return
     /// status indicates whether the operation was successful.
@@ -29044,16 +29044,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaNetworkLinkType Type;
       OCP1.DecoderEnum8<OcaNetworkLinkType>(response.parameters.data, 0, out Type);
       return Type;
     }
-    
+
     /// <summary>
     /// Gets the network's IDAdvertised. Return status indicates whether the
     /// operation was successful.
@@ -29063,16 +29063,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Byte[] Name;
       OCP1.DecodeBlob(response.parameters.data, 0, out Name);
       return Name;
     }
-    
+
     /// <summary>
     /// Sets the network's IDAdvertised. Return status indicates whether the
     /// operation was successful.
@@ -29082,24 +29082,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthBlob(Name);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeBlob(buffer, pos, Name);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the network's ControlProtocol property. Return status indicates
     /// whether the operation was successful.
@@ -29109,16 +29109,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaNetworkControlProtocol Protocol;
       OCP1.DecoderEnum8<OcaNetworkControlProtocol>(response.parameters.data, 0, out Protocol);
       return Protocol;
     }
-    
+
     /// <summary>
     /// Gets the network's MediaProtocol property. This is a deprecated method
     /// that always returns the value NONE.
@@ -29128,16 +29128,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaNetworkMediaProtocol Protocol;
       OCP1.DecoderEnum8<OcaNetworkMediaProtocol>(response.parameters.data, 0, out Protocol);
       return Protocol;
     }
-    
+
     /// <summary>
     /// Retrieves the network's status. Return status indicates whether the
     /// status was successfully retrieved.
@@ -29147,16 +29147,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaNetworkStatus Status;
       OCP1.DecoderEnum8<OcaNetworkStatus>(response.parameters.data, 0, out Status);
       return Status;
     }
-    
+
     /// <summary>
     /// Retrieves network error statistics counter values. Return status
     /// indicates whether the values were successfully retrieved.
@@ -29166,16 +29166,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaNetworkStatistics Status;
       OcaNetworkStatistics.OCP1Decode(response.parameters.data, 0, out Status);
       return Status;
     }
-    
+
     /// <summary>
     /// Resets network error statistics counters. Return status indicates
     /// whether the counters were successfully reset.
@@ -29185,13 +29185,13 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the list of system interface IDs that this network is using.
     /// Return status indicates success of the operation.
@@ -29201,16 +29201,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaNetworkSystemInterfaceID[] Interfaces;
       OCP1.DecoderArray<OcaNetworkSystemInterfaceID>(OcaNetworkSystemInterfaceID.OCP1Decode)(response.parameters.data, 0, out Interfaces);
       return Interfaces;
     }
-    
+
     /// <summary>
     /// Sets the list of system interface IDs that this network will use.
     /// Return status indicates success of the operation. This method is not
@@ -29221,24 +29221,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthArray<OcaNetworkSystemInterfaceID>(OCP1.EncodedLengthClass<OcaNetworkSystemInterfaceID>())(Interfaces);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderArray<OcaNetworkSystemInterfaceID>(OCP1.EncodeClass<OcaNetworkSystemInterfaceID>())(buffer, pos, Interfaces);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Deprecated method. Always returns status INVALID_REQUEST. Media
     /// transport is now managed by the class OcaStreamNetwork.
@@ -29248,16 +29248,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32[] Ports;
       OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out Ports);
       return Ports;
     }
-    
+
     /// <summary>
     /// Start up this network.
     /// </summary>
@@ -29266,13 +29266,13 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Shut down this network.
     /// </summary>
@@ -29281,21 +29281,21 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "LinkType";
       if (id.PropertyIndex == 2)
@@ -29312,17 +29312,17 @@ namespace DeusO.AES70.Controller {
         return "MediaPorts";
       if (id.PropertyIndex == 8)
         return "Statistics";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaNetworkBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "LinkType":
         return new OcaPropertyID(3, 1);
@@ -29341,10 +29341,10 @@ namespace DeusO.AES70.Controller {
       case "Statistics":
         return new OcaPropertyID(3, 8);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -29362,7 +29362,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Statistics");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -29370,10 +29370,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
       } else     if (id.PropertyIndex == 2) {
@@ -29393,18 +29393,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// DEPRECATED CLASS Replaced by class
   /// <see cref="DeusO.AES70.Controller.OcaControlNetwork" /> in version 3
@@ -29426,12 +29426,12 @@ namespace DeusO.AES70.Controller {
     public OcaNetworkProperties CreateProperties() {
       return new OcaNetworkProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaNetwork</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaNetwork(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaNetworkProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -29441,7 +29441,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -29454,7 +29454,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -29463,8 +29463,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaRamper' /> will be
@@ -29472,24 +29472,24 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaRamperBase : OcaAgentBase
   {
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 3 };
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaRamperBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Executes the given ramper command. The return value indicates whether
     /// the command was successfully executed.
@@ -29499,24 +29499,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaRamperCommand>(buffer, pos, Command);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets current state of ramper. The return value indicates whether the
     /// state was successfully retrieved.
@@ -29526,16 +29526,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaRamperState State;
       OCP1.DecoderEnum8<OcaRamperState>(response.parameters.data, 0, out State);
       return State;
     }
-    
+
     /// <summary>
     /// Gets definition of ramped property. The return value indicates whether
     /// the object number was successfully retrieved.
@@ -29545,16 +29545,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaProperty property;
       OcaProperty.OCP1Decode(response.parameters.data, 0, out property);
       return property;
     }
-    
+
     /// <summary>
     /// Defines property to be ramped. The return value indicates whether the
     /// definition was successful.
@@ -29564,24 +29564,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 17;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeClass<OcaProperty>()(buffer, pos, property);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets ramper time mode (absolute or relative). The return value
     /// indicates whether the time mode was successfully retrieved.
@@ -29591,16 +29591,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaTimeMode TimeMode;
       OCP1.DecoderEnum8<OcaTimeMode>(response.parameters.data, 0, out TimeMode);
       return TimeMode;
     }
-    
+
     /// <summary>
     /// Sets ramper time mode (absolute or relative). The return value
     /// indicates whether the time mode was successfully set.
@@ -29610,24 +29610,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaTimeMode>(buffer, pos, TimeMode);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets ramp start time. The return value indicates whether the start
     /// time was successfully retrieved.
@@ -29637,16 +29637,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt64 StartTime;
       OCP1.DecodeUInt64(response.parameters.data, 0, out StartTime);
       return StartTime;
     }
-    
+
     /// <summary>
     /// Sets ramper start time. The return value indicates whether the start
     /// time was successfully set.
@@ -29656,24 +29656,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 8;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt64(buffer, pos, TimeMode);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets ramp duration. The return value indicates whether the duration
     /// was successfully retrieved.
@@ -29683,23 +29683,23 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       {
         p = response.parameters;
         uint pos = 0;
         byte count = p.count;
-    
+
         System.Single Duration = default(System.Single);
         System.Single miinDuration = default(System.Single);
         System.Single maxDuration = default(System.Single);
         do {
           if (count > 3)
             count = 3;
-    
+
           if (count == 0) break;
           pos = OCP1.DecodeSingle(p.data, pos, out Duration);
           if (count == 1) break;
@@ -29707,11 +29707,11 @@ namespace DeusO.AES70.Controller {
           if (count == 2) break;
           pos = OCP1.DecodeSingle(p.data, pos, out maxDuration);
         } while (false);
-    
+
         return new Arguments<System.Single, System.Single, System.Single>(count, Duration, miinDuration, maxDuration);
       }
     }
-    
+
     /// <summary>
     /// Sets ramp duration. The return value indicates whether the duration
     /// was successfully set.
@@ -29721,24 +29721,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeSingle(buffer, pos, Duration);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Retrieves interpolation law setting. The return value indicates
     /// whether the setting was successfully retrieved.
@@ -29748,16 +29748,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaRamperInterpolationLaw law;
       OCP1.DecoderEnum8<OcaRamperInterpolationLaw>(response.parameters.data, 0, out law);
       return law;
     }
-    
+
     /// <summary>
     /// Sets ramp interpolation law. The return value indicates whether the
     /// law was successfully set.
@@ -29767,24 +29767,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaRamperInterpolationLaw>(buffer, pos, law);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Retrieves ramp goal value. The return value indicates whether the
     /// duration was successfully retrieved.
@@ -29794,16 +29794,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Double goal;
       OCP1.DecodeDouble(response.parameters.data, 0, out goal);
       return goal;
     }
-    
+
     /// <summary>
     /// Sets ramp goal value. The return value indicates whether the duration
     /// was successfully set.
@@ -29813,32 +29813,32 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 8;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeDouble(buffer, pos, goal);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "State";
       if (id.PropertyIndex == 2)
@@ -29853,17 +29853,17 @@ namespace DeusO.AES70.Controller {
         return "InterpolationLaw";
       if (id.PropertyIndex == 7)
         return "Goal";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaRamperBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "State":
         return new OcaPropertyID(3, 1);
@@ -29880,10 +29880,10 @@ namespace DeusO.AES70.Controller {
       case "Goal":
         return new OcaPropertyID(3, 7);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -29900,7 +29900,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Goal");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -29908,10 +29908,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
       } else     if (id.PropertyIndex == 2) {
@@ -29929,18 +29929,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// DEPRECATED CLASS Replaced by
   /// <see cref="DeusO.AES70.Controller.OcaRamperTask" /> Agent that
@@ -29954,7 +29954,7 @@ namespace DeusO.AES70.Controller {
   /// signed integer targets, the ramping parameters are coerced to OcaInt64
   /// before comparing.  For boolean values, the the ramping parameters are
   /// coerced to OcaUint8. True is assigned the value One, False is assigned
-  /// the value Zero. 
+  /// the value Zero.
   /// </summary>
   public class OcaRamper : OcaRamperBase, IRemoteObject
   {
@@ -29967,12 +29967,12 @@ namespace DeusO.AES70.Controller {
     public OcaRamperProperties CreateProperties() {
       return new OcaRamperProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaRamper</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaRamper(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaRamperProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -29982,7 +29982,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -29995,7 +29995,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -30004,8 +30004,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaMediaClock' /> will be
@@ -30013,13 +30013,13 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaMediaClockBase : OcaAgentBase
   {
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 6 };
-  
+
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
@@ -30027,12 +30027,12 @@ namespace DeusO.AES70.Controller {
     /// property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaMediaClockBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the value of the Type property. The return value indicates
     /// whether the value was successfully retrieved.
@@ -30042,16 +30042,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaMediaClockType Type;
       OCP1.DecoderEnum8<OcaMediaClockType>(response.parameters.data, 0, out Type);
       return Type;
     }
-    
+
     /// <summary>
     /// Sets the value of the Type property. The return value indicates
     /// whether the value was successfully set. Optional method, may not be
@@ -30062,24 +30062,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaMediaClockType>(buffer, pos, Type);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the DomainID property. The return value indicates
     /// whether the value was successfully retrieved.
@@ -30089,16 +30089,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt16 ID;
       OCP1.DecodeUInt16(response.parameters.data, 0, out ID);
       return ID;
     }
-    
+
     /// <summary>
     /// Sets the value of the DomainID property. The return value indicates
     /// whether the value was successfully set. Optional method, may not be
@@ -30109,24 +30109,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, ID);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the list of supported sampling rates. The return value indicates
     /// whether the list was successfully retrieved.
@@ -30136,16 +30136,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaMediaClockRate[] ID;
       OCP1.DecoderArray<OcaMediaClockRate>(OcaMediaClockRate.OCP1Decode)(response.parameters.data, 0, out ID);
       return ID;
     }
-    
+
     /// <summary>
     /// Gets the current sampling rate. The return value indicates whether the
     /// value was successfully retrieved.
@@ -30155,16 +30155,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaMediaClockRate rate;
       OcaMediaClockRate.OCP1Decode(response.parameters.data, 0, out rate);
       return rate;
     }
-    
+
     /// <summary>
     /// Sets the sampling rate. The return value indicates whether the rate
     /// was successfully set.
@@ -30174,24 +30174,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 16;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeClass<OcaMediaClockRate>()(buffer, pos, rate);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the current media clock lock state. The return value indicates
     /// whether the value was successfully retrieved.
@@ -30201,24 +30201,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaMediaClockLockState state;
       OCP1.DecoderEnum8<OcaMediaClockLockState>(response.parameters.data, 0, out state);
       return state;
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 1)
         return "Type";
       if (id.PropertyIndex == 2)
@@ -30229,17 +30229,17 @@ namespace DeusO.AES70.Controller {
         return "CurrentRate";
       if (id.PropertyIndex == 5)
         return "LockState";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaMediaClockBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "Type":
         return new OcaPropertyID(3, 1);
@@ -30252,10 +30252,10 @@ namespace DeusO.AES70.Controller {
       case "LockState":
         return new OcaPropertyID(3, 5);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -30268,7 +30268,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("LockState");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -30276,10 +30276,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 1) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
       } else     if (id.PropertyIndex == 2) {
@@ -30289,18 +30289,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// DEPRECATED CLASS Replaced by
   /// <see cref="DeusO.AES70.Controller.OcaMediaClock3" /> A media clock,
@@ -30317,12 +30317,12 @@ namespace DeusO.AES70.Controller {
     public OcaMediaClockProperties CreateProperties() {
       return new OcaMediaClockProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaMediaClock</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaMediaClock(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaMediaClockProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -30332,7 +30332,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -30345,7 +30345,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -30354,8 +30354,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaStreamNetwork' /> will be
@@ -30363,24 +30363,24 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaStreamNetworkBase : OcaAgentBase
   {
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 10 };
-  
+
     /// <summary>
     /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaStreamNetworkBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Gets the network's link type (wired Ethernet, USB, etc.). Return
     /// status indicates whether the operation was successful.
@@ -30390,16 +30390,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaNetworkLinkType Type;
       OCP1.DecoderEnum8<OcaNetworkLinkType>(response.parameters.data, 0, out Type);
       return Type;
     }
-    
+
     /// <summary>
     /// Gets the network's IDAdvertised. Return status indicates whether the
     /// operation was successful.
@@ -30409,16 +30409,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Byte[] Name;
       OCP1.DecodeBlob(response.parameters.data, 0, out Name);
       return Name;
     }
-    
+
     /// <summary>
     /// Sets the network's IDAdvertised. Return status indicates whether the
     /// operation was successful.
@@ -30428,24 +30428,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthBlob(Name);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeBlob(buffer, pos, Name);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the network's ControlProtocol property. Return status indicates
     /// whether the operation was successful.
@@ -30455,16 +30455,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaNetworkControlProtocol Protocol;
       OCP1.DecoderEnum8<OcaNetworkControlProtocol>(response.parameters.data, 0, out Protocol);
       return Protocol;
     }
-    
+
     /// <summary>
     /// Gets the network's MediaProtocol property. Return status indicates
     /// whether the operation was successful.
@@ -30474,16 +30474,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaNetworkMediaProtocol Protocol;
       OCP1.DecoderEnum8<OcaNetworkMediaProtocol>(response.parameters.data, 0, out Protocol);
       return Protocol;
     }
-    
+
     /// <summary>
     /// Retrieves the network's status. Return status indicates whether the
     /// status was successfully retrieved.
@@ -30493,16 +30493,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaNetworkStatus Status;
       OCP1.DecoderEnum8<OcaNetworkStatus>(response.parameters.data, 0, out Status);
       return Status;
     }
-    
+
     /// <summary>
     /// Retrieves network error statistics counter values. Return status
     /// indicates whether the values were successfully retrieved.
@@ -30512,16 +30512,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaNetworkStatistics Status;
       OcaNetworkStatistics.OCP1Decode(response.parameters.data, 0, out Status);
       return Status;
     }
-    
+
     /// <summary>
     /// Resets network error statistics counters. Return status indicates
     /// whether the counters were successfully reset.
@@ -30531,13 +30531,13 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the list of system interface IDs that this network is using.
     /// Return status indicates success of the operation.
@@ -30547,16 +30547,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaNetworkSystemInterfaceID[] Interfaces;
       OCP1.DecoderArray<OcaNetworkSystemInterfaceID>(OcaNetworkSystemInterfaceID.OCP1Decode)(response.parameters.data, 0, out Interfaces);
       return Interfaces;
     }
-    
+
     /// <summary>
     /// Sets the list of system interface IDs that this network will use.
     /// Return status indicates success of the operation. This method is not
@@ -30567,24 +30567,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthArray<OcaNetworkSystemInterfaceID>(OCP1.EncodedLengthClass<OcaNetworkSystemInterfaceID>())(Interfaces);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderArray<OcaNetworkSystemInterfaceID>(OCP1.EncodeClass<OcaNetworkSystemInterfaceID>())(buffer, pos, Interfaces);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the list of object numbers of Source
     /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> objects owned
@@ -30603,16 +30603,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32[] StreamConnectors;
       OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out StreamConnectors);
       return StreamConnectors;
     }
-    
+
     /// <summary>
     /// Sets the list of object numbers of Source
     /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> objects owned
@@ -30631,24 +30631,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2 + (uint)StreamConnectors.Length * 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderArray<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, StreamConnectors);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the list of object numbers of Sink
     /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> objects owned
@@ -30667,16 +30667,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32[] StreamConnectors;
       OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out StreamConnectors);
       return StreamConnectors;
     }
-    
+
     /// <summary>
     /// Sets the list of object numbers of Sink
     /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> objects owned
@@ -30695,24 +30695,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2 + (uint)StreamConnectors.Length * 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderArray<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, StreamConnectors);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the list of object numbers of Source
     /// <see cref="DeusO.AES70.Controller.OcaNetworkSignalChannel" /> objects
@@ -30731,16 +30731,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32[] SignalChannels;
       OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out SignalChannels);
       return SignalChannels;
     }
-    
+
     /// <summary>
     /// Sets the list of object numbers of Source
     /// <see cref="DeusO.AES70.Controller.OcaNetworkSignalChannel" /> objects
@@ -30759,24 +30759,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2 + (uint)SignalChannels.Length * 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderArray<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, SignalChannels);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 16), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the list of object numbers of Sink
     /// <see cref="DeusO.AES70.Controller.OcaNetworkSignalChannel" /> objects
@@ -30795,16 +30795,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 17), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32[] SignalChannels;
       OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out SignalChannels);
       return SignalChannels;
     }
-    
+
     /// <summary>
     /// Sets the list of object numbers of Sink
     /// <see cref="DeusO.AES70.Controller.OcaNetworkSignalChannel" /> objects
@@ -30823,24 +30823,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2 + (uint)SignalChannels.Length * 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderArray<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, SignalChannels);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 18), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Start up this network.
     /// </summary>
@@ -30849,13 +30849,13 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 19), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Shut down this network.
     /// </summary>
@@ -30864,21 +30864,21 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 20), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 3)
         return "ControlProtocol";
       if (id.PropertyIndex == 2)
@@ -30901,17 +30901,17 @@ namespace DeusO.AES70.Controller {
         return "StreamConnectorsSource";
       if (id.PropertyIndex == 6)
         return "SystemInterfaces";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaStreamNetworkBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "ControlProtocol":
         return new OcaPropertyID(3, 3);
@@ -30936,10 +30936,10 @@ namespace DeusO.AES70.Controller {
       case "SystemInterfaces":
         return new OcaPropertyID(3, 6);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -30960,7 +30960,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("SystemInterfaces");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -30968,10 +30968,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 3) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
       } else     if (id.PropertyIndex == 2) {
@@ -30997,18 +30997,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// DEPRECATED CLASS Replaced by class
   /// <see cref="DeusO.AES70.Controller.OcaMediaTransportNetwork" /> in
@@ -31031,12 +31031,12 @@ namespace DeusO.AES70.Controller {
     public OcaStreamNetworkProperties CreateProperties() {
       return new OcaStreamNetworkProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaStreamNetwork</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaStreamNetwork(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaStreamNetworkProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -31046,7 +31046,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -31059,7 +31059,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -31068,8 +31068,8 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
-  
+
+
   /// <summary>
   /// Internal base class which implements the class hierarchy defined
   /// by OCA. Only sub-classes of type <see cref='OcaStreamConnector' /> will be
@@ -31077,22 +31077,22 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class OcaStreamConnectorBase : OcaAgentBase
   {
-  
+
     /// <summary>
     /// ID of this class
     /// </summary>
     public static readonly new System.UInt16[] ClassID = { 1, 2, 11 };
-  
+
     /// <summary>
     /// Version number of this class
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
-  
+
     /// <summary>
     /// Not used directly.
     /// </summary>
     public OcaStreamConnectorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Connects a stream to this connector. Return status indicates success
     /// of operation.
@@ -31102,27 +31102,27 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += Stream.OCP1EncodedLength();
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeClass<OcaStream>()(buffer, pos, Stream);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt16 Index;
       OCP1.DecodeUInt16(response.parameters.data, 0, out Index);
       return Index;
     }
-    
+
     /// <summary>
     /// Disconnects a stream from this connector. Return status indicates
     /// success of operation.
@@ -31132,24 +31132,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 2;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt16(buffer, pos, StreamID);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Gets the value of the IDAdvertised property. Return status indicates
     /// success of operation.
@@ -31159,16 +31159,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.Byte[] IDAdvertised;
       OCP1.DecodeBlob(response.parameters.data, 0, out IDAdvertised);
       return IDAdvertised;
     }
-    
+
     /// <summary>
     /// Gets the object number of the
     /// <see cref="DeusO.AES70.Controller.OcaStreamNetwork" /> object to which
@@ -31179,16 +31179,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       System.UInt32 Network;
       OCP1.DecodeUInt32(response.parameters.data, 0, out Network);
       return Network;
     }
-    
+
     /// <summary>
     /// Gets the list of object numbers of
     /// <see cref="DeusO.AES70.Controller.OcaNetworkSignalChannel" /> objects
@@ -31200,16 +31200,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       Dictionary<System.UInt16, System.UInt32> Pins;
       OCP1.DecoderMap<System.UInt16, System.UInt32>(OCP1.DecodeUInt16, OCP1.DecodeUInt32)(response.parameters.data, 0, out Pins);
       return Pins;
     }
-    
+
     /// <summary>
     /// Gets the value of the SourceOrSink property. Return status indicates
     /// success of operation.
@@ -31219,16 +31219,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaNetworkMediaSourceOrSink SourceOrSink;
       OCP1.DecoderEnum8<OcaNetworkMediaSourceOrSink>(response.parameters.data, 0, out SourceOrSink);
       return SourceOrSink;
     }
-    
+
     /// <summary>
     /// Gets the value of the Status property. Return status indicates success
     /// of operation.
@@ -31238,16 +31238,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       OcaStreamConnectorStatus Status;
       OCP1.DecoderEnum8<OcaStreamConnectorStatus>(response.parameters.data, 0, out Status);
       return Status;
     }
-    
+
     /// <summary>
     /// Gets the map of <see cref="DeusO.AES70.OcaStream" /> items connected
     /// to this connector. Return status indicates success of operation.
@@ -31257,16 +31257,16 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
       Dictionary<System.UInt16, OcaStream> Streams;
       OCP1.DecoderMap<System.UInt16, OcaStream>(OCP1.DecodeUInt16, OcaStream.OCP1Decode)(response.parameters.data, 0, out Streams);
       return Streams;
     }
-    
+
     /// <summary>
     /// Sets the value of the IDAdvertised property. Return status indicates
     /// success of operation.
@@ -31276,24 +31276,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += OCP1.EncodedLengthBlob(IDAdvertised);
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeBlob(buffer, pos, IDAdvertised);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Sets the object number of the
     /// <see cref="DeusO.AES70.Controller.OcaStreamNetwork" /> object to which
@@ -31305,24 +31305,24 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 4;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncodeUInt32(buffer, pos, Network);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
+
     /// <summary>
     /// Sets the value of the SourceOrSink property. Return status indicates
     /// success of operation. Only implemented for reconfigurable devices.
@@ -31334,32 +31334,32 @@ namespace DeusO.AES70.Controller {
       Parameters p;
       {
         uint bytes = 0;
-    
+
         bytes += 1;
-    
+
         byte[] buffer = new byte[bytes];
         uint pos = 0;
-    
+
         pos = OCP1.EncoderEnum8<OcaNetworkMediaSourceOrSink>(buffer, pos, SourceOrSink);
-      
+
         p = new Parameters(1, buffer);
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
-    
+
       if (response.status != OcaStatus.OK) {
         throw new CommandError(response.status);
       }
-    
+
     }
-    
-  
+
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
     public override string GetOcaPropertyName(OcaPropertyID id) {
       if (id.DefLevel > 3) return null;
       if (id.DefLevel < 3) return base.GetOcaPropertyName(id);
-  
+
       if (id.PropertyIndex == 2)
         return "IDAdvertised";
       if (id.PropertyIndex == 1)
@@ -31372,17 +31372,17 @@ namespace DeusO.AES70.Controller {
         return "Status";
       if (id.PropertyIndex == 4)
         return "Streams";
-  
+
       return null;
     }
-  
+
     /// <summary>
     /// Returns the <see cref="OcaPropertyID" /> for a given <c>name</c>.
     /// If the a property with the given name does not exist, <c>null</c> is
     /// returned. See <seealso cref='OcaStreamConnectorBase.GetOcaPropertyName(OcaPropertyID)' />.
     /// </summary>
     public override OcaPropertyID? GetOcaPropertyID(string name) {
-  
+
       switch (name) {
       case "IDAdvertised":
         return new OcaPropertyID(3, 2);
@@ -31397,10 +31397,10 @@ namespace DeusO.AES70.Controller {
       case "Streams":
         return new OcaPropertyID(3, 4);
       }
-      
+
       return base.GetOcaPropertyID(name);
     }
-  
+
     /// <summary>
     /// Returns the list of all OCA property names which can be
     /// requested from the device. Specifically, for each of them
@@ -31416,7 +31416,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Streams");
       return ret;
     }
-  
+
     /// <summary>
     /// Returns <c>true</c> or <c>false</c> depending on whether or not
     /// the given property exists and is implemented by the remote object.
@@ -31424,10 +31424,10 @@ namespace DeusO.AES70.Controller {
     public async override Task<bool> PropertyExists(OcaPropertyID id) {
       if (id.DefLevel > 3) return false;
       if (id.DefLevel < 3) return await base.PropertyExists(id);
-  
+
       Response response;
       Parameters p = new Parameters();
-      
+
       if (id.PropertyIndex == 2) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
       } else     if (id.PropertyIndex == 1) {
@@ -31443,18 +31443,18 @@ namespace DeusO.AES70.Controller {
       } else     {
         return false;
       }
-  
+
       if (response.status == OcaStatus.OK) {
         return true;
       } else if (response.status == OcaStatus.NotImplemented) {
         return false;
       }
-  
+
       throw new CommandError(response.status);
     }
-  
+
   }
-  
+
   /// <summary>
   /// DEPRECATED CLASS Replaced by the
   /// <see cref="DeusO.AES70.OcaMediaSinkConnector" /> and
@@ -31486,7 +31486,7 @@ namespace DeusO.AES70.Controller {
   /// change, the <see cref="DeusO.AES70.Controller.OcaStreamConnector" />
   /// object must register itself with the given stream network object via
   /// some internal means.  This class may be subclassed to support various
-  /// network types.  
+  /// network types.
   /// </summary>
   public class OcaStreamConnector : OcaStreamConnectorBase, IRemoteObject
   {
@@ -31499,12 +31499,12 @@ namespace DeusO.AES70.Controller {
     public OcaStreamConnectorProperties CreateProperties() {
       return new OcaStreamConnectorProperties(this);
     }
-  
+
     /// <summary>
     /// Constructor for a <c>OcaStreamConnector</c> with the given <c>ObjectNumber</c> and <c>Device</c>.
     /// </summary>
     public OcaStreamConnector(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
-  
+
     /// <summary>
     /// Creates a <see cref='OcaStreamConnectorProperties' /> instance for
     /// this object. This is a low-level method, use
@@ -31514,7 +31514,7 @@ namespace DeusO.AES70.Controller {
     ObjectPropertiesBase IRemoteObject.CreateProperties() {
       return (ObjectPropertiesBase)CreateProperties();
     }
-  
+
     /// <summary>
     /// Creates a properties object corresponding to this class. It will also
     /// synchronize all properties, i.e. fetch them and keep them updated using
@@ -31527,7 +31527,7 @@ namespace DeusO.AES70.Controller {
       await Task.WhenAll(p.SynchronizeAllProperties());
       return p;
     }
-  
+
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
@@ -31536,12 +31536,12 @@ namespace DeusO.AES70.Controller {
       return (ObjectPropertiesBase)p;
     }
   }
-  
+
   /// <summary>
   /// Class which contains a factory for all control classes defined in the standard.
   /// </summary>
   public static class OCC {
-  
+
     /// <summary>
     /// Factory function which can be used to create objects of a given class.
     /// This is the default set for <see cref='Device.AddFactory' />.
