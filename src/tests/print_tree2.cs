@@ -28,7 +28,8 @@ public class PrintTree2 : DeviceTest {
             fail(String.Format("Could not fetch property {0} in {1}, but PropertyExists returned true.",
                                entry.Key, o));
         }
-        Console.WriteLine("\tProperty {0} : {1}", entry.Key, entry.Value);
+        if (exists)
+          Console.WriteLine("\tProperty {0} : {1}", entry.Key, entry.Value);
       }
     }
   }
