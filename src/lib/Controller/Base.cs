@@ -222,8 +222,8 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     protected void RegisterPropertyChanged() {
       int count = System.Threading.Interlocked.Increment(ref HandlerCount);
-      if (count == 1 && this is OcaRootProperties) {
-        ((OcaRoot)o).OcaPropertyChanged += this.OcaPropertyChangedHandler;
+      if (count == 1 && this is OcaRootPropertiesBase) {
+        ((OcaRootBase)o).OcaPropertyChanged += this.OcaPropertyChangedHandler;
       }
     }
 
@@ -232,8 +232,8 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     protected void UnregisterPropertyChanged() {
       int count = System.Threading.Interlocked.Decrement(ref HandlerCount);
-      if (count == 0 && this is OcaRootProperties) {
-        ((OcaRoot)o).OcaPropertyChanged -= this.OcaPropertyChangedHandler;
+      if (count == 0 && this is OcaRootPropertiesBase) {
+        ((OcaRootBase)o).OcaPropertyChanged -= this.OcaPropertyChangedHandler;
       }
     }
 
