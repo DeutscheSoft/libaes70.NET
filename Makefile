@@ -23,25 +23,32 @@ MONO = mono -O=-all -runtime=v4.5 --debug
 docs/AES70.xml:
 	$(MCS) $(LIBRARY_FILES) /doc:docs/AES70.xml -t:library
 
-doc: build/AES70.dll docs/AES70.xml
+doc: build/AES70.dll docs/AES70.xml build
 	monodocer -assembly:build/AES70.dll -importslashdoc:docs/AES70.xml -path:docs/xml -pretty
 	mdoc export-html -o docs/html docs/xml
 
-build/AES70.dll: $(LIBRARY_FILES) Makefile
+build/AES70.dll: $(LIBRARY_FILES) Makefile build
 	$(MCS) -t:library $(LIBRARY_FILES) -out:$@
 
-build/AES70TestHelpers.dll: build/AES70.dll $(TEST_LIBRARY_FILES) Makefile
+build/AES70TestHelpers.dll: build/AES70.dll $(TEST_LIBRARY_FILES) Makefile build
 	$(MCS) -r:build/AES70.dll -t:library $(TEST_LIBRARY_FILES) -out:$@
 
 libraries: build/AES70.dll build/AES70TestHelpers.dll
 
-build/encoding_tests.exe: libraries src/tests/SimpleEncodingTest.cs Makefile
+build/encoding_tests.exe: libraries src/tests/SimpleEncodingTest.cs Makefile build
 	$(MCS) -r:build/AES70.dll -r:build/AES70TestHelpers.dll src/tests/SimpleEncodingTest.cs -out:$@
 
-build/connect.exe: libraries $(TEST_FILES) src/tests/connect.cs Makefile
+build/connect.exe: libraries $(TEST_FILES) src/tests/connect.cs Makefile build
 	$(MCS) -r:build/AES70.dll -r:build/AES70TestHelpers.dll $(TEST_FILES) src/tests/connect.cs -out:$@
 
+build:
+	mkdir -p $@
+
+build/%.exe: examples/%.cs Makefile libraries build
+	$(MCS) -r:build/AES70.dll $< -out:$@
+
 tests: build/encoding_tests.exe build/connect.exe
+examples: build/examples/print_changes.exe
 
 verify: tests
 	mono -O=-all build/encoding_tests.exe
