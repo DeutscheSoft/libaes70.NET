@@ -16150,13 +16150,13 @@ namespace DeusO.AES70.Controller {
     /// Fetch all members of this block and construct
     /// objects of the corresponding class for them.
     /// </summary>
-    public async Task<OcaRoot[]> GetChildren() {
+    public async Task<IRemoteObject[]> GetChildren() {
       var members = await GetMembers();
 
-      var children = new OcaRoot[members.Length];
+      var children = new IRemoteObject[members.Length];
 
       for (int i = 0; i < members.Length; i++) {
-        children[i] = (OcaRoot)device.CreateObject(members[i]);
+        children[i] = device.CreateObject(members[i]);
       }
 
       return children;
