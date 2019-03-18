@@ -60,6 +60,11 @@ of the property is received from the device.
 
 The library contains documentation comments which are compatible with Visual Studio.
 
+## Examples
+
+There are simple usage examples which can be found in `examples/`. They cover
+basic use-cases of this library.
+
 ## Building
 
 This repository contains both a visual studio solution for building the library itself, all tests
