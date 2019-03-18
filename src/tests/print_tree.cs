@@ -29,7 +29,8 @@ public class PrintTree1 : DeviceTest {
           else if (val == null && exists)
             fail(String.Format("Could not fetch property {0} in {1}, but PropertyExists returned true.",
                                name, o));
-          Console.WriteLine("\tProperty {0} : {1}", name, val);
+          if (exists)
+            Console.WriteLine("\tProperty {0} : {1}", name, val);
         } else {
           fail(String.Format("Could not find property {0}", name));
         }
