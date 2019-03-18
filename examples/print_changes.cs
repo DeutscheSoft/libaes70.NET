@@ -35,6 +35,8 @@ namespace PrintChanges
         {
             Device device = await Device.Connect(ip, port);
 
+            device.SetKeepaliveInterval(1000);
+
             device.OnClose += this.device_closed;
 
             ObjectTree tree = await device.GetAllObjects();
