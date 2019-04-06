@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Threading.Tasks;
+using System.Linq;
 
 namespace DeusO.AES70.Controller {
 
@@ -317,8 +318,8 @@ namespace DeusO.AES70.Controller {
   /// This tree implements <see cref="IEnumerable&lt;IRemoteObject&gt;" />. The iteration
   /// traverses the tree in depth-first order.
   /// </remarks>
-  public class ObjectTree : IEnumerable<ObjectTree> {
-
+  public class ObjectTree : IEnumerable<ObjectTree>
+  {
     /// <summary>
     /// The parent node. If parent is null, this is the root node.
     /// </summary>
@@ -337,6 +338,105 @@ namespace DeusO.AES70.Controller {
 
     private ObjectPropertiesBase _properties; 
     private TaskCompletionSource<ObjectPropertiesBase> _properties_source;
+
+    private Dictionary<string, ObjectTree> _rolemap;
+    private TaskCompletionSource<Dictionary<string, ObjectTree>> _rolemap_source;
+
+    /// <summary>
+    /// Returns a map of Role names to child objects. Children with duplicate
+    /// role names will have numbers appended to their role names in order to
+    /// make them unique.
+    /// </summary>
+    /// <returns></returns>
+    public async Task<Dictionary<string, ObjectTree>> FetchRoleMap()
+    {
+      Dictionary<string, ObjectTree> map = _rolemap;
+
+      if (map != null)
+        return map;
+
+      TaskCompletionSource<Dictionary<string, ObjectTree>> tmp;
+
+      lock (this)
+      {
+        tmp = _rolemap_source;
+
+        if (tmp == null)
+          _rolemap_source = new TaskCompletionSource<Dictionary<string, ObjectTree>>();
+      }
+
+      if (tmp != null)
+        return await tmp.Task;
+
+      _rolemap = new Dictionary<string, ObjectTree>();
+
+      if (Children.Count > 0)
+      {
+        List<Task<string>> tasks = new List<Task<string>>();
+        string[] role_names = new string[Children.Count];
+
+        foreach (ObjectTree child in Children)
+        {
+          Task<string> task = (child.Item as OcaRootBase).GetRole();
+          tasks.Add(task);
+        }
+
+        await Task.WhenAll(tasks);
+
+        int index = 0;
+        foreach (Task<string> task in tasks)
+        {
+          string name = task.Result;
+
+          for (int j = 0; _rolemap.ContainsKey(name); j++)
+          {
+            name = task.Result + j;
+          }
+
+          _rolemap.Add(name, Children[index++]);
+        }
+      }
+
+      return _rolemap;
+    }
+
+    /// <summary>
+    /// Tries to locate an object with the given path. The path consists of a
+    /// series of Role names.
+    /// Returns null if no object with the given path name can be found, or if the
+    /// type of the object found is not compatible with the type parameter T.
+    /// </summary>
+    /// <typeparam name="T">The object type, e.g. <see cref="OcaGain"/></typeparam>
+    /// <param name="path">The path name.</param>
+    /// <returns></returns>
+    public async Task<T> FindObject<T>(IEnumerable<string> path) where T : ObjectBase
+    {
+      foreach (string role in path)
+      {
+        Dictionary<string, ObjectTree> map = await FetchRoleMap();
+
+        if (map.ContainsKey(role))
+          return await map[role].FindObject<T>(path.Skip(1));
+
+        return null;
+      }
+
+      return Item as T;
+    }
+
+    /// <summary>
+    /// Tries to locate an object with the given path. The path consists of a
+    /// series of Role names.
+    /// Returns null if no object with the given path name can be found, or if the
+    /// type of the object found is not compatible with the type parameter T.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="path"></param>
+    /// <returns></returns>
+    public async Task<T> FindObject<T>(params string[] path) where T : ObjectBase
+    {
+      return await FindObject<T>(new ArraySegment<string>(path));
+    }
 
     /// <summary>
     /// Fetch the ObjectProperties of <see cref="Item" />. The properties object
