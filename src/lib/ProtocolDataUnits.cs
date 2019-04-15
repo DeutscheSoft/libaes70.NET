@@ -758,6 +758,12 @@ namespace DeusO.AES70 {
       return GetLength();
     }
 
+    public async Task<uint> WriteAsync(System.Net.Sockets.UdpClient client) {
+      if (pos != 0) Compact();
+      await client.SendAsync(buffer, (int)GetLength());
+      return GetLength();
+    }
+
     public async Task<int> ReadAsync(System.IO.Stream stream) {
       int written = await stream.ReadAsync(buffer, (int)end, (int)GetSpace());
       end += (uint)written;
@@ -802,6 +808,13 @@ namespace DeusO.AES70 {
     /// </summary>
     public void Feed(byte[] data) {
       buffer = buffer.Append(new byte_buffer(data));
+    }
+
+    /// <summary>
+    /// Returns the number of bytes stored in the buffer.
+    /// </summary>
+    public uint GetLength() {
+      return buffer.GetLength();
     }
     
     /// <summary>
@@ -1053,6 +1066,29 @@ namespace DeusO.AES70 {
 
       try {
         return tmp.WriteAsync(stream);
+      } catch (Exception) {
+        lock (this)
+        {
+          buffer = tmp.Append(buffer);
+        }
+        throw;
+      }
+    }
+
+    public Task<uint> WriteAsync(System.Net.Sockets.UdpClient client) {
+      byte_buffer tmp;
+
+      lock (this)
+      {
+        tmp = buffer;
+
+        if (tmp.GetLength() == 0) return Task.FromResult(0u);
+
+        buffer = new byte_buffer();
+      }
+
+      try {
+        return tmp.WriteAsync(client);
       } catch (Exception) {
         lock (this)
         {

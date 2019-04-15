@@ -11,10 +11,29 @@ namespace ConnectTest
     {
         public static void Main(string[] argv)
         {
-            IPAddress ip = IPAddress.Parse(argv[0]);
-            int port = int.Parse(argv[1]);
+            for (int i = 0; i < argv.Length; i++)
+            {
+              string[] tmp = argv[i].Split(':');
 
-            RunTests.run_tests(ip, port);
+              IPAddress ip;
+              int port;
+              string type;
+
+              if (tmp.Length == 2)
+              {
+                ip = IPAddress.Parse(tmp[0]);
+                port = int.Parse(tmp[1]);
+                type = "tcp";
+              }
+              else
+              {
+                type = tmp[0];
+                ip = IPAddress.Parse(tmp[1]);
+                port = int.Parse(tmp[2]);
+              }
+
+              RunTests.run_tests(ip, port, type);
+            }
         }
     }
 }

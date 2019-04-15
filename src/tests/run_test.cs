@@ -25,11 +25,20 @@ public class DeviceTest {
     Closed = null;
   }
 
-  public virtual async Task Run(IPAddress ip, int port) {
+  public virtual async Task Run(IPAddress ip, int port, string type = "tcp") {
     Device device = null;
 
     try {
-      Task<Device> connect_t = Device.Connect(ip, port);
+      Task<Device> connect_t;
+
+      if (type == "tcp") {
+        connect_t = Device.Connect(ip, port);
+      } else if (type == "udp") {
+        connect_t = Device.ConnectUDP(ip, port);
+      } else {
+        fail("Unknown type.");
+        return;
+      }
 
       await Task.WhenAny(connect_t, Task.Delay(2000));
 
@@ -92,22 +101,22 @@ public static class RunTests {
     return types.Where(t => t.IsSubclassOf(TestType));
   }
 
-  private static void run_test(DeviceTest test, IPAddress ip, int port) {
+  private static void run_test(DeviceTest test, IPAddress ip, int port, string type) {
     Console.WriteLine("Running test {0}.", test);
     for (int i = 0; i < test.repeat; i++) {
-      test.Run(ip, port).Wait();
+      test.Run(ip, port, type).Wait();
     }
     Console.WriteLine("Test {0} done.", test);
   }
 
-  public static void run_tests(IPAddress ip, int port) {
-    Console.WriteLine("Testing against device {0} : {1}", ip, port);
+  public static void run_tests(IPAddress ip, int port, string type) {
+    Console.WriteLine("Testing against device {0} : {1} ({2})", ip, port, type);
 
-    run_test(new DeviceTest(), ip, port);
+    run_test(new DeviceTest(), ip, port, type);
 
     foreach (Type Test in FindAllTests()) {
       DeviceTest test = (DeviceTest)System.Activator.CreateInstance(Test);
-      run_test(test, ip, port);
+      run_test(test, ip, port, type);
     }
   }
 

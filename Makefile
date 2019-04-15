@@ -20,6 +20,8 @@ DATE=`date +%F`
 MCS = mcs -debug
 MONO = mono -O=-all -runtime=v4.5 --debug
 
+all: tests
+
 docs/AES70.xml:
 	$(MCS) $(LIBRARY_FILES) /doc:docs/AES70.xml -t:library
 

@@ -21,106 +21,9 @@ namespace DeusO.AES70 {
     protected MessageWriter writer = new MessageWriter();
 
     /// <summary>
-    /// Read a message.
+    /// Close the connection.
     /// </summary>
-    public abstract Task<PDUType[]> ReadAsync();
-
-    /// <summary>
-    /// Write a message. Does not write it to the
-    /// stream until <see cref='FlushAsync' /> is called.
-    /// </summary>
-    public abstract void WriteMessage(PDUType[] a);
-
-    /// <summary>
-    /// Write data to the stream.
-    /// </summary>
-    public abstract Task<uint> FlushAsync();
-
-    /// <summary>
-    /// Write a message.
-    /// </summary>
-    public Task WriteAsync(PDUType[] a) {
-      WriteMessage(a);
-      return FlushAsync();
-    }
-
-    /// <summary>
-    /// Write a message.
-    /// </summary>
-    public Task WriteAsync(PDUType pdu) {
-      PDUType[] message = { pdu };
-
-      return WriteAsync(message);
-    }
-  }
-
-  /// <summary>
-  /// Connection base class for <see cref='System.IO.Stream' />
-  /// objects.
-  /// </summary>
-  public class StreamConnection : Connection {
-
-    /// <summary>
-    /// The stream.
-    /// </summary>
-    protected System.IO.Stream stream;
-
-    /// <summary>
-    /// Create a StreamConnection for the given stream.
-    /// </summary>
-    public StreamConnection(System.IO.Stream stream) {
-      this.stream = stream;
-    }
-
-    /// <summary>
-    /// Read a message.
-    /// </summary>
-    public override Task<PDUType[]> ReadAsync() {
-      return parser.ReadAsync(stream);
-    }
-
-    /// <summary>
-    /// Write a message. Does not write it to the
-    /// stream until <see cref='FlushAsync' /> is called.
-    /// </summary>
-    public override void WriteMessage(PDUType[] a) {
-      writer.CreateMessage(a);
-    }
-
-    /// <summary>
-    /// Write data to the stream.
-    /// </summary>
-    public override Task<uint> FlushAsync() {
-      return writer.WriteAsync(stream);
-    }
-  }
-
-  /// <summary>
-  /// Class representing a OCP.1 TCP connection.
-  /// </summary>
-  public class TCPConnection : StreamConnection, IDisposable {
-    TcpClient client;
-
-    /// <summary>
-    /// Creates a TCPConnection for the given <c>TcpClient</c>.
-    /// </summary>
-    public TCPConnection(TcpClient client) : base(client.GetStream()) {
-      this.client = client;
-    }
-    
-    /// <summary>
-    /// Asynchronously connect to a device.
-    /// </summary>
-    /// <param name="address">The IP address.</param>
-    /// <param name="port">The port.</param>
-    /// <returns>The established connection.</returns>
-    public static async Task<TCPConnection> Connect(System.Net.IPAddress address, int port) {
-      var client = new TcpClient();
-
-      await client.ConnectAsync(address, port);
-
-      return new TCPConnection(client);
-    }
+    public abstract void Close();
 
     /// <summary>
     /// Message callback will be called when a message arrives on this connection.
@@ -132,13 +35,13 @@ namespace DeusO.AES70 {
     /// </summary>
     public delegate void CloseCallback(object state, Exception e);
 
-    private object CallbackState;
-    private MessageCallback OnMessage;
-    private CloseCallback OnClose;
+    protected object CallbackState;
+    protected MessageCallback OnMessage;
+    protected CloseCallback OnClose;
 
-    private readonly object closeLock = new object();
+    protected readonly object closeLock = new object();
 
-    private void OnClosed(Exception e) {
+    protected void OnClosed(Exception e) {
       CloseCallback cb;
       lock (closeLock)
       {
@@ -147,7 +50,6 @@ namespace DeusO.AES70 {
         if (cb == null) return;
 
         OnClose = null;
-
       }
       cb(CallbackState, e);
     }
@@ -175,7 +77,51 @@ namespace DeusO.AES70 {
       BeginReceive();
     }
 
-    // keepalive timers and other stuff.
+    protected abstract void BeginReceive();
+
+    protected bool sending = false;
+    protected readonly object senderLock = new object();
+
+    protected abstract void Sender();
+
+    private void TriggerSend()
+    {
+      if (sending) return;
+
+      lock (senderLock)
+      {
+        if (sending)
+          return;
+
+        sending = true;
+      }
+      Task.Run((Action)Sender);
+    }
+
+    /// <summary>
+    /// Send a message.
+    /// </summary>
+    /// <param name="message"></param>
+    public void SendMessage(PDUType[] message) {
+      writer.CreateMessage(message);
+
+      ResetKeepalive();
+
+      TriggerSend();
+    }
+
+    /// <summary>
+    /// Send a message.
+    /// </summary>
+    /// <param name="message"></param>
+    public void SendMessage(PDUType message) {
+      PDUType[] a = { message };
+      SendMessage(a);
+    }
+
+    /*
+     * Keepalive handling
+     */
     private Timer keepalive_timer;
     private Timer keepalive_timer_timeout;
     private Keepalive keepalive_msg;
@@ -183,13 +129,13 @@ namespace DeusO.AES70 {
     private long keepalive_timeout_interval;
 
     private static void keepalive_send(object state) {
-      TCPConnection con = (TCPConnection)state;
+      Connection con = (Connection)state;
 
       con.SendKeepalive();
     }
 
     private static void keepalive_timeout(object state) {
-      TCPConnection con = (TCPConnection)state;
+      Connection con = (Connection)state;
 
       con.KeepaliveTimeout();
     }
@@ -208,7 +154,7 @@ namespace DeusO.AES70 {
 
     // this is called when a package has been received. we reset the keepalive
     // timeout
-    private void ResetKeepaliveTimeout() {
+    protected void ResetKeepaliveTimeout() {
       Timer timer = keepalive_timer_timeout;
 
       if (timer == null) return;
@@ -222,7 +168,7 @@ namespace DeusO.AES70 {
 
     // this is called when a package has been sent. we reset the keepalive
     // timer
-    private void ResetKeepalive() {
+    protected void ResetKeepalive() {
       Timer timer = keepalive_timer;
 
       if (timer == null) return;
@@ -265,12 +211,58 @@ namespace DeusO.AES70 {
             keepalive_timer.Change(0, keepalive_send_interval);
             ResetKeepaliveTimeout();
           }
-
         }
       }
     }
+  }
 
-    private void BeginReceive() {
+  /// <summary>
+  /// Connection base class for <see cref='System.IO.Stream' />
+  /// objects.
+  /// </summary>
+  public abstract class StreamConnection : Connection {
+
+    /// <summary>
+    /// The stream.
+    /// </summary>
+    protected System.IO.Stream stream;
+
+    /// <summary>
+    /// Create a StreamConnection for the given stream.
+    /// </summary>
+    public StreamConnection(System.IO.Stream stream) {
+      this.stream = stream;
+    }
+  }
+
+  /// <summary>
+  /// Class representing a OCP.1 TCP connection.
+  /// </summary>
+  public class TCPConnection : StreamConnection, IDisposable {
+    TcpClient client;
+
+    /// <summary>
+    /// Creates a TCPConnection for the given <c>TcpClient</c>.
+    /// </summary>
+    public TCPConnection(TcpClient client) : base(client.GetStream()) {
+      this.client = client;
+    }
+
+    /// <summary>
+    /// Asynchronously connect to a device.
+    /// </summary>
+    /// <param name="address">The IP address.</param>
+    /// <param name="port">The port.</param>
+    /// <returns>The established connection.</returns>
+    public static async Task<TCPConnection> Connect(System.Net.IPAddress address, int port) {
+      var client = new TcpClient();
+
+      await client.ConnectAsync(address, port);
+
+      return new TCPConnection(client);
+    }
+
+    protected override void BeginReceive() {
       try {
         parser.BeginReceive(client.Client, SocketFlags.None,
                             new AsyncCallback(BeginReceiveCallback),
@@ -288,23 +280,24 @@ namespace DeusO.AES70 {
       con.EndReceive(result);
     }
 
-    private void EndReceive(IAsyncResult result) {
+    public void EndReceive(IAsyncResult result) {
       SocketError err;
       PDUType[] message;
 
+      ResetKeepaliveTimeout();
+
       try {
         message = parser.EndReceive(client.Client, result, out err);
+
+        while (message != null) {
+          OnMessage(message, CallbackState);
+          message = parser.Parse();
+        }
       } catch (Exception e) {
         // connection was closed
         OnClosed(e);
+        Close();
         return;
-      }
-
-      ResetKeepaliveTimeout();
-
-      while (message != null) {
-        OnMessage(message, CallbackState);
-        message = parser.Parse();
       }
 
       // FIXME: handle err, maybe we are closed.
@@ -312,10 +305,7 @@ namespace DeusO.AES70 {
       BeginReceive();
     }
 
-    private bool sending = false;
-    private readonly object senderLock = new object();
-
-    private async void Sender() {
+    protected override async void Sender() {
       uint written = 0;
 
       try {
@@ -336,37 +326,142 @@ namespace DeusO.AES70 {
     }
 
     /// <summary>
-    /// Send a message.
+    /// Close the connection.
     /// </summary>
-    /// <param name="message"></param>
-    public void SendMessage(PDUType[] message) {
-      writer.CreateMessage(message);
-
-      ResetKeepalive();
-
-      lock (senderLock)
-      {
-        if (sending)
-          return;
-
-        sending = true;
-      }
-      Task.Run((Action)Sender);
+    public override void Close() {
+      client.Close();
     }
-    
+
     /// <summary>
-    /// Send a message.
+    /// Release all resources.
     /// </summary>
-    /// <param name="message"></param>
-    public void SendMessage(PDUType message) {
-      PDUType[] a = { message };
-      SendMessage(a);
+    public void Dispose() {
+      Close();
+    }
+  }
+
+  public class UDPConnection : Connection, IDisposable {
+    UdpClient client;
+    System.Net.IPEndPoint dst;
+
+    /// <summary>
+    /// Creates a TCPConnection for the given <c>TcpClient</c>.
+    /// </summary>
+    public UDPConnection(UdpClient client, System.Net.IPEndPoint dst) {
+      this.client = client;
+      this.dst = dst;
+      client.Connect(dst);
+    }
+
+    /// <summary>
+    /// Asynchronously connect to a device.
+    /// </summary>
+    /// <param name="address">The IP address.</param>
+    /// <param name="port">The port.</param>
+    /// <returns>The established connection.</returns>
+    public static async Task<UDPConnection> Connect(System.Net.IPAddress address, int port) {
+      var client = new UdpClient();
+
+      client.Connect(address, port);
+
+      UDPConnection connection = new UDPConnection(client, new System.Net.IPEndPoint(address, port));
+
+      connection.SetKeepaliveInterval(1000);
+
+      await connection.WaitForKeepalive();
+
+      return connection;
+    }
+
+    private async Task WaitForKeepalive()
+    {
+      System.Net.Sockets.UdpReceiveResult res;
+
+      do
+      {
+        res = await client.ReceiveAsync();
+      } while (!res.RemoteEndPoint.Equals(dst));
+
+      PDUType[] packets = parser.Parse(res.Buffer);
+
+      if (packets.Length != 1 || !(packets[0] is Keepalive))
+      {
+        throw new ProtocolError("Expected Keepalive packet.");
+      }
+
+      if (parser.GetLength() != 0)
+        throw new ProtocolError("Data left in buffer.");
+    }
+
+    protected override void BeginReceive() {
+      try {
+        client.BeginReceive(new AsyncCallback(BeginReceiveCallback),
+                            this);
+      } catch (Exception e) {
+        // connection was closed
+        OnClosed(e);
+        return;
+      }
+    }
+
+    static private void BeginReceiveCallback(IAsyncResult result) {
+      UDPConnection con = (UDPConnection)result.AsyncState;
+
+      con.EndReceive(result);
+    }
+
+    public void EndReceive(IAsyncResult result) {
+      PDUType[] message;
+
+      ResetKeepaliveTimeout();
+
+      try {
+        System.Net.IPEndPoint src = new System.Net.IPEndPoint(dst.Address, dst.Port);
+        byte[] data = client.EndReceive(result, ref src);
+
+        message = parser.Parse(data);
+
+        while (message != null) {
+          OnMessage(message, CallbackState);
+          message = parser.Parse();
+        }
+
+        if (parser.GetLength() != 0)
+          throw new ProtocolError("Garbage at end of UDP packet.");
+      } catch (Exception e) {
+        // connection was closed
+        OnClosed(e);
+        return;
+      }
+
+      BeginReceive();
+    }
+
+    protected override async void Sender() {
+      uint written = 0;
+
+      try {
+        do {
+          lock (senderLock)
+          {
+            if (writer.GetLength() == 0) {
+              sending = false;
+              break;
+            }
+          }
+          written += await writer.WriteAsync(client);
+        } while (true);
+      } catch (Exception e) {
+        OnClosed(e);
+        Close();
+        return;
+      }
     }
 
     /// <summary>
     /// Close the connection.
     /// </summary>
-    public void Close() {
+    public override void Close() {
       client.Close();
     }
 

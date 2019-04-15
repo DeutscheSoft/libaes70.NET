@@ -9,9 +9,9 @@ namespace DeusO.AES70.Controller {
   /// </summary>
   public class Device {
     /// <summary>
-    ///  The TCP Connection.
+    ///  The Connection.
     /// </summary>
-    public TCPConnection connection;
+    public Connection connection;
 
     private static Random random = new Random();
 
@@ -200,7 +200,7 @@ namespace DeusO.AES70.Controller {
     /// Creates from a given tcp connection object.
     /// </summary>
     /// <param name="connection"></param>
-    public Device(TCPConnection connection) {
+    public Device(Connection connection) {
       factories.Add(OCC.CreateObject);
       this.connection = connection;
       DeviceManager = new OcaDeviceManager(this, (uint)OcaManagerDefaultObjectNumbers.DeviceManager);
@@ -412,13 +412,38 @@ namespace DeusO.AES70.Controller {
     /// <param name="address">The IP address.</param>
     /// <param name="port">The port.</param>
     /// <returns></returns>
-    public static async Task<Device> Connect(System.Net.IPAddress address,
+    public static Task<Device> Connect(System.Net.IPAddress address, int port)
+    {
+      return ConnectTCP(address, port);
+    }
+
+    /// <summary>
+    /// Connect to a remote device using TCP.
+    /// </summary>
+    /// <param name="address">The IP address.</param>
+    /// <param name="port">The port.</param>
+    /// <returns></returns>
+    public static async Task<Device> ConnectTCP(System.Net.IPAddress address,
                                              int port)
     {
       TCPConnection connection = await TCPConnection.Connect(address, port);
 
       return new Device(connection);
     }
+
+    /// <summary>
+    /// Connect to a remote device using UDP.
+    /// </summary>
+    /// <param name="address">The IP address.</param>
+    /// <param name="port">The port.</param>
+    /// <returns></returns>
+    public static async Task<Device> ConnectUDP(System.Net.IPAddress address, int port)
+    {
+      UDPConnection connection = await UDPConnection.Connect(address, port);
+
+      return new Device(connection);
+    }
+
 
     /// <summary>
     /// Sets the keepalive interval in milliseconds.
