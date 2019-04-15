@@ -373,7 +373,6 @@ namespace DeusO.AES70.Controller {
       if (Children.Count > 0)
       {
         List<Task<string>> tasks = new List<Task<string>>();
-        string[] role_names = new string[Children.Count];
 
         foreach (ObjectTree child in Children)
         {
