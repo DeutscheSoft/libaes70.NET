@@ -17,7 +17,7 @@ TEST_FILES = src/tests/microblink.cs\
 
 DATE=`date +%F`
 
-MCS = mcs -debug
+MCS = mcs -debug -warnaserror
 MONO = mono -O=-all -runtime=v4.5 --debug
 
 all: tests
