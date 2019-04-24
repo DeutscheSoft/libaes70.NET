@@ -708,9 +708,22 @@ namespace DeusO.AES70 {
       }
     }
 
-    public uint CopyTo(byte[] dst, uint dst_offset) {
+    public uint CopyTo(byte[] dst, uint dst_offset = 0) {
       Buffer.BlockCopy(buffer, (int)pos, dst, (int)dst_offset, (int)GetLength());
       return GetLength();
+    }
+
+    public byte[] Get() {
+      byte[] ret = new byte[GetLength()];
+
+      if (GetLength() > 0)
+        CopyTo(ret);
+
+      return ret;
+    }
+
+    public void Clear() {
+      pos = end = 0;
     }
 
     public byte_buffer Append(byte_buffer b) {
@@ -1116,6 +1129,18 @@ namespace DeusO.AES70 {
     /// <returns></returns>
     public uint GetLength() {
       return buffer.GetLength();
+    }
+
+    public byte[] GetPackets() {
+      byte[] ret;
+
+      lock (this)
+      {
+        ret = buffer.Get();
+        buffer.Clear();
+      }
+
+      return ret;
     }
   }
 

@@ -2,6 +2,7 @@ using System;
 using System.Threading.Tasks;
 using System.Net.Sockets;
 using System.Threading;
+using System.Collections.Generic;
 
 namespace DeusO.AES70 {
 
@@ -84,7 +85,7 @@ namespace DeusO.AES70 {
 
     protected abstract void Sender();
 
-    private void TriggerSend()
+    protected void TriggerSend()
     {
       if (sending) return;
 
@@ -102,10 +103,8 @@ namespace DeusO.AES70 {
     /// Send a message.
     /// </summary>
     /// <param name="message"></param>
-    public void SendMessage(PDUType[] message) {
+    public virtual void SendMessage(PDUType[] message) {
       writer.CreateMessage(message);
-
-      ResetKeepalive();
 
       TriggerSend();
     }
@@ -318,6 +317,7 @@ namespace DeusO.AES70 {
             }
           }
           written += await writer.WriteAsync(stream);
+          ResetKeepalive();
         } while (true);
       } catch (Exception e) {
         OnClosed(e);
@@ -343,13 +343,17 @@ namespace DeusO.AES70 {
   public class UDPConnection : Connection, IDisposable {
     UdpClient client;
     System.Net.IPEndPoint dst;
+    int packet_delay;
+
+    Queue<byte[]> packets = new Queue<byte[]>();
 
     /// <summary>
     /// Creates a TCPConnection for the given <c>TcpClient</c>.
     /// </summary>
-    public UDPConnection(UdpClient client, System.Net.IPEndPoint dst) {
+    public UDPConnection(UdpClient client, System.Net.IPEndPoint dst, int delay) {
       this.client = client;
       this.dst = dst;
+      this.packet_delay = delay > 0 ? delay : 0;
       client.Connect(dst);
     }
 
@@ -358,13 +362,16 @@ namespace DeusO.AES70 {
     /// </summary>
     /// <param name="address">The IP address.</param>
     /// <param name="port">The port.</param>
+    /// <param name="delay">The delay between packets in ms. This can be used to
+    /// reduce packet loss when communicating with devices that have a known
+    /// maximum packet rate. Defaults to 5.</param>
     /// <returns>The established connection.</returns>
-    public static async Task<UDPConnection> Connect(System.Net.IPAddress address, int port) {
+    public static async Task<UDPConnection> Connect(System.Net.IPAddress address, int port, int delay = 5) {
       var client = new UdpClient();
 
       client.Connect(address, port);
 
-      UDPConnection connection = new UDPConnection(client, new System.Net.IPEndPoint(address, port));
+      UDPConnection connection = new UDPConnection(client, new System.Net.IPEndPoint(address, port), delay);
 
       connection.SetKeepaliveInterval(1000);
 
@@ -437,19 +444,38 @@ namespace DeusO.AES70 {
       BeginReceive();
     }
 
-    protected override async void Sender() {
-      uint written = 0;
+    public override void SendMessage(PDUType[] message) {
+      lock (senderLock)
+      {
+        writer.CreateMessage(message);
 
+        byte[] packet = writer.GetPackets();
+
+        packets.Enqueue(packet);
+      }
+
+      TriggerSend();
+    }
+
+    protected override async void Sender() {
       try {
         do {
+          byte[] packet;
+
           lock (senderLock)
           {
-            if (writer.GetLength() == 0) {
+            if (packets.Count == 0)
+            {
               sending = false;
               break;
             }
+
+            packet = packets.Dequeue();
           }
-          written += await writer.WriteAsync(client);
+          await client.SendAsync(packet, packet.Length);
+          ResetKeepalive();
+          if (this.packet_delay > 0)
+            await Task.Delay(this.packet_delay);
         } while (true);
       } catch (Exception e) {
         OnClosed(e);

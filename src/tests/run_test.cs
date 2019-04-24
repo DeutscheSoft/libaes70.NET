@@ -34,7 +34,8 @@ public class DeviceTest {
       if (type == "tcp") {
         connect_t = Device.Connect(ip, port);
       } else if (type == "udp") {
-        connect_t = Device.ConnectUDP(ip, port);
+        // use a default packet delay of 10 ms
+        connect_t = Device.ConnectUDP(ip, port, 10);
       } else {
         fail("Unknown type.");
         return;

@@ -436,10 +436,13 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     /// <param name="address">The IP address.</param>
     /// <param name="port">The port.</param>
+    /// <param name="delay">The delay between packets in ms. This can be used to
+    /// reduce packet loss when communicating with devices that have a known
+    /// maximum packet rate. Defaults to 5.</param>
     /// <returns></returns>
-    public static async Task<Device> ConnectUDP(System.Net.IPAddress address, int port)
+    public static async Task<Device> ConnectUDP(System.Net.IPAddress address, int port, int delay = 5)
     {
-      UDPConnection connection = await UDPConnection.Connect(address, port);
+      UDPConnection connection = await UDPConnection.Connect(address, port, delay);
 
       return new Device(connection);
     }
