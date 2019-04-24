@@ -690,6 +690,7 @@ namespace DeusO.AES70 {
           end = GetLength();
           pos = 0;
         } else {
+          buffer = new_buffer;
           pos = end = 0;
         }
       }
