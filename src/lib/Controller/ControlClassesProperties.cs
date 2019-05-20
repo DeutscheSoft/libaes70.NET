@@ -754,75 +754,6 @@ namespace DeusO.AES70.Controller {
   }
 
   /// <summary>
-  /// Internal class which defines OCA properties for <see cref="OcaActuator" />.
-  /// This class will not be used directly, but rather it sub-class
-  /// <see cref="OcaActuatorProperties" />.
-  /// </summary>
-  public class OcaActuatorPropertiesBase : OcaWorkerPropertiesBase
-  {
-    /// <summary>
-    /// This property is an override of the
-    /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
-    /// </summary>
-    public static readonly new System.UInt16[] ClassID = { 1, 1, 1 };
-
-    /// <summary>
-    /// This property is an override of the
-    /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
-    /// </summary>
-    public static readonly new System.UInt16 ClassVersion = 2;
-
-
-
-    /// <summary>
-    /// Fetch all properties, i.e.
-    /// and those defined in the base class.
-    /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
-
-
-      return ret;
-    }
-
-    /// <summary>
-    /// Returns a dictionary containing all OCA properties and their values.
-    /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to null.
-    /// </summary>
-    public override Dictionary<string,object> GetAllOcaPropertyValues() {
-      Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
-
-
-      return ret;
-    }
-
-    /// <summary>
-    /// Creates a Properties object for the given remote object.
-    /// </summary>
-    public OcaActuatorPropertiesBase(ObjectBase o) : base(o) { }
-  }
-
-  /// <summary>
-  /// The properties class which represents a remote <see cref="OcaActuator" /> object. This
-  /// is usually created by calling <see cref="OcaActuator.FetchProperties" />.
-  /// </summary>
-  public class OcaActuatorProperties : OcaActuatorPropertiesBase, IRemoteProperties<OcaActuator>
-  {
-    /// <summary>
-    /// Returns the <see cref="OcaActuator" /> object this properties object represents.
-    /// </summary>
-    public OcaActuator GetObject() {
-      return (OcaActuator)o;
-    }
-
-    /// <summary>
-    /// Creates a Properties object for the given remote object.
-    /// </summary>
-    public OcaActuatorProperties(OcaActuator o) : base((ObjectBase)o) { }
-  }
-
-  /// <summary>
   /// Internal class which defines OCA properties for <see cref="OcaMute" />.
   /// This class will not be used directly, but rather it sub-class
   /// <see cref="OcaMuteProperties" />.
@@ -1249,8 +1180,10 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
-    /// The current position of the switch. Positions shall be numbered from 1
-    /// to n.
+    /// The current position of the switch. Positions shall be numbered from
+    /// minPosition to (including) maxPosition. If the object does not return
+    /// the optional parameters minPosition and maxPosition in its GetPosition
+    /// method the positions shall be numbered from 1 to n.
     /// </summary>
     public System.UInt16? Position {
       get {
@@ -4260,10 +4193,10 @@ namespace DeusO.AES70.Controller {
       }
     }
 
-    private System.UInt32? _TFMinLength;
+    private System.UInt16? _TFMinLength;
 
-    private event EventHandler<System.UInt32> _TFMinLengthChanged;
-    private void OnTFMinLengthChanged(System.UInt32 v) {
+    private event EventHandler<System.UInt16> _TFMinLengthChanged;
+    private void OnTFMinLengthChanged(System.UInt16 v) {
       _TFMinLength = v;
       OnPropertyChanged("TFMinLength");
       var handler = _TFMinLengthChanged;
@@ -4280,7 +4213,7 @@ namespace DeusO.AES70.Controller {
     /// changes in the remote device. Use <see cref="FetchTFMinLength" /> to update
     /// the value of TFMinLength once.
     /// </remarks>
-    public event EventHandler<System.UInt32> TFMinLengthChanged
+    public event EventHandler<System.UInt16> TFMinLengthChanged
     {
       add {
         lock (EventLock) {
@@ -4318,16 +4251,16 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Minimum number of points that transfer function must specify
     /// </summary>
-    public System.UInt32? TFMinLength {
+    public System.UInt16? TFMinLength {
       get {
         return _TFMinLength;
       }
     }
 
-    private System.UInt32? _TFMaxLength;
+    private System.UInt16? _TFMaxLength;
 
-    private event EventHandler<System.UInt32> _TFMaxLengthChanged;
-    private void OnTFMaxLengthChanged(System.UInt32 v) {
+    private event EventHandler<System.UInt16> _TFMaxLengthChanged;
+    private void OnTFMaxLengthChanged(System.UInt16 v) {
       _TFMaxLength = v;
       OnPropertyChanged("TFMaxLength");
       var handler = _TFMaxLengthChanged;
@@ -4344,7 +4277,7 @@ namespace DeusO.AES70.Controller {
     /// changes in the remote device. Use <see cref="FetchTFMaxLength" /> to update
     /// the value of TFMaxLength once.
     /// </remarks>
-    public event EventHandler<System.UInt32> TFMaxLengthChanged
+    public event EventHandler<System.UInt16> TFMaxLengthChanged
     {
       add {
         lock (EventLock) {
@@ -4382,7 +4315,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Maximum number of points that transfer function may specify
     /// </summary>
-    public System.UInt32? TFMaxLength {
+    public System.UInt16? TFMaxLength {
       get {
         return _TFMaxLength;
       }
@@ -4425,8 +4358,8 @@ namespace DeusO.AES70.Controller {
       }
 
       if (index == 3) {
-        System.UInt32 tmp;
-        OCP1.DecodeUInt32(data, 0, out tmp);
+        System.UInt16 tmp;
+        OCP1.DecodeUInt16(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnTFMinLengthChanged(tmp);
@@ -4436,8 +4369,8 @@ namespace DeusO.AES70.Controller {
       }
 
       if (index == 4) {
-        System.UInt32 tmp;
-        OCP1.DecodeUInt32(data, 0, out tmp);
+        System.UInt16 tmp;
+        OCP1.DecodeUInt16(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnTFMaxLengthChanged(tmp);
@@ -8252,25 +8185,21 @@ namespace DeusO.AES70.Controller {
   }
 
   /// <summary>
-  /// Internal class which defines OCA properties for <see cref="OcaBasicActuator" />.
+  /// Internal class which defines OCA properties for <see cref="OcaActuator" />.
   /// This class will not be used directly, but rather it sub-class
-  /// <see cref="OcaBasicActuatorProperties" />.
+  /// <see cref="OcaActuatorProperties" />.
   /// </summary>
-  public class OcaBasicActuatorPropertiesBase : OcaActuatorPropertiesBase
+  public class OcaActuatorPropertiesBase : OcaWorkerPropertiesBase
   {
     /// <summary>
-    /// Number that uniquely identifies the class. Note that this differs from
-    /// the object number, which identifies the instantiated object. This
-    /// property is an override of the
+    /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
-    public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1 };
+    public static readonly new System.UInt16[] ClassID = { 1, 1, 1 };
 
     /// <summary>
-    /// Identifies the interface version of the class. Any change to the class
-    /// definition leads to a higher class version. This property is an
-    /// override of the <see cref="DeusO.AES70.Controller.OcaRoot" />
-    /// property.
+    /// This property is an override of the
+    /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
 
@@ -8302,26 +8231,26 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Creates a Properties object for the given remote object.
     /// </summary>
-    public OcaBasicActuatorPropertiesBase(ObjectBase o) : base(o) { }
+    public OcaActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
 
   /// <summary>
-  /// The properties class which represents a remote <see cref="OcaBasicActuator" /> object. This
-  /// is usually created by calling <see cref="OcaBasicActuator.FetchProperties" />.
+  /// The properties class which represents a remote <see cref="OcaActuator" /> object. This
+  /// is usually created by calling <see cref="OcaActuator.FetchProperties" />.
   /// </summary>
-  public class OcaBasicActuatorProperties : OcaBasicActuatorPropertiesBase, IRemoteProperties<OcaBasicActuator>
+  public class OcaActuatorProperties : OcaActuatorPropertiesBase, IRemoteProperties<OcaActuator>
   {
     /// <summary>
-    /// Returns the <see cref="OcaBasicActuator" /> object this properties object represents.
+    /// Returns the <see cref="OcaActuator" /> object this properties object represents.
     /// </summary>
-    public OcaBasicActuator GetObject() {
-      return (OcaBasicActuator)o;
+    public OcaActuator GetObject() {
+      return (OcaActuator)o;
     }
 
     /// <summary>
     /// Creates a Properties object for the given remote object.
     /// </summary>
-    public OcaBasicActuatorProperties(OcaBasicActuator o) : base((ObjectBase)o) { }
+    public OcaActuatorProperties(OcaActuator o) : base((ObjectBase)o) { }
   }
 
   /// <summary>
@@ -10615,20 +10544,19 @@ namespace DeusO.AES70.Controller {
   }
 
   /// <summary>
-  /// Internal class which defines OCA properties for <see cref="OcaSensor" />.
+  /// Internal class which defines OCA properties for <see cref="OcaBasicActuator" />.
   /// This class will not be used directly, but rather it sub-class
-  /// <see cref="OcaSensorProperties" />.
+  /// <see cref="OcaBasicActuatorProperties" />.
   /// </summary>
-  public class OcaSensorPropertiesBase : OcaWorkerPropertiesBase
+  public class OcaBasicActuatorPropertiesBase : OcaActuatorPropertiesBase
   {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
-    /// the object number, which identifies the instantiated object. This is a
-    /// class property instead of an object property. This property is an
-    /// override of the <see cref="DeusO.AES70.Controller.OcaRoot" />
-    /// property.
+    /// the object number, which identifies the instantiated object. This
+    /// property is an override of the
+    /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
-    public static readonly new System.UInt16[] ClassID = { 1, 1, 2 };
+    public static readonly new System.UInt16[] ClassID = { 1, 1, 1, 1 };
 
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
@@ -10638,106 +10566,15 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
 
-    private OcaSensorReadingState? _ReadingState;
-
-    private event EventHandler<OcaSensorReadingState> _ReadingStateChanged;
-    private void OnReadingStateChanged(OcaSensorReadingState v) {
-      _ReadingState = v;
-      OnPropertyChanged("ReadingState");
-      var handler = _ReadingStateChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when ReadingState changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchReadingState" /> to update
-    /// the value of ReadingState once.
-    /// </remarks>
-    public event EventHandler<OcaSensorReadingState> ReadingStateChanged
-    {
-      add {
-        lock (EventLock) {
-          _ReadingStateChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _ReadingStateChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="ReadingState" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnReadingStateChanged" />.
-    /// </remarks>
-    public async Task FetchReadingState() {
-      try {
-        var tmp = await ((OcaSensorBase)o).GetReadingState();
-
-        OnReadingStateChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Enum that describes whether current reading value is valid and if not,
-    /// why not. Readonly.
-    /// </summary>
-    public OcaSensorReadingState? ReadingState {
-      get {
-        return _ReadingState;
-      }
-    }
 
 
     /// <summary>
-    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
-    /// </summary>
-    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
-      if (ID.DefLevel > 3) return;
-      if (ID.DefLevel < 3)
-      {
-        base.SynchronizeAllPropertiesHandler(ID, data, type);
-        return;
-      }
-
-      ushort index = ID.PropertyIndex;
-
-      if (index == 1) {
-        OcaSensorReadingState tmp;
-        OCP1.DecoderEnum8<OcaSensorReadingState>(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnReadingStateChanged(tmp);
-        }
-
-        return;
-      }
-
-    }
-
-    /// <summary>
-    /// Fetch all properties, i.e. <see cref="ReadingState" />
+    /// Fetch all properties, i.e.
     /// and those defined in the base class.
     /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
 
-      ret.Add(FetchReadingState());
 
       return ret;
     }
@@ -10750,7 +10587,6 @@ namespace DeusO.AES70.Controller {
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
 
-      ret.Add("ReadingState", ReadingState);
 
       return ret;
     }
@@ -10758,26 +10594,197 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Creates a Properties object for the given remote object.
     /// </summary>
-    public OcaSensorPropertiesBase(ObjectBase o) : base(o) { }
+    public OcaBasicActuatorPropertiesBase(ObjectBase o) : base(o) { }
   }
 
   /// <summary>
-  /// The properties class which represents a remote <see cref="OcaSensor" /> object. This
-  /// is usually created by calling <see cref="OcaSensor.FetchProperties" />.
+  /// The properties class which represents a remote <see cref="OcaBasicActuator" /> object. This
+  /// is usually created by calling <see cref="OcaBasicActuator.FetchProperties" />.
   /// </summary>
-  public class OcaSensorProperties : OcaSensorPropertiesBase, IRemoteProperties<OcaSensor>
+  public class OcaBasicActuatorProperties : OcaBasicActuatorPropertiesBase, IRemoteProperties<OcaBasicActuator>
   {
     /// <summary>
-    /// Returns the <see cref="OcaSensor" /> object this properties object represents.
+    /// Returns the <see cref="OcaBasicActuator" /> object this properties object represents.
     /// </summary>
-    public OcaSensor GetObject() {
-      return (OcaSensor)o;
+    public OcaBasicActuator GetObject() {
+      return (OcaBasicActuator)o;
     }
 
     /// <summary>
     /// Creates a Properties object for the given remote object.
     /// </summary>
-    public OcaSensorProperties(OcaSensor o) : base((ObjectBase)o) { }
+    public OcaBasicActuatorProperties(OcaBasicActuator o) : base((ObjectBase)o) { }
+  }
+
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaAudioLevelSensor" />.
+  /// This class will not be used directly, but rather it sub-class
+  /// <see cref="OcaAudioLevelSensorProperties" />.
+  /// </summary>
+  public class OcaAudioLevelSensorPropertiesBase : OcaLevelSensorPropertiesBase
+  {
+    /// <summary>
+    /// Number that uniquely identifies the class. Note that this differs from
+    /// the object number, which identifies the instantiated object. This
+    /// property is an override of the
+    /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
+    /// </summary>
+    public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 2, 1 };
+
+    /// <summary>
+    /// Identifies the interface version of the class. Any change to the class
+    /// definition leads to a higher class version. This property is an
+    /// override of the <see cref="DeusO.AES70.Controller.OcaRoot" />
+    /// property.
+    /// </summary>
+    public static readonly new System.UInt16 ClassVersion = 2;
+
+    private OcaLevelMeterLaw? _Law;
+
+    private event EventHandler<OcaLevelMeterLaw> _LawChanged;
+    private void OnLawChanged(OcaLevelMeterLaw v) {
+      _Law = v;
+      OnPropertyChanged("Law");
+      var handler = _LawChanged;
+
+      if (handler != null)
+        handler(this, v);
+    }
+
+    /// <summary>
+    /// Property specific event which is raised when Law changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchLaw" /> to update
+    /// the value of Law once.
+    /// </remarks>
+    public event EventHandler<OcaLevelMeterLaw> LawChanged
+    {
+      add {
+        lock (EventLock) {
+          _LawChanged += value;
+        }
+        RegisterPropertyChanged();
+      }
+      remove {
+        lock (EventLock) {
+          _LawChanged -= value;
+        }
+        UnregisterPropertyChanged();
+      }
+    }
+
+    /// <summary>
+    /// Fetches <see cref="Law" /> from the remote device.
+    /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnLawChanged" />.
+    /// </remarks>
+    public async Task FetchLaw() {
+      try {
+        var tmp = await ((OcaAudioLevelSensorBase)o).GetLaw();
+
+        OnLawChanged(tmp);
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+
+    /// <summary>
+    /// Enum that defines metering algorithm, including averaging
+    /// characteristics and, in some cases, reference level. Readonly in some
+    /// objects.
+    /// </summary>
+    public OcaLevelMeterLaw? Law {
+      get {
+        return _Law;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaAudioLevelSensorBase)o).SetLaw(value.Value));
+      }
+    }
+
+
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 5) return;
+      if (ID.DefLevel < 5)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+
+      ushort index = ID.PropertyIndex;
+
+      if (index == 1) {
+        OcaLevelMeterLaw tmp;
+        OCP1.DecoderEnum8<OcaLevelMeterLaw>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          OnLawChanged(tmp);
+        }
+
+        return;
+      }
+
+    }
+
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Law" />
+    /// and those defined in the base class.
+    /// </summary>
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+
+      ret.Add(FetchLaw());
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Returns a dictionary containing all OCA properties and their values.
+    /// Properties for which the remote device does not implement the corresponding
+    /// getter are set to null.
+    /// </summary>
+    public override Dictionary<string,object> GetAllOcaPropertyValues() {
+      Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
+
+      ret.Add("Law", Law);
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
+    public OcaAudioLevelSensorPropertiesBase(ObjectBase o) : base(o) { }
+  }
+
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaAudioLevelSensor" /> object. This
+  /// is usually created by calling <see cref="OcaAudioLevelSensor.FetchProperties" />.
+  /// </summary>
+  public class OcaAudioLevelSensorProperties : OcaAudioLevelSensorPropertiesBase, IRemoteProperties<OcaAudioLevelSensor>
+  {
+    /// <summary>
+    /// Returns the <see cref="OcaAudioLevelSensor" /> object this properties object represents.
+    /// </summary>
+    public OcaAudioLevelSensor GetObject() {
+      return (OcaAudioLevelSensor)o;
+    }
+
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
+    public OcaAudioLevelSensorProperties(OcaAudioLevelSensor o) : base((ObjectBase)o) { }
   }
 
   /// <summary>
@@ -10952,177 +10959,6 @@ namespace DeusO.AES70.Controller {
     /// Creates a Properties object for the given remote object.
     /// </summary>
     public OcaLevelSensorProperties(OcaLevelSensor o) : base((ObjectBase)o) { }
-  }
-
-  /// <summary>
-  /// Internal class which defines OCA properties for <see cref="OcaAudioLevelSensor" />.
-  /// This class will not be used directly, but rather it sub-class
-  /// <see cref="OcaAudioLevelSensorProperties" />.
-  /// </summary>
-  public class OcaAudioLevelSensorPropertiesBase : OcaLevelSensorPropertiesBase
-  {
-    /// <summary>
-    /// Number that uniquely identifies the class. Note that this differs from
-    /// the object number, which identifies the instantiated object. This
-    /// property is an override of the
-    /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
-    /// </summary>
-    public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 2, 1 };
-
-    /// <summary>
-    /// Identifies the interface version of the class. Any change to the class
-    /// definition leads to a higher class version. This property is an
-    /// override of the <see cref="DeusO.AES70.Controller.OcaRoot" />
-    /// property.
-    /// </summary>
-    public static readonly new System.UInt16 ClassVersion = 2;
-
-    private OcaLevelMeterLaw? _Law;
-
-    private event EventHandler<OcaLevelMeterLaw> _LawChanged;
-    private void OnLawChanged(OcaLevelMeterLaw v) {
-      _Law = v;
-      OnPropertyChanged("Law");
-      var handler = _LawChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when Law changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchLaw" /> to update
-    /// the value of Law once.
-    /// </remarks>
-    public event EventHandler<OcaLevelMeterLaw> LawChanged
-    {
-      add {
-        lock (EventLock) {
-          _LawChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _LawChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="Law" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnLawChanged" />.
-    /// </remarks>
-    public async Task FetchLaw() {
-      try {
-        var tmp = await ((OcaAudioLevelSensorBase)o).GetLaw();
-
-        OnLawChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Enum that defines metering algorithm, including averaging
-    /// characteristics and, in some cases, reference level. Readonly in some
-    /// objects.
-    /// </summary>
-    public OcaLevelMeterLaw? Law {
-      get {
-        return _Law;
-      }
-      set {
-        if (!value.HasValue)
-          throw new ArgumentException("Argument cannot be null.");
-        HandleAsyncError(((OcaAudioLevelSensorBase)o).SetLaw(value.Value));
-      }
-    }
-
-
-    /// <summary>
-    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
-    /// </summary>
-    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
-      if (ID.DefLevel > 5) return;
-      if (ID.DefLevel < 5)
-      {
-        base.SynchronizeAllPropertiesHandler(ID, data, type);
-        return;
-      }
-
-      ushort index = ID.PropertyIndex;
-
-      if (index == 1) {
-        OcaLevelMeterLaw tmp;
-        OCP1.DecoderEnum8<OcaLevelMeterLaw>(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnLawChanged(tmp);
-        }
-
-        return;
-      }
-
-    }
-
-    /// <summary>
-    /// Fetch all properties, i.e. <see cref="Law" />
-    /// and those defined in the base class.
-    /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
-
-      ret.Add(FetchLaw());
-
-      return ret;
-    }
-
-    /// <summary>
-    /// Returns a dictionary containing all OCA properties and their values.
-    /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to null.
-    /// </summary>
-    public override Dictionary<string,object> GetAllOcaPropertyValues() {
-      Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
-
-      ret.Add("Law", Law);
-
-      return ret;
-    }
-
-    /// <summary>
-    /// Creates a Properties object for the given remote object.
-    /// </summary>
-    public OcaAudioLevelSensorPropertiesBase(ObjectBase o) : base(o) { }
-  }
-
-  /// <summary>
-  /// The properties class which represents a remote <see cref="OcaAudioLevelSensor" /> object. This
-  /// is usually created by calling <see cref="OcaAudioLevelSensor.FetchProperties" />.
-  /// </summary>
-  public class OcaAudioLevelSensorProperties : OcaAudioLevelSensorPropertiesBase, IRemoteProperties<OcaAudioLevelSensor>
-  {
-    /// <summary>
-    /// Returns the <see cref="OcaAudioLevelSensor" /> object this properties object represents.
-    /// </summary>
-    public OcaAudioLevelSensor GetObject() {
-      return (OcaAudioLevelSensor)o;
-    }
-
-    /// <summary>
-    /// Creates a Properties object for the given remote object.
-    /// </summary>
-    public OcaAudioLevelSensorProperties(OcaAudioLevelSensor o) : base((ObjectBase)o) { }
   }
 
   /// <summary>
@@ -12081,7 +11917,7 @@ namespace DeusO.AES70.Controller {
     /// property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
-    public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 10 };
+    public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 9 };
 
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
@@ -12243,11 +12079,11 @@ namespace DeusO.AES70.Controller {
   }
 
   /// <summary>
-  /// Internal class which defines OCA properties for <see cref="OcaBasicSensor" />.
+  /// Internal class which defines OCA properties for <see cref="OcaGainSensor" />.
   /// This class will not be used directly, but rather it sub-class
-  /// <see cref="OcaBasicSensorProperties" />.
+  /// <see cref="OcaGainSensorProperties" />.
   /// </summary>
-  public class OcaBasicSensorPropertiesBase : OcaSensorPropertiesBase
+  public class OcaGainSensorPropertiesBase : OcaSensorPropertiesBase
   {
     /// <summary>
     /// Number that uniquely identifies the class. Note that this differs from
@@ -12255,25 +12091,125 @@ namespace DeusO.AES70.Controller {
     /// property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
-    public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1 };
+    public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 10 };
 
     /// <summary>
     /// Identifies the interface version of the class. Any change to the class
     /// definition leads to a higher class version. This property is an
     /// override of the <see cref="DeusO.AES70.Controller.OcaRoot" />
-    /// property.
+    /// property. This is a new class in AES70-2018,
     /// </summary>
-    public static readonly new System.UInt16 ClassVersion = 2;
+    public static readonly new System.UInt16 ClassVersion = 1;
 
+    private System.Single? _Reading;
+
+    /// <summary>Minimum value of <see cref="Reading" /></summary>
+    public System.Single? MinReading;
+
+    /// <summary>Maximum value of <see cref="Reading" /></summary>
+    public System.Single? MaxReading;
+
+    private event EventHandler<System.Single> _ReadingChanged;
+    private void OnReadingChanged(System.Single v) {
+      _Reading = v;
+      OnPropertyChanged("Reading");
+      var handler = _ReadingChanged;
+
+      if (handler != null)
+        handler(this, v);
+    }
+
+    /// <summary>
+    /// Property specific event which is raised when Reading changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchReading" /> to update
+    /// the value of Reading once.
+    /// </remarks>
+    public event EventHandler<System.Single> ReadingChanged
+    {
+      add {
+        lock (EventLock) {
+          _ReadingChanged += value;
+        }
+        RegisterPropertyChanged();
+      }
+      remove {
+        lock (EventLock) {
+          _ReadingChanged -= value;
+        }
+        UnregisterPropertyChanged();
+      }
+    }
+
+    /// <summary>
+    /// Fetches <see cref="Reading" /> from the remote device.
+    /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnReadingChanged" />.
+    /// </remarks>
+    public async Task FetchReading() {
+      try {
+        var tmp = await ((OcaGainSensorBase)o).GetReading();
+
+        OnReadingChanged(tmp.Item1);
+        if (tmp.Count > 1)
+          MinReading = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxReading = tmp.Item3;
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+
+    /// <summary>
+    /// Gain in dB
+    /// </summary>
+    public System.Single? Reading {
+      get {
+        return _Reading;
+      }
+    }
 
 
     /// <summary>
-    /// Fetch all properties, i.e.
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 4) return;
+      if (ID.DefLevel < 4)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+
+      ushort index = ID.PropertyIndex;
+
+      if (index == 1) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          OnReadingChanged(tmp);
+        }
+
+        return;
+      }
+
+    }
+
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Reading" />
     /// and those defined in the base class.
     /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
 
+      ret.Add(FetchReading());
 
       return ret;
     }
@@ -12286,6 +12222,7 @@ namespace DeusO.AES70.Controller {
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
 
+      ret.Add("Reading", Reading);
 
       return ret;
     }
@@ -12293,26 +12230,192 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Creates a Properties object for the given remote object.
     /// </summary>
-    public OcaBasicSensorPropertiesBase(ObjectBase o) : base(o) { }
+    public OcaGainSensorPropertiesBase(ObjectBase o) : base(o) { }
   }
 
   /// <summary>
-  /// The properties class which represents a remote <see cref="OcaBasicSensor" /> object. This
-  /// is usually created by calling <see cref="OcaBasicSensor.FetchProperties" />.
+  /// The properties class which represents a remote <see cref="OcaGainSensor" /> object. This
+  /// is usually created by calling <see cref="OcaGainSensor.FetchProperties" />.
   /// </summary>
-  public class OcaBasicSensorProperties : OcaBasicSensorPropertiesBase, IRemoteProperties<OcaBasicSensor>
+  public class OcaGainSensorProperties : OcaGainSensorPropertiesBase, IRemoteProperties<OcaGainSensor>
   {
     /// <summary>
-    /// Returns the <see cref="OcaBasicSensor" /> object this properties object represents.
+    /// Returns the <see cref="OcaGainSensor" /> object this properties object represents.
     /// </summary>
-    public OcaBasicSensor GetObject() {
-      return (OcaBasicSensor)o;
+    public OcaGainSensor GetObject() {
+      return (OcaGainSensor)o;
     }
 
     /// <summary>
     /// Creates a Properties object for the given remote object.
     /// </summary>
-    public OcaBasicSensorProperties(OcaBasicSensor o) : base((ObjectBase)o) { }
+    public OcaGainSensorProperties(OcaGainSensor o) : base((ObjectBase)o) { }
+  }
+
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaSensor" />.
+  /// This class will not be used directly, but rather it sub-class
+  /// <see cref="OcaSensorProperties" />.
+  /// </summary>
+  public class OcaSensorPropertiesBase : OcaWorkerPropertiesBase
+  {
+    /// <summary>
+    /// Number that uniquely identifies the class. Note that this differs from
+    /// the object number, which identifies the instantiated object. This is a
+    /// class property instead of an object property. This property is an
+    /// override of the <see cref="DeusO.AES70.Controller.OcaRoot" />
+    /// property.
+    /// </summary>
+    public static readonly new System.UInt16[] ClassID = { 1, 1, 2 };
+
+    /// <summary>
+    /// Identifies the interface version of the class. Any change to the class
+    /// definition leads to a higher class version. This property is an
+    /// override of the <see cref="DeusO.AES70.Controller.OcaRoot" />
+    /// property.
+    /// </summary>
+    public static readonly new System.UInt16 ClassVersion = 2;
+
+    private OcaSensorReadingState? _ReadingState;
+
+    private event EventHandler<OcaSensorReadingState> _ReadingStateChanged;
+    private void OnReadingStateChanged(OcaSensorReadingState v) {
+      _ReadingState = v;
+      OnPropertyChanged("ReadingState");
+      var handler = _ReadingStateChanged;
+
+      if (handler != null)
+        handler(this, v);
+    }
+
+    /// <summary>
+    /// Property specific event which is raised when ReadingState changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchReadingState" /> to update
+    /// the value of ReadingState once.
+    /// </remarks>
+    public event EventHandler<OcaSensorReadingState> ReadingStateChanged
+    {
+      add {
+        lock (EventLock) {
+          _ReadingStateChanged += value;
+        }
+        RegisterPropertyChanged();
+      }
+      remove {
+        lock (EventLock) {
+          _ReadingStateChanged -= value;
+        }
+        UnregisterPropertyChanged();
+      }
+    }
+
+    /// <summary>
+    /// Fetches <see cref="ReadingState" /> from the remote device.
+    /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnReadingStateChanged" />.
+    /// </remarks>
+    public async Task FetchReadingState() {
+      try {
+        var tmp = await ((OcaSensorBase)o).GetReadingState();
+
+        OnReadingStateChanged(tmp);
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+
+    /// <summary>
+    /// Enum that describes whether current reading value is valid and if not,
+    /// why not. Readonly.
+    /// </summary>
+    public OcaSensorReadingState? ReadingState {
+      get {
+        return _ReadingState;
+      }
+    }
+
+
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+
+      ushort index = ID.PropertyIndex;
+
+      if (index == 1) {
+        OcaSensorReadingState tmp;
+        OCP1.DecoderEnum8<OcaSensorReadingState>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          OnReadingStateChanged(tmp);
+        }
+
+        return;
+      }
+
+    }
+
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="ReadingState" />
+    /// and those defined in the base class.
+    /// </summary>
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+
+      ret.Add(FetchReadingState());
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Returns a dictionary containing all OCA properties and their values.
+    /// Properties for which the remote device does not implement the corresponding
+    /// getter are set to null.
+    /// </summary>
+    public override Dictionary<string,object> GetAllOcaPropertyValues() {
+      Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
+
+      ret.Add("ReadingState", ReadingState);
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
+    public OcaSensorPropertiesBase(ObjectBase o) : base(o) { }
+  }
+
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaSensor" /> object. This
+  /// is usually created by calling <see cref="OcaSensor.FetchProperties" />.
+  /// </summary>
+  public class OcaSensorProperties : OcaSensorPropertiesBase, IRemoteProperties<OcaSensor>
+  {
+    /// <summary>
+    /// Returns the <see cref="OcaSensor" /> object this properties object represents.
+    /// </summary>
+    public OcaSensor GetObject() {
+      return (OcaSensor)o;
+    }
+
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
+    public OcaSensorProperties(OcaSensor o) : base((ObjectBase)o) { }
   }
 
   /// <summary>
@@ -13698,180 +13801,6 @@ namespace DeusO.AES70.Controller {
   }
 
   /// <summary>
-  /// Internal class which defines OCA properties for <see cref="OcaUint64Sensor" />.
-  /// This class will not be used directly, but rather it sub-class
-  /// <see cref="OcaUint64SensorProperties" />.
-  /// </summary>
-  public class OcaUint64SensorPropertiesBase : OcaBasicSensorPropertiesBase
-  {
-    /// <summary>
-    /// Number that uniquely identifies the class. Note that this differs from
-    /// the object number, which identifies the instantiated object. This
-    /// property is an override of the
-    /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
-    /// </summary>
-    public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1, 9 };
-
-    /// <summary>
-    /// Identifies the interface version of the class. Any change to the class
-    /// definition leads to a higher class version. This property is an
-    /// override of the <see cref="DeusO.AES70.Controller.OcaRoot" />
-    /// property.
-    /// </summary>
-    public static readonly new System.UInt16 ClassVersion = 2;
-
-    private System.UInt64? _Reading;
-
-    /// <summary>Minimum value of <see cref="Reading" /></summary>
-    public System.UInt64? MinReading;
-
-    /// <summary>Maximum value of <see cref="Reading" /></summary>
-    public System.UInt64? MaxReading;
-
-    private event EventHandler<System.UInt64> _ReadingChanged;
-    private void OnReadingChanged(System.UInt64 v) {
-      _Reading = v;
-      OnPropertyChanged("Reading");
-      var handler = _ReadingChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when Reading changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchReading" /> to update
-    /// the value of Reading once.
-    /// </remarks>
-    public event EventHandler<System.UInt64> ReadingChanged
-    {
-      add {
-        lock (EventLock) {
-          _ReadingChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _ReadingChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="Reading" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnReadingChanged" />.
-    /// </remarks>
-    public async Task FetchReading() {
-      try {
-        var tmp = await ((OcaUint64SensorBase)o).GetReading();
-
-        OnReadingChanged(tmp.Item1);
-        if (tmp.Count > 1)
-          MinReading = tmp.Item2;
-        if (tmp.Count > 2)
-          MaxReading = tmp.Item3;
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Uint64 reading.
-    /// </summary>
-    public System.UInt64? Reading {
-      get {
-        return _Reading;
-      }
-    }
-
-
-    /// <summary>
-    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
-    /// </summary>
-    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
-      if (ID.DefLevel > 5) return;
-      if (ID.DefLevel < 5)
-      {
-        base.SynchronizeAllPropertiesHandler(ID, data, type);
-        return;
-      }
-
-      ushort index = ID.PropertyIndex;
-
-      if (index == 1) {
-        System.UInt64 tmp;
-        OCP1.DecodeUInt64(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnReadingChanged(tmp);
-        }
-
-        return;
-      }
-
-    }
-
-    /// <summary>
-    /// Fetch all properties, i.e. <see cref="Reading" />
-    /// and those defined in the base class.
-    /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
-
-      ret.Add(FetchReading());
-
-      return ret;
-    }
-
-    /// <summary>
-    /// Returns a dictionary containing all OCA properties and their values.
-    /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to null.
-    /// </summary>
-    public override Dictionary<string,object> GetAllOcaPropertyValues() {
-      Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
-
-      ret.Add("Reading", Reading);
-
-      return ret;
-    }
-
-    /// <summary>
-    /// Creates a Properties object for the given remote object.
-    /// </summary>
-    public OcaUint64SensorPropertiesBase(ObjectBase o) : base(o) { }
-  }
-
-  /// <summary>
-  /// The properties class which represents a remote <see cref="OcaUint64Sensor" /> object. This
-  /// is usually created by calling <see cref="OcaUint64Sensor.FetchProperties" />.
-  /// </summary>
-  public class OcaUint64SensorProperties : OcaUint64SensorPropertiesBase, IRemoteProperties<OcaUint64Sensor>
-  {
-    /// <summary>
-    /// Returns the <see cref="OcaUint64Sensor" /> object this properties object represents.
-    /// </summary>
-    public OcaUint64Sensor GetObject() {
-      return (OcaUint64Sensor)o;
-    }
-
-    /// <summary>
-    /// Creates a Properties object for the given remote object.
-    /// </summary>
-    public OcaUint64SensorProperties(OcaUint64Sensor o) : base((ObjectBase)o) { }
-  }
-
-  /// <summary>
   /// Internal class which defines OCA properties for <see cref="OcaFloat32Sensor" />.
   /// This class will not be used directly, but rather it sub-class
   /// <see cref="OcaFloat32SensorProperties" />.
@@ -14628,6 +14557,79 @@ namespace DeusO.AES70.Controller {
     /// Creates a Properties object for the given remote object.
     /// </summary>
     public OcaBitstringSensorProperties(OcaBitstringSensor o) : base((ObjectBase)o) { }
+  }
+
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaBasicSensor" />.
+  /// This class will not be used directly, but rather it sub-class
+  /// <see cref="OcaBasicSensorProperties" />.
+  /// </summary>
+  public class OcaBasicSensorPropertiesBase : OcaSensorPropertiesBase
+  {
+    /// <summary>
+    /// Number that uniquely identifies the class. Note that this differs from
+    /// the object number, which identifies the instantiated object. This
+    /// property is an override of the
+    /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
+    /// </summary>
+    public static readonly new System.UInt16[] ClassID = { 1, 1, 2, 1 };
+
+    /// <summary>
+    /// Identifies the interface version of the class. Any change to the class
+    /// definition leads to a higher class version. This property is an
+    /// override of the <see cref="DeusO.AES70.Controller.OcaRoot" />
+    /// property.
+    /// </summary>
+    public static readonly new System.UInt16 ClassVersion = 2;
+
+
+
+    /// <summary>
+    /// Fetch all properties, i.e.
+    /// and those defined in the base class.
+    /// </summary>
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Returns a dictionary containing all OCA properties and their values.
+    /// Properties for which the remote device does not implement the corresponding
+    /// getter are set to null.
+    /// </summary>
+    public override Dictionary<string,object> GetAllOcaPropertyValues() {
+      Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
+
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
+    public OcaBasicSensorPropertiesBase(ObjectBase o) : base(o) { }
+  }
+
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaBasicSensor" /> object. This
+  /// is usually created by calling <see cref="OcaBasicSensor.FetchProperties" />.
+  /// </summary>
+  public class OcaBasicSensorProperties : OcaBasicSensorPropertiesBase, IRemoteProperties<OcaBasicSensor>
+  {
+    /// <summary>
+    /// Returns the <see cref="OcaBasicSensor" /> object this properties object represents.
+    /// </summary>
+    public OcaBasicSensor GetObject() {
+      return (OcaBasicSensor)o;
+    }
+
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
+    public OcaBasicSensorProperties(OcaBasicSensor o) : base((ObjectBase)o) { }
   }
 
   /// <summary>
@@ -16011,250 +16013,6 @@ namespace DeusO.AES70.Controller {
   }
 
   /// <summary>
-  /// Internal class which defines OCA properties for <see cref="OcaAgent" />.
-  /// This class will not be used directly, but rather it sub-class
-  /// <see cref="OcaAgentProperties" />.
-  /// </summary>
-  public class OcaAgentPropertiesBase : OcaRootPropertiesBase
-  {
-    /// <summary>
-    /// Number that uniquely identifies the class. Note that this differs from
-    /// the object number, which identifies the instantiated object. This
-    /// property is an override of the
-    /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
-    /// </summary>
-    public static readonly new System.UInt16[] ClassID = { 1, 2 };
-
-    /// <summary>
-    /// Identifies the interface version of the class. Any change to the class
-    /// definition leads to a higher class version. This property is an
-    /// override of the <see cref="DeusO.AES70.Controller.OcaRoot" />
-    /// property.
-    /// </summary>
-    public static readonly new System.UInt16 ClassVersion = 2;
-
-    private System.String _Label;
-
-    private event EventHandler<System.String> _LabelChanged;
-    private void OnLabelChanged(System.String v) {
-      _Label = v;
-      OnPropertyChanged("Label");
-      var handler = _LabelChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when Label changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchLabel" /> to update
-    /// the value of Label once.
-    /// </remarks>
-    public event EventHandler<System.String> LabelChanged
-    {
-      add {
-        lock (EventLock) {
-          _LabelChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _LabelChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="Label" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnLabelChanged" />.
-    /// </remarks>
-    public async Task FetchLabel() {
-      try {
-        var tmp = await ((OcaAgentBase)o).GetLabel();
-
-        OnLabelChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// User-specified label.
-    /// </summary>
-    public System.String Label {
-      get {
-        return _Label;
-      }
-      set {
-        HandleAsyncError(((OcaAgentBase)o).SetLabel(value));
-      }
-    }
-
-    private System.UInt32? _Owner;
-
-    private event EventHandler<System.UInt32> _OwnerChanged;
-    private void OnOwnerChanged(System.UInt32 v) {
-      _Owner = v;
-      OnPropertyChanged("Owner");
-      var handler = _OwnerChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when Owner changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchOwner" /> to update
-    /// the value of Owner once.
-    /// </remarks>
-    public event EventHandler<System.UInt32> OwnerChanged
-    {
-      add {
-        lock (EventLock) {
-          _OwnerChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _OwnerChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="Owner" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnOwnerChanged" />.
-    /// </remarks>
-    public async Task FetchOwner() {
-      try {
-        var tmp = await ((OcaAgentBase)o).GetOwner();
-
-        OnOwnerChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Object number of block that contains this agent.
-    /// </summary>
-    public System.UInt32? Owner {
-      get {
-        return _Owner;
-      }
-    }
-
-
-    /// <summary>
-    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
-    /// </summary>
-    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
-      if (ID.DefLevel > 2) return;
-      if (ID.DefLevel < 2)
-      {
-        base.SynchronizeAllPropertiesHandler(ID, data, type);
-        return;
-      }
-
-      ushort index = ID.PropertyIndex;
-
-      if (index == 1) {
-        System.String tmp;
-        OCP1.DecodeString(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnLabelChanged(tmp);
-        }
-
-        return;
-      }
-
-      if (index == 2) {
-        System.UInt32 tmp;
-        OCP1.DecodeUInt32(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnOwnerChanged(tmp);
-        }
-
-        return;
-      }
-
-    }
-
-    /// <summary>
-    /// Fetch all properties, i.e. <see cref="Label" />, <see cref="Owner" />
-    /// and those defined in the base class.
-    /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
-
-      ret.Add(FetchLabel());
-      ret.Add(FetchOwner());
-
-      return ret;
-    }
-
-    /// <summary>
-    /// Returns a dictionary containing all OCA properties and their values.
-    /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to null.
-    /// </summary>
-    public override Dictionary<string,object> GetAllOcaPropertyValues() {
-      Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
-
-      ret.Add("Label", Label);
-      ret.Add("Owner", Owner);
-
-      return ret;
-    }
-
-    /// <summary>
-    /// Creates a Properties object for the given remote object.
-    /// </summary>
-    public OcaAgentPropertiesBase(ObjectBase o) : base(o) { }
-  }
-
-  /// <summary>
-  /// The properties class which represents a remote <see cref="OcaAgent" /> object. This
-  /// is usually created by calling <see cref="OcaAgent.FetchProperties" />.
-  /// </summary>
-  public class OcaAgentProperties : OcaAgentPropertiesBase, IRemoteProperties<OcaAgent>
-  {
-    /// <summary>
-    /// Returns the <see cref="OcaAgent" /> object this properties object represents.
-    /// </summary>
-    public OcaAgent GetObject() {
-      return (OcaAgent)o;
-    }
-
-    /// <summary>
-    /// Creates a Properties object for the given remote object.
-    /// </summary>
-    public OcaAgentProperties(OcaAgent o) : base((ObjectBase)o) { }
-  }
-
-  /// <summary>
   /// Internal class which defines OCA properties for <see cref="OcaGrouper" />.
   /// This class will not be used directly, but rather it sub-class
   /// <see cref="OcaGrouperProperties" />.
@@ -16661,6 +16419,669 @@ namespace DeusO.AES70.Controller {
     /// Creates a Properties object for the given remote object.
     /// </summary>
     public OcaGrouperProperties(OcaGrouper o) : base((ObjectBase)o) { }
+  }
+
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaRamper" />.
+  /// This class will not be used directly, but rather it sub-class
+  /// <see cref="OcaRamperProperties" />.
+  /// </summary>
+  public class OcaRamperPropertiesBase : OcaAgentPropertiesBase
+  {
+    /// <summary>
+    /// This property is an override of the
+    /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
+    /// </summary>
+    public static readonly new System.UInt16[] ClassID = { 1, 2, 3 };
+
+    /// <summary>
+    /// This property is an override of the
+    /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
+    /// </summary>
+    public static readonly new System.UInt16 ClassVersion = 2;
+
+    private OcaRamperState? _State;
+
+    private event EventHandler<OcaRamperState> _StateChanged;
+    private void OnStateChanged(OcaRamperState v) {
+      _State = v;
+      OnPropertyChanged("State");
+      var handler = _StateChanged;
+
+      if (handler != null)
+        handler(this, v);
+    }
+
+    /// <summary>
+    /// Property specific event which is raised when State changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchState" /> to update
+    /// the value of State once.
+    /// </remarks>
+    public event EventHandler<OcaRamperState> StateChanged
+    {
+      add {
+        lock (EventLock) {
+          _StateChanged += value;
+        }
+        RegisterPropertyChanged();
+      }
+      remove {
+        lock (EventLock) {
+          _StateChanged -= value;
+        }
+        UnregisterPropertyChanged();
+      }
+    }
+
+    /// <summary>
+    /// Fetches <see cref="State" /> from the remote device.
+    /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStateChanged" />.
+    /// </remarks>
+    public async Task FetchState() {
+      try {
+        var tmp = await ((OcaRamperBase)o).GetState();
+
+        OnStateChanged(tmp);
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+
+    /// <summary>
+    /// {Ready, Ramping, Paused, Completed, Disabled} Readonly.
+    /// </summary>
+    public OcaRamperState? State {
+      get {
+        return _State;
+      }
+    }
+
+    private OcaProperty _RampedProperty;
+
+    private event EventHandler<OcaProperty> _RampedPropertyChanged;
+    private void OnRampedPropertyChanged(OcaProperty v) {
+      _RampedProperty = v;
+      OnPropertyChanged("RampedProperty");
+      var handler = _RampedPropertyChanged;
+
+      if (handler != null)
+        handler(this, v);
+    }
+
+    /// <summary>
+    /// Property specific event which is raised when RampedProperty changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchRampedProperty" /> to update
+    /// the value of RampedProperty once.
+    /// </remarks>
+    public event EventHandler<OcaProperty> RampedPropertyChanged
+    {
+      add {
+        lock (EventLock) {
+          _RampedPropertyChanged += value;
+        }
+        RegisterPropertyChanged();
+      }
+      remove {
+        lock (EventLock) {
+          _RampedPropertyChanged -= value;
+        }
+        UnregisterPropertyChanged();
+      }
+    }
+
+    /// <summary>
+    /// Fetches <see cref="RampedProperty" /> from the remote device.
+    /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnRampedPropertyChanged" />.
+    /// </remarks>
+    public async Task FetchRampedProperty() {
+      try {
+        var tmp = await ((OcaRamperBase)o).GetRampedProperty();
+
+        OnRampedPropertyChanged(tmp);
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+
+    /// <summary>
+    /// Identification of the property being ramped.
+    /// </summary>
+    public OcaProperty RampedProperty {
+      get {
+        return _RampedProperty;
+      }
+      set {
+        HandleAsyncError(((OcaRamperBase)o).SetRampedProperty(value));
+      }
+    }
+
+    private OcaTimeMode? _TimeMode;
+
+    private event EventHandler<OcaTimeMode> _TimeModeChanged;
+    private void OnTimeModeChanged(OcaTimeMode v) {
+      _TimeMode = v;
+      OnPropertyChanged("TimeMode");
+      var handler = _TimeModeChanged;
+
+      if (handler != null)
+        handler(this, v);
+    }
+
+    /// <summary>
+    /// Property specific event which is raised when TimeMode changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchTimeMode" /> to update
+    /// the value of TimeMode once.
+    /// </remarks>
+    public event EventHandler<OcaTimeMode> TimeModeChanged
+    {
+      add {
+        lock (EventLock) {
+          _TimeModeChanged += value;
+        }
+        RegisterPropertyChanged();
+      }
+      remove {
+        lock (EventLock) {
+          _TimeModeChanged -= value;
+        }
+        UnregisterPropertyChanged();
+      }
+    }
+
+    /// <summary>
+    /// Fetches <see cref="TimeMode" /> from the remote device.
+    /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnTimeModeChanged" />.
+    /// </remarks>
+    public async Task FetchTimeMode() {
+      try {
+        var tmp = await ((OcaRamperBase)o).GetTimeMode();
+
+        OnTimeModeChanged(tmp);
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+
+    /// <summary>
+    /// Absolute or Relative time.
+    /// </summary>
+    public OcaTimeMode? TimeMode {
+      get {
+        return _TimeMode;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaRamperBase)o).SetTimeMode(value.Value));
+      }
+    }
+
+    private System.UInt64? _StartTime;
+
+    private event EventHandler<System.UInt64> _StartTimeChanged;
+    private void OnStartTimeChanged(System.UInt64 v) {
+      _StartTime = v;
+      OnPropertyChanged("StartTime");
+      var handler = _StartTimeChanged;
+
+      if (handler != null)
+        handler(this, v);
+    }
+
+    /// <summary>
+    /// Property specific event which is raised when StartTime changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchStartTime" /> to update
+    /// the value of StartTime once.
+    /// </remarks>
+    public event EventHandler<System.UInt64> StartTimeChanged
+    {
+      add {
+        lock (EventLock) {
+          _StartTimeChanged += value;
+        }
+        RegisterPropertyChanged();
+      }
+      remove {
+        lock (EventLock) {
+          _StartTimeChanged -= value;
+        }
+        UnregisterPropertyChanged();
+      }
+    }
+
+    /// <summary>
+    /// Fetches <see cref="StartTime" /> from the remote device.
+    /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStartTimeChanged" />.
+    /// </remarks>
+    public async Task FetchStartTime() {
+      try {
+        var tmp = await ((OcaRamperBase)o).GetStartTime();
+
+        OnStartTimeChanged(tmp);
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+
+    /// <summary>
+    /// Time at which to start ramp. If TimeMode=Relative, the actual event
+    /// start time equals the value of StartTime plus the absolute time that
+    /// StartTime was most recently set. If TimeMode=Absolute, the actual
+    /// event start time equals the value of StartTime
+    /// </summary>
+    public System.UInt64? StartTime {
+      get {
+        return _StartTime;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaRamperBase)o).SetStartTime(value.Value));
+      }
+    }
+
+    private System.Single? _Duration;
+
+    /// <summary>Minimum value of <see cref="Duration" /></summary>
+    public System.Single? MinDuration;
+
+    /// <summary>Maximum value of <see cref="Duration" /></summary>
+    public System.Single? MaxDuration;
+
+    private event EventHandler<System.Single> _DurationChanged;
+    private void OnDurationChanged(System.Single v) {
+      _Duration = v;
+      OnPropertyChanged("Duration");
+      var handler = _DurationChanged;
+
+      if (handler != null)
+        handler(this, v);
+    }
+
+    /// <summary>
+    /// Property specific event which is raised when Duration changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchDuration" /> to update
+    /// the value of Duration once.
+    /// </remarks>
+    public event EventHandler<System.Single> DurationChanged
+    {
+      add {
+        lock (EventLock) {
+          _DurationChanged += value;
+        }
+        RegisterPropertyChanged();
+      }
+      remove {
+        lock (EventLock) {
+          _DurationChanged -= value;
+        }
+        UnregisterPropertyChanged();
+      }
+    }
+
+    /// <summary>
+    /// Fetches <see cref="Duration" /> from the remote device.
+    /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnDurationChanged" />.
+    /// </remarks>
+    public async Task FetchDuration() {
+      try {
+        var tmp = await ((OcaRamperBase)o).GetDuration();
+
+        OnDurationChanged(tmp.Item1);
+        if (tmp.Count > 1)
+          MinDuration = tmp.Item2;
+        if (tmp.Count > 2)
+          MaxDuration = tmp.Item3;
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+
+    /// <summary>
+    /// Duration of ramp period.
+    /// </summary>
+    public System.Single? Duration {
+      get {
+        return _Duration;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaRamperBase)o).SetDuration(value.Value));
+      }
+    }
+
+    private OcaRamperInterpolationLaw? _InterpolationLaw;
+
+    private event EventHandler<OcaRamperInterpolationLaw> _InterpolationLawChanged;
+    private void OnInterpolationLawChanged(OcaRamperInterpolationLaw v) {
+      _InterpolationLaw = v;
+      OnPropertyChanged("InterpolationLaw");
+      var handler = _InterpolationLawChanged;
+
+      if (handler != null)
+        handler(this, v);
+    }
+
+    /// <summary>
+    /// Property specific event which is raised when InterpolationLaw changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchInterpolationLaw" /> to update
+    /// the value of InterpolationLaw once.
+    /// </remarks>
+    public event EventHandler<OcaRamperInterpolationLaw> InterpolationLawChanged
+    {
+      add {
+        lock (EventLock) {
+          _InterpolationLawChanged += value;
+        }
+        RegisterPropertyChanged();
+      }
+      remove {
+        lock (EventLock) {
+          _InterpolationLawChanged -= value;
+        }
+        UnregisterPropertyChanged();
+      }
+    }
+
+    /// <summary>
+    /// Fetches <see cref="InterpolationLaw" /> from the remote device.
+    /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnInterpolationLawChanged" />.
+    /// </remarks>
+    public async Task FetchInterpolationLaw() {
+      try {
+        var tmp = await ((OcaRamperBase)o).GetInterpolationLaw();
+
+        OnInterpolationLawChanged(tmp);
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+
+    /// <summary>
+    /// Ramper interpolation law
+    /// </summary>
+    public OcaRamperInterpolationLaw? InterpolationLaw {
+      get {
+        return _InterpolationLaw;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaRamperBase)o).SetInterpolationLaw(value.Value));
+      }
+    }
+
+    private System.Double? _Goal;
+
+    private event EventHandler<System.Double> _GoalChanged;
+    private void OnGoalChanged(System.Double v) {
+      _Goal = v;
+      OnPropertyChanged("Goal");
+      var handler = _GoalChanged;
+
+      if (handler != null)
+        handler(this, v);
+    }
+
+    /// <summary>
+    /// Property specific event which is raised when Goal changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchGoal" /> to update
+    /// the value of Goal once.
+    /// </remarks>
+    public event EventHandler<System.Double> GoalChanged
+    {
+      add {
+        lock (EventLock) {
+          _GoalChanged += value;
+        }
+        RegisterPropertyChanged();
+      }
+      remove {
+        lock (EventLock) {
+          _GoalChanged -= value;
+        }
+        UnregisterPropertyChanged();
+      }
+    }
+
+    /// <summary>
+    /// Fetches <see cref="Goal" /> from the remote device.
+    /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnGoalChanged" />.
+    /// </remarks>
+    public async Task FetchGoal() {
+      try {
+        var tmp = await ((OcaRamperBase)o).GetGoal();
+
+        OnGoalChanged(tmp);
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+
+    /// <summary>
+    /// Final value of ramp. Datatype is target property's datatype.
+    /// </summary>
+    public System.Double? Goal {
+      get {
+        return _Goal;
+      }
+      set {
+        if (!value.HasValue)
+          throw new ArgumentException("Argument cannot be null.");
+        HandleAsyncError(((OcaRamperBase)o).SetGoal(value.Value));
+      }
+    }
+
+
+    /// <summary>
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 3) return;
+      if (ID.DefLevel < 3)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+
+      ushort index = ID.PropertyIndex;
+
+      if (index == 1) {
+        OcaRamperState tmp;
+        OCP1.DecoderEnum8<OcaRamperState>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          OnStateChanged(tmp);
+        }
+
+        return;
+      }
+
+      if (index == 2) {
+        OcaProperty tmp;
+        OcaProperty.OCP1Decode(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          OnRampedPropertyChanged(tmp);
+        }
+
+        return;
+      }
+
+      if (index == 3) {
+        OcaTimeMode tmp;
+        OCP1.DecoderEnum8<OcaTimeMode>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          OnTimeModeChanged(tmp);
+        }
+
+        return;
+      }
+
+      if (index == 4) {
+        System.UInt64 tmp;
+        OCP1.DecodeUInt64(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          OnStartTimeChanged(tmp);
+        }
+
+        return;
+      }
+
+      if (index == 5) {
+        System.Single tmp;
+        OCP1.DecodeSingle(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          OnDurationChanged(tmp);
+        }
+
+        return;
+      }
+
+      if (index == 6) {
+        OcaRamperInterpolationLaw tmp;
+        OCP1.DecoderEnum8<OcaRamperInterpolationLaw>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          OnInterpolationLawChanged(tmp);
+        }
+
+        return;
+      }
+
+      if (index == 7) {
+        System.Double tmp;
+        OCP1.DecodeDouble(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          OnGoalChanged(tmp);
+        }
+
+        return;
+      }
+
+    }
+
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="State" />, <see cref="RampedProperty" />, <see cref="TimeMode" />, <see cref="StartTime" />, <see cref="Duration" />, <see cref="InterpolationLaw" />, <see cref="Goal" />
+    /// and those defined in the base class.
+    /// </summary>
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+
+      ret.Add(FetchState());
+      ret.Add(FetchRampedProperty());
+      ret.Add(FetchTimeMode());
+      ret.Add(FetchStartTime());
+      ret.Add(FetchDuration());
+      ret.Add(FetchInterpolationLaw());
+      ret.Add(FetchGoal());
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Returns a dictionary containing all OCA properties and their values.
+    /// Properties for which the remote device does not implement the corresponding
+    /// getter are set to null.
+    /// </summary>
+    public override Dictionary<string,object> GetAllOcaPropertyValues() {
+      Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
+
+      ret.Add("State", State);
+      ret.Add("RampedProperty", RampedProperty);
+      ret.Add("TimeMode", TimeMode);
+      ret.Add("StartTime", StartTime);
+      ret.Add("Duration", Duration);
+      ret.Add("InterpolationLaw", InterpolationLaw);
+      ret.Add("Goal", Goal);
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
+    public OcaRamperPropertiesBase(ObjectBase o) : base(o) { }
+  }
+
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaRamper" /> object. This
+  /// is usually created by calling <see cref="OcaRamper.FetchProperties" />.
+  /// </summary>
+  public class OcaRamperProperties : OcaRamperPropertiesBase, IRemoteProperties<OcaRamper>
+  {
+    /// <summary>
+    /// Returns the <see cref="OcaRamper" /> object this properties object represents.
+    /// </summary>
+    public OcaRamper GetObject() {
+      return (OcaRamper)o;
+    }
+
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
+    public OcaRamperProperties(OcaRamper o) : base((ObjectBase)o) { }
   }
 
   /// <summary>
@@ -17352,7 +17773,7 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
 
-    // private OcaLibVolType? _DataType;
+    // private OcaLibVolType _VolumeType;
 
     private OcaLibAccess? _Access;
 
@@ -17479,7 +17900,10 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
-    /// Map of volumes held in the Library.
+    /// Map of volumes held in the Library. Changed in version 2 because the
+    /// definition of OcaLibVolMetaData, which is part of OcaLibVol, has
+    /// changed, and because it is now a private property whose changes are
+    /// signaled by the OcaLibVolChanged event.
     /// </summary>
     public Dictionary<System.UInt32, OcaLibVol> Volumes {
       get {
@@ -18957,1675 +19381,6 @@ namespace DeusO.AES70.Controller {
   }
 
   /// <summary>
-  /// Internal class which defines OCA properties for <see cref="OcaTask" />.
-  /// This class will not be used directly, but rather it sub-class
-  /// <see cref="OcaTaskProperties" />.
-  /// </summary>
-  public class OcaTaskPropertiesBase : OcaAgentPropertiesBase
-  {
-    /// <summary>
-    /// This property is an override of the
-    /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
-    /// </summary>
-    public static readonly new System.UInt16[] ClassID = { 1, 2, 12 };
-
-    /// <summary>
-    /// This property is an override of the
-    /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
-    /// </summary>
-    public static readonly new System.UInt16 ClassVersion = 1;
-
-    private OcaTaskStatus _Status;
-
-    private event EventHandler<OcaTaskStatus> _StatusChanged;
-    private void OnStatusChanged(OcaTaskStatus v) {
-      _Status = v;
-      OnPropertyChanged("Status");
-      var handler = _StatusChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when Status changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchStatus" /> to update
-    /// the value of Status once.
-    /// </remarks>
-    public event EventHandler<OcaTaskStatus> StatusChanged
-    {
-      add {
-        lock (EventLock) {
-          _StatusChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _StatusChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="Status" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnStatusChanged" />.
-    /// </remarks>
-    public async Task FetchStatus() {
-      try {
-        var tmp = await ((OcaTaskBase)o).GetStatus();
-
-        OnStatusChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Status of the task = task state + task state parameter
-    /// </summary>
-    public OcaTaskStatus Status {
-      get {
-        return _Status;
-      }
-    }
-
-    private System.UInt16? _Slot;
-
-    private event EventHandler<System.UInt16> _SlotChanged;
-    private void OnSlotChanged(System.UInt16 v) {
-      _Slot = v;
-      OnPropertyChanged("Slot");
-      var handler = _SlotChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when Slot changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchSlot" /> to update
-    /// the value of Slot once.
-    /// </remarks>
-    public event EventHandler<System.UInt16> SlotChanged
-    {
-      add {
-        lock (EventLock) {
-          _SlotChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _SlotChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="Slot" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnSlotChanged" />.
-    /// </remarks>
-    public async Task FetchSlot() {
-      try {
-        var tmp = await ((OcaTaskBase)o).GetSlot();
-
-        OnSlotChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// ID of the task slot in which this task executes, or zero if device
-    /// doesn't use task slots.
-    /// </summary>
-    public System.UInt16? Slot {
-      get {
-        return _Slot;
-      }
-      set {
-        if (!value.HasValue)
-          throw new ArgumentException("Argument cannot be null.");
-        HandleAsyncError(((OcaTaskBase)o).SetSlot(value.Value));
-      }
-    }
-
-    private OcaTimeMode? _TimeMode;
-
-    private event EventHandler<OcaTimeMode> _TimeModeChanged;
-    private void OnTimeModeChanged(OcaTimeMode v) {
-      _TimeMode = v;
-      OnPropertyChanged("TimeMode");
-      var handler = _TimeModeChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when TimeMode changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchTimeMode" /> to update
-    /// the value of TimeMode once.
-    /// </remarks>
-    public event EventHandler<OcaTimeMode> TimeModeChanged
-    {
-      add {
-        lock (EventLock) {
-          _TimeModeChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _TimeModeChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="TimeMode" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnTimeModeChanged" />.
-    /// </remarks>
-    public async Task FetchTimeMode() {
-      try {
-        var tmp = await ((OcaTaskBase)o).GetTimeMode();
-
-        OnTimeModeChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Absolute or Relative time.
-    /// </summary>
-    public OcaTimeMode? TimeMode {
-      get {
-        return _TimeMode;
-      }
-      set {
-        if (!value.HasValue)
-          throw new ArgumentException("Argument cannot be null.");
-        HandleAsyncError(((OcaTaskBase)o).SetTimeMode(value.Value));
-      }
-    }
-
-    private OcaTimeUnits? _TimeUnits;
-
-    private event EventHandler<OcaTimeUnits> _TimeUnitsChanged;
-    private void OnTimeUnitsChanged(OcaTimeUnits v) {
-      _TimeUnits = v;
-      OnPropertyChanged("TimeUnits");
-      var handler = _TimeUnitsChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when TimeUnits changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchTimeUnits" /> to update
-    /// the value of TimeUnits once.
-    /// </remarks>
-    public event EventHandler<OcaTimeUnits> TimeUnitsChanged
-    {
-      add {
-        lock (EventLock) {
-          _TimeUnitsChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _TimeUnitsChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="TimeUnits" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnTimeUnitsChanged" />.
-    /// </remarks>
-    public async Task FetchTimeUnits() {
-      try {
-        var tmp = await ((OcaTaskBase)o).GetTimeUnits();
-
-        OnTimeUnitsChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Seconds or samples
-    /// </summary>
-    public OcaTimeUnits? TimeUnits {
-      get {
-        return _TimeUnits;
-      }
-      set {
-        if (!value.HasValue)
-          throw new ArgumentException("Argument cannot be null.");
-        HandleAsyncError(((OcaTaskBase)o).SetTimeUnits(value.Value));
-      }
-    }
-
-    private System.UInt32? _ClockONo;
-
-    private event EventHandler<System.UInt32> _ClockONoChanged;
-    private void OnClockONoChanged(System.UInt32 v) {
-      _ClockONo = v;
-      OnPropertyChanged("ClockONo");
-      var handler = _ClockONoChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when ClockONo changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchClockONo" /> to update
-    /// the value of ClockONo once.
-    /// </remarks>
-    public event EventHandler<System.UInt32> ClockONoChanged
-    {
-      add {
-        lock (EventLock) {
-          _ClockONoChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _ClockONoChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="ClockONo" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnClockONoChanged" />.
-    /// </remarks>
-    public async Task FetchClockONo() {
-      try {
-        var tmp = await ((OcaTaskBase)o).GetClockONo();
-
-        OnClockONoChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// ONo of relevant <see cref="DeusO.AES70.Controller.OcaTimeSource" />
-    /// object, if TimeUnits=seconds, or ONo of relevant
-    /// <see cref="DeusO.AES70.Controller.OcaMediaClock3" /> object, if
-    /// TimeUnits=seconds, or Zero, if the device has no such objects.
-    /// </summary>
-    public System.UInt32? ClockONo {
-      get {
-        return _ClockONo;
-      }
-      set {
-        if (!value.HasValue)
-          throw new ArgumentException("Argument cannot be null.");
-        HandleAsyncError(((OcaTaskBase)o).SetClockONo(value.Value));
-      }
-    }
-
-    private System.UInt64? _StartTime;
-
-    private event EventHandler<System.UInt64> _StartTimeChanged;
-    private void OnStartTimeChanged(System.UInt64 v) {
-      _StartTime = v;
-      OnPropertyChanged("StartTime");
-      var handler = _StartTimeChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when StartTime changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchStartTime" /> to update
-    /// the value of StartTime once.
-    /// </remarks>
-    public event EventHandler<System.UInt64> StartTimeChanged
-    {
-      add {
-        lock (EventLock) {
-          _StartTimeChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _StartTimeChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="StartTime" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnStartTimeChanged" />.
-    /// </remarks>
-    public async Task FetchStartTime() {
-      try {
-        var tmp = await ((OcaTaskBase)o).GetStartTime();
-
-        OnStartTimeChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Time at which to start task, or zero if task will be manually started.
-    /// If TimeMode=Relative, the actual event start time equals the value of
-    /// StartTime plus the absolute time that StartTime was most recently set.
-    /// If TimeMode=Absolute, the actual event start time equals the value of
-    /// StartTime
-    /// </summary>
-    public System.UInt64? StartTime {
-      get {
-        return _StartTime;
-      }
-      set {
-        if (!value.HasValue)
-          throw new ArgumentException("Argument cannot be null.");
-        HandleAsyncError(((OcaTaskBase)o).SetStartTime(value.Value));
-      }
-    }
-
-    private System.Single? _Duration;
-
-    /// <summary>Minimum value of <see cref="Duration" /></summary>
-    public System.Single? MinDuration;
-
-    /// <summary>Maximum value of <see cref="Duration" /></summary>
-    public System.Single? MaxDuration;
-
-    private event EventHandler<System.Single> _DurationChanged;
-    private void OnDurationChanged(System.Single v) {
-      _Duration = v;
-      OnPropertyChanged("Duration");
-      var handler = _DurationChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when Duration changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchDuration" /> to update
-    /// the value of Duration once.
-    /// </remarks>
-    public event EventHandler<System.Single> DurationChanged
-    {
-      add {
-        lock (EventLock) {
-          _DurationChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _DurationChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="Duration" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnDurationChanged" />.
-    /// </remarks>
-    public async Task FetchDuration() {
-      try {
-        var tmp = await ((OcaTaskBase)o).GetDuration();
-
-        OnDurationChanged(tmp.Item1);
-        if (tmp.Count > 1)
-          MinDuration = tmp.Item2;
-        if (tmp.Count > 2)
-          MaxDuration = tmp.Item3;
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Duration of task execution, or zero to run until complete or
-    /// explicitly stopped.
-    /// </summary>
-    public System.Single? Duration {
-      get {
-        return _Duration;
-      }
-      set {
-        if (!value.HasValue)
-          throw new ArgumentException("Argument cannot be null.");
-        HandleAsyncError(((OcaTaskBase)o).SetDuration(value.Value));
-      }
-    }
-
-
-    /// <summary>
-    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
-    /// </summary>
-    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
-      if (ID.DefLevel > 3) return;
-      if (ID.DefLevel < 3)
-      {
-        base.SynchronizeAllPropertiesHandler(ID, data, type);
-        return;
-      }
-
-      ushort index = ID.PropertyIndex;
-
-      if (index == 1) {
-        OcaTaskStatus tmp;
-        OcaTaskStatus.OCP1Decode(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnStatusChanged(tmp);
-        }
-
-        return;
-      }
-
-      if (index == 2) {
-        System.UInt16 tmp;
-        OCP1.DecodeUInt16(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnSlotChanged(tmp);
-        }
-
-        return;
-      }
-
-      if (index == 3) {
-        OcaTimeMode tmp;
-        OCP1.DecoderEnum8<OcaTimeMode>(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnTimeModeChanged(tmp);
-        }
-
-        return;
-      }
-
-      if (index == 4) {
-        OcaTimeUnits tmp;
-        OCP1.DecoderEnum8<OcaTimeUnits>(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnTimeUnitsChanged(tmp);
-        }
-
-        return;
-      }
-
-      if (index == 5) {
-        System.UInt32 tmp;
-        OCP1.DecodeUInt32(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnClockONoChanged(tmp);
-        }
-
-        return;
-      }
-
-      if (index == 6) {
-        System.UInt64 tmp;
-        OCP1.DecodeUInt64(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnStartTimeChanged(tmp);
-        }
-
-        return;
-      }
-
-      if (index == 7) {
-        System.Single tmp;
-        OCP1.DecodeSingle(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnDurationChanged(tmp);
-        }
-
-        return;
-      }
-
-    }
-
-    /// <summary>
-    /// Fetch all properties, i.e. <see cref="Status" />, <see cref="Slot" />, <see cref="TimeMode" />, <see cref="TimeUnits" />, <see cref="ClockONo" />, <see cref="StartTime" />, <see cref="Duration" />
-    /// and those defined in the base class.
-    /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
-
-      ret.Add(FetchStatus());
-      ret.Add(FetchSlot());
-      ret.Add(FetchTimeMode());
-      ret.Add(FetchTimeUnits());
-      ret.Add(FetchClockONo());
-      ret.Add(FetchStartTime());
-      ret.Add(FetchDuration());
-
-      return ret;
-    }
-
-    /// <summary>
-    /// Returns a dictionary containing all OCA properties and their values.
-    /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to null.
-    /// </summary>
-    public override Dictionary<string,object> GetAllOcaPropertyValues() {
-      Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
-
-      ret.Add("Status", Status);
-      ret.Add("Slot", Slot);
-      ret.Add("TimeMode", TimeMode);
-      ret.Add("TimeUnits", TimeUnits);
-      ret.Add("ClockONo", ClockONo);
-      ret.Add("StartTime", StartTime);
-      ret.Add("Duration", Duration);
-
-      return ret;
-    }
-
-    /// <summary>
-    /// Creates a Properties object for the given remote object.
-    /// </summary>
-    public OcaTaskPropertiesBase(ObjectBase o) : base(o) { }
-  }
-
-  /// <summary>
-  /// The properties class which represents a remote <see cref="OcaTask" /> object. This
-  /// is usually created by calling <see cref="OcaTask.FetchProperties" />.
-  /// </summary>
-  public class OcaTaskProperties : OcaTaskPropertiesBase, IRemoteProperties<OcaTask>
-  {
-    /// <summary>
-    /// Returns the <see cref="OcaTask" /> object this properties object represents.
-    /// </summary>
-    public OcaTask GetObject() {
-      return (OcaTask)o;
-    }
-
-    /// <summary>
-    /// Creates a Properties object for the given remote object.
-    /// </summary>
-    public OcaTaskProperties(OcaTask o) : base((ObjectBase)o) { }
-  }
-
-  /// <summary>
-  /// Internal class which defines OCA properties for <see cref="OcaTaskFactory" />.
-  /// This class will not be used directly, but rather it sub-class
-  /// <see cref="OcaTaskFactoryProperties" />.
-  /// </summary>
-  public class OcaTaskFactoryPropertiesBase : OcaAgentPropertiesBase
-  {
-    /// <summary>
-    /// This property is an override of the
-    /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
-    /// </summary>
-    public static readonly new System.UInt16[] ClassID = { 1, 2, 13 };
-
-    /// <summary>
-    /// This property is an override of the
-    /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
-    /// </summary>
-    public static readonly new System.UInt16 ClassVersion = 1;
-
-    private System.UInt16? _Slot;
-
-    private event EventHandler<System.UInt16> _SlotChanged;
-    private void OnSlotChanged(System.UInt16 v) {
-      _Slot = v;
-      OnPropertyChanged("Slot");
-      var handler = _SlotChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when Slot changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchSlot" /> to update
-    /// the value of Slot once.
-    /// </remarks>
-    public event EventHandler<System.UInt16> SlotChanged
-    {
-      add {
-        lock (EventLock) {
-          _SlotChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _SlotChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="Slot" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnSlotChanged" />.
-    /// </remarks>
-    public async Task FetchSlot() {
-      try {
-        var tmp = await ((OcaTaskFactoryBase)o).GetSlot();
-
-        OnSlotChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Index of the task slot in which this task being constructed will
-    /// execute, or zero if device doesn't use task slots.
-    /// </summary>
-    public System.UInt16? Slot {
-      get {
-        return _Slot;
-      }
-      set {
-        if (!value.HasValue)
-          throw new ArgumentException("Argument cannot be null.");
-        HandleAsyncError(((OcaTaskFactoryBase)o).SetSlot(value.Value));
-      }
-    }
-
-    private OcaTimeMode? _TimeMode;
-
-    private event EventHandler<OcaTimeMode> _TimeModeChanged;
-    private void OnTimeModeChanged(OcaTimeMode v) {
-      _TimeMode = v;
-      OnPropertyChanged("TimeMode");
-      var handler = _TimeModeChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when TimeMode changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchTimeMode" /> to update
-    /// the value of TimeMode once.
-    /// </remarks>
-    public event EventHandler<OcaTimeMode> TimeModeChanged
-    {
-      add {
-        lock (EventLock) {
-          _TimeModeChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _TimeModeChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="TimeMode" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnTimeModeChanged" />.
-    /// </remarks>
-    public async Task FetchTimeMode() {
-      try {
-        var tmp = await ((OcaTaskFactoryBase)o).GetTimeMode();
-
-        OnTimeModeChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Absolute or Relative time constructed task will use.
-    /// </summary>
-    public OcaTimeMode? TimeMode {
-      get {
-        return _TimeMode;
-      }
-      set {
-        if (!value.HasValue)
-          throw new ArgumentException("Argument cannot be null.");
-        HandleAsyncError(((OcaTaskFactoryBase)o).SetTimeMode(value.Value));
-      }
-    }
-
-    private System.UInt64? _StartTime;
-
-    private event EventHandler<System.UInt64> _StartTimeChanged;
-    private void OnStartTimeChanged(System.UInt64 v) {
-      _StartTime = v;
-      OnPropertyChanged("StartTime");
-      var handler = _StartTimeChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when StartTime changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchStartTime" /> to update
-    /// the value of StartTime once.
-    /// </remarks>
-    public event EventHandler<System.UInt64> StartTimeChanged
-    {
-      add {
-        lock (EventLock) {
-          _StartTimeChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _StartTimeChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="StartTime" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnStartTimeChanged" />.
-    /// </remarks>
-    public async Task FetchStartTime() {
-      try {
-        var tmp = await ((OcaTaskFactoryBase)o).GetStartTime();
-
-        OnStartTimeChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Time at which task being constructed will start, or zero if task will
-    /// be started manually. If TimeMode=Relative, the actual event start time
-    /// equals the value of StartTime plus the absolute time that StartTime
-    /// was most recently set. If TimeMode=Absolute, the actual event start
-    /// time equals the value of StartTime
-    /// </summary>
-    public System.UInt64? StartTime {
-      get {
-        return _StartTime;
-      }
-      set {
-        if (!value.HasValue)
-          throw new ArgumentException("Argument cannot be null.");
-        HandleAsyncError(((OcaTaskFactoryBase)o).SetStartTime(value.Value));
-      }
-    }
-
-    private System.Single? _Duration;
-
-    /// <summary>Minimum value of <see cref="Duration" /></summary>
-    public System.Single? MinDuration;
-
-    /// <summary>Maximum value of <see cref="Duration" /></summary>
-    public System.Single? MaxDuration;
-
-    private event EventHandler<System.Single> _DurationChanged;
-    private void OnDurationChanged(System.Single v) {
-      _Duration = v;
-      OnPropertyChanged("Duration");
-      var handler = _DurationChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when Duration changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchDuration" /> to update
-    /// the value of Duration once.
-    /// </remarks>
-    public event EventHandler<System.Single> DurationChanged
-    {
-      add {
-        lock (EventLock) {
-          _DurationChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _DurationChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="Duration" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnDurationChanged" />.
-    /// </remarks>
-    public async Task FetchDuration() {
-      try {
-        var tmp = await ((OcaTaskFactoryBase)o).GetDuration();
-
-        OnDurationChanged(tmp.Item1);
-        if (tmp.Count > 1)
-          MinDuration = tmp.Item2;
-        if (tmp.Count > 2)
-          MaxDuration = tmp.Item3;
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Duration of execution of task being constructed, or zero if it will
-    /// run until complete or explicitly stopped.
-    /// </summary>
-    public System.Single? Duration {
-      get {
-        return _Duration;
-      }
-      set {
-        if (!value.HasValue)
-          throw new ArgumentException("Argument cannot be null.");
-        HandleAsyncError(((OcaTaskFactoryBase)o).SetDuration(value.Value));
-      }
-    }
-
-
-    /// <summary>
-    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
-    /// </summary>
-    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
-      if (ID.DefLevel > 3) return;
-      if (ID.DefLevel < 3)
-      {
-        base.SynchronizeAllPropertiesHandler(ID, data, type);
-        return;
-      }
-
-      ushort index = ID.PropertyIndex;
-
-      if (index == 1) {
-        System.UInt16 tmp;
-        OCP1.DecodeUInt16(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnSlotChanged(tmp);
-        }
-
-        return;
-      }
-
-      if (index == 2) {
-        OcaTimeMode tmp;
-        OCP1.DecoderEnum8<OcaTimeMode>(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnTimeModeChanged(tmp);
-        }
-
-        return;
-      }
-
-      if (index == 3) {
-        System.UInt64 tmp;
-        OCP1.DecodeUInt64(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnStartTimeChanged(tmp);
-        }
-
-        return;
-      }
-
-      if (index == 4) {
-        System.Single tmp;
-        OCP1.DecodeSingle(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnDurationChanged(tmp);
-        }
-
-        return;
-      }
-
-    }
-
-    /// <summary>
-    /// Fetch all properties, i.e. <see cref="Slot" />, <see cref="TimeMode" />, <see cref="StartTime" />, <see cref="Duration" />
-    /// and those defined in the base class.
-    /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
-
-      ret.Add(FetchSlot());
-      ret.Add(FetchTimeMode());
-      ret.Add(FetchStartTime());
-      ret.Add(FetchDuration());
-
-      return ret;
-    }
-
-    /// <summary>
-    /// Returns a dictionary containing all OCA properties and their values.
-    /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to null.
-    /// </summary>
-    public override Dictionary<string,object> GetAllOcaPropertyValues() {
-      Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
-
-      ret.Add("Slot", Slot);
-      ret.Add("TimeMode", TimeMode);
-      ret.Add("StartTime", StartTime);
-      ret.Add("Duration", Duration);
-
-      return ret;
-    }
-
-    /// <summary>
-    /// Creates a Properties object for the given remote object.
-    /// </summary>
-    public OcaTaskFactoryPropertiesBase(ObjectBase o) : base(o) { }
-  }
-
-  /// <summary>
-  /// The properties class which represents a remote <see cref="OcaTaskFactory" /> object. This
-  /// is usually created by calling <see cref="OcaTaskFactory.FetchProperties" />.
-  /// </summary>
-  public class OcaTaskFactoryProperties : OcaTaskFactoryPropertiesBase, IRemoteProperties<OcaTaskFactory>
-  {
-    /// <summary>
-    /// Returns the <see cref="OcaTaskFactory" /> object this properties object represents.
-    /// </summary>
-    public OcaTaskFactory GetObject() {
-      return (OcaTaskFactory)o;
-    }
-
-    /// <summary>
-    /// Creates a Properties object for the given remote object.
-    /// </summary>
-    public OcaTaskFactoryProperties(OcaTaskFactory o) : base((ObjectBase)o) { }
-  }
-
-  /// <summary>
-  /// Internal class which defines OCA properties for <see cref="OcaTaskGroup" />.
-  /// This class will not be used directly, but rather it sub-class
-  /// <see cref="OcaTaskGroupProperties" />.
-  /// </summary>
-  public class OcaTaskGroupPropertiesBase : OcaAgentPropertiesBase
-  {
-    /// <summary>
-    /// This property is an override of the
-    /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
-    /// </summary>
-    public static readonly new System.UInt16[] ClassID = { 1, 2, 14 };
-
-    /// <summary>
-    /// Identifies the interface version of the class. Any change to the class
-    /// definition leads to a higher class version. This property is an
-    /// override of the <see cref="DeusO.AES70.Controller.OcaRoot" />
-    /// property.
-    /// </summary>
-    public static readonly new System.UInt16 ClassVersion = 1;
-
-    private System.UInt16? _ID;
-
-    private event EventHandler<System.UInt16> _IDChanged;
-    private void OnIDChanged(System.UInt16 v) {
-      _ID = v;
-      OnPropertyChanged("ID");
-      var handler = _IDChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when ID changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchID" /> to update
-    /// the value of ID once.
-    /// </remarks>
-    public event EventHandler<System.UInt16> IDChanged
-    {
-      add {
-        lock (EventLock) {
-          _IDChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _IDChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="ID" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnIDChanged" />.
-    /// </remarks>
-    public async Task FetchID() {
-      try {
-        var tmp = await ((OcaTaskGroupBase)o).GetID();
-
-        OnIDChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Arbitrary ID of task group.
-    /// </summary>
-    public System.UInt16? ID {
-      get {
-        return _ID;
-      }
-      set {
-        if (!value.HasValue)
-          throw new ArgumentException("Argument cannot be null.");
-        HandleAsyncError(((OcaTaskGroupBase)o).SetID(value.Value));
-      }
-    }
-
-    private System.UInt32[] _Tasks;
-
-    private event EventHandler<System.UInt32[]> _TasksChanged;
-    private void OnTasksChanged(System.UInt32[] v) {
-      _Tasks = v;
-      OnPropertyChanged("Tasks");
-      var handler = _TasksChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when Tasks changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchTasks" /> to update
-    /// the value of Tasks once.
-    /// </remarks>
-    public event EventHandler<System.UInt32[]> TasksChanged
-    {
-      add {
-        lock (EventLock) {
-          _TasksChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _TasksChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="Tasks" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnTasksChanged" />.
-    /// </remarks>
-    public async Task FetchTasks() {
-      try {
-        var tmp = await ((OcaTaskGroupBase)o).GetTasks();
-
-        OnTasksChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// List of ONos of tasks in group.
-    /// </summary>
-    public System.UInt32[] Tasks {
-      get {
-        return _Tasks;
-      }
-    }
-
-
-    /// <summary>
-    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
-    /// </summary>
-    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
-      if (ID.DefLevel > 3) return;
-      if (ID.DefLevel < 3)
-      {
-        base.SynchronizeAllPropertiesHandler(ID, data, type);
-        return;
-      }
-
-      ushort index = ID.PropertyIndex;
-
-      if (index == 1) {
-        System.UInt16 tmp;
-        OCP1.DecodeUInt16(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnIDChanged(tmp);
-        }
-
-        return;
-      }
-
-      if (index == 2) {
-        System.UInt32[] tmp;
-        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnTasksChanged(tmp);
-        }
-
-        return;
-      }
-
-    }
-
-    /// <summary>
-    /// Fetch all properties, i.e. <see cref="ID" />, <see cref="Tasks" />
-    /// and those defined in the base class.
-    /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
-
-      ret.Add(FetchID());
-      ret.Add(FetchTasks());
-
-      return ret;
-    }
-
-    /// <summary>
-    /// Returns a dictionary containing all OCA properties and their values.
-    /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to null.
-    /// </summary>
-    public override Dictionary<string,object> GetAllOcaPropertyValues() {
-      Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
-
-      ret.Add("ID", ID);
-      ret.Add("Tasks", Tasks);
-
-      return ret;
-    }
-
-    /// <summary>
-    /// Creates a Properties object for the given remote object.
-    /// </summary>
-    public OcaTaskGroupPropertiesBase(ObjectBase o) : base(o) { }
-  }
-
-  /// <summary>
-  /// The properties class which represents a remote <see cref="OcaTaskGroup" /> object. This
-  /// is usually created by calling <see cref="OcaTaskGroup.FetchProperties" />.
-  /// </summary>
-  public class OcaTaskGroupProperties : OcaTaskGroupPropertiesBase, IRemoteProperties<OcaTaskGroup>
-  {
-    /// <summary>
-    /// Returns the <see cref="OcaTaskGroup" /> object this properties object represents.
-    /// </summary>
-    public OcaTaskGroup GetObject() {
-      return (OcaTaskGroup)o;
-    }
-
-    /// <summary>
-    /// Creates a Properties object for the given remote object.
-    /// </summary>
-    public OcaTaskGroupProperties(OcaTaskGroup o) : base((ObjectBase)o) { }
-  }
-
-  /// <summary>
-  /// Internal class which defines OCA properties for <see cref="OcaRamperTask" />.
-  /// This class will not be used directly, but rather it sub-class
-  /// <see cref="OcaRamperTaskProperties" />.
-  /// </summary>
-  public class OcaRamperTaskPropertiesBase : OcaTaskPropertiesBase
-  {
-    /// <summary>
-    /// This property is an override of the
-    /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
-    /// </summary>
-    public static readonly new System.UInt16[] ClassID = { 1, 2, 12, 1 };
-
-    /// <summary>
-    /// This property is an override of the
-    /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
-    /// </summary>
-    public static readonly new System.UInt16 ClassVersion = 1;
-
-    private OcaProperty _RampedProperty;
-
-    private event EventHandler<OcaProperty> _RampedPropertyChanged;
-    private void OnRampedPropertyChanged(OcaProperty v) {
-      _RampedProperty = v;
-      OnPropertyChanged("RampedProperty");
-      var handler = _RampedPropertyChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when RampedProperty changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchRampedProperty" /> to update
-    /// the value of RampedProperty once.
-    /// </remarks>
-    public event EventHandler<OcaProperty> RampedPropertyChanged
-    {
-      add {
-        lock (EventLock) {
-          _RampedPropertyChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _RampedPropertyChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="RampedProperty" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnRampedPropertyChanged" />.
-    /// </remarks>
-    public async Task FetchRampedProperty() {
-      try {
-        var tmp = await ((OcaRamperTaskBase)o).GetRampedProperty();
-
-        OnRampedPropertyChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Identification of the property being ramped.
-    /// </summary>
-    public OcaProperty RampedProperty {
-      get {
-        return _RampedProperty;
-      }
-      set {
-        HandleAsyncError(((OcaRamperTaskBase)o).SetRampedProperty(value));
-      }
-    }
-
-    private OcaRamperInterpolationLaw? _InterpolationLaw;
-
-    private event EventHandler<OcaRamperInterpolationLaw> _InterpolationLawChanged;
-    private void OnInterpolationLawChanged(OcaRamperInterpolationLaw v) {
-      _InterpolationLaw = v;
-      OnPropertyChanged("InterpolationLaw");
-      var handler = _InterpolationLawChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when InterpolationLaw changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchInterpolationLaw" /> to update
-    /// the value of InterpolationLaw once.
-    /// </remarks>
-    public event EventHandler<OcaRamperInterpolationLaw> InterpolationLawChanged
-    {
-      add {
-        lock (EventLock) {
-          _InterpolationLawChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _InterpolationLawChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="InterpolationLaw" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnInterpolationLawChanged" />.
-    /// </remarks>
-    public async Task FetchInterpolationLaw() {
-      try {
-        var tmp = await ((OcaRamperTaskBase)o).GetInterpolationLaw();
-
-        OnInterpolationLawChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Ramper interpolation law
-    /// </summary>
-    public OcaRamperInterpolationLaw? InterpolationLaw {
-      get {
-        return _InterpolationLaw;
-      }
-      set {
-        if (!value.HasValue)
-          throw new ArgumentException("Argument cannot be null.");
-        HandleAsyncError(((OcaRamperTaskBase)o).SetInterpolationLaw(value.Value));
-      }
-    }
-
-    private System.Double? _Goal;
-
-    private event EventHandler<System.Double> _GoalChanged;
-    private void OnGoalChanged(System.Double v) {
-      _Goal = v;
-      OnPropertyChanged("Goal");
-      var handler = _GoalChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when Goal changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchGoal" /> to update
-    /// the value of Goal once.
-    /// </remarks>
-    public event EventHandler<System.Double> GoalChanged
-    {
-      add {
-        lock (EventLock) {
-          _GoalChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _GoalChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="Goal" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnGoalChanged" />.
-    /// </remarks>
-    public async Task FetchGoal() {
-      try {
-        var tmp = await ((OcaRamperTaskBase)o).GetGoal();
-
-        OnGoalChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Final value of ramp. Datatype is target property's datatype.
-    /// </summary>
-    public System.Double? Goal {
-      get {
-        return _Goal;
-      }
-      set {
-        if (!value.HasValue)
-          throw new ArgumentException("Argument cannot be null.");
-        HandleAsyncError(((OcaRamperTaskBase)o).SetGoal(value.Value));
-      }
-    }
-
-
-    /// <summary>
-    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
-    /// </summary>
-    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
-      if (ID.DefLevel > 4) return;
-      if (ID.DefLevel < 4)
-      {
-        base.SynchronizeAllPropertiesHandler(ID, data, type);
-        return;
-      }
-
-      ushort index = ID.PropertyIndex;
-
-      if (index == 1) {
-        OcaProperty tmp;
-        OcaProperty.OCP1Decode(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnRampedPropertyChanged(tmp);
-        }
-
-        return;
-      }
-
-      if (index == 2) {
-        OcaRamperInterpolationLaw tmp;
-        OCP1.DecoderEnum8<OcaRamperInterpolationLaw>(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnInterpolationLawChanged(tmp);
-        }
-
-        return;
-      }
-
-      if (index == 3) {
-        System.Double tmp;
-        OCP1.DecodeDouble(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnGoalChanged(tmp);
-        }
-
-        return;
-      }
-
-    }
-
-    /// <summary>
-    /// Fetch all properties, i.e. <see cref="RampedProperty" />, <see cref="InterpolationLaw" />, <see cref="Goal" />
-    /// and those defined in the base class.
-    /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
-
-      ret.Add(FetchRampedProperty());
-      ret.Add(FetchInterpolationLaw());
-      ret.Add(FetchGoal());
-
-      return ret;
-    }
-
-    /// <summary>
-    /// Returns a dictionary containing all OCA properties and their values.
-    /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to null.
-    /// </summary>
-    public override Dictionary<string,object> GetAllOcaPropertyValues() {
-      Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
-
-      ret.Add("RampedProperty", RampedProperty);
-      ret.Add("InterpolationLaw", InterpolationLaw);
-      ret.Add("Goal", Goal);
-
-      return ret;
-    }
-
-    /// <summary>
-    /// Creates a Properties object for the given remote object.
-    /// </summary>
-    public OcaRamperTaskPropertiesBase(ObjectBase o) : base(o) { }
-  }
-
-  /// <summary>
-  /// The properties class which represents a remote <see cref="OcaRamperTask" /> object. This
-  /// is usually created by calling <see cref="OcaRamperTask.FetchProperties" />.
-  /// </summary>
-  public class OcaRamperTaskProperties : OcaRamperTaskPropertiesBase, IRemoteProperties<OcaRamperTask>
-  {
-    /// <summary>
-    /// Returns the <see cref="OcaRamperTask" /> object this properties object represents.
-    /// </summary>
-    public OcaRamperTask GetObject() {
-      return (OcaRamperTask)o;
-    }
-
-    /// <summary>
-    /// Creates a Properties object for the given remote object.
-    /// </summary>
-    public OcaRamperTaskProperties(OcaRamperTask o) : base((ObjectBase)o) { }
-  }
-
-  /// <summary>
   /// Internal class which defines OCA properties for <see cref="OcaMediaClock3" />.
   /// This class will not be used directly, but rather it sub-class
   /// <see cref="OcaMediaClock3Properties" />.
@@ -20717,10 +19472,10 @@ namespace DeusO.AES70.Controller {
 
     // private System.UInt32? _TimeSourceONo;
 
-    private System.UInt64? _Offset;
+    private OcaTimePTP? _Offset;
 
-    private event EventHandler<System.UInt64> _OffsetChanged;
-    private void OnOffsetChanged(System.UInt64 v) {
+    private event EventHandler<OcaTimePTP> _OffsetChanged;
+    private void OnOffsetChanged(OcaTimePTP v) {
       _Offset = v;
       OnPropertyChanged("Offset");
       var handler = _OffsetChanged;
@@ -20737,7 +19492,7 @@ namespace DeusO.AES70.Controller {
     /// changes in the remote device. Use <see cref="FetchOffset" /> to update
     /// the value of Offset once.
     /// </remarks>
-    public event EventHandler<System.UInt64> OffsetChanged
+    public event EventHandler<OcaTimePTP> OffsetChanged
     {
       add {
         lock (EventLock) {
@@ -20773,10 +19528,11 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
-    /// Offset of media clock time from reference time. MediaClockTime =
-    /// ReferenceTime + Offset .
+    /// Offset of media clock time from reference time. Note: For RTP-based
+    /// media transport networks, this value is NOT the RTP time offset. RTP
+    /// time offset is an implementation detail that is out of AES70's scope.
     /// </summary>
-    public System.UInt64? Offset {
+    public OcaTimePTP? Offset {
       get {
         return _Offset;
       }
@@ -20944,8 +19700,8 @@ namespace DeusO.AES70.Controller {
       }
 
       if (index == 3) {
-        System.UInt64 tmp;
-        OCP1.DecodeUInt64(data, 0, out tmp);
+        OcaTimePTP tmp;
+        OcaTimePTP.OCP1Decode(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnOffsetChanged(tmp);
@@ -20960,6 +19716,17 @@ namespace DeusO.AES70.Controller {
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnCurrentRateChanged(tmp);
+        }
+
+        return;
+      }
+
+      if (index == 5) {
+        Dictionary<System.UInt32, OcaMediaClockRate[]> tmp;
+        OCP1.DecoderMap<System.UInt32, OcaMediaClockRate[]>(OCP1.DecodeUInt32, OCP1.DecoderArray<OcaMediaClockRate>(OcaMediaClockRate.OCP1Decode))(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          OnSupportedRatesChanged(tmp);
         }
 
         return;
@@ -20993,6 +19760,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Availability", Availability);
       ret.Add("Offset", Offset);
       ret.Add("CurrentRate", CurrentRate);
+      ret.Add("SupportedRates", SupportedRates);
 
       return ret;
     }
@@ -21609,63 +20377,194 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 1;
 
-    private System.Single[] _PositionAndRotation;
+    private OcaPositionCoordinateSystem? _CoordinateSystem;
 
-    /// <summary>Minimum value of <see cref="PositionAndRotation" /></summary>
-    public System.Single[] MinPositionAndRotation;
-
-    /// <summary>Maximum value of <see cref="PositionAndRotation" /></summary>
-    public System.Single[] MaxPositionAndRotation;
-
-    private event EventHandler<System.Single[]> _PositionAndRotationChanged;
-    private void OnPositionAndRotationChanged(System.Single[] v) {
-      _PositionAndRotation = v;
-      OnPropertyChanged("PositionAndRotation");
-      var handler = _PositionAndRotationChanged;
+    private event EventHandler<OcaPositionCoordinateSystem> _CoordinateSystemChanged;
+    private void OnCoordinateSystemChanged(OcaPositionCoordinateSystem v) {
+      _CoordinateSystem = v;
+      OnPropertyChanged("CoordinateSystem");
+      var handler = _CoordinateSystemChanged;
 
       if (handler != null)
         handler(this, v);
     }
 
     /// <summary>
-    /// Property specific event which is raised when PositionAndRotation changes.
+    /// Property specific event which is raised when CoordinateSystem changes.
     /// </summary>
     /// <remarks>
     /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchPositionAndRotation" /> to update
-    /// the value of PositionAndRotation once.
+    /// changes in the remote device. Use <see cref="FetchCoordinateSystem" /> to update
+    /// the value of CoordinateSystem once.
     /// </remarks>
-    public event EventHandler<System.Single[]> PositionAndRotationChanged
+    public event EventHandler<OcaPositionCoordinateSystem> CoordinateSystemChanged
     {
       add {
         lock (EventLock) {
-          _PositionAndRotationChanged += value;
+          _CoordinateSystemChanged += value;
         }
         RegisterPropertyChanged();
       }
       remove {
         lock (EventLock) {
-          _PositionAndRotationChanged -= value;
+          _CoordinateSystemChanged -= value;
         }
         UnregisterPropertyChanged();
       }
     }
 
     /// <summary>
-    /// Fetches <see cref="PositionAndRotation" /> from the remote device.
+    /// Fetches <see cref="CoordinateSystem" /> from the remote device.
     /// </summary>
     /// <remarks>
-    /// This method will raise <see cref="OnPositionAndRotationChanged" />.
+    /// This method will raise <see cref="OnCoordinateSystemChanged" />.
     /// </remarks>
-    public async Task FetchPositionAndRotation() {
+    public async Task FetchCoordinateSystem() {
       try {
-        var tmp = await ((OcaPhysicalPositionBase)o).GetPositionAndRotation();
+        var tmp = await ((OcaPhysicalPositionBase)o).GetCoordinateSystem();
 
-        OnPositionAndRotationChanged(tmp.Item1);
+        OnCoordinateSystemChanged(tmp);
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+
+    /// <summary>
+    /// Type of physical coordinate system this object uses. Read-only, set at
+    /// object construction time.
+    /// </summary>
+    public OcaPositionCoordinateSystem? CoordinateSystem {
+      get {
+        return _CoordinateSystem;
+      }
+    }
+
+    private OcaBitSet16 _PositionDescriptorFieldFlags;
+
+    private event EventHandler<OcaBitSet16> _PositionDescriptorFieldFlagsChanged;
+    private void OnPositionDescriptorFieldFlagsChanged(OcaBitSet16 v) {
+      _PositionDescriptorFieldFlags = v;
+      OnPropertyChanged("PositionDescriptorFieldFlags");
+      var handler = _PositionDescriptorFieldFlagsChanged;
+
+      if (handler != null)
+        handler(this, v);
+    }
+
+    /// <summary>
+    /// Property specific event which is raised when PositionDescriptorFieldFlags changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchPositionDescriptorFieldFlags" /> to update
+    /// the value of PositionDescriptorFieldFlags once.
+    /// </remarks>
+    public event EventHandler<OcaBitSet16> PositionDescriptorFieldFlagsChanged
+    {
+      add {
+        lock (EventLock) {
+          _PositionDescriptorFieldFlagsChanged += value;
+        }
+        RegisterPropertyChanged();
+      }
+      remove {
+        lock (EventLock) {
+          _PositionDescriptorFieldFlagsChanged -= value;
+        }
+        UnregisterPropertyChanged();
+      }
+    }
+
+    /// <summary>
+    /// Fetches <see cref="PositionDescriptorFieldFlags" /> from the remote device.
+    /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnPositionDescriptorFieldFlagsChanged" />.
+    /// </remarks>
+    public async Task FetchPositionDescriptorFieldFlags() {
+      try {
+        var tmp = await ((OcaPhysicalPositionBase)o).GetPositionDescriptorFieldFlags();
+
+        OnPositionDescriptorFieldFlagsChanged(tmp);
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+
+    /// <summary>
+    /// Position descriptor field flags. Describe which position descriptor
+    /// fields are used by this object. Read-only, set at object construction
+    /// time.
+    /// </summary>
+    public OcaBitSet16 PositionDescriptorFieldFlags {
+      get {
+        return _PositionDescriptorFieldFlags;
+      }
+    }
+
+    private OcaPositionDescriptor _PositionDescriptor;
+
+    /// <summary>Minimum value of <see cref="PositionDescriptor" /></summary>
+    public OcaPositionDescriptor MinPositionDescriptor;
+
+    /// <summary>Maximum value of <see cref="PositionDescriptor" /></summary>
+    public OcaPositionDescriptor MaxPositionDescriptor;
+
+    private event EventHandler<OcaPositionDescriptor> _PositionDescriptorChanged;
+    private void OnPositionDescriptorChanged(OcaPositionDescriptor v) {
+      _PositionDescriptor = v;
+      OnPropertyChanged("PositionDescriptor");
+      var handler = _PositionDescriptorChanged;
+
+      if (handler != null)
+        handler(this, v);
+    }
+
+    /// <summary>
+    /// Property specific event which is raised when PositionDescriptor changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchPositionDescriptor" /> to update
+    /// the value of PositionDescriptor once.
+    /// </remarks>
+    public event EventHandler<OcaPositionDescriptor> PositionDescriptorChanged
+    {
+      add {
+        lock (EventLock) {
+          _PositionDescriptorChanged += value;
+        }
+        RegisterPropertyChanged();
+      }
+      remove {
+        lock (EventLock) {
+          _PositionDescriptorChanged -= value;
+        }
+        UnregisterPropertyChanged();
+      }
+    }
+
+    /// <summary>
+    /// Fetches <see cref="PositionDescriptor" /> from the remote device.
+    /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnPositionDescriptorChanged" />.
+    /// </remarks>
+    public async Task FetchPositionDescriptor() {
+      try {
+        var tmp = await ((OcaPhysicalPositionBase)o).GetPositionDescriptor();
+
+        OnPositionDescriptorChanged(tmp.Item1);
         if (tmp.Count > 1)
-          MinPositionAndRotation = tmp.Item2;
+          MinPositionDescriptor = tmp.Item2;
         if (tmp.Count > 2)
-          MaxPositionAndRotation = tmp.Item3;
+          MaxPositionDescriptor = tmp.Item3;
       } catch (CommandError e) {
         if (e.Status == OcaStatus.NotImplemented) {
           return;
@@ -21675,83 +20574,15 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
-    /// X, Y, Z rX, rY, rZ. See datatype definition for more definitions.
+    /// Position coordinates. For details, see AES70-1, section 5.5.9 and the
+    /// <see cref="DeusO.AES70.OcaPositionDescriptor" /> datatype definition.
     /// </summary>
-    public System.Single[] PositionAndRotation {
+    public OcaPositionDescriptor PositionDescriptor {
       get {
-        return _PositionAndRotation;
+        return _PositionDescriptor;
       }
       set {
-        HandleAsyncError(((OcaPhysicalPositionBase)o).SetPositionAndRotation(value));
-      }
-    }
-
-    private OcaPositionAndRotationFlags? _PositionAndRotationFlags;
-
-    private event EventHandler<OcaPositionAndRotationFlags> _PositionAndRotationFlagsChanged;
-    private void OnPositionAndRotationFlagsChanged(OcaPositionAndRotationFlags v) {
-      _PositionAndRotationFlags = v;
-      OnPropertyChanged("PositionAndRotationFlags");
-      var handler = _PositionAndRotationFlagsChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when PositionAndRotationFlags changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchPositionAndRotationFlags" /> to update
-    /// the value of PositionAndRotationFlags once.
-    /// </remarks>
-    public event EventHandler<OcaPositionAndRotationFlags> PositionAndRotationFlagsChanged
-    {
-      add {
-        lock (EventLock) {
-          _PositionAndRotationFlagsChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _PositionAndRotationFlagsChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="PositionAndRotationFlags" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnPositionAndRotationFlagsChanged" />.
-    /// </remarks>
-    public async Task FetchPositionAndRotationFlags() {
-      try {
-        var tmp = await ((OcaPhysicalPositionBase)o).GetPositionAndRotationFlags();
-
-        OnPositionAndRotationFlagsChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Flags indicating which of the six coordinates are used.
-    /// </summary>
-    public OcaPositionAndRotationFlags? PositionAndRotationFlags {
-      get {
-        return _PositionAndRotationFlags;
-      }
-      set {
-        if (!value.HasValue)
-          throw new ArgumentException("Argument cannot be null.");
-        HandleAsyncError(((OcaPhysicalPositionBase)o).SetPositionAndRotationFlags(value.Value));
+        HandleAsyncError(((OcaPhysicalPositionBase)o).SetPositionDescriptor(value));
       }
     }
 
@@ -21770,22 +20601,33 @@ namespace DeusO.AES70.Controller {
       ushort index = ID.PropertyIndex;
 
       if (index == 1) {
-        System.Single[] tmp;
-        OCP1.DecoderArrayFixedLen<System.Single>(6, OCP1.DecodeSingle)(data, 0, out tmp);
+        OcaPositionCoordinateSystem tmp;
+        OCP1.DecoderEnum8<OcaPositionCoordinateSystem>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          OnPositionAndRotationChanged(tmp);
+          OnCoordinateSystemChanged(tmp);
         }
 
         return;
       }
 
       if (index == 2) {
-        OcaPositionAndRotationFlags tmp;
-        OCP1.DecoderEnum16<OcaPositionAndRotationFlags>(data, 0, out tmp);
+        OcaBitSet16 tmp;
+        OCP1.DecoderBitSet16<OcaBitSet16>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
-          OnPositionAndRotationFlagsChanged(tmp);
+          OnPositionDescriptorFieldFlagsChanged(tmp);
+        }
+
+        return;
+      }
+
+      if (index == 3) {
+        OcaPositionDescriptor tmp;
+        OcaPositionDescriptor.OCP1Decode(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          OnPositionDescriptorChanged(tmp);
         }
 
         return;
@@ -21794,14 +20636,15 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
-    /// Fetch all properties, i.e. <see cref="PositionAndRotation" />, <see cref="PositionAndRotationFlags" />
+    /// Fetch all properties, i.e. <see cref="CoordinateSystem" />, <see cref="PositionDescriptorFieldFlags" />, <see cref="PositionDescriptor" />
     /// and those defined in the base class.
     /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
 
-      ret.Add(FetchPositionAndRotation());
-      ret.Add(FetchPositionAndRotationFlags());
+      ret.Add(FetchCoordinateSystem());
+      ret.Add(FetchPositionDescriptorFieldFlags());
+      ret.Add(FetchPositionDescriptor());
 
       return ret;
     }
@@ -21814,8 +20657,9 @@ namespace DeusO.AES70.Controller {
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
 
-      ret.Add("PositionAndRotation", PositionAndRotation);
-      ret.Add("PositionAndRotationFlags", PositionAndRotationFlags);
+      ret.Add("CoordinateSystem", CoordinateSystem);
+      ret.Add("PositionDescriptorFieldFlags", PositionDescriptorFieldFlags);
+      ret.Add("PositionDescriptor", PositionDescriptor);
 
       return ret;
     }
@@ -21846,23 +20690,27 @@ namespace DeusO.AES70.Controller {
   }
 
   /// <summary>
-  /// Internal class which defines OCA properties for <see cref="OcaApplicationNetwork" />.
+  /// Internal class which defines OCA properties for <see cref="OcaAgent" />.
   /// This class will not be used directly, but rather it sub-class
-  /// <see cref="OcaApplicationNetworkProperties" />.
+  /// <see cref="OcaAgentProperties" />.
   /// </summary>
-  public class OcaApplicationNetworkPropertiesBase : OcaRootPropertiesBase
+  public class OcaAgentPropertiesBase : OcaRootPropertiesBase
   {
     /// <summary>
-    /// This property is an override of the
+    /// Number that uniquely identifies the class. Note that this differs from
+    /// the object number, which identifies the instantiated object. This
+    /// property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
-    public static readonly new System.UInt16[] ClassID = { 1, 4 };
+    public static readonly new System.UInt16[] ClassID = { 1, 2 };
 
     /// <summary>
-    /// This property is an override of the
-    /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
+    /// Identifies the interface version of the class. Any change to the class
+    /// definition leads to a higher class version. This property is an
+    /// override of the <see cref="DeusO.AES70.Controller.OcaRoot" />
+    /// property.
     /// </summary>
-    public static readonly new System.UInt16 ClassVersion = 1;
+    public static readonly new System.UInt16 ClassVersion = 2;
 
     private System.String _Label;
 
@@ -21908,7 +20756,7 @@ namespace DeusO.AES70.Controller {
     /// </remarks>
     public async Task FetchLabel() {
       try {
-        var tmp = await ((OcaApplicationNetworkBase)o).GetLabel();
+        var tmp = await ((OcaAgentBase)o).GetLabel();
 
         OnLabelChanged(tmp);
       } catch (CommandError e) {
@@ -21920,16 +20768,14 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
-    /// Specific label of the network. Can be used to provide human readable
-    /// information about the network. The label can be get and set over any
-    /// network.
+    /// User-specified label.
     /// </summary>
     public System.String Label {
       get {
         return _Label;
       }
       set {
-        HandleAsyncError(((OcaApplicationNetworkBase)o).SetLabel(value));
+        HandleAsyncError(((OcaAgentBase)o).SetLabel(value));
       }
     }
 
@@ -21977,7 +20823,7 @@ namespace DeusO.AES70.Controller {
     /// </remarks>
     public async Task FetchOwner() {
       try {
-        var tmp = await ((OcaApplicationNetworkBase)o).GetOwner();
+        var tmp = await ((OcaAgentBase)o).GetOwner();
 
         OnOwnerChanged(tmp);
       } catch (CommandError e) {
@@ -21989,280 +20835,11 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
-    /// Object number of block that contains this network.
+    /// Object number of block that contains this agent.
     /// </summary>
     public System.UInt32? Owner {
       get {
         return _Owner;
-      }
-    }
-
-    private System.Byte[] _ServiceID;
-
-    private event EventHandler<System.Byte[]> _ServiceIDChanged;
-    private void OnServiceIDChanged(System.Byte[] v) {
-      _ServiceID = v;
-      OnPropertyChanged("ServiceID");
-      var handler = _ServiceIDChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when ServiceID changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchServiceID" /> to update
-    /// the value of ServiceID once.
-    /// </remarks>
-    public event EventHandler<System.Byte[]> ServiceIDChanged
-    {
-      add {
-        lock (EventLock) {
-          _ServiceIDChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _ServiceIDChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="ServiceID" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnServiceIDChanged" />.
-    /// </remarks>
-    public async Task FetchServiceID() {
-      try {
-        var tmp = await ((OcaApplicationNetworkBase)o).GetServiceID();
-
-        OnServiceIDChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Name or GUID that this device publishes in the network's
-    /// directory/discovery system to designate the services offered via this
-    /// application network object. This may or may not be the same as the
-    /// device's host name, if any. For data network types that have host
-    /// names (e.g. IP networks), the authoritative copy of the host name is
-    /// in the system interface ID.
-    /// </summary>
-    public System.Byte[] ServiceID {
-      get {
-        return _ServiceID;
-      }
-      set {
-        HandleAsyncError(((OcaApplicationNetworkBase)o).SetServiceID(value));
-      }
-    }
-
-    private OcaNetworkSystemInterfaceDescriptor[] _SystemInterfaces;
-
-    private event EventHandler<OcaNetworkSystemInterfaceDescriptor[]> _SystemInterfacesChanged;
-    private void OnSystemInterfacesChanged(OcaNetworkSystemInterfaceDescriptor[] v) {
-      _SystemInterfaces = v;
-      OnPropertyChanged("SystemInterfaces");
-      var handler = _SystemInterfacesChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when SystemInterfaces changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchSystemInterfaces" /> to update
-    /// the value of SystemInterfaces once.
-    /// </remarks>
-    public event EventHandler<OcaNetworkSystemInterfaceDescriptor[]> SystemInterfacesChanged
-    {
-      add {
-        lock (EventLock) {
-          _SystemInterfacesChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _SystemInterfacesChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="SystemInterfaces" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnSystemInterfacesChanged" />.
-    /// </remarks>
-    public async Task FetchSystemInterfaces() {
-      try {
-        var tmp = await ((OcaApplicationNetworkBase)o).GetSystemInterfaces();
-
-        OnSystemInterfacesChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Collection of identifiers of system interface descriptor(s) used by
-    /// the network. A "system interface" is the system service through which
-    /// network traffic passes into and out of the device -- e.g. a socket.
-    /// The descriptor format is system and network dependent; for OCA
-    /// purposes, it is maintained as a variable-length blob which the
-    /// protocol does not inspect.
-    /// </summary>
-    public OcaNetworkSystemInterfaceDescriptor[] SystemInterfaces {
-      get {
-        return _SystemInterfaces;
-      }
-    }
-
-    private OcaApplicationNetworkState? _State;
-
-    private event EventHandler<OcaApplicationNetworkState> _StateChanged;
-    private void OnStateChanged(OcaApplicationNetworkState v) {
-      _State = v;
-      OnPropertyChanged("State");
-      var handler = _StateChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when State changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchState" /> to update
-    /// the value of State once.
-    /// </remarks>
-    public event EventHandler<OcaApplicationNetworkState> StateChanged
-    {
-      add {
-        lock (EventLock) {
-          _StateChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _StateChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="State" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnStateChanged" />.
-    /// </remarks>
-    public async Task FetchState() {
-      try {
-        var tmp = await ((OcaApplicationNetworkBase)o).GetState();
-
-        OnStateChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Operational state of the network.
-    /// </summary>
-    public OcaApplicationNetworkState? State {
-      get {
-        return _State;
-      }
-    }
-
-    private System.UInt16? _ErrorCode;
-
-    private event EventHandler<System.UInt16> _ErrorCodeChanged;
-    private void OnErrorCodeChanged(System.UInt16 v) {
-      _ErrorCode = v;
-      OnPropertyChanged("ErrorCode");
-      var handler = _ErrorCodeChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when ErrorCode changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchErrorCode" /> to update
-    /// the value of ErrorCode once.
-    /// </remarks>
-    public event EventHandler<System.UInt16> ErrorCodeChanged
-    {
-      add {
-        lock (EventLock) {
-          _ErrorCodeChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _ErrorCodeChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="ErrorCode" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnErrorCodeChanged" />.
-    /// </remarks>
-    public async Task FetchErrorCode() {
-      try {
-        var tmp = await ((OcaApplicationNetworkBase)o).GetErrorCode();
-
-        OnErrorCodeChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Most recent error code. 0=no error.
-    /// </summary>
-    public System.UInt16? ErrorCode {
-      get {
-        return _ErrorCode;
       }
     }
 
@@ -22302,54 +20879,10 @@ namespace DeusO.AES70.Controller {
         return;
       }
 
-      if (index == 3) {
-        System.Byte[] tmp;
-        OCP1.DecodeBlob(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnServiceIDChanged(tmp);
-        }
-
-        return;
-      }
-
-      if (index == 4) {
-        OcaNetworkSystemInterfaceDescriptor[] tmp;
-        OCP1.DecoderArray<OcaNetworkSystemInterfaceDescriptor>(OcaNetworkSystemInterfaceDescriptor.OCP1Decode)(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnSystemInterfacesChanged(tmp);
-        }
-
-        return;
-      }
-
-      if (index == 5) {
-        OcaApplicationNetworkState tmp;
-        OCP1.DecoderEnum8<OcaApplicationNetworkState>(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnStateChanged(tmp);
-        }
-
-        return;
-      }
-
-      if (index == 6) {
-        System.UInt16 tmp;
-        OCP1.DecodeUInt16(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnErrorCodeChanged(tmp);
-        }
-
-        return;
-      }
-
     }
 
     /// <summary>
-    /// Fetch all properties, i.e. <see cref="Label" />, <see cref="Owner" />, <see cref="ServiceID" />, <see cref="SystemInterfaces" />, <see cref="State" />, <see cref="ErrorCode" />
+    /// Fetch all properties, i.e. <see cref="Label" />, <see cref="Owner" />
     /// and those defined in the base class.
     /// </summary>
     public override List<Task> FetchAllProperties() {
@@ -22357,10 +20890,6 @@ namespace DeusO.AES70.Controller {
 
       ret.Add(FetchLabel());
       ret.Add(FetchOwner());
-      ret.Add(FetchServiceID());
-      ret.Add(FetchSystemInterfaces());
-      ret.Add(FetchState());
-      ret.Add(FetchErrorCode());
 
       return ret;
     }
@@ -22375,10 +20904,6 @@ namespace DeusO.AES70.Controller {
 
       ret.Add("Label", Label);
       ret.Add("Owner", Owner);
-      ret.Add("ServiceID", ServiceID);
-      ret.Add("SystemInterfaces", SystemInterfaces);
-      ret.Add("State", State);
-      ret.Add("ErrorCode", ErrorCode);
 
       return ret;
     }
@@ -22386,26 +20911,26 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Creates a Properties object for the given remote object.
     /// </summary>
-    public OcaApplicationNetworkPropertiesBase(ObjectBase o) : base(o) { }
+    public OcaAgentPropertiesBase(ObjectBase o) : base(o) { }
   }
 
   /// <summary>
-  /// The properties class which represents a remote <see cref="OcaApplicationNetwork" /> object. This
-  /// is usually created by calling <see cref="OcaApplicationNetwork.FetchProperties" />.
+  /// The properties class which represents a remote <see cref="OcaAgent" /> object. This
+  /// is usually created by calling <see cref="OcaAgent.FetchProperties" />.
   /// </summary>
-  public class OcaApplicationNetworkProperties : OcaApplicationNetworkPropertiesBase, IRemoteProperties<OcaApplicationNetwork>
+  public class OcaAgentProperties : OcaAgentPropertiesBase, IRemoteProperties<OcaAgent>
   {
     /// <summary>
-    /// Returns the <see cref="OcaApplicationNetwork" /> object this properties object represents.
+    /// Returns the <see cref="OcaAgent" /> object this properties object represents.
     /// </summary>
-    public OcaApplicationNetwork GetObject() {
-      return (OcaApplicationNetwork)o;
+    public OcaAgent GetObject() {
+      return (OcaAgent)o;
     }
 
     /// <summary>
     /// Creates a Properties object for the given remote object.
     /// </summary>
-    public OcaApplicationNetworkProperties(OcaApplicationNetwork o) : base((ObjectBase)o) { }
+    public OcaAgentProperties(OcaAgent o) : base((ObjectBase)o) { }
   }
 
   /// <summary>
@@ -23440,37 +21965,524 @@ namespace DeusO.AES70.Controller {
   }
 
   /// <summary>
-  /// Internal class which defines OCA properties for <see cref="OcaManager" />.
+  /// Internal class which defines OCA properties for <see cref="OcaApplicationNetwork" />.
   /// This class will not be used directly, but rather it sub-class
-  /// <see cref="OcaManagerProperties" />.
+  /// <see cref="OcaApplicationNetworkProperties" />.
   /// </summary>
-  public class OcaManagerPropertiesBase : OcaRootPropertiesBase
+  public class OcaApplicationNetworkPropertiesBase : OcaRootPropertiesBase
   {
     /// <summary>
-    /// Number that uniquely identifies the class. Note that this differs from
-    /// the object number, which identifies the instantiated object. This
-    /// property is an override of the
+    /// This property is an override of the
     /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
-    public static readonly new System.UInt16[] ClassID = { 1, 3 };
+    public static readonly new System.UInt16[] ClassID = { 1, 4 };
 
     /// <summary>
-    /// Identifies the interface version of the class. Any change to the class
-    /// definition leads to a higher class version. This property is an
-    /// override of the <see cref="DeusO.AES70.Controller.OcaRoot" />
-    /// property.
+    /// This property is an override of the
+    /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
     /// </summary>
-    public static readonly new System.UInt16 ClassVersion = 2;
+    public static readonly new System.UInt16 ClassVersion = 1;
 
+    private System.String _Label;
+
+    private event EventHandler<System.String> _LabelChanged;
+    private void OnLabelChanged(System.String v) {
+      _Label = v;
+      OnPropertyChanged("Label");
+      var handler = _LabelChanged;
+
+      if (handler != null)
+        handler(this, v);
+    }
+
+    /// <summary>
+    /// Property specific event which is raised when Label changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchLabel" /> to update
+    /// the value of Label once.
+    /// </remarks>
+    public event EventHandler<System.String> LabelChanged
+    {
+      add {
+        lock (EventLock) {
+          _LabelChanged += value;
+        }
+        RegisterPropertyChanged();
+      }
+      remove {
+        lock (EventLock) {
+          _LabelChanged -= value;
+        }
+        UnregisterPropertyChanged();
+      }
+    }
+
+    /// <summary>
+    /// Fetches <see cref="Label" /> from the remote device.
+    /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnLabelChanged" />.
+    /// </remarks>
+    public async Task FetchLabel() {
+      try {
+        var tmp = await ((OcaApplicationNetworkBase)o).GetLabel();
+
+        OnLabelChanged(tmp);
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+
+    /// <summary>
+    /// Specific label of the network. Can be used to provide human readable
+    /// information about the network. The label can be get and set over any
+    /// network.
+    /// </summary>
+    public System.String Label {
+      get {
+        return _Label;
+      }
+      set {
+        HandleAsyncError(((OcaApplicationNetworkBase)o).SetLabel(value));
+      }
+    }
+
+    private System.UInt32? _Owner;
+
+    private event EventHandler<System.UInt32> _OwnerChanged;
+    private void OnOwnerChanged(System.UInt32 v) {
+      _Owner = v;
+      OnPropertyChanged("Owner");
+      var handler = _OwnerChanged;
+
+      if (handler != null)
+        handler(this, v);
+    }
+
+    /// <summary>
+    /// Property specific event which is raised when Owner changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchOwner" /> to update
+    /// the value of Owner once.
+    /// </remarks>
+    public event EventHandler<System.UInt32> OwnerChanged
+    {
+      add {
+        lock (EventLock) {
+          _OwnerChanged += value;
+        }
+        RegisterPropertyChanged();
+      }
+      remove {
+        lock (EventLock) {
+          _OwnerChanged -= value;
+        }
+        UnregisterPropertyChanged();
+      }
+    }
+
+    /// <summary>
+    /// Fetches <see cref="Owner" /> from the remote device.
+    /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnOwnerChanged" />.
+    /// </remarks>
+    public async Task FetchOwner() {
+      try {
+        var tmp = await ((OcaApplicationNetworkBase)o).GetOwner();
+
+        OnOwnerChanged(tmp);
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+
+    /// <summary>
+    /// Object number of block that contains this network.
+    /// </summary>
+    public System.UInt32? Owner {
+      get {
+        return _Owner;
+      }
+    }
+
+    private System.Byte[] _ServiceID;
+
+    private event EventHandler<System.Byte[]> _ServiceIDChanged;
+    private void OnServiceIDChanged(System.Byte[] v) {
+      _ServiceID = v;
+      OnPropertyChanged("ServiceID");
+      var handler = _ServiceIDChanged;
+
+      if (handler != null)
+        handler(this, v);
+    }
+
+    /// <summary>
+    /// Property specific event which is raised when ServiceID changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchServiceID" /> to update
+    /// the value of ServiceID once.
+    /// </remarks>
+    public event EventHandler<System.Byte[]> ServiceIDChanged
+    {
+      add {
+        lock (EventLock) {
+          _ServiceIDChanged += value;
+        }
+        RegisterPropertyChanged();
+      }
+      remove {
+        lock (EventLock) {
+          _ServiceIDChanged -= value;
+        }
+        UnregisterPropertyChanged();
+      }
+    }
+
+    /// <summary>
+    /// Fetches <see cref="ServiceID" /> from the remote device.
+    /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnServiceIDChanged" />.
+    /// </remarks>
+    public async Task FetchServiceID() {
+      try {
+        var tmp = await ((OcaApplicationNetworkBase)o).GetServiceID();
+
+        OnServiceIDChanged(tmp);
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+
+    /// <summary>
+    /// Name or GUID that this device publishes in the network's
+    /// directory/discovery system to designate the services offered via this
+    /// application network object. This may or may not be the same as the
+    /// device's host name, if any. For data network types that have host
+    /// names (e.g. IP networks), the authoritative copy of the host name is
+    /// in the system interface ID.
+    /// </summary>
+    public System.Byte[] ServiceID {
+      get {
+        return _ServiceID;
+      }
+      set {
+        HandleAsyncError(((OcaApplicationNetworkBase)o).SetServiceID(value));
+      }
+    }
+
+    private OcaNetworkSystemInterfaceDescriptor[] _SystemInterfaces;
+
+    private event EventHandler<OcaNetworkSystemInterfaceDescriptor[]> _SystemInterfacesChanged;
+    private void OnSystemInterfacesChanged(OcaNetworkSystemInterfaceDescriptor[] v) {
+      _SystemInterfaces = v;
+      OnPropertyChanged("SystemInterfaces");
+      var handler = _SystemInterfacesChanged;
+
+      if (handler != null)
+        handler(this, v);
+    }
+
+    /// <summary>
+    /// Property specific event which is raised when SystemInterfaces changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchSystemInterfaces" /> to update
+    /// the value of SystemInterfaces once.
+    /// </remarks>
+    public event EventHandler<OcaNetworkSystemInterfaceDescriptor[]> SystemInterfacesChanged
+    {
+      add {
+        lock (EventLock) {
+          _SystemInterfacesChanged += value;
+        }
+        RegisterPropertyChanged();
+      }
+      remove {
+        lock (EventLock) {
+          _SystemInterfacesChanged -= value;
+        }
+        UnregisterPropertyChanged();
+      }
+    }
+
+    /// <summary>
+    /// Fetches <see cref="SystemInterfaces" /> from the remote device.
+    /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnSystemInterfacesChanged" />.
+    /// </remarks>
+    public async Task FetchSystemInterfaces() {
+      try {
+        var tmp = await ((OcaApplicationNetworkBase)o).GetSystemInterfaces();
+
+        OnSystemInterfacesChanged(tmp);
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+
+    /// <summary>
+    /// Collection of identifiers of system interface descriptor(s) used by
+    /// the network. A "system interface" is the system service through which
+    /// network traffic passes into and out of the device -- e.g. a socket.
+    /// The descriptor format is system and network dependent; for OCA
+    /// purposes, it is maintained as a variable-length blob which the
+    /// protocol does not inspect.
+    /// </summary>
+    public OcaNetworkSystemInterfaceDescriptor[] SystemInterfaces {
+      get {
+        return _SystemInterfaces;
+      }
+      set {
+        HandleAsyncError(((OcaApplicationNetworkBase)o).SetSystemInterfaces(value));
+      }
+    }
+
+    private OcaApplicationNetworkState? _State;
+
+    private event EventHandler<OcaApplicationNetworkState> _StateChanged;
+    private void OnStateChanged(OcaApplicationNetworkState v) {
+      _State = v;
+      OnPropertyChanged("State");
+      var handler = _StateChanged;
+
+      if (handler != null)
+        handler(this, v);
+    }
+
+    /// <summary>
+    /// Property specific event which is raised when State changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchState" /> to update
+    /// the value of State once.
+    /// </remarks>
+    public event EventHandler<OcaApplicationNetworkState> StateChanged
+    {
+      add {
+        lock (EventLock) {
+          _StateChanged += value;
+        }
+        RegisterPropertyChanged();
+      }
+      remove {
+        lock (EventLock) {
+          _StateChanged -= value;
+        }
+        UnregisterPropertyChanged();
+      }
+    }
+
+    /// <summary>
+    /// Fetches <see cref="State" /> from the remote device.
+    /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnStateChanged" />.
+    /// </remarks>
+    public async Task FetchState() {
+      try {
+        var tmp = await ((OcaApplicationNetworkBase)o).GetState();
+
+        OnStateChanged(tmp);
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+
+    /// <summary>
+    /// Operational state of the network.
+    /// </summary>
+    public OcaApplicationNetworkState? State {
+      get {
+        return _State;
+      }
+    }
+
+    private System.UInt16? _ErrorCode;
+
+    private event EventHandler<System.UInt16> _ErrorCodeChanged;
+    private void OnErrorCodeChanged(System.UInt16 v) {
+      _ErrorCode = v;
+      OnPropertyChanged("ErrorCode");
+      var handler = _ErrorCodeChanged;
+
+      if (handler != null)
+        handler(this, v);
+    }
+
+    /// <summary>
+    /// Property specific event which is raised when ErrorCode changes.
+    /// </summary>
+    /// <remarks>
+    /// Adding an event handler here will automatically subscribe to property
+    /// changes in the remote device. Use <see cref="FetchErrorCode" /> to update
+    /// the value of ErrorCode once.
+    /// </remarks>
+    public event EventHandler<System.UInt16> ErrorCodeChanged
+    {
+      add {
+        lock (EventLock) {
+          _ErrorCodeChanged += value;
+        }
+        RegisterPropertyChanged();
+      }
+      remove {
+        lock (EventLock) {
+          _ErrorCodeChanged -= value;
+        }
+        UnregisterPropertyChanged();
+      }
+    }
+
+    /// <summary>
+    /// Fetches <see cref="ErrorCode" /> from the remote device.
+    /// </summary>
+    /// <remarks>
+    /// This method will raise <see cref="OnErrorCodeChanged" />.
+    /// </remarks>
+    public async Task FetchErrorCode() {
+      try {
+        var tmp = await ((OcaApplicationNetworkBase)o).GetErrorCode();
+
+        OnErrorCodeChanged(tmp);
+      } catch (CommandError e) {
+        if (e.Status == OcaStatus.NotImplemented) {
+          return;
+        }
+        throw;
+      }
+    }
+
+    /// <summary>
+    /// Most recent error code. 0=no error.
+    /// </summary>
+    public System.UInt16? ErrorCode {
+      get {
+        return _ErrorCode;
+      }
+    }
 
 
     /// <summary>
-    /// Fetch all properties, i.e.
+    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
+    /// </summary>
+    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
+      if (ID.DefLevel > 2) return;
+      if (ID.DefLevel < 2)
+      {
+        base.SynchronizeAllPropertiesHandler(ID, data, type);
+        return;
+      }
+
+      ushort index = ID.PropertyIndex;
+
+      if (index == 1) {
+        System.String tmp;
+        OCP1.DecodeString(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          OnLabelChanged(tmp);
+        }
+
+        return;
+      }
+
+      if (index == 2) {
+        System.UInt32 tmp;
+        OCP1.DecodeUInt32(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          OnOwnerChanged(tmp);
+        }
+
+        return;
+      }
+
+      if (index == 3) {
+        System.Byte[] tmp;
+        OCP1.DecodeBlob(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          OnServiceIDChanged(tmp);
+        }
+
+        return;
+      }
+
+      if (index == 4) {
+        OcaNetworkSystemInterfaceDescriptor[] tmp;
+        OCP1.DecoderArray<OcaNetworkSystemInterfaceDescriptor>(OcaNetworkSystemInterfaceDescriptor.OCP1Decode)(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          OnSystemInterfacesChanged(tmp);
+        }
+
+        return;
+      }
+
+      if (index == 5) {
+        OcaApplicationNetworkState tmp;
+        OCP1.DecoderEnum8<OcaApplicationNetworkState>(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          OnStateChanged(tmp);
+        }
+
+        return;
+      }
+
+      if (index == 6) {
+        System.UInt16 tmp;
+        OCP1.DecodeUInt16(data, 0, out tmp);
+        if (type == OcaPropertyChangeType.CurrentChanged)
+        {
+          OnErrorCodeChanged(tmp);
+        }
+
+        return;
+      }
+
+    }
+
+    /// <summary>
+    /// Fetch all properties, i.e. <see cref="Label" />, <see cref="Owner" />, <see cref="ServiceID" />, <see cref="SystemInterfaces" />, <see cref="State" />, <see cref="ErrorCode" />
     /// and those defined in the base class.
     /// </summary>
     public override List<Task> FetchAllProperties() {
       List<Task> ret = base.FetchAllProperties();
 
+      ret.Add(FetchLabel());
+      ret.Add(FetchOwner());
+      ret.Add(FetchServiceID());
+      ret.Add(FetchSystemInterfaces());
+      ret.Add(FetchState());
+      ret.Add(FetchErrorCode());
 
       return ret;
     }
@@ -23483,6 +22495,12 @@ namespace DeusO.AES70.Controller {
     public override Dictionary<string,object> GetAllOcaPropertyValues() {
       Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
 
+      ret.Add("Label", Label);
+      ret.Add("Owner", Owner);
+      ret.Add("ServiceID", ServiceID);
+      ret.Add("SystemInterfaces", SystemInterfaces);
+      ret.Add("State", State);
+      ret.Add("ErrorCode", ErrorCode);
 
       return ret;
     }
@@ -23490,26 +22508,26 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Creates a Properties object for the given remote object.
     /// </summary>
-    public OcaManagerPropertiesBase(ObjectBase o) : base(o) { }
+    public OcaApplicationNetworkPropertiesBase(ObjectBase o) : base(o) { }
   }
 
   /// <summary>
-  /// The properties class which represents a remote <see cref="OcaManager" /> object. This
-  /// is usually created by calling <see cref="OcaManager.FetchProperties" />.
+  /// The properties class which represents a remote <see cref="OcaApplicationNetwork" /> object. This
+  /// is usually created by calling <see cref="OcaApplicationNetwork.FetchProperties" />.
   /// </summary>
-  public class OcaManagerProperties : OcaManagerPropertiesBase, IRemoteProperties<OcaManager>
+  public class OcaApplicationNetworkProperties : OcaApplicationNetworkPropertiesBase, IRemoteProperties<OcaApplicationNetwork>
   {
     /// <summary>
-    /// Returns the <see cref="OcaManager" /> object this properties object represents.
+    /// Returns the <see cref="OcaApplicationNetwork" /> object this properties object represents.
     /// </summary>
-    public OcaManager GetObject() {
-      return (OcaManager)o;
+    public OcaApplicationNetwork GetObject() {
+      return (OcaApplicationNetwork)o;
     }
 
     /// <summary>
     /// Creates a Properties object for the given remote object.
     /// </summary>
-    public OcaManagerProperties(OcaManager o) : base((ObjectBase)o) { }
+    public OcaApplicationNetworkProperties(OcaApplicationNetwork o) : base((ObjectBase)o) { }
   }
 
   /// <summary>
@@ -24065,7 +23083,7 @@ namespace DeusO.AES70.Controller {
       }
     }
 
-    private OcaDeviceState? _State;
+    private OcaDeviceState _State;
 
     private event EventHandler<OcaDeviceState> _StateChanged;
     private void OnStateChanged(OcaDeviceState v) {
@@ -24123,7 +23141,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Read-only property that indicates the current state of the device.
     /// </summary>
-    public OcaDeviceState? State {
+    public OcaDeviceState State {
       get {
         return _State;
       }
@@ -24497,7 +23515,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 9) {
         OcaDeviceState tmp;
-        OCP1.DecoderEnum16<OcaDeviceState>(data, 0, out tmp);
+        OCP1.DecoderBitSet16<OcaDeviceState>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnStateChanged(tmp);
@@ -26105,9 +25123,7 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public static readonly new System.UInt16 ClassVersion = 2;
 
-    // private System.UInt32[] _PatchLibraries;
-
-    // private System.UInt32[] _ParsetLibraries;
+    // private OcaLibraryIdentifier[] _Libraries;
 
     private OcaLibVolIdentifier? _CurrentPatch;
 
@@ -26173,11 +25189,6 @@ namespace DeusO.AES70.Controller {
       get {
         return _CurrentPatch;
       }
-      set {
-        if (!value.HasValue)
-          throw new ArgumentException("Argument cannot be null.");
-        HandleAsyncError(((OcaLibraryManagerBase)o).SetCurrentPatch(value.Value));
-      }
     }
 
 
@@ -26194,7 +25205,7 @@ namespace DeusO.AES70.Controller {
 
       ushort index = ID.PropertyIndex;
 
-      if (index == 3) {
+      if (index == 2) {
         OcaLibVolIdentifier tmp;
         OcaLibVolIdentifier.OCP1Decode(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
@@ -26489,6 +25500,8 @@ namespace DeusO.AES70.Controller {
       }
     }
 
+    // private OcaTimePTP? _TimeOfDay;
+
 
     /// <summary>
     /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
@@ -26514,7 +25527,7 @@ namespace DeusO.AES70.Controller {
         return;
       }
 
-      if (index == 1) {
+      if (index == 2) {
         System.UInt32 tmp;
         OCP1.DecodeUInt32(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
@@ -26667,10 +25680,10 @@ namespace DeusO.AES70.Controller {
       }
     }
 
-    private Dictionary<System.UInt32, System.UInt32> _Tasks;
+    private Dictionary<System.UInt32, OcaTask> _Tasks;
 
-    private event EventHandler<Dictionary<System.UInt32, System.UInt32>> _TasksChanged;
-    private void OnTasksChanged(Dictionary<System.UInt32, System.UInt32> v) {
+    private event EventHandler<Dictionary<System.UInt32, OcaTask>> _TasksChanged;
+    private void OnTasksChanged(Dictionary<System.UInt32, OcaTask> v) {
       _Tasks = v;
       OnPropertyChanged("Tasks");
       var handler = _TasksChanged;
@@ -26687,7 +25700,7 @@ namespace DeusO.AES70.Controller {
     /// changes in the remote device. Use <see cref="FetchTasks" /> to update
     /// the value of Tasks once.
     /// </remarks>
-    public event EventHandler<Dictionary<System.UInt32, System.UInt32>> TasksChanged
+    public event EventHandler<Dictionary<System.UInt32, OcaTask>> TasksChanged
     {
       add {
         lock (EventLock) {
@@ -26723,142 +25736,11 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
-    /// Map of <see cref="DeusO.AES70.Controller.OcaTask" /> object numbers to
-    /// <see cref="DeusO.AES70.Controller.OcaTaskGroup" /> object numbers. If
-    /// a task does not belong to a group, its object number is zero.
+    /// Task collection
     /// </summary>
-    public Dictionary<System.UInt32, System.UInt32> Tasks {
+    public Dictionary<System.UInt32, OcaTask> Tasks {
       get {
         return _Tasks;
-      }
-    }
-
-    private Dictionary<System.UInt16, System.UInt32> _TaskGroups;
-
-    private event EventHandler<Dictionary<System.UInt16, System.UInt32>> _TaskGroupsChanged;
-    private void OnTaskGroupsChanged(Dictionary<System.UInt16, System.UInt32> v) {
-      _TaskGroups = v;
-      OnPropertyChanged("TaskGroups");
-      var handler = _TaskGroupsChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when TaskGroups changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchTaskGroups" /> to update
-    /// the value of TaskGroups once.
-    /// </remarks>
-    public event EventHandler<Dictionary<System.UInt16, System.UInt32>> TaskGroupsChanged
-    {
-      add {
-        lock (EventLock) {
-          _TaskGroupsChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _TaskGroupsChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="TaskGroups" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnTaskGroupsChanged" />.
-    /// </remarks>
-    public async Task FetchTaskGroups() {
-      try {
-        var tmp = await ((OcaTaskManagerBase)o).GetTaskGroups();
-
-        OnTaskGroupsChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Map of <see cref="DeusO.AES70.Controller.OcaTaskGroup" /> IDs to
-    /// <see cref="DeusO.AES70.Controller.OcaTaskGroup" /> object numbers.
-    /// </summary>
-    public Dictionary<System.UInt16, System.UInt32> TaskGroups {
-      get {
-        return _TaskGroups;
-      }
-    }
-
-    private Dictionary<System.UInt16, System.UInt16> _Slots;
-
-    private event EventHandler<Dictionary<System.UInt16, System.UInt16>> _SlotsChanged;
-    private void OnSlotsChanged(Dictionary<System.UInt16, System.UInt16> v) {
-      _Slots = v;
-      OnPropertyChanged("Slots");
-      var handler = _SlotsChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when Slots changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchSlots" /> to update
-    /// the value of Slots once.
-    /// </remarks>
-    public event EventHandler<Dictionary<System.UInt16, System.UInt16>> SlotsChanged
-    {
-      add {
-        lock (EventLock) {
-          _SlotsChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _SlotsChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="Slots" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnSlotsChanged" />.
-    /// </remarks>
-    public async Task FetchSlots() {
-      try {
-        var tmp = await ((OcaTaskManagerBase)o).GetSlots();
-
-        OnSlotsChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Map of OcaSlot IDs to count of tasks defined in each slot.
-    /// </summary>
-    public Dictionary<System.UInt16, System.UInt16> Slots {
-      get {
-        return _Slots;
       }
     }
 
@@ -26888,8 +25770,8 @@ namespace DeusO.AES70.Controller {
       }
 
       if (index == 2) {
-        Dictionary<System.UInt32, System.UInt32> tmp;
-        OCP1.DecoderMap<System.UInt32, System.UInt32>(OCP1.DecodeUInt32, OCP1.DecodeUInt32)(data, 0, out tmp);
+        Dictionary<System.UInt32, OcaTask> tmp;
+        OCP1.DecoderMap<System.UInt32, OcaTask>(OCP1.DecodeUInt32, OcaTask.OCP1Decode)(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnTasksChanged(tmp);
@@ -26898,32 +25780,10 @@ namespace DeusO.AES70.Controller {
         return;
       }
 
-      if (index == 3) {
-        Dictionary<System.UInt16, System.UInt32> tmp;
-        OCP1.DecoderMap<System.UInt16, System.UInt32>(OCP1.DecodeUInt16, OCP1.DecodeUInt32)(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnTaskGroupsChanged(tmp);
-        }
-
-        return;
-      }
-
-      if (index == 4) {
-        Dictionary<System.UInt16, System.UInt16> tmp;
-        OCP1.DecoderMap<System.UInt16, System.UInt16>(OCP1.DecodeUInt16, OCP1.DecodeUInt16)(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnSlotsChanged(tmp);
-        }
-
-        return;
-      }
-
     }
 
     /// <summary>
-    /// Fetch all properties, i.e. <see cref="State" />, <see cref="Tasks" />, <see cref="TaskGroups" />, <see cref="Slots" />
+    /// Fetch all properties, i.e. <see cref="State" />, <see cref="Tasks" />
     /// and those defined in the base class.
     /// </summary>
     public override List<Task> FetchAllProperties() {
@@ -26931,8 +25791,6 @@ namespace DeusO.AES70.Controller {
 
       ret.Add(FetchState());
       ret.Add(FetchTasks());
-      ret.Add(FetchTaskGroups());
-      ret.Add(FetchSlots());
 
       return ret;
     }
@@ -26947,8 +25805,6 @@ namespace DeusO.AES70.Controller {
 
       ret.Add("State", State);
       ret.Add("Tasks", Tasks);
-      ret.Add("TaskGroups", TaskGroups);
-      ret.Add("Slots", Slots);
 
       return ret;
     }
@@ -27292,6 +26148,79 @@ namespace DeusO.AES70.Controller {
     /// Creates a Properties object for the given remote object.
     /// </summary>
     public OcaDiagnosticManagerProperties(OcaDiagnosticManager o) : base((ObjectBase)o) { }
+  }
+
+  /// <summary>
+  /// Internal class which defines OCA properties for <see cref="OcaManager" />.
+  /// This class will not be used directly, but rather it sub-class
+  /// <see cref="OcaManagerProperties" />.
+  /// </summary>
+  public class OcaManagerPropertiesBase : OcaRootPropertiesBase
+  {
+    /// <summary>
+    /// Number that uniquely identifies the class. Note that this differs from
+    /// the object number, which identifies the instantiated object. This
+    /// property is an override of the
+    /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
+    /// </summary>
+    public static readonly new System.UInt16[] ClassID = { 1, 3 };
+
+    /// <summary>
+    /// Identifies the interface version of the class. Any change to the class
+    /// definition leads to a higher class version. This property is an
+    /// override of the <see cref="DeusO.AES70.Controller.OcaRoot" />
+    /// property.
+    /// </summary>
+    public static readonly new System.UInt16 ClassVersion = 2;
+
+
+
+    /// <summary>
+    /// Fetch all properties, i.e.
+    /// and those defined in the base class.
+    /// </summary>
+    public override List<Task> FetchAllProperties() {
+      List<Task> ret = base.FetchAllProperties();
+
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Returns a dictionary containing all OCA properties and their values.
+    /// Properties for which the remote device does not implement the corresponding
+    /// getter are set to null.
+    /// </summary>
+    public override Dictionary<string,object> GetAllOcaPropertyValues() {
+      Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
+
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
+    public OcaManagerPropertiesBase(ObjectBase o) : base(o) { }
+  }
+
+  /// <summary>
+  /// The properties class which represents a remote <see cref="OcaManager" /> object. This
+  /// is usually created by calling <see cref="OcaManager.FetchProperties" />.
+  /// </summary>
+  public class OcaManagerProperties : OcaManagerPropertiesBase, IRemoteProperties<OcaManager>
+  {
+    /// <summary>
+    /// Returns the <see cref="OcaManager" /> object this properties object represents.
+    /// </summary>
+    public OcaManager GetObject() {
+      return (OcaManager)o;
+    }
+
+    /// <summary>
+    /// Creates a Properties object for the given remote object.
+    /// </summary>
+    public OcaManagerProperties(OcaManager o) : base((ObjectBase)o) { }
   }
 
   /// <summary>
@@ -28591,669 +27520,6 @@ namespace DeusO.AES70.Controller {
     /// Creates a Properties object for the given remote object.
     /// </summary>
     public OcaNetworkProperties(OcaNetwork o) : base((ObjectBase)o) { }
-  }
-
-  /// <summary>
-  /// Internal class which defines OCA properties for <see cref="OcaRamper" />.
-  /// This class will not be used directly, but rather it sub-class
-  /// <see cref="OcaRamperProperties" />.
-  /// </summary>
-  public class OcaRamperPropertiesBase : OcaAgentPropertiesBase
-  {
-    /// <summary>
-    /// This property is an override of the
-    /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
-    /// </summary>
-    public static readonly new System.UInt16[] ClassID = { 1, 2, 3 };
-
-    /// <summary>
-    /// This property is an override of the
-    /// <see cref="DeusO.AES70.Controller.OcaRoot" /> property.
-    /// </summary>
-    public static readonly new System.UInt16 ClassVersion = 2;
-
-    private OcaRamperState? _State;
-
-    private event EventHandler<OcaRamperState> _StateChanged;
-    private void OnStateChanged(OcaRamperState v) {
-      _State = v;
-      OnPropertyChanged("State");
-      var handler = _StateChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when State changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchState" /> to update
-    /// the value of State once.
-    /// </remarks>
-    public event EventHandler<OcaRamperState> StateChanged
-    {
-      add {
-        lock (EventLock) {
-          _StateChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _StateChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="State" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnStateChanged" />.
-    /// </remarks>
-    public async Task FetchState() {
-      try {
-        var tmp = await ((OcaRamperBase)o).GetState();
-
-        OnStateChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// {Ready, Ramping, Paused, Completed, Disabled} Readonly.
-    /// </summary>
-    public OcaRamperState? State {
-      get {
-        return _State;
-      }
-    }
-
-    private OcaProperty _RampedProperty;
-
-    private event EventHandler<OcaProperty> _RampedPropertyChanged;
-    private void OnRampedPropertyChanged(OcaProperty v) {
-      _RampedProperty = v;
-      OnPropertyChanged("RampedProperty");
-      var handler = _RampedPropertyChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when RampedProperty changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchRampedProperty" /> to update
-    /// the value of RampedProperty once.
-    /// </remarks>
-    public event EventHandler<OcaProperty> RampedPropertyChanged
-    {
-      add {
-        lock (EventLock) {
-          _RampedPropertyChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _RampedPropertyChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="RampedProperty" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnRampedPropertyChanged" />.
-    /// </remarks>
-    public async Task FetchRampedProperty() {
-      try {
-        var tmp = await ((OcaRamperBase)o).GetRampedProperty();
-
-        OnRampedPropertyChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Identification of the property being ramped.
-    /// </summary>
-    public OcaProperty RampedProperty {
-      get {
-        return _RampedProperty;
-      }
-      set {
-        HandleAsyncError(((OcaRamperBase)o).SetRampedProperty(value));
-      }
-    }
-
-    private OcaTimeMode? _TimeMode;
-
-    private event EventHandler<OcaTimeMode> _TimeModeChanged;
-    private void OnTimeModeChanged(OcaTimeMode v) {
-      _TimeMode = v;
-      OnPropertyChanged("TimeMode");
-      var handler = _TimeModeChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when TimeMode changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchTimeMode" /> to update
-    /// the value of TimeMode once.
-    /// </remarks>
-    public event EventHandler<OcaTimeMode> TimeModeChanged
-    {
-      add {
-        lock (EventLock) {
-          _TimeModeChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _TimeModeChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="TimeMode" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnTimeModeChanged" />.
-    /// </remarks>
-    public async Task FetchTimeMode() {
-      try {
-        var tmp = await ((OcaRamperBase)o).GetTimeMode();
-
-        OnTimeModeChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Absolute or Relative time.
-    /// </summary>
-    public OcaTimeMode? TimeMode {
-      get {
-        return _TimeMode;
-      }
-      set {
-        if (!value.HasValue)
-          throw new ArgumentException("Argument cannot be null.");
-        HandleAsyncError(((OcaRamperBase)o).SetTimeMode(value.Value));
-      }
-    }
-
-    private System.UInt64? _StartTime;
-
-    private event EventHandler<System.UInt64> _StartTimeChanged;
-    private void OnStartTimeChanged(System.UInt64 v) {
-      _StartTime = v;
-      OnPropertyChanged("StartTime");
-      var handler = _StartTimeChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when StartTime changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchStartTime" /> to update
-    /// the value of StartTime once.
-    /// </remarks>
-    public event EventHandler<System.UInt64> StartTimeChanged
-    {
-      add {
-        lock (EventLock) {
-          _StartTimeChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _StartTimeChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="StartTime" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnStartTimeChanged" />.
-    /// </remarks>
-    public async Task FetchStartTime() {
-      try {
-        var tmp = await ((OcaRamperBase)o).GetStartTime();
-
-        OnStartTimeChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Time at which to start ramp. If TimeMode=Relative, the actual event
-    /// start time equals the value of StartTime plus the absolute time that
-    /// StartTime was most recently set. If TimeMode=Absolute, the actual
-    /// event start time equals the value of StartTime
-    /// </summary>
-    public System.UInt64? StartTime {
-      get {
-        return _StartTime;
-      }
-      set {
-        if (!value.HasValue)
-          throw new ArgumentException("Argument cannot be null.");
-        HandleAsyncError(((OcaRamperBase)o).SetStartTime(value.Value));
-      }
-    }
-
-    private System.Single? _Duration;
-
-    /// <summary>Minimum value of <see cref="Duration" /></summary>
-    public System.Single? MinDuration;
-
-    /// <summary>Maximum value of <see cref="Duration" /></summary>
-    public System.Single? MaxDuration;
-
-    private event EventHandler<System.Single> _DurationChanged;
-    private void OnDurationChanged(System.Single v) {
-      _Duration = v;
-      OnPropertyChanged("Duration");
-      var handler = _DurationChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when Duration changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchDuration" /> to update
-    /// the value of Duration once.
-    /// </remarks>
-    public event EventHandler<System.Single> DurationChanged
-    {
-      add {
-        lock (EventLock) {
-          _DurationChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _DurationChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="Duration" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnDurationChanged" />.
-    /// </remarks>
-    public async Task FetchDuration() {
-      try {
-        var tmp = await ((OcaRamperBase)o).GetDuration();
-
-        OnDurationChanged(tmp.Item1);
-        if (tmp.Count > 1)
-          MinDuration = tmp.Item2;
-        if (tmp.Count > 2)
-          MaxDuration = tmp.Item3;
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Duration of ramp period.
-    /// </summary>
-    public System.Single? Duration {
-      get {
-        return _Duration;
-      }
-      set {
-        if (!value.HasValue)
-          throw new ArgumentException("Argument cannot be null.");
-        HandleAsyncError(((OcaRamperBase)o).SetDuration(value.Value));
-      }
-    }
-
-    private OcaRamperInterpolationLaw? _InterpolationLaw;
-
-    private event EventHandler<OcaRamperInterpolationLaw> _InterpolationLawChanged;
-    private void OnInterpolationLawChanged(OcaRamperInterpolationLaw v) {
-      _InterpolationLaw = v;
-      OnPropertyChanged("InterpolationLaw");
-      var handler = _InterpolationLawChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when InterpolationLaw changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchInterpolationLaw" /> to update
-    /// the value of InterpolationLaw once.
-    /// </remarks>
-    public event EventHandler<OcaRamperInterpolationLaw> InterpolationLawChanged
-    {
-      add {
-        lock (EventLock) {
-          _InterpolationLawChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _InterpolationLawChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="InterpolationLaw" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnInterpolationLawChanged" />.
-    /// </remarks>
-    public async Task FetchInterpolationLaw() {
-      try {
-        var tmp = await ((OcaRamperBase)o).GetInterpolationLaw();
-
-        OnInterpolationLawChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Ramper interpolation law
-    /// </summary>
-    public OcaRamperInterpolationLaw? InterpolationLaw {
-      get {
-        return _InterpolationLaw;
-      }
-      set {
-        if (!value.HasValue)
-          throw new ArgumentException("Argument cannot be null.");
-        HandleAsyncError(((OcaRamperBase)o).SetInterpolationLaw(value.Value));
-      }
-    }
-
-    private System.Double? _Goal;
-
-    private event EventHandler<System.Double> _GoalChanged;
-    private void OnGoalChanged(System.Double v) {
-      _Goal = v;
-      OnPropertyChanged("Goal");
-      var handler = _GoalChanged;
-
-      if (handler != null)
-        handler(this, v);
-    }
-
-    /// <summary>
-    /// Property specific event which is raised when Goal changes.
-    /// </summary>
-    /// <remarks>
-    /// Adding an event handler here will automatically subscribe to property
-    /// changes in the remote device. Use <see cref="FetchGoal" /> to update
-    /// the value of Goal once.
-    /// </remarks>
-    public event EventHandler<System.Double> GoalChanged
-    {
-      add {
-        lock (EventLock) {
-          _GoalChanged += value;
-        }
-        RegisterPropertyChanged();
-      }
-      remove {
-        lock (EventLock) {
-          _GoalChanged -= value;
-        }
-        UnregisterPropertyChanged();
-      }
-    }
-
-    /// <summary>
-    /// Fetches <see cref="Goal" /> from the remote device.
-    /// </summary>
-    /// <remarks>
-    /// This method will raise <see cref="OnGoalChanged" />.
-    /// </remarks>
-    public async Task FetchGoal() {
-      try {
-        var tmp = await ((OcaRamperBase)o).GetGoal();
-
-        OnGoalChanged(tmp);
-      } catch (CommandError e) {
-        if (e.Status == OcaStatus.NotImplemented) {
-          return;
-        }
-        throw;
-      }
-    }
-
-    /// <summary>
-    /// Final value of ramp. Datatype is target property's datatype.
-    /// </summary>
-    public System.Double? Goal {
-      get {
-        return _Goal;
-      }
-      set {
-        if (!value.HasValue)
-          throw new ArgumentException("Argument cannot be null.");
-        HandleAsyncError(((OcaRamperBase)o).SetGoal(value.Value));
-      }
-    }
-
-
-    /// <summary>
-    /// Internal method used to handle incoming <c>PropertyChangedEvents</c>.
-    /// </summary>
-    protected override void SynchronizeAllPropertiesHandler(OcaPropertyID ID, System.Byte[] data, OcaPropertyChangeType type) {
-      if (ID.DefLevel > 3) return;
-      if (ID.DefLevel < 3)
-      {
-        base.SynchronizeAllPropertiesHandler(ID, data, type);
-        return;
-      }
-
-      ushort index = ID.PropertyIndex;
-
-      if (index == 1) {
-        OcaRamperState tmp;
-        OCP1.DecoderEnum8<OcaRamperState>(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnStateChanged(tmp);
-        }
-
-        return;
-      }
-
-      if (index == 2) {
-        OcaProperty tmp;
-        OcaProperty.OCP1Decode(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnRampedPropertyChanged(tmp);
-        }
-
-        return;
-      }
-
-      if (index == 3) {
-        OcaTimeMode tmp;
-        OCP1.DecoderEnum8<OcaTimeMode>(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnTimeModeChanged(tmp);
-        }
-
-        return;
-      }
-
-      if (index == 4) {
-        System.UInt64 tmp;
-        OCP1.DecodeUInt64(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnStartTimeChanged(tmp);
-        }
-
-        return;
-      }
-
-      if (index == 5) {
-        System.Single tmp;
-        OCP1.DecodeSingle(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnDurationChanged(tmp);
-        }
-
-        return;
-      }
-
-      if (index == 6) {
-        OcaRamperInterpolationLaw tmp;
-        OCP1.DecoderEnum8<OcaRamperInterpolationLaw>(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnInterpolationLawChanged(tmp);
-        }
-
-        return;
-      }
-
-      if (index == 7) {
-        System.Double tmp;
-        OCP1.DecodeDouble(data, 0, out tmp);
-        if (type == OcaPropertyChangeType.CurrentChanged)
-        {
-          OnGoalChanged(tmp);
-        }
-
-        return;
-      }
-
-    }
-
-    /// <summary>
-    /// Fetch all properties, i.e. <see cref="State" />, <see cref="RampedProperty" />, <see cref="TimeMode" />, <see cref="StartTime" />, <see cref="Duration" />, <see cref="InterpolationLaw" />, <see cref="Goal" />
-    /// and those defined in the base class.
-    /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
-
-      ret.Add(FetchState());
-      ret.Add(FetchRampedProperty());
-      ret.Add(FetchTimeMode());
-      ret.Add(FetchStartTime());
-      ret.Add(FetchDuration());
-      ret.Add(FetchInterpolationLaw());
-      ret.Add(FetchGoal());
-
-      return ret;
-    }
-
-    /// <summary>
-    /// Returns a dictionary containing all OCA properties and their values.
-    /// Properties for which the remote device does not implement the corresponding
-    /// getter are set to null.
-    /// </summary>
-    public override Dictionary<string,object> GetAllOcaPropertyValues() {
-      Dictionary<string,object> ret = base.GetAllOcaPropertyValues();
-
-      ret.Add("State", State);
-      ret.Add("RampedProperty", RampedProperty);
-      ret.Add("TimeMode", TimeMode);
-      ret.Add("StartTime", StartTime);
-      ret.Add("Duration", Duration);
-      ret.Add("InterpolationLaw", InterpolationLaw);
-      ret.Add("Goal", Goal);
-
-      return ret;
-    }
-
-    /// <summary>
-    /// Creates a Properties object for the given remote object.
-    /// </summary>
-    public OcaRamperPropertiesBase(ObjectBase o) : base(o) { }
-  }
-
-  /// <summary>
-  /// The properties class which represents a remote <see cref="OcaRamper" /> object. This
-  /// is usually created by calling <see cref="OcaRamper.FetchProperties" />.
-  /// </summary>
-  public class OcaRamperProperties : OcaRamperPropertiesBase, IRemoteProperties<OcaRamper>
-  {
-    /// <summary>
-    /// Returns the <see cref="OcaRamper" /> object this properties object represents.
-    /// </summary>
-    public OcaRamper GetObject() {
-      return (OcaRamper)o;
-    }
-
-    /// <summary>
-    /// Creates a Properties object for the given remote object.
-    /// </summary>
-    public OcaRamperProperties(OcaRamper o) : base((ObjectBase)o) { }
   }
 
   /// <summary>

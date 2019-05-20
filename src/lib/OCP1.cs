@@ -314,6 +314,21 @@ namespace DeusO.AES70 {
     }
 
     /// <summary>
+    /// Decode one <c>BitSet16</c>.
+    /// </summary>
+    public static uint DecoderBitSet16<T>(byte[] buffer, uint pos,
+                                          out T v)
+      where T : OcaBitSet16, new()
+    {
+      ushort tmp;
+      pos = DecodeUInt16(buffer, pos, out tmp);
+      v = new T();
+      v.set(tmp);
+      return pos;
+    }
+
+
+    /// <summary>
     /// Decoder for a <c>Array</c>.
     /// </summary>
     public static DecodeFunc<T[]> DecoderArray<T>(
@@ -525,6 +540,13 @@ namespace DeusO.AES70 {
     /// Returns the length of the encoding of <c>Enum16</c>.
     /// </summary>
     public static uint EncodedLengthEnum16<T>(T v) {
+      return 2;
+    }
+
+    /// <summary>
+    /// Returns the length of the encoding of <c>BitSet16</c>.
+    /// </summary>
+    public static uint EncodedLengthBitSet16<T>(T v) {
       return 2;
     }
 
@@ -889,6 +911,17 @@ namespace DeusO.AES70 {
       where T : struct, IConvertible
     {
       ushort tmp = Convert.ToUInt16(v);
+      return EncodeUInt16(buffer, pos, tmp);
+    }
+
+    /// <summary>
+    /// Encodes an <c>BitSet16</c>.
+    /// </summary>
+    public static uint EncoderBitSet16<T>(byte[] buffer, uint pos,
+                                       T v)
+      where T : OcaBitSet16
+    {
+      ushort tmp = (ushort)v;
       return EncodeUInt16(buffer, pos, tmp);
     }
 
