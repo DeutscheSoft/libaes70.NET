@@ -1585,7 +1585,7 @@ namespace DeusO.AES70.Controller {
       if (id.PropertyIndex == 2)
         return "PositionNames";
       if (id.PropertyIndex == 3)
-        return "PositionEnable";
+        return "PositionEnableds";
 
       return null;
     }
@@ -1602,7 +1602,7 @@ namespace DeusO.AES70.Controller {
         return new OcaPropertyID(4, 1);
       case "PositionNames":
         return new OcaPropertyID(4, 2);
-      case "PositionEnable":
+      case "PositionEnableds":
         return new OcaPropertyID(4, 3);
       }
 
@@ -1618,6 +1618,7 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Position");
       ret.Add("PositionNames");
+      ret.Add("PositionEnableds");
       return ret;
     }
 
@@ -1636,6 +1637,8 @@ namespace DeusO.AES70.Controller {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
       } else     if (id.PropertyIndex == 2) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
+      } else     if (id.PropertyIndex == 3) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
       } else     {
         return false;
       }
@@ -3635,7 +3638,7 @@ namespace DeusO.AES70.Controller {
     /// Sets the in-band gain of the equalizer. The return value indicates
     /// whether the gain was successfully set.
     /// </summary>
-    public async Task SetInbandgain(System.Single gain)
+    public async Task SetInbandGain(System.Single gain)
     {
       Parameters p;
       {
@@ -3776,7 +3779,7 @@ namespace DeusO.AES70.Controller {
       if (id.PropertyIndex == 3)
         return "WidthParameter";
       if (id.PropertyIndex == 4)
-        return "InBandGain";
+        return "InbandGain";
       if (id.PropertyIndex == 5)
         return "ShapeParameter";
 
@@ -3797,7 +3800,7 @@ namespace DeusO.AES70.Controller {
         return new OcaPropertyID(4, 2);
       case "WidthParameter":
         return new OcaPropertyID(4, 3);
-      case "InBandGain":
+      case "InbandGain":
         return new OcaPropertyID(4, 4);
       case "ShapeParameter":
         return new OcaPropertyID(4, 5);
@@ -3816,7 +3819,7 @@ namespace DeusO.AES70.Controller {
       ret.Add("Frequency");
       ret.Add("Shape");
       ret.Add("WidthParameter");
-      ret.Add("InBandGain");
+      ret.Add("InbandGain");
       ret.Add("ShapeParameter");
       return ret;
     }
@@ -6831,7 +6834,7 @@ namespace DeusO.AES70.Controller {
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
 
       if (id.PropertyIndex == 1)
-        return "nSegments";
+        return "NSegments";
       if (id.PropertyIndex == 2)
         return "Threshold";
       if (id.PropertyIndex == 3)
@@ -6854,7 +6857,7 @@ namespace DeusO.AES70.Controller {
     public override OcaPropertyID? GetOcaPropertyID(string name) {
 
       switch (name) {
-      case "nSegments":
+      case "NSegments":
         return new OcaPropertyID(4, 1);
       case "Threshold":
         return new OcaPropertyID(4, 2);
@@ -6878,7 +6881,7 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("nSegments");
+      ret.Add("NSegments");
       ret.Add("Threshold");
       ret.Add("Slope");
       ret.Add("KneeParameter");
@@ -8187,7 +8190,7 @@ namespace DeusO.AES70.Controller {
       if (id.DefLevel < 4) return base.GetOcaPropertyName(id);
 
       if (id.PropertyIndex == 1)
-        return "active";
+        return "Active";
 
       return null;
     }
@@ -8200,7 +8203,7 @@ namespace DeusO.AES70.Controller {
     public override OcaPropertyID? GetOcaPropertyID(string name) {
 
       switch (name) {
-      case "active":
+      case "Active":
         return new OcaPropertyID(4, 1);
       }
 
@@ -8214,7 +8217,7 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("active");
+      ret.Add("Active");
       return ret;
     }
 
@@ -10845,7 +10848,7 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and max length of the Value property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<System.String> GetValue()
+    public async Task<System.String> GetSetting()
     {
       Parameters p;
       p = new Parameters();
@@ -10864,7 +10867,7 @@ namespace DeusO.AES70.Controller {
     /// Sets the value of the Value property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetValue(System.String Value)
+    public async Task SetSetting(System.String Value)
     {
       Parameters p;
       {
@@ -10945,6 +10948,7 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
       List<string> ret = base.GetAllOcaPropertyNames();
+      ret.Add("Setting");
       ret.Add("MaxLen");
       return ret;
     }
@@ -10960,7 +10964,9 @@ namespace DeusO.AES70.Controller {
       Response response;
       Parameters p = new Parameters();
 
-      if (id.PropertyIndex == 2) {
+      if (id.PropertyIndex == 1) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
+      } else     if (id.PropertyIndex == 2) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 3), p);
       } else     {
         return false;
@@ -24064,7 +24070,7 @@ namespace DeusO.AES70.Controller {
     /// Sets the value of the Role property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetRole(System.String role)
+    public async Task SetDeviceRole(System.String role)
     {
       Parameters p;
       {
@@ -29194,7 +29200,7 @@ namespace DeusO.AES70.Controller {
     /// Gets the current sampling rate. The return value indicates whether the
     /// value was successfully retrieved.
     /// </summary>
-    public async Task<OcaMediaClockRate> GetRate()
+    public async Task<OcaMediaClockRate> GetCurrentRate()
     {
       Parameters p;
       p = new Parameters();
@@ -29213,7 +29219,7 @@ namespace DeusO.AES70.Controller {
     /// Sets the sampling rate. The return value indicates whether the rate
     /// was successfully set.
     /// </summary>
-    public async Task SetRate(OcaMediaClockRate rate)
+    public async Task SetCurrentRate(OcaMediaClockRate rate)
     {
       Parameters p;
       {
@@ -29309,6 +29315,7 @@ namespace DeusO.AES70.Controller {
       List<string> ret = base.GetAllOcaPropertyNames();
       ret.Add("Type");
       ret.Add("DomainID");
+      ret.Add("CurrentRate");
       ret.Add("LockState");
       return ret;
     }
@@ -29328,6 +29335,8 @@ namespace DeusO.AES70.Controller {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
       } else     if (id.PropertyIndex == 2) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      } else     if (id.PropertyIndex == 4) {
+        response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
       } else     if (id.PropertyIndex == 5) {
         response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
       } else     {
