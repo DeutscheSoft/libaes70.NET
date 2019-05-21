@@ -36,6 +36,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="src\lib\OCP1.cs" />
+    <Compile Include="src\lib\OcaBitSet16.cs" />
     <Compile Include="src\lib\Types.cs" />
     <Compile Include="src\lib\Connection.cs" />
     <Compile Include="src\lib\ProtocolDataUnits.cs" />
