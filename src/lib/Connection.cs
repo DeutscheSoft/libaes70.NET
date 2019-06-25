@@ -369,8 +369,6 @@ namespace DeusO.AES70 {
     public static async Task<UDPConnection> Connect(System.Net.IPAddress address, int port, int delay = 5) {
       var client = new UdpClient();
 
-      client.Connect(address, port);
-
       UDPConnection connection = new UDPConnection(client, new System.Net.IPEndPoint(address, port), delay);
 
       connection.SetKeepaliveInterval(1000);
