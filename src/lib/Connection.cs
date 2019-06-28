@@ -245,6 +245,7 @@ namespace DeusO.AES70 {
     /// </summary>
     public TCPConnection(TcpClient client) : base(client.GetStream()) {
       this.client = client;
+      client.NoDelay = true;
     }
 
     /// <summary>
