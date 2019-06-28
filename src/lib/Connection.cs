@@ -147,7 +147,7 @@ namespace DeusO.AES70 {
     }
 
     internal void KeepaliveTimeout() {
-      OnClosed(new Exception("Timeout."));
+      OnClosed(new Exception("Connection timed out, no packet received during keepalive interval."));
       Close();
     }
 
