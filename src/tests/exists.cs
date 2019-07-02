@@ -5,6 +5,11 @@ using System.ComponentModel;
 using System.Threading.Tasks;
 
 public class ObjectsExist : DeviceTest {
+
+  public ObjectsExist() : base()
+  {
+    this.repeat = 0;
+  }
   private static async Task PrintExists(OcaRootBase o) {
     Console.WriteLine("{0} exists? {1}", o, await o.Exists());
   }
