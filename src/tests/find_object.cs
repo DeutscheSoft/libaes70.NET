@@ -5,42 +5,34 @@ using System.ComponentModel;
 using System.Threading.Tasks;
 using System.Collections.Generic;
 
-public class PrintTree1 : DeviceTest {
+public class FindObject : DeviceTest {
 
-   public PrintTree1() : base()
+   public FindObject() : base()
    {
-    repeat = 0;
+    repeat = 1;
    }
 
+  private async Task compare_size(ObjectTree tree, Dictionary<string,ObjectTree> map)
+  {
+    var my_map = await tree.FetchRoleMap();
+
+    if (my_map.Count != map.Count)
+    {
+      fail("Mismatch in maps.");
+    }
+  }
+
   public override async Task Run(Device device) {
+    ObjectTree tree2 = await device.GetAllObjects();
     ObjectTree tree = await device.GetAllObjects();
 
-    foreach (ObjectTree t in tree) {
-      IRemoteObject o = t.Item;
-      ObjectPropertiesBase p = await t.FetchProperties();
-      List<string> names = o.GetAllOcaPropertyNames();
+    var map = await tree.FetchRoleMap();
 
-      //Console.WriteLine("Object {0}({1}) has {2} properties", o, o.GetObjectNumber(), names.Count);
+    List<Task> tasks = new List<Task>();
 
-      foreach (string name in names) {
-        System.Reflection.PropertyInfo property = p.GetType().GetProperty(name);
+    for (int i = 0; i < 100; i++)
+      tasks.Add(compare_size(tree2, map));
 
-        bool exists = await o.PropertyExists(name);
-
-        if (property != null) {
-          Object val = property.GetValue(p, null);
-          if (val != null && !exists)
-            fail(String.Format("Could fetch property {0} in {1} ({2}, but PropertyExists returned false.",
-                               name, o, val));
-          else if (val == null && exists)
-            fail(String.Format("Could not fetch property {0} in {1}, but PropertyExists returned true.",
-                               name, o));
-          if (exists)
-            Console.WriteLine("\tProperty {0} : {1}", name, val);
-        } else {
-          fail(String.Format("Could not find property {0}", name));
-        }
-      }
-    }
+    await Task.WhenAll(tasks);
   }
 }
