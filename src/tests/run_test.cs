@@ -10,12 +10,12 @@ public class DeviceTest {
   public int _fail = 0;
   public int _ok = 0;
 
-  public int repeat = 2;
+  public int repeat = 1;
 
   public DeviceTest() { }
 
   public virtual Task GetTimeout() {
-    return Task.Delay(20000);
+    return Task.Delay(10 * 1000);
   }
 
   TaskCompletionSource<bool> Closed = null;
@@ -103,7 +103,8 @@ public static class RunTests {
   }
 
   private static void run_test(DeviceTest test, IPAddress ip, int port, string type) {
-    Console.WriteLine("Running test {0}.", test);
+    int repeat = test.repeat;
+    Console.WriteLine("Running test {0} {1} times.", test, repeat);
     for (int i = 0; i < test.repeat; i++) {
       test.Run(ip, port, type).Wait();
     }
@@ -112,8 +113,6 @@ public static class RunTests {
 
   public static void run_tests(IPAddress ip, int port, string type) {
     Console.WriteLine("Testing against device {0} : {1} ({2})", ip, port, type);
-
-    run_test(new DeviceTest(), ip, port, type);
 
     foreach (Type Test in FindAllTests()) {
       DeviceTest test = (DeviceTest)System.Activator.CreateInstance(Test);
