@@ -6,6 +6,12 @@ using System.Threading.Tasks;
 using System.Collections.Generic;
 
 public class PrintTree2 : DeviceTest {
+
+   public PrintTree2() : base()
+   {
+    repeat = 0;
+   }
+
   public override async Task Run(Device device) {
     ObjectTree tree = await device.GetAllObjects();
 
