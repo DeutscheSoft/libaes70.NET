@@ -14,7 +14,8 @@ TEST_FILES = src/tests/microblink.cs\
 	     src/tests/run_test.cs\
 	     src/tests/exists.cs\
 	     src/tests/print_tree.cs\
-	     src/tests/print_tree2.cs
+	     src/tests/print_tree2.cs\
+	     src/tests/find_object.cs
 
 DATE=`date +%F`
 
