@@ -368,7 +368,7 @@ namespace DeusO.AES70.Controller {
       if (tmp != null)
         return await tmp.Task;
 
-      _rolemap = new Dictionary<string, ObjectTree>();
+      map = new Dictionary<string, ObjectTree>();
 
       if (Children.Count > 0)
       {
@@ -379,7 +379,6 @@ namespace DeusO.AES70.Controller {
           Task<string> task = (child.Item as OcaRootBase).GetRole();
           tasks.Add(task);
         }
-
         await Task.WhenAll(tasks);
 
         int index = 0;
@@ -387,16 +386,23 @@ namespace DeusO.AES70.Controller {
         {
           string name = task.Result;
 
-          for (int j = 0; _rolemap.ContainsKey(name); j++)
+          for (int j = 0; map.ContainsKey(name); j++)
           {
             name = task.Result + j;
           }
 
-          _rolemap.Add(name, Children[index++]);
+          map.Add(name, Children[index++]);
         }
       }
 
-      return _rolemap;
+      lock (this)
+      {
+        tmp = _rolemap_source;
+        _rolemap = map;
+        _rolemap_source = null;
+      }
+      tmp.SetResult(map);
+      return map;
     }
 
     /// <summary>
