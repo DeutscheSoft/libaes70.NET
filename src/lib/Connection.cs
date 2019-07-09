@@ -310,6 +310,8 @@ namespace DeusO.AES70 {
 
       try {
         do {
+          await Task.Delay(2);
+
           lock (senderLock)
           {
             if (writer.GetLength() == 0) {
