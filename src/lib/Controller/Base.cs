@@ -495,9 +495,20 @@ namespace DeusO.AES70.Controller {
       return child;
     }
 
-    private async Task FetchChildrenFaster() {
-      OcaBlockMember[] members = await ((OcaBlock)Item).GetMembersRecursive();
+    private async Task<bool> FetchChildrenFaster() {
       Device device = Item.GetDevice();
+
+      if (!device.supports_get_members_recursive) return false;
+
+      var tmp = await ((OcaBlock)Item).TryGetMembersRecursive();
+
+      if (tmp is OcaStatus)
+      {
+        device.supports_get_members_recursive = false;
+        return false;
+      }
+
+      OcaBlockMember[] members = tmp;
 
       var nodes = new Dictionary<uint,ObjectTree>();
 
@@ -507,6 +518,8 @@ namespace DeusO.AES70.Controller {
         IRemoteObject o = device.CreateObject(members[i].MemberObjectIdentification);
         nodes[members[i].ContainerObjectNumber].Add(o);
       }
+
+      return true;
     }
 
     /// <summary>
@@ -515,15 +528,7 @@ namespace DeusO.AES70.Controller {
     public async Task FetchChildren() {
       if (!(Item is OcaBlock)) return;
 
-      if (Item.GetDevice().supports_get_members_recursive)
-      {
-        try {
-          await FetchChildrenFaster();
-          return;
-        } catch (CommandError) {
-          Item.GetDevice().supports_get_members_recursive = false;
-        }
-      }
+      if (await FetchChildrenFaster()) return;
 
       var children = await ((OcaBlock)Item).GetChildren();
 
