@@ -16,7 +16,7 @@ public class DeviceTest {
   public DeviceTest() { }
 
   public virtual Task GetTimeout() {
-    return Task.Delay(10 * 1000);
+    return Task.Delay(60 * 1000);
   }
 
   TaskCompletionSource<bool> Closed = null;
