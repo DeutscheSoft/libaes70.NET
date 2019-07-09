@@ -17,7 +17,8 @@ TEST_FILES = src/tests/microblink.cs\
 	     src/tests/print_tree2.cs\
 	     src/tests/find_object.cs\
 	     src/tests/fetch_tree.cs\
-	     src/tests/iterate_tree.cs
+	     src/tests/iterate_tree.cs\
+	     src/tests/iterate_all_properties.cs
 
 DATE=`date +%F`
 
