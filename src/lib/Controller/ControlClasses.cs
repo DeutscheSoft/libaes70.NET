@@ -49,19 +49,61 @@ namespace DeusO.AES70.Controller {
     /// and ClassVersion. The return value indicates whether the property was
     /// successfully retrieved.
     /// </summary>
-    public async Task<OcaClassIdentification> GetClassIdentification()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetClassIdentification()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaClassIdentification ClassIdentification;
       OcaClassIdentification.OCP1Decode(response.parameters.data, 0, out ClassIdentification);
       return ClassIdentification;
+    }
+
+    /// <summary>
+    /// Gets the class identification, a structure that contains the ClassID
+    /// and ClassVersion. The return value indicates whether the property was
+    /// successfully retrieved.
+    /// </summary>
+    public async Task<OcaClassIdentification> GetClassIdentification()
+    {
+      var ret = await TryGetClassIdentification();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the value of the Lockable property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetLockable()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 2), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Boolean lockable;
+      OCP1.DecodeBoolean(response.parameters.data, 0, out lockable);
+      return lockable;
     }
 
     /// <summary>
@@ -70,17 +112,34 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetLockable()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 2), p);
+      var ret = await TryGetLockable();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Boolean lockable;
-      OCP1.DecodeBoolean(response.parameters.data, 0, out lockable);
-      return lockable;
+      return ret;
+    }
+
+    /// <summary>
+    /// Locks the object totally, so that it can only be accessed for reading
+    /// or writing by the lockholder. If the device is read-only locked (by a
+    /// prior call to LockReadonly()) when Lock() is called by the same
+    /// lockholder, the lock state is upgraded to total. If the call is from a
+    /// session other than the lockholder's, the call fails. The return value
+    /// indicates whether the operation succeeded.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryLockTotal()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 3), p);
+
+      return response.status;
     }
 
     /// <summary>
@@ -93,14 +152,29 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task LockTotal()
     {
+      OcaStatus ret = await TryLockTotal();
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Unlocks the object so that it can be freely accessed again. This
+    /// method can only succeed if it is called by the lockholder. The return
+    /// value indicates whether the operation succeeded.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryUnlock()
+    {
       Parameters p;
       p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 3), p);
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
-
+      return response.status;
     }
 
     /// <summary>
@@ -110,14 +184,34 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task Unlock()
     {
+      OcaStatus ret = await TryUnlock();
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Returns value of Role property. The return value indicates whether the
+    /// operation succeeded.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetRole()
+    {
       Parameters p;
       p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 4), p);
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 5), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
+      System.String Role;
+      OCP1.DecodeString(response.parameters.data, 0, out Role);
+      return Role;
     }
 
     /// <summary>
@@ -126,17 +220,35 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetRole()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 5), p);
+      var ret = await TryGetRole();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.String Role;
-      OCP1.DecodeString(response.parameters.data, 0, out Role);
-      return Role;
+      return ret;
+    }
+
+    /// <summary>
+    /// Locks the object so that its properties may only be modified by the
+    /// lockholder, but others can still retrieve property values. If the
+    /// device is already locked (by a prior call to Lock() or LockReadonly())
+    /// when LockReadonly() is called by the same lockholder, the lock state
+    /// is set to read-only. If the call is from a session other than the
+    /// lockholder's, the call fails. The return value indicates whether the
+    /// operation succeeded.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryLockReadonly()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 6), p);
+
+      return response.status;
     }
 
     /// <summary>
@@ -150,14 +262,12 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task LockReadonly()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(1, 6), p);
+      OcaStatus ret = await TryLockReadonly();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
-
     }
 
 
@@ -400,26 +510,48 @@ namespace DeusO.AES70.Controller {
     /// Gets the value of the Enabled property. The return value indicates
     /// whether the property was successfully retrieved.
     /// </summary>
-    public async Task<System.Boolean> GetEnabled()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetEnabled()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.Boolean enabled;
       OCP1.DecodeBoolean(response.parameters.data, 0, out enabled);
       return enabled;
     }
 
     /// <summary>
+    /// Gets the value of the Enabled property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    public async Task<System.Boolean> GetEnabled()
+    {
+      var ret = await TryGetEnabled();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the Enabled property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetEnabled(System.Boolean enabled)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetEnabled(System.Boolean enabled)
     {
       Parameters p;
       {
@@ -436,17 +568,31 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Enabled property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetEnabled(System.Boolean enabled)
+    {
+      OcaStatus ret = await TrySetEnabled(enabled);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Adds an input or output port.. The return value indicates whether the
     /// port was successfully added.
     /// </summary>
-    public async Task<OcaPortID> AddPort(System.String Label, OcaPortMode Mode)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryAddPort(System.String Label, OcaPortMode Mode)
     {
       Parameters p;
       {
@@ -465,20 +611,39 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 3), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaPortID ID;
       OcaPortID.OCP1Decode(response.parameters.data, 0, out ID);
       return ID;
     }
 
     /// <summary>
+    /// Adds an input or output port.. The return value indicates whether the
+    /// port was successfully added.
+    /// </summary>
+    public async Task<OcaPortID> AddPort(System.String Label, OcaPortMode Mode)
+    {
+      var ret = await TryAddPort(Label, Mode);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Deletes an input or output port.. The return value indicates whether
     /// the port was successfully deleted.
     /// </summary>
-    public async Task DeletePort(OcaPortID ID)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryDeletePort(OcaPortID ID)
     {
       Parameters p;
       {
@@ -495,10 +660,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Deletes an input or output port.. The return value indicates whether
+    /// the port was successfully deleted.
+    /// </summary>
+    public async Task DeletePort(OcaPortID ID)
+    {
+      OcaStatus ret = await TryDeletePort(ID);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the list of ports owned by the Worker object. The return value
+    /// indicates whether the list was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetPorts()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 5), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaPort[] OcaPorts;
+      OCP1.DecoderArray<OcaPort>(OcaPort.OCP1Decode)(response.parameters.data, 0, out OcaPorts);
+      return OcaPorts;
     }
 
     /// <summary>
@@ -507,24 +705,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaPort[]> GetPorts()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 5), p);
+      var ret = await TryGetPorts();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaPort[] OcaPorts;
-      OCP1.DecoderArray<OcaPort>(OcaPort.OCP1Decode)(response.parameters.data, 0, out OcaPorts);
-      return OcaPorts;
+      return ret;
     }
 
     /// <summary>
     /// Gets the name of the designated port. The return value indicates
     /// whether the name was successfully retrieved.
     /// </summary>
-    public async Task<System.String> GetPortName(OcaPortID PortID)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetPortName(OcaPortID PortID)
     {
       Parameters p;
       {
@@ -541,20 +739,39 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 6), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.String Name;
       OCP1.DecodeString(response.parameters.data, 0, out Name);
       return Name;
     }
 
     /// <summary>
+    /// Gets the name of the designated port. The return value indicates
+    /// whether the name was successfully retrieved.
+    /// </summary>
+    public async Task<System.String> GetPortName(OcaPortID PortID)
+    {
+      var ret = await TryGetPortName(PortID);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the name of the designated port. The return value indicates
     /// whether the name was successfully set.
     /// </summary>
-    public async Task SetPortName(OcaPortID PortID, System.String Name)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetPortName(OcaPortID PortID, System.String Name)
     {
       Parameters p;
       {
@@ -573,10 +790,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 7), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the name of the designated port. The return value indicates
+    /// whether the name was successfully set.
+    /// </summary>
+    public async Task SetPortName(OcaPortID PortID, System.String Name)
+    {
+      OcaStatus ret = await TrySetPortName(PortID, Name);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the Label property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetLabel()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 8), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.String label;
+      OCP1.DecodeString(response.parameters.data, 0, out label);
+      return label;
     }
 
     /// <summary>
@@ -585,24 +835,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetLabel()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 8), p);
+      var ret = await TryGetLabel();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.String label;
-      OCP1.DecodeString(response.parameters.data, 0, out label);
-      return label;
+      return ret;
     }
 
     /// <summary>
     /// Sets the value of the Label property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetLabel(System.String label)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetLabel(System.String label)
     {
       Parameters p;
       {
@@ -619,10 +869,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 9), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Label property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetLabel(System.String label)
+    {
+      OcaStatus ret = await TrySetLabel(label);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the Owner property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetOwner()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 10), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt32 owner;
+      OCP1.DecodeUInt32(response.parameters.data, 0, out owner);
+      return owner;
     }
 
     /// <summary>
@@ -631,17 +914,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32> GetOwner()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 10), p);
+      var ret = await TryGetOwner();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt32 owner;
-      OCP1.DecodeUInt32(response.parameters.data, 0, out owner);
-      return owner;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the value of the Latency property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetLatency()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 11), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Single latency;
+      OCP1.DecodeSingle(response.parameters.data, 0, out latency);
+      return latency;
     }
 
     /// <summary>
@@ -650,24 +952,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Single> GetLatency()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 11), p);
+      var ret = await TryGetLatency();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Single latency;
-      OCP1.DecodeSingle(response.parameters.data, 0, out latency);
-      return latency;
+      return ret;
     }
 
     /// <summary>
     /// Sets the value of the Latency property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetLatency(System.Single latency)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetLatency(System.Single latency)
     {
       Parameters p;
       {
@@ -684,26 +986,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 12), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Latency property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetLatency(System.Single latency)
+    {
+      OcaStatus ret = await TrySetLatency(latency);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Returns path from the given object down to root. The return value
     /// indicates whether the operation succeeded. Added in version 2.
     /// </summary>
-    public async Task<Arguments<System.String[], System.UInt32[]>> GetPath()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetPath()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 13), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -723,6 +1039,22 @@ namespace DeusO.AES70.Controller {
 
         return new Arguments<System.String[], System.UInt32[]>(count, NamePath, ONoPath);
       }
+    }
+
+    /// <summary>
+    /// Returns path from the given object down to root. The return value
+    /// indicates whether the operation succeeded. Added in version 2.
+    /// </summary>
+    public async Task<Arguments<System.String[], System.UInt32[]>> GetPath()
+    {
+      var ret = await TryGetPath();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -908,26 +1240,48 @@ namespace DeusO.AES70.Controller {
     /// Gets the current mute state. The return value indicates whether the
     /// state was successfully retrieved.
     /// </summary>
-    public async Task<OcaMuteState> GetState()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetState()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaMuteState state;
       OCP1.DecoderEnum8<OcaMuteState>(response.parameters.data, 0, out state);
       return state;
     }
 
     /// <summary>
+    /// Gets the current mute state. The return value indicates whether the
+    /// state was successfully retrieved.
+    /// </summary>
+    public async Task<OcaMuteState> GetState()
+    {
+      var ret = await TryGetState();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the mute state (i.e. value of the State property). The return
     /// value indicates whether the state was successfully set.
     /// </summary>
-    public async Task SetState(OcaMuteState state)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetState(OcaMuteState state)
     {
       Parameters p;
       {
@@ -944,10 +1298,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the mute state (i.e. value of the State property). The return
+    /// value indicates whether the state was successfully set.
+    /// </summary>
+    public async Task SetState(OcaMuteState state)
+    {
+      OcaStatus ret = await TrySetState(state);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -1104,26 +1469,48 @@ namespace DeusO.AES70.Controller {
     /// Gets the current inverter state. The return value indicates whether
     /// the state was successfully retrieved.
     /// </summary>
-    public async Task<OcaPolarityState> GetState()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetState()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaPolarityState state;
       OCP1.DecoderEnum8<OcaPolarityState>(response.parameters.data, 0, out state);
       return state;
     }
 
     /// <summary>
+    /// Gets the current inverter state. The return value indicates whether
+    /// the state was successfully retrieved.
+    /// </summary>
+    public async Task<OcaPolarityState> GetState()
+    {
+      var ret = await TryGetState();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the inversion state (i.e. value of the State property). The
     /// return value indicates whether the state was successfully set.
     /// </summary>
-    public async Task SetState(OcaPolarityState state)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetState(OcaPolarityState state)
     {
       Parameters p;
       {
@@ -1140,10 +1527,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the inversion state (i.e. value of the State property). The
+    /// return value indicates whether the state was successfully set.
+    /// </summary>
+    public async Task SetState(OcaPolarityState state)
+    {
+      OcaStatus ret = await TrySetState(state);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -1301,16 +1699,19 @@ namespace DeusO.AES70.Controller {
     /// implementation min and max. The return value indicates whether the
     /// data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.UInt16, System.UInt16, System.UInt16>> GetPosition()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetPosition()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -1336,10 +1737,30 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value of the Position property and, optionally, its
+    /// implementation min and max. The return value indicates whether the
+    /// data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.UInt16, System.UInt16, System.UInt16>> GetPosition()
+    {
+      var ret = await TryGetPosition();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the Position property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetPosition(System.UInt16 position)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetPosition(System.UInt16 position)
     {
       Parameters p;
       {
@@ -1356,17 +1777,31 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Position property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetPosition(System.UInt16 position)
+    {
+      OcaStatus ret = await TrySetPosition(position);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the name assigned to a given switch position. The return value
     /// indicates whether the name was successfully retrieved.
     /// </summary>
-    public async Task<System.String> GetPositionName(System.UInt16 Index)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetPositionName(System.UInt16 Index)
     {
       Parameters p;
       {
@@ -1383,20 +1818,39 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.String Name;
       OCP1.DecodeString(response.parameters.data, 0, out Name);
       return Name;
     }
 
     /// <summary>
+    /// Gets the name assigned to a given switch position. The return value
+    /// indicates whether the name was successfully retrieved.
+    /// </summary>
+    public async Task<System.String> GetPositionName(System.UInt16 Index)
+    {
+      var ret = await TryGetPositionName(Index);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Assigns a name to a given switch position. The return value indicates
     /// whether the name was successfully assigned.
     /// </summary>
-    public async Task SetPositionName(System.UInt16 Index, System.String Name)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetPositionName(System.UInt16 Index, System.String Name)
     {
       Parameters p;
       {
@@ -1415,10 +1869,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Assigns a name to a given switch position. The return value indicates
+    /// whether the name was successfully assigned.
+    /// </summary>
+    public async Task SetPositionName(System.UInt16 Index, System.String Name)
+    {
+      OcaStatus ret = await TrySetPositionName(Index, Name);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets list of names assigned to the switch's positions. The return
+    /// value indicates whether the names were successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetPositionNames()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.String[] Names;
+      OCP1.DecoderArray<System.String>(OCP1.DecodeString)(response.parameters.data, 0, out Names);
+      return Names;
     }
 
     /// <summary>
@@ -1427,24 +1914,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String[]> GetPositionNames()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
+      var ret = await TryGetPositionNames();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.String[] Names;
-      OCP1.DecoderArray<System.String>(OCP1.DecodeString)(response.parameters.data, 0, out Names);
-      return Names;
+      return ret;
     }
 
     /// <summary>
     /// Assigns names to the switch's positions. The return value indicates
     /// whether the names were successfully assigned.
     /// </summary>
-    public async Task SetPositionNames(System.String[] Names)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetPositionNames(System.String[] Names)
     {
       Parameters p;
       {
@@ -1461,17 +1948,31 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Assigns names to the switch's positions. The return value indicates
+    /// whether the names were successfully assigned.
+    /// </summary>
+    public async Task SetPositionNames(System.String[] Names)
+    {
+      OcaStatus ret = await TrySetPositionNames(Names);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the Enabled flag assigned to a given switch position. The return
     /// value indicates whether the flag was successfully retrieved.
     /// </summary>
-    public async Task<System.Boolean> GetPositionEnabled(System.UInt16 Index)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetPositionEnabled(System.UInt16 Index)
     {
       Parameters p;
       {
@@ -1488,20 +1989,39 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.Boolean enabled;
       OCP1.DecodeBoolean(response.parameters.data, 0, out enabled);
       return enabled;
     }
 
     /// <summary>
+    /// Gets the Enabled flag assigned to a given switch position. The return
+    /// value indicates whether the flag was successfully retrieved.
+    /// </summary>
+    public async Task<System.Boolean> GetPositionEnabled(System.UInt16 Index)
+    {
+      var ret = await TryGetPositionEnabled(Index);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the Enabled flag assigned to a given switch position. The return
     /// value indicates whether the flag was successfully set.
     /// </summary>
-    public async Task SetPositionEnabled(System.UInt16 Index, System.Boolean enabled)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetPositionEnabled(System.UInt16 Index, System.Boolean enabled)
     {
       Parameters p;
       {
@@ -1520,10 +2040,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the Enabled flag assigned to a given switch position. The return
+    /// value indicates whether the flag was successfully set.
+    /// </summary>
+    public async Task SetPositionEnabled(System.UInt16 Index, System.Boolean enabled)
+    {
+      OcaStatus ret = await TrySetPositionEnabled(Index, enabled);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets list of Enabled flags assigned to the switch's positions. The
+    /// return value indicates whether the flags were successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetPositionEnableds()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Boolean[] enableds;
+      OCP1.DecoderArray<System.Boolean>(OCP1.DecodeBoolean)(response.parameters.data, 0, out enableds);
+      return enableds;
     }
 
     /// <summary>
@@ -1532,24 +2085,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean[]> GetPositionEnableds()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
+      var ret = await TryGetPositionEnableds();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Boolean[] enableds;
-      OCP1.DecoderArray<System.Boolean>(OCP1.DecodeBoolean)(response.parameters.data, 0, out enableds);
-      return enableds;
+      return ret;
     }
 
     /// <summary>
     /// Sets list of Enabled flags for the switch's positions. The return
     /// value indicates whether the flags were successfully set.
     /// </summary>
-    public async Task SetPositionEnableds(System.Boolean[] enableds)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetPositionEnableds(System.Boolean[] enableds)
     {
       Parameters p;
       {
@@ -1566,10 +2119,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 10), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets list of Enabled flags for the switch's positions. The return
+    /// value indicates whether the flags were successfully set.
+    /// </summary>
+    public async Task SetPositionEnableds(System.Boolean[] enableds)
+    {
+      OcaStatus ret = await TrySetPositionEnableds(enableds);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -1740,16 +2304,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Gain property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetGain()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetGain()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -1775,10 +2342,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value and limits of the Gain property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetGain()
+    {
+      var ret = await TryGetGain();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the Gain property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetGain(System.Single Gain)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetGain(System.Single Gain)
     {
       Parameters p;
       {
@@ -1795,10 +2381,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Gain property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetGain(System.Single Gain)
+    {
+      OcaStatus ret = await TrySetGain(Gain);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -1955,16 +2552,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Position property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetPosition()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetPosition()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -1990,10 +2590,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value and limits of the Position property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetPosition()
+    {
+      var ret = await TryGetPosition();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the Position property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetPosition(System.Single Position)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetPosition(System.Single Position)
     {
       Parameters p;
       {
@@ -2010,26 +2629,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Position property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetPosition(System.Single Position)
+    {
+      OcaStatus ret = await TrySetPosition(Position);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the value and limits of the MidpointGain property. The return
     /// value indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetMidpointGain()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetMidpointGain()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -2055,10 +2688,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value and limits of the MidpointGain property. The return
+    /// value indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetMidpointGain()
+    {
+      var ret = await TryGetMidpointGain();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the MidpointGain property. The return value
     /// indicates whether the property was successfully set.
     /// </summary>
-    public async Task SetMidpointGain(System.Single Gain)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetMidpointGain(System.Single Gain)
     {
       Parameters p;
       {
@@ -2075,10 +2727,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the MidpointGain property. The return value
+    /// indicates whether the property was successfully set.
+    /// </summary>
+    public async Task SetMidpointGain(System.Single Gain)
+    {
+      OcaStatus ret = await TrySetMidpointGain(Gain);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -2242,16 +2905,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value of the DelayTime property. The return value indicates
     /// whether the property was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetDelayTime()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetDelayTime()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -2277,10 +2943,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value of the DelayTime property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetDelayTime()
+    {
+      var ret = await TryGetDelayTime();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the DelayTime property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetDelayTime(System.Single delayTime)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetDelayTime(System.Single delayTime)
     {
       Parameters p;
       {
@@ -2297,10 +2982,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the DelayTime property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetDelayTime(System.Single delayTime)
+    {
+      OcaStatus ret = await TrySetDelayTime(delayTime);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -2457,16 +3153,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value of the DelayValue property. The return value indicates
     /// whether the property was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<OcaDelayValue, OcaDelayValue, OcaDelayValue>> GetDelayValue()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetDelayValue()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -2492,10 +3191,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value of the DelayValue property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<OcaDelayValue, OcaDelayValue, OcaDelayValue>> GetDelayValue()
+    {
+      var ret = await TryGetDelayValue();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the DelayValue property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetDelayValue(OcaDelayValue Value)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetDelayValue(OcaDelayValue Value)
     {
       Parameters p;
       {
@@ -2512,17 +3230,31 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the DelayValue property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetDelayValue(OcaDelayValue Value)
+    {
+      OcaStatus ret = await TrySetDelayValue(Value);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Return current delay setting, converted to given units. The return
     /// value indicates whether the method has succeeded.
     /// </summary>
-    public async Task<OcaDelayValue> GetDelayValueConverted(OcaDelayUnit UoM)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetDelayValueConverted(OcaDelayUnit UoM)
     {
       Parameters p;
       {
@@ -2539,13 +3271,29 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 3), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaDelayValue Value;
       OcaDelayValue.OCP1Decode(response.parameters.data, 0, out Value);
       return Value;
+    }
+
+    /// <summary>
+    /// Return current delay setting, converted to given units. The return
+    /// value indicates whether the method has succeeded.
+    /// </summary>
+    public async Task<OcaDelayValue> GetDelayValueConverted(OcaDelayUnit UoM)
+    {
+      var ret = await TryGetDelayValueConverted(UoM);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -2704,16 +3452,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value of the Frequency property. The return value indicates
     /// whether the property was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetFrequency()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetFrequency()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -2739,10 +3490,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value of the Frequency property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetFrequency()
+    {
+      var ret = await TryGetFrequency();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the Frequency property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetFrequency(System.Single Frequency)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetFrequency(System.Single Frequency)
     {
       Parameters p;
       {
@@ -2759,10 +3529,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Frequency property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetFrequency(System.Single Frequency)
+    {
+      OcaStatus ret = await TrySetFrequency(Frequency);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -2919,16 +3700,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value of the Frequency property. The return value indicates
     /// if the property was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetFrequency()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetFrequency()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -2954,10 +3738,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value of the Frequency property. The return value indicates
+    /// if the property was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetFrequency()
+    {
+      var ret = await TryGetFrequency();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the Frequency property. The return value indicates
     /// if the property was successfully set.
     /// </summary>
-    public async Task SetFrequency(System.Single frequency)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetFrequency(System.Single frequency)
     {
       Parameters p;
       {
@@ -2974,10 +3777,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Frequency property. The return value indicates
+    /// if the property was successfully set.
+    /// </summary>
+    public async Task SetFrequency(System.Single frequency)
+    {
+      OcaStatus ret = await TrySetFrequency(frequency);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Returns the passband specification of the filter object. The return
+    /// value indicates if the specification was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetPassband()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaFilterPassband Passband;
+      OCP1.DecoderEnum8<OcaFilterPassband>(response.parameters.data, 0, out Passband);
+      return Passband;
     }
 
     /// <summary>
@@ -2986,24 +3822,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaFilterPassband> GetPassband()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
+      var ret = await TryGetPassband();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaFilterPassband Passband;
-      OCP1.DecoderEnum8<OcaFilterPassband>(response.parameters.data, 0, out Passband);
-      return Passband;
+      return ret;
     }
 
     /// <summary>
     /// Sets the passband specification of the filter object. The return value
     /// indicates if the specification was successfully set.
     /// </summary>
-    public async Task SetPassband(OcaFilterPassband Passband)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetPassband(OcaFilterPassband Passband)
     {
       Parameters p;
       {
@@ -3020,10 +3856,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the passband specification of the filter object. The return value
+    /// indicates if the specification was successfully set.
+    /// </summary>
+    public async Task SetPassband(OcaFilterPassband Passband)
+    {
+      OcaStatus ret = await TrySetPassband(Passband);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Returns the Shape property of the filter. The return value indicates
+    /// if the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetShape()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaClassicalFilterShape Shape;
+      OCP1.DecoderEnum8<OcaClassicalFilterShape>(response.parameters.data, 0, out Shape);
+      return Shape;
     }
 
     /// <summary>
@@ -3032,24 +3901,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaClassicalFilterShape> GetShape()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
+      var ret = await TryGetShape();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaClassicalFilterShape Shape;
-      OCP1.DecoderEnum8<OcaClassicalFilterShape>(response.parameters.data, 0, out Shape);
-      return Shape;
+      return ret;
     }
 
     /// <summary>
     /// Sets the Shape property of the filter. The return value indicates if
     /// the property was successfully set.
     /// </summary>
-    public async Task SetShape(OcaClassicalFilterShape Shape)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetShape(OcaClassicalFilterShape Shape)
     {
       Parameters p;
       {
@@ -3066,26 +3935,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the Shape property of the filter. The return value indicates if
+    /// the property was successfully set.
+    /// </summary>
+    public async Task SetShape(OcaClassicalFilterShape Shape)
+    {
+      OcaStatus ret = await TrySetShape(Shape);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Returns the order of the filter. The return value indicates if the
     /// property was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.UInt16, System.UInt16, System.UInt16>> GetOrder()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetOrder()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -3111,10 +3994,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Returns the order of the filter. The return value indicates if the
+    /// property was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.UInt16, System.UInt16, System.UInt16>> GetOrder()
+    {
+      var ret = await TryGetOrder();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the order of the filter. The return value indicates if the
     /// property was successfully set.
     /// </summary>
-    public async Task SetOrder(System.UInt16 Order)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetOrder(System.UInt16 Order)
     {
       Parameters p;
       {
@@ -3131,26 +4033,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the order of the filter. The return value indicates if the
+    /// property was successfully set.
+    /// </summary>
+    public async Task SetOrder(System.UInt16 Order)
+    {
+      OcaStatus ret = await TrySetOrder(Order);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Returns the filter parameter. The return value indicates if the
     /// property was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetParameter()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetParameter()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -3176,10 +4092,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Returns the filter parameter. The return value indicates if the
+    /// property was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetParameter()
+    {
+      var ret = await TryGetParameter();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the filter parameter. The return value indicates if the parameter
     /// was successfully set.
     /// </summary>
-    public async Task SetParameter(System.Single Parameter)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetParameter(System.Single Parameter)
     {
       Parameters p;
       {
@@ -3196,10 +4131,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 10), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the filter parameter. The return value indicates if the parameter
+    /// was successfully set.
+    /// </summary>
+    public async Task SetParameter(System.Single Parameter)
+    {
+      OcaStatus ret = await TrySetParameter(Parameter);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
@@ -3207,7 +4153,10 @@ namespace DeusO.AES70.Controller {
     /// parameters were successfully set. The action of this method is atomic
     /// - if any of the value changes fails, none of the changes are made.
     /// </summary>
-    public async Task SetMultiple(OcaBitSet16 Mask, System.Single Frequency, OcaFilterPassband Passband, OcaClassicalFilterShape Shape, System.UInt16 Order, System.Single Parameter)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetMultiple(OcaBitSet16 Mask, System.Single Frequency, OcaFilterPassband Passband, OcaClassicalFilterShape Shape, System.UInt16 Order, System.Single Parameter)
     {
       Parameters p;
       {
@@ -3234,10 +4183,22 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 11), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets some or all filter parameter. The return value indicates if the
+    /// parameters were successfully set. The action of this method is atomic
+    /// - if any of the value changes fails, none of the changes are made.
+    /// </summary>
+    public async Task SetMultiple(OcaBitSet16 Mask, System.Single Frequency, OcaFilterPassband Passband, OcaClassicalFilterShape Shape, System.UInt16 Order, System.Single Parameter)
+    {
+      OcaStatus ret = await TrySetMultiple(Mask, Frequency, Passband, Shape, Order, Parameter);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -3424,16 +4385,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the equalizer frequency setpoint. The return value indicates
     /// whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetFrequency()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetFrequency()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -3459,10 +4423,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the equalizer frequency setpoint. The return value indicates
+    /// whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetFrequency()
+    {
+      var ret = await TryGetFrequency();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the equalizer frequency. The return value indicates whether the
     /// value was successfully set.
     /// </summary>
-    public async Task SetFrequency(System.Single Frequency)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetFrequency(System.Single Frequency)
     {
       Parameters p;
       {
@@ -3479,10 +4462,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the equalizer frequency. The return value indicates whether the
+    /// value was successfully set.
+    /// </summary>
+    public async Task SetFrequency(System.Single Frequency)
+    {
+      OcaStatus ret = await TrySetFrequency(Frequency);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the curve shape of the equalizer. The return value indicates
+    /// whether the data was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetShape()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaParametricEQShape type;
+      OCP1.DecoderEnum8<OcaParametricEQShape>(response.parameters.data, 0, out type);
+      return type;
     }
 
     /// <summary>
@@ -3491,24 +4507,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaParametricEQShape> GetShape()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
+      var ret = await TryGetShape();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaParametricEQShape type;
-      OCP1.DecoderEnum8<OcaParametricEQShape>(response.parameters.data, 0, out type);
-      return type;
+      return ret;
     }
 
     /// <summary>
     /// Sets the curve shape shape of the equalizer. The return value
     /// indicates whether the shape was successfully set.
     /// </summary>
-    public async Task SetShape(OcaParametricEQShape type)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetShape(OcaParametricEQShape type)
     {
       Parameters p;
       {
@@ -3525,26 +4541,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the curve shape shape of the equalizer. The return value
+    /// indicates whether the shape was successfully set.
+    /// </summary>
+    public async Task SetShape(OcaParametricEQShape type)
+    {
+      OcaStatus ret = await TrySetShape(type);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the width parameter property of the equalizer. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetWidthParameter()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetWidthParameter()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -3570,10 +4600,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the width parameter property of the equalizer. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetWidthParameter()
+    {
+      var ret = await TryGetWidthParameter();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the width parameter property of the equalizer. The return value
     /// indicates whether the Q was successfully set.
     /// </summary>
-    public async Task SetWidthParameter(System.Single Width)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetWidthParameter(System.Single Width)
     {
       Parameters p;
       {
@@ -3590,26 +4639,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the width parameter property of the equalizer. The return value
+    /// indicates whether the Q was successfully set.
+    /// </summary>
+    public async Task SetWidthParameter(System.Single Width)
+    {
+      OcaStatus ret = await TrySetWidthParameter(Width);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Returns the in-band gain of the equalizer. The return value indicates
     /// whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetInbandGain()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetInbandGain()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -3635,10 +4698,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Returns the in-band gain of the equalizer. The return value indicates
+    /// whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetInbandGain()
+    {
+      var ret = await TryGetInbandGain();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the in-band gain of the equalizer. The return value indicates
     /// whether the gain was successfully set.
     /// </summary>
-    public async Task SetInbandGain(System.Single gain)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetInbandGain(System.Single gain)
     {
       Parameters p;
       {
@@ -3655,26 +4737,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the in-band gain of the equalizer. The return value indicates
+    /// whether the gain was successfully set.
+    /// </summary>
+    public async Task SetInbandGain(System.Single gain)
+    {
+      OcaStatus ret = await TrySetInbandGain(gain);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Returns the shape parameter of the equalizer. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetShapeParameter()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetShapeParameter()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -3700,10 +4796,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Returns the shape parameter of the equalizer. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetShapeParameter()
+    {
+      var ret = await TryGetShapeParameter();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the shape parameter of the equalizer. The return value indicates
     /// whether the parameter was successfully set.
     /// </summary>
-    public async Task SetShapeParameter(System.Single shape)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetShapeParameter(System.Single shape)
     {
       Parameters p;
       {
@@ -3720,10 +4835,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 10), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the shape parameter of the equalizer. The return value indicates
+    /// whether the parameter was successfully set.
+    /// </summary>
+    public async Task SetShapeParameter(System.Single shape)
+    {
+      OcaStatus ret = await TrySetShapeParameter(shape);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
@@ -3731,7 +4857,10 @@ namespace DeusO.AES70.Controller {
     /// parameters were successfully set. The action of this method is atomic
     /// - if any of the value changes fails, none of the changes are made.
     /// </summary>
-    public async Task SetMultiple(OcaBitSet16 Mask, System.Single Frequency, OcaParametricEQShape Shape, System.Single WidthParameter, System.Single InBandGain, System.Single ShapeParameter)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetMultiple(OcaBitSet16 Mask, System.Single Frequency, OcaParametricEQShape Shape, System.Single WidthParameter, System.Single InBandGain, System.Single ShapeParameter)
     {
       Parameters p;
       {
@@ -3758,10 +4887,22 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 11), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets some or all filter parameters. The return value indicates if the
+    /// parameters were successfully set. The action of this method is atomic
+    /// - if any of the value changes fails, none of the changes are made.
+    /// </summary>
+    public async Task SetMultiple(OcaBitSet16 Mask, System.Single Frequency, OcaParametricEQShape Shape, System.Single WidthParameter, System.Single InBandGain, System.Single ShapeParameter)
+    {
+      OcaStatus ret = await TrySetMultiple(Mask, Frequency, Shape, WidthParameter, InBandGain, ShapeParameter);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -3945,16 +5086,19 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the polynomial coefficients used.
     /// </summary>
-    public async Task<Arguments<System.Single[], System.Single[]>> GetCoefficients()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetCoefficients()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -3977,9 +5121,27 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Returns the polynomial coefficients used.
+    /// </summary>
+    public async Task<Arguments<System.Single[], System.Single[]>> GetCoefficients()
+    {
+      var ret = await TryGetCoefficients();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the polynomial coefficients.
     /// </summary>
-    public async Task SetCoefficients(System.Single[] A, System.Single[] B)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetCoefficients(System.Single[] A, System.Single[] B)
     {
       Parameters p;
       {
@@ -3998,25 +5160,38 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the polynomial coefficients.
+    /// </summary>
+    public async Task SetCoefficients(System.Single[] A, System.Single[] B)
+    {
+      OcaStatus ret = await TrySetCoefficients(A, B);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the filter sampling rate.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetSampleRate()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSampleRate()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -4042,9 +5217,27 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the filter sampling rate.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetSampleRate()
+    {
+      var ret = await TryGetSampleRate();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the filter sampling rate.
     /// </summary>
-    public async Task SetSampleRate(System.Single Rate)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSampleRate(System.Single Rate)
     {
       Parameters p;
       {
@@ -4061,10 +5254,42 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the filter sampling rate.
+    /// </summary>
+    public async Task SetSampleRate(System.Single Rate)
+    {
+      OcaStatus ret = await TrySetSampleRate(Rate);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the maximum allowable order (= max number of array elements in
+    /// numerator and for denominator arrays)
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetMaxOrder()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Byte Order;
+      OCP1.DecodeUInt8(response.parameters.data, 0, out Order);
+      return Order;
     }
 
     /// <summary>
@@ -4073,17 +5298,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Byte> GetMaxOrder()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
+      var ret = await TryGetMaxOrder();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Byte Order;
-      OCP1.DecodeUInt8(response.parameters.data, 0, out Order);
-      return Order;
+      return ret;
     }
 
 
@@ -4256,16 +5478,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the length of the FIR filter. The return value indicates whether
     /// the value was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.UInt32, System.UInt32, System.UInt32>> GetLength()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetLength()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -4291,29 +5516,67 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the length of the FIR filter. The return value indicates whether
+    /// the value was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.UInt32, System.UInt32, System.UInt32>> GetLength()
+    {
+      var ret = await TryGetLength();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Gets the coefficients of the FIR filter. The return value indicates
     /// whether the coefficients were successfully retrieved.
     /// </summary>
-    public async Task<System.Single[]> GetCoefficients()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetCoefficients()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.Single[] Coefficients;
       OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(response.parameters.data, 0, out Coefficients);
       return Coefficients;
     }
 
     /// <summary>
+    /// Gets the coefficients of the FIR filter. The return value indicates
+    /// whether the coefficients were successfully retrieved.
+    /// </summary>
+    public async Task<System.Single[]> GetCoefficients()
+    {
+      var ret = await TryGetCoefficients();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the properties of the FIR filter. The return value
     /// indicates whether the properties were successfully set.
     /// </summary>
-    public async Task SetCoefficients(System.Single[] Coefficients)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetCoefficients(System.Single[] Coefficients)
     {
       Parameters p;
       {
@@ -4330,26 +5593,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the properties of the FIR filter. The return value
+    /// indicates whether the properties were successfully set.
+    /// </summary>
+    public async Task SetCoefficients(System.Single[] Coefficients)
+    {
+      OcaStatus ret = await TrySetCoefficients(Coefficients);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the sample rate of the FIR filter. The return value indicates
     /// whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetSampleRate()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSampleRate()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -4375,10 +5652,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the sample rate of the FIR filter. The return value indicates
+    /// whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetSampleRate()
+    {
+      var ret = await TryGetSampleRate();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the sample rate of the FIR filter. The return value indicates
     /// whether the rate was successfully set.
     /// </summary>
-    public async Task SetSampleRate(System.Single Rate)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSampleRate(System.Single Rate)
     {
       Parameters p;
       {
@@ -4395,10 +5691,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the sample rate of the FIR filter. The return value indicates
+    /// whether the rate was successfully set.
+    /// </summary>
+    public async Task SetSampleRate(System.Single Rate)
+    {
+      OcaStatus ret = await TrySetSampleRate(Rate);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -4568,25 +5875,46 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Returns the complex transfer function.
     /// </summary>
-    public async Task<OcaTransferFunction> GetTransferFunction()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetTransferFunction()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaTransferFunction TransferFunction;
       OcaTransferFunction.OCP1Decode(response.parameters.data, 0, out TransferFunction);
       return TransferFunction;
     }
 
     /// <summary>
+    /// Returns the complex transfer function.
+    /// </summary>
+    public async Task<OcaTransferFunction> GetTransferFunction()
+    {
+      var ret = await TryGetTransferFunction();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the complex transfer function.
     /// </summary>
-    public async Task SetTransferFunction(OcaTransferFunction TransferFunction)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetTransferFunction(OcaTransferFunction TransferFunction)
     {
       Parameters p;
       {
@@ -4603,25 +5931,38 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the complex transfer function.
+    /// </summary>
+    public async Task SetTransferFunction(OcaTransferFunction TransferFunction)
+    {
+      OcaStatus ret = await TrySetTransferFunction(TransferFunction);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the filter sampling rate.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetSampleRate()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSampleRate()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -4647,9 +5988,27 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the filter sampling rate.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetSampleRate()
+    {
+      var ret = await TryGetSampleRate();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the filter sampling rate.
     /// </summary>
-    public async Task SetSampleRate(System.Single Rate)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSampleRate(System.Single Rate)
     {
       Parameters p;
       {
@@ -4666,10 +6025,42 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the filter sampling rate.
+    /// </summary>
+    public async Task SetSampleRate(System.Single Rate)
+    {
+      OcaStatus ret = await TrySetSampleRate(Rate);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Returns the minimum number of required points in the specified
+    /// transfer function.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetTFMinLength()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt16 Min;
+      OCP1.DecodeUInt16(response.parameters.data, 0, out Min);
+      return Min;
     }
 
     /// <summary>
@@ -4678,17 +6069,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetTFMinLength()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
+      var ret = await TryGetTFMinLength();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt16 Min;
-      OCP1.DecodeUInt16(response.parameters.data, 0, out Min);
-      return Min;
+      return ret;
+    }
+
+    /// <summary>
+    /// Returns the maximum number of allowed points in the specified transfer
+    /// function.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetTFMaxLength()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt16 Max;
+      OCP1.DecodeUInt16(response.parameters.data, 0, out Max);
+      return Max;
     }
 
     /// <summary>
@@ -4697,17 +6107,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetTFMaxLength()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
+      var ret = await TryGetTFMaxLength();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt16 Max;
-      OCP1.DecodeUInt16(response.parameters.data, 0, out Max);
-      return Max;
+      return ret;
     }
 
 
@@ -4886,19 +6293,60 @@ namespace DeusO.AES70.Controller {
     /// Gets the value of the Triggered property. The return value indicates
     /// whether the property was successfully retrieved.
     /// </summary>
-    public async Task<System.Boolean> GetTriggered()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetTriggered()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.Boolean triggered;
       OCP1.DecodeBoolean(response.parameters.data, 0, out triggered);
       return triggered;
+    }
+
+    /// <summary>
+    /// Gets the value of the Triggered property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    public async Task<System.Boolean> GetTriggered()
+    {
+      var ret = await TryGetTriggered();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the value of the DynamicGain property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetDynamicGain()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Single Gain;
+      OCP1.DecodeSingle(response.parameters.data, 0, out Gain);
+      return Gain;
     }
 
     /// <summary>
@@ -4907,17 +6355,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Single> GetDynamicGain()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
+      var ret = await TryGetDynamicGain();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Single Gain;
-      OCP1.DecodeSingle(response.parameters.data, 0, out Gain);
-      return Gain;
+      return ret;
+    }
+
+    /// <summary>
+    /// Sets the value of the Function property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetFunction()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaDynamicsFunction Func;
+      OCP1.DecoderEnum8<OcaDynamicsFunction>(response.parameters.data, 0, out Func);
+      return Func;
     }
 
     /// <summary>
@@ -4926,24 +6393,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaDynamicsFunction> GetFunction()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
+      var ret = await TryGetFunction();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaDynamicsFunction Func;
-      OCP1.DecoderEnum8<OcaDynamicsFunction>(response.parameters.data, 0, out Func);
-      return Func;
+      return ret;
     }
 
     /// <summary>
     /// Sets the value of the Function property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetFunction(OcaDynamicsFunction Func)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetFunction(OcaDynamicsFunction Func)
     {
       Parameters p;
       {
@@ -4960,10 +6427,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Function property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetFunction(OcaDynamicsFunction Func)
+    {
+      OcaStatus ret = await TrySetFunction(Func);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
@@ -4971,16 +6449,19 @@ namespace DeusO.AES70.Controller {
     /// whether the property was successfully retrieved. GetRatio() is a
     /// DEPRECATED method. Please use GetSlope() instead.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetRatio()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetRatio()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -5006,11 +6487,31 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value of the Ratio property. The return value indicates
+    /// whether the property was successfully retrieved. GetRatio() is a
+    /// DEPRECATED method. Please use GetSlope() instead.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetRatio()
+    {
+      var ret = await TryGetRatio();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the Ratio property. The return value indicates
     /// whether the property was successfully set. SetRatio() is a DEPRECATED
     /// method. Please use SetSlope() instead.
     /// </summary>
-    public async Task SetRatio(System.Single Ratio)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetRatio(System.Single Ratio)
     {
       Parameters p;
       {
@@ -5027,26 +6528,41 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Ratio property. The return value indicates
+    /// whether the property was successfully set. SetRatio() is a DEPRECATED
+    /// method. Please use SetSlope() instead.
+    /// </summary>
+    public async Task SetRatio(System.Single Ratio)
+    {
+      OcaStatus ret = await TrySetRatio(Ratio);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the value of the Threshold property. The return value indicates
     /// if the value was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<OcaDBr, System.Single, System.Single>> GetThreshold()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetThreshold()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -5072,10 +6588,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value of the Threshold property. The return value indicates
+    /// if the value was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<OcaDBr, System.Single, System.Single>> GetThreshold()
+    {
+      var ret = await TryGetThreshold();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the Threshold property. The return value indicates
     /// if the value was successfully set.
     /// </summary>
-    public async Task SetThreshold(OcaDBr threshold)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetThreshold(OcaDBr threshold)
     {
       Parameters p;
       {
@@ -5092,10 +6627,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Threshold property. The return value indicates
+    /// if the value was successfully set.
+    /// </summary>
+    public async Task SetThreshold(OcaDBr threshold)
+    {
+      OcaStatus ret = await TrySetThreshold(threshold);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the ThresholdPresentationUnits property. The return
+    /// value indicates if the value was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetThresholdPresentationUnits()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaPresentationUnit Units;
+      OCP1.DecoderEnum8<OcaPresentationUnit>(response.parameters.data, 0, out Units);
+      return Units;
     }
 
     /// <summary>
@@ -5104,24 +6672,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaPresentationUnit> GetThresholdPresentationUnits()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
+      var ret = await TryGetThresholdPresentationUnits();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaPresentationUnit Units;
-      OCP1.DecoderEnum8<OcaPresentationUnit>(response.parameters.data, 0, out Units);
-      return Units;
+      return ret;
     }
 
     /// <summary>
     /// Sets the value of the ThresholdPresentationUnits property. The return
     /// value indicates if the value was successfully set.
     /// </summary>
-    public async Task SetThresholdPresentationUnits(OcaPresentationUnit Units)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetThresholdPresentationUnits(OcaPresentationUnit Units)
     {
       Parameters p;
       {
@@ -5138,26 +6706,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 10), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the ThresholdPresentationUnits property. The return
+    /// value indicates if the value was successfully set.
+    /// </summary>
+    public async Task SetThresholdPresentationUnits(OcaPresentationUnit Units)
+    {
+      OcaStatus ret = await TrySetThresholdPresentationUnits(Units);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Sets the value of the DetectorLaw property. The return value indicates
     /// if the value was successfully set.
     /// </summary>
-    public async Task<OcaLevelDetectionLaw> GetDetectorLaw()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetDetectorLaw()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 11), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaLevelDetectionLaw Law;
       OCP1.DecoderEnum8<OcaLevelDetectionLaw>(response.parameters.data, 0, out Law);
       return Law;
@@ -5167,7 +6749,26 @@ namespace DeusO.AES70.Controller {
     /// Sets the value of the DetectorLaw property. The return value indicates
     /// if the value was successfully set.
     /// </summary>
-    public async Task SetDetectorLaw(OcaLevelDetectionLaw Law)
+    public async Task<OcaLevelDetectionLaw> GetDetectorLaw()
+    {
+      var ret = await TryGetDetectorLaw();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Sets the value of the DetectorLaw property. The return value indicates
+    /// if the value was successfully set.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetDetectorLaw(OcaLevelDetectionLaw Law)
     {
       Parameters p;
       {
@@ -5184,26 +6785,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 12), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the DetectorLaw property. The return value indicates
+    /// if the value was successfully set.
+    /// </summary>
+    public async Task SetDetectorLaw(OcaLevelDetectionLaw Law)
+    {
+      OcaStatus ret = await TrySetDetectorLaw(Law);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the value of the AttackTime property. The return value indicates
     /// if the value was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetAttackTime()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetAttackTime()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 13), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -5229,10 +6844,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value of the AttackTime property. The return value indicates
+    /// if the value was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetAttackTime()
+    {
+      var ret = await TryGetAttackTime();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the AttackTime property. The return value indicates
     /// if the value was successfully set.
     /// </summary>
-    public async Task SetAttackTime(System.Single Time)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetAttackTime(System.Single Time)
     {
       Parameters p;
       {
@@ -5249,26 +6883,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 14), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the AttackTime property. The return value indicates
+    /// if the value was successfully set.
+    /// </summary>
+    public async Task SetAttackTime(System.Single Time)
+    {
+      OcaStatus ret = await TrySetAttackTime(Time);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the value of the ReleaseTime property. The return value indicates
     /// if the value was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReleaseTime()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetReleaseTime()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 15), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -5294,10 +6942,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value of the ReleaseTime property. The return value indicates
+    /// if the value was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReleaseTime()
+    {
+      var ret = await TryGetReleaseTime();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the ReleaseTime property. The return value indicates
     /// if the value was successfully set.
     /// </summary>
-    public async Task SetReleaseTime(System.Single Time)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetReleaseTime(System.Single Time)
     {
       Parameters p;
       {
@@ -5314,26 +6981,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 16), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the ReleaseTime property. The return value indicates
+    /// if the value was successfully set.
+    /// </summary>
+    public async Task SetReleaseTime(System.Single Time)
+    {
+      OcaStatus ret = await TrySetReleaseTime(Time);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the value of the HoldTime property. The return value indicates if
     /// the value was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetHoldTime()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetHoldTime()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 17), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -5359,10 +7040,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value of the HoldTime property. The return value indicates if
+    /// the value was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetHoldTime()
+    {
+      var ret = await TryGetHoldTime();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the HoldTime property. The return value indicates if
     /// the value was successfully set.
     /// </summary>
-    public async Task SetHoldTime(System.Single Time)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetHoldTime(System.Single Time)
     {
       Parameters p;
       {
@@ -5379,26 +7079,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 18), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the HoldTime property. The return value indicates if
+    /// the value was successfully set.
+    /// </summary>
+    public async Task SetHoldTime(System.Single Time)
+    {
+      OcaStatus ret = await TrySetHoldTime(Time);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the value of the DynamicGainFLoor property. The return value
     /// indicates if the value was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetDynamicGainFloor()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetDynamicGainFloor()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 19), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -5424,10 +7138,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value of the DynamicGainFLoor property. The return value
+    /// indicates if the value was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetDynamicGainFloor()
+    {
+      var ret = await TryGetDynamicGainFloor();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the DynamicGainFloor property. The return value
     /// indicates if the value was successfully set.
     /// </summary>
-    public async Task SetDynamicGainFloor(System.Single Limit)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetDynamicGainFloor(System.Single Limit)
     {
       Parameters p;
       {
@@ -5444,26 +7177,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 20), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the DynamicGainFloor property. The return value
+    /// indicates if the value was successfully set.
+    /// </summary>
+    public async Task SetDynamicGainFloor(System.Single Limit)
+    {
+      OcaStatus ret = await TrySetDynamicGainFloor(Limit);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the value of the DynamicGainCeiling property. The return value
     /// indicates if the value was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetDynamicGainCeiling()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetDynamicGainCeiling()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 21), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -5489,10 +7236,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value of the DynamicGainCeiling property. The return value
+    /// indicates if the value was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetDynamicGainCeiling()
+    {
+      var ret = await TryGetDynamicGainCeiling();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the DynamicGainCeiling property. The return value
     /// indicates if the value was successfully set.
     /// </summary>
-    public async Task SetDynamicGainCeiling(System.Single Limit)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetDynamicGainCeiling(System.Single Limit)
     {
       Parameters p;
       {
@@ -5509,26 +7275,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 22), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the DynamicGainCeiling property. The return value
+    /// indicates if the value was successfully set.
+    /// </summary>
+    public async Task SetDynamicGainCeiling(System.Single Limit)
+    {
+      OcaStatus ret = await TrySetDynamicGainCeiling(Limit);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the value of the KneeParameter property. The return value
     /// indicates if the value was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetKneeParameter()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetKneeParameter()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 23), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -5554,10 +7334,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value of the KneeParameter property. The return value
+    /// indicates if the value was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetKneeParameter()
+    {
+      var ret = await TryGetKneeParameter();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the KneeParameter property. The return value
     /// indicates if the value was successfully set.
     /// </summary>
-    public async Task SetKneeParameter(System.Single Parameter)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetKneeParameter(System.Single Parameter)
     {
       Parameters p;
       {
@@ -5574,26 +7373,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 24), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the KneeParameter property. The return value
+    /// indicates if the value was successfully set.
+    /// </summary>
+    public async Task SetKneeParameter(System.Single Parameter)
+    {
+      OcaStatus ret = await TrySetKneeParameter(Parameter);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the value of the Slope property. The return value indicates
     /// whether the property was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetSlope()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSlope()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 25), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -5619,10 +7432,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value of the Slope property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetSlope()
+    {
+      var ret = await TryGetSlope();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the Slope property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetSlope(System.Single Slope)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSlope(System.Single Slope)
     {
       Parameters p;
       {
@@ -5639,10 +7471,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 26), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Slope property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetSlope(System.Single Slope)
+    {
+      OcaStatus ret = await TrySetSlope(Slope);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
@@ -5651,7 +7494,10 @@ namespace DeusO.AES70.Controller {
     /// atomic - if any of the value changes fails, none of the changes are
     /// made.
     /// </summary>
-    public async Task SetMultiple(OcaBitSet16 Mask, OcaDynamicsFunction Function, OcaDBr Threshold, OcaPresentationUnit ThresholdPresentationUnits, OcaLevelDetectionLaw DetectorLaw, System.Single AttackTime, System.Single ReleaseTime, System.Single HoldTime, System.Single DynamicGainCeiling, System.Single DynamicGainFloor, System.Single Slope, System.Single KneeParameter)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetMultiple(OcaBitSet16 Mask, OcaDynamicsFunction Function, OcaDBr Threshold, OcaPresentationUnit ThresholdPresentationUnits, OcaLevelDetectionLaw DetectorLaw, System.Single AttackTime, System.Single ReleaseTime, System.Single HoldTime, System.Single DynamicGainCeiling, System.Single DynamicGainFloor, System.Single Slope, System.Single KneeParameter)
     {
       Parameters p;
       {
@@ -5690,10 +7536,23 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 27), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets some or all dynamics parameters. The return value indicates if
+    /// the parameters were successfully set. The action of this method is
+    /// atomic - if any of the value changes fails, none of the changes are
+    /// made.
+    /// </summary>
+    public async Task SetMultiple(OcaBitSet16 Mask, OcaDynamicsFunction Function, OcaDBr Threshold, OcaPresentationUnit ThresholdPresentationUnits, OcaLevelDetectionLaw DetectorLaw, System.Single AttackTime, System.Single ReleaseTime, System.Single HoldTime, System.Single DynamicGainCeiling, System.Single DynamicGainFloor, System.Single Slope, System.Single KneeParameter)
+    {
+      OcaStatus ret = await TrySetMultiple(Mask, Function, Threshold, ThresholdPresentationUnits, DetectorLaw, AttackTime, ReleaseTime, HoldTime, DynamicGainCeiling, DynamicGainFloor, Slope, KneeParameter);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -5947,26 +7806,48 @@ namespace DeusO.AES70.Controller {
     /// Gets the value of the Law property. Return status indicates whether
     /// the value was successfully retrieved.
     /// </summary>
-    public async Task<OcaLevelDetectionLaw> GetLaw()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetLaw()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaLevelDetectionLaw Law;
       OCP1.DecoderEnum8<OcaLevelDetectionLaw>(response.parameters.data, 0, out Law);
       return Law;
     }
 
     /// <summary>
+    /// Gets the value of the Law property. Return status indicates whether
+    /// the value was successfully retrieved.
+    /// </summary>
+    public async Task<OcaLevelDetectionLaw> GetLaw()
+    {
+      var ret = await TryGetLaw();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the Law property. Return status indicates whether
     /// the value was successfully set.
     /// </summary>
-    public async Task SetLaw(OcaLevelDetectionLaw Law)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetLaw(OcaLevelDetectionLaw Law)
     {
       Parameters p;
       {
@@ -5983,26 +7864,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Law property. Return status indicates whether
+    /// the value was successfully set.
+    /// </summary>
+    public async Task SetLaw(OcaLevelDetectionLaw Law)
+    {
+      OcaStatus ret = await TrySetLaw(Law);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the value of the AttackTime property. The return value indicates
     /// if the value was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetAttackTime()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetAttackTime()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -6028,10 +7923,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value of the AttackTime property. The return value indicates
+    /// if the value was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetAttackTime()
+    {
+      var ret = await TryGetAttackTime();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the AttackTime property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetAttackTime(System.Single Time)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetAttackTime(System.Single Time)
     {
       Parameters p;
       {
@@ -6048,26 +7962,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the AttackTime property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetAttackTime(System.Single Time)
+    {
+      OcaStatus ret = await TrySetAttackTime(Time);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the value of the ReleaseTime property. The return value indicates
     /// if the value was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReleaseTime()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetReleaseTime()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -6093,10 +8021,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value of the ReleaseTime property. The return value indicates
+    /// if the value was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReleaseTime()
+    {
+      var ret = await TryGetReleaseTime();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the ReleaseTime property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetReleaseTime(System.Single Time)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetReleaseTime(System.Single Time)
     {
       Parameters p;
       {
@@ -6113,26 +8060,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the ReleaseTime property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetReleaseTime(System.Single Time)
+    {
+      OcaStatus ret = await TrySetReleaseTime(Time);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the value of the HoldTime property. The return value indicates if
     /// the value was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetHoldTime()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetHoldTime()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -6158,10 +8119,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value of the HoldTime property. The return value indicates if
+    /// the value was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetHoldTime()
+    {
+      var ret = await TryGetHoldTime();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the HoldTime property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetHoldTime(System.Single Time)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetHoldTime(System.Single Time)
     {
       Parameters p;
       {
@@ -6178,10 +8158,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the HoldTime property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetHoldTime(System.Single Time)
+    {
+      OcaStatus ret = await TrySetHoldTime(Time);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
@@ -6190,7 +8181,10 @@ namespace DeusO.AES70.Controller {
     /// atomic - if any of the value changes fails, none of the changes are
     /// made.
     /// </summary>
-    public async Task SetMultiple(OcaBitSet16 Mask, OcaLevelDetectionLaw Law, System.Single AttackTime, System.Single ReleaseTime, System.Single HoldTime)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetMultiple(OcaBitSet16 Mask, OcaLevelDetectionLaw Law, System.Single AttackTime, System.Single ReleaseTime, System.Single HoldTime)
     {
       Parameters p;
       {
@@ -6215,10 +8209,23 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets some or all detector parameters. The return value indicates if
+    /// the parameters were successfully set. The action of this method is
+    /// atomic - if any of the value changes fails, none of the changes are
+    /// made.
+    /// </summary>
+    public async Task SetMultiple(OcaBitSet16 Mask, OcaLevelDetectionLaw Law, System.Single AttackTime, System.Single ReleaseTime, System.Single HoldTime)
+    {
+      OcaStatus ret = await TrySetMultiple(Mask, Law, AttackTime, ReleaseTime, HoldTime);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -6396,16 +8403,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the number of curve segments. The return value indicates whether
     /// the value was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Byte, System.Byte, System.Byte>> GetNSegments()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetNSegments()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -6431,12 +8441,31 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the number of curve segments. The return value indicates whether
+    /// the value was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Byte, System.Byte, System.Byte>> GetNSegments()
+    {
+      var ret = await TryGetNSegments();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the number of curve segments. The return value indicates whether
     /// the data was successfully set. If this method increases the value of
     /// n, the data in properties Threshold, Slope, and KneeParameter of the
     /// new segment are by default set to the values of the previous segment.
     /// </summary>
-    public async Task SetNSegments(System.Byte Slope)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetNSegments(System.Byte Slope)
     {
       Parameters p;
       {
@@ -6453,26 +8482,42 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the number of curve segments. The return value indicates whether
+    /// the data was successfully set. If this method increases the value of
+    /// n, the data in properties Threshold, Slope, and KneeParameter of the
+    /// new segment are by default set to the values of the previous segment.
+    /// </summary>
+    public async Task SetNSegments(System.Byte Slope)
+    {
+      OcaStatus ret = await TrySetNSegments(Slope);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the list of Threshold values. The return value indicates whether
     /// the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<OcaDBr[], System.Single, System.Single>> GetThreshold()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetThreshold()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -6498,10 +8543,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the list of Threshold values. The return value indicates whether
+    /// the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<OcaDBr[], System.Single, System.Single>> GetThreshold()
+    {
+      var ret = await TryGetThreshold();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the list of Threshold values. The return value indicates whether
     /// the values were successfully set.
     /// </summary>
-    public async Task SetThreshold(OcaDBr[] Threshold)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetThreshold(OcaDBr[] Threshold)
     {
       Parameters p;
       {
@@ -6518,26 +8582,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the list of Threshold values. The return value indicates whether
+    /// the values were successfully set.
+    /// </summary>
+    public async Task SetThreshold(OcaDBr[] Threshold)
+    {
+      OcaStatus ret = await TrySetThreshold(Threshold);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the list of Slope values. The return value indicates whether the
     /// list was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single[], System.Single[], System.Single[]>> GetSlope()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSlope()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -6563,10 +8641,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the list of Slope values. The return value indicates whether the
+    /// list was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single[], System.Single[], System.Single[]>> GetSlope()
+    {
+      var ret = await TryGetSlope();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the list of Slope values. The return value indicates whether the
     /// values were successfully set.
     /// </summary>
-    public async Task SetSlope(System.Single[] slope)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSlope(System.Single[] slope)
     {
       Parameters p;
       {
@@ -6583,26 +8680,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the list of Slope values. The return value indicates whether the
+    /// values were successfully set.
+    /// </summary>
+    public async Task SetSlope(System.Single[] slope)
+    {
+      OcaStatus ret = await TrySetSlope(slope);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the list of KneeParameter valuess. The return value indicates
     /// whether the list was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single[], System.Single[], System.Single[]>> GetKneeParameter()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetKneeParameter()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -6628,10 +8739,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the list of KneeParameter valuess. The return value indicates
+    /// whether the list was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single[], System.Single[], System.Single[]>> GetKneeParameter()
+    {
+      var ret = await TryGetKneeParameter();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the list of KneeParameter values. The return value indicates
     /// whether the values were successfully set.
     /// </summary>
-    public async Task SetKneeParameter(System.Single[] parameter)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetKneeParameter(System.Single[] parameter)
     {
       Parameters p;
       {
@@ -6648,26 +8778,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the list of KneeParameter values. The return value indicates
+    /// whether the values were successfully set.
+    /// </summary>
+    public async Task SetKneeParameter(System.Single[] parameter)
+    {
+      OcaStatus ret = await TrySetKneeParameter(parameter);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the value of the DynamicGainCeiling property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetDynamicGainCeiling()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetDynamicGainCeiling()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -6693,10 +8837,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value of the DynamicGainCeiling property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetDynamicGainCeiling()
+    {
+      var ret = await TryGetDynamicGainCeiling();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the DynamicGainCeiling property. The return value
     /// indicates whether the data was successfully set.
     /// </summary>
-    public async Task SetDynamicGainCeiling(System.Single gain)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetDynamicGainCeiling(System.Single gain)
     {
       Parameters p;
       {
@@ -6713,26 +8876,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 10), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the DynamicGainCeiling property. The return value
+    /// indicates whether the data was successfully set.
+    /// </summary>
+    public async Task SetDynamicGainCeiling(System.Single gain)
+    {
+      OcaStatus ret = await TrySetDynamicGainCeiling(gain);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the value of the DynamicGainFloor property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetDynamicGainFloor()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetDynamicGainFloor()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 11), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -6758,10 +8935,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value of the DynamicGainFloor property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetDynamicGainFloor()
+    {
+      var ret = await TryGetDynamicGainFloor();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the DynamicGainFloor property. The return value
     /// indicates whether the data was successfully set.
     /// </summary>
-    public async Task SetDynamicGainFloor(System.Single Gain)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetDynamicGainFloor(System.Single Gain)
     {
       Parameters p;
       {
@@ -6778,10 +8974,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 12), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the DynamicGainFloor property. The return value
+    /// indicates whether the data was successfully set.
+    /// </summary>
+    public async Task SetDynamicGainFloor(System.Single Gain)
+    {
+      OcaStatus ret = await TrySetDynamicGainFloor(Gain);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
@@ -6790,7 +8997,10 @@ namespace DeusO.AES70.Controller {
     /// atomic - if any of the value changes fails, none of the changes are
     /// made.
     /// </summary>
-    public async Task SetMultiple(OcaBitSet16 Mask, System.Byte nSegments, OcaDBr[] Threshold, System.Single[] Slope, System.Single[] KneeParameter, System.Single DynamicGainFloor, System.Single DynamicGainCeiling)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetMultiple(OcaBitSet16 Mask, System.Byte nSegments, OcaDBr[] Threshold, System.Single[] Slope, System.Single[] KneeParameter, System.Single DynamicGainFloor, System.Single DynamicGainCeiling)
     {
       Parameters p;
       {
@@ -6819,10 +9029,23 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 13), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets some or all dynamics curve parameters. The return value indicates
+    /// if the parameters were successfully set. The action of this method is
+    /// atomic - if any of the value changes fails, none of the changes are
+    /// made.
+    /// </summary>
+    public async Task SetMultiple(OcaBitSet16 Mask, System.Byte nSegments, OcaDBr[] Threshold, System.Single[] Slope, System.Single[] KneeParameter, System.Single DynamicGainFloor, System.Single DynamicGainCeiling)
+    {
+      OcaStatus ret = await TrySetMultiple(Mask, nSegments, Threshold, Slope, KneeParameter, DynamicGainFloor, DynamicGainCeiling);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -7053,16 +9276,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value of the Frequency1 property. The return value indicates
     /// whether the property was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetFrequency1()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetFrequency1()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -7088,10 +9314,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value of the Frequency1 property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetFrequency1()
+    {
+      var ret = await TryGetFrequency1();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the Frequency1 property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetFrequency1(System.Single frequency)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetFrequency1(System.Single frequency)
     {
       Parameters p;
       {
@@ -7108,26 +9353,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Frequency1 property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetFrequency1(System.Single frequency)
+    {
+      OcaStatus ret = await TrySetFrequency1(frequency);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the value of the Frequency2 property. The return value indicates
     /// whether the property was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetFrequency2()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetFrequency2()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 3), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -7153,10 +9412,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value of the Frequency2 property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetFrequency2()
+    {
+      var ret = await TryGetFrequency2();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the Frequency2 property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetFrequency2(System.Single frequency)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetFrequency2(System.Single frequency)
     {
       Parameters p;
       {
@@ -7173,26 +9451,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Frequency2 property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetFrequency2(System.Single frequency)
+    {
+      OcaStatus ret = await TrySetFrequency2(frequency);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the value of the Level property. The return value indicates
     /// whether the property was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetLevel()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetLevel()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 5), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -7218,10 +9510,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value of the Level property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetLevel()
+    {
+      var ret = await TryGetLevel();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the Level property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetLevel(System.Single Level)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetLevel(System.Single Level)
     {
       Parameters p;
       {
@@ -7238,10 +9549,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 6), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Level property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetLevel(System.Single Level)
+    {
+      OcaStatus ret = await TrySetLevel(Level);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the Waveform property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetWaveform()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaWaveformType waveform;
+      OCP1.DecoderEnum8<OcaWaveformType>(response.parameters.data, 0, out waveform);
+      return waveform;
     }
 
     /// <summary>
@@ -7250,24 +9594,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaWaveformType> GetWaveform()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 7), p);
+      var ret = await TryGetWaveform();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaWaveformType waveform;
-      OCP1.DecoderEnum8<OcaWaveformType>(response.parameters.data, 0, out waveform);
-      return waveform;
+      return ret;
     }
 
     /// <summary>
     /// Sets the value of the Waveform property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetWaveform(OcaWaveformType waveform)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetWaveform(OcaWaveformType waveform)
     {
       Parameters p;
       {
@@ -7284,10 +9628,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 8), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Waveform property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetWaveform(OcaWaveformType waveform)
+    {
+      OcaStatus ret = await TrySetWaveform(waveform);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the SweepType property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSweepType()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaSweepType sweepType;
+      OCP1.DecoderEnum8<OcaSweepType>(response.parameters.data, 0, out sweepType);
+      return sweepType;
     }
 
     /// <summary>
@@ -7296,24 +9673,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaSweepType> GetSweepType()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 9), p);
+      var ret = await TryGetSweepType();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaSweepType sweepType;
-      OCP1.DecoderEnum8<OcaSweepType>(response.parameters.data, 0, out sweepType);
-      return sweepType;
+      return ret;
     }
 
     /// <summary>
     /// Sets the value of the SweepType property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetSweepType(OcaSweepType sweepType)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSweepType(OcaSweepType sweepType)
     {
       Parameters p;
       {
@@ -7330,26 +9707,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 10), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the SweepType property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetSweepType(OcaSweepType sweepType)
+    {
+      OcaStatus ret = await TrySetSweepType(sweepType);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the value of the SweepTime property. The return value indicates
     /// whether the property was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetSweepTime()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSweepTime()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 11), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -7375,10 +9766,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value of the SweepTime property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetSweepTime()
+    {
+      var ret = await TryGetSweepTime();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the SweepTime property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetSweepTime(System.Single sweepTime)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSweepTime(System.Single sweepTime)
     {
       Parameters p;
       {
@@ -7395,10 +9805,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 12), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the SweepTime property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetSweepTime(System.Single sweepTime)
+    {
+      OcaStatus ret = await TrySetSweepTime(sweepTime);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the SweepRepeat property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSweepRepeat()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 13), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Boolean sweepRepeat;
+      OCP1.DecodeBoolean(response.parameters.data, 0, out sweepRepeat);
+      return sweepRepeat;
     }
 
     /// <summary>
@@ -7407,24 +9850,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetSweepRepeat()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 13), p);
+      var ret = await TryGetSweepRepeat();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Boolean sweepRepeat;
-      OCP1.DecodeBoolean(response.parameters.data, 0, out sweepRepeat);
-      return sweepRepeat;
+      return ret;
     }
 
     /// <summary>
     /// Sets the value of the SweepRepeat property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetSweepRepeat(System.Boolean sweepRepeat)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSweepRepeat(System.Boolean sweepRepeat)
     {
       Parameters p;
       {
@@ -7441,10 +9884,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 14), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the SweepRepeat property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetSweepRepeat(System.Boolean sweepRepeat)
+    {
+      OcaStatus ret = await TrySetSweepRepeat(sweepRepeat);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the Generating property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetGenerating()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 15), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Boolean generating;
+      OCP1.DecodeBoolean(response.parameters.data, 0, out generating);
+      return generating;
     }
 
     /// <summary>
@@ -7453,17 +9929,30 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetGenerating()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 15), p);
+      var ret = await TryGetGenerating();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Boolean generating;
-      OCP1.DecodeBoolean(response.parameters.data, 0, out generating);
-      return generating;
+      return ret;
+    }
+
+    /// <summary>
+    /// Starts the signal generator. The return value indicates whether the
+    /// signal generator was successfully started.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryStart()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 16), p);
+
+      return response.status;
     }
 
     /// <summary>
@@ -7472,14 +9961,28 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task Start()
     {
+      OcaStatus ret = await TryStart();
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Stops the signal generator. The return value indicates whether the
+    /// signal generator was successfully stopped.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryStop()
+    {
       Parameters p;
       p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 16), p);
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 17), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
-
+      return response.status;
     }
 
     /// <summary>
@@ -7488,14 +9991,12 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task Stop()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 17), p);
+      OcaStatus ret = await TryStop();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
-
     }
 
     /// <summary>
@@ -7504,7 +10005,10 @@ namespace DeusO.AES70.Controller {
     /// method is atomic - if any of the value changes fails, none of the
     /// changes are made.
     /// </summary>
-    public async Task SetMultiple(OcaBitSet16 Mask, System.Single Frequency1, System.Single Frequency2, System.Single Level, OcaWaveformType Waveform, OcaSweepType SweepType, System.Single SweepTime, System.Boolean SweepRepeat)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetMultiple(OcaBitSet16 Mask, System.Single Frequency1, System.Single Frequency2, System.Single Level, OcaWaveformType Waveform, OcaSweepType SweepType, System.Single SweepTime, System.Boolean SweepRepeat)
     {
       Parameters p;
       {
@@ -7535,10 +10039,23 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 18), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets some or all signal generation parameters. The return value
+    /// indicates if the parameters were successfully set. The action of this
+    /// method is atomic - if any of the value changes fails, none of the
+    /// changes are made.
+    /// </summary>
+    public async Task SetMultiple(OcaBitSet16 Mask, System.Single Frequency1, System.Single Frequency2, System.Single Level, OcaWaveformType Waveform, OcaSweepType SweepType, System.Single SweepTime, System.Boolean SweepRepeat)
+    {
+      OcaStatus ret = await TrySetMultiple(Mask, Frequency1, Frequency2, Level, Waveform, SweepType, SweepTime, SweepRepeat);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -7924,16 +10441,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value of the Temperature property. The return value indicates
     /// whether the property was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetTemperature()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetTemperature()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -7959,10 +10479,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value of the Temperature property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetTemperature()
+    {
+      var ret = await TryGetTemperature();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the Temperature property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetTemperature(System.Single temperature)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetTemperature(System.Single temperature)
     {
       Parameters p;
       {
@@ -7979,10 +10518,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Temperature property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetTemperature(System.Single temperature)
+    {
+      OcaStatus ret = await TrySetTemperature(temperature);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -8139,26 +10689,48 @@ namespace DeusO.AES70.Controller {
     /// Gets the current identification indicator activity state. The return
     /// value indicates whether the state was successfully retrieved.
     /// </summary>
-    public async Task<System.Boolean> GetActive()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetActive()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.Boolean active;
       OCP1.DecodeBoolean(response.parameters.data, 0, out active);
       return active;
     }
 
     /// <summary>
+    /// Gets the current identification indicator activity state. The return
+    /// value indicates whether the state was successfully retrieved.
+    /// </summary>
+    public async Task<System.Boolean> GetActive()
+    {
+      var ret = await TryGetActive();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the Active state (i.e. value of the Active property). The return
     /// value indicates whether the state was successfully set.
     /// </summary>
-    public async Task SetActive(System.Boolean active)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetActive(System.Boolean active)
     {
       Parameters p;
       {
@@ -8175,10 +10747,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the Active state (i.e. value of the Active property). The return
+    /// value indicates whether the state was successfully set.
+    /// </summary>
+    public async Task SetActive(System.Boolean active)
+    {
+      OcaStatus ret = await TrySetActive(active);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -8504,26 +11087,48 @@ namespace DeusO.AES70.Controller {
     /// Gets the Setting property. The return value indicates whether the data
     /// was successfully retrieved.
     /// </summary>
-    public async Task<System.Boolean> GetSetting()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSetting()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.Boolean Setting;
       OCP1.DecodeBoolean(response.parameters.data, 0, out Setting);
       return Setting;
     }
 
     /// <summary>
+    /// Gets the Setting property. The return value indicates whether the data
+    /// was successfully retrieved.
+    /// </summary>
+    public async Task<System.Boolean> GetSetting()
+    {
+      var ret = await TryGetSetting();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the Setting property. The return value indicates whether the
     /// property was successfully set.
     /// </summary>
-    public async Task SetSetting(System.Boolean Setting)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSetting(System.Boolean Setting)
     {
       Parameters p;
       {
@@ -8540,10 +11145,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the Setting property. The return value indicates whether the
+    /// property was successfully set.
+    /// </summary>
+    public async Task SetSetting(System.Boolean Setting)
+    {
+      OcaStatus ret = await TrySetSetting(Setting);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -8700,16 +11316,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.SByte, System.SByte, System.SByte>> GetSetting()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSetting()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -8735,10 +11354,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value and limits of the Setting property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.SByte, System.SByte, System.SByte>> GetSetting()
+    {
+      var ret = await TryGetSetting();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the Setting property. The return value indicates whether the
     /// property was successfully set.
     /// </summary>
-    public async Task SetSetting(System.SByte Setting)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSetting(System.SByte Setting)
     {
       Parameters p;
       {
@@ -8755,10 +11393,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the Setting property. The return value indicates whether the
+    /// property was successfully set.
+    /// </summary>
+    public async Task SetSetting(System.SByte Setting)
+    {
+      OcaStatus ret = await TrySetSetting(Setting);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -8915,16 +11564,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Int16, System.Int16, System.Int16>> GetSetting()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSetting()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -8950,10 +11602,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value and limits of the Setting property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Int16, System.Int16, System.Int16>> GetSetting()
+    {
+      var ret = await TryGetSetting();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the Setting property. The return value indicates whether the
     /// property was successfully set.
     /// </summary>
-    public async Task SetSetting(System.Int16 Setting)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSetting(System.Int16 Setting)
     {
       Parameters p;
       {
@@ -8970,10 +11641,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the Setting property. The return value indicates whether the
+    /// property was successfully set.
+    /// </summary>
+    public async Task SetSetting(System.Int16 Setting)
+    {
+      OcaStatus ret = await TrySetSetting(Setting);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -9130,16 +11812,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Int32, System.Int32, System.Int32>> GetSetting()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSetting()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -9165,10 +11850,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value and limits of the Setting property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Int32, System.Int32, System.Int32>> GetSetting()
+    {
+      var ret = await TryGetSetting();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the Setting property. The return value indicates whether the
     /// property was successfully set.
     /// </summary>
-    public async Task SetSetting(System.Int32 Setting)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSetting(System.Int32 Setting)
     {
       Parameters p;
       {
@@ -9185,10 +11889,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the Setting property. The return value indicates whether the
+    /// property was successfully set.
+    /// </summary>
+    public async Task SetSetting(System.Int32 Setting)
+    {
+      OcaStatus ret = await TrySetSetting(Setting);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -9345,16 +12060,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Int64, System.Int64, System.Int64>> GetSetting()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSetting()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -9380,10 +12098,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value and limits of the Setting property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Int64, System.Int64, System.Int64>> GetSetting()
+    {
+      var ret = await TryGetSetting();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the Setting property. The return value indicates whether the
     /// property was successfully set.
     /// </summary>
-    public async Task SetSetting(System.Int64 Value)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSetting(System.Int64 Value)
     {
       Parameters p;
       {
@@ -9400,10 +12137,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the Setting property. The return value indicates whether the
+    /// property was successfully set.
+    /// </summary>
+    public async Task SetSetting(System.Int64 Value)
+    {
+      OcaStatus ret = await TrySetSetting(Value);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -9560,16 +12308,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Byte, System.Byte, System.Byte>> GetSetting()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSetting()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -9595,10 +12346,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value and limits of the Setting property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Byte, System.Byte, System.Byte>> GetSetting()
+    {
+      var ret = await TryGetSetting();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the Setting property. The return value indicates whether the
     /// property was successfully set.
     /// </summary>
-    public async Task SetSetting(System.Byte Setting)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSetting(System.Byte Setting)
     {
       Parameters p;
       {
@@ -9615,10 +12385,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the Setting property. The return value indicates whether the
+    /// property was successfully set.
+    /// </summary>
+    public async Task SetSetting(System.Byte Setting)
+    {
+      OcaStatus ret = await TrySetSetting(Setting);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -9775,16 +12556,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.UInt16, System.UInt16, System.UInt16>> GetSetting()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSetting()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -9810,10 +12594,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value and limits of the Setting property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.UInt16, System.UInt16, System.UInt16>> GetSetting()
+    {
+      var ret = await TryGetSetting();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the Setting property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetSetting(System.UInt16 Setting)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSetting(System.UInt16 Setting)
     {
       Parameters p;
       {
@@ -9830,10 +12633,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Setting property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetSetting(System.UInt16 Setting)
+    {
+      OcaStatus ret = await TrySetSetting(Setting);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -9988,16 +12802,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.UInt32, System.UInt32, System.UInt32>> GetSetting()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSetting()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -10023,10 +12840,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value and limits of the Setting property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.UInt32, System.UInt32, System.UInt32>> GetSetting()
+    {
+      var ret = await TryGetSetting();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the Setting property. The return value indicates whether the
     /// property was successfully set.
     /// </summary>
-    public async Task SetSetting(System.UInt32 Setting)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSetting(System.UInt32 Setting)
     {
       Parameters p;
       {
@@ -10043,10 +12879,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the Setting property. The return value indicates whether the
+    /// property was successfully set.
+    /// </summary>
+    public async Task SetSetting(System.UInt32 Setting)
+    {
+      OcaStatus ret = await TrySetSetting(Setting);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -10203,16 +13050,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Gain property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.UInt64, System.UInt64, System.UInt64>> GetSetting()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSetting()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -10238,10 +13088,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value and limits of the Gain property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.UInt64, System.UInt64, System.UInt64>> GetSetting()
+    {
+      var ret = await TryGetSetting();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the Level property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetSetting(System.UInt64 Setting)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSetting(System.UInt64 Setting)
     {
       Parameters p;
       {
@@ -10258,10 +13127,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Level property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetSetting(System.UInt64 Setting)
+    {
+      OcaStatus ret = await TrySetSetting(Setting);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -10418,16 +13298,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetSetting()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSetting()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -10453,10 +13336,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value and limits of the Setting property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetSetting()
+    {
+      var ret = await TryGetSetting();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the Setting property. The return value indicates whether the
     /// property was successfully set.
     /// </summary>
-    public async Task SetSetting(System.Single Setting)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSetting(System.Single Setting)
     {
       Parameters p;
       {
@@ -10473,10 +13375,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the Setting property. The return value indicates whether the
+    /// property was successfully set.
+    /// </summary>
+    public async Task SetSetting(System.Single Setting)
+    {
+      OcaStatus ret = await TrySetSetting(Setting);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -10633,16 +13546,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Setting property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Double, System.Double, System.Double>> GetSetting()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSetting()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -10668,10 +13584,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the value and limits of the Setting property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Double, System.Double, System.Double>> GetSetting()
+    {
+      var ret = await TryGetSetting();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the Level property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetSetting(System.Double Setting)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSetting(System.Double Setting)
     {
       Parameters p;
       {
@@ -10688,10 +13623,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Level property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetSetting(System.Double Setting)
+    {
+      OcaStatus ret = await TrySetSetting(Setting);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -10848,26 +13794,48 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and max length of the Value property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<System.String> GetSetting()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSetting()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.String Value;
       OCP1.DecodeString(response.parameters.data, 0, out Value);
       return Value;
     }
 
     /// <summary>
+    /// Gets the value and max length of the Value property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<System.String> GetSetting()
+    {
+      var ret = await TryGetSetting();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the Value property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetSetting(System.String Value)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSetting(System.String Value)
     {
       Parameters p;
       {
@@ -10884,10 +13852,42 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Value property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetSetting(System.String Value)
+    {
+      OcaStatus ret = await TrySetSetting(Value);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the maximum string length that this object can handle.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetMaxLen()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 3), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt16 Len;
+      OCP1.DecodeUInt16(response.parameters.data, 0, out Len);
+      return Len;
     }
 
     /// <summary>
@@ -10895,17 +13895,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetMaxLen()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 3), p);
+      var ret = await TryGetMaxLen();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt16 Len;
-      OCP1.DecodeUInt16(response.parameters.data, 0, out Len);
-      return Len;
+      return ret;
     }
 
 
@@ -11069,26 +14066,48 @@ namespace DeusO.AES70.Controller {
     /// Gets the number of bits in the string. The return value indicates
     /// whether the property was successfully gathered.
     /// </summary>
-    public async Task<System.UInt16> GetNrBits()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetNrBits()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.UInt16 nrBits;
       OCP1.DecodeUInt16(response.parameters.data, 0, out nrBits);
       return nrBits;
     }
 
     /// <summary>
+    /// Gets the number of bits in the string. The return value indicates
+    /// whether the property was successfully gathered.
+    /// </summary>
+    public async Task<System.UInt16> GetNrBits()
+    {
+      var ret = await TryGetNrBits();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Gets the bit value of the given bit. The return value indicates
     /// whether the property was successfully gathered.
     /// </summary>
-    public async Task<System.Boolean> GetBit(System.UInt16 bitNr)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetBit(System.UInt16 bitNr)
     {
       Parameters p;
       {
@@ -11105,20 +14124,39 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.Boolean Value;
       OCP1.DecodeBoolean(response.parameters.data, 0, out Value);
       return Value;
     }
 
     /// <summary>
+    /// Gets the bit value of the given bit. The return value indicates
+    /// whether the property was successfully gathered.
+    /// </summary>
+    public async Task<System.Boolean> GetBit(System.UInt16 bitNr)
+    {
+      var ret = await TryGetBit(bitNr);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the bit value of the given bit. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetBit(System.UInt16 bitNr, System.Boolean Value)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetBit(System.UInt16 bitNr, System.Boolean Value)
     {
       Parameters p;
       {
@@ -11137,10 +14175,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 3), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the bit value of the given bit. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetBit(System.UInt16 bitNr, System.Boolean Value)
+    {
+      OcaStatus ret = await TrySetBit(bitNr, Value);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the entire bitstring.The return value indicates whether the
+    /// property was successfully gathered.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetBitstring()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 4), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      BitArray BitString;
+      OCP1.DecodeBitstring(response.parameters.data, 0, out BitString);
+      return BitString;
     }
 
     /// <summary>
@@ -11149,24 +14220,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<BitArray> GetBitstring()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 4), p);
+      var ret = await TryGetBitstring();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      BitArray BitString;
-      OCP1.DecodeBitstring(response.parameters.data, 0, out BitString);
-      return BitString;
+      return ret;
     }
 
     /// <summary>
     /// Sets the entire bitstring. The return value indicates whether the
     /// property was successfully set.
     /// </summary>
-    public async Task SetBitstring(BitArray BitString)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetBitstring(BitArray BitString)
     {
       Parameters p;
       {
@@ -11183,10 +14254,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 5), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the entire bitstring. The return value indicates whether the
+    /// property was successfully set.
+    /// </summary>
+    public async Task SetBitstring(BitArray BitString)
+    {
+      OcaStatus ret = await TrySetBitstring(BitString);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -11428,19 +14510,38 @@ namespace DeusO.AES70.Controller {
     /// Gets the value of the Law property. The return value indicates whether
     /// the property was successfully retrieved.
     /// </summary>
-    public async Task<OcaLevelMeterLaw> GetLaw()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetLaw()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaLevelMeterLaw law;
       OCP1.DecoderEnum8<OcaLevelMeterLaw>(response.parameters.data, 0, out law);
       return law;
+    }
+
+    /// <summary>
+    /// Gets the value of the Law property. The return value indicates whether
+    /// the property was successfully retrieved.
+    /// </summary>
+    public async Task<OcaLevelMeterLaw> GetLaw()
+    {
+      var ret = await TryGetLaw();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
     /// <summary>
@@ -11448,7 +14549,10 @@ namespace DeusO.AES70.Controller {
     /// the property was successfully set. Only implemented for objects whose
     /// Law property is read/write.
     /// </summary>
-    public async Task SetLaw(OcaLevelMeterLaw law)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetLaw(OcaLevelMeterLaw law)
     {
       Parameters p;
       {
@@ -11465,10 +14569,22 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Law property. The return value indicates whether
+    /// the property was successfully set. Only implemented for objects whose
+    /// Law property is read/write.
+    /// </summary>
+    public async Task SetLaw(OcaLevelMeterLaw law)
+    {
+      OcaStatus ret = await TrySetLaw(law);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -11628,16 +14744,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -11660,6 +14779,22 @@ namespace DeusO.AES70.Controller {
 
         return new Arguments<System.Single, System.Single, System.Single>(count, Reading, minReading, maxReading);
       }
+    }
+
+    /// <summary>
+    /// Gets the value and limits of the Reading property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
+    {
+      var ret = await TryGetReading();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -11816,16 +14951,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -11848,6 +14986,22 @@ namespace DeusO.AES70.Controller {
 
         return new Arguments<System.Single, System.Single, System.Single>(count, Reading, minReading, maxReading);
       }
+    }
+
+    /// <summary>
+    /// Gets the value and limits of the Reading property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
+    {
+      var ret = await TryGetReading();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -12004,16 +15158,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -12036,6 +15193,22 @@ namespace DeusO.AES70.Controller {
 
         return new Arguments<System.Single, System.Single, System.Single>(count, Reading, minReading, maxReading);
       }
+    }
+
+    /// <summary>
+    /// Gets the value and limits of the Reading property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
+    {
+      var ret = await TryGetReading();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -12192,16 +15365,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -12224,6 +15400,22 @@ namespace DeusO.AES70.Controller {
 
         return new Arguments<System.Single, System.Single, System.Single>(count, Reading, minReading, maxReading);
       }
+    }
+
+    /// <summary>
+    /// Gets the value and limits of the Reading property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
+    {
+      var ret = await TryGetReading();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -12505,16 +15697,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -12537,6 +15732,22 @@ namespace DeusO.AES70.Controller {
 
         return new Arguments<System.Single, System.Single, System.Single>(count, Reading, minReading, maxReading);
       }
+    }
+
+    /// <summary>
+    /// Gets the value and limits of the Reading property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
+    {
+      var ret = await TryGetReading();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -12693,16 +15904,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -12725,6 +15939,22 @@ namespace DeusO.AES70.Controller {
 
         return new Arguments<System.Single, System.Single, System.Single>(count, Reading, minReading, maxReading);
       }
+    }
+
+    /// <summary>
+    /// Gets the value and limits of the Reading property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
+    {
+      var ret = await TryGetReading();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -12881,16 +16111,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<OcaImpedance, OcaImpedance, OcaImpedance>> GetReading()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -12913,6 +16146,22 @@ namespace DeusO.AES70.Controller {
 
         return new Arguments<OcaImpedance, OcaImpedance, OcaImpedance>(count, Reading, minReading, maxReading);
       }
+    }
+
+    /// <summary>
+    /// Gets the value and limits of the Reading property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<OcaImpedance, OcaImpedance, OcaImpedance>> GetReading()
+    {
+      var ret = await TryGetReading();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -13069,16 +16318,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(4, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -13101,6 +16353,22 @@ namespace DeusO.AES70.Controller {
 
         return new Arguments<System.Single, System.Single, System.Single>(count, Reading, minReading, maxReading);
       }
+    }
+
+    /// <summary>
+    /// Gets the value and limits of the Reading property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
+    {
+      var ret = await TryGetReading();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -13259,19 +16527,38 @@ namespace DeusO.AES70.Controller {
     /// Gets the current reading state of the sensor. The return value
     /// indicates whether the state was successfully retrived.
     /// </summary>
-    public async Task<OcaSensorReadingState> GetReadingState()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetReadingState()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaSensorReadingState state;
       OCP1.DecoderEnum8<OcaSensorReadingState>(response.parameters.data, 0, out state);
       return state;
+    }
+
+    /// <summary>
+    /// Gets the current reading state of the sensor. The return value
+    /// indicates whether the state was successfully retrived.
+    /// </summary>
+    public async Task<OcaSensorReadingState> GetReadingState()
+    {
+      var ret = await TryGetReadingState();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -13428,19 +16715,38 @@ namespace DeusO.AES70.Controller {
     /// Gets the Reading property. The return value indicates whether the data
     /// was successfully retrieved.
     /// </summary>
-    public async Task<System.Boolean> GetReading()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.Boolean Reading;
       OCP1.DecodeBoolean(response.parameters.data, 0, out Reading);
       return Reading;
+    }
+
+    /// <summary>
+    /// Gets the Reading property. The return value indicates whether the data
+    /// was successfully retrieved.
+    /// </summary>
+    public async Task<System.Boolean> GetReading()
+    {
+      var ret = await TryGetReading();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -13597,16 +16903,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.SByte, System.SByte, System.SByte>> GetReading()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -13629,6 +16938,22 @@ namespace DeusO.AES70.Controller {
 
         return new Arguments<System.SByte, System.SByte, System.SByte>(count, Reading, minReading, maxReading);
       }
+    }
+
+    /// <summary>
+    /// Gets the value and limits of the Reading property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.SByte, System.SByte, System.SByte>> GetReading()
+    {
+      var ret = await TryGetReading();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -13785,16 +17110,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Int16, System.Int16, System.Int16>> GetReading()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -13817,6 +17145,22 @@ namespace DeusO.AES70.Controller {
 
         return new Arguments<System.Int16, System.Int16, System.Int16>(count, Reading, minReading, maxReading);
       }
+    }
+
+    /// <summary>
+    /// Gets the value and limits of the Reading property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Int16, System.Int16, System.Int16>> GetReading()
+    {
+      var ret = await TryGetReading();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -13973,16 +17317,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Int32, System.Int32, System.Int32>> GetReading()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -14005,6 +17352,22 @@ namespace DeusO.AES70.Controller {
 
         return new Arguments<System.Int32, System.Int32, System.Int32>(count, Reading, minReading, maxReading);
       }
+    }
+
+    /// <summary>
+    /// Gets the value and limits of the Reading property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Int32, System.Int32, System.Int32>> GetReading()
+    {
+      var ret = await TryGetReading();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -14161,16 +17524,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Int64, System.Int64, System.Int64>> GetReading()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -14193,6 +17559,22 @@ namespace DeusO.AES70.Controller {
 
         return new Arguments<System.Int64, System.Int64, System.Int64>(count, Reading, minReading, maxReading);
       }
+    }
+
+    /// <summary>
+    /// Gets the value and limits of the Reading property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Int64, System.Int64, System.Int64>> GetReading()
+    {
+      var ret = await TryGetReading();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -14349,16 +17731,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Byte, System.Byte, System.Byte>> GetReading()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -14381,6 +17766,22 @@ namespace DeusO.AES70.Controller {
 
         return new Arguments<System.Byte, System.Byte, System.Byte>(count, Reading, minReading, maxReading);
       }
+    }
+
+    /// <summary>
+    /// Gets the value and limits of the Reading property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Byte, System.Byte, System.Byte>> GetReading()
+    {
+      var ret = await TryGetReading();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -14537,16 +17938,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.UInt16, System.UInt16, System.UInt16>> GetReading()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -14569,6 +17973,22 @@ namespace DeusO.AES70.Controller {
 
         return new Arguments<System.UInt16, System.UInt16, System.UInt16>(count, Reading, minReading, maxReading);
       }
+    }
+
+    /// <summary>
+    /// Gets the value and limits of the Reading property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.UInt16, System.UInt16, System.UInt16>> GetReading()
+    {
+      var ret = await TryGetReading();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -14725,16 +18145,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.UInt32, System.UInt32, System.UInt32>> GetReading()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -14757,6 +18180,22 @@ namespace DeusO.AES70.Controller {
 
         return new Arguments<System.UInt32, System.UInt32, System.UInt32>(count, Reading, minReading, maxReading);
       }
+    }
+
+    /// <summary>
+    /// Gets the value and limits of the Reading property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.UInt32, System.UInt32, System.UInt32>> GetReading()
+    {
+      var ret = await TryGetReading();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -14913,16 +18352,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -14945,6 +18387,22 @@ namespace DeusO.AES70.Controller {
 
         return new Arguments<System.Single, System.Single, System.Single>(count, Reading, minReading, maxReading);
       }
+    }
+
+    /// <summary>
+    /// Gets the value and limits of the Reading property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
+    {
+      var ret = await TryGetReading();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -15101,16 +18559,19 @@ namespace DeusO.AES70.Controller {
     /// Gets the value and limits of the Reading property. The return value
     /// indicates whether the data was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Double, System.Double, System.Double>> GetReading()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -15133,6 +18594,22 @@ namespace DeusO.AES70.Controller {
 
         return new Arguments<System.Double, System.Double, System.Double>(count, Reading, minReading, maxReading);
       }
+    }
+
+    /// <summary>
+    /// Gets the value and limits of the Reading property. The return value
+    /// indicates whether the data was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Double, System.Double, System.Double>> GetReading()
+    {
+      var ret = await TryGetReading();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -15289,19 +18766,60 @@ namespace DeusO.AES70.Controller {
     /// Gets the entire string. Return status indicates success or failure of
     /// the retrieval.
     /// </summary>
-    public async Task<System.String> GetString()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetString()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.String String;
       OCP1.DecodeString(response.parameters.data, 0, out String);
       return String;
+    }
+
+    /// <summary>
+    /// Gets the entire string. Return status indicates success or failure of
+    /// the retrieval.
+    /// </summary>
+    public async Task<System.String> GetString()
+    {
+      var ret = await TryGetString();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the maximum number of bytes that may be returned. Returned status
+    /// indicates success or failure of the retrieval.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetMaxLen()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt16 maxLen;
+      OCP1.DecodeUInt16(response.parameters.data, 0, out maxLen);
+      return maxLen;
     }
 
     /// <summary>
@@ -15310,24 +18828,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetMaxLen()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
+      var ret = await TryGetMaxLen();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt16 maxLen;
-      OCP1.DecodeUInt16(response.parameters.data, 0, out maxLen);
-      return maxLen;
+      return ret;
     }
 
     /// <summary>
     /// Sets the maximum number of bytes that the object may return. Returned
     /// status indicates success or failure of the set.
     /// </summary>
-    public async Task SetMaxLen(System.UInt16 maxLen)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetMaxLen(System.UInt16 maxLen)
     {
       Parameters p;
       {
@@ -15344,10 +18862,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 3), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the maximum number of bytes that the object may return. Returned
+    /// status indicates success or failure of the set.
+    /// </summary>
+    public async Task SetMaxLen(System.UInt16 maxLen)
+    {
+      OcaStatus ret = await TrySetMaxLen(maxLen);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -15511,26 +19040,48 @@ namespace DeusO.AES70.Controller {
     /// Gets the number of bits of the bitmask data. Returned status indicates
     /// success or failure of the retrieval.
     /// </summary>
-    public async Task<System.UInt16> GetNrBits()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetNrBits()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.UInt16 NrBits;
       OCP1.DecodeUInt16(response.parameters.data, 0, out NrBits);
       return NrBits;
     }
 
     /// <summary>
+    /// Gets the number of bits of the bitmask data. Returned status indicates
+    /// success or failure of the retrieval.
+    /// </summary>
+    public async Task<System.UInt16> GetNrBits()
+    {
+      var ret = await TryGetNrBits();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Gets the value of the given bit. Return status indicates success or
     /// failure of the retrieval.
     /// </summary>
-    public async Task<System.Byte> GetBit(System.UInt16 bitNr)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetBit(System.UInt16 bitNr)
     {
       Parameters p;
       {
@@ -15547,13 +19098,51 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.Byte bit;
       OCP1.DecodeUInt8(response.parameters.data, 0, out bit);
       return bit;
+    }
+
+    /// <summary>
+    /// Gets the value of the given bit. Return status indicates success or
+    /// failure of the retrieval.
+    /// </summary>
+    public async Task<System.Byte> GetBit(System.UInt16 bitNr)
+    {
+      var ret = await TryGetBit(bitNr);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the entire bitstring. Return status indicates success or failure
+    /// of the retrieval.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetBitString()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 3), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      BitArray BitString;
+      OCP1.DecodeBitstring(response.parameters.data, 0, out BitString);
+      return BitString;
     }
 
     /// <summary>
@@ -15562,17 +19151,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<BitArray> GetBitString()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(5, 3), p);
+      var ret = await TryGetBitString();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      BitArray BitString;
-      OCP1.DecodeBitstring(response.parameters.data, 0, out BitString);
-      return BitString;
+      return ret;
     }
 
 
@@ -15818,19 +19404,41 @@ namespace DeusO.AES70.Controller {
     /// object number of the block's factory. For the root block, the value of
     /// this property is 1.
     /// </summary>
-    public async Task<System.UInt32> GetBlockType()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetBlockType()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.UInt32 Type;
       OCP1.DecodeUInt32(response.parameters.data, 0, out Type);
       return Type;
+    }
+
+    /// <summary>
+    /// Gets the block type. For statically-defined blocks, the block type is
+    /// a Uint32 with a value corresponding to the unique configuration of
+    /// this block. For dynamically-defined blocks, the block type is the
+    /// object number of the block's factory. For the root block, the value of
+    /// this property is 1.
+    /// </summary>
+    public async Task<System.UInt32> GetBlockType()
+    {
+      var ret = await TryGetBlockType();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
     /// <summary>
@@ -15838,7 +19446,10 @@ namespace DeusO.AES70.Controller {
     /// adds it to the block. The return value indicates whether the member
     /// was successfully created and added.
     /// </summary>
-    public async Task<System.UInt32> ConstructMemberUsingFactory(System.UInt32 FactoryONo)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryConstructMemberUsingFactory(System.UInt32 FactoryONo)
     {
       Parameters p;
       {
@@ -15855,13 +19466,30 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.UInt32 ObjectNumber;
       OCP1.DecodeUInt32(response.parameters.data, 0, out ObjectNumber);
       return ObjectNumber;
+    }
+
+    /// <summary>
+    /// Invokes a factory to construct an instance of the given class, then
+    /// adds it to the block. The return value indicates whether the member
+    /// was successfully created and added.
+    /// </summary>
+    public async Task<System.UInt32> ConstructMemberUsingFactory(System.UInt32 FactoryONo)
+    {
+      var ret = await TryConstructMemberUsingFactory(FactoryONo);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
     /// <summary>
@@ -15869,7 +19497,10 @@ namespace DeusO.AES70.Controller {
     /// signal paths attached to its ports. The return value indicates whether
     /// the member was successfully removed and destroyed.
     /// </summary>
-    public async Task DeleteMember(System.UInt32 ObjectNumber)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryDeleteMember(System.UInt32 ObjectNumber)
     {
       Parameters p;
       {
@@ -15886,10 +19517,46 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Removes a member from the block and destroys the object. . Deletes all
+    /// signal paths attached to its ports. The return value indicates whether
+    /// the member was successfully removed and destroyed.
+    /// </summary>
+    public async Task DeleteMember(System.UInt32 ObjectNumber)
+    {
+      OcaStatus ret = await TryDeleteMember(ObjectNumber);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the list of block members. Does not recurse inner blocks. Each
+    /// inner block is included in the returned list as a single object -- its
+    /// contents are not enumerated. The return value indicates whether the
+    /// list was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetMembers()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaObjectIdentification[] Members;
+      OCP1.DecoderArray<OcaObjectIdentification>(OcaObjectIdentification.OCP1Decode)(response.parameters.data, 0, out Members);
+      return Members;
     }
 
     /// <summary>
@@ -15900,16 +19567,37 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaObjectIdentification[]> GetMembers()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      var ret = await TryGetMembers();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaObjectIdentification[] Members;
-      OCP1.DecoderArray<OcaObjectIdentification>(OcaObjectIdentification.OCP1Decode)(response.parameters.data, 0, out Members);
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the list of block members. Recurses inner blocks. Each inner
+    /// block is included in the returned list as a single object, amd its
+    /// contents are enumerated. The return value indicates whether the list
+    /// was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetMembersRecursive()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaBlockMember[] Members;
+      OCP1.DecoderArray<OcaBlockMember>(OcaBlockMember.OCP1Decode)(response.parameters.data, 0, out Members);
       return Members;
     }
 
@@ -15921,24 +19609,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaBlockMember[]> GetMembersRecursive()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+      var ret = await TryGetMembersRecursive();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaBlockMember[] Members;
-      OCP1.DecoderArray<OcaBlockMember>(OcaBlockMember.OCP1Decode)(response.parameters.data, 0, out Members);
-      return Members;
+      return ret;
     }
 
     /// <summary>
     /// Adds a signal path to the block. The return value indicates whether
     /// the signal path was successfully added.
     /// </summary>
-    public async Task<System.UInt16> AddSignalPath(OcaSignalPath Path)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryAddSignalPath(OcaSignalPath Path)
     {
       Parameters p;
       {
@@ -15955,20 +19643,39 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.UInt16 Index;
       OCP1.DecodeUInt16(response.parameters.data, 0, out Index);
       return Index;
     }
 
     /// <summary>
+    /// Adds a signal path to the block. The return value indicates whether
+    /// the signal path was successfully added.
+    /// </summary>
+    public async Task<System.UInt16> AddSignalPath(OcaSignalPath Path)
+    {
+      var ret = await TryAddSignalPath(Path);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Deletes a signal path from the block. The return value indicates
     /// whether the signal path was successfully added.
     /// </summary>
-    public async Task DeleteSignalPath(System.UInt16 Index)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryDeleteSignalPath(System.UInt16 Index)
     {
       Parameters p;
       {
@@ -15985,10 +19692,44 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Deletes a signal path from the block. The return value indicates
+    /// whether the signal path was successfully added.
+    /// </summary>
+    public async Task DeleteSignalPath(System.UInt16 Index)
+    {
+      OcaStatus ret = await TryDeleteSignalPath(Index);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the map of signal paths in the block. Does not recurse inner
+    /// blocks. The return value indicates whether the list was successfully
+    /// retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSignalPaths()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      Dictionary<System.UInt16, OcaSignalPath> Members;
+      OCP1.DecoderMap<System.UInt16, OcaSignalPath>(OCP1.DecodeUInt16, OcaSignalPath.OCP1Decode)(response.parameters.data, 0, out Members);
+      return Members;
     }
 
     /// <summary>
@@ -15998,14 +19739,33 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Dictionary<System.UInt16, OcaSignalPath>> GetSignalPaths()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+      var ret = await TryGetSignalPaths();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the mapof signal paths in the block. Recurses inner blocks. The
+    /// return value indicates whether the list was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSignalPathsRecursive()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
       Dictionary<System.UInt16, OcaSignalPath> Members;
       OCP1.DecoderMap<System.UInt16, OcaSignalPath>(OCP1.DecodeUInt16, OcaSignalPath.OCP1Decode)(response.parameters.data, 0, out Members);
       return Members;
@@ -16017,17 +19777,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Dictionary<System.UInt16, OcaSignalPath>> GetSignalPathsRecursive()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
+      var ret = await TryGetSignalPathsRecursive();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      Dictionary<System.UInt16, OcaSignalPath> Members;
-      OCP1.DecoderMap<System.UInt16, OcaSignalPath>(OCP1.DecodeUInt16, OcaSignalPath.OCP1Decode)(response.parameters.data, 0, out Members);
-      return Members;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the identifier of the paramset most recently applied to this
+    /// block.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetMostRecentParamSetIdentifier()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaLibVolIdentifier Identifier;
+      OcaLibVolIdentifier.OCP1Decode(response.parameters.data, 0, out Identifier);
+      return Identifier;
     }
 
     /// <summary>
@@ -16036,14 +19815,34 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaLibVolIdentifier> GetMostRecentParamSetIdentifier()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+      var ret = await TryGetMostRecentParamSetIdentifier();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
+      return ret;
+    }
+
+    /// <summary>
+    /// Applies the referenced paramset to this block, and sets the
+    /// MostRecentParamSet property. The return value indicates whether the
+    /// paramset was successfully applied.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryApplyParamSet()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
       OcaLibVolIdentifier Identifier;
       OcaLibVolIdentifier.OCP1Decode(response.parameters.data, 0, out Identifier);
       return Identifier;
@@ -16056,17 +19855,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaLibVolIdentifier> ApplyParamSet()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
+      var ret = await TryApplyParamSet();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaLibVolIdentifier Identifier;
-      OcaLibVolIdentifier.OCP1Decode(response.parameters.data, 0, out Identifier);
-      return Identifier;
+      return ret;
+    }
+
+    /// <summary>
+    /// Returns a paramset library volume data block which represents the
+    /// current state of the block -- i.e. a "snapshot".
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetCurrentParamSetData()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaLibVolData_ParamSet Data;
+      OcaLibVolData_ParamSet.OCP1Decode(response.parameters.data, 0, out Data);
+      return Data;
     }
 
     /// <summary>
@@ -16075,17 +19893,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaLibVolData_ParamSet> GetCurrentParamSetData()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
+      var ret = await TryGetCurrentParamSetData();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaLibVolData_ParamSet Data;
-      OcaLibVolData_ParamSet.OCP1Decode(response.parameters.data, 0, out Data);
-      return Data;
+      return ret;
     }
 
     /// <summary>
@@ -16093,7 +19908,10 @@ namespace DeusO.AES70.Controller {
     /// current state of the block ("snapshot") in the given library. Replaces
     /// the library volume at the specified LibVolIdentifier.
     /// </summary>
-    public async Task StoreCurrentParamSetData(OcaLibVolIdentifier LibVolIdentifier)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryStoreCurrentParamSetData(OcaLibVolIdentifier LibVolIdentifier)
     {
       Parameters p;
       {
@@ -16110,10 +19928,46 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Stores a paramset library volume data block which represents the
+    /// current state of the block ("snapshot") in the given library. Replaces
+    /// the library volume at the specified LibVolIdentifier.
+    /// </summary>
+    public async Task StoreCurrentParamSetData(OcaLibVolIdentifier LibVolIdentifier)
+    {
+      OcaStatus ret = await TryStoreCurrentParamSetData(LibVolIdentifier);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the global blocktype. The return value indicates whether the type
+    /// was successfully retrieved. If this block has no global blocktype, the
+    /// Authority field of the returned GlobalType parameter will be zero.
+    /// Added in version 2 of this class.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetGlobalType()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaGlobalTypeIdentifier GlobalType;
+      OcaGlobalTypeIdentifier.OCP1Decode(response.parameters.data, 0, out GlobalType);
+      return GlobalType;
     }
 
     /// <summary>
@@ -16124,17 +19978,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaGlobalTypeIdentifier> GetGlobalType()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
+      var ret = await TryGetGlobalType();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaGlobalTypeIdentifier GlobalType;
-      OcaGlobalTypeIdentifier.OCP1Decode(response.parameters.data, 0, out GlobalType);
-      return GlobalType;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the block's ONo map. The return value indicates whether the map
+    /// was successfully retrieved. Added in version 2 of this class.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetONoMap()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 16), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      Dictionary<System.UInt32, System.UInt32> ONoMap;
+      OCP1.DecoderMap<System.UInt32, System.UInt32>(OCP1.DecodeUInt32, OCP1.DecodeUInt32)(response.parameters.data, 0, out ONoMap);
+      return ONoMap;
     }
 
     /// <summary>
@@ -16143,17 +20016,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Dictionary<System.UInt32, System.UInt32>> GetONoMap()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 16), p);
+      var ret = await TryGetONoMap();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      Dictionary<System.UInt32, System.UInt32> ONoMap;
-      OCP1.DecoderMap<System.UInt32, System.UInt32>(OCP1.DecodeUInt32, OCP1.DecodeUInt32)(response.parameters.data, 0, out ONoMap);
-      return ONoMap;
+      return ret;
     }
 
     /// <summary>
@@ -16161,7 +20031,10 @@ namespace DeusO.AES70.Controller {
     /// the given Role search string and Class ID. Return value indicates
     /// whether the method succeeded. Added in version 2 of this class.
     /// </summary>
-    public async Task<OcaObjectSearchResult[]> FindObjectsByRole(System.String SearchName, OcaStringComparisonType NameComparisonType, System.UInt16[] SearchClassID, OcaObjectSearchResultFlags ResultFlags)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryFindObjectsByRole(System.String SearchName, OcaStringComparisonType NameComparisonType, System.UInt16[] SearchClassID, OcaObjectSearchResultFlags ResultFlags)
     {
       Parameters p;
       {
@@ -16184,13 +20057,30 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 17), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaObjectSearchResult[] Result;
       OCP1.DecoderArray<OcaObjectSearchResult>(OcaObjectSearchResult.OCP1Decode)(response.parameters.data, 0, out Result);
       return Result;
+    }
+
+    /// <summary>
+    /// Returns object identifications of all objects in the block that match
+    /// the given Role search string and Class ID. Return value indicates
+    /// whether the method succeeded. Added in version 2 of this class.
+    /// </summary>
+    public async Task<OcaObjectSearchResult[]> FindObjectsByRole(System.String SearchName, OcaStringComparisonType NameComparisonType, System.UInt16[] SearchClassID, OcaObjectSearchResultFlags ResultFlags)
+    {
+      var ret = await TryFindObjectsByRole(SearchName, NameComparisonType, SearchClassID, ResultFlags);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
     /// <summary>
@@ -16198,7 +20088,10 @@ namespace DeusO.AES70.Controller {
     /// contained blocks that match the given Role search string and Class ID.
     /// Added in version 2 of this class.
     /// </summary>
-    public async Task<OcaObjectSearchResult[]> FindObjectsByRoleRecursive(System.String SearchName, OcaStringComparisonType NameComparisonType, System.UInt16[] SearchClassID, OcaObjectSearchResultFlags ResultFlags)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryFindObjectsByRoleRecursive(System.String SearchName, OcaStringComparisonType NameComparisonType, System.UInt16[] SearchClassID, OcaObjectSearchResultFlags ResultFlags)
     {
       Parameters p;
       {
@@ -16221,20 +20114,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 18), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaObjectSearchResult[] Result;
       OCP1.DecoderArray<OcaObjectSearchResult>(OcaObjectSearchResult.OCP1Decode)(response.parameters.data, 0, out Result);
       return Result;
     }
 
     /// <summary>
+    /// Returns block member descriptors of all objects in the block and all
+    /// contained blocks that match the given Role search string and Class ID.
+    /// Added in version 2 of this class.
+    /// </summary>
+    public async Task<OcaObjectSearchResult[]> FindObjectsByRoleRecursive(System.String SearchName, OcaStringComparisonType NameComparisonType, System.UInt16[] SearchClassID, OcaObjectSearchResultFlags ResultFlags)
+    {
+      var ret = await TryFindObjectsByRoleRecursive(SearchName, NameComparisonType, SearchClassID, ResultFlags);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Returns object identifications of all objects with the given name
     /// path. Added in version 2 of this class.
     /// </summary>
-    public async Task<OcaObjectSearchResult[]> FindObjectsByPath(System.String[] SearchPath, OcaObjectSearchResultFlags ResultFlags)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryFindObjectsByPath(System.String[] SearchPath, OcaObjectSearchResultFlags ResultFlags)
     {
       Parameters p;
       {
@@ -16253,13 +20166,29 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 20), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaObjectSearchResult[] Result;
       OCP1.DecoderArray<OcaObjectSearchResult>(OcaObjectSearchResult.OCP1Decode)(response.parameters.data, 0, out Result);
       return Result;
+    }
+
+    /// <summary>
+    /// Returns object identifications of all objects with the given name
+    /// path. Added in version 2 of this class.
+    /// </summary>
+    public async Task<OcaObjectSearchResult[]> FindObjectsByPath(System.String[] SearchPath, OcaObjectSearchResultFlags ResultFlags)
+    {
+      var ret = await TryFindObjectsByPath(SearchPath, ResultFlags);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
     /// <summary>
@@ -16267,7 +20196,10 @@ namespace DeusO.AES70.Controller {
     /// contained blocks that match the given Label search string and Class
     /// ID. Added in version 2 of this class.
     /// </summary>
-    public async Task<OcaObjectSearchResult[]> FindObjectsByLabelRecursive(System.String SearchName, OcaStringComparisonType NameComparisonType, System.UInt16[] SearchClassID, OcaObjectSearchResultFlags ResultFlags)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryFindObjectsByLabelRecursive(System.String SearchName, OcaStringComparisonType NameComparisonType, System.UInt16[] SearchClassID, OcaObjectSearchResultFlags ResultFlags)
     {
       Parameters p;
       {
@@ -16290,13 +20222,30 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 19), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaObjectSearchResult[] Result;
       OCP1.DecoderArray<OcaObjectSearchResult>(OcaObjectSearchResult.OCP1Decode)(response.parameters.data, 0, out Result);
       return Result;
+    }
+
+    /// <summary>
+    /// Returns block member descriptors of all objects in the block and all
+    /// contained blocks that match the given Label search string and Class
+    /// ID. Added in version 2 of this class.
+    /// </summary>
+    public async Task<OcaObjectSearchResult[]> FindObjectsByLabelRecursive(System.String SearchName, OcaStringComparisonType NameComparisonType, System.UInt16[] SearchClassID, OcaObjectSearchResultFlags ResultFlags)
+    {
+      var ret = await TryFindObjectsByLabelRecursive(SearchName, NameComparisonType, SearchClassID, ResultFlags);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -16510,7 +20459,10 @@ namespace DeusO.AES70.Controller {
     /// is replaced with the one from this call. The return value indicates
     /// whether the proto-port was successfully added.
     /// </summary>
-    public async Task<OcaProtoPortID> DefineProtoPort(System.String name, OcaPortMode portmode)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryDefineProtoPort(System.String name, OcaPortMode portmode)
     {
       Parameters p;
       {
@@ -16529,20 +20481,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaProtoPortID id;
       OcaProtoPortID.OCP1Decode(response.parameters.data, 0, out id);
       return id;
     }
 
     /// <summary>
+    /// Defines a proto-port in the factory. If proto-port already exists, it
+    /// is replaced with the one from this call. The return value indicates
+    /// whether the proto-port was successfully added.
+    /// </summary>
+    public async Task<OcaProtoPortID> DefineProtoPort(System.String name, OcaPortMode portmode)
+    {
+      var ret = await TryDefineProtoPort(name, portmode);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Deletes a proto-port from the factory. The return value indicates
     /// whether the proto-port was successfully deleted.
     /// </summary>
-    public async Task UndefineProtoPort(OcaProtoPortID ProtoPortID)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryUndefineProtoPort(OcaProtoPortID ProtoPortID)
     {
       Parameters p;
       {
@@ -16559,10 +20531,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Deletes a proto-port from the factory. The return value indicates
+    /// whether the proto-port was successfully deleted.
+    /// </summary>
+    public async Task UndefineProtoPort(OcaProtoPortID ProtoPortID)
+    {
+      OcaStatus ret = await TryUndefineProtoPort(ProtoPortID);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the factory's list of proto-ports. The return value indicates
+    /// whether the list was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetProtoPorts()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaProtoPort[] Ports;
+      OCP1.DecoderArray<OcaProtoPort>(OcaProtoPort.OCP1Decode)(response.parameters.data, 0, out Ports);
+      return Ports;
     }
 
     /// <summary>
@@ -16571,17 +20576,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaProtoPort[]> GetProtoPorts()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      var ret = await TryGetProtoPorts();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaProtoPort[] Ports;
-      OCP1.DecoderArray<OcaProtoPort>(OcaProtoPort.OCP1Decode)(response.parameters.data, 0, out Ports);
-      return Ports;
+      return ret;
     }
 
     /// <summary>
@@ -16589,7 +20591,10 @@ namespace DeusO.AES70.Controller {
     /// factory when the block is built. The return value indicates whether
     /// the proto-member was successfully defined.
     /// </summary>
-    public async Task<System.UInt32> DefineProtoMemberUsingFactory(System.UInt32 FactoryONo)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryDefineProtoMemberUsingFactory(System.UInt32 FactoryONo)
     {
       Parameters p;
       {
@@ -16606,13 +20611,30 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.UInt32 ProtoObjectNumber;
       OCP1.DecodeUInt32(response.parameters.data, 0, out ProtoObjectNumber);
       return ProtoObjectNumber;
+    }
+
+    /// <summary>
+    /// Defines a proto-member which will be instantiated by a specified
+    /// factory when the block is built. The return value indicates whether
+    /// the proto-member was successfully defined.
+    /// </summary>
+    public async Task<System.UInt32> DefineProtoMemberUsingFactory(System.UInt32 FactoryONo)
+    {
+      var ret = await TryDefineProtoMemberUsingFactory(FactoryONo);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
     /// <summary>
@@ -16620,7 +20642,10 @@ namespace DeusO.AES70.Controller {
     /// paths attached to its ports. The return value indicates whether the
     /// member was successfully deleted.
     /// </summary>
-    public async Task UndefineProtoMember(System.UInt32 ProtoObjectNumber)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryUndefineProtoMember(System.UInt32 ProtoObjectNumber)
     {
       Parameters p;
       {
@@ -16637,10 +20662,45 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Deletes a proto-member from the factory. Deletes all proto-signal
+    /// paths attached to its ports. The return value indicates whether the
+    /// member was successfully deleted.
+    /// </summary>
+    public async Task UndefineProtoMember(System.UInt32 ProtoObjectNumber)
+    {
+      OcaStatus ret = await TryUndefineProtoMember(ProtoObjectNumber);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the factory's list of proto-members. Does not recurse inner
+    /// proto-blocks. The return value indicates whether the list was
+    /// successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetProtoMembers()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaProtoObjectIdentification[] Members;
+      OCP1.DecoderArray<OcaProtoObjectIdentification>(OcaProtoObjectIdentification.OCP1Decode)(response.parameters.data, 0, out Members);
+      return Members;
     }
 
     /// <summary>
@@ -16650,24 +20710,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaProtoObjectIdentification[]> GetProtoMembers()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      var ret = await TryGetProtoMembers();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaProtoObjectIdentification[] Members;
-      OCP1.DecoderArray<OcaProtoObjectIdentification>(OcaProtoObjectIdentification.OCP1Decode)(response.parameters.data, 0, out Members);
-      return Members;
+      return ret;
     }
 
     /// <summary>
     /// Defines a proto-signal path in the factory. The return value indicates
     /// whether the proto-signal path was successfully defined.
     /// </summary>
-    public async Task<System.UInt16> DefineProtoSignalPath(OcaProtoSignalPath Path)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryDefineProtoSignalPath(OcaProtoSignalPath Path)
     {
       Parameters p;
       {
@@ -16684,10 +20744,48 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt16 Index;
+      OCP1.DecodeUInt16(response.parameters.data, 0, out Index);
+      return Index;
+    }
+
+    /// <summary>
+    /// Defines a proto-signal path in the factory. The return value indicates
+    /// whether the proto-signal path was successfully defined.
+    /// </summary>
+    public async Task<System.UInt16> DefineProtoSignalPath(OcaProtoSignalPath Path)
+    {
+      var ret = await TryDefineProtoSignalPath(Path);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
+      return ret;
+    }
+
+    /// <summary>
+    /// Deletes a proto-signal path from the factory. The return value
+    /// indicates whether the signal path was successfully added.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryUndefineProtoSignalPath()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
       System.UInt16 Index;
       OCP1.DecodeUInt16(response.parameters.data, 0, out Index);
       return Index;
@@ -16699,17 +20797,37 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> UndefineProtoSignalPath()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+      var ret = await TryUndefineProtoSignalPath();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt16 Index;
-      OCP1.DecodeUInt16(response.parameters.data, 0, out Index);
-      return Index;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the factory's list of proto-signal paths. Map key is proto-signal
+    /// path ID. Does not recurse inner proto-blocks. The return value
+    /// indicates whether the list was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetProtoSignalPaths()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      Dictionary<System.UInt16, OcaProtoSignalPath> Members;
+      OCP1.DecoderMap<System.UInt16, OcaProtoSignalPath>(OCP1.DecodeUInt16, OcaProtoSignalPath.OCP1Decode)(response.parameters.data, 0, out Members);
+      return Members;
     }
 
     /// <summary>
@@ -16719,17 +20837,37 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Dictionary<System.UInt16, OcaProtoSignalPath>> GetProtoSignalPaths()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
+      var ret = await TryGetProtoSignalPaths();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      Dictionary<System.UInt16, OcaProtoSignalPath> Members;
-      OCP1.DecoderMap<System.UInt16, OcaProtoSignalPath>(OCP1.DecodeUInt16, OcaProtoSignalPath.OCP1Decode)(response.parameters.data, 0, out Members);
-      return Members;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the global type identifier for blocks created by this factory.
+    /// The return value indicates whether the identifier was successfully
+    /// retrieved. Added in version 2 of this class.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetGlobalType()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaGlobalTypeIdentifier GlobalType;
+      OcaGlobalTypeIdentifier.OCP1Decode(response.parameters.data, 0, out GlobalType);
+      return GlobalType;
     }
 
     /// <summary>
@@ -16739,17 +20877,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaGlobalTypeIdentifier> GetGlobalType()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+      var ret = await TryGetGlobalType();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaGlobalTypeIdentifier GlobalType;
-      OcaGlobalTypeIdentifier.OCP1Decode(response.parameters.data, 0, out GlobalType);
-      return GlobalType;
+      return ret;
     }
 
     /// <summary>
@@ -16757,7 +20892,10 @@ namespace DeusO.AES70.Controller {
     /// The return value indicates whether the identifier was successfully
     /// set. Added in version 2 of this class.
     /// </summary>
-    public async Task SetGlobalType(OcaGlobalTypeIdentifier GlobalType)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetGlobalType(OcaGlobalTypeIdentifier GlobalType)
     {
       Parameters p;
       {
@@ -16774,10 +20912,22 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the global type identifier for blocks created by this factory.
+    /// The return value indicates whether the identifier was successfully
+    /// set. Added in version 2 of this class.
+    /// </summary>
+    public async Task SetGlobalType(OcaGlobalTypeIdentifier GlobalType)
+    {
+      OcaStatus ret = await TrySetGlobalType(GlobalType);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -16982,16 +21132,19 @@ namespace DeusO.AES70.Controller {
     /// whole matrix). The returned status indicates whether the operation was
     /// successful.
     /// </summary>
-    public async Task<Arguments<System.UInt16, System.UInt16>> GetCurrentXY()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetCurrentXY()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -17014,10 +21167,30 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets coordinates of the currently active area (cell, row, column, or
+    /// whole matrix). The returned status indicates whether the operation was
+    /// successful.
+    /// </summary>
+    public async Task<Arguments<System.UInt16, System.UInt16>> GetCurrentXY()
+    {
+      var ret = await TryGetCurrentXY();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the currently active area (cell, row, column, or whole matrix).
     /// The returned status indicates whether the operation was successful.
     /// </summary>
-    public async Task SetCurrentXY(System.UInt16 x, System.UInt16 y)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetCurrentXY(System.UInt16 x, System.UInt16 y)
     {
       Parameters p;
       {
@@ -17036,26 +21209,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the currently active area (cell, row, column, or whole matrix).
+    /// The returned status indicates whether the operation was successful.
+    /// </summary>
+    public async Task SetCurrentXY(System.UInt16 x, System.UInt16 y)
+    {
+      OcaStatus ret = await TrySetCurrentXY(x, y);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the matrix size. The returned status indicates whether the
     /// operation was successful.
     /// </summary>
-    public async Task<Arguments<System.UInt16, System.UInt16, System.UInt16, System.UInt16, System.UInt16, System.UInt16>> GetSize()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSize()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -17090,11 +21277,30 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the matrix size. The returned status indicates whether the
+    /// operation was successful.
+    /// </summary>
+    public async Task<Arguments<System.UInt16, System.UInt16, System.UInt16, System.UInt16, System.UInt16, System.UInt16>> GetSize()
+    {
+      var ret = await TryGetSize();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the matrix size. The returned status indicates whether the
     /// operation was successful. This method will not be available for
     /// fixed-size matrices.
     /// </summary>
-    public async Task SetSize(System.UInt16 xSize, System.UInt16 ySize)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSize(System.UInt16 xSize, System.UInt16 ySize)
     {
       Parameters p;
       {
@@ -17113,10 +21319,44 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the matrix size. The returned status indicates whether the
+    /// operation was successful. This method will not be available for
+    /// fixed-size matrices.
+    /// </summary>
+    public async Task SetSize(System.UInt16 xSize, System.UInt16 ySize)
+    {
+      OcaStatus ret = await TrySetSize(xSize, ySize);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Retrieves the 2D array of member object numbers. Cells for which no
+    /// member has been defined will return Zero as the object number.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetMembers()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt32[,] members;
+      OCP1.DecoderMatrix<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out members);
+      return members;
     }
 
     /// <summary>
@@ -17125,17 +21365,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[,]> GetMembers()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      var ret = await TryGetMembers();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt32[,] members;
-      OCP1.DecoderMatrix<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out members);
-      return members;
+      return ret;
     }
 
     /// <summary>
@@ -17143,7 +21380,10 @@ namespace DeusO.AES70.Controller {
     /// of the members parameter must be equal to the current size of the
     /// matrix.
     /// </summary>
-    public async Task SetMembers(System.UInt32[,] members)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetMembers(System.UInt32[,] members)
     {
       Parameters p;
       {
@@ -17160,10 +21400,22 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the entire 2D array of member object numbers. Row and column size
+    /// of the members parameter must be equal to the current size of the
+    /// matrix.
+    /// </summary>
+    public async Task SetMembers(System.UInt32[,] members)
+    {
+      OcaStatus ret = await TrySetMembers(members);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
@@ -17171,7 +21423,10 @@ namespace DeusO.AES70.Controller {
     /// member is defined at this position, returns an object number value of
     /// Zero.
     /// </summary>
-    public async Task<System.UInt32> GetMember(System.UInt16 x, System.UInt16 y)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetMember(System.UInt16 x, System.UInt16 y)
     {
       Parameters p;
       {
@@ -17190,20 +21445,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.UInt32 memberONo;
       OCP1.DecodeUInt32(response.parameters.data, 0, out memberONo);
       return memberONo;
     }
 
     /// <summary>
+    /// Retrieves the object number of the member at position (x,y). If no
+    /// member is defined at this position, returns an object number value of
+    /// Zero.
+    /// </summary>
+    public async Task<System.UInt32> GetMember(System.UInt16 x, System.UInt16 y)
+    {
+      var ret = await TryGetMember(x, y);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Installs a particular object as a member at position (x,y). If another
     /// object was at this position, it is removed.
     /// </summary>
-    public async Task SetMember(System.UInt16 x, System.UInt16 y, System.UInt32 memberONo)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetMember(System.UInt16 x, System.UInt16 y, System.UInt32 memberONo)
     {
       Parameters p;
       {
@@ -17224,10 +21499,42 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Installs a particular object as a member at position (x,y). If another
+    /// object was at this position, it is removed.
+    /// </summary>
+    public async Task SetMember(System.UInt16 x, System.UInt16 y, System.UInt32 memberONo)
+    {
+      OcaStatus ret = await TrySetMember(x, y, memberONo);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the object number of the matrix proxy.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetProxy()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt32 ONo;
+      OCP1.DecodeUInt32(response.parameters.data, 0, out ONo);
+      return ONo;
     }
 
     /// <summary>
@@ -17235,23 +21542,23 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32> GetProxy()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+      var ret = await TryGetProxy();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt32 ONo;
-      OCP1.DecodeUInt32(response.parameters.data, 0, out ONo);
-      return ONo;
+      return ret;
     }
 
     /// <summary>
     /// Sets the object number of the matrix proxy.
     /// </summary>
-    public async Task SetProxy(System.UInt32 ONo)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetProxy(System.UInt32 ONo)
     {
       Parameters p;
       {
@@ -17268,10 +21575,41 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the object number of the matrix proxy.
+    /// </summary>
+    public async Task SetProxy(System.UInt32 ONo)
+    {
+      OcaStatus ret = await TrySetProxy(ONo);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the number of ports per row. These are input ports.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetPortsPerRow()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Byte Ports;
+      OCP1.DecodeUInt8(response.parameters.data, 0, out Ports);
+      return Ports;
     }
 
     /// <summary>
@@ -17279,23 +21617,23 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Byte> GetPortsPerRow()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+      var ret = await TryGetPortsPerRow();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Byte Ports;
-      OCP1.DecodeUInt8(response.parameters.data, 0, out Ports);
-      return Ports;
+      return ret;
     }
 
     /// <summary>
     /// Sets the number of ports per row. These must be input ports.
     /// </summary>
-    public async Task SetPortsPerRow(System.Byte Ports)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetPortsPerRow(System.Byte Ports)
     {
       Parameters p;
       {
@@ -17312,10 +21650,41 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the number of ports per row. These must be input ports.
+    /// </summary>
+    public async Task SetPortsPerRow(System.Byte Ports)
+    {
+      OcaStatus ret = await TrySetPortsPerRow(Ports);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the number of ports per output channel. These are output ports.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetPortsPerColumn()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Byte Ports;
+      OCP1.DecodeUInt8(response.parameters.data, 0, out Ports);
+      return Ports;
     }
 
     /// <summary>
@@ -17323,23 +21692,23 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Byte> GetPortsPerColumn()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
+      var ret = await TryGetPortsPerColumn();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Byte Ports;
-      OCP1.DecodeUInt8(response.parameters.data, 0, out Ports);
-      return Ports;
+      return ret;
     }
 
     /// <summary>
     /// Sets the number of ports per column. These must be output ports.
     /// </summary>
-    public async Task SetPortsPerColumn(System.Byte Ports)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetPortsPerColumn(System.Byte Ports)
     {
       Parameters p;
       {
@@ -17356,10 +21725,20 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the number of ports per column. These must be output ports.
+    /// </summary>
+    public async Task SetPortsPerColumn(System.Byte Ports)
+    {
+      OcaStatus ret = await TrySetPortsPerColumn(Ports);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
@@ -17367,7 +21746,10 @@ namespace DeusO.AES70.Controller {
     /// and locks it. Fails if the referenced members cannot all be locked.
     /// The returned status indicates whether the operation was successful.
     /// </summary>
-    public async Task SetCurrentXYLock(System.UInt16 x, System.UInt16 y)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetCurrentXYLock(System.UInt16 x, System.UInt16 y)
     {
       Parameters p;
       {
@@ -17386,10 +21768,41 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the currently active area (cell, row, column, or whole matrix)
+    /// and locks it. Fails if the referenced members cannot all be locked.
+    /// The returned status indicates whether the operation was successful.
+    /// </summary>
+    public async Task SetCurrentXYLock(System.UInt16 x, System.UInt16 y)
+    {
+      OcaStatus ret = await TrySetCurrentXYLock(x, y);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Unlocks the currently active area of the matrix. Fails if all the
+    /// members of the currently active area cannot be unlocked. Failure is
+    /// not triggered if one or more members of the currently active area are
+    /// already unlocked at the time Unlock() is called. The returned status
+    /// indicates whether the operation was successful.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryUnlockCurrent()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 16), p);
+
+      return response.status;
     }
 
     /// <summary>
@@ -17401,14 +21814,12 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task UnlockCurrent()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 16), p);
+      OcaStatus ret = await TryUnlockCurrent();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
-
     }
 
 
@@ -17648,7 +22059,10 @@ namespace DeusO.AES70.Controller {
     /// group's network address will be the same as the grouper's). The return
     /// value indicates whether the group was successfully added.
     /// </summary>
-    public async Task<Arguments<System.UInt16, System.UInt32>> AddGroup(System.String Name)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryAddGroup(System.String Name)
     {
       Parameters p;
       {
@@ -17665,10 +22079,10 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -17691,11 +22105,31 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Adds a group to the grouper and returns its object number. (The
+    /// group's network address will be the same as the grouper's). The return
+    /// value indicates whether the group was successfully added.
+    /// </summary>
+    public async Task<Arguments<System.UInt16, System.UInt32>> AddGroup(System.String Name)
+    {
+      var ret = await TryAddGroup(Name);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Deletes a group from the grouper. The return value indicates whether
     /// the group was successfully deleted. Note: index values of deleted
     /// groups are not reused during the lifetime of the grouper instance.
     /// </summary>
-    public async Task DeleteGroup(System.UInt16 Index)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryDeleteGroup(System.UInt16 Index)
     {
       Parameters p;
       {
@@ -17712,10 +22146,44 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Deletes a group from the grouper. The return value indicates whether
+    /// the group was successfully deleted. Note: index values of deleted
+    /// groups are not reused during the lifetime of the grouper instance.
+    /// </summary>
+    public async Task DeleteGroup(System.UInt16 Index)
+    {
+      OcaStatus ret = await TryDeleteGroup(Index);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the count of groups owned by this grouper. The return value
+    /// indicates whether the count was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetGroupCount()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt16 Count;
+      OCP1.DecodeUInt16(response.parameters.data, 0, out Count);
+      return Count;
     }
 
     /// <summary>
@@ -17724,17 +22192,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetGroupCount()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      var ret = await TryGetGroupCount();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt16 Count;
-      OCP1.DecodeUInt16(response.parameters.data, 0, out Count);
-      return Count;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the list of groups owned by this grouper. The return value
+    /// indicates whether the list was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetGroupList()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaGrouperGroup[] GroupList;
+      OCP1.DecoderArray<OcaGrouperGroup>(OcaGrouperGroup.OCP1Decode)(response.parameters.data, 0, out GroupList);
+      return GroupList;
     }
 
     /// <summary>
@@ -17743,17 +22230,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaGrouperGroup[]> GetGroupList()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+      var ret = await TryGetGroupList();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaGrouperGroup[] GroupList;
-      OCP1.DecoderArray<OcaGrouperGroup>(OcaGrouperGroup.OCP1Decode)(response.parameters.data, 0, out GroupList);
-      return GroupList;
+      return ret;
     }
 
     /// <summary>
@@ -17763,7 +22247,10 @@ namespace DeusO.AES70.Controller {
     /// available for enrollment. Group membership is controlled by the
     /// SetEnrollment method, q.v.
     /// </summary>
-    public async Task<System.UInt16> AddCitizen(OcaGrouperCitizen Citizen)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryAddCitizen(OcaGrouperCitizen Citizen)
     {
       Parameters p;
       {
@@ -17780,13 +22267,32 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.UInt16 CitizenIndex;
       OCP1.DecodeUInt16(response.parameters.data, 0, out CitizenIndex);
       return CitizenIndex;
+    }
+
+    /// <summary>
+    /// Adds a target to the group. The return value indicates whether the
+    /// target was successfully added. This method does not enroll the new
+    /// target in any of the grouper's groups -- it merely makes the target
+    /// available for enrollment. Group membership is controlled by the
+    /// SetEnrollment method, q.v.
+    /// </summary>
+    public async Task<System.UInt16> AddCitizen(OcaGrouperCitizen Citizen)
+    {
+      var ret = await TryAddCitizen(Citizen);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
     /// <summary>
@@ -17795,7 +22301,10 @@ namespace DeusO.AES70.Controller {
     /// successfully deleted. Note: index values of deleted citizens are not
     /// reused during the lifetime of the grouper instance.
     /// </summary>
-    public async Task DeleteCitizen(System.UInt16 Index)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryDeleteCitizen(System.UInt16 Index)
     {
       Parameters p;
       {
@@ -17812,10 +22321,45 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Delete a citizen from the grouper (and therefore from all of its
+    /// groups). The return value indicates whether the citizen was
+    /// successfully deleted. Note: index values of deleted citizens are not
+    /// reused during the lifetime of the grouper instance.
+    /// </summary>
+    public async Task DeleteCitizen(System.UInt16 Index)
+    {
+      OcaStatus ret = await TryDeleteCitizen(Index);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the count of citizens registered in this grouper. The return
+    /// value indicates whether the count was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetCitizenCount()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt16 Count;
+      OCP1.DecodeUInt16(response.parameters.data, 0, out Count);
+      return Count;
     }
 
     /// <summary>
@@ -17824,17 +22368,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetCitizenCount()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      var ret = await TryGetCitizenCount();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt16 Count;
-      OCP1.DecodeUInt16(response.parameters.data, 0, out Count);
-      return Count;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the list of citizens registered in this grouper. The return value
+    /// indicates whether the list was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetCitizenList()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaGrouperCitizen[] List;
+      OCP1.DecoderArray<OcaGrouperCitizen>(OcaGrouperCitizen.OCP1Decode)(response.parameters.data, 0, out List);
+      return List;
     }
 
     /// <summary>
@@ -17843,24 +22406,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaGrouperCitizen[]> GetCitizenList()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
+      var ret = await TryGetCitizenList();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaGrouperCitizen[] List;
-      OCP1.DecoderArray<OcaGrouperCitizen>(OcaGrouperCitizen.OCP1Decode)(response.parameters.data, 0, out List);
-      return List;
+      return ret;
     }
 
     /// <summary>
     /// Gets membership status for given target in given group. The return
     /// value indicates whether the status was successfully retrieved.
     /// </summary>
-    public async Task<System.Boolean> GetEnrollment(OcaGrouperEnrollment Enrollment)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetEnrollment(OcaGrouperEnrollment Enrollment)
     {
       Parameters p;
       {
@@ -17877,20 +22440,39 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.Boolean IsMember;
       OCP1.DecodeBoolean(response.parameters.data, 0, out IsMember);
       return IsMember;
     }
 
     /// <summary>
+    /// Gets membership status for given target in given group. The return
+    /// value indicates whether the status was successfully retrieved.
+    /// </summary>
+    public async Task<System.Boolean> GetEnrollment(OcaGrouperEnrollment Enrollment)
+    {
+      var ret = await TryGetEnrollment(Enrollment);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets membership status for given target in given group. The return
     /// value indicates whether the status was successfully set.
     /// </summary>
-    public async Task SetEnrollment(OcaGrouperEnrollment Enrollment, System.Boolean IsMember)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetEnrollment(OcaGrouperEnrollment Enrollment, System.Boolean IsMember)
     {
       Parameters p;
       {
@@ -17909,17 +22491,31 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets membership status for given target in given group. The return
+    /// value indicates whether the status was successfully set.
+    /// </summary>
+    public async Task SetEnrollment(OcaGrouperEnrollment Enrollment, System.Boolean IsMember)
+    {
+      OcaStatus ret = await TrySetEnrollment(Enrollment, IsMember);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the list of members of the given group. The return value
     /// indicates whether the list was successfully retrieved.
     /// </summary>
-    public async Task<OcaGrouperCitizen[]> GetGroupMemberList(System.UInt16 Index)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetGroupMemberList(System.UInt16 Index)
     {
       Parameters p;
       {
@@ -17936,13 +22532,51 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaGrouperCitizen[] Members;
       OCP1.DecoderArray<OcaGrouperCitizen>(OcaGrouperCitizen.OCP1Decode)(response.parameters.data, 0, out Members);
       return Members;
+    }
+
+    /// <summary>
+    /// Gets the list of members of the given group. The return value
+    /// indicates whether the list was successfully retrieved.
+    /// </summary>
+    public async Task<OcaGrouperCitizen[]> GetGroupMemberList(System.UInt16 Index)
+    {
+      var ret = await TryGetGroupMemberList(Index);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the value of the ActuatorOrSensor property. The return value
+    /// indicates whether the value was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetActuatorOrSensor()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Boolean ActuatorOrSensor;
+      OCP1.DecodeBoolean(response.parameters.data, 0, out ActuatorOrSensor);
+      return ActuatorOrSensor;
     }
 
     /// <summary>
@@ -17951,24 +22585,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetActuatorOrSensor()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
+      var ret = await TryGetActuatorOrSensor();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Boolean ActuatorOrSensor;
-      OCP1.DecodeBoolean(response.parameters.data, 0, out ActuatorOrSensor);
-      return ActuatorOrSensor;
+      return ret;
     }
 
     /// <summary>
     /// Sets the value of the ActuatorOrSensor property. The return value
     /// indicates whether the value was successfully set.
     /// </summary>
-    public async Task SetActuatorOrSensor(System.Boolean ActuatorOrSensor)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetActuatorOrSensor(System.Boolean ActuatorOrSensor)
     {
       Parameters p;
       {
@@ -17985,10 +22619,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the ActuatorOrSensor property. The return value
+    /// indicates whether the value was successfully set.
+    /// </summary>
+    public async Task SetActuatorOrSensor(System.Boolean ActuatorOrSensor)
+    {
+      OcaStatus ret = await TrySetActuatorOrSensor(ActuatorOrSensor);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the Mode property. The return value indicates
+    /// whether the value was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetMode()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaGrouperMode Mode;
+      OCP1.DecoderEnum8<OcaGrouperMode>(response.parameters.data, 0, out Mode);
+      return Mode;
     }
 
     /// <summary>
@@ -17997,24 +22664,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaGrouperMode> GetMode()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
+      var ret = await TryGetMode();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaGrouperMode Mode;
-      OCP1.DecoderEnum8<OcaGrouperMode>(response.parameters.data, 0, out Mode);
-      return Mode;
+      return ret;
     }
 
     /// <summary>
     /// Sets the value of the Mode property. The return value indicates
     /// whether the value was successfully set.
     /// </summary>
-    public async Task SetMode(OcaGrouperMode Mode)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetMode(OcaGrouperMode Mode)
     {
       Parameters p;
       {
@@ -18031,10 +22698,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Mode property. The return value indicates
+    /// whether the value was successfully set.
+    /// </summary>
+    public async Task SetMode(OcaGrouperMode Mode)
+    {
+      OcaStatus ret = await TrySetMode(Mode);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -18344,7 +23022,10 @@ namespace DeusO.AES70.Controller {
     /// Executes the given ramper command. The return value indicates whether
     /// the command was successfully executed.
     /// </summary>
-    public async Task Control(OcaRamperCommand Command)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryControl(OcaRamperCommand Command)
     {
       Parameters p;
       {
@@ -18361,10 +23042,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Executes the given ramper command. The return value indicates whether
+    /// the command was successfully executed.
+    /// </summary>
+    public async Task Control(OcaRamperCommand Command)
+    {
+      OcaStatus ret = await TryControl(Command);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets current state of ramper. The return value indicates whether the
+    /// state was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetState()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaRamperState State;
+      OCP1.DecoderEnum8<OcaRamperState>(response.parameters.data, 0, out State);
+      return State;
     }
 
     /// <summary>
@@ -18373,17 +23087,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaRamperState> GetState()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      var ret = await TryGetState();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaRamperState State;
-      OCP1.DecoderEnum8<OcaRamperState>(response.parameters.data, 0, out State);
-      return State;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets definition of ramped property. The return value indicates whether
+    /// the object number was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetRampedProperty()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaProperty property;
+      OcaProperty.OCP1Decode(response.parameters.data, 0, out property);
+      return property;
     }
 
     /// <summary>
@@ -18392,24 +23125,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaProperty> GetRampedProperty()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      var ret = await TryGetRampedProperty();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaProperty property;
-      OcaProperty.OCP1Decode(response.parameters.data, 0, out property);
-      return property;
+      return ret;
     }
 
     /// <summary>
     /// Defines property to be ramped. The return value indicates whether the
     /// definition was successful.
     /// </summary>
-    public async Task SetRampedProperty(OcaProperty property)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetRampedProperty(OcaProperty property)
     {
       Parameters p;
       {
@@ -18426,10 +23159,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Defines property to be ramped. The return value indicates whether the
+    /// definition was successful.
+    /// </summary>
+    public async Task SetRampedProperty(OcaProperty property)
+    {
+      OcaStatus ret = await TrySetRampedProperty(property);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets ramper time mode (absolute or relative). The return value
+    /// indicates whether the time mode was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetTimeMode()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaTimeMode TimeMode;
+      OCP1.DecoderEnum8<OcaTimeMode>(response.parameters.data, 0, out TimeMode);
+      return TimeMode;
     }
 
     /// <summary>
@@ -18438,24 +23204,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaTimeMode> GetTimeMode()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      var ret = await TryGetTimeMode();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaTimeMode TimeMode;
-      OCP1.DecoderEnum8<OcaTimeMode>(response.parameters.data, 0, out TimeMode);
-      return TimeMode;
+      return ret;
     }
 
     /// <summary>
     /// Sets ramper time mode (absolute or relative). The return value
     /// indicates whether the time mode was successfully set.
     /// </summary>
-    public async Task SetTimeMode(OcaTimeMode TimeMode)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetTimeMode(OcaTimeMode TimeMode)
     {
       Parameters p;
       {
@@ -18472,10 +23238,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets ramper time mode (absolute or relative). The return value
+    /// indicates whether the time mode was successfully set.
+    /// </summary>
+    public async Task SetTimeMode(OcaTimeMode TimeMode)
+    {
+      OcaStatus ret = await TrySetTimeMode(TimeMode);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets ramp start time. The return value indicates whether the start
+    /// time was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetStartTime()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt64 StartTime;
+      OCP1.DecodeUInt64(response.parameters.data, 0, out StartTime);
+      return StartTime;
     }
 
     /// <summary>
@@ -18484,24 +23283,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt64> GetStartTime()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      var ret = await TryGetStartTime();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt64 StartTime;
-      OCP1.DecodeUInt64(response.parameters.data, 0, out StartTime);
-      return StartTime;
+      return ret;
     }
 
     /// <summary>
     /// Sets ramper start time. The return value indicates whether the start
     /// time was successfully set.
     /// </summary>
-    public async Task SetStartTime(System.UInt64 TimeMode)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetStartTime(System.UInt64 TimeMode)
     {
       Parameters p;
       {
@@ -18518,26 +23317,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets ramper start time. The return value indicates whether the start
+    /// time was successfully set.
+    /// </summary>
+    public async Task SetStartTime(System.UInt64 TimeMode)
+    {
+      OcaStatus ret = await TrySetStartTime(TimeMode);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets ramp duration. The return value indicates whether the duration
     /// was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetDuration()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetDuration()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -18563,10 +23376,29 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets ramp duration. The return value indicates whether the duration
+    /// was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetDuration()
+    {
+      var ret = await TryGetDuration();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets ramp duration. The return value indicates whether the duration
     /// was successfully set.
     /// </summary>
-    public async Task SetDuration(System.Single Duration)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetDuration(System.Single Duration)
     {
       Parameters p;
       {
@@ -18583,10 +23415,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets ramp duration. The return value indicates whether the duration
+    /// was successfully set.
+    /// </summary>
+    public async Task SetDuration(System.Single Duration)
+    {
+      OcaStatus ret = await TrySetDuration(Duration);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Retrieves interpolation law setting. The return value indicates
+    /// whether the setting was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetInterpolationLaw()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaRamperInterpolationLaw law;
+      OCP1.DecoderEnum8<OcaRamperInterpolationLaw>(response.parameters.data, 0, out law);
+      return law;
     }
 
     /// <summary>
@@ -18595,24 +23460,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaRamperInterpolationLaw> GetInterpolationLaw()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+      var ret = await TryGetInterpolationLaw();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaRamperInterpolationLaw law;
-      OCP1.DecoderEnum8<OcaRamperInterpolationLaw>(response.parameters.data, 0, out law);
-      return law;
+      return ret;
     }
 
     /// <summary>
     /// Sets ramp interpolation law. The return value indicates whether the
     /// law was successfully set.
     /// </summary>
-    public async Task SetInterpolationLaw(OcaRamperInterpolationLaw law)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetInterpolationLaw(OcaRamperInterpolationLaw law)
     {
       Parameters p;
       {
@@ -18629,10 +23494,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets ramp interpolation law. The return value indicates whether the
+    /// law was successfully set.
+    /// </summary>
+    public async Task SetInterpolationLaw(OcaRamperInterpolationLaw law)
+    {
+      OcaStatus ret = await TrySetInterpolationLaw(law);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Retrieves ramp goal value. The return value indicates whether the
+    /// duration was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetGoal()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Double goal;
+      OCP1.DecodeDouble(response.parameters.data, 0, out goal);
+      return goal;
     }
 
     /// <summary>
@@ -18641,24 +23539,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Double> GetGoal()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
+      var ret = await TryGetGoal();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Double goal;
-      OCP1.DecodeDouble(response.parameters.data, 0, out goal);
-      return goal;
+      return ret;
     }
 
     /// <summary>
     /// Sets ramp goal value. The return value indicates whether the duration
     /// was successfully set.
     /// </summary>
-    public async Task SetGoal(System.Double goal)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetGoal(System.Double goal)
     {
       Parameters p;
       {
@@ -18675,10 +23573,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets ramp goal value. The return value indicates whether the duration
+    /// was successfully set.
+    /// </summary>
+    public async Task SetGoal(System.Double goal)
+    {
+      OcaStatus ret = await TrySetGoal(goal);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -18890,19 +23799,63 @@ namespace DeusO.AES70.Controller {
     /// return status indicates whether the value has been successfully
     /// returned.
     /// </summary>
-    public async Task<System.Double> GetLastObservation()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetLastObservation()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.Double Observation;
       OCP1.DecodeDouble(response.parameters.data, 0, out Observation);
       return Observation;
+    }
+
+    /// <summary>
+    /// Gets the value of the observed property that was reported by the most
+    /// recently emitted Observation event. If the numeric observer has never
+    /// emitted an Observation event, returns the IEEE not-a-number value. The
+    /// return status indicates whether the value has been successfully
+    /// returned.
+    /// </summary>
+    public async Task<System.Double> GetLastObservation()
+    {
+      var ret = await TryGetLastObservation();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the observer's state. The return value indicates whether the
+    /// state was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetState()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaObserverState state;
+      OCP1.DecoderEnum8<OcaObserverState>(response.parameters.data, 0, out state);
+      return state;
     }
 
     /// <summary>
@@ -18911,17 +23864,37 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaObserverState> GetState()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      var ret = await TryGetState();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaObserverState state;
-      OCP1.DecoderEnum8<OcaObserverState>(response.parameters.data, 0, out state);
-      return state;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the identification of the property that the observer observes.
+    /// The return value indicates whether the identification was successfully
+    /// retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetObservedProperty()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaProperty property;
+      OcaProperty.OCP1Decode(response.parameters.data, 0, out property);
+      return property;
     }
 
     /// <summary>
@@ -18931,17 +23904,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaProperty> GetObservedProperty()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      var ret = await TryGetObservedProperty();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaProperty property;
-      OcaProperty.OCP1Decode(response.parameters.data, 0, out property);
-      return property;
+      return ret;
     }
 
     /// <summary>
@@ -18949,7 +23919,10 @@ namespace DeusO.AES70.Controller {
     /// The return value indicates whether the identification was successfully
     /// set.
     /// </summary>
-    public async Task SetObservedProperty(OcaProperty property)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetObservedProperty(OcaProperty property)
     {
       Parameters p;
       {
@@ -18966,10 +23939,44 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the identification of the property that the observer observes.
+    /// The return value indicates whether the identification was successfully
+    /// set.
+    /// </summary>
+    public async Task SetObservedProperty(OcaProperty property)
+    {
+      OcaStatus ret = await TrySetObservedProperty(property);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the Threshold property. The return value indicates
+    /// whether the threshold value was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetThreshold()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Double Threshold;
+      OCP1.DecodeDouble(response.parameters.data, 0, out Threshold);
+      return Threshold;
     }
 
     /// <summary>
@@ -18978,24 +23985,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Double> GetThreshold()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      var ret = await TryGetThreshold();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Double Threshold;
-      OCP1.DecodeDouble(response.parameters.data, 0, out Threshold);
-      return Threshold;
+      return ret;
     }
 
     /// <summary>
     /// Sets the value of the Threshold property. The return value indicates
     /// whether the threshold value was successfully set.
     /// </summary>
-    public async Task SetThreshold(System.Double Threshold)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetThreshold(System.Double Threshold)
     {
       Parameters p;
       {
@@ -19012,10 +24019,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Threshold property. The return value indicates
+    /// whether the threshold value was successfully set.
+    /// </summary>
+    public async Task SetThreshold(System.Double Threshold)
+    {
+      OcaStatus ret = await TrySetThreshold(Threshold);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the Operator property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetOperator()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaRelationalOperator operator_;
+      OCP1.DecoderEnum8<OcaRelationalOperator>(response.parameters.data, 0, out operator_);
+      return operator_;
     }
 
     /// <summary>
@@ -19024,24 +24064,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaRelationalOperator> GetOperator()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      var ret = await TryGetOperator();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaRelationalOperator operator_;
-      OCP1.DecoderEnum8<OcaRelationalOperator>(response.parameters.data, 0, out operator_);
-      return operator_;
+      return ret;
     }
 
     /// <summary>
     /// Sets the value of the Operator property. The return value indicates
     /// whether the operator was successfully set.
     /// </summary>
-    public async Task SetOperator(OcaRelationalOperator _operator)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetOperator(OcaRelationalOperator _operator)
     {
       Parameters p;
       {
@@ -19058,10 +24098,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Operator property. The return value indicates
+    /// whether the operator was successfully set.
+    /// </summary>
+    public async Task SetOperator(OcaRelationalOperator _operator)
+    {
+      OcaStatus ret = await TrySetOperator(_operator);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the TwoWay property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetTwoWay()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Boolean twoWay;
+      OCP1.DecodeBoolean(response.parameters.data, 0, out twoWay);
+      return twoWay;
     }
 
     /// <summary>
@@ -19070,24 +24143,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetTwoWay()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+      var ret = await TryGetTwoWay();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Boolean twoWay;
-      OCP1.DecodeBoolean(response.parameters.data, 0, out twoWay);
-      return twoWay;
+      return ret;
     }
 
     /// <summary>
     /// Sets the value of the TwoWay property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetTwoWay(System.Boolean twoWay)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetTwoWay(System.Boolean twoWay)
     {
       Parameters p;
       {
@@ -19104,10 +24177,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the TwoWay property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetTwoWay(System.Boolean twoWay)
+    {
+      OcaStatus ret = await TrySetTwoWay(twoWay);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the Hysteresis property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetHysteresis()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Double hysteresis;
+      OCP1.DecodeDouble(response.parameters.data, 0, out hysteresis);
+      return hysteresis;
     }
 
     /// <summary>
@@ -19116,24 +24222,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Double> GetHysteresis()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+      var ret = await TryGetHysteresis();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Double hysteresis;
-      OCP1.DecodeDouble(response.parameters.data, 0, out hysteresis);
-      return hysteresis;
+      return ret;
     }
 
     /// <summary>
     /// Sets the value of the Hysteresis property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetHysteresis(System.Double hysteresis)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetHysteresis(System.Double hysteresis)
     {
       Parameters p;
       {
@@ -19150,10 +24256,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Hysteresis property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetHysteresis(System.Double hysteresis)
+    {
+      OcaStatus ret = await TrySetHysteresis(hysteresis);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the Period property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetPeriod()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Single period;
+      OCP1.DecodeSingle(response.parameters.data, 0, out period);
+      return period;
     }
 
     /// <summary>
@@ -19162,24 +24301,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Single> GetPeriod()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
+      var ret = await TryGetPeriod();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Single period;
-      OCP1.DecodeSingle(response.parameters.data, 0, out period);
-      return period;
+      return ret;
     }
 
     /// <summary>
     /// Sets the value of the Period property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetPeriod(System.Single period)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetPeriod(System.Single period)
     {
       Parameters p;
       {
@@ -19196,10 +24335,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Period property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetPeriod(System.Single period)
+    {
+      OcaStatus ret = await TrySetPeriod(period);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -19476,7 +24626,10 @@ namespace DeusO.AES70.Controller {
     /// version 2 because the definition of OcaLibVolMetaData, which is part
     /// of OcaLibVol, has changed.
     /// </summary>
-    public async Task<System.UInt32> AddVolume(OcaLibVol Volume)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryAddVolume(OcaLibVol Volume)
     {
       Parameters p;
       {
@@ -19493,13 +24646,31 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.UInt32 ID;
       OCP1.DecodeUInt32(response.parameters.data, 0, out ID);
       return ID;
+    }
+
+    /// <summary>
+    /// Adds a volume to the library and returns its volume ID. The return
+    /// value indicates whether the volume was successfully added. Changed in
+    /// version 2 because the definition of OcaLibVolMetaData, which is part
+    /// of OcaLibVol, has changed.
+    /// </summary>
+    public async Task<System.UInt32> AddVolume(OcaLibVol Volume)
+    {
+      var ret = await TryAddVolume(Volume);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
     /// <summary>
@@ -19508,7 +24679,10 @@ namespace DeusO.AES70.Controller {
     /// in version 2 because the definition of OcaLibVolMetaData, which is
     /// part of OcaLibVol, has changed.
     /// </summary>
-    public async Task ReplaceVolume(System.UInt32 ID, OcaLibVol Volume)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryReplaceVolume(System.UInt32 ID, OcaLibVol Volume)
     {
       Parameters p;
       {
@@ -19527,17 +24701,33 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Replaces a volume in the library at the given volume ID. The return
+    /// value indicates whether the volume was successfully replaced. Changed
+    /// in version 2 because the definition of OcaLibVolMetaData, which is
+    /// part of OcaLibVol, has changed.
+    /// </summary>
+    public async Task ReplaceVolume(System.UInt32 ID, OcaLibVol Volume)
+    {
+      OcaStatus ret = await TryReplaceVolume(ID, Volume);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Deletes a volume from the library. The return value indicates whether
     /// the group was successfully deleted.
     /// </summary>
-    public async Task DeleteVolume(System.UInt32 ID)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryDeleteVolume(System.UInt32 ID)
     {
       Parameters p;
       {
@@ -19554,10 +24744,45 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Deletes a volume from the library. The return value indicates whether
+    /// the group was successfully deleted.
+    /// </summary>
+    public async Task DeleteVolume(System.UInt32 ID)
+    {
+      OcaStatus ret = await TryDeleteVolume(ID);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Retrieves a library volume. The return value indicates whether the
+    /// volume was successfully retrieved. Changed in version 2 because the
+    /// definition of OcaLibVolMetaData, which is part of OcaLibVol, has
+    /// changed.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetVolume()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaLibVol Volume;
+      OcaLibVol.OCP1Decode(response.parameters.data, 0, out Volume);
+      return Volume;
     }
 
     /// <summary>
@@ -19568,17 +24793,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaLibVol> GetVolume()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+      var ret = await TryGetVolume();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaLibVol Volume;
-      OcaLibVol.OCP1Decode(response.parameters.data, 0, out Volume);
-      return Volume;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the count of volumes in this library. The return value indicates
+    /// whether the count was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetVolumeCount()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt16 Count;
+      OCP1.DecodeUInt16(response.parameters.data, 0, out Count);
+      return Count;
     }
 
     /// <summary>
@@ -19587,17 +24831,38 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetVolumeCount()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      var ret = await TryGetVolumeCount();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt16 Count;
-      OCP1.DecodeUInt16(response.parameters.data, 0, out Count);
-      return Count;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the list of volumes held in this library. The return value
+    /// indicates whether the list was successfully retrieved. Changed in
+    /// version 2 because the definition of OcaLibVolMetaData, which is part
+    /// of OcaLibVol, has changed.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetVolumes()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      Dictionary<System.UInt32, OcaLibVol> Volumes;
+      OCP1.DecoderMap<System.UInt32, OcaLibVol>(OCP1.DecodeUInt32, OcaLibVol.OCP1Decode)(response.parameters.data, 0, out Volumes);
+      return Volumes;
     }
 
     /// <summary>
@@ -19608,17 +24873,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Dictionary<System.UInt32, OcaLibVol>> GetVolumes()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+      var ret = await TryGetVolumes();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      Dictionary<System.UInt32, OcaLibVol> Volumes;
-      OCP1.DecoderMap<System.UInt32, OcaLibVol>(OCP1.DecodeUInt32, OcaLibVol.OCP1Decode)(response.parameters.data, 0, out Volumes);
-      return Volumes;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets allowed access mode for this library. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetAccess()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaLibAccess Access;
+      OCP1.DecoderEnum8<OcaLibAccess>(response.parameters.data, 0, out Access);
+      return Access;
     }
 
     /// <summary>
@@ -19627,17 +24911,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaLibAccess> GetAccess()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      var ret = await TryGetAccess();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaLibAccess Access;
-      OCP1.DecoderEnum8<OcaLibAccess>(response.parameters.data, 0, out Access);
-      return Access;
+      return ret;
     }
 
     /// <summary>
@@ -19645,7 +24926,10 @@ namespace DeusO.AES70.Controller {
     /// whether the property was successfully set. Not implemented for static,
     /// manufacturer-supplied libraries.
     /// </summary>
-    public async Task SetAccess(OcaLibAccess Access)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetAccess(OcaLibAccess Access)
     {
       Parameters p;
       {
@@ -19662,10 +24946,22 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets allowed access mode for this library. The return value indicates
+    /// whether the property was successfully set. Not implemented for static,
+    /// manufacturer-supplied libraries.
+    /// </summary>
+    public async Task SetAccess(OcaLibAccess Access)
+    {
+      OcaStatus ret = await TrySetAccess(Access);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -19894,19 +25190,60 @@ namespace DeusO.AES70.Controller {
     /// Gets the type of the power supply. Return value indicates whether the
     /// data was successfully retrieved.
     /// </summary>
-    public async Task<OcaPowerSupplyType> GetPowerSupplyType()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetPowerSupplyType()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaPowerSupplyType type;
       OCP1.DecoderEnum8<OcaPowerSupplyType>(response.parameters.data, 0, out type);
       return type;
+    }
+
+    /// <summary>
+    /// Gets the type of the power supply. Return value indicates whether the
+    /// data was successfully retrieved.
+    /// </summary>
+    public async Task<OcaPowerSupplyType> GetPowerSupplyType()
+    {
+      var ret = await TryGetPowerSupplyType();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the power supply's model information text. Return value indicates
+    /// whether the data was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetModelInfo()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.String info;
+      OCP1.DecodeString(response.parameters.data, 0, out info);
+      return info;
     }
 
     /// <summary>
@@ -19915,17 +25252,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetModelInfo()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      var ret = await TryGetModelInfo();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.String info;
-      OCP1.DecodeString(response.parameters.data, 0, out info);
-      return info;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the state of the power supply. Return value indicates whether the
+    /// data was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetState()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaPowerSupplyState state;
+      OCP1.DecoderEnum8<OcaPowerSupplyState>(response.parameters.data, 0, out state);
+      return state;
     }
 
     /// <summary>
@@ -19934,24 +25290,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaPowerSupplyState> GetState()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      var ret = await TryGetState();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaPowerSupplyState state;
-      OCP1.DecoderEnum8<OcaPowerSupplyState>(response.parameters.data, 0, out state);
-      return state;
+      return ret;
     }
 
     /// <summary>
     /// Changes the power supply's state. Return value indicates whether the
     /// state was successfully changed.
     /// </summary>
-    public async Task SetState(OcaPowerSupplyState state)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetState(OcaPowerSupplyState state)
     {
       Parameters p;
       {
@@ -19968,10 +25324,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Changes the power supply's state. Return value indicates whether the
+    /// state was successfully changed.
+    /// </summary>
+    public async Task SetState(OcaPowerSupplyState state)
+    {
+      OcaStatus ret = await TrySetState(state);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of property Charging. Return value indicates whether
+    /// the value was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetCharging()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Boolean charging;
+      OCP1.DecodeBoolean(response.parameters.data, 0, out charging);
+      return charging;
     }
 
     /// <summary>
@@ -19980,17 +25369,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetCharging()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      var ret = await TryGetCharging();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Boolean charging;
-      OCP1.DecodeBoolean(response.parameters.data, 0, out charging);
-      return charging;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the available load fraction. Return value indicates whether the
+    /// data was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetLoadFractionAvailable()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Single fraction;
+      OCP1.DecodeSingle(response.parameters.data, 0, out fraction);
+      return fraction;
     }
 
     /// <summary>
@@ -19999,14 +25407,33 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Single> GetLoadFractionAvailable()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+      var ret = await TryGetLoadFractionAvailable();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the available storage fraction. Return value indicates whether
+    /// the data was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetStorageFractionAvailable()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
       System.Single fraction;
       OCP1.DecodeSingle(response.parameters.data, 0, out fraction);
       return fraction;
@@ -20018,17 +25445,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Single> GetStorageFractionAvailable()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      var ret = await TryGetStorageFractionAvailable();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Single fraction;
-      OCP1.DecodeSingle(response.parameters.data, 0, out fraction);
-      return fraction;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the power supply physical location. Return value indicates
+    /// whether the data was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetLocation()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaPowerSupplyLocation Location;
+      OCP1.DecoderEnum8<OcaPowerSupplyLocation>(response.parameters.data, 0, out Location);
+      return Location;
     }
 
     /// <summary>
@@ -20037,17 +25483,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaPowerSupplyLocation> GetLocation()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
+      var ret = await TryGetLocation();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaPowerSupplyLocation Location;
-      OCP1.DecoderEnum8<OcaPowerSupplyLocation>(response.parameters.data, 0, out Location);
-      return Location;
+      return ret;
     }
 
 
@@ -20246,7 +25689,10 @@ namespace DeusO.AES70.Controller {
     /// Generic empty callback method for events. Application developers can
     /// override this method in a derived class to add behavior.
     /// </summary>
-    public async Task OnEvent(System.Byte[] Context, OcaEvent eventData)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryOnEvent(System.Byte[] Context, OcaEvent eventData)
     {
       Parameters p;
       {
@@ -20265,10 +25711,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Generic empty callback method for events. Application developers can
+    /// override this method in a derived class to add behavior.
+    /// </summary>
+    public async Task OnEvent(System.Byte[] Context, OcaEvent eventData)
+    {
+      OcaStatus ret = await TryOnEvent(Context, eventData);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -20371,19 +25828,67 @@ namespace DeusO.AES70.Controller {
     /// GetObservedProperties. The return status indicates whether the value
     /// has been successfully returned.
     /// </summary>
-    public async Task<System.Double[]> GetLastObservation()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetLastObservation()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.Double[] Observation;
       OCP1.DecoderArray<System.Double>(OCP1.DecodeDouble)(response.parameters.data, 0, out Observation);
       return Observation;
+    }
+
+    /// <summary>
+    /// Gets the values of the observed property that were reported by the
+    /// most recently emitted Observation event. If the numeric observer has
+    /// never emitted an Observation event, returns a list of IEEE
+    /// not-a-number values. The order of values in the returned list is
+    /// determined by the order of values set by SetObservedProperties, and is
+    /// the same as the order of values returned by the Observation event, and
+    /// the same as the order of object identifications returned by
+    /// GetObservedProperties. The return status indicates whether the value
+    /// has been successfully returned.
+    /// </summary>
+    public async Task<System.Double[]> GetLastObservation()
+    {
+      var ret = await TryGetLastObservation();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the observer's state. The return value indicates whether the
+    /// state was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetState()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaObserverState state;
+      OCP1.DecoderEnum8<OcaObserverState>(response.parameters.data, 0, out state);
+      return state;
     }
 
     /// <summary>
@@ -20392,17 +25897,40 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaObserverState> GetState()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      var ret = await TryGetState();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaObserverState state;
-      OCP1.DecoderEnum8<OcaObserverState>(response.parameters.data, 0, out state);
-      return state;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the identifications of the properties that the observer observes.
+    /// The order of property identifications in the returned list is
+    /// determined by the order of property identifications set by
+    /// SetObservedProperties, and is the same as the order of values returned
+    /// by GetLastObservation and the Observation event. The return value
+    /// indicates whether the identifications were successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetObservedProperties()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaProperty[] property;
+      OCP1.DecoderArray<OcaProperty>(OcaProperty.OCP1Decode)(response.parameters.data, 0, out property);
+      return property;
     }
 
     /// <summary>
@@ -20415,17 +25943,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaProperty[]> GetObservedProperties()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      var ret = await TryGetObservedProperties();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaProperty[] property;
-      OCP1.DecoderArray<OcaProperty>(OcaProperty.OCP1Decode)(response.parameters.data, 0, out property);
-      return property;
+      return ret;
     }
 
     /// <summary>
@@ -20436,7 +25961,10 @@ namespace DeusO.AES70.Controller {
     /// event. The return value indicates whether the identifications were
     /// successfully set.
     /// </summary>
-    public async Task SetObservedProperties(OcaProperty[] property)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetObservedProperties(OcaProperty[] property)
     {
       Parameters p;
       {
@@ -20453,10 +25981,47 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the identifications of the properties that the observer observes.
+    /// The order of property identifications supplied determines the order of
+    /// property identifications returned by GetObservedProperties and the
+    /// order of values returned by GetLastObservation and the Observation
+    /// event. The return value indicates whether the identifications were
+    /// successfully set.
+    /// </summary>
+    public async Task SetObservedProperties(OcaProperty[] property)
+    {
+      OcaStatus ret = await TrySetObservedProperties(property);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the Threshold property. The return value indicates
+    /// whether the threshold value was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetThreshold()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Double Threshold;
+      OCP1.DecodeDouble(response.parameters.data, 0, out Threshold);
+      return Threshold;
     }
 
     /// <summary>
@@ -20465,24 +26030,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Double> GetThreshold()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      var ret = await TryGetThreshold();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Double Threshold;
-      OCP1.DecodeDouble(response.parameters.data, 0, out Threshold);
-      return Threshold;
+      return ret;
     }
 
     /// <summary>
     /// Sets the value of the Threshold property. The return value indicates
     /// whether the threshold value was successfully set.
     /// </summary>
-    public async Task SetThreshold(System.Double Threshold)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetThreshold(System.Double Threshold)
     {
       Parameters p;
       {
@@ -20499,10 +26064,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Threshold property. The return value indicates
+    /// whether the threshold value was successfully set.
+    /// </summary>
+    public async Task SetThreshold(System.Double Threshold)
+    {
+      OcaStatus ret = await TrySetThreshold(Threshold);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the Operator property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetOperator()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaRelationalOperator operator_;
+      OCP1.DecoderEnum8<OcaRelationalOperator>(response.parameters.data, 0, out operator_);
+      return operator_;
     }
 
     /// <summary>
@@ -20511,24 +26109,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaRelationalOperator> GetOperator()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      var ret = await TryGetOperator();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaRelationalOperator operator_;
-      OCP1.DecoderEnum8<OcaRelationalOperator>(response.parameters.data, 0, out operator_);
-      return operator_;
+      return ret;
     }
 
     /// <summary>
     /// Sets the value of the Operator property. The return value indicates
     /// whether the operator was successfully set.
     /// </summary>
-    public async Task SetOperator(OcaRelationalOperator _operator)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetOperator(OcaRelationalOperator _operator)
     {
       Parameters p;
       {
@@ -20545,10 +26143,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Operator property. The return value indicates
+    /// whether the operator was successfully set.
+    /// </summary>
+    public async Task SetOperator(OcaRelationalOperator _operator)
+    {
+      OcaStatus ret = await TrySetOperator(_operator);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the TwoWay property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetTwoWay()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Boolean twoWay;
+      OCP1.DecodeBoolean(response.parameters.data, 0, out twoWay);
+      return twoWay;
     }
 
     /// <summary>
@@ -20557,24 +26188,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetTwoWay()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+      var ret = await TryGetTwoWay();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Boolean twoWay;
-      OCP1.DecodeBoolean(response.parameters.data, 0, out twoWay);
-      return twoWay;
+      return ret;
     }
 
     /// <summary>
     /// Sets the value of the TwoWay property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetTwoWay(System.Boolean twoWay)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetTwoWay(System.Boolean twoWay)
     {
       Parameters p;
       {
@@ -20591,10 +26222,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the TwoWay property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetTwoWay(System.Boolean twoWay)
+    {
+      OcaStatus ret = await TrySetTwoWay(twoWay);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the Hysteresis property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetHysteresis()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Double hysteresis;
+      OCP1.DecodeDouble(response.parameters.data, 0, out hysteresis);
+      return hysteresis;
     }
 
     /// <summary>
@@ -20603,24 +26267,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Double> GetHysteresis()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+      var ret = await TryGetHysteresis();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Double hysteresis;
-      OCP1.DecodeDouble(response.parameters.data, 0, out hysteresis);
-      return hysteresis;
+      return ret;
     }
 
     /// <summary>
     /// Sets the value of the Hysteresis property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetHysteresis(System.Double hysteresis)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetHysteresis(System.Double hysteresis)
     {
       Parameters p;
       {
@@ -20637,10 +26301,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Hysteresis property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetHysteresis(System.Double hysteresis)
+    {
+      OcaStatus ret = await TrySetHysteresis(hysteresis);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the Period property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetPeriod()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Single period;
+      OCP1.DecodeSingle(response.parameters.data, 0, out period);
+      return period;
     }
 
     /// <summary>
@@ -20649,24 +26346,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Single> GetPeriod()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
+      var ret = await TryGetPeriod();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Single period;
-      OCP1.DecodeSingle(response.parameters.data, 0, out period);
-      return period;
+      return ret;
     }
 
     /// <summary>
     /// Sets the value of the Period property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetPeriod(System.Single period)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetPeriod(System.Single period)
     {
       Parameters p;
       {
@@ -20683,10 +26380,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Period property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetPeriod(System.Single period)
+    {
+      OcaStatus ret = await TrySetPeriod(period);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -20967,19 +26675,38 @@ namespace DeusO.AES70.Controller {
     /// Gets the value of the Availability property. The return value
     /// indicates whether the value was successfully retrieved.
     /// </summary>
-    public async Task<OcaMediaClockAvailability> GetAvailability()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetAvailability()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaMediaClockAvailability Availability;
       OCP1.DecoderEnum8<OcaMediaClockAvailability>(response.parameters.data, 0, out Availability);
       return Availability;
+    }
+
+    /// <summary>
+    /// Gets the value of the Availability property. The return value
+    /// indicates whether the value was successfully retrieved.
+    /// </summary>
+    public async Task<OcaMediaClockAvailability> GetAvailability()
+    {
+      var ret = await TryGetAvailability();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
     /// <summary>
@@ -20987,7 +26714,10 @@ namespace DeusO.AES70.Controller {
     /// indicates whether the value was successfully set. Optional method, may
     /// not be supported in all implementations.
     /// </summary>
-    public async Task SetAvailability(OcaMediaClockAvailability Availability)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetAvailability(OcaMediaClockAvailability Availability)
     {
       Parameters p;
       {
@@ -21004,10 +26734,22 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Availability property. The return value
+    /// indicates whether the value was successfully set. Optional method, may
+    /// not be supported in all implementations.
+    /// </summary>
+    public async Task SetAvailability(OcaMediaClockAvailability Availability)
+    {
+      OcaStatus ret = await TrySetAvailability(Availability);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
@@ -21015,16 +26757,19 @@ namespace DeusO.AES70.Controller {
     /// <see cref="DeusO.AES70.Controller.OcaTimeSource" /> object. The return
     /// value indicates whether the value was successfully retrieved.
     /// </summary>
-    public async Task<Arguments<OcaMediaClockRate, System.UInt32>> GetCurrentRate()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetCurrentRate()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -21047,12 +26792,32 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the current clock rate and the ONo of the associated
+    /// <see cref="DeusO.AES70.Controller.OcaTimeSource" /> object. The return
+    /// value indicates whether the value was successfully retrieved.
+    /// </summary>
+    public async Task<Arguments<OcaMediaClockRate, System.UInt32>> GetCurrentRate()
+    {
+      var ret = await TryGetCurrentRate();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the clock rate and the ONo of the associated
     /// <see cref="DeusO.AES70.Controller.OcaTimeSource" /> object. The return
     /// value indicates whether the value was successfully set. Optional
     /// method, may not be supported in all implementations.
     /// </summary>
-    public async Task SetCurrentRate(OcaMediaClockRate Rate, System.UInt32 TimeSourceONo)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetCurrentRate(OcaMediaClockRate Rate, System.UInt32 TimeSourceONo)
     {
       Parameters p;
       {
@@ -21071,10 +26836,46 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the clock rate and the ONo of the associated
+    /// <see cref="DeusO.AES70.Controller.OcaTimeSource" /> object. The return
+    /// value indicates whether the value was successfully set. Optional
+    /// method, may not be supported in all implementations.
+    /// </summary>
+    public async Task SetCurrentRate(OcaMediaClockRate Rate, System.UInt32 TimeSourceONo)
+    {
+      OcaStatus ret = await TrySetCurrentRate(Rate, TimeSourceONo);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the offset of this media clock's time from that of the associated
+    /// <see cref="DeusO.AES70.Controller.OcaTimeSource" /> object. The return
+    /// value indicates whether the value was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetOffset()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaTimePTP Offset;
+      OcaTimePTP.OCP1Decode(response.parameters.data, 0, out Offset);
+      return Offset;
     }
 
     /// <summary>
@@ -21084,17 +26885,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaTimePTP> GetOffset()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      var ret = await TryGetOffset();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaTimePTP Offset;
-      OcaTimePTP.OCP1Decode(response.parameters.data, 0, out Offset);
-      return Offset;
+      return ret;
     }
 
     /// <summary>
@@ -21103,7 +26901,10 @@ namespace DeusO.AES70.Controller {
     /// value indicates whether the value was successfully set. Optional
     /// method, may not be supported in all implementations.
     /// </summary>
-    public async Task SetOffset(OcaTimePTP Offset)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetOffset(OcaTimePTP Offset)
     {
       Parameters p;
       {
@@ -21120,10 +26921,46 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the offset of this media clock's time from that of the associated
+    /// <see cref="DeusO.AES70.Controller.OcaTimeSource" /> object. The return
+    /// value indicates whether the value was successfully set. Optional
+    /// method, may not be supported in all implementations.
+    /// </summary>
+    public async Task SetOffset(OcaTimePTP Offset)
+    {
+      OcaStatus ret = await TrySetOffset(Offset);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the list of supported media clock rates for the given time
+    /// source. The return value indicates whether the list was successfully
+    /// retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSupportedRates()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      Dictionary<System.UInt32, OcaMediaClockRate[]> Rates;
+      OCP1.DecoderMap<System.UInt32, OcaMediaClockRate[]>(OCP1.DecodeUInt32, OCP1.DecoderArray<OcaMediaClockRate>(OcaMediaClockRate.OCP1Decode))(response.parameters.data, 0, out Rates);
+      return Rates;
     }
 
     /// <summary>
@@ -21133,17 +26970,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Dictionary<System.UInt32, OcaMediaClockRate[]>> GetSupportedRates()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      var ret = await TryGetSupportedRates();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      Dictionary<System.UInt32, OcaMediaClockRate[]> Rates;
-      OCP1.DecoderMap<System.UInt32, OcaMediaClockRate[]>(OCP1.DecodeUInt32, OCP1.DecoderArray<OcaMediaClockRate>(OcaMediaClockRate.OCP1Decode))(response.parameters.data, 0, out Rates);
-      return Rates;
+      return ret;
     }
 
 
@@ -21324,19 +27158,60 @@ namespace DeusO.AES70.Controller {
     /// Gets the value of the Availability property. The return value
     /// indicates whether the value was successfully retrieved.
     /// </summary>
-    public async Task<OcaTimeSourceAvailability> GetAvailability()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetAvailability()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaTimeSourceAvailability Availability;
       OCP1.DecoderEnum8<OcaTimeSourceAvailability>(response.parameters.data, 0, out Availability);
       return Availability;
+    }
+
+    /// <summary>
+    /// Gets the value of the Availability property. The return value
+    /// indicates whether the value was successfully retrieved.
+    /// </summary>
+    public async Task<OcaTimeSourceAvailability> GetAvailability()
+    {
+      var ret = await TryGetAvailability();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the value of the Protocol property. The return value indicates
+    /// whether the value was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetProtocol()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaTimeProtocol Protocol;
+      OCP1.DecoderEnum8<OcaTimeProtocol>(response.parameters.data, 0, out Protocol);
+      return Protocol;
     }
 
     /// <summary>
@@ -21345,24 +27220,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaTimeProtocol> GetProtocol()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      var ret = await TryGetProtocol();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaTimeProtocol Protocol;
-      OCP1.DecoderEnum8<OcaTimeProtocol>(response.parameters.data, 0, out Protocol);
-      return Protocol;
+      return ret;
     }
 
     /// <summary>
     /// Sets the value of the Protocol property. The return value indicates
     /// whether the value was successfully set.
     /// </summary>
-    public async Task SetProtocol(OcaTimeProtocol Protocol)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetProtocol(OcaTimeProtocol Protocol)
     {
       Parameters p;
       {
@@ -21379,10 +27254,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Protocol property. The return value indicates
+    /// whether the value was successfully set.
+    /// </summary>
+    public async Task SetProtocol(OcaTimeProtocol Protocol)
+    {
+      OcaStatus ret = await TrySetProtocol(Protocol);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the Parameters property. The return value indicates
+    /// whether the value was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetParameters()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.String Parameters;
+      OCP1.DecodeString(response.parameters.data, 0, out Parameters);
+      return Parameters;
     }
 
     /// <summary>
@@ -21391,17 +27299,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetParameters()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+      var ret = await TryGetParameters();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.String Parameters;
-      OCP1.DecodeString(response.parameters.data, 0, out Parameters);
-      return Parameters;
+      return ret;
     }
 
     /// <summary>
@@ -21409,7 +27314,10 @@ namespace DeusO.AES70.Controller {
     /// whether the value was successfully set. Optional method, may not be
     /// supported in all implementations.
     /// </summary>
-    public async Task SetParameters(System.String Parameters)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetParameters(System.String Parameters)
     {
       Parameters p;
       {
@@ -21426,10 +27334,44 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Parameters property. The return value indicates
+    /// whether the value was successfully set. Optional method, may not be
+    /// supported in all implementations.
+    /// </summary>
+    public async Task SetParameters(System.String Parameters)
+    {
+      OcaStatus ret = await TrySetParameters(Parameters);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the time reference type. The return value indicates whether the
+    /// value was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetReferenceType()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaTimeReferenceType ReferenceType;
+      OCP1.DecoderEnum8<OcaTimeReferenceType>(response.parameters.data, 0, out ReferenceType);
+      return ReferenceType;
     }
 
     /// <summary>
@@ -21438,17 +27380,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaTimeReferenceType> GetReferenceType()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+      var ret = await TryGetReferenceType();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaTimeReferenceType ReferenceType;
-      OCP1.DecoderEnum8<OcaTimeReferenceType>(response.parameters.data, 0, out ReferenceType);
-      return ReferenceType;
+      return ret;
     }
 
     /// <summary>
@@ -21456,7 +27395,10 @@ namespace DeusO.AES70.Controller {
     /// value was successfully set. Optional method, may not be supported in
     /// all implementations.
     /// </summary>
-    public async Task SetReferenceType(OcaTimeReferenceType ReferenceType)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetReferenceType(OcaTimeReferenceType ReferenceType)
     {
       Parameters p;
       {
@@ -21473,10 +27415,45 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the time reference type. The return value indicates whether the
+    /// value was successfully set. Optional method, may not be supported in
+    /// all implementations.
+    /// </summary>
+    public async Task SetReferenceType(OcaTimeReferenceType ReferenceType)
+    {
+      OcaStatus ret = await TrySetReferenceType(ReferenceType);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the timing source ID. The return value indicates whether the
+    /// value was successfully retrieved. Optional method, not required for
+    /// all time reference types.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetReferenceID()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.String ID;
+      OCP1.DecodeString(response.parameters.data, 0, out ID);
+      return ID;
     }
 
     /// <summary>
@@ -21486,17 +27463,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetReferenceID()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
+      var ret = await TryGetReferenceID();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.String ID;
-      OCP1.DecodeString(response.parameters.data, 0, out ID);
-      return ID;
+      return ret;
     }
 
     /// <summary>
@@ -21504,7 +27478,10 @@ namespace DeusO.AES70.Controller {
     /// was successfully set. Optional method, not required for all time
     /// reference types.
     /// </summary>
-    public async Task SetReferenceID(System.String ID)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetReferenceID(System.String ID)
     {
       Parameters p;
       {
@@ -21521,10 +27498,44 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the time reference ID. The return value indicates whether the ID
+    /// was successfully set. Optional method, not required for all time
+    /// reference types.
+    /// </summary>
+    public async Task SetReferenceID(System.String ID)
+    {
+      OcaStatus ret = await TrySetReferenceID(ID);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the synchronization status of this time source. The return value
+    /// indicates whether the value was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSyncStatus()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaTimeSourceSyncStatus SyncStatus;
+      OCP1.DecoderEnum8<OcaTimeSourceSyncStatus>(response.parameters.data, 0, out SyncStatus);
+      return SyncStatus;
     }
 
     /// <summary>
@@ -21533,17 +27544,30 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaTimeSourceSyncStatus> GetSyncStatus()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
+      var ret = await TryGetSyncStatus();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaTimeSourceSyncStatus SyncStatus;
-      OCP1.DecoderEnum8<OcaTimeSourceSyncStatus>(response.parameters.data, 0, out SyncStatus);
-      return SyncStatus;
+      return ret;
+    }
+
+    /// <summary>
+    /// Resets this time source. Initiates a new synchronization sequence. The
+    /// return value indicates whether the reset was successful.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryReset()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+
+      return response.status;
     }
 
     /// <summary>
@@ -21552,14 +27576,12 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task Reset()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+      OcaStatus ret = await TryReset();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
-
     }
 
 
@@ -21750,19 +27772,60 @@ namespace DeusO.AES70.Controller {
     /// Retrieves value of property CoordinateSystem. Result indicates whether
     /// retrieval was successful.
     /// </summary>
-    public async Task<OcaPositionCoordinateSystem> GetCoordinateSystem()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetCoordinateSystem()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaPositionCoordinateSystem CoordinateSystem;
       OCP1.DecoderEnum8<OcaPositionCoordinateSystem>(response.parameters.data, 0, out CoordinateSystem);
       return CoordinateSystem;
+    }
+
+    /// <summary>
+    /// Retrieves value of property CoordinateSystem. Result indicates whether
+    /// retrieval was successful.
+    /// </summary>
+    public async Task<OcaPositionCoordinateSystem> GetCoordinateSystem()
+    {
+      var ret = await TryGetCoordinateSystem();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Retrieves value of property PositionDescriptorFieldFlags. Result
+    /// indicates whether retrieval was successful.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetPositionDescriptorFieldFlags()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaBitSet16 Flags;
+      OCP1.DecoderBitSet16<OcaBitSet16>(response.parameters.data, 0, out Flags);
+      return Flags;
     }
 
     /// <summary>
@@ -21771,33 +27834,33 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaBitSet16> GetPositionDescriptorFieldFlags()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      var ret = await TryGetPositionDescriptorFieldFlags();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaBitSet16 Flags;
-      OCP1.DecoderBitSet16<OcaBitSet16>(response.parameters.data, 0, out Flags);
-      return Flags;
+      return ret;
     }
 
     /// <summary>
     /// Retrieves value of property PositioinDescriptor. Result indicates
     /// whether retrieval was successful.
     /// </summary>
-    public async Task<Arguments<OcaPositionDescriptor, OcaPositionDescriptor, OcaPositionDescriptor>> GetPositionDescriptor()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetPositionDescriptor()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -21823,6 +27886,22 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Retrieves value of property PositioinDescriptor. Result indicates
+    /// whether retrieval was successful.
+    /// </summary>
+    public async Task<Arguments<OcaPositionDescriptor, OcaPositionDescriptor, OcaPositionDescriptor>> GetPositionDescriptor()
+    {
+      var ret = await TryGetPositionDescriptor();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets value of property PositionDescriptor. Result indicates whether
     /// setting was successful. The ParameterError status is returned if: (a)
     /// the FieldFlags field of the given PositionDescriptor value differs
@@ -21832,7 +27911,10 @@ namespace DeusO.AES70.Controller {
     /// system as given in its CoordinateSystem property. This is an optional
     /// method, not implemented for read-only position objects.
     /// </summary>
-    public async Task SetPositionDescriptor(OcaPositionDescriptor PositionDescriptor)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetPositionDescriptor(OcaPositionDescriptor PositionDescriptor)
     {
       Parameters p;
       {
@@ -21849,10 +27931,27 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets value of property PositionDescriptor. Result indicates whether
+    /// setting was successful. The ParameterError status is returned if: (a)
+    /// the FieldFlags field of the given PositionDescriptor value differs
+    /// from the object's basic position descriptor as given in its
+    /// PositionDescriptorFieldFlags property, or (b) the given
+    /// CoordinateSystem value conflicts with the object's basic coordinate
+    /// system as given in its CoordinateSystem property. This is an optional
+    /// method, not implemented for read-only position objects.
+    /// </summary>
+    public async Task SetPositionDescriptor(OcaPositionDescriptor PositionDescriptor)
+    {
+      OcaStatus ret = await TrySetPositionDescriptor(PositionDescriptor);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -22025,26 +28124,48 @@ namespace DeusO.AES70.Controller {
     /// Gets the value of the Label property. The return value indicates
     /// whether the property was successfully retrieved.
     /// </summary>
-    public async Task<System.String> GetLabel()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetLabel()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.String Label;
       OCP1.DecodeString(response.parameters.data, 0, out Label);
       return Label;
     }
 
     /// <summary>
+    /// Gets the value of the Label property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    public async Task<System.String> GetLabel()
+    {
+      var ret = await TryGetLabel();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the value of the Label property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetLabel(System.String Label)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetLabel(System.String Label)
     {
       Parameters p;
       {
@@ -22061,10 +28182,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Label property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetLabel(System.String Label)
+    {
+      OcaStatus ret = await TrySetLabel(Label);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the Owner property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetOwner()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 3), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt32 owner;
+      OCP1.DecodeUInt32(response.parameters.data, 0, out owner);
+      return owner;
     }
 
     /// <summary>
@@ -22073,33 +28227,33 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32> GetOwner()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 3), p);
+      var ret = await TryGetOwner();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt32 owner;
-      OCP1.DecodeUInt32(response.parameters.data, 0, out owner);
-      return owner;
+      return ret;
     }
 
     /// <summary>
     /// Returns path from the given object down to root. The return value
     /// indicates whether the operation succeeded. Added in version 2.
     /// </summary>
-    public async Task<Arguments<System.String[], System.UInt32[]>> GetPath()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetPath()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -22119,6 +28273,22 @@ namespace DeusO.AES70.Controller {
 
         return new Arguments<System.String[], System.UInt32[]>(count, NamePath, ONoPath);
       }
+    }
+
+    /// <summary>
+    /// Returns path from the given object down to root. The return value
+    /// indicates whether the operation succeeded. Added in version 2.
+    /// </summary>
+    public async Task<Arguments<System.String[], System.UInt32[]>> GetPath()
+    {
+      var ret = await TryGetPath();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -22278,19 +28448,38 @@ namespace DeusO.AES70.Controller {
     /// Gets the network's Protocol property. Return status indicates whether
     /// the operation was successful.
     /// </summary>
-    public async Task<OcaNetworkControlProtocol> GetControlProtocol()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetControlProtocol()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaNetworkControlProtocol Protocol;
       OCP1.DecoderEnum8<OcaNetworkControlProtocol>(response.parameters.data, 0, out Protocol);
       return Protocol;
+    }
+
+    /// <summary>
+    /// Gets the network's Protocol property. Return status indicates whether
+    /// the operation was successful.
+    /// </summary>
+    public async Task<OcaNetworkControlProtocol> GetControlProtocol()
+    {
+      var ret = await TryGetControlProtocol();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -22443,19 +28632,61 @@ namespace DeusO.AES70.Controller {
     /// Gets the network's Protocol property. Return status indicates whether
     /// the operation was successful.
     /// </summary>
-    public async Task<OcaNetworkMediaProtocol> GetMediaProtocol()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetMediaProtocol()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaNetworkMediaProtocol Protocol;
       OCP1.DecoderEnum8<OcaNetworkMediaProtocol>(response.parameters.data, 0, out Protocol);
       return Protocol;
+    }
+
+    /// <summary>
+    /// Gets the network's Protocol property. Return status indicates whether
+    /// the operation was successful.
+    /// </summary>
+    public async Task<OcaNetworkMediaProtocol> GetMediaProtocol()
+    {
+      var ret = await TryGetMediaProtocol();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the list of ports owned by the MediaTransportNetwork object
+    /// (representing the source and sink network channels). The return value
+    /// indicates whether the list was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetPorts()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaPort[] OcaPorts;
+      OCP1.DecoderArray<OcaPort>(OcaPort.OCP1Decode)(response.parameters.data, 0, out OcaPorts);
+      return OcaPorts;
     }
 
     /// <summary>
@@ -22465,24 +28696,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaPort[]> GetPorts()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      var ret = await TryGetPorts();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaPort[] OcaPorts;
-      OCP1.DecoderArray<OcaPort>(OcaPort.OCP1Decode)(response.parameters.data, 0, out OcaPorts);
-      return OcaPorts;
+      return ret;
     }
 
     /// <summary>
     /// Gets the name of the designated port. The return value indicates
     /// whether the name was successfully retrieved.
     /// </summary>
-    public async Task<System.String> GetPortName(OcaPortID PortID)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetPortName(OcaPortID PortID)
     {
       Parameters p;
       {
@@ -22499,20 +28730,39 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.String Name;
       OCP1.DecodeString(response.parameters.data, 0, out Name);
       return Name;
     }
 
     /// <summary>
+    /// Gets the name of the designated port. The return value indicates
+    /// whether the name was successfully retrieved.
+    /// </summary>
+    public async Task<System.String> GetPortName(OcaPortID PortID)
+    {
+      var ret = await TryGetPortName(PortID);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the name of the designated port. The return value indicates
     /// whether the name was successfully set.
     /// </summary>
-    public async Task SetPortName(OcaPortID PortID, System.String Name)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetPortName(OcaPortID PortID, System.String Name)
     {
       Parameters p;
       {
@@ -22531,26 +28781,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the name of the designated port. The return value indicates
+    /// whether the name was successfully set.
+    /// </summary>
+    public async Task SetPortName(OcaPortID PortID, System.String Name)
+    {
+      OcaStatus ret = await TrySetPortName(PortID, Name);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Gets the maximum number of source connectors this media transport
     /// network supports.
     /// </summary>
-    public async Task<System.UInt16> GetMaxSourceConnectors()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetMaxSourceConnectors()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.UInt16 MaxSourceConnectors;
       OCP1.DecodeUInt16(response.parameters.data, 0, out MaxSourceConnectors);
       return MaxSourceConnectors;
@@ -22560,19 +28824,76 @@ namespace DeusO.AES70.Controller {
     /// Gets the maximum number of source connectors this media transport
     /// network supports.
     /// </summary>
-    public async Task<System.UInt16> GetMaxSinkConnectors()
+    public async Task<System.UInt16> GetMaxSourceConnectors()
+    {
+      var ret = await TryGetMaxSourceConnectors();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the maximum number of source connectors this media transport
+    /// network supports.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetMaxSinkConnectors()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.UInt16 MaxSinkConnectors;
       OCP1.DecodeUInt16(response.parameters.data, 0, out MaxSinkConnectors);
       return MaxSinkConnectors;
+    }
+
+    /// <summary>
+    /// Gets the maximum number of source connectors this media transport
+    /// network supports.
+    /// </summary>
+    public async Task<System.UInt16> GetMaxSinkConnectors()
+    {
+      var ret = await TryGetMaxSinkConnectors();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the maximum number of ports per pin this media transport network
+    /// supports.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetMaxPinsPerConnector()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt16 MaxPins;
+      OCP1.DecodeUInt16(response.parameters.data, 0, out MaxPins);
+      return MaxPins;
     }
 
     /// <summary>
@@ -22581,14 +28902,33 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetMaxPinsPerConnector()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      var ret = await TryGetMaxPinsPerConnector();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the maximum number of pins (channels) per connector this media
+    /// transport network supports.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetMaxPortsPerPin()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
       System.UInt16 MaxPins;
       OCP1.DecodeUInt16(response.parameters.data, 0, out MaxPins);
       return MaxPins;
@@ -22600,17 +28940,37 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetMaxPortsPerPin()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
+      var ret = await TryGetMaxPortsPerPin();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt16 MaxPins;
-      OCP1.DecodeUInt16(response.parameters.data, 0, out MaxPins);
-      return MaxPins;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the descriptors of all the source (output) connectors collected
+    /// by this network object. Return status indicates success of the
+    /// operation.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSourceConnectors()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaMediaSourceConnector[] Connectors;
+      OCP1.DecoderArray<OcaMediaSourceConnector>(OcaMediaSourceConnector.OCP1Decode)(response.parameters.data, 0, out Connectors);
+      return Connectors;
     }
 
     /// <summary>
@@ -22620,24 +28980,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaMediaSourceConnector[]> GetSourceConnectors()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+      var ret = await TryGetSourceConnectors();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaMediaSourceConnector[] Connectors;
-      OCP1.DecoderArray<OcaMediaSourceConnector>(OcaMediaSourceConnector.OCP1Decode)(response.parameters.data, 0, out Connectors);
-      return Connectors;
+      return ret;
     }
 
     /// <summary>
     /// Retrieves the descriptor of a given source connector. Return status
     /// indicates the success of the operation.
     /// </summary>
-    public async Task<OcaMediaSourceConnector> GetSourceConnector(System.UInt16 ID)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSourceConnector(System.UInt16 ID)
     {
       Parameters p;
       {
@@ -22654,13 +29014,51 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaMediaSourceConnector Connector;
       OcaMediaSourceConnector.OCP1Decode(response.parameters.data, 0, out Connector);
       return Connector;
+    }
+
+    /// <summary>
+    /// Retrieves the descriptor of a given source connector. Return status
+    /// indicates the success of the operation.
+    /// </summary>
+    public async Task<OcaMediaSourceConnector> GetSourceConnector(System.UInt16 ID)
+    {
+      var ret = await TryGetSourceConnector(ID);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the descriptors of all the sink (output) connectors collected by
+    /// this network object. Return status indicates success of the operation.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSinkConnectors()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaMediaSinkConnector[] Connectors;
+      OCP1.DecoderArray<OcaMediaSinkConnector>(OcaMediaSinkConnector.OCP1Decode)(response.parameters.data, 0, out Connectors);
+      return Connectors;
     }
 
     /// <summary>
@@ -22669,24 +29067,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaMediaSinkConnector[]> GetSinkConnectors()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+      var ret = await TryGetSinkConnectors();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaMediaSinkConnector[] Connectors;
-      OCP1.DecoderArray<OcaMediaSinkConnector>(OcaMediaSinkConnector.OCP1Decode)(response.parameters.data, 0, out Connectors);
-      return Connectors;
+      return ret;
     }
 
     /// <summary>
     /// Retrieves the descriptor of a given sink connector. Return status
     /// indicates the success of the operation.
     /// </summary>
-    public async Task<OcaMediaSinkConnector> GetSinkConnector(System.UInt16 ID)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSinkConnector(System.UInt16 ID)
     {
       Parameters p;
       {
@@ -22703,13 +29101,51 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaMediaSinkConnector Connector;
       OcaMediaSinkConnector.OCP1Decode(response.parameters.data, 0, out Connector);
       return Connector;
+    }
+
+    /// <summary>
+    /// Retrieves the descriptor of a given sink connector. Return status
+    /// indicates the success of the operation.
+    /// </summary>
+    public async Task<OcaMediaSinkConnector> GetSinkConnector(System.UInt16 ID)
+    {
+      var ret = await TryGetSinkConnector(ID);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the status of all the source and sink connectors collected by
+    /// this network object. Return status indicates success of the operation.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetConnectorsStatuses()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaMediaConnectorStatus[] Statuses;
+      OCP1.DecoderArray<OcaMediaConnectorStatus>(OcaMediaConnectorStatus.OCP1Decode)(response.parameters.data, 0, out Statuses);
+      return Statuses;
     }
 
     /// <summary>
@@ -22718,24 +29154,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaMediaConnectorStatus[]> GetConnectorsStatuses()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
+      var ret = await TryGetConnectorsStatuses();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaMediaConnectorStatus[] Statuses;
-      OCP1.DecoderArray<OcaMediaConnectorStatus>(OcaMediaConnectorStatus.OCP1Decode)(response.parameters.data, 0, out Statuses);
-      return Statuses;
+      return ret;
     }
 
     /// <summary>
     /// Gets the status of a single connector. Return status indicates success
     /// of the operation.
     /// </summary>
-    public async Task<OcaMediaConnectorStatus> GetConnectorStatus(System.UInt16 ConnectorID)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetConnectorStatus(System.UInt16 ConnectorID)
     {
       Parameters p;
       {
@@ -22752,13 +29188,29 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaMediaConnectorStatus Status;
       OcaMediaConnectorStatus.OCP1Decode(response.parameters.data, 0, out Status);
       return Status;
+    }
+
+    /// <summary>
+    /// Gets the status of a single connector. Return status indicates success
+    /// of the operation.
+    /// </summary>
+    public async Task<OcaMediaConnectorStatus> GetConnectorStatus(System.UInt16 ConnectorID)
+    {
+      var ret = await TryGetConnectorStatus(ConnectorID);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
     /// <summary>
@@ -22769,7 +29221,10 @@ namespace DeusO.AES70.Controller {
     /// of this network's AlignmentLevel property will be used. Return status
     /// indicates the success of the operation.
     /// </summary>
-    public async Task<OcaMediaSourceConnector> AddSourceConnector(OcaMediaSourceConnector Connector, OcaMediaConnectorState InitialStatus)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryAddSourceConnector(OcaMediaSourceConnector Connector, OcaMediaConnectorState InitialStatus)
     {
       Parameters p;
       {
@@ -22788,13 +29243,33 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaMediaSourceConnector Connector_;
       OcaMediaSourceConnector.OCP1Decode(response.parameters.data, 0, out Connector_);
       return Connector_;
+    }
+
+    /// <summary>
+    /// Adds a source connector to this network. Parameters of the new
+    /// connector are given in the Connector parameter; device returns the
+    /// same parameter with the new connector ID filled in. If the new
+    /// connector's AlignmentLevel property value is given as NaN, the value
+    /// of this network's AlignmentLevel property will be used. Return status
+    /// indicates the success of the operation.
+    /// </summary>
+    public async Task<OcaMediaSourceConnector> AddSourceConnector(OcaMediaSourceConnector Connector, OcaMediaConnectorState InitialStatus)
+    {
+      var ret = await TryAddSourceConnector(Connector, InitialStatus);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
     /// <summary>
@@ -22807,7 +29282,10 @@ namespace DeusO.AES70.Controller {
     /// network's AlignmentGain property will be used. Return status indicates
     /// the success of the operation.
     /// </summary>
-    public async Task<OcaMediaSinkConnector> AddSinkConnector(OcaMediaConnectorStatus InitialStatus, OcaMediaSinkConnector Connector)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryAddSinkConnector(OcaMediaConnectorStatus InitialStatus, OcaMediaSinkConnector Connector)
     {
       Parameters p;
       {
@@ -22826,20 +29304,45 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 16), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaMediaSinkConnector Connector_;
       OcaMediaSinkConnector.OCP1Decode(response.parameters.data, 0, out Connector_);
       return Connector_;
     }
 
     /// <summary>
+    /// Adds a sinkconnector to this network. Parameters of the new connector
+    /// are given in the Connector parameter; device returns the same
+    /// parameter with the new connector ID filled in. If the new connector's
+    /// AlignmentLevel property value is given as NaN, the value of this
+    /// network's AlignmentLevel property will be used. If the new connector's
+    /// AlignmentGain property value is given as NaN, the value of this
+    /// network's AlignmentGain property will be used. Return status indicates
+    /// the success of the operation.
+    /// </summary>
+    public async Task<OcaMediaSinkConnector> AddSinkConnector(OcaMediaConnectorStatus InitialStatus, OcaMediaSinkConnector Connector)
+    {
+      var ret = await TryAddSinkConnector(InitialStatus, Connector);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Change the state of a given connector. Return status indicates the
     /// success of the operation.
     /// </summary>
-    public async Task ControlConnector(System.UInt16 ConnectorID, OcaMediaConnectorCommand Command)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryControlConnector(System.UInt16 ConnectorID, OcaMediaConnectorCommand Command)
     {
       Parameters p;
       {
@@ -22858,17 +29361,31 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 17), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Change the state of a given connector. Return status indicates the
+    /// success of the operation.
+    /// </summary>
+    public async Task ControlConnector(System.UInt16 ConnectorID, OcaMediaConnectorCommand Command)
+    {
+      OcaStatus ret = await TryControlConnector(ConnectorID, Command);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Sets a source connector's channel pin map. Return status indicates the
     /// success of the operation.
     /// </summary>
-    public async Task SetSourceConnectorPinMap(System.UInt16 ConnectorID, Dictionary<System.UInt16, OcaPortID> ChannelPinMap)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSourceConnectorPinMap(System.UInt16 ConnectorID, Dictionary<System.UInt16, OcaPortID> ChannelPinMap)
     {
       Parameters p;
       {
@@ -22887,17 +29404,31 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 18), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets a source connector's channel pin map. Return status indicates the
+    /// success of the operation.
+    /// </summary>
+    public async Task SetSourceConnectorPinMap(System.UInt16 ConnectorID, Dictionary<System.UInt16, OcaPortID> ChannelPinMap)
+    {
+      OcaStatus ret = await TrySetSourceConnectorPinMap(ConnectorID, ChannelPinMap);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Sets a sink connector's channel pin map. Return status indicates the
     /// success of the operation.
     /// </summary>
-    public async Task SetSinkConnectorPinMap(System.UInt16 ConnectorID, Dictionary<System.UInt16, List<OcaPortID>> ChannelPinMap)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSinkConnectorPinMap(System.UInt16 ConnectorID, Dictionary<System.UInt16, List<OcaPortID>> ChannelPinMap)
     {
       Parameters p;
       {
@@ -22916,17 +29447,31 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 19), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets a sink connector's channel pin map. Return status indicates the
+    /// success of the operation.
+    /// </summary>
+    public async Task SetSinkConnectorPinMap(System.UInt16 ConnectorID, Dictionary<System.UInt16, List<OcaPortID>> ChannelPinMap)
+    {
+      OcaStatus ret = await TrySetSinkConnectorPinMap(ConnectorID, ChannelPinMap);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Sets a connector's Connection property. Return status indicates the
     /// success of the operation.
     /// </summary>
-    public async Task SetConnectorConnection(System.UInt16 ConnectorID, OcaMediaConnection Connection)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetConnectorConnection(System.UInt16 ConnectorID, OcaMediaConnection Connection)
     {
       Parameters p;
       {
@@ -22945,17 +29490,31 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 20), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets a connector's Connection property. Return status indicates the
+    /// success of the operation.
+    /// </summary>
+    public async Task SetConnectorConnection(System.UInt16 ConnectorID, OcaMediaConnection Connection)
+    {
+      OcaStatus ret = await TrySetConnectorConnection(ConnectorID, Connection);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Sets the Coding field of the connection descriptor of the referenced
     /// connector. Return status indicates the success of the operation.
     /// </summary>
-    public async Task SetConnectorCoding(System.UInt16 ConnectorID, OcaMediaCoding Coding)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetConnectorCoding(System.UInt16 ConnectorID, OcaMediaCoding Coding)
     {
       Parameters p;
       {
@@ -22974,10 +29533,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 21), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the Coding field of the connection descriptor of the referenced
+    /// connector. Return status indicates the success of the operation.
+    /// </summary>
+    public async Task SetConnectorCoding(System.UInt16 ConnectorID, OcaMediaCoding Coding)
+    {
+      OcaStatus ret = await TrySetConnectorCoding(ConnectorID, Coding);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
@@ -22987,7 +29557,10 @@ namespace DeusO.AES70.Controller {
     /// AlignmentLevel property to be used. Return status indicates the
     /// success of the operation.
     /// </summary>
-    public async Task SetConnectorAlignmentLevel(System.UInt16 ConnectorID, System.Single Level)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetConnectorAlignmentLevel(System.UInt16 ConnectorID, System.Single Level)
     {
       Parameters p;
       {
@@ -23006,10 +29579,24 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 22), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the Alignment Level field of a connector. Value must be between
+    /// the min and max values of the AlignmentLevel property of this network.
+    /// A value of NaN will cause the current value of this network's
+    /// AlignmentLevel property to be used. Return status indicates the
+    /// success of the operation.
+    /// </summary>
+    public async Task SetConnectorAlignmentLevel(System.UInt16 ConnectorID, System.Single Level)
+    {
+      OcaStatus ret = await TrySetConnectorAlignmentLevel(ConnectorID, Level);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
@@ -23020,7 +29607,10 @@ namespace DeusO.AES70.Controller {
     /// network's AlignmentGain property to be used. Return status indicates
     /// the success of the operation.
     /// </summary>
-    public async Task SetConnectorAlignmentGain(System.UInt16 ConnectorID, System.Single Gain)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetConnectorAlignmentGain(System.UInt16 ConnectorID, System.Single Gain)
     {
       Parameters p;
       {
@@ -23039,17 +29629,35 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 23), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// For OcaMediaSinkConnectors only (not source). Sets the Alignment Gain
+    /// field of the connection descriptor of the referenced connector. Value
+    /// must be between the min and max values of the AlignmentGain property
+    /// of this network. A value of NaN will cause the current value of the
+    /// network's AlignmentGain property to be used. Return status indicates
+    /// the success of the operation.
+    /// </summary>
+    public async Task SetConnectorAlignmentGain(System.UInt16 ConnectorID, System.Single Gain)
+    {
+      OcaStatus ret = await TrySetConnectorAlignmentGain(ConnectorID, Gain);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Deletes a connector from this network. Return status indicates the
     /// success of the operation.
     /// </summary>
-    public async Task DeleteConnector(System.UInt16 ID)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryDeleteConnector(System.UInt16 ID)
     {
       Parameters p;
       {
@@ -23066,10 +29674,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 24), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Deletes a connector from this network. Return status indicates the
+    /// success of the operation.
+    /// </summary>
+    public async Task DeleteConnector(System.UInt16 ID)
+    {
+      OcaStatus ret = await TryDeleteConnector(ID);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
@@ -23077,16 +29696,19 @@ namespace DeusO.AES70.Controller {
     /// OcaMedia{Source|Sink}Connectors attached to this network. Return
     /// status indicates success of the operation.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetAlignmentLevel()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetAlignmentLevel()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 25), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -23112,20 +29734,40 @@ namespace DeusO.AES70.Controller {
     }
 
     /// <summary>
+    /// Gets the default, min, and max alignment levels for
+    /// OcaMedia{Source|Sink}Connectors attached to this network. Return
+    /// status indicates success of the operation.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetAlignmentLevel()
+    {
+      var ret = await TryGetAlignmentLevel();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Gets the default, min, and max alignment gains for
     /// OcaMediaSinkConnectors attached to this network. Return status
     /// indicates success of the operation.
     /// </summary>
-    public async Task<Arguments<System.Single, System.Single, System.Single>> GetAlignmentGain()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetAlignmentGain()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 26), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -23148,6 +29790,23 @@ namespace DeusO.AES70.Controller {
 
         return new Arguments<System.Single, System.Single, System.Single>(count, Gain, minGain, maxGain);
       }
+    }
+
+    /// <summary>
+    /// Gets the default, min, and max alignment gains for
+    /// OcaMediaSinkConnectors attached to this network. Return status
+    /// indicates success of the operation.
+    /// </summary>
+    public async Task<Arguments<System.Single, System.Single, System.Single>> GetAlignmentGain()
+    {
+      var ret = await TryGetAlignmentGain();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -23483,26 +30142,48 @@ namespace DeusO.AES70.Controller {
     /// Gets the network's user-specified label. Return status indicates
     /// whether the operation was successful.
     /// </summary>
-    public async Task<System.String> GetLabel()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetLabel()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.String Label;
       OCP1.DecodeString(response.parameters.data, 0, out Label);
       return Label;
     }
 
     /// <summary>
+    /// Gets the network's user-specified label. Return status indicates
+    /// whether the operation was successful.
+    /// </summary>
+    public async Task<System.String> GetLabel()
+    {
+      var ret = await TryGetLabel();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Sets the network's user-specified label. Return status indicates
     /// whether the operation was successful.
     /// </summary>
-    public async Task SetLabel(System.String Label)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetLabel(System.String Label)
     {
       Parameters p;
       {
@@ -23519,10 +30200,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the network's user-specified label. Return status indicates
+    /// whether the operation was successful.
+    /// </summary>
+    public async Task SetLabel(System.String Label)
+    {
+      OcaStatus ret = await TrySetLabel(Label);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the ONo of this network's containing block. Return status
+    /// indicates whether the operation was successful.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetOwner()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 3), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt32 Owner;
+      OCP1.DecodeUInt32(response.parameters.data, 0, out Owner);
+      return Owner;
     }
 
     /// <summary>
@@ -23531,17 +30245,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32> GetOwner()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 3), p);
+      var ret = await TryGetOwner();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt32 Owner;
-      OCP1.DecodeUInt32(response.parameters.data, 0, out Owner);
-      return Owner;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the network's IDAdvertised. Return status indicates whether the
+    /// operation was successful.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetServiceID()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 4), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Byte[] Name;
+      OCP1.DecodeBlob(response.parameters.data, 0, out Name);
+      return Name;
     }
 
     /// <summary>
@@ -23550,24 +30283,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Byte[]> GetServiceID()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 4), p);
+      var ret = await TryGetServiceID();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Byte[] Name;
-      OCP1.DecodeBlob(response.parameters.data, 0, out Name);
-      return Name;
+      return ret;
     }
 
     /// <summary>
     /// Sets the network's IDAdvertised. Return status indicates whether the
     /// operation was successful.
     /// </summary>
-    public async Task SetServiceID(System.Byte[] Name)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetServiceID(System.Byte[] Name)
     {
       Parameters p;
       {
@@ -23584,10 +30317,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 5), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the network's IDAdvertised. Return status indicates whether the
+    /// operation was successful.
+    /// </summary>
+    public async Task SetServiceID(System.Byte[] Name)
+    {
+      OcaStatus ret = await TrySetServiceID(Name);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Retrieves the list of this network's system interface descriptor.
+    /// Return status indicates whether the list was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSystemInterfaces()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 6), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaNetworkSystemInterfaceDescriptor[] SystemInterfaces;
+      OCP1.DecoderArray<OcaNetworkSystemInterfaceDescriptor>(OcaNetworkSystemInterfaceDescriptor.OCP1Decode)(response.parameters.data, 0, out SystemInterfaces);
+      return SystemInterfaces;
     }
 
     /// <summary>
@@ -23596,17 +30362,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkSystemInterfaceDescriptor[]> GetSystemInterfaces()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 6), p);
+      var ret = await TryGetSystemInterfaces();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaNetworkSystemInterfaceDescriptor[] SystemInterfaces;
-      OCP1.DecoderArray<OcaNetworkSystemInterfaceDescriptor>(OcaNetworkSystemInterfaceDescriptor.OCP1Decode)(response.parameters.data, 0, out SystemInterfaces);
-      return SystemInterfaces;
+      return ret;
     }
 
     /// <summary>
@@ -23614,7 +30377,10 @@ namespace DeusO.AES70.Controller {
     /// indicates whether the operation was successful. Optional method;
     /// System Interface Descriptor may be set at construction time.
     /// </summary>
-    public async Task SetSystemInterfaces(OcaNetworkSystemInterfaceDescriptor[] Descriptors)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSystemInterfaces(OcaNetworkSystemInterfaceDescriptor[] Descriptors)
     {
       Parameters p;
       {
@@ -23631,10 +30397,44 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 7), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the network's System Interface Descriptor(s). Return status
+    /// indicates whether the operation was successful. Optional method;
+    /// System Interface Descriptor may be set at construction time.
+    /// </summary>
+    public async Task SetSystemInterfaces(OcaNetworkSystemInterfaceDescriptor[] Descriptors)
+    {
+      OcaStatus ret = await TrySetSystemInterfaces(Descriptors);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Retrieves the network's state. Return status indicates whether the
+    /// status was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetState()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 8), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaApplicationNetworkState State;
+      OCP1.DecoderEnum8<OcaApplicationNetworkState>(response.parameters.data, 0, out State);
+      return State;
     }
 
     /// <summary>
@@ -23643,17 +30443,37 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaApplicationNetworkState> GetState()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 8), p);
+      var ret = await TryGetState();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaApplicationNetworkState State;
-      OCP1.DecoderEnum8<OcaApplicationNetworkState>(response.parameters.data, 0, out State);
-      return State;
+      return ret;
+    }
+
+    /// <summary>
+    /// Retrieves the most recent error code. Return status indicates whether
+    /// the operation was successful. Note that a second parameter 'Reset' is
+    /// removed in v02 of this class.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetErrorCode()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 9), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt16 ErrorCode;
+      OCP1.DecodeUInt16(response.parameters.data, 0, out ErrorCode);
+      return ErrorCode;
     }
 
     /// <summary>
@@ -23663,24 +30483,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetErrorCode()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 9), p);
+      var ret = await TryGetErrorCode();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt16 ErrorCode;
-      OCP1.DecodeUInt16(response.parameters.data, 0, out ErrorCode);
-      return ErrorCode;
+      return ret;
     }
 
     /// <summary>
     /// Control the application network. Return value indicates success of
     /// command execution.
     /// </summary>
-    public async Task Control(OcaApplicationNetworkCommand Command)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryControl(OcaApplicationNetworkCommand Command)
     {
       Parameters p;
       {
@@ -23697,26 +30517,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 10), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Control the application network. Return value indicates success of
+    /// command execution.
+    /// </summary>
+    public async Task Control(OcaApplicationNetworkCommand Command)
+    {
+      OcaStatus ret = await TryControl(Command);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Returns path from given object down to root. The return value
     /// indicates whether the operation succeeded.
     /// </summary>
-    public async Task<Arguments<System.String[], System.UInt32[]>> GetPath()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetPath()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(2, 11), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       {
         p = response.parameters;
         uint pos = 0;
@@ -23736,6 +30570,22 @@ namespace DeusO.AES70.Controller {
 
         return new Arguments<System.String[], System.UInt32[]>(count, NamePath, ONoPath);
       }
+    }
+
+    /// <summary>
+    /// Returns path from given object down to root. The return value
+    /// indicates whether the operation succeeded.
+    /// </summary>
+    public async Task<Arguments<System.String[], System.UInt32[]>> GetPath()
+    {
+      var ret = await TryGetPath();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -23929,19 +30779,61 @@ namespace DeusO.AES70.Controller {
     /// The return value indicates whether the property was successfully
     /// retrieved.
     /// </summary>
-    public async Task<System.UInt16> GetOcaVersion()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetOcaVersion()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.UInt16 OcaVersion;
       OCP1.DecodeUInt16(response.parameters.data, 0, out OcaVersion);
       return OcaVersion;
+    }
+
+    /// <summary>
+    /// Gets the value of the <see cref="DeusO.AES70.OcaVersion" /> property.
+    /// The return value indicates whether the property was successfully
+    /// retrieved.
+    /// </summary>
+    public async Task<System.UInt16> GetOcaVersion()
+    {
+      var ret = await TryGetOcaVersion();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the model GUID. The return value indicates whether the GUID was
+    /// successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetModelGUID()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaModelGUID GUID;
+      OcaModelGUID.OCP1Decode(response.parameters.data, 0, out GUID);
+      return GUID;
     }
 
     /// <summary>
@@ -23950,17 +30842,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaModelGUID> GetModelGUID()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      var ret = await TryGetModelGUID();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaModelGUID GUID;
-      OcaModelGUID.OCP1Decode(response.parameters.data, 0, out GUID);
-      return GUID;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the value of the SerialNumber property. The return value
+    /// indicates whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSerialNumber()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.String serialNumber;
+      OCP1.DecodeString(response.parameters.data, 0, out serialNumber);
+      return serialNumber;
     }
 
     /// <summary>
@@ -23969,17 +30880,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetSerialNumber()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      var ret = await TryGetSerialNumber();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.String serialNumber;
-      OCP1.DecodeString(response.parameters.data, 0, out serialNumber);
-      return serialNumber;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the device name. The return value indicates whether the property
+    /// was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetDeviceName()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.String Name;
+      OCP1.DecodeString(response.parameters.data, 0, out Name);
+      return Name;
     }
 
     /// <summary>
@@ -23988,24 +30918,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetDeviceName()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+      var ret = await TryGetDeviceName();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.String Name;
-      OCP1.DecodeString(response.parameters.data, 0, out Name);
-      return Name;
+      return ret;
     }
 
     /// <summary>
     /// Sets the device name. The return value indicates whether the property
     /// was successfully set.
     /// </summary>
-    public async Task SetDeviceName(System.String Name)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetDeviceName(System.String Name)
     {
       Parameters p;
       {
@@ -24022,10 +30952,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the device name. The return value indicates whether the property
+    /// was successfully set.
+    /// </summary>
+    public async Task SetDeviceName(System.String Name)
+    {
+      OcaStatus ret = await TrySetDeviceName(Name);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the model description. The return value indicates whether the
+    /// description was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetModelDescription()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaModelDescription Description;
+      OcaModelDescription.OCP1Decode(response.parameters.data, 0, out Description);
+      return Description;
     }
 
     /// <summary>
@@ -24034,17 +30997,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaModelDescription> GetModelDescription()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+      var ret = await TryGetModelDescription();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaModelDescription Description;
-      OcaModelDescription.OCP1Decode(response.parameters.data, 0, out Description);
-      return Description;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the value of the Role property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetDeviceRole()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.String role;
+      OCP1.DecodeString(response.parameters.data, 0, out role);
+      return role;
     }
 
     /// <summary>
@@ -24053,24 +31035,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetDeviceRole()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      var ret = await TryGetDeviceRole();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.String role;
-      OCP1.DecodeString(response.parameters.data, 0, out role);
-      return role;
+      return ret;
     }
 
     /// <summary>
     /// Sets the value of the Role property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetDeviceRole(System.String role)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetDeviceRole(System.String role)
     {
       Parameters p;
       {
@@ -24087,10 +31069,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Role property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetDeviceRole(System.String role)
+    {
+      OcaStatus ret = await TrySetDeviceRole(role);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the UserInventoryCode property. The return value
+    /// indicates whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetUserInventoryCode()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.String Code;
+      OCP1.DecodeString(response.parameters.data, 0, out Code);
+      return Code;
     }
 
     /// <summary>
@@ -24099,24 +31114,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetUserInventoryCode()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+      var ret = await TryGetUserInventoryCode();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.String Code;
-      OCP1.DecodeString(response.parameters.data, 0, out Code);
-      return Code;
+      return ret;
     }
 
     /// <summary>
     /// Sets the value of the UserInventoryCode property. The return value
     /// indicates whether the property was successfully set.
     /// </summary>
-    public async Task SetUserInventoryCode(System.String Code)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetUserInventoryCode(System.String Code)
     {
       Parameters p;
       {
@@ -24133,10 +31148,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the UserInventoryCode property. The return value
+    /// indicates whether the property was successfully set.
+    /// </summary>
+    public async Task SetUserInventoryCode(System.String Code)
+    {
+      OcaStatus ret = await TrySetUserInventoryCode(Code);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the Enabled property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetEnabled()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Boolean enabled;
+      OCP1.DecodeBoolean(response.parameters.data, 0, out enabled);
+      return enabled;
     }
 
     /// <summary>
@@ -24145,24 +31193,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetEnabled()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+      var ret = await TryGetEnabled();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Boolean enabled;
-      OCP1.DecodeBoolean(response.parameters.data, 0, out enabled);
-      return enabled;
+      return ret;
     }
 
     /// <summary>
     /// Sets the value of the Enabled property. The return value indicates
     /// whether the property was successfully set.
     /// </summary>
-    public async Task SetEnabled(System.Boolean enabled)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetEnabled(System.Boolean enabled)
     {
       Parameters p;
       {
@@ -24179,10 +31227,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Enabled property. The return value indicates
+    /// whether the property was successfully set.
+    /// </summary>
+    public async Task SetEnabled(System.Boolean enabled)
+    {
+      OcaStatus ret = await TrySetEnabled(enabled);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the State property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetState()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaDeviceState state;
+      OCP1.DecoderBitSet16<OcaDeviceState>(response.parameters.data, 0, out state);
+      return state;
     }
 
     /// <summary>
@@ -24191,17 +31272,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaDeviceState> GetState()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
+      var ret = await TryGetState();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaDeviceState state;
-      OCP1.DecoderBitSet16<OcaDeviceState>(response.parameters.data, 0, out state);
-      return state;
+      return ret;
     }
 
     /// <summary>
@@ -24211,7 +31289,10 @@ namespace DeusO.AES70.Controller {
     /// interface), since the CAP gateway will check for and handle the
     /// special reset message.
     /// </summary>
-    public async Task SetResetKey(byte[/* 16 */] Key, System.Byte[] Address)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetResetKey(byte[/* 16 */] Key, System.Byte[] Address)
     {
       Parameters p;
       {
@@ -24230,10 +31311,46 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the reset key of the device. The return value
+    /// indicates whether the property was successfully set. Note that the
+    /// device manager must inform the CAP gateway of this key (via the host
+    /// interface), since the CAP gateway will check for and handle the
+    /// special reset message.
+    /// </summary>
+    public async Task SetResetKey(byte[/* 16 */] Key, System.Byte[] Address)
+    {
+      OcaStatus ret = await TrySetResetKey(Key, Address);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the ResetCause property. The return value indicates
+    /// whether the property was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetResetCause()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaResetCause resetCause;
+      OCP1.DecoderEnum8<OcaResetCause>(response.parameters.data, 0, out resetCause);
+      return resetCause;
     }
 
     /// <summary>
@@ -24242,17 +31359,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaResetCause> GetResetCause()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
+      var ret = await TryGetResetCause();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaResetCause resetCause;
-      OCP1.DecoderEnum8<OcaResetCause>(response.parameters.data, 0, out resetCause);
-      return resetCause;
+      return ret;
+    }
+
+    /// <summary>
+    /// Clears the ResetCause property, i.e. resets it to the default value
+    /// 'PowerOn'. Must be used after the reset cause has been read out to
+    /// ensure differentation between reconnects due to network loss and
+    /// reconnects due to external or internal reset. Offered as a separate
+    /// method (instead of implicitly clearing the cause after it has been
+    /// read out) to accomodate systems that have multiple controllers. The
+    /// return value indicates whether the property was successfully
+    /// retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryClearResetCause()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 16), p);
+
+      return response.status;
     }
 
     /// <summary>
@@ -24267,14 +31403,34 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task ClearResetCause()
     {
+      OcaStatus ret = await TryClearResetCause();
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of property Message. Return value indicates whether
+    /// value was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetMessage()
+    {
       Parameters p;
       p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 16), p);
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 17), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
+      System.String Message;
+      OCP1.DecodeString(response.parameters.data, 0, out Message);
+      return Message;
     }
 
     /// <summary>
@@ -24283,24 +31439,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetMessage()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 17), p);
+      var ret = await TryGetMessage();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.String Message;
-      OCP1.DecodeString(response.parameters.data, 0, out Message);
-      return Message;
+      return ret;
     }
 
     /// <summary>
     /// Set arbitrary text message into Message property. The return value
     /// indicates whether the value was successfully set.
     /// </summary>
-    public async Task SetMessage(System.String Text)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetMessage(System.String Text)
     {
       Parameters p;
       {
@@ -24317,10 +31473,44 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 18), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Set arbitrary text message into Message property. The return value
+    /// indicates whether the value was successfully set.
+    /// </summary>
+    public async Task SetMessage(System.String Text)
+    {
+      OcaStatus ret = await TrySetMessage(Text);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Retrive the list of descriptors of managers instantiated in this
+    /// device. The return value indicates whether the retrieval was
+    /// successful.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetManagers()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 19), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaManagerDescriptor[] Managers;
+      OCP1.DecoderArray<OcaManagerDescriptor>(OcaManagerDescriptor.OCP1Decode)(response.parameters.data, 0, out Managers);
+      return Managers;
     }
 
     /// <summary>
@@ -24330,17 +31520,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaManagerDescriptor[]> GetManagers()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 19), p);
+      var ret = await TryGetManagers();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaManagerDescriptor[] Managers;
-      OCP1.DecoderArray<OcaManagerDescriptor>(OcaManagerDescriptor.OCP1Decode)(response.parameters.data, 0, out Managers);
-      return Managers;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the value of property DeviceRevisionID. Return value indicates
+    /// whether value was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetDeviceRevisionID()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 20), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.String ID;
+      OCP1.DecodeString(response.parameters.data, 0, out ID);
+      return ID;
     }
 
     /// <summary>
@@ -24349,17 +31558,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetDeviceRevisionID()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 20), p);
+      var ret = await TryGetDeviceRevisionID();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.String ID;
-      OCP1.DecodeString(response.parameters.data, 0, out ID);
-      return ID;
+      return ret;
     }
 
 
@@ -24610,7 +31816,10 @@ namespace DeusO.AES70.Controller {
     /// control security has been turned on. If this is not the case the
     /// method will return DeviceError.
     /// </summary>
-    public async Task AddPreSharedKey(System.String identity, System.Byte[] key)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryAddPreSharedKey(System.String identity, System.Byte[] key)
     {
       Parameters p;
       {
@@ -24629,10 +31838,25 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Adds a pre-shared key (identified by the passed identity) to the
+    /// device. By having multiple PSKs the device is able to participate in
+    /// multiple secure systems. Note that adding a PSK over the network will
+    /// only work if the controller has a secure connection to the device and
+    /// control security has been turned on. If this is not the case the
+    /// method will return DeviceError.
+    /// </summary>
+    public async Task AddPreSharedKey(System.String identity, System.Byte[] key)
+    {
+      OcaStatus ret = await TryAddPreSharedKey(identity, key);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
@@ -24641,7 +31865,10 @@ namespace DeusO.AES70.Controller {
     /// has a secure connection to the device and control security has been
     /// turned on. If this is not the case the method will return DeviceError.
     /// </summary>
-    public async Task ChangePreSharedKey(System.String identity, System.Byte[] newKey)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryChangePreSharedKey(System.String identity, System.Byte[] newKey)
     {
       Parameters p;
       {
@@ -24660,10 +31887,23 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Changes the pre-shared key identified by the passed identity. Note
+    /// that changing a PSK over the network will only work if the controller
+    /// has a secure connection to the device and control security has been
+    /// turned on. If this is not the case the method will return DeviceError.
+    /// </summary>
+    public async Task ChangePreSharedKey(System.String identity, System.Byte[] newKey)
+    {
+      OcaStatus ret = await TryChangePreSharedKey(identity, newKey);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
@@ -24674,7 +31914,10 @@ namespace DeusO.AES70.Controller {
     /// secure connection to the device and control security has been turned
     /// on. If this is not the case the method will return DeviceError.
     /// </summary>
-    public async Task DeletePreSharedKey(System.String identity)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryDeletePreSharedKey(System.String identity)
     {
       Parameters p;
       {
@@ -24691,10 +31934,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Deletes a pre-shared key (identified by the passed identity) on the
+    /// device. After deleting the pre-shared key the device will no longer be
+    /// able to participate in the secure system that uses the PSK. Note that
+    /// deleting a PSK over the network will only work if the controller has a
+    /// secure connection to the device and control security has been turned
+    /// on. If this is not the case the method will return DeviceError.
+    /// </summary>
+    public async Task DeletePreSharedKey(System.String identity)
+    {
+      OcaStatus ret = await TryDeletePreSharedKey(identity);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Disables security of control data (OCA messages). After calling this
+    /// method all OCA messages can be sent and received both on insecure and
+    /// secure connections. The return value indicates whether the operation
+    /// succeeded. If the operation fails security is not disabled.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryDisableControlSecurity()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+
+      return response.status;
     }
 
     /// <summary>
@@ -24705,14 +31981,30 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task DisableControlSecurity()
     {
+      OcaStatus ret = await TryDisableControlSecurity();
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Enables security of control data (OCA messages). After calling this
+    /// method all OCA messages are sent and received using a secure
+    /// connection. The return value indicates whether the operation
+    /// succeeded. If the operation fails security is not enabled.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryEnableControlSecurity()
+    {
       Parameters p;
       p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
-
+      return response.status;
     }
 
     /// <summary>
@@ -24723,14 +32015,12 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task EnableControlSecurity()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
+      OcaStatus ret = await TryEnableControlSecurity();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
-
     }
 
 
@@ -24875,19 +32165,58 @@ namespace DeusO.AES70.Controller {
     /// Gets the value of the ComponentVersions property. The return value
     /// indicates whether the property was successfully retrieved.
     /// </summary>
-    public async Task<OcaVersion[]> GetComponentVersions()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetComponentVersions()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaVersion[] componentVersions;
       OCP1.DecoderArray<OcaVersion>(OcaVersion.OCP1Decode)(response.parameters.data, 0, out componentVersions);
       return componentVersions;
+    }
+
+    /// <summary>
+    /// Gets the value of the ComponentVersions property. The return value
+    /// indicates whether the property was successfully retrieved.
+    /// </summary>
+    public async Task<OcaVersion[]> GetComponentVersions()
+    {
+      var ret = await TryGetComponentVersions();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Marks the start of the update process of an OCA device, meaning one or
+    /// more components will be updated. If the method succeeds the device
+    /// will be in state 'Updating'. One or more active or passive updates can
+    /// then follow, after which the update process is ended by calling the
+    /// '03m08 EndUpdateProcess' method. The return value indicates if
+    /// starting the update process succeeded.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryStartUpdateProcess()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+
+      return response.status;
     }
 
     /// <summary>
@@ -24900,14 +32229,12 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task StartUpdateProcess()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      OcaStatus ret = await TryStartUpdateProcess();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
-
     }
 
     /// <summary>
@@ -24921,7 +32248,10 @@ namespace DeusO.AES70.Controller {
     /// 03m04 VerifyImage and 03m05 EndActiveImageUpdate. The return value
     /// indicates if starting the active update succeeded.
     /// </summary>
-    public async Task BeginActiveImageUpdate(OcaComponent component)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryBeginActiveImageUpdate(OcaComponent component)
     {
       Parameters p;
       {
@@ -24938,10 +32268,28 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Starts an active update of a software/firmware image on the device.
+    /// This generic interface can be used to update any component which can
+    /// be updated actively, i.e. where the upload tool actively pushes the
+    /// software/firmware image to the firmware manager. The actual firmware
+    /// manager implementation may implement separate processes for different
+    /// components, but in each case the interface is the same. The active
+    /// interface consists of this method and the methods 03m03 AddImageData,
+    /// 03m04 VerifyImage and 03m05 EndActiveImageUpdate. The return value
+    /// indicates if starting the active update succeeded.
+    /// </summary>
+    public async Task BeginActiveImageUpdate(OcaComponent component)
+    {
+      OcaStatus ret = await TryBeginActiveImageUpdate(component);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
@@ -24952,7 +32300,10 @@ namespace DeusO.AES70.Controller {
     /// architecture and requirements. The return value indicates whether the
     /// data is correctly received and the data is not out of order.
     /// </summary>
-    public async Task AddImageData(System.UInt32 id, System.Byte[] imageData)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryAddImageData(System.UInt32 id, System.Byte[] imageData)
     {
       Parameters p;
       {
@@ -24971,17 +32322,35 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Adds a new part of the software/firmware image to the upgrade memory
+    /// as part of the active update. Where this data is stored, is up to the
+    /// implementation of the manager. It can either be stored in RAM to be
+    /// written to Flash later, or directly to Flash, dependent on the chosen
+    /// architecture and requirements. The return value indicates whether the
+    /// data is correctly received and the data is not out of order.
+    /// </summary>
+    public async Task AddImageData(System.UInt32 id, System.Byte[] imageData)
+    {
+      OcaStatus ret = await TryAddImageData(id, imageData);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Verifies the entire host processor image using the passed verification
     /// data.
     /// </summary>
-    public async Task VerifyImage(System.Byte[] verifyData)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryVerifyImage(System.Byte[] verifyData)
     {
       Parameters p;
       {
@@ -24998,10 +32367,40 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Verifies the entire host processor image using the passed verification
+    /// data.
+    /// </summary>
+    public async Task VerifyImage(System.Byte[] verifyData)
+    {
+      OcaStatus ret = await TryVerifyImage(verifyData);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Ends the active software/firmware image update. This is needed to let
+    /// the device know that the current active component has finished, and
+    /// therefore a new active or passive update can be started (or the upload
+    /// process can be ended by invoking the '03m08 EndUpdateProcess' method).
+    /// The return value indicates if ending the active update succeeded.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryEndActiveImageUpdate()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+
+      return response.status;
     }
 
     /// <summary>
@@ -25013,14 +32412,12 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task EndActiveImageUpdate()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+      OcaStatus ret = await TryEndActiveImageUpdate();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
-
     }
 
     /// <summary>
@@ -25036,7 +32433,10 @@ namespace DeusO.AES70.Controller {
     /// depend on the implementation and may differ between components. Just
     /// the interface is standardized.
     /// </summary>
-    public async Task BeginPassiveComponentUpdate(OcaComponent component, System.Byte[] serverAddress, System.String updateFileName)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryBeginPassiveComponentUpdate(OcaComponent component, System.Byte[] serverAddress, System.String updateFileName)
     {
       Parameters p;
       {
@@ -25057,10 +32457,51 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Begin a passive software/firmware component update. This generic
+    /// interface can be used for any component that can be passively updated,
+    /// i.e. where the device requests the actual software/firmware image from
+    /// an external server. In the function the component type, details of the
+    /// server and the filename of the file containing the component
+    /// software/firmware image needs to be passed. The device will try to
+    /// retrieve the new software/firmware image from the server and update
+    /// its component using this image. The actual method for retrieving the
+    /// image (e.g. TFTP) and the underlying update technique (e.g. netflash)
+    /// depend on the implementation and may differ between components. Just
+    /// the interface is standardized.
+    /// </summary>
+    public async Task BeginPassiveComponentUpdate(OcaComponent component, System.Byte[] serverAddress, System.String updateFileName)
+    {
+      OcaStatus ret = await TryBeginPassiveComponentUpdate(component, serverAddress, updateFileName);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Ends the current update process in which one or more components haven
+    /// been updated (actively or passively). This action will trigger the
+    /// device to start using the new images. This should bring the device
+    /// back into standard operational mode (e.g. rebooting the device, this
+    /// however depends on the implementation of the upgrade process). As it
+    /// will usually trigger a reset of the device in some cases no response
+    /// parameter is used for this method.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryEndUpdateProcess()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
+
+      return response.status;
     }
 
     /// <summary>
@@ -25074,14 +32515,12 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task EndUpdateProcess()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
+      OcaStatus ret = await TryEndUpdateProcess();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
-
     }
 
 
@@ -25257,7 +32696,10 @@ namespace DeusO.AES70.Controller {
     /// The return value indicates whether the subscription(s) was (were)
     /// successfully removed.
     /// </summary>
-    public async Task RemoveSubscription(OcaEvent Event, OcaMethod Subscriber)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryRemoveSubscription(OcaEvent Event, OcaMethod Subscriber)
     {
       Parameters p;
       {
@@ -25276,10 +32718,22 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Removes all subscriptions to the given event with the given OcaMethod.
+    /// The return value indicates whether the subscription(s) was (were)
+    /// successfully removed.
+    /// </summary>
+    public async Task RemoveSubscription(OcaEvent Event, OcaMethod Subscriber)
+    {
+      OcaStatus ret = await TryRemoveSubscription(Event, Subscriber);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
@@ -25291,7 +32745,10 @@ namespace DeusO.AES70.Controller {
     /// all identical. The return value indicates whether the subscription
     /// succeeded.
     /// </summary>
-    public async Task AddSubscription(OcaEvent Event, OcaMethod Subscriber, System.Byte[] SubscriberContext, OcaNotificationDeliveryMode NotificationDeliveryMode, System.Byte[] DestinationInformation)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryAddSubscription(OcaEvent Event, OcaMethod Subscriber, System.Byte[] SubscriberContext, OcaNotificationDeliveryMode NotificationDeliveryMode, System.Byte[] DestinationInformation)
     {
       Parameters p;
       {
@@ -25316,10 +32773,52 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Adds a subscription to an event. The subscription is added for the
+    /// session on which the command came in. If a subscription identical to
+    /// the one being requested already exists, an additional one shall not be
+    /// added. Two subscriptions are identical if the Event, Subscriber,
+    /// NotificationDeliveryMode, and DestinationInformation parameters are
+    /// all identical. The return value indicates whether the subscription
+    /// succeeded.
+    /// </summary>
+    public async Task AddSubscription(OcaEvent Event, OcaMethod Subscriber, System.Byte[] SubscriberContext, OcaNotificationDeliveryMode NotificationDeliveryMode, System.Byte[] DestinationInformation)
+    {
+      OcaStatus ret = await TryAddSubscription(Event, Subscriber, SubscriberContext, NotificationDeliveryMode, DestinationInformation);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Temporarily disables emitting of event notifications (to all
+    /// subscribers, not just to the subscriber calling this method). Events
+    /// from the Subscription Manager itself are not disabled. This method can
+    /// be used if either a controller or the local device knows that it is
+    /// going to change the state of the device significantly, which could
+    /// lead to a notification storm of events. Invoking this method will
+    /// prevent the notification storm. The event '03e01 EventsDisabled' will
+    /// be raised to notify all controllers of the fact that events are
+    /// temporarily disabled. The subscription manager will start collecting
+    /// the object numbers of the objects that raise events, so that it can
+    /// pass a list of changed objects once the events are re-enabled. The
+    /// return value indicates if disabling events succeeded.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryDisableNotifications()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+
+      return response.status;
     }
 
     /// <summary>
@@ -25338,14 +32837,35 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task DisableNotifications()
     {
+      OcaStatus ret = await TryDisableNotifications();
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Re-enables the sending of event notifications to all subscribers. When
+    /// events are re-enabled, the subscription manager will raise the
+    /// SynchronizeState event, passing the list of objects that have changed
+    /// state. Subsequently, the subscription manager will transmit all
+    /// notifications as normal. If the connection to the controller that
+    /// invoked the DisableEvents() is lost, this method will be called
+    /// automatically to prevent the situation in which the raising of events
+    /// would never be re-enabled. The return value indicates if re-enabling
+    /// the event-based events succeeded.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryReEnableNotifications()
+    {
       Parameters p;
       p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
-
+      return response.status;
     }
 
     /// <summary>
@@ -25361,14 +32881,12 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task ReEnableNotifications()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+      OcaStatus ret = await TryReEnableNotifications();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
-
     }
 
     /// <summary>
@@ -25382,7 +32900,10 @@ namespace DeusO.AES70.Controller {
     /// parameters are all identical. The return value indicates whether the
     /// subscription succeeded. Added in v2 of this class, in AES70-2017.
     /// </summary>
-    public async Task AddPropertyChangeSubscription(System.UInt32 Emitter, OcaPropertyID Property, OcaMethod Subscriber, System.Byte[] SubscriberContext, OcaNotificationDeliveryMode NotificationDeliveryMode, System.Byte[] DestinationInformation)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryAddPropertyChangeSubscription(System.UInt32 Emitter, OcaPropertyID Property, OcaMethod Subscriber, System.Byte[] SubscriberContext, OcaNotificationDeliveryMode NotificationDeliveryMode, System.Byte[] DestinationInformation)
     {
       Parameters p;
       {
@@ -25409,10 +32930,28 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Adds a subscription to the PropertyChanged event in the object Emitter
+    /// for changes of the property Property. If the NotificationDeliveryMode
+    /// is Fast, the subscription is added for the session on which the
+    /// command came in. If a subscription identical to the one being
+    /// requested already exists, an additional one shall not be added. Two
+    /// subscriptions are identical if the Emitter, Property, Subscriber,
+    /// SubsciberContext, NotificationDeliveryMode, and DestinationInformation
+    /// parameters are all identical. The return value indicates whether the
+    /// subscription succeeded. Added in v2 of this class, in AES70-2017.
+    /// </summary>
+    public async Task AddPropertyChangeSubscription(System.UInt32 Emitter, OcaPropertyID Property, OcaMethod Subscriber, System.Byte[] SubscriberContext, OcaNotificationDeliveryMode NotificationDeliveryMode, System.Byte[] DestinationInformation)
+    {
+      OcaStatus ret = await TryAddPropertyChangeSubscription(Emitter, Property, Subscriber, SubscriberContext, NotificationDeliveryMode, DestinationInformation);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
@@ -25422,7 +32961,10 @@ namespace DeusO.AES70.Controller {
     /// indicates whether the subscription(s) was (were) successfully removed.
     /// Added in v2 of this class, in AES70-2017.
     /// </summary>
-    public async Task RemovePropertyChangeSubscription(System.UInt32 Emitter, OcaPropertyID Property, OcaMethod Subscriber)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryRemovePropertyChangeSubscription(System.UInt32 Emitter, OcaPropertyID Property, OcaMethod Subscriber)
     {
       Parameters p;
       {
@@ -25443,10 +32985,50 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Removes any subscription to a PropertyChanged event with the given
+    /// Emitter, Property, Subscriber, SubscriberContext,
+    /// NotificationDeliveryMode, and DestinationInformation. The return value
+    /// indicates whether the subscription(s) was (were) successfully removed.
+    /// Added in v2 of this class, in AES70-2017.
+    /// </summary>
+    public async Task RemovePropertyChangeSubscription(System.UInt32 Emitter, OcaPropertyID Property, OcaMethod Subscriber)
+    {
+      OcaStatus ret = await TryRemovePropertyChangeSubscription(Emitter, Property, Subscriber);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Returns maximum byte length of payload of subscriber context parameter
+    /// that this device supports. This returned value shall be either zero or
+    /// four. If the returned payload length is not zero, it shall be four. No
+    /// other values shall be allowed, and the returned value shall not change
+    /// once the device has initialized. NOTE: In AES70-2015, arbitrary
+    /// subscriber context lengths were allowed; this is no longer true.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetMaximumSubscriberContextLength()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt16 Max;
+      OCP1.DecodeUInt16(response.parameters.data, 0, out Max);
+      return Max;
     }
 
     /// <summary>
@@ -25459,17 +33041,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetMaximumSubscriberContextLength()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      var ret = await TryGetMaximumSubscriberContextLength();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt16 Max;
-      OCP1.DecodeUInt16(response.parameters.data, 0, out Max);
-      return Max;
+      return ret;
     }
 
 
@@ -25696,26 +33275,49 @@ namespace DeusO.AES70.Controller {
     /// the device. Return value indicates whether the value was successfully
     /// retrieved.
     /// </summary>
-    public async Task<OcaPowerState> GetState()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetState()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaPowerState State;
       OCP1.DecoderEnum8<OcaPowerState>(response.parameters.data, 0, out State);
       return State;
     }
 
     /// <summary>
+    /// Retrieve the value of property 03p01 State, the current power state of
+    /// the device. Return value indicates whether the value was successfully
+    /// retrieved.
+    /// </summary>
+    public async Task<OcaPowerState> GetState()
+    {
+      var ret = await TryGetState();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Change the device power state. The return value indicates whether the
     /// requested change has been successfully made.
     /// </summary>
-    public async Task SetState(OcaPowerState State)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetState(OcaPowerState State)
     {
       Parameters p;
       {
@@ -25732,10 +33334,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Change the device power state. The return value indicates whether the
+    /// requested change has been successfully made.
+    /// </summary>
+    public async Task SetState(OcaPowerState State)
+    {
+      OcaStatus ret = await TrySetState(State);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Retrieves list of object number(s) of all power supply(ies). Return
+    /// value indicates whether the data was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetPowerSupplies()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt32[] psuList;
+      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out psuList);
+      return psuList;
     }
 
     /// <summary>
@@ -25744,14 +33379,33 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetPowerSupplies()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      var ret = await TryGetPowerSupplies();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
+      return ret;
+    }
+
+    /// <summary>
+    /// Retrieves list of object number(s) of active power supply(ies). Return
+    /// value indicates whether the data was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetActivePowerSupplies()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
       System.UInt32[] psuList;
       OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out psuList);
       return psuList;
@@ -25763,17 +33417,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetActivePowerSupplies()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+      var ret = await TryGetActivePowerSupplies();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt32[] psuList;
-      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out psuList);
-      return psuList;
+      return ret;
     }
 
     /// <summary>
@@ -25783,7 +33434,10 @@ namespace DeusO.AES70.Controller {
     /// state. The return value indicates whether the requested exchange has
     /// been successfully made.
     /// </summary>
-    public async Task ExchangePowerSupply(System.UInt32 oldPsu, System.UInt32 newPsu, System.Boolean powerOffOld)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryExchangePowerSupply(System.UInt32 oldPsu, System.UInt32 newPsu, System.Boolean powerOffOld)
     {
       Parameters p;
       {
@@ -25804,10 +33458,46 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Deactivate one power supply and activate another. An option switch
+    /// indicates whether the previously active power supply is to be turned
+    /// off. If it is not turned off, it will be placed in the Unavailable
+    /// state. The return value indicates whether the requested exchange has
+    /// been successfully made.
+    /// </summary>
+    public async Task ExchangePowerSupply(System.UInt32 oldPsu, System.UInt32 newPsu, System.Boolean powerOffOld)
+    {
+      OcaStatus ret = await TryExchangePowerSupply(oldPsu, newPsu, powerOffOld);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the AutoState property. The return value indicates
+    /// whether the value was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetAutoState()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Boolean state;
+      OCP1.DecodeBoolean(response.parameters.data, 0, out state);
+      return state;
     }
 
     /// <summary>
@@ -25816,17 +33506,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetAutoState()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+      var ret = await TryGetAutoState();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Boolean state;
-      OCP1.DecodeBoolean(response.parameters.data, 0, out state);
-      return state;
+      return ret;
     }
 
 
@@ -26013,19 +33700,64 @@ namespace DeusO.AES70.Controller {
     /// device. Return value indicates whether the list was successfully
     /// retrieved. Deprecated as of OCA 1.2
     /// </summary>
-    public async Task<System.UInt32[]> GetNetworks()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetNetworks()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.UInt32[] Networks;
       OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out Networks);
       return Networks;
+    }
+
+    /// <summary>
+    /// Gets the list of object numbers of
+    /// <see cref="DeusO.AES70.Controller.OcaNetwork" /> instances in this
+    /// device. Return value indicates whether the list was successfully
+    /// retrieved. Deprecated as of OCA 1.2
+    /// </summary>
+    public async Task<System.UInt32[]> GetNetworks()
+    {
+      var ret = await TryGetNetworks();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the list of object numbers of
+    /// <see cref="DeusO.AES70.Controller.OcaStreamNetwork" /> instances in
+    /// this device. Return value indicates whether list was successfully
+    /// retrieved. Deprecated as of OCA 1.4.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetStreamNetworks()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt32[] StreamNetworks;
+      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out StreamNetworks);
+      return StreamNetworks;
     }
 
     /// <summary>
@@ -26036,17 +33768,38 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetStreamNetworks()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      var ret = await TryGetStreamNetworks();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt32[] StreamNetworks;
-      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out StreamNetworks);
-      return StreamNetworks;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the list of object numbers of
+    /// <see cref="DeusO.AES70.Controller.OcaControlNetwork" /> instances in
+    /// this device. Return value indicates whether list was successfully
+    /// retrieved. Introduced in version 1.4.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetControlNetworks()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt32[] ControlNetworks;
+      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out ControlNetworks);
+      return ControlNetworks;
     }
 
     /// <summary>
@@ -26057,17 +33810,38 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetControlNetworks()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      var ret = await TryGetControlNetworks();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt32[] ControlNetworks;
-      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out ControlNetworks);
-      return ControlNetworks;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the list of object numbers of
+    /// <see cref="DeusO.AES70.Controller.OcaMediaTransportNetwork" />
+    /// instances in this device. Return value indicates whether list was
+    /// successfully retrieved. Introduced in version 1.4.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetMediaTransportNetworks()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt32[] MediaTransportNetworks;
+      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out MediaTransportNetworks);
+      return MediaTransportNetworks;
     }
 
     /// <summary>
@@ -26078,17 +33852,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetMediaTransportNetworks()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+      var ret = await TryGetMediaTransportNetworks();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt32[] MediaTransportNetworks;
-      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out MediaTransportNetworks);
-      return MediaTransportNetworks;
+      return ret;
     }
 
 
@@ -26273,19 +34044,64 @@ namespace DeusO.AES70.Controller {
     /// device. Return value indicates whether list was successfully
     /// retrieved. Note: In AES70-2017, this method is deprecated.
     /// </summary>
-    public async Task<System.UInt32[]> GetClocks()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetClocks()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.UInt32[] Clocks;
       OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out Clocks);
       return Clocks;
+    }
+
+    /// <summary>
+    /// Gets the list of object numbers of
+    /// <see cref="DeusO.AES70.Controller.OcaMediaClock" /> instances in this
+    /// device. Return value indicates whether list was successfully
+    /// retrieved. Note: In AES70-2017, this method is deprecated.
+    /// </summary>
+    public async Task<System.UInt32[]> GetClocks()
+    {
+      var ret = await TryGetClocks();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the list of media clock types supported by
+    /// <see cref="DeusO.AES70.Controller.OcaMediaClock" /> objects in the
+    /// device. Return value indicates whether the list was successfully
+    /// retrieved. Note : In AES70-2017, this method is deprecated.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetMediaClockTypesSupported()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaMediaClockType[] MediaClockTypes;
+      OCP1.DecoderArray<OcaMediaClockType>(OCP1.DecoderEnum8<OcaMediaClockType>)(response.parameters.data, 0, out MediaClockTypes);
+      return MediaClockTypes;
     }
 
     /// <summary>
@@ -26296,17 +34112,38 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaMediaClockType[]> GetMediaClockTypesSupported()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      var ret = await TryGetMediaClockTypesSupported();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaMediaClockType[] MediaClockTypes;
-      OCP1.DecoderArray<OcaMediaClockType>(OCP1.DecoderEnum8<OcaMediaClockType>)(response.parameters.data, 0, out MediaClockTypes);
-      return MediaClockTypes;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the list of object numbers of
+    /// <see cref="DeusO.AES70.Controller.OcaMediaClock3" /> instances in this
+    /// device. Return value indicates whether list was successfully
+    /// retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetClock3s()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt32[] Clocks;
+      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out Clocks);
+      return Clocks;
     }
 
     /// <summary>
@@ -26317,17 +34154,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetClock3s()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      var ret = await TryGetClock3s();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt32[] Clocks;
-      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out Clocks);
-      return Clocks;
+      return ret;
     }
 
 
@@ -26502,7 +34336,10 @@ namespace DeusO.AES70.Controller {
     /// Adds a library to the device. Return value indicates whether the
     /// library was successfully added.
     /// </summary>
-    public async Task<OcaLibraryIdentifier> AddLibrary(OcaLibVolType Type)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryAddLibrary(OcaLibVolType Type)
     {
       Parameters p;
       {
@@ -26519,19 +34356,38 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaLibraryIdentifier Identifier;
       OcaLibraryIdentifier.OCP1Decode(response.parameters.data, 0, out Identifier);
       return Identifier;
     }
 
     /// <summary>
+    /// Adds a library to the device. Return value indicates whether the
+    /// library was successfully added.
+    /// </summary>
+    public async Task<OcaLibraryIdentifier> AddLibrary(OcaLibVolType Type)
+    {
+      var ret = await TryAddLibrary(Type);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Deletes a library from the device.
     /// </summary>
-    public async Task DeleteLibrary(System.UInt32 ID)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryDeleteLibrary(System.UInt32 ID)
     {
       Parameters p;
       {
@@ -26548,17 +34404,30 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Deletes a library from the device.
+    /// </summary>
+    public async Task DeleteLibrary(System.UInt32 ID)
+    {
+      OcaStatus ret = await TryDeleteLibrary(ID);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Returns the number of libraries of the given type that are
     /// instantiated in the device..
     /// </summary>
-    public async Task<System.UInt16> GetLibraryCount(OcaLibVolType Type)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetLibraryCount(OcaLibVolType Type)
     {
       Parameters p;
       {
@@ -26575,20 +34444,39 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.UInt16 Count;
       OCP1.DecodeUInt16(response.parameters.data, 0, out Count);
       return Count;
     }
 
     /// <summary>
+    /// Returns the number of libraries of the given type that are
+    /// instantiated in the device..
+    /// </summary>
+    public async Task<System.UInt16> GetLibraryCount(OcaLibVolType Type)
+    {
+      var ret = await TryGetLibraryCount(Type);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Returns the list of object numbers of libraries of libraries of the
     /// given type that are instantiated in the device.
     /// </summary>
-    public async Task<OcaLibraryIdentifier[]> GetLibraryList(OcaLibVolType Type)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetLibraryList(OcaLibVolType Type)
     {
       Parameters p;
       {
@@ -26605,13 +34493,51 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaLibraryIdentifier[] Libraries;
       OCP1.DecoderArray<OcaLibraryIdentifier>(OcaLibraryIdentifier.OCP1Decode)(response.parameters.data, 0, out Libraries);
       return Libraries;
+    }
+
+    /// <summary>
+    /// Returns the list of object numbers of libraries of libraries of the
+    /// given type that are instantiated in the device.
+    /// </summary>
+    public async Task<OcaLibraryIdentifier[]> GetLibraryList(OcaLibVolType Type)
+    {
+      var ret = await TryGetLibraryList(Type);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Return the identifier of the most recently applied patch. The return
+    /// value indicates whether the method succeeded.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetCurrentPatch()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaLibVolIdentifier ID;
+      OcaLibVolIdentifier.OCP1Decode(response.parameters.data, 0, out ID);
+      return ID;
     }
 
     /// <summary>
@@ -26620,23 +34546,23 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaLibVolIdentifier> GetCurrentPatch()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      var ret = await TryGetCurrentPatch();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaLibVolIdentifier ID;
-      OcaLibVolIdentifier.OCP1Decode(response.parameters.data, 0, out ID);
-      return ID;
+      return ret;
     }
 
     /// <summary>
     /// Apply a patch to the device.
     /// </summary>
-    public async Task ApplyPatch(OcaLibVolIdentifier ID)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryApplyPatch(OcaLibVolIdentifier ID)
     {
       Parameters p;
       {
@@ -26653,10 +34579,20 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Apply a patch to the device.
+    /// </summary>
+    public async Task ApplyPatch(OcaLibVolIdentifier ID)
+    {
+      OcaStatus ret = await TryApplyPatch(ID);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -26908,19 +34844,39 @@ namespace DeusO.AES70.Controller {
     /// value indicates whether value was successfully retrieved. This method
     /// is optional and deprecated.
     /// </summary>
-    public async Task<System.UInt64> GetDeviceTimeNTP()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetDeviceTimeNTP()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.UInt64 DeviceTime;
       OCP1.DecodeUInt64(response.parameters.data, 0, out DeviceTime);
       return DeviceTime;
+    }
+
+    /// <summary>
+    /// Get current value of device time-of-day clock in NTP format. Return
+    /// value indicates whether value was successfully retrieved. This method
+    /// is optional and deprecated.
+    /// </summary>
+    public async Task<System.UInt64> GetDeviceTimeNTP()
+    {
+      var ret = await TryGetDeviceTimeNTP();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
     /// <summary>
@@ -26929,7 +34885,10 @@ namespace DeusO.AES70.Controller {
     /// identified in property CurrentDeviceTimeSource. This method is
     /// optional and deprecated.
     /// </summary>
-    public async Task SetDeviceTimeNTP(System.UInt64 DeviceTime)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetDeviceTimeNTP(System.UInt64 DeviceTime)
     {
       Parameters p;
       {
@@ -26946,10 +34905,47 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets device time-of-day clock in NTP format. Return value indicates
+    /// whether value was successfully set. Not available if a time source is
+    /// identified in property CurrentDeviceTimeSource. This method is
+    /// optional and deprecated.
+    /// </summary>
+    public async Task SetDeviceTimeNTP(System.UInt64 DeviceTime)
+    {
+      OcaStatus ret = await TrySetDeviceTimeNTP(DeviceTime);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Returns list of object numbers of
+    /// <see cref="DeusO.AES70.Controller.OcaTimeSource" /> instances in this
+    /// device. Return value indicates whether list was successfully
+    /// retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetTimeSources()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt32[] TimeSourceONos;
+      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out TimeSourceONos);
+      return TimeSourceONos;
     }
 
     /// <summary>
@@ -26960,17 +34956,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetTimeSources()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      var ret = await TryGetTimeSources();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt32[] TimeSourceONos;
-      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out TimeSourceONos);
-      return TimeSourceONos;
+      return ret;
+    }
+
+    /// <summary>
+    /// Retrieves ONo of current time source object, or zero if none. Return
+    /// value indicates whether value was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetCurrentDeviceTimeSource()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt32 TimeSourceONo;
+      OCP1.DecodeUInt32(response.parameters.data, 0, out TimeSourceONo);
+      return TimeSourceONo;
     }
 
     /// <summary>
@@ -26979,24 +34994,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32> GetCurrentDeviceTimeSource()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+      var ret = await TryGetCurrentDeviceTimeSource();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt32 TimeSourceONo;
-      OCP1.DecodeUInt32(response.parameters.data, 0, out TimeSourceONo);
-      return TimeSourceONo;
+      return ret;
     }
 
     /// <summary>
     /// Sets ONo of current time source object, or zero if none. Return value
     /// indicates whether value was successfully retrieved.
     /// </summary>
-    public async Task SetCurrentDeviceTimeSource(System.UInt32 TimeSourceONo)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetCurrentDeviceTimeSource(System.UInt32 TimeSourceONo)
     {
       Parameters p;
       {
@@ -27013,10 +35028,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets ONo of current time source object, or zero if none. Return value
+    /// indicates whether value was successfully retrieved.
+    /// </summary>
+    public async Task SetCurrentDeviceTimeSource(System.UInt32 TimeSourceONo)
+    {
+      OcaStatus ret = await TrySetCurrentDeviceTimeSource(TimeSourceONo);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Get current value of device time-of-day clock in PTP format. Return
+    /// value indicates whether value was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetDeviceTimePTP()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaTimePTP DeviceTime;
+      OcaTimePTP.OCP1Decode(response.parameters.data, 0, out DeviceTime);
+      return DeviceTime;
     }
 
     /// <summary>
@@ -27025,17 +35073,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaTimePTP> GetDeviceTimePTP()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+      var ret = await TryGetDeviceTimePTP();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaTimePTP DeviceTime;
-      OcaTimePTP.OCP1Decode(response.parameters.data, 0, out DeviceTime);
-      return DeviceTime;
+      return ret;
     }
 
     /// <summary>
@@ -27043,7 +35088,10 @@ namespace DeusO.AES70.Controller {
     /// whether value was successfully set. Not available if a time source is
     /// identified in property CurrentDeviceTimeSource.
     /// </summary>
-    public async Task SetDeviceTimePTP(OcaTimePTP DeviceTime)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetDeviceTimePTP(OcaTimePTP DeviceTime)
     {
       Parameters p;
       {
@@ -27060,10 +35108,22 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets device time-of-day clock in PTP format. Return value indicates
+    /// whether value was successfully set. Not available if a time source is
+    /// identified in property CurrentDeviceTimeSource.
+    /// </summary>
+    public async Task SetDeviceTimePTP(OcaTimePTP DeviceTime)
+    {
+      OcaStatus ret = await TrySetDeviceTimePTP(DeviceTime);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -27241,7 +35301,10 @@ namespace DeusO.AES70.Controller {
     /// vice versa. All tasks running when Enable is called with parameter =
     /// FALSE are immediately aborted.
     /// </summary>
-    public async Task Enable(System.Boolean Enable)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryEnable(System.Boolean Enable)
     {
       Parameters p;
       {
@@ -27258,17 +35321,33 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Enables (parameter =TRUE) or disables (parameter = FALSE) the running
+    /// of tasks. Changes value of property State from Disabled to Enabled and
+    /// vice versa. All tasks running when Enable is called with parameter =
+    /// FALSE are immediately aborted.
+    /// </summary>
+    public async Task Enable(System.Boolean Enable)
+    {
+      OcaStatus ret = await TryEnable(Enable);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Controls all tasks in device. Return value indicates whether tasks
     /// were successfully controlled.
     /// </summary>
-    public async Task ControlAllTasks(OcaTaskCommand Command, System.Byte[] ApplicationTaskParameter)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryControlAllTasks(OcaTaskCommand Command, System.Byte[] ApplicationTaskParameter)
     {
       Parameters p;
       {
@@ -27287,17 +35366,31 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Controls all tasks in device. Return value indicates whether tasks
+    /// were successfully controlled.
+    /// </summary>
+    public async Task ControlAllTasks(OcaTaskCommand Command, System.Byte[] ApplicationTaskParameter)
+    {
+      OcaStatus ret = await TryControlAllTasks(Command, ApplicationTaskParameter);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Controls all tasks in the given group. Return value indicates whether
     /// tasks were successfully controlled.
     /// </summary>
-    public async Task ControlTaskGroup(System.UInt16 GroupID, OcaTaskCommand Command, System.Byte[] ApplicationTaskParameter)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryControlTaskGroup(System.UInt16 GroupID, OcaTaskCommand Command, System.Byte[] ApplicationTaskParameter)
     {
       Parameters p;
       {
@@ -27318,17 +35411,31 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Controls all tasks in the given group. Return value indicates whether
+    /// tasks were successfully controlled.
+    /// </summary>
+    public async Task ControlTaskGroup(System.UInt16 GroupID, OcaTaskCommand Command, System.Byte[] ApplicationTaskParameter)
+    {
+      OcaStatus ret = await TryControlTaskGroup(GroupID, Command, ApplicationTaskParameter);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Controls a specified task. Return value indicates whether tasks were
     /// successfully controlled.
     /// </summary>
-    public async Task ControlTask(System.UInt32 TaskID, OcaTaskCommand Command, System.Byte[] ApplicationTaskParameter)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryControlTask(System.UInt32 TaskID, OcaTaskCommand Command, System.Byte[] ApplicationTaskParameter)
     {
       Parameters p;
       {
@@ -27349,10 +35456,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Controls a specified task. Return value indicates whether tasks were
+    /// successfully controlled.
+    /// </summary>
+    public async Task ControlTask(System.UInt32 TaskID, OcaTaskCommand Command, System.Byte[] ApplicationTaskParameter)
+    {
+      OcaStatus ret = await TryControlTask(TaskID, Command, ApplicationTaskParameter);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets value of property State. Return value indicates whether value was
+    /// successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetState()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaTaskManagerState State;
+      OCP1.DecoderEnum8<OcaTaskManagerState>(response.parameters.data, 0, out State);
+      return State;
     }
 
     /// <summary>
@@ -27361,32 +35501,32 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaTaskManagerState> GetState()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      var ret = await TryGetState();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaTaskManagerState State;
-      OCP1.DecoderEnum8<OcaTaskManagerState>(response.parameters.data, 0, out State);
-      return State;
+      return ret;
     }
 
     /// <summary>
     /// This was not documented in the OCA standard.
     /// </summary>
-    public async Task<OcaTaskStatus> GetTaskStatuses()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetTaskStatuses()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaTaskStatus Statuses;
       OcaTaskStatus.OCP1Decode(response.parameters.data, 0, out Statuses);
       return Statuses;
@@ -27395,7 +35535,25 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// This was not documented in the OCA standard.
     /// </summary>
-    public async Task<OcaTaskStatus> GetTaskStatus(System.UInt32 TaskID)
+    public async Task<OcaTaskStatus> GetTaskStatuses()
+    {
+      var ret = await TryGetTaskStatuses();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetTaskStatus(System.UInt32 TaskID)
     {
       Parameters p;
       {
@@ -27412,13 +35570,28 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaTaskStatus Status;
       OcaTaskStatus.OCP1Decode(response.parameters.data, 0, out Status);
       return Status;
+    }
+
+    /// <summary>
+    /// This was not documented in the OCA standard.
+    /// </summary>
+    public async Task<OcaTaskStatus> GetTaskStatus(System.UInt32 TaskID)
+    {
+      var ret = await TryGetTaskStatus(TaskID);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
     /// <summary>
@@ -27427,7 +35600,10 @@ namespace DeusO.AES70.Controller {
     /// filled in. Initial task state is set to Disabled. Return value
     /// indicates whether Task was successfully created.
     /// </summary>
-    public async Task<OcaTask> AddTask(OcaTask Task)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryAddTask(OcaTask Task)
     {
       Parameters p;
       {
@@ -27444,13 +35620,53 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaTask Task_;
       OcaTask.OCP1Decode(response.parameters.data, 0, out Task_);
       return Task_;
+    }
+
+    /// <summary>
+    /// Creates a Task. Parameters of the new Task are given in the Task
+    /// parameter; device returns the same parameter with the new Task ID
+    /// filled in. Initial task state is set to Disabled. Return value
+    /// indicates whether Task was successfully created.
+    /// </summary>
+    public async Task<OcaTask> AddTask(OcaTask Task)
+    {
+      var ret = await TryAddTask(Task);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets map of Tasks in the device. Return value indicates whether map
+    /// was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetTasks()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      Dictionary<System.UInt32, OcaTask> Tasks;
+      OCP1.DecoderMap<System.UInt32, OcaTask>(OCP1.DecodeUInt32, OcaTask.OCP1Decode)(response.parameters.data, 0, out Tasks);
+      return Tasks;
     }
 
     /// <summary>
@@ -27459,24 +35675,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Dictionary<System.UInt32, OcaTask>> GetTasks()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+      var ret = await TryGetTasks();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      Dictionary<System.UInt32, OcaTask> Tasks;
-      OCP1.DecoderMap<System.UInt32, OcaTask>(OCP1.DecodeUInt32, OcaTask.OCP1Decode)(response.parameters.data, 0, out Tasks);
-      return Tasks;
+      return ret;
     }
 
     /// <summary>
     /// Retrieves a Task. Return value indicates whether Task was successfully
     /// retrieved.
     /// </summary>
-    public async Task<OcaTask> GetTask(System.UInt32 ID)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetTask(System.UInt32 ID)
     {
       Parameters p;
       {
@@ -27493,20 +35709,39 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaTask Task;
       OcaTask.OCP1Decode(response.parameters.data, 0, out Task);
       return Task;
     }
 
     /// <summary>
+    /// Retrieves a Task. Return value indicates whether Task was successfully
+    /// retrieved.
+    /// </summary>
+    public async Task<OcaTask> GetTask(System.UInt32 ID)
+    {
+      var ret = await TryGetTask(ID);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Updates a Task. Return value indicates whether Task was successfully
     /// updated.
     /// </summary>
-    public async Task SetTask(System.UInt32 ID, OcaTask Task)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetTask(System.UInt32 ID, OcaTask Task)
     {
       Parameters p;
       {
@@ -27525,17 +35760,31 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Updates a Task. Return value indicates whether Task was successfully
+    /// updated.
+    /// </summary>
+    public async Task SetTask(System.UInt32 ID, OcaTask Task)
+    {
+      OcaStatus ret = await TrySetTask(ID, Task);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Deletes a task. Return value indicates whether task was successfully
     /// deleted. Method fails with status=ProcessingFailed if task is running.
     /// </summary>
-    public async Task DeleteTask(System.UInt32 ID)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryDeleteTask(System.UInt32 ID)
     {
       Parameters p;
       {
@@ -27552,10 +35801,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Deletes a task. Return value indicates whether task was successfully
+    /// deleted. Method fails with status=ProcessingFailed if task is running.
+    /// </summary>
+    public async Task DeleteTask(System.UInt32 ID)
+    {
+      OcaStatus ret = await TryDeleteTask(ID);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -27778,16 +36038,57 @@ namespace DeusO.AES70.Controller {
     /// Retrieves the map of available encoding schemes, indexed by scheme ID.
     /// Return value indicates success of the retrieval.
     /// </summary>
-    public async Task<Dictionary<System.UInt16, System.String>> GetAvailableEncodingSchemes()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetAvailableEncodingSchemes()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      Dictionary<System.UInt16, System.String> Schemes;
+      OCP1.DecoderMap<System.UInt16, System.String>(OCP1.DecodeUInt16, OCP1.DecodeString)(response.parameters.data, 0, out Schemes);
+      return Schemes;
+    }
+
+    /// <summary>
+    /// Retrieves the map of available encoding schemes, indexed by scheme ID.
+    /// Return value indicates success of the retrieval.
+    /// </summary>
+    public async Task<Dictionary<System.UInt16, System.String>> GetAvailableEncodingSchemes()
+    {
+      var ret = await TryGetAvailableEncodingSchemes();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
+      return ret;
+    }
+
+    /// <summary>
+    /// Retrieves the map of available decoding schemes, indexed by scheme ID.
+    /// Return value indicates success of the retrieval.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetAvailableDecodingSchemes()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
       Dictionary<System.UInt16, System.String> Schemes;
       OCP1.DecoderMap<System.UInt16, System.String>(OCP1.DecodeUInt16, OCP1.DecodeString)(response.parameters.data, 0, out Schemes);
       return Schemes;
@@ -27799,17 +36100,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Dictionary<System.UInt16, System.String>> GetAvailableDecodingSchemes()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      var ret = await TryGetAvailableDecodingSchemes();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      Dictionary<System.UInt16, System.String> Schemes;
-      OCP1.DecoderMap<System.UInt16, System.String>(OCP1.DecodeUInt16, OCP1.DecodeString)(response.parameters.data, 0, out Schemes);
-      return Schemes;
+      return ret;
     }
 
 
@@ -27976,7 +36274,10 @@ namespace DeusO.AES70.Controller {
     /// Retrieves a text description of the given object's lock status. Return
     /// value indicates success of the retrieval.
     /// </summary>
-    public async Task<System.String> GetLockStatus(System.UInt32 ONo)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetLockStatus(System.UInt32 ONo)
     {
       Parameters p;
       {
@@ -27993,13 +36294,29 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.String StatusDescription;
       OCP1.DecodeString(response.parameters.data, 0, out StatusDescription);
       return StatusDescription;
+    }
+
+    /// <summary>
+    /// Retrieves a text description of the given object's lock status. Return
+    /// value indicates success of the retrieval.
+    /// </summary>
+    public async Task<System.String> GetLockStatus(System.UInt32 ONo)
+    {
+      var ret = await TryGetLockStatus(ONo);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
 
@@ -28180,7 +36497,10 @@ namespace DeusO.AES70.Controller {
     /// connector this channel can be found. Return status indicates success
     /// of operation.
     /// </summary>
-    public async Task AddToConnector(System.UInt32 Connector, System.UInt16 Index)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryAddToConnector(System.UInt32 Connector, System.UInt16 Index)
     {
       Parameters p;
       {
@@ -28199,10 +36519,46 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Adds the object number of the stream connector object to which this
+    /// media port belongs, and specifies on what index of the stream
+    /// connector this channel can be found. Return status indicates success
+    /// of operation.
+    /// </summary>
+    public async Task AddToConnector(System.UInt32 Connector, System.UInt16 Index)
+    {
+      OcaStatus ret = await TryAddToConnector(Connector, Index);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the object number of the stream connector object to which this
+    /// media port belongs, if any. If port does not belong to a stream
+    /// connector, returns zero. Return status indicates success of operation.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetConnectorPins()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      Dictionary<System.UInt32, System.UInt16> ConnectorPins;
+      OCP1.DecoderMap<System.UInt32, System.UInt16>(OCP1.DecodeUInt32, OCP1.DecodeUInt16)(response.parameters.data, 0, out ConnectorPins);
+      return ConnectorPins;
     }
 
     /// <summary>
@@ -28212,17 +36568,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Dictionary<System.UInt32, System.UInt16>> GetConnectorPins()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      var ret = await TryGetConnectorPins();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      Dictionary<System.UInt32, System.UInt16> ConnectorPins;
-      OCP1.DecoderMap<System.UInt32, System.UInt16>(OCP1.DecodeUInt32, OCP1.DecodeUInt16)(response.parameters.data, 0, out ConnectorPins);
-      return ConnectorPins;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the value of the IDAdvertised property. Return status indicates
+    /// success of operation.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetIDAdvertised()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Byte[] IDAdvertised;
+      OCP1.DecodeBlob(response.parameters.data, 0, out IDAdvertised);
+      return IDAdvertised;
     }
 
     /// <summary>
@@ -28231,17 +36606,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Byte[]> GetIDAdvertised()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
+      var ret = await TryGetIDAdvertised();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Byte[] IDAdvertised;
-      OCP1.DecodeBlob(response.parameters.data, 0, out IDAdvertised);
-      return IDAdvertised;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the object number of the stream network object to which this
+    /// media port belongs. Return status indicates success of operation.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetNetwork()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt32 Network;
+      OCP1.DecodeUInt32(response.parameters.data, 0, out Network);
+      return Network;
     }
 
     /// <summary>
@@ -28250,17 +36644,38 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32> GetNetwork()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      var ret = await TryGetNetwork();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt32 Network;
-      OCP1.DecodeUInt32(response.parameters.data, 0, out Network);
-      return Network;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the remote channel ID to which this channel is connected. Empty
+    /// if the channel is not connected (at least not directly to another
+    /// channel). For stream-oriented connection management this functionality
+    /// is not used (i.e. the remote channel ID will always be empty).
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetRemoteChannelID()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Byte[] RemoteChannelID;
+      OCP1.DecodeBlob(response.parameters.data, 0, out RemoteChannelID);
+      return RemoteChannelID;
     }
 
     /// <summary>
@@ -28271,17 +36686,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Byte[]> GetRemoteChannelID()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
+      var ret = await TryGetRemoteChannelID();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Byte[] RemoteChannelID;
-      OCP1.DecodeBlob(response.parameters.data, 0, out RemoteChannelID);
-      return RemoteChannelID;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the value of the SourceOrSink property. Return status indicates
+    /// success of operation.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSourceOrSink()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaNetworkMediaSourceOrSink SourceOrSink;
+      OCP1.DecoderEnum8<OcaNetworkMediaSourceOrSink>(response.parameters.data, 0, out SourceOrSink);
+      return SourceOrSink;
     }
 
     /// <summary>
@@ -28290,17 +36724,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkMediaSourceOrSink> GetSourceOrSink()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
+      var ret = await TryGetSourceOrSink();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaNetworkMediaSourceOrSink SourceOrSink;
-      OCP1.DecoderEnum8<OcaNetworkMediaSourceOrSink>(response.parameters.data, 0, out SourceOrSink);
-      return SourceOrSink;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the value of the Status property. Return status indicates success
+    /// of operation.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetStatus()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaNetworkSignalChannelStatus Status;
+      OCP1.DecoderEnum8<OcaNetworkSignalChannelStatus>(response.parameters.data, 0, out Status);
+      return Status;
     }
 
     /// <summary>
@@ -28309,24 +36762,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkSignalChannelStatus> GetStatus()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+      var ret = await TryGetStatus();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaNetworkSignalChannelStatus Status;
-      OCP1.DecoderEnum8<OcaNetworkSignalChannelStatus>(response.parameters.data, 0, out Status);
-      return Status;
+      return ret;
     }
 
     /// <summary>
     /// Removes this channel from the passed stream connector. Return status
     /// indicates success of operation.
     /// </summary>
-    public async Task RemoveFromConnector(System.UInt32 Connector)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryRemoveFromConnector(System.UInt32 Connector)
     {
       Parameters p;
       {
@@ -28343,17 +36796,31 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Removes this channel from the passed stream connector. Return status
+    /// indicates success of operation.
+    /// </summary>
+    public async Task RemoveFromConnector(System.UInt32 Connector)
+    {
+      OcaStatus ret = await TryRemoveFromConnector(Connector);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
     /// Sets the value of the IDAdvertised property. Return status indicates
     /// success of operation.
     /// </summary>
-    public async Task SetIDAdvertised(System.Byte[] IDAdvertised)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetIDAdvertised(System.Byte[] IDAdvertised)
     {
       Parameters p;
       {
@@ -28370,10 +36837,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the IDAdvertised property. Return status indicates
+    /// success of operation.
+    /// </summary>
+    public async Task SetIDAdvertised(System.Byte[] IDAdvertised)
+    {
+      OcaStatus ret = await TrySetIDAdvertised(IDAdvertised);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
@@ -28381,7 +36859,10 @@ namespace DeusO.AES70.Controller {
     /// media port belongs. Return status indicates success of operation. Only
     /// implemented for reconfigurable devices.
     /// </summary>
-    public async Task SetNetwork(System.UInt32 Network)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetNetwork(System.UInt32 Network)
     {
       Parameters p;
       {
@@ -28398,10 +36879,22 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the object number of the stream network object to which this
+    /// media port belongs. Return status indicates success of operation. Only
+    /// implemented for reconfigurable devices.
+    /// </summary>
+    public async Task SetNetwork(System.UInt32 Network)
+    {
+      OcaStatus ret = await TrySetNetwork(Network);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
@@ -28411,7 +36904,10 @@ namespace DeusO.AES70.Controller {
     /// Clearing the remote channel ID (i.e. tearing down the connection) can
     /// be done by passing an empty remote channel ID as parameter.
     /// </summary>
-    public async Task SetRemoteChannelID(System.Byte[] RemoteChannelID)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetRemoteChannelID(System.Byte[] RemoteChannelID)
     {
       Parameters p;
       {
@@ -28428,10 +36924,24 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the remote channel ID to which this channel must be connected.
+    /// Only used for channel-oriented connection management. For
+    /// stream-oriented connection management this method is not used.
+    /// Clearing the remote channel ID (i.e. tearing down the connection) can
+    /// be done by passing an empty remote channel ID as parameter.
+    /// </summary>
+    public async Task SetRemoteChannelID(System.Byte[] RemoteChannelID)
+    {
+      OcaStatus ret = await TrySetRemoteChannelID(RemoteChannelID);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
@@ -28630,19 +37140,60 @@ namespace DeusO.AES70.Controller {
     /// Gets the network's link type (wired Ethernet, USB, etc.). Return
     /// status indicates whether the operation was successful.
     /// </summary>
-    public async Task<OcaNetworkLinkType> GetLinkType()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetLinkType()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaNetworkLinkType Type;
       OCP1.DecoderEnum8<OcaNetworkLinkType>(response.parameters.data, 0, out Type);
       return Type;
+    }
+
+    /// <summary>
+    /// Gets the network's link type (wired Ethernet, USB, etc.). Return
+    /// status indicates whether the operation was successful.
+    /// </summary>
+    public async Task<OcaNetworkLinkType> GetLinkType()
+    {
+      var ret = await TryGetLinkType();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the network's IDAdvertised. Return status indicates whether the
+    /// operation was successful.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetIDAdvertised()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Byte[] Name;
+      OCP1.DecodeBlob(response.parameters.data, 0, out Name);
+      return Name;
     }
 
     /// <summary>
@@ -28651,24 +37202,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Byte[]> GetIDAdvertised()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      var ret = await TryGetIDAdvertised();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Byte[] Name;
-      OCP1.DecodeBlob(response.parameters.data, 0, out Name);
-      return Name;
+      return ret;
     }
 
     /// <summary>
     /// Sets the network's IDAdvertised. Return status indicates whether the
     /// operation was successful.
     /// </summary>
-    public async Task SetIDAdvertised(System.Byte[] Name)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetIDAdvertised(System.Byte[] Name)
     {
       Parameters p;
       {
@@ -28685,10 +37236,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the network's IDAdvertised. Return status indicates whether the
+    /// operation was successful.
+    /// </summary>
+    public async Task SetIDAdvertised(System.Byte[] Name)
+    {
+      OcaStatus ret = await TrySetIDAdvertised(Name);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the network's ControlProtocol property. Return status indicates
+    /// whether the operation was successful.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetControlProtocol()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaNetworkControlProtocol Protocol;
+      OCP1.DecoderEnum8<OcaNetworkControlProtocol>(response.parameters.data, 0, out Protocol);
+      return Protocol;
     }
 
     /// <summary>
@@ -28697,16 +37281,35 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkControlProtocol> GetControlProtocol()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+      var ret = await TryGetControlProtocol();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaNetworkControlProtocol Protocol;
-      OCP1.DecoderEnum8<OcaNetworkControlProtocol>(response.parameters.data, 0, out Protocol);
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the network's MediaProtocol property. This is a deprecated method
+    /// that always returns the value NONE.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetMediaProtocol()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaNetworkMediaProtocol Protocol;
+      OCP1.DecoderEnum8<OcaNetworkMediaProtocol>(response.parameters.data, 0, out Protocol);
       return Protocol;
     }
 
@@ -28716,17 +37319,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkMediaProtocol> GetMediaProtocol()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      var ret = await TryGetMediaProtocol();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaNetworkMediaProtocol Protocol;
-      OCP1.DecoderEnum8<OcaNetworkMediaProtocol>(response.parameters.data, 0, out Protocol);
-      return Protocol;
+      return ret;
+    }
+
+    /// <summary>
+    /// Retrieves the network's status. Return status indicates whether the
+    /// status was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetStatus()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaNetworkStatus Status;
+      OCP1.DecoderEnum8<OcaNetworkStatus>(response.parameters.data, 0, out Status);
+      return Status;
     }
 
     /// <summary>
@@ -28735,16 +37357,35 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkStatus> GetStatus()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+      var ret = await TryGetStatus();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaNetworkStatus Status;
-      OCP1.DecoderEnum8<OcaNetworkStatus>(response.parameters.data, 0, out Status);
+      return ret;
+    }
+
+    /// <summary>
+    /// Retrieves network error statistics counter values. Return status
+    /// indicates whether the values were successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetStatistics()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaNetworkStatistics Status;
+      OcaNetworkStatistics.OCP1Decode(response.parameters.data, 0, out Status);
       return Status;
     }
 
@@ -28754,17 +37395,30 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkStatistics> GetStatistics()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      var ret = await TryGetStatistics();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaNetworkStatistics Status;
-      OcaNetworkStatistics.OCP1Decode(response.parameters.data, 0, out Status);
-      return Status;
+      return ret;
+    }
+
+    /// <summary>
+    /// Resets network error statistics counters. Return status indicates
+    /// whether the counters were successfully reset.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryResetStatistics()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
+
+      return response.status;
     }
 
     /// <summary>
@@ -28773,14 +37427,34 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task ResetStatistics()
     {
+      OcaStatus ret = await TryResetStatistics();
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the list of system interface IDs that this network is using.
+    /// Return status indicates success of the operation.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSystemInterfaces()
+    {
       Parameters p;
       p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
+      OcaNetworkSystemInterfaceID[] Interfaces;
+      OCP1.DecoderArray<OcaNetworkSystemInterfaceID>(OcaNetworkSystemInterfaceID.OCP1Decode)(response.parameters.data, 0, out Interfaces);
+      return Interfaces;
     }
 
     /// <summary>
@@ -28789,17 +37463,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkSystemInterfaceID[]> GetSystemInterfaces()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+      var ret = await TryGetSystemInterfaces();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaNetworkSystemInterfaceID[] Interfaces;
-      OCP1.DecoderArray<OcaNetworkSystemInterfaceID>(OcaNetworkSystemInterfaceID.OCP1Decode)(response.parameters.data, 0, out Interfaces);
-      return Interfaces;
+      return ret;
     }
 
     /// <summary>
@@ -28807,7 +37478,10 @@ namespace DeusO.AES70.Controller {
     /// Return status indicates success of the operation. This method is not
     /// implemented by all network implementations.
     /// </summary>
-    public async Task SetSystemInterfaces(OcaNetworkSystemInterfaceID[] Interfaces)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSystemInterfaces(OcaNetworkSystemInterfaceID[] Interfaces)
     {
       Parameters p;
       {
@@ -28824,10 +37498,44 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the list of system interface IDs that this network will use.
+    /// Return status indicates success of the operation. This method is not
+    /// implemented by all network implementations.
+    /// </summary>
+    public async Task SetSystemInterfaces(OcaNetworkSystemInterfaceID[] Interfaces)
+    {
+      OcaStatus ret = await TrySetSystemInterfaces(Interfaces);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Deprecated method. Always returns status INVALID_REQUEST. Media
+    /// transport is now managed by the class OcaStreamNetwork.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetMediaPorts()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt32[] Ports;
+      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out Ports);
+      return Ports;
     }
 
     /// <summary>
@@ -28836,17 +37544,29 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetMediaPorts()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+      var ret = await TryGetMediaPorts();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt32[] Ports;
-      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out Ports);
-      return Ports;
+      return ret;
+    }
+
+    /// <summary>
+    /// Start up this network.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryStartup()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
+
+      return response.status;
     }
 
     /// <summary>
@@ -28854,14 +37574,27 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task Startup()
     {
+      OcaStatus ret = await TryStartup();
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Shut down this network.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryShutdown()
+    {
       Parameters p;
       p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
-
+      return response.status;
     }
 
     /// <summary>
@@ -28869,14 +37602,12 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task Shutdown()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
+      OcaStatus ret = await TryShutdown();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
-
     }
 
 
@@ -29087,19 +37818,38 @@ namespace DeusO.AES70.Controller {
     /// Gets the value of the Type property. The return value indicates
     /// whether the value was successfully retrieved.
     /// </summary>
-    public async Task<OcaMediaClockType> GetMediaClockType()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetMediaClockType()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaMediaClockType Type;
       OCP1.DecoderEnum8<OcaMediaClockType>(response.parameters.data, 0, out Type);
       return Type;
+    }
+
+    /// <summary>
+    /// Gets the value of the Type property. The return value indicates
+    /// whether the value was successfully retrieved.
+    /// </summary>
+    public async Task<OcaMediaClockType> GetMediaClockType()
+    {
+      var ret = await TryGetMediaClockType();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
     }
 
     /// <summary>
@@ -29107,7 +37857,10 @@ namespace DeusO.AES70.Controller {
     /// whether the value was successfully set. Optional method, may not be
     /// supported in all implementations.
     /// </summary>
-    public async Task SetType(OcaMediaClockType Type)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetType(OcaMediaClockType Type)
     {
       Parameters p;
       {
@@ -29124,10 +37877,44 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the Type property. The return value indicates
+    /// whether the value was successfully set. Optional method, may not be
+    /// supported in all implementations.
+    /// </summary>
+    public async Task SetType(OcaMediaClockType Type)
+    {
+      OcaStatus ret = await TrySetType(Type);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the DomainID property. The return value indicates
+    /// whether the value was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetDomainID()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt16 ID;
+      OCP1.DecodeUInt16(response.parameters.data, 0, out ID);
+      return ID;
     }
 
     /// <summary>
@@ -29136,17 +37923,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetDomainID()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      var ret = await TryGetDomainID();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt16 ID;
-      OCP1.DecodeUInt16(response.parameters.data, 0, out ID);
-      return ID;
+      return ret;
     }
 
     /// <summary>
@@ -29154,7 +37938,10 @@ namespace DeusO.AES70.Controller {
     /// whether the value was successfully set. Optional method, may not be
     /// supported in all implementations.
     /// </summary>
-    public async Task SetDomainID(System.UInt16 ID)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetDomainID(System.UInt16 ID)
     {
       Parameters p;
       {
@@ -29171,10 +37958,44 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the DomainID property. The return value indicates
+    /// whether the value was successfully set. Optional method, may not be
+    /// supported in all implementations.
+    /// </summary>
+    public async Task SetDomainID(System.UInt16 ID)
+    {
+      OcaStatus ret = await TrySetDomainID(ID);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the list of supported sampling rates. The return value indicates
+    /// whether the list was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSupportedRates()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaMediaClockRate[] ID;
+      OCP1.DecoderArray<OcaMediaClockRate>(OcaMediaClockRate.OCP1Decode)(response.parameters.data, 0, out ID);
+      return ID;
     }
 
     /// <summary>
@@ -29183,17 +38004,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaMediaClockRate[]> GetSupportedRates()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      var ret = await TryGetSupportedRates();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaMediaClockRate[] ID;
-      OCP1.DecoderArray<OcaMediaClockRate>(OcaMediaClockRate.OCP1Decode)(response.parameters.data, 0, out ID);
-      return ID;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the current sampling rate. The return value indicates whether the
+    /// value was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetCurrentRate()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaMediaClockRate rate;
+      OcaMediaClockRate.OCP1Decode(response.parameters.data, 0, out rate);
+      return rate;
     }
 
     /// <summary>
@@ -29202,24 +38042,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaMediaClockRate> GetCurrentRate()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+      var ret = await TryGetCurrentRate();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaMediaClockRate rate;
-      OcaMediaClockRate.OCP1Decode(response.parameters.data, 0, out rate);
-      return rate;
+      return ret;
     }
 
     /// <summary>
     /// Sets the sampling rate. The return value indicates whether the rate
     /// was successfully set.
     /// </summary>
-    public async Task SetCurrentRate(OcaMediaClockRate rate)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetCurrentRate(OcaMediaClockRate rate)
     {
       Parameters p;
       {
@@ -29236,10 +38076,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the sampling rate. The return value indicates whether the rate
+    /// was successfully set.
+    /// </summary>
+    public async Task SetCurrentRate(OcaMediaClockRate rate)
+    {
+      OcaStatus ret = await TrySetCurrentRate(rate);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the current media clock lock state. The return value indicates
+    /// whether the value was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetLockState()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaMediaClockLockState state;
+      OCP1.DecoderEnum8<OcaMediaClockLockState>(response.parameters.data, 0, out state);
+      return state;
     }
 
     /// <summary>
@@ -29248,17 +38121,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaMediaClockLockState> GetLockState()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
+      var ret = await TryGetLockState();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaMediaClockLockState state;
-      OCP1.DecoderEnum8<OcaMediaClockLockState>(response.parameters.data, 0, out state);
-      return state;
+      return ret;
     }
 
 
@@ -29438,19 +38308,60 @@ namespace DeusO.AES70.Controller {
     /// Gets the network's link type (wired Ethernet, USB, etc.). Return
     /// status indicates whether the operation was successful.
     /// </summary>
-    public async Task<OcaNetworkLinkType> GetLinkType()
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetLinkType()
     {
       Parameters p;
       p = new Parameters();
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       OcaNetworkLinkType Type;
       OCP1.DecoderEnum8<OcaNetworkLinkType>(response.parameters.data, 0, out Type);
       return Type;
+    }
+
+    /// <summary>
+    /// Gets the network's link type (wired Ethernet, USB, etc.). Return
+    /// status indicates whether the operation was successful.
+    /// </summary>
+    public async Task<OcaNetworkLinkType> GetLinkType()
+    {
+      var ret = await TryGetLinkType();
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the network's IDAdvertised. Return status indicates whether the
+    /// operation was successful.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetIDAdvertised()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Byte[] Name;
+      OCP1.DecodeBlob(response.parameters.data, 0, out Name);
+      return Name;
     }
 
     /// <summary>
@@ -29459,24 +38370,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Byte[]> GetIDAdvertised()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
+      var ret = await TryGetIDAdvertised();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Byte[] Name;
-      OCP1.DecodeBlob(response.parameters.data, 0, out Name);
-      return Name;
+      return ret;
     }
 
     /// <summary>
     /// Sets the network's IDAdvertised. Return status indicates whether the
     /// operation was successful.
     /// </summary>
-    public async Task SetIDAdvertised(System.Byte[] Name)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetIDAdvertised(System.Byte[] Name)
     {
       Parameters p;
       {
@@ -29493,10 +38404,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the network's IDAdvertised. Return status indicates whether the
+    /// operation was successful.
+    /// </summary>
+    public async Task SetIDAdvertised(System.Byte[] Name)
+    {
+      OcaStatus ret = await TrySetIDAdvertised(Name);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the network's ControlProtocol property. Return status indicates
+    /// whether the operation was successful.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetControlProtocol()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaNetworkControlProtocol Protocol;
+      OCP1.DecoderEnum8<OcaNetworkControlProtocol>(response.parameters.data, 0, out Protocol);
+      return Protocol;
     }
 
     /// <summary>
@@ -29505,16 +38449,35 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkControlProtocol> GetControlProtocol()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
+      var ret = await TryGetControlProtocol();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaNetworkControlProtocol Protocol;
-      OCP1.DecoderEnum8<OcaNetworkControlProtocol>(response.parameters.data, 0, out Protocol);
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the network's MediaProtocol property. Return status indicates
+    /// whether the operation was successful.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetMediaProtocol()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaNetworkMediaProtocol Protocol;
+      OCP1.DecoderEnum8<OcaNetworkMediaProtocol>(response.parameters.data, 0, out Protocol);
       return Protocol;
     }
 
@@ -29524,17 +38487,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkMediaProtocol> GetMediaProtocol()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      var ret = await TryGetMediaProtocol();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaNetworkMediaProtocol Protocol;
-      OCP1.DecoderEnum8<OcaNetworkMediaProtocol>(response.parameters.data, 0, out Protocol);
-      return Protocol;
+      return ret;
+    }
+
+    /// <summary>
+    /// Retrieves the network's status. Return status indicates whether the
+    /// status was successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetStatus()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaNetworkStatus Status;
+      OCP1.DecoderEnum8<OcaNetworkStatus>(response.parameters.data, 0, out Status);
+      return Status;
     }
 
     /// <summary>
@@ -29543,16 +38525,35 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkStatus> GetStatus()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
+      var ret = await TryGetStatus();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaNetworkStatus Status;
-      OCP1.DecoderEnum8<OcaNetworkStatus>(response.parameters.data, 0, out Status);
+      return ret;
+    }
+
+    /// <summary>
+    /// Retrieves network error statistics counter values. Return status
+    /// indicates whether the values were successfully retrieved.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetStatistics()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaNetworkStatistics Status;
+      OcaNetworkStatistics.OCP1Decode(response.parameters.data, 0, out Status);
       return Status;
     }
 
@@ -29562,17 +38563,30 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkStatistics> GetStatistics()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
+      var ret = await TryGetStatistics();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaNetworkStatistics Status;
-      OcaNetworkStatistics.OCP1Decode(response.parameters.data, 0, out Status);
-      return Status;
+      return ret;
+    }
+
+    /// <summary>
+    /// Resets network error statistics counters. Return status indicates
+    /// whether the counters were successfully reset.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryResetStatistics()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
+
+      return response.status;
     }
 
     /// <summary>
@@ -29581,14 +38595,34 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task ResetStatistics()
     {
+      OcaStatus ret = await TryResetStatistics();
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the list of system interface IDs that this network is using.
+    /// Return status indicates success of the operation.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSystemInterfaces()
+    {
       Parameters p;
       p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
+      OcaNetworkSystemInterfaceID[] Interfaces;
+      OCP1.DecoderArray<OcaNetworkSystemInterfaceID>(OcaNetworkSystemInterfaceID.OCP1Decode)(response.parameters.data, 0, out Interfaces);
+      return Interfaces;
     }
 
     /// <summary>
@@ -29597,17 +38631,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkSystemInterfaceID[]> GetSystemInterfaces()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+      var ret = await TryGetSystemInterfaces();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaNetworkSystemInterfaceID[] Interfaces;
-      OCP1.DecoderArray<OcaNetworkSystemInterfaceID>(OcaNetworkSystemInterfaceID.OCP1Decode)(response.parameters.data, 0, out Interfaces);
-      return Interfaces;
+      return ret;
     }
 
     /// <summary>
@@ -29615,7 +38646,10 @@ namespace DeusO.AES70.Controller {
     /// Return status indicates success of the operation. This method is not
     /// implemented by all network implementations.
     /// </summary>
-    public async Task SetSystemInterfaces(OcaNetworkSystemInterfaceID[] Interfaces)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSystemInterfaces(OcaNetworkSystemInterfaceID[] Interfaces)
     {
       Parameters p;
       {
@@ -29632,10 +38666,53 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the list of system interface IDs that this network will use.
+    /// Return status indicates success of the operation. This method is not
+    /// implemented by all network implementations.
+    /// </summary>
+    public async Task SetSystemInterfaces(OcaNetworkSystemInterfaceID[] Interfaces)
+    {
+      OcaStatus ret = await TrySetSystemInterfaces(Interfaces);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the list of object numbers of Source
+    /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> objects owned
+    /// by this network. Return status indicates success of the operation. If
+    /// the value of the network's MediaProtocol property is NONE, this method
+    /// will return the status value InvalidRequest. Members are added to and
+    /// deleted from this list when
+    /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> objects'
+    /// Owner properties are updated, or when
+    /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> objects are
+    /// deleted. For reconfigurable devices, such changes may be initiated by
+    /// controllers during device operation.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetStreamConnectorsSource()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt32[] StreamConnectors;
+      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out StreamConnectors);
+      return StreamConnectors;
     }
 
     /// <summary>
@@ -29653,17 +38730,50 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetStreamConnectorsSource()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+      var ret = await TryGetStreamConnectorsSource();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt32[] StreamConnectors;
-      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out StreamConnectors);
-      return StreamConnectors;
+      return ret;
+    }
+
+    /// <summary>
+    /// Sets the list of object numbers of Source
+    /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> objects owned
+    /// by this network. Return status indicates success of the operation. If
+    /// the value of the network's MediaProtocol property is NONE, this method
+    /// will return the status value InvalidRequest. Members are added to and
+    /// deleted from this list when
+    /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> objects'
+    /// Owner properties are updated, or when
+    /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> objects are
+    /// deleted. For reconfigurable devices, such changes may be initiated by
+    /// controllers during device operation.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetStreamConnectorsSource(System.UInt32[] StreamConnectors)
+    {
+      Parameters p;
+      {
+        uint bytes = 0;
+
+        bytes += 2 + (uint)StreamConnectors.Length * 4;
+
+        byte[] buffer = new byte[bytes];
+        uint pos = 0;
+
+        pos = OCP1.EncoderArray<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, StreamConnectors);
+
+        p = new Parameters(1, buffer);
+      }
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
+
+      return response.status;
     }
 
     /// <summary>
@@ -29681,25 +38791,43 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task SetStreamConnectorsSource(System.UInt32[] StreamConnectors)
     {
-      Parameters p;
+      OcaStatus ret = await TrySetStreamConnectorsSource(StreamConnectors);
+
+      if (ret != OcaStatus.OK)
       {
-        uint bytes = 0;
-
-        bytes += 2 + (uint)StreamConnectors.Length * 4;
-
-        byte[] buffer = new byte[bytes];
-        uint pos = 0;
-
-        pos = OCP1.EncoderArray<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, StreamConnectors);
-
-        p = new Parameters(1, buffer);
+        throw new CommandError(ret);
       }
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 12), p);
+    }
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+    /// <summary>
+    /// Gets the list of object numbers of Sink
+    /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> objects owned
+    /// by this network. Return status indicates success of the operation. If
+    /// the value of the network's MediaProtocol property is NONE, this method
+    /// will return the status value InvalidRequest. Members are added to and
+    /// deleted from this list when
+    /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> objects'
+    /// Owner properties are updated, or when
+    /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> objects are
+    /// deleted. For reconfigurable devices, such changes may be initiated by
+    /// controllers during device operation.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetStreamConnectorsSink()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
+      System.UInt32[] StreamConnectors;
+      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out StreamConnectors);
+      return StreamConnectors;
     }
 
     /// <summary>
@@ -29717,17 +38845,50 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetStreamConnectorsSink()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 13), p);
+      var ret = await TryGetStreamConnectorsSink();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt32[] StreamConnectors;
-      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out StreamConnectors);
-      return StreamConnectors;
+      return ret;
+    }
+
+    /// <summary>
+    /// Sets the list of object numbers of Sink
+    /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> objects owned
+    /// by this network. Return status indicates success of the operation. If
+    /// the value of the network's MediaProtocol property is NONE, this method
+    /// will return the status value InvalidRequest. Members are added to and
+    /// deleted from this list when
+    /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> objects'
+    /// Owner properties are updated, or when
+    /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> objects are
+    /// deleted. For reconfigurable devices, such changes may be initiated by
+    /// controllers during device operation.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetStreamConnectorsSink(System.UInt32[] StreamConnectors)
+    {
+      Parameters p;
+      {
+        uint bytes = 0;
+
+        bytes += 2 + (uint)StreamConnectors.Length * 4;
+
+        byte[] buffer = new byte[bytes];
+        uint pos = 0;
+
+        pos = OCP1.EncoderArray<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, StreamConnectors);
+
+        p = new Parameters(1, buffer);
+      }
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
+
+      return response.status;
     }
 
     /// <summary>
@@ -29745,25 +38906,43 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task SetStreamConnectorsSink(System.UInt32[] StreamConnectors)
     {
-      Parameters p;
+      OcaStatus ret = await TrySetStreamConnectorsSink(StreamConnectors);
+
+      if (ret != OcaStatus.OK)
       {
-        uint bytes = 0;
-
-        bytes += 2 + (uint)StreamConnectors.Length * 4;
-
-        byte[] buffer = new byte[bytes];
-        uint pos = 0;
-
-        pos = OCP1.EncoderArray<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, StreamConnectors);
-
-        p = new Parameters(1, buffer);
+        throw new CommandError(ret);
       }
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 14), p);
+    }
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+    /// <summary>
+    /// Gets the list of object numbers of Source
+    /// <see cref="DeusO.AES70.Controller.OcaNetworkSignalChannel" /> objects
+    /// owned by this network. Return status indicates success of the
+    /// operation. If the value of the network's MediaProtocol property is
+    /// NONE, this method will return the status value InvalidRequest. Members
+    /// are added to and deleted from this list when
+    /// <see cref="DeusO.AES70.Controller.OcaNetworkSignalChannel" /> objects'
+    /// Owner properties are updated, or when
+    /// <see cref="DeusO.AES70.Controller.OcaNetworkSignalChannel" /> objects
+    /// are deleted. For reconfigurable devices, such changes may be initiated
+    /// by controllers during device operation.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSignalChannelsSource()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
+      System.UInt32[] SignalChannels;
+      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out SignalChannels);
+      return SignalChannels;
     }
 
     /// <summary>
@@ -29781,17 +38960,50 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetSignalChannelsSource()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 15), p);
+      var ret = await TryGetSignalChannelsSource();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt32[] SignalChannels;
-      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out SignalChannels);
-      return SignalChannels;
+      return ret;
+    }
+
+    /// <summary>
+    /// Sets the list of object numbers of Source
+    /// <see cref="DeusO.AES70.Controller.OcaNetworkSignalChannel" /> objects
+    /// owned by this network. Return status indicates success of the
+    /// operation. If the value of the network's MediaProtocol property is
+    /// NONE, this method will return the status value InvalidRequest. Members
+    /// are added to and deleted from this list when
+    /// <see cref="DeusO.AES70.Controller.OcaNetworkSignalChannel" /> objects'
+    /// Owner properties are updated, or when
+    /// <see cref="DeusO.AES70.Controller.OcaNetworkSignalChannel" /> objects
+    /// are deleted. For reconfigurable devices, such changes may be initiated
+    /// by controllers during device operation.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSignalChannelsSource(System.UInt32[] SignalChannels)
+    {
+      Parameters p;
+      {
+        uint bytes = 0;
+
+        bytes += 2 + (uint)SignalChannels.Length * 4;
+
+        byte[] buffer = new byte[bytes];
+        uint pos = 0;
+
+        pos = OCP1.EncoderArray<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, SignalChannels);
+
+        p = new Parameters(1, buffer);
+      }
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 16), p);
+
+      return response.status;
     }
 
     /// <summary>
@@ -29809,25 +39021,43 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task SetSignalChannelsSource(System.UInt32[] SignalChannels)
     {
-      Parameters p;
+      OcaStatus ret = await TrySetSignalChannelsSource(SignalChannels);
+
+      if (ret != OcaStatus.OK)
       {
-        uint bytes = 0;
-
-        bytes += 2 + (uint)SignalChannels.Length * 4;
-
-        byte[] buffer = new byte[bytes];
-        uint pos = 0;
-
-        pos = OCP1.EncoderArray<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, SignalChannels);
-
-        p = new Parameters(1, buffer);
+        throw new CommandError(ret);
       }
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 16), p);
+    }
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+    /// <summary>
+    /// Gets the list of object numbers of Sink
+    /// <see cref="DeusO.AES70.Controller.OcaNetworkSignalChannel" /> objects
+    /// owned by this network. Return status indicates success of the
+    /// operation. If the value of the network's MediaProtocol property is
+    /// NONE, this method will return the status value InvalidRequest. Members
+    /// are added to and deleted from this list when
+    /// <see cref="DeusO.AES70.Controller.OcaNetworkSignalChannel" /> objects'
+    /// Owner properties are updated, or when
+    /// <see cref="DeusO.AES70.Controller.OcaNetworkSignalChannel" /> objects
+    /// are deleted. For reconfigurable devices, such changes may be initiated
+    /// by controllers during device operation.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSignalChannelsSink()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 17), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
+      System.UInt32[] SignalChannels;
+      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out SignalChannels);
+      return SignalChannels;
     }
 
     /// <summary>
@@ -29845,17 +39075,50 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetSignalChannelsSink()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 17), p);
+      var ret = await TryGetSignalChannelsSink();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt32[] SignalChannels;
-      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out SignalChannels);
-      return SignalChannels;
+      return ret;
+    }
+
+    /// <summary>
+    /// Sets the list of object numbers of Sink
+    /// <see cref="DeusO.AES70.Controller.OcaNetworkSignalChannel" /> objects
+    /// owned by this network. Return status indicates success of the
+    /// operation. If the value of the network's MediaProtocol property is
+    /// NONE, this method will return the status value InvalidRequest. Members
+    /// are added to and deleted from this list when
+    /// <see cref="DeusO.AES70.Controller.OcaNetworkSignalChannel" /> objects'
+    /// Owner properties are updated, or when
+    /// <see cref="DeusO.AES70.Controller.OcaNetworkSignalChannel" /> objects
+    /// are deleted. For reconfigurable devices, such changes may be initiated
+    /// by controllers during device operation.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSignalChannelsSink(System.UInt32[] SignalChannels)
+    {
+      Parameters p;
+      {
+        uint bytes = 0;
+
+        bytes += 2 + (uint)SignalChannels.Length * 4;
+
+        byte[] buffer = new byte[bytes];
+        uint pos = 0;
+
+        pos = OCP1.EncoderArray<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, SignalChannels);
+
+        p = new Parameters(1, buffer);
+      }
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 18), p);
+
+      return response.status;
     }
 
     /// <summary>
@@ -29873,25 +39136,27 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task SetSignalChannelsSink(System.UInt32[] SignalChannels)
     {
-      Parameters p;
+      OcaStatus ret = await TrySetSignalChannelsSink(SignalChannels);
+
+      if (ret != OcaStatus.OK)
       {
-        uint bytes = 0;
-
-        bytes += 2 + (uint)SignalChannels.Length * 4;
-
-        byte[] buffer = new byte[bytes];
-        uint pos = 0;
-
-        pos = OCP1.EncoderArray<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, SignalChannels);
-
-        p = new Parameters(1, buffer);
+        throw new CommandError(ret);
       }
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 18), p);
+    }
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+    /// <summary>
+    /// Start up this network.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryStartup()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 19), p);
 
+      return response.status;
     }
 
     /// <summary>
@@ -29899,14 +39164,27 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task Startup()
     {
+      OcaStatus ret = await TryStartup();
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Shut down this network.
+    /// </summary>
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryShutdown()
+    {
       Parameters p;
       p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 19), p);
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 20), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
-
+      return response.status;
     }
 
     /// <summary>
@@ -29914,14 +39192,12 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task Shutdown()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 20), p);
+      OcaStatus ret = await TryShutdown();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
-
     }
 
 
@@ -30150,7 +39426,10 @@ namespace DeusO.AES70.Controller {
     /// Connects a stream to this connector. Return status indicates success
     /// of operation.
     /// </summary>
-    public async Task<System.UInt16> ConnectStream(OcaStream Stream)
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryConnectStream(OcaStream Stream)
     {
       Parameters p;
       {
@@ -30167,20 +39446,39 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 7), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
       }
-
       System.UInt16 Index;
       OCP1.DecodeUInt16(response.parameters.data, 0, out Index);
       return Index;
     }
 
     /// <summary>
+    /// Connects a stream to this connector. Return status indicates success
+    /// of operation.
+    /// </summary>
+    public async Task<System.UInt16> ConnectStream(OcaStream Stream)
+    {
+      var ret = await TryConnectStream(Stream);
+
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+
+      return ret;
+    }
+
+    /// <summary>
     /// Disconnects a stream from this connector. Return status indicates
     /// success of operation.
     /// </summary>
-    public async Task DisconnectStream(System.UInt16 StreamID)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TryDisconnectStream(System.UInt16 StreamID)
     {
       Parameters p;
       {
@@ -30197,10 +39495,43 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 8), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Disconnects a stream from this connector. Return status indicates
+    /// success of operation.
+    /// </summary>
+    public async Task DisconnectStream(System.UInt16 StreamID)
+    {
+      OcaStatus ret = await TryDisconnectStream(StreamID);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
+    }
+
+    /// <summary>
+    /// Gets the value of the IDAdvertised property. Return status indicates
+    /// success of operation.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetIDAdvertised()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.Byte[] IDAdvertised;
+      OCP1.DecodeBlob(response.parameters.data, 0, out IDAdvertised);
+      return IDAdvertised;
     }
 
     /// <summary>
@@ -30209,17 +39540,37 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Byte[]> GetIDAdvertised()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 3), p);
+      var ret = await TryGetIDAdvertised();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.Byte[] IDAdvertised;
-      OCP1.DecodeBlob(response.parameters.data, 0, out IDAdvertised);
-      return IDAdvertised;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the object number of the
+    /// <see cref="DeusO.AES70.Controller.OcaStreamNetwork" /> object to which
+    /// this connector belongs. Return status indicates success of operation.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetOwnerNetwork()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      System.UInt32 Network;
+      OCP1.DecodeUInt32(response.parameters.data, 0, out Network);
+      return Network;
     }
 
     /// <summary>
@@ -30229,17 +39580,38 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32> GetOwnerNetwork()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 1), p);
+      var ret = await TryGetOwnerNetwork();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      System.UInt32 Network;
-      OCP1.DecodeUInt32(response.parameters.data, 0, out Network);
-      return Network;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the list of object numbers of
+    /// <see cref="DeusO.AES70.Controller.OcaNetworkSignalChannel" /> objects
+    /// connected to this connector. Return status indicates success of
+    /// operation.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetPins()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      Dictionary<System.UInt16, System.UInt32> Pins;
+      OCP1.DecoderMap<System.UInt16, System.UInt32>(OCP1.DecodeUInt16, OCP1.DecodeUInt32)(response.parameters.data, 0, out Pins);
+      return Pins;
     }
 
     /// <summary>
@@ -30250,17 +39622,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Dictionary<System.UInt16, System.UInt32>> GetPins()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 10), p);
+      var ret = await TryGetPins();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      Dictionary<System.UInt16, System.UInt32> Pins;
-      OCP1.DecoderMap<System.UInt16, System.UInt32>(OCP1.DecodeUInt16, OCP1.DecodeUInt32)(response.parameters.data, 0, out Pins);
-      return Pins;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the value of the SourceOrSink property. Return status indicates
+    /// success of operation.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetSourceOrSink()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaNetworkMediaSourceOrSink SourceOrSink;
+      OCP1.DecoderEnum8<OcaNetworkMediaSourceOrSink>(response.parameters.data, 0, out SourceOrSink);
+      return SourceOrSink;
     }
 
     /// <summary>
@@ -30269,17 +39660,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkMediaSourceOrSink> GetSourceOrSink()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 5), p);
+      var ret = await TryGetSourceOrSink();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaNetworkMediaSourceOrSink SourceOrSink;
-      OCP1.DecoderEnum8<OcaNetworkMediaSourceOrSink>(response.parameters.data, 0, out SourceOrSink);
-      return SourceOrSink;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the value of the Status property. Return status indicates success
+    /// of operation.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetStatus()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      OcaStreamConnectorStatus Status;
+      OCP1.DecoderEnum8<OcaStreamConnectorStatus>(response.parameters.data, 0, out Status);
+      return Status;
     }
 
     /// <summary>
@@ -30288,17 +39698,36 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaStreamConnectorStatus> GetStatus()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 11), p);
+      var ret = await TryGetStatus();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      OcaStreamConnectorStatus Status;
-      OCP1.DecoderEnum8<OcaStreamConnectorStatus>(response.parameters.data, 0, out Status);
-      return Status;
+      return ret;
+    }
+
+    /// <summary>
+    /// Gets the map of <see cref="DeusO.AES70.OcaStream" /> items connected
+    /// to this connector. Return status indicates success of operation.
+    /// </summary>
+    /// <returns>
+    /// Returns the return value on success, or the OcaStatus code on failure.
+    /// </returns>
+    public async Task<dynamic> TryGetStreams()
+    {
+      Parameters p;
+      p = new Parameters();
+      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+
+      if (response.status != OcaStatus.OK)
+      {
+        return response.status;
+      }
+      Dictionary<System.UInt16, OcaStream> Streams;
+      OCP1.DecoderMap<System.UInt16, OcaStream>(OCP1.DecodeUInt16, OcaStream.OCP1Decode)(response.parameters.data, 0, out Streams);
+      return Streams;
     }
 
     /// <summary>
@@ -30307,24 +39736,24 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Dictionary<System.UInt16, OcaStream>> GetStreams()
     {
-      Parameters p;
-      p = new Parameters();
-      Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 9), p);
+      var ret = await TryGetStreams();
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
+      if (ret is OcaStatus && ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
       }
 
-      Dictionary<System.UInt16, OcaStream> Streams;
-      OCP1.DecoderMap<System.UInt16, OcaStream>(OCP1.DecodeUInt16, OcaStream.OCP1Decode)(response.parameters.data, 0, out Streams);
-      return Streams;
+      return ret;
     }
 
     /// <summary>
     /// Sets the value of the IDAdvertised property. Return status indicates
     /// success of operation.
     /// </summary>
-    public async Task SetIDAdvertised(System.Byte[] IDAdvertised)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetIDAdvertised(System.Byte[] IDAdvertised)
     {
       Parameters p;
       {
@@ -30341,10 +39770,21 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 4), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the IDAdvertised property. Return status indicates
+    /// success of operation.
+    /// </summary>
+    public async Task SetIDAdvertised(System.Byte[] IDAdvertised)
+    {
+      OcaStatus ret = await TrySetIDAdvertised(IDAdvertised);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
@@ -30353,7 +39793,10 @@ namespace DeusO.AES70.Controller {
     /// this connector belongs. Return status indicates success of operation.
     /// Only implemented for reconfigurable devices.
     /// </summary>
-    public async Task SetOwnerNetwork(System.UInt32 Network)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetOwnerNetwork(System.UInt32 Network)
     {
       Parameters p;
       {
@@ -30370,10 +39813,23 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 2), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the object number of the
+    /// <see cref="DeusO.AES70.Controller.OcaStreamNetwork" /> object to which
+    /// this connector belongs. Return status indicates success of operation.
+    /// Only implemented for reconfigurable devices.
+    /// </summary>
+    public async Task SetOwnerNetwork(System.UInt32 Network)
+    {
+      OcaStatus ret = await TrySetOwnerNetwork(Network);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
     /// <summary>
@@ -30382,7 +39838,10 @@ namespace DeusO.AES70.Controller {
     /// Note that this method can only be called when the SignalChannels
     /// property is empty, i.e. does not contain any actual channels.
     /// </summary>
-    public async Task SetSourceOrSink(OcaNetworkMediaSourceOrSink SourceOrSink)
+    /// <returns>
+    /// Returns the OcaStatus code (OcaStatus.OK on success).
+    /// </returns>
+    public async Task<OcaStatus> TrySetSourceOrSink(OcaNetworkMediaSourceOrSink SourceOrSink)
     {
       Parameters p;
       {
@@ -30399,10 +39858,23 @@ namespace DeusO.AES70.Controller {
       }
       Response response = await device.SendCommandRrq(this.ObjectNumber, new OcaMethodID(3, 6), p);
 
-      if (response.status != OcaStatus.OK) {
-        throw new CommandError(response.status);
-      }
+      return response.status;
+    }
 
+    /// <summary>
+    /// Sets the value of the SourceOrSink property. Return status indicates
+    /// success of operation. Only implemented for reconfigurable devices.
+    /// Note that this method can only be called when the SignalChannels
+    /// property is empty, i.e. does not contain any actual channels.
+    /// </summary>
+    public async Task SetSourceOrSink(OcaNetworkMediaSourceOrSink SourceOrSink)
+    {
+      OcaStatus ret = await TrySetSourceOrSink(SourceOrSink);
+
+      if (ret != OcaStatus.OK)
+      {
+        throw new CommandError(ret);
+      }
     }
 
 
