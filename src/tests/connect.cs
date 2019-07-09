@@ -34,6 +34,8 @@ namespace ConnectTest
 
               RunTests.run_tests(ip, port, type);
             }
+            Console.WriteLine("Hit Return to exit.");
+            Console.ReadLine();
         }
     }
 }
