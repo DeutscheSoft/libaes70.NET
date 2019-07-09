@@ -11,6 +11,7 @@ public class DeviceTest {
   public int _ok = 0;
 
   public int repeat = 1;
+  public bool focus = false;
 
   public DeviceTest() { }
 
@@ -104,18 +105,38 @@ public static class RunTests {
 
   private static void run_test(DeviceTest test, IPAddress ip, int port, string type) {
     int repeat = test.repeat;
-    Console.WriteLine("Running test {0} {1} times.", test, repeat);
+    if (repeat <= 0) return;
+    Console.Write("Running test {0} {1} times:", test, repeat);
+    var watch = System.Diagnostics.Stopwatch.StartNew();
     for (int i = 0; i < test.repeat; i++) {
       test.Run(ip, port, type).Wait();
     }
-    Console.WriteLine("Test {0} done.", test);
+    watch.Stop();
+    Console.WriteLine(" {0} ms per run.", watch.ElapsedMilliseconds / repeat);
   }
 
   public static void run_tests(IPAddress ip, int port, string type) {
     Console.WriteLine("Testing against device {0} : {1} ({2})", ip, port, type);
 
+    List<DeviceTest> tests = new List<DeviceTest>();
+    List<DeviceTest> focussed = new List<DeviceTest>();
+
     foreach (Type Test in FindAllTests()) {
       DeviceTest test = (DeviceTest)System.Activator.CreateInstance(Test);
+      tests.Add(test);
+
+      if (test.focus)
+        focussed.Add(test);
+    }
+
+    if (focussed.Count > 0)
+    {
+      Console.WriteLine("Running only focussed tests.");
+      tests = focussed;
+    }
+
+    foreach (DeviceTest test in tests)
+    {
       run_test(test, ip, port, type);
     }
   }
