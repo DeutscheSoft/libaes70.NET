@@ -9,7 +9,7 @@ public class PrintTree1 : DeviceTest {
 
    public PrintTree1() : base()
    {
-    repeat = 0;
+    repeat = 1;
    }
 
   public override async Task Run(Device device) {
@@ -36,7 +36,9 @@ public class PrintTree1 : DeviceTest {
             fail(String.Format("Could not fetch property {0} in {1}, but PropertyExists returned true.",
                                name, o));
           if (exists)
-            Console.WriteLine("\tProperty {0} : {1}", name, val);
+          {
+            //Console.WriteLine("\tProperty {0} : {1}", name, val);
+          }
         } else {
           fail(String.Format("Could not find property {0}", name));
         }
