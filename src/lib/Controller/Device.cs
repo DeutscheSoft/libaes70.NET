@@ -13,6 +13,13 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public Connection connection;
 
+    /// <summary>
+    /// This flag is internally used to disable the use of
+    /// GetMembersRecursive on devices which do not support
+    /// it.
+    /// </summary>
+    public bool supports_get_members_recursive = true;
+
     private static Random random = new Random();
 
     private Dictionary<uint,TaskCompletionSource<Response>>

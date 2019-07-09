@@ -515,10 +515,15 @@ namespace DeusO.AES70.Controller {
     public async Task FetchChildren() {
       if (!(Item is OcaBlock)) return;
 
-      try {
-        await FetchChildrenFaster();
-        return;
-      } catch (CommandError) { }
+      if (Item.GetDevice().supports_get_members_recursive)
+      {
+        try {
+          await FetchChildrenFaster();
+          return;
+        } catch (CommandError) {
+          Item.GetDevice().supports_get_members_recursive = false;
+        }
+      }
 
       var children = await ((OcaBlock)Item).GetChildren();
 
