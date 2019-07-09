@@ -17,9 +17,9 @@ public class MicroBlink : DeviceTest {
 
     foreach (ObjectTree t in tree) {
       IRemoteObject o = t.Item;
-      ObjectPropertiesBase p = await t.FetchProperties();
 
       if (o is OcaBitstringActuator) {
+        ObjectPropertiesBase p = await t.FetchProperties();
         ((OcaBitstringActuatorProperties)p).BitstringChanged += BitstringChanged;
       }
     }
