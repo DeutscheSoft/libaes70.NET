@@ -10,7 +10,6 @@ public class IterateAllProperties : DeviceTest {
    public IterateAllProperties() : base()
    {
     repeat = 1;
-    focus = true;
    }
 
   public override async Task Run(Device device) {
