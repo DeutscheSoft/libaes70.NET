@@ -13,6 +13,6 @@ public class FetchTree : DeviceTest {
    }
 
   public override async Task Run(Device device) {
-    ObjectTree tree = await device.GetAllObjects();
+    await device.GetAllObjects();
   }
 }
