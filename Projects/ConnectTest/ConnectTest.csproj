@@ -44,6 +44,8 @@
     <Compile Include="..\..\src\tests\print_tree.cs" />
     <Compile Include="..\..\src\tests\print_tree2.cs" />
     <Compile Include="..\..\src\tests\find_object.cs" />
+    <Compile Include="..\..\src\tests\fetch_tree.cs" />
+    <Compile Include="..\..\src\tests\iterate_tree.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
