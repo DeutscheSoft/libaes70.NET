@@ -3,3 +3,5 @@
 bin/*
 obj/*
 packages/
+# unity creates lots of .meta files
+*.meta
