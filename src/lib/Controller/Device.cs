@@ -20,7 +20,7 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public bool supports_get_members_recursive = true;
 
-    private static Random random = new Random();
+    private uint last_id = 0;
 
     private Dictionary<uint,TaskCompletionSource<Response>>
       pending_calls = new Dictionary<uint,TaskCompletionSource<Response>>();
@@ -32,7 +32,7 @@ namespace DeusO.AES70.Controller {
 
       lock (pending_calls) {
         do {
-          handle = (uint)random.Next();
+          handle = last_id++;
         } while (pending_calls.ContainsKey(handle));
 
         pending_calls.Add(handle, source);
