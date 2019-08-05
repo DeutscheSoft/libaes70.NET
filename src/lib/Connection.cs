@@ -346,17 +346,19 @@ namespace DeusO.AES70 {
   public class UDPConnection : Connection, IDisposable {
     UdpClient client;
     System.Net.IPEndPoint dst;
-    int packet_delay;
+    uint packet_delay;
+    uint packet_size_limit;
 
     Queue<byte[]> packets = new Queue<byte[]>();
 
     /// <summary>
     /// Creates a TCPConnection for the given <c>TcpClient</c>.
     /// </summary>
-    public UDPConnection(UdpClient client, System.Net.IPEndPoint dst, int delay) {
+    public UDPConnection(UdpClient client, System.Net.IPEndPoint dst, uint delay, uint size_limit) {
       this.client = client;
       this.dst = dst;
-      this.packet_delay = delay > 0 ? delay : 0;
+      this.packet_delay = delay;
+      this.packet_size_limit = size_limit;
       client.Connect(dst);
     }
 
@@ -368,11 +370,13 @@ namespace DeusO.AES70 {
     /// <param name="delay">The delay between packets in ms. This can be used to
     /// reduce packet loss when communicating with devices that have a known
     /// maximum packet rate. Defaults to 5.</param>
+    /// <param name="size_limit">The size limit of UDP packets sent. Defaults to 256.
+    /// Individual messages are combined into until this limit is reached.</param>
     /// <returns>The established connection.</returns>
-    public static async Task<UDPConnection> Connect(System.Net.IPAddress address, int port, int delay = 5) {
+    public static async Task<UDPConnection> Connect(System.Net.IPAddress address, int port, uint delay = 5, uint size_limit = 256) {
       var client = new UdpClient();
 
-      UDPConnection connection = new UDPConnection(client, new System.Net.IPEndPoint(address, port), delay);
+      UDPConnection connection = new UDPConnection(client, new System.Net.IPEndPoint(address, port), delay, size_limit);
 
       connection.SetKeepaliveInterval(1000);
 
@@ -476,7 +480,7 @@ namespace DeusO.AES70 {
           await client.SendAsync(packet, packet.Length);
           ResetKeepalive();
           if (this.packet_delay > 0)
-            await Task.Delay(this.packet_delay);
+            await Task.Delay((int)this.packet_delay);
         } while (true);
       } catch (Exception e) {
         OnClosed(e);

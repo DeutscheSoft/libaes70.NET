@@ -447,7 +447,7 @@ namespace DeusO.AES70.Controller {
     /// reduce packet loss when communicating with devices that have a known
     /// maximum packet rate. Defaults to 5.</param>
     /// <returns></returns>
-    public static async Task<Device> ConnectUDP(System.Net.IPAddress address, int port, int delay = 5)
+    public static async Task<Device> ConnectUDP(System.Net.IPAddress address, int port, uint delay = 5)
     {
       UDPConnection connection = await UDPConnection.Connect(address, port, delay);
 
