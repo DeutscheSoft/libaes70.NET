@@ -16,11 +16,11 @@ namespace ConnectTest
 
             for (int i = 0; i < argv.Length; i++)
             {
-	      if (argv[i] == "-p")
-	      {
-	        parallel = true;
-		continue;
-	      }
+              if (argv[i] == "-p")
+              {
+                parallel = true;
+                continue;
+              }
               string[] tmp = argv[i].Split(':');
 
               IPAddress ip;
