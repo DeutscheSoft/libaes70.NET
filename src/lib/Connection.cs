@@ -389,10 +389,18 @@ namespace DeusO.AES70 {
     {
       System.Net.Sockets.UdpReceiveResult res;
 
-      do
+      try
       {
-        res = await client.ReceiveAsync();
-      } while (!res.RemoteEndPoint.Equals(dst));
+        do
+        {
+          res = await client.ReceiveAsync();
+        } while (!res.RemoteEndPoint.Equals(dst));
+      }
+      catch(Exception e)
+      {
+        OnClosed(e);
+        throw e;
+      }
 
       PDUType[] packets = parser.Parse(res.Buffer);
 
