@@ -978,12 +978,10 @@ namespace DeusO.AES70 {
     /// <param name="result"></param>
     /// <param name="error"></param>
     /// <returns></returns>
-    public PDUType[] EndReceive(Socket socket, IAsyncResult result,
+    public int EndReceive(Socket socket, IAsyncResult result,
                                 out SocketError error)
     {
-      buffer.EndReceive(socket, result, out error);
-
-      return Parse();
+      return buffer.EndReceive(socket, result, out error);
     }
   }
 

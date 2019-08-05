@@ -6,6 +6,75 @@ using System.Collections.Generic;
 
 namespace DeusO.AES70 {
 
+  public struct ConnectionStatistics
+  {
+    public long TxBytes;
+    public long TxMessages;
+    public long TxPDUs;
+
+    public long RxBytes;
+    public long RxMessages;
+    public long RxPDUs;
+
+    public void Reset()
+    {
+      TxBytes = 0;
+      TxMessages = 0;
+      TxPDUs = 0;
+
+      RxBytes = 0;
+      RxMessages = 0;
+      RxPDUs = 0;
+    }
+
+    public void Add(ConnectionStatistics other)
+    {
+      Interlocked.Add(ref TxBytes, other.TxBytes);
+      Interlocked.Add(ref TxMessages, other.TxMessages);
+      Interlocked.Add(ref TxPDUs, other.TxPDUs);
+      Interlocked.Add(ref RxBytes, other.RxBytes);
+      Interlocked.Add(ref RxMessages, other.RxMessages);
+      Interlocked.Add(ref RxPDUs, other.RxPDUs);
+    }
+
+    public void AddRxBytes(long bytes)
+    {
+      Interlocked.Add(ref RxBytes, bytes);
+    }
+
+    public void AddTxBytes(long bytes)
+    {
+      Interlocked.Add(ref TxBytes, bytes);
+    }
+
+    public void AddRxMessages(long bytes)
+    {
+      Interlocked.Add(ref RxMessages, bytes);
+    }
+
+    public void AddTxMessages(long bytes)
+    {
+      Interlocked.Add(ref TxMessages, bytes);
+    }
+
+    public void AddRxPDUs(long bytes)
+    {
+      Interlocked.Add(ref RxPDUs, bytes);
+    }
+
+    public void AddTxPDUs(long bytes)
+    {
+      Interlocked.Add(ref TxPDUs, bytes);
+    }
+
+    public string Format()
+    {
+      return String.Format("Rx: {0} bytes, {1} messages, {2} pdus; Tx: {3} bytes, {4} messages, {5} pdus",
+                           RxBytes, RxMessages, RxPDUs,
+                           TxBytes, TxMessages, TxPDUs);
+    }
+  }
+
   /// <summary>
   /// Base class for representing all connection types.
   /// </summary>
@@ -30,6 +99,13 @@ namespace DeusO.AES70 {
     /// Close callback will be called when the connection was closed.
     /// </summary>
     public delegate void CloseCallback(object state, Exception e);
+
+    public ConnectionStatistics stats;
+
+    public ConnectionStatistics GetStats()
+    {
+      return stats;
+    }
 
     protected object CallbackState;
     protected MessageCallback OnMessage;
@@ -60,6 +136,8 @@ namespace DeusO.AES70 {
                                CloseCallback onclose,
                                object state = null)
     {
+      stats.Reset();
+
       if (OnMessage != null) {
         throw new Exception("Connection is already in non-blocking mode.");
       }
@@ -283,9 +361,16 @@ namespace DeusO.AES70 {
       ResetKeepaliveTimeout();
 
       try {
-        message = parser.EndReceive(client.Client, result, out err);
+        int bytes = parser.EndReceive(client.Client, result, out err);
+
+        stats.AddRxBytes(bytes);
+
+        message = parser.Parse();
 
         while (message != null) {
+          stats.AddRxMessages(1);
+          stats.AddRxPDUs(message.Length);
+
           OnMessage(message, CallbackState);
           message = parser.Parse();
         }
@@ -303,6 +388,9 @@ namespace DeusO.AES70 {
 
     public override void SendMessage(PDUType[] message) {
       writer.CreateMessage(message);
+
+      stats.AddTxMessages(1);
+      stats.AddTxPDUs(message.Length);
 
       TriggerSend();
     }
@@ -328,6 +416,8 @@ namespace DeusO.AES70 {
         OnClosed(e);
         return;
       }
+
+      stats.AddTxBytes(written);
     }
 
     /// <summary>
@@ -466,9 +556,12 @@ namespace DeusO.AES70 {
         System.Net.IPEndPoint src = new System.Net.IPEndPoint(dst.Address, dst.Port);
         byte[] data = client.EndReceive(result, ref src);
 
+        stats.AddRxBytes(data.Length);
+
         var tmp = parser.Parse(data);
 
         while (tmp != null) {
+          stats.AddRxPDUs(tmp.Length);
           messages.Add(tmp);
           tmp = parser.Parse();
         }
@@ -482,6 +575,8 @@ namespace DeusO.AES70 {
       }
 
       BeginReceive();
+
+      stats.AddRxMessages(messages.Count);
 
       foreach (var message in messages)
         OnMessage(message, CallbackState);
@@ -540,6 +635,11 @@ namespace DeusO.AES70 {
 
           ResetKeepalive();
           await client.SendAsync(packet, packet.Length);
+
+          stats.AddTxPDUs(message.Count);
+          stats.AddTxMessages(1);
+          stats.AddTxBytes(packet.Length);
+
           if (this.packet_delay > 0)
             await Task.Delay((int)this.packet_delay);
         } while (true);
