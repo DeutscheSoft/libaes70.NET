@@ -11,8 +11,16 @@ namespace ConnectTest
     {
         public static void Main(string[] argv)
         {
+            var targets = new List<Tuple<IPAddress, int, string>>();
+            bool parallel = false;
+
             for (int i = 0; i < argv.Length; i++)
             {
+	      if (argv[i] == "-p")
+	      {
+	        parallel = true;
+		continue;
+	      }
               string[] tmp = argv[i].Split(':');
 
               IPAddress ip;
@@ -32,8 +40,22 @@ namespace ConnectTest
                 port = int.Parse(tmp[2]);
               }
 
-              RunTests.run_tests(ip, port, type);
+              targets.Add(Tuple.Create(ip, port, type));
             }
+
+            if (parallel)
+            {
+              var tasks = targets.Select(t => RunTests.run_tests(t)); 
+              Task.WaitAll(tasks.ToArray());
+            }
+            else
+            {
+              foreach (var t in targets)
+              {
+                RunTests.run_tests(t).Wait();
+              }
+            }
+
             Console.WriteLine("Hit Return to exit.");
             Console.ReadLine();
         }

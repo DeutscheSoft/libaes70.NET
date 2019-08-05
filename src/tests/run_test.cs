@@ -103,19 +103,22 @@ public static class RunTests {
     return types.Where(t => t.IsSubclassOf(TestType));
   }
 
-  private static void run_test(DeviceTest test, IPAddress ip, int port, string type) {
+  private static async Task run_test(DeviceTest test, IPAddress ip, int port, string type) {
     int repeat = test.repeat;
     if (repeat <= 0) return;
     Console.Write("Running test {0} {1} times:", test, repeat);
     var watch = System.Diagnostics.Stopwatch.StartNew();
     for (int i = 0; i < test.repeat; i++) {
-      test.Run(ip, port, type).Wait();
+      await test.Run(ip, port, type);
     }
     watch.Stop();
     Console.WriteLine(" {0} ms per run.", watch.ElapsedMilliseconds / repeat);
   }
 
-  public static void run_tests(IPAddress ip, int port, string type) {
+  public static async Task run_tests(Tuple<IPAddress, int, string> target) {
+    IPAddress ip = target.Item1;
+    int port = target.Item2;
+    string type = target.Item3;
     Console.WriteLine("Testing against device {0} : {1} ({2})", ip, port, type);
 
     List<DeviceTest> tests = new List<DeviceTest>();
@@ -137,7 +140,7 @@ public static class RunTests {
 
     foreach (DeviceTest test in tests)
     {
-      run_test(test, ip, port, type);
+      await run_test(test, ip, port, type);
     }
   }
 
