@@ -18,7 +18,7 @@ namespace DeusO.AES70.Controller {
     /// <summary>
     /// Creates a property object and synchronizes all properties.
     /// </summary>
-    Task<ObjectPropertiesBase> FetchProperties();
+    Task<ObjectPropertiesBase> FetchProperties(HashSet<string> blacklist = null);
 
     /// <summary>
     /// Returns the device object.
@@ -105,6 +105,11 @@ namespace DeusO.AES70.Controller {
     /// The remote device this object exists in.
     /// </summary>
     public Device device;
+
+    public static List<string> OcaPropertyNames()
+    {
+      return new List<string>();
+    }
 
     /// <summary>
     /// Basic constructor.
@@ -276,7 +281,7 @@ namespace DeusO.AES70.Controller {
     /// properties can be accessed.
     /// </summary>
     /// <returns></returns>
-    public virtual List<Task> FetchAllProperties() {
+    public virtual List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
       return new List<Task>();
     }
 
@@ -293,9 +298,9 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns a list of Tasks, one for each property being updated.
     /// </returns>
-    public virtual List<Task> SynchronizeAllProperties() {
+    public virtual List<Task> SynchronizeAllProperties(HashSet<string> blacklist = null) {
       RegisterPropertyChanged();
-      return FetchAllProperties();
+      return FetchAllProperties(blacklist);
     }
 
     /// <summary>
@@ -447,7 +452,7 @@ namespace DeusO.AES70.Controller {
     /// Fetch the ObjectProperties of <see cref="Item" />. The properties object
     /// is internally cached.
     /// </summary>
-    public async Task<ObjectPropertiesBase> FetchProperties() {
+    public async Task<ObjectPropertiesBase> FetchProperties(HashSet<string> blacklist = null) {
       ObjectPropertiesBase p = _properties;
 
       if (p != null) return p;
@@ -464,7 +469,7 @@ namespace DeusO.AES70.Controller {
       if (tmp != null)
         return await tmp.Task;
 
-      _properties = await Item.FetchProperties();
+      _properties = await Item.FetchProperties(blacklist);
 
       return _properties;
     }

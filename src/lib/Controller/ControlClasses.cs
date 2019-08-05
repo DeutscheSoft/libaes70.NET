@@ -321,6 +321,16 @@ namespace DeusO.AES70.Controller {
       }
     }
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = ObjectBase.OcaPropertyNames();
+
+      ret.Add("Lockable");
+      ret.Add("Role");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -371,10 +381,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Lockable");
-      ret.Add("Role");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -460,17 +467,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaRootProperties> FetchProperties() {
+    public async Task<OcaRootProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaRootProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaRootProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaRootProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -1058,6 +1065,19 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaRootBase.OcaPropertyNames();
+
+      ret.Add("Enabled");
+      ret.Add("Ports");
+      ret.Add("Label");
+      ret.Add("Owner");
+      ret.Add("Latency");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -1108,13 +1128,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Enabled");
-      ret.Add("Ports");
-      ret.Add("Label");
-      ret.Add("Owner");
-      ret.Add("Latency");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -1191,17 +1205,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaWorkerProperties> FetchProperties() {
+    public async Task<OcaWorkerProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaWorkerProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaWorkerProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaWorkerProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -1316,6 +1330,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaActuatorBase.OcaPropertyNames();
+
+      ret.Add("State");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -1350,9 +1373,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("State");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -1420,17 +1441,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaMuteProperties> FetchProperties() {
+    public async Task<OcaMuteProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaMuteProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaMuteProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaMuteProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -1545,6 +1566,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaActuatorBase.OcaPropertyNames();
+
+      ret.Add("State");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -1579,9 +1609,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("State");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -1649,17 +1677,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaPolarityProperties> FetchProperties() {
+    public async Task<OcaPolarityProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaPolarityProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaPolarityProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaPolarityProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -2137,6 +2165,17 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaActuatorBase.OcaPropertyNames();
+
+      ret.Add("Position");
+      ret.Add("PositionNames");
+      ret.Add("PositionEnableds");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -2179,11 +2218,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Position");
-      ret.Add("PositionNames");
-      ret.Add("PositionEnableds");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -2255,17 +2290,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaSwitchProperties> FetchProperties() {
+    public async Task<OcaSwitchProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaSwitchProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaSwitchProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaSwitchProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -2399,6 +2434,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaActuatorBase.OcaPropertyNames();
+
+      ret.Add("Gain");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -2433,9 +2477,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Gain");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -2503,17 +2545,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaGainProperties> FetchProperties() {
+    public async Task<OcaGainProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaGainProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaGainProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaGainProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -2745,6 +2787,16 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaActuatorBase.OcaPropertyNames();
+
+      ret.Add("Position");
+      ret.Add("MidpointGain");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -2783,10 +2835,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Position");
-      ret.Add("MidpointGain");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -2856,17 +2905,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaPanBalanceProperties> FetchProperties() {
+    public async Task<OcaPanBalanceProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaPanBalanceProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaPanBalanceProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaPanBalanceProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -3000,6 +3049,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaActuatorBase.OcaPropertyNames();
+
+      ret.Add("DelayTime");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -3034,9 +3092,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("DelayTime");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -3104,17 +3160,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaDelayProperties> FetchProperties() {
+    public async Task<OcaDelayProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaDelayProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaDelayProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaDelayProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -3297,6 +3353,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaDelayBase.OcaPropertyNames();
+
+      ret.Add("DelayValue");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -3331,9 +3396,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("DelayValue");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -3403,17 +3466,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaDelayExtendedProperties> FetchProperties() {
+    public async Task<OcaDelayExtendedProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaDelayExtendedProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaDelayExtendedProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaDelayExtendedProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -3547,6 +3610,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaActuatorBase.OcaPropertyNames();
+
+      ret.Add("Frequency");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -3581,9 +3653,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Frequency");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -3651,17 +3721,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaFrequencyActuatorProperties> FetchProperties() {
+    public async Task<OcaFrequencyActuatorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaFrequencyActuatorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaFrequencyActuatorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaFrequencyActuatorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -4202,6 +4272,19 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaActuatorBase.OcaPropertyNames();
+
+      ret.Add("Frequency");
+      ret.Add("Passband");
+      ret.Add("Shape");
+      ret.Add("Order");
+      ret.Add("Parameter");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -4252,13 +4335,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Frequency");
-      ret.Add("Passband");
-      ret.Add("Shape");
-      ret.Add("Order");
-      ret.Add("Parameter");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -4336,17 +4413,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaFilterClassicalProperties> FetchProperties() {
+    public async Task<OcaFilterClassicalProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaFilterClassicalProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaFilterClassicalProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaFilterClassicalProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -4906,6 +4983,19 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaActuatorBase.OcaPropertyNames();
+
+      ret.Add("Frequency");
+      ret.Add("Shape");
+      ret.Add("WidthParameter");
+      ret.Add("InbandGain");
+      ret.Add("ShapeParameter");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -4956,13 +5046,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Frequency");
-      ret.Add("Shape");
-      ret.Add("WidthParameter");
-      ret.Add("InbandGain");
-      ret.Add("ShapeParameter");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -5038,17 +5122,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaFilterParametricProperties> FetchProperties() {
+    public async Task<OcaFilterParametricProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaFilterParametricProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaFilterParametricProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaFilterParametricProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -5309,6 +5393,16 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaActuatorBase.OcaPropertyNames();
+
+      ret.Add("SampleRate");
+      ret.Add("MaxOrder");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -5355,10 +5449,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("SampleRate");
-      ret.Add("MaxOrder");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -5429,17 +5520,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaFilterPolynomialProperties> FetchProperties() {
+    public async Task<OcaFilterPolynomialProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaFilterPolynomialProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaFilterPolynomialProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaFilterPolynomialProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -5709,6 +5800,17 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaActuatorBase.OcaPropertyNames();
+
+      ret.Add("Length");
+      ret.Add("Coefficients");
+      ret.Add("SampleRate");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -5751,11 +5853,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Length");
-      ret.Add("Coefficients");
-      ret.Add("SampleRate");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -5827,17 +5925,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaFilterFIRProperties> FetchProperties() {
+    public async Task<OcaFilterFIRProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaFilterFIRProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaFilterFIRProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaFilterFIRProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -6118,6 +6216,18 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaActuatorBase.OcaPropertyNames();
+
+      ret.Add("TransferFunction");
+      ret.Add("SampleRate");
+      ret.Add("TFMinLength");
+      ret.Add("TFMaxLength");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -6164,12 +6274,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("TransferFunction");
-      ret.Add("SampleRate");
-      ret.Add("TFMinLength");
-      ret.Add("TFMaxLength");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -6244,17 +6349,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaFilterArbitraryCurveProperties> FetchProperties() {
+    public async Task<OcaFilterArbitraryCurveProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaFilterArbitraryCurveProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaFilterArbitraryCurveProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaFilterArbitraryCurveProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -7556,6 +7661,28 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaActuatorBase.OcaPropertyNames();
+
+      ret.Add("Triggered");
+      ret.Add("DynamicGain");
+      ret.Add("Function");
+      ret.Add("Ratio");
+      ret.Add("Threshold");
+      ret.Add("ThresholdPresentationUnits");
+      ret.Add("DetectorLaw");
+      ret.Add("AttackTime");
+      ret.Add("ReleaseTime");
+      ret.Add("HoldTime");
+      ret.Add("DynamicGainCeiling");
+      ret.Add("DynamicGainFloor");
+      ret.Add("KneeParameter");
+      ret.Add("Slope");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -7642,22 +7769,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Triggered");
-      ret.Add("DynamicGain");
-      ret.Add("Function");
-      ret.Add("Ratio");
-      ret.Add("Threshold");
-      ret.Add("ThresholdPresentationUnits");
-      ret.Add("DetectorLaw");
-      ret.Add("AttackTime");
-      ret.Add("ReleaseTime");
-      ret.Add("HoldTime");
-      ret.Add("DynamicGainCeiling");
-      ret.Add("DynamicGainFloor");
-      ret.Add("KneeParameter");
-      ret.Add("Slope");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -7757,17 +7869,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaDynamicsProperties> FetchProperties() {
+    public async Task<OcaDynamicsProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaDynamicsProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaDynamicsProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaDynamicsProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -8229,6 +8341,18 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaActuatorBase.OcaPropertyNames();
+
+      ret.Add("Law");
+      ret.Add("AttackTime");
+      ret.Add("ReleaseTime");
+      ret.Add("HoldTime");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -8275,12 +8399,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Law");
-      ret.Add("AttackTime");
-      ret.Add("ReleaseTime");
-      ret.Add("HoldTime");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -8354,17 +8473,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaDynamicsDetectorProperties> FetchProperties() {
+    public async Task<OcaDynamicsDetectorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaDynamicsDetectorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaDynamicsDetectorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaDynamicsDetectorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -9049,6 +9168,20 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaActuatorBase.OcaPropertyNames();
+
+      ret.Add("NSegments");
+      ret.Add("Threshold");
+      ret.Add("Slope");
+      ret.Add("KneeParameter");
+      ret.Add("DynamicGainFloor");
+      ret.Add("DynamicGainCeiling");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -9103,14 +9236,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("NSegments");
-      ret.Add("Threshold");
-      ret.Add("Slope");
-      ret.Add("KneeParameter");
-      ret.Add("DynamicGainFloor");
-      ret.Add("DynamicGainCeiling");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -9227,17 +9353,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaDynamicsCurveProperties> FetchProperties() {
+    public async Task<OcaDynamicsCurveProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaDynamicsCurveProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaDynamicsCurveProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaDynamicsCurveProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -10059,6 +10185,22 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaActuatorBase.OcaPropertyNames();
+
+      ret.Add("Frequency1");
+      ret.Add("Frequency2");
+      ret.Add("Level");
+      ret.Add("Waveform");
+      ret.Add("SweepType");
+      ret.Add("SweepTime");
+      ret.Add("SweepRepeat");
+      ret.Add("Generating");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -10121,16 +10263,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Frequency1");
-      ret.Add("Frequency2");
-      ret.Add("Level");
-      ret.Add("Waveform");
-      ret.Add("SweepType");
-      ret.Add("SweepTime");
-      ret.Add("SweepRepeat");
-      ret.Add("Generating");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -10212,17 +10345,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaSignalGeneratorProperties> FetchProperties() {
+    public async Task<OcaSignalGeneratorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaSignalGeneratorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaSignalGeneratorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaSignalGeneratorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -10257,6 +10390,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public OcaSignalInputBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
 
+
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaActuatorBase.OcaPropertyNames();
+
+      return ret;
+    }
 
   }
 
@@ -10302,17 +10443,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaSignalInputProperties> FetchProperties() {
+    public async Task<OcaSignalInputProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaSignalInputProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaSignalInputProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaSignalInputProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -10347,6 +10488,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public OcaSignalOutputBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
 
+
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaActuatorBase.OcaPropertyNames();
+
+      return ret;
+    }
 
   }
 
@@ -10392,17 +10541,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaSignalOutputProperties> FetchProperties() {
+    public async Task<OcaSignalOutputProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaSignalOutputProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaSignalOutputProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaSignalOutputProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -10536,6 +10685,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaActuatorBase.OcaPropertyNames();
+
+      ret.Add("Temperature");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -10570,9 +10728,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Temperature");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -10640,17 +10796,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaTemperatureActuatorProperties> FetchProperties() {
+    public async Task<OcaTemperatureActuatorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaTemperatureActuatorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaTemperatureActuatorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaTemperatureActuatorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -10765,6 +10921,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaActuatorBase.OcaPropertyNames();
+
+      ret.Add("Active");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -10799,9 +10964,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Active");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -10873,17 +11036,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaIdentificationActuatorProperties> FetchProperties() {
+    public async Task<OcaIdentificationActuatorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaIdentificationActuatorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaIdentificationActuatorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaIdentificationActuatorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -10914,6 +11077,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public OcaSummingPointBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
 
+
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaActuatorBase.OcaPropertyNames();
+
+      return ret;
+    }
 
   }
 
@@ -10955,17 +11126,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaSummingPointProperties> FetchProperties() {
+    public async Task<OcaSummingPointProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaSummingPointProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaSummingPointProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaSummingPointProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -10996,6 +11167,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public OcaActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
 
+
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaWorkerBase.OcaPropertyNames();
+
+      return ret;
+    }
 
   }
 
@@ -11038,17 +11217,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaActuatorProperties> FetchProperties() {
+    public async Task<OcaActuatorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaActuatorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaActuatorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaActuatorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -11163,6 +11342,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaBasicActuatorBase.OcaPropertyNames();
+
+      ret.Add("Setting");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -11197,9 +11385,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Setting");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -11267,17 +11453,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaBooleanActuatorProperties> FetchProperties() {
+    public async Task<OcaBooleanActuatorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaBooleanActuatorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaBooleanActuatorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaBooleanActuatorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -11411,6 +11597,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaBasicActuatorBase.OcaPropertyNames();
+
+      ret.Add("Setting");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -11445,9 +11640,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Setting");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -11515,17 +11708,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaInt8ActuatorProperties> FetchProperties() {
+    public async Task<OcaInt8ActuatorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaInt8ActuatorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaInt8ActuatorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaInt8ActuatorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -11659,6 +11852,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaBasicActuatorBase.OcaPropertyNames();
+
+      ret.Add("Setting");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -11693,9 +11895,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Setting");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -11763,17 +11963,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaInt16ActuatorProperties> FetchProperties() {
+    public async Task<OcaInt16ActuatorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaInt16ActuatorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaInt16ActuatorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaInt16ActuatorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -11907,6 +12107,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaBasicActuatorBase.OcaPropertyNames();
+
+      ret.Add("Setting");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -11941,9 +12150,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Setting");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -12011,17 +12218,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaInt32ActuatorProperties> FetchProperties() {
+    public async Task<OcaInt32ActuatorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaInt32ActuatorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaInt32ActuatorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaInt32ActuatorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -12155,6 +12362,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaBasicActuatorBase.OcaPropertyNames();
+
+      ret.Add("Setting");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -12189,9 +12405,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Setting");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -12259,17 +12473,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaInt64ActuatorProperties> FetchProperties() {
+    public async Task<OcaInt64ActuatorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaInt64ActuatorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaInt64ActuatorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaInt64ActuatorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -12403,6 +12617,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaBasicActuatorBase.OcaPropertyNames();
+
+      ret.Add("Setting");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -12437,9 +12660,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Setting");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -12507,17 +12728,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaUint8ActuatorProperties> FetchProperties() {
+    public async Task<OcaUint8ActuatorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaUint8ActuatorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaUint8ActuatorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaUint8ActuatorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -12651,6 +12872,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaBasicActuatorBase.OcaPropertyNames();
+
+      ret.Add("Setting");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -12685,9 +12915,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Setting");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -12755,17 +12983,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaUint16ActuatorProperties> FetchProperties() {
+    public async Task<OcaUint16ActuatorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaUint16ActuatorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaUint16ActuatorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaUint16ActuatorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -12897,6 +13125,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaBasicActuatorBase.OcaPropertyNames();
+
+      ret.Add("Setting");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -12931,9 +13168,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Setting");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -13001,17 +13236,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaUint32ActuatorProperties> FetchProperties() {
+    public async Task<OcaUint32ActuatorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaUint32ActuatorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaUint32ActuatorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaUint32ActuatorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -13145,6 +13380,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaBasicActuatorBase.OcaPropertyNames();
+
+      ret.Add("Setting");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -13179,9 +13423,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Setting");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -13249,17 +13491,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaUint64ActuatorProperties> FetchProperties() {
+    public async Task<OcaUint64ActuatorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaUint64ActuatorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaUint64ActuatorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaUint64ActuatorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -13393,6 +13635,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaBasicActuatorBase.OcaPropertyNames();
+
+      ret.Add("Setting");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -13427,9 +13678,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Setting");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -13497,17 +13746,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaFloat32ActuatorProperties> FetchProperties() {
+    public async Task<OcaFloat32ActuatorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaFloat32ActuatorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaFloat32ActuatorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaFloat32ActuatorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -13641,6 +13890,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaBasicActuatorBase.OcaPropertyNames();
+
+      ret.Add("Setting");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -13675,9 +13933,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Setting");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -13745,17 +14001,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaFloat64ActuatorProperties> FetchProperties() {
+    public async Task<OcaFloat64ActuatorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaFloat64ActuatorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaFloat64ActuatorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaFloat64ActuatorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -13906,6 +14162,16 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaBasicActuatorBase.OcaPropertyNames();
+
+      ret.Add("Setting");
+      ret.Add("MaxLen");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -13944,10 +14210,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Setting");
-      ret.Add("MaxLen");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -14017,17 +14280,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaStringActuatorProperties> FetchProperties() {
+    public async Task<OcaStringActuatorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaStringActuatorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaStringActuatorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaStringActuatorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -14272,6 +14535,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaBasicActuatorBase.OcaPropertyNames();
+
+      ret.Add("Bitstring");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -14306,9 +14578,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Bitstring");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -14376,17 +14646,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaBitstringActuatorProperties> FetchProperties() {
+    public async Task<OcaBitstringActuatorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaBitstringActuatorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaBitstringActuatorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaBitstringActuatorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -14421,6 +14691,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public OcaBasicActuatorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
 
+
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaActuatorBase.OcaPropertyNames();
+
+      return ret;
+    }
 
   }
 
@@ -14461,17 +14739,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaBasicActuatorProperties> FetchProperties() {
+    public async Task<OcaBasicActuatorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaBasicActuatorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaBasicActuatorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaBasicActuatorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -14588,6 +14866,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaLevelSensorBase.OcaPropertyNames();
+
+      ret.Add("Law");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -14622,9 +14909,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Law");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -14695,17 +14980,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaAudioLevelSensorProperties> FetchProperties() {
+    public async Task<OcaAudioLevelSensorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaAudioLevelSensorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaAudioLevelSensorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaAudioLevelSensorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -14798,6 +15083,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaSensorBase.OcaPropertyNames();
+
+      ret.Add("Reading");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -14832,9 +15126,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Reading");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -14902,17 +15194,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaLevelSensorProperties> FetchProperties() {
+    public async Task<OcaLevelSensorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaLevelSensorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaLevelSensorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaLevelSensorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -15005,6 +15297,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaSensorBase.OcaPropertyNames();
+
+      ret.Add("Reading");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -15039,9 +15340,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Reading");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -15109,17 +15408,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaTimeIntervalSensorProperties> FetchProperties() {
+    public async Task<OcaTimeIntervalSensorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaTimeIntervalSensorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaTimeIntervalSensorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaTimeIntervalSensorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -15212,6 +15511,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaSensorBase.OcaPropertyNames();
+
+      ret.Add("Reading");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -15246,9 +15554,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Reading");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -15316,17 +15622,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaFrequencySensorProperties> FetchProperties() {
+    public async Task<OcaFrequencySensorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaFrequencySensorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaFrequencySensorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaFrequencySensorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -15419,6 +15725,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaSensorBase.OcaPropertyNames();
+
+      ret.Add("Reading");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -15453,9 +15768,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Reading");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -15523,17 +15836,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaTemperatureSensorProperties> FetchProperties() {
+    public async Task<OcaTemperatureSensorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaTemperatureSensorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaTemperatureSensorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaTemperatureSensorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -15606,6 +15919,14 @@ namespace DeusO.AES70.Controller {
       }
     }
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaSensorBase.OcaPropertyNames();
+
+      return ret;
+    }
+
   }
 
   /// <summary>
@@ -15648,17 +15969,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaIdentificationSensorProperties> FetchProperties() {
+    public async Task<OcaIdentificationSensorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaIdentificationSensorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaIdentificationSensorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaIdentificationSensorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -15751,6 +16072,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaSensorBase.OcaPropertyNames();
+
+      ret.Add("Reading");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -15785,9 +16115,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Reading");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -15855,17 +16183,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaVoltageSensorProperties> FetchProperties() {
+    public async Task<OcaVoltageSensorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaVoltageSensorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaVoltageSensorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaVoltageSensorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -15958,6 +16286,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaSensorBase.OcaPropertyNames();
+
+      ret.Add("Reading");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -15992,9 +16329,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Reading");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -16062,17 +16397,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaCurrentSensorProperties> FetchProperties() {
+    public async Task<OcaCurrentSensorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaCurrentSensorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaCurrentSensorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaCurrentSensorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -16165,6 +16500,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaSensorBase.OcaPropertyNames();
+
+      ret.Add("Reading");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -16199,9 +16543,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Reading");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -16269,17 +16611,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaImpedanceSensorProperties> FetchProperties() {
+    public async Task<OcaImpedanceSensorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaImpedanceSensorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaImpedanceSensorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaImpedanceSensorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -16372,6 +16714,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaSensorBase.OcaPropertyNames();
+
+      ret.Add("Reading");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -16406,9 +16757,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Reading");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -16477,17 +16826,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaGainSensorProperties> FetchProperties() {
+    public async Task<OcaGainSensorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaGainSensorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaGainSensorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaGainSensorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -16562,6 +16911,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaWorkerBase.OcaPropertyNames();
+
+      ret.Add("ReadingState");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -16596,9 +16954,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("ReadingState");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -16666,17 +17022,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaSensorProperties> FetchProperties() {
+    public async Task<OcaSensorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaSensorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaSensorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaSensorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -16750,6 +17106,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaBasicSensorBase.OcaPropertyNames();
+
+      ret.Add("Reading");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -16784,9 +17149,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Reading");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -16854,17 +17217,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaBooleanSensorProperties> FetchProperties() {
+    public async Task<OcaBooleanSensorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaBooleanSensorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaBooleanSensorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaBooleanSensorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -16957,6 +17320,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaBasicSensorBase.OcaPropertyNames();
+
+      ret.Add("Reading");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -16991,9 +17363,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Reading");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -17061,17 +17431,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaInt8SensorProperties> FetchProperties() {
+    public async Task<OcaInt8SensorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaInt8SensorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaInt8SensorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaInt8SensorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -17164,6 +17534,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaBasicSensorBase.OcaPropertyNames();
+
+      ret.Add("Reading");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -17198,9 +17577,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Reading");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -17268,17 +17645,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaInt16SensorProperties> FetchProperties() {
+    public async Task<OcaInt16SensorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaInt16SensorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaInt16SensorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaInt16SensorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -17371,6 +17748,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaBasicSensorBase.OcaPropertyNames();
+
+      ret.Add("Reading");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -17405,9 +17791,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Reading");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -17475,17 +17859,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaInt32SensorProperties> FetchProperties() {
+    public async Task<OcaInt32SensorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaInt32SensorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaInt32SensorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaInt32SensorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -17578,6 +17962,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaBasicSensorBase.OcaPropertyNames();
+
+      ret.Add("Reading");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -17612,9 +18005,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Reading");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -17682,17 +18073,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaInt64SensorProperties> FetchProperties() {
+    public async Task<OcaInt64SensorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaInt64SensorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaInt64SensorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaInt64SensorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -17785,6 +18176,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaBasicSensorBase.OcaPropertyNames();
+
+      ret.Add("Reading");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -17819,9 +18219,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Reading");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -17889,17 +18287,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaUint8SensorProperties> FetchProperties() {
+    public async Task<OcaUint8SensorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaUint8SensorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaUint8SensorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaUint8SensorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -17992,6 +18390,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaBasicSensorBase.OcaPropertyNames();
+
+      ret.Add("Reading");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -18026,9 +18433,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Reading");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -18096,17 +18501,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaUint16SensorProperties> FetchProperties() {
+    public async Task<OcaUint16SensorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaUint16SensorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaUint16SensorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaUint16SensorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -18199,6 +18604,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaBasicSensorBase.OcaPropertyNames();
+
+      ret.Add("Reading");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -18233,9 +18647,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Reading");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -18303,17 +18715,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaUint32SensorProperties> FetchProperties() {
+    public async Task<OcaUint32SensorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaUint32SensorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaUint32SensorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaUint32SensorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -18406,6 +18818,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaBasicSensorBase.OcaPropertyNames();
+
+      ret.Add("Reading");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -18440,9 +18861,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Reading");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -18510,17 +18929,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaFloat32SensorProperties> FetchProperties() {
+    public async Task<OcaFloat32SensorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaFloat32SensorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaFloat32SensorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaFloat32SensorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -18613,6 +19032,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaBasicSensorBase.OcaPropertyNames();
+
+      ret.Add("Reading");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -18647,9 +19075,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Reading");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -18717,17 +19143,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaFloat64SensorProperties> FetchProperties() {
+    public async Task<OcaFloat64SensorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaFloat64SensorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaFloat64SensorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaFloat64SensorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -18880,6 +19306,16 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaBasicSensorBase.OcaPropertyNames();
+
+      ret.Add("String");
+      ret.Add("MaxLen");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -18918,10 +19354,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("String");
-      ret.Add("MaxLen");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -18991,17 +19424,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaStringSensorProperties> FetchProperties() {
+    public async Task<OcaStringSensorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaStringSensorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaStringSensorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaStringSensorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -19162,6 +19595,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaBasicSensorBase.OcaPropertyNames();
+
+      ret.Add("BitString");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -19196,9 +19638,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("BitString");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -19266,17 +19706,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaBitstringSensorProperties> FetchProperties() {
+    public async Task<OcaBitstringSensorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaBitstringSensorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaBitstringSensorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaBitstringSensorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -19311,6 +19751,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public OcaBasicSensorBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
 
+
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaSensorBase.OcaPropertyNames();
+
+      return ret;
+    }
 
   }
 
@@ -19351,17 +19799,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaBasicSensorProperties> FetchProperties() {
+    public async Task<OcaBasicSensorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaBasicSensorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaBasicSensorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaBasicSensorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -20249,6 +20697,20 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaWorkerBase.OcaPropertyNames();
+
+      ret.Add("Type");
+      ret.Add("Members");
+      ret.Add("SignalPaths");
+      ret.Add("MostRecentParamSetIdentifier");
+      ret.Add("GlobalType");
+      ret.Add("ONoMap");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -20303,14 +20765,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Type");
-      ret.Add("Members");
-      ret.Add("SignalPaths");
-      ret.Add("MostRecentParamSetIdentifier");
-      ret.Add("GlobalType");
-      ret.Add("ONoMap");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -20411,17 +20866,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaBlockProperties> FetchProperties() {
+    public async Task<OcaBlockProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaBlockProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaBlockProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaBlockProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -20931,6 +21386,18 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaWorkerBase.OcaPropertyNames();
+
+      ret.Add("ProtoPorts");
+      ret.Add("ProtoMembers");
+      ret.Add("ProtoSignalPaths");
+      ret.Add("GlobalType");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -20977,12 +21444,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("ProtoPorts");
-      ret.Add("ProtoMembers");
-      ret.Add("ProtoSignalPaths");
-      ret.Add("GlobalType");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -21082,17 +21544,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaBlockFactoryProperties> FetchProperties() {
+    public async Task<OcaBlockFactoryProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaBlockFactoryProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaBlockFactoryProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaBlockFactoryProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -21823,6 +22285,18 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaWorkerBase.OcaPropertyNames();
+
+      ret.Add("Members");
+      ret.Add("Proxy");
+      ret.Add("PortsPerRow");
+      ret.Add("PortsPerColumn");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -21885,12 +22359,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Members");
-      ret.Add("Proxy");
-      ret.Add("PortsPerRow");
-      ret.Add("PortsPerColumn");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -22009,17 +22478,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaMatrixProperties> FetchProperties() {
+    public async Task<OcaMatrixProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaMatrixProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaMatrixProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaMatrixProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -22765,6 +23234,18 @@ namespace DeusO.AES70.Controller {
       }
     }
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaAgentBase.OcaPropertyNames();
+
+      ret.Add("ActuatorOrSensor");
+      ret.Add("Groups");
+      ret.Add("Citizens");
+      ret.Add("Mode");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -22815,12 +23296,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("ActuatorOrSensor");
-      ret.Add("Groups");
-      ret.Add("Citizens");
-      ret.Add("Mode");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -22977,17 +23453,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaGrouperProperties> FetchProperties() {
+    public async Task<OcaGrouperProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaGrouperProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaGrouperProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaGrouperProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -23591,6 +24067,21 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaAgentBase.OcaPropertyNames();
+
+      ret.Add("State");
+      ret.Add("RampedProperty");
+      ret.Add("TimeMode");
+      ret.Add("StartTime");
+      ret.Add("Duration");
+      ret.Add("InterpolationLaw");
+      ret.Add("Goal");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -23649,15 +24140,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("State");
-      ret.Add("RampedProperty");
-      ret.Add("TimeMode");
-      ret.Add("StartTime");
-      ret.Add("Duration");
-      ret.Add("InterpolationLaw");
-      ret.Add("Goal");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -23747,17 +24230,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaRamperProperties> FetchProperties() {
+    public async Task<OcaRamperProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaRamperProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaRamperProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaRamperProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -24397,6 +24880,21 @@ namespace DeusO.AES70.Controller {
       }
     }
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaAgentBase.OcaPropertyNames();
+
+      ret.Add("State");
+      ret.Add("ObservedProperty");
+      ret.Add("Threshold");
+      ret.Add("Operator");
+      ret.Add("TwoWay");
+      ret.Add("Hysteresis");
+      ret.Add("Period");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -24455,15 +24953,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("State");
-      ret.Add("ObservedProperty");
-      ret.Add("Threshold");
-      ret.Add("Operator");
-      ret.Add("TwoWay");
-      ret.Add("Hysteresis");
-      ret.Add("Period");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -24575,17 +25065,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaNumericObserverProperties> FetchProperties() {
+    public async Task<OcaNumericObserverProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaNumericObserverProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaNumericObserverProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaNumericObserverProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -25009,6 +25499,16 @@ namespace DeusO.AES70.Controller {
       }
     }
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaAgentBase.OcaPropertyNames();
+
+      ret.Add("Access");
+      ret.Add("Volumes");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -25051,10 +25551,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Access");
-      ret.Add("Volumes");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -25141,17 +25638,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaLibraryProperties> FetchProperties() {
+    public async Task<OcaLibraryProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaLibraryProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaLibraryProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaLibraryProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -25494,6 +25991,21 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaAgentBase.OcaPropertyNames();
+
+      ret.Add("Type");
+      ret.Add("ModelInfo");
+      ret.Add("State");
+      ret.Add("Charging");
+      ret.Add("LoadFractionAvailable");
+      ret.Add("StorageFractionAvailable");
+      ret.Add("Location");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -25552,15 +26064,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Type");
-      ret.Add("ModelInfo");
-      ret.Add("State");
-      ret.Add("Charging");
-      ret.Add("LoadFractionAvailable");
-      ret.Add("StorageFractionAvailable");
-      ret.Add("Location");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -25640,17 +26144,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaPowerSupplyProperties> FetchProperties() {
+    public async Task<OcaPowerSupplyProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaPowerSupplyProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaPowerSupplyProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaPowerSupplyProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -25729,6 +26233,14 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaAgentBase.OcaPropertyNames();
+
+      return ret;
+    }
+
   }
 
   /// <summary>
@@ -25772,17 +26284,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaEventHandlerProperties> FetchProperties() {
+    public async Task<OcaEventHandlerProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaEventHandlerProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaEventHandlerProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaEventHandlerProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -26448,6 +26960,21 @@ namespace DeusO.AES70.Controller {
       }
     }
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaAgentBase.OcaPropertyNames();
+
+      ret.Add("State");
+      ret.Add("ObservedProperties");
+      ret.Add("Threshold");
+      ret.Add("Operator");
+      ret.Add("TwoWay");
+      ret.Add("Hysteresis");
+      ret.Add("Period");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -26506,15 +27033,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("State");
-      ret.Add("ObservedProperties");
-      ret.Add("Threshold");
-      ret.Add("Operator");
-      ret.Add("TwoWay");
-      ret.Add("Hysteresis");
-      ret.Add("Period");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -26628,17 +27147,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaNumericObserverListProperties> FetchProperties() {
+    public async Task<OcaNumericObserverListProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaNumericObserverListProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaNumericObserverListProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaNumericObserverListProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -26981,6 +27500,18 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaAgentBase.OcaPropertyNames();
+
+      ret.Add("Availability");
+      ret.Add("Offset");
+      ret.Add("CurrentRate");
+      ret.Add("SupportedRates");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -27031,12 +27562,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Availability");
-      ret.Add("Offset");
-      ret.Add("CurrentRate");
-      ret.Add("SupportedRates");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -27111,17 +27637,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaMediaClock3Properties> FetchProperties() {
+    public async Task<OcaMediaClock3Properties> FetchProperties(HashSet<string> blacklist = null) {
       OcaMediaClock3Properties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaMediaClock3Properties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaMediaClock3Properties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -27585,6 +28111,20 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaAgentBase.OcaPropertyNames();
+
+      ret.Add("Availability");
+      ret.Add("Protocol");
+      ret.Add("Parameters");
+      ret.Add("ReferenceType");
+      ret.Add("ReferenceID");
+      ret.Add("SyncStatus");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -27639,14 +28179,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Availability");
-      ret.Add("Protocol");
-      ret.Add("Parameters");
-      ret.Add("ReferenceType");
-      ret.Add("ReferenceID");
-      ret.Add("SyncStatus");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -27725,17 +28258,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaTimeSourceProperties> FetchProperties() {
+    public async Task<OcaTimeSourceProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaTimeSourceProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaTimeSourceProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaTimeSourceProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -27955,6 +28488,17 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaAgentBase.OcaPropertyNames();
+
+      ret.Add("CoordinateSystem");
+      ret.Add("PositionDescriptorFieldFlags");
+      ret.Add("PositionDescriptor");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -27997,11 +28541,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("CoordinateSystem");
-      ret.Add("PositionDescriptorFieldFlags");
-      ret.Add("PositionDescriptor");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -28075,17 +28615,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaPhysicalPositionProperties> FetchProperties() {
+    public async Task<OcaPhysicalPositionProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaPhysicalPositionProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaPhysicalPositionProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaPhysicalPositionProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -28292,6 +28832,16 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaRootBase.OcaPropertyNames();
+
+      ret.Add("Label");
+      ret.Add("Owner");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -28330,10 +28880,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Label");
-      ret.Add("Owner");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -28403,17 +28950,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaAgentProperties> FetchProperties() {
+    public async Task<OcaAgentProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaAgentProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaAgentProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaAgentProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -28483,6 +29030,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaApplicationNetworkBase.OcaPropertyNames();
+
+      ret.Add("Protocol");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -28517,9 +29073,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Protocol");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -28587,17 +29141,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaControlNetworkProperties> FetchProperties() {
+    public async Task<OcaControlNetworkProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaControlNetworkProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaControlNetworkProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaControlNetworkProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -29944,6 +30498,22 @@ namespace DeusO.AES70.Controller {
       }
     }
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaApplicationNetworkBase.OcaPropertyNames();
+
+      ret.Add("Protocol");
+      ret.Add("Ports");
+      ret.Add("MaxSourceConnectors");
+      ret.Add("MaxSinkConnectors");
+      ret.Add("MaxPinsPerConnector");
+      ret.Add("MaxPortsPerPin");
+      ret.Add("AlignmentLevel");
+      ret.Add("AlignmentGain");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -30006,16 +30576,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Protocol");
-      ret.Add("Ports");
-      ret.Add("MaxSourceConnectors");
-      ret.Add("MaxSinkConnectors");
-      ret.Add("MaxPinsPerConnector");
-      ret.Add("MaxPortsPerPin");
-      ret.Add("AlignmentLevel");
-      ret.Add("AlignmentGain");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -30097,17 +30658,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaMediaTransportNetworkProperties> FetchProperties() {
+    public async Task<OcaMediaTransportNetworkProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaMediaTransportNetworkProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaMediaTransportNetworkProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaMediaTransportNetworkProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -30589,6 +31150,20 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaRootBase.OcaPropertyNames();
+
+      ret.Add("Label");
+      ret.Add("Owner");
+      ret.Add("ServiceID");
+      ret.Add("SystemInterfaces");
+      ret.Add("State");
+      ret.Add("ErrorCode");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -30643,14 +31218,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Label");
-      ret.Add("Owner");
-      ret.Add("ServiceID");
-      ret.Add("SystemInterfaces");
-      ret.Add("State");
-      ret.Add("ErrorCode");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -30729,17 +31297,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaApplicationNetworkProperties> FetchProperties() {
+    public async Task<OcaApplicationNetworkProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaApplicationNetworkProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaApplicationNetworkProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaApplicationNetworkProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -31569,6 +32137,27 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaManagerBase.OcaPropertyNames();
+
+      ret.Add("ModelGUID");
+      ret.Add("SerialNumber");
+      ret.Add("ModelDescription");
+      ret.Add("DeviceName");
+      ret.Add("OcaVersion");
+      ret.Add("DeviceRole");
+      ret.Add("UserInventoryCode");
+      ret.Add("Enabled");
+      ret.Add("State");
+      ret.Add("ResetCause");
+      ret.Add("Message");
+      ret.Add("Managers");
+      ret.Add("DeviceRevisionID");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -31655,21 +32244,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("ModelGUID");
-      ret.Add("SerialNumber");
-      ret.Add("ModelDescription");
-      ret.Add("DeviceName");
-      ret.Add("OcaVersion");
-      ret.Add("DeviceRole");
-      ret.Add("UserInventoryCode");
-      ret.Add("Enabled");
-      ret.Add("State");
-      ret.Add("ResetCause");
-      ret.Add("Message");
-      ret.Add("Managers");
-      ret.Add("DeviceRevisionID");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -31763,17 +32338,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaDeviceManagerProperties> FetchProperties() {
+    public async Task<OcaDeviceManagerProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaDeviceManagerProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaDeviceManagerProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaDeviceManagerProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -32024,6 +32599,14 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaManagerBase.OcaPropertyNames();
+
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -32058,8 +32641,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -32116,17 +32698,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaSecurityManagerProperties> FetchProperties() {
+    public async Task<OcaSecurityManagerProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaSecurityManagerProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaSecurityManagerProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaSecurityManagerProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -32524,6 +33106,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaManagerBase.OcaPropertyNames();
+
+      ret.Add("ComponentVersions");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -32558,9 +33149,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("ComponentVersions");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -32646,17 +33235,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaFirmwareManagerProperties> FetchProperties() {
+    public async Task<OcaFirmwareManagerProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaFirmwareManagerProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaFirmwareManagerProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaFirmwareManagerProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -33132,6 +33721,14 @@ namespace DeusO.AES70.Controller {
       }
     }
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaManagerBase.OcaPropertyNames();
+
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -33166,8 +33763,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -33225,17 +33821,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaSubscriptionManagerProperties> FetchProperties() {
+    public async Task<OcaSubscriptionManagerProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaSubscriptionManagerProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaSubscriptionManagerProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaSubscriptionManagerProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -33517,6 +34113,18 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaManagerBase.OcaPropertyNames();
+
+      ret.Add("State");
+      ret.Add("PowerSupplies");
+      ret.Add("ActivePowerSupplies");
+      ret.Add("AutoState");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -33567,12 +34175,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("State");
-      ret.Add("PowerSupplies");
-      ret.Add("ActivePowerSupplies");
-      ret.Add("AutoState");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -33648,17 +34251,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaPowerManagerProperties> FetchProperties() {
+    public async Task<OcaPowerManagerProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaPowerManagerProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaPowerManagerProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaPowerManagerProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -33863,6 +34466,18 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaManagerBase.OcaPropertyNames();
+
+      ret.Add("Networks");
+      ret.Add("StreamNetworks");
+      ret.Add("ControlNetworks");
+      ret.Add("MediaTransportNetworks");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -33909,12 +34524,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Networks");
-      ret.Add("StreamNetworks");
-      ret.Add("ControlNetworks");
-      ret.Add("MediaTransportNetworks");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -33993,17 +34603,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaNetworkManagerProperties> FetchProperties() {
+    public async Task<OcaNetworkManagerProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaNetworkManagerProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaNetworkManagerProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaNetworkManagerProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -34165,6 +34775,17 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaManagerBase.OcaPropertyNames();
+
+      ret.Add("ClockSourceTypesSupported");
+      ret.Add("Clocks");
+      ret.Add("Clock3s");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -34207,11 +34828,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("ClockSourceTypesSupported");
-      ret.Add("Clocks");
-      ret.Add("Clock3s");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -34287,17 +34904,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaMediaClockManagerProperties> FetchProperties() {
+    public async Task<OcaMediaClockManagerProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaMediaClockManagerProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaMediaClockManagerProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaMediaClockManagerProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -34596,6 +35213,15 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaManagerBase.OcaPropertyNames();
+
+      ret.Add("CurrentPatch");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -34634,9 +35260,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("CurrentPatch");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -34706,17 +35330,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaLibraryManagerProperties> FetchProperties() {
+    public async Task<OcaLibraryManagerProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaLibraryManagerProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaLibraryManagerProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaLibraryManagerProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -34751,6 +35375,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public OcaAudioProcessingManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
 
+
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaManagerBase.OcaPropertyNames();
+
+      return ret;
+    }
 
   }
 
@@ -34794,17 +35426,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaAudioProcessingManagerProperties> FetchProperties() {
+    public async Task<OcaAudioProcessingManagerProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaAudioProcessingManagerProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaAudioProcessingManagerProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaAudioProcessingManagerProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -35127,6 +35759,16 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaManagerBase.OcaPropertyNames();
+
+      ret.Add("TimeSources");
+      ret.Add("CurrentDeviceTimeSource");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -35165,10 +35807,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("TimeSources");
-      ret.Add("CurrentDeviceTimeSource");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -35250,17 +35889,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaDeviceTimeManagerProperties> FetchProperties() {
+    public async Task<OcaDeviceTimeManagerProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaDeviceTimeManagerProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaDeviceTimeManagerProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaDeviceTimeManagerProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -35864,6 +36503,16 @@ namespace DeusO.AES70.Controller {
       }
     }
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaManagerBase.OcaPropertyNames();
+
+      ret.Add("State");
+      ret.Add("Tasks");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -35902,10 +36551,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("State");
-      ret.Add("Tasks");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -35989,17 +36635,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaTaskManagerProperties> FetchProperties() {
+    public async Task<OcaTaskManagerProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaTaskManagerProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaTaskManagerProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaTaskManagerProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -36111,6 +36757,16 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaManagerBase.OcaPropertyNames();
+
+      ret.Add("AvailableEncodingSchemes");
+      ret.Add("AvailableDecodingSchemes");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -36149,10 +36805,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("AvailableEncodingSchemes");
-      ret.Add("AvailableDecodingSchemes");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -36225,17 +36878,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaCodingManagerProperties> FetchProperties() {
+    public async Task<OcaCodingManagerProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaCodingManagerProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaCodingManagerProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaCodingManagerProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -36320,6 +36973,14 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaManagerBase.OcaPropertyNames();
+
+      return ret;
+    }
+
   }
 
   /// <summary>
@@ -36364,17 +37025,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaDiagnosticManagerProperties> FetchProperties() {
+    public async Task<OcaDiagnosticManagerProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaDiagnosticManagerProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaDiagnosticManagerProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaDiagnosticManagerProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -36409,6 +37070,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public OcaManagerBase(Device device, uint ObjectNumber) : base(device, ObjectNumber) {}
 
+
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaRootBase.OcaPropertyNames();
+
+      return ret;
+    }
 
   }
 
@@ -36452,17 +37121,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaManagerProperties> FetchProperties() {
+    public async Task<OcaManagerProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaManagerProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaManagerProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaManagerProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -36945,6 +37614,20 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaWorkerBase.OcaPropertyNames();
+
+      ret.Add("ConnectorPins");
+      ret.Add("IDAdvertised");
+      ret.Add("Network");
+      ret.Add("RemoteChannelID");
+      ret.Add("SourceOrSink");
+      ret.Add("Status");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -36999,14 +37682,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("ConnectorPins");
-      ret.Add("IDAdvertised");
-      ret.Add("Network");
-      ret.Add("RemoteChannelID");
-      ret.Add("SourceOrSink");
-      ret.Add("Status");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -37095,17 +37771,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaNetworkSignalChannelProperties> FetchProperties() {
+    public async Task<OcaNetworkSignalChannelProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaNetworkSignalChannelProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaNetworkSignalChannelProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaNetworkSignalChannelProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -37611,6 +38287,22 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaAgentBase.OcaPropertyNames();
+
+      ret.Add("LinkType");
+      ret.Add("IDAdvertised");
+      ret.Add("ControlProtocol");
+      ret.Add("MediaProtocol");
+      ret.Add("Status");
+      ret.Add("SystemInterfaces");
+      ret.Add("MediaPorts");
+      ret.Add("Statistics");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -37673,16 +38365,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("LinkType");
-      ret.Add("IDAdvertised");
-      ret.Add("ControlProtocol");
-      ret.Add("MediaProtocol");
-      ret.Add("Status");
-      ret.Add("SystemInterfaces");
-      ret.Add("MediaPorts");
-      ret.Add("Statistics");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -37771,17 +38454,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaNetworkProperties> FetchProperties() {
+    public async Task<OcaNetworkProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaNetworkProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaNetworkProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaNetworkProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -38132,6 +38815,18 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaAgentBase.OcaPropertyNames();
+
+      ret.Add("Type");
+      ret.Add("DomainID");
+      ret.Add("CurrentRate");
+      ret.Add("LockState");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -38182,12 +38877,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("Type");
-      ret.Add("DomainID");
-      ret.Add("CurrentRate");
-      ret.Add("LockState");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -38263,17 +38953,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaMediaClockProperties> FetchProperties() {
+    public async Task<OcaMediaClockProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaMediaClockProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaMediaClockProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaMediaClockProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -39201,6 +39891,25 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaAgentBase.OcaPropertyNames();
+
+      ret.Add("ControlProtocol");
+      ret.Add("IDAdvertised");
+      ret.Add("LinkType");
+      ret.Add("MediaProtocol");
+      ret.Add("SignalChannelsSink");
+      ret.Add("SignalChannelsSource");
+      ret.Add("Statistics");
+      ret.Add("Status");
+      ret.Add("StreamConnectorsSink");
+      ret.Add("StreamConnectorsSource");
+      ret.Add("SystemInterfaces");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -39275,19 +39984,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("ControlProtocol");
-      ret.Add("IDAdvertised");
-      ret.Add("LinkType");
-      ret.Add("MediaProtocol");
-      ret.Add("SignalChannelsSink");
-      ret.Add("SignalChannelsSource");
-      ret.Add("Statistics");
-      ret.Add("Status");
-      ret.Add("StreamConnectorsSink");
-      ret.Add("StreamConnectorsSource");
-      ret.Add("SystemInterfaces");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -39383,17 +40080,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaStreamNetworkProperties> FetchProperties() {
+    public async Task<OcaStreamNetworkProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaStreamNetworkProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaStreamNetworkProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaStreamNetworkProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }
@@ -39878,6 +40575,20 @@ namespace DeusO.AES70.Controller {
     }
 
 
+
+    public static new List<string> OcaPropertyNames()
+    {
+      List<string> ret = OcaAgentBase.OcaPropertyNames();
+
+      ret.Add("IDAdvertised");
+      ret.Add("OwnerNetwork");
+      ret.Add("Pins");
+      ret.Add("SourceOrSink");
+      ret.Add("Status");
+      ret.Add("Streams");
+      return ret;
+    }
+
     /// <summary>
     /// Returns the name of the given OCA Property <c>id</c>.
     /// </summary>
@@ -39932,14 +40643,7 @@ namespace DeusO.AES70.Controller {
     /// a corresponding getter exists.
     /// </summary>
     public override List<string> GetAllOcaPropertyNames() {
-      List<string> ret = base.GetAllOcaPropertyNames();
-      ret.Add("IDAdvertised");
-      ret.Add("OwnerNetwork");
-      ret.Add("Pins");
-      ret.Add("SourceOrSink");
-      ret.Add("Status");
-      ret.Add("Streams");
-      return ret;
+      return OcaPropertyNames();
     }
 
     /// <summary>
@@ -40047,17 +40751,17 @@ namespace DeusO.AES70.Controller {
     /// See <seealso cref='ObjectTree.FetchProperties()' /> for a cached version
     /// of this method.
     /// </summary>
-    public async Task<OcaStreamConnectorProperties> FetchProperties() {
+    public async Task<OcaStreamConnectorProperties> FetchProperties(HashSet<string> blacklist = null) {
       OcaStreamConnectorProperties p = CreateProperties();
-      await Task.WhenAll(p.SynchronizeAllProperties());
+      await Task.WhenAll(p.SynchronizeAllProperties(blacklist));
       return p;
     }
 
     /// <summary>
     /// Creates and updates the properties object corresponding to this class.
     /// </summary>
-    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties() {
-      OcaStreamConnectorProperties p = await FetchProperties();
+    async Task<ObjectPropertiesBase> IRemoteObject.FetchProperties(HashSet<string> blacklist) {
+      OcaStreamConnectorProperties p = await FetchProperties(blacklist);
       return (ObjectPropertiesBase)p;
     }
   }

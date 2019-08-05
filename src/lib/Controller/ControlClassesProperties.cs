@@ -210,11 +210,13 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Lockable" />, <see cref="Role" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchLockable());
-      ret.Add(FetchRole());
+      if (blacklist == null || !blacklist.Contains("Lockable"))
+        ret.Add(FetchLockable());
+      if (blacklist == null || !blacklist.Contains("Role"))
+        ret.Add(FetchRole());
 
       return ret;
     }
@@ -699,14 +701,19 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Enabled" />, <see cref="Ports" />, <see cref="Label" />, <see cref="Owner" />, <see cref="Latency" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchEnabled());
-      ret.Add(FetchPorts());
-      ret.Add(FetchLabel());
-      ret.Add(FetchOwner());
-      ret.Add(FetchLatency());
+      if (blacklist == null || !blacklist.Contains("Enabled"))
+        ret.Add(FetchEnabled());
+      if (blacklist == null || !blacklist.Contains("Ports"))
+        ret.Add(FetchPorts());
+      if (blacklist == null || !blacklist.Contains("Label"))
+        ret.Add(FetchLabel());
+      if (blacklist == null || !blacklist.Contains("Owner"))
+        ret.Add(FetchOwner());
+      if (blacklist == null || !blacklist.Contains("Latency"))
+        ret.Add(FetchLatency());
 
       return ret;
     }
@@ -876,10 +883,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="State" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchState());
+      if (blacklist == null || !blacklist.Contains("State"))
+        ret.Add(FetchState());
 
       return ret;
     }
@@ -1045,10 +1053,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="State" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchState());
+      if (blacklist == null || !blacklist.Contains("State"))
+        ret.Add(FetchState());
 
       return ret;
     }
@@ -1385,12 +1394,15 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Position" />, <see cref="PositionNames" />, <see cref="PositionEnableds" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchPosition());
-      ret.Add(FetchPositionNames());
-      ret.Add(FetchPositionEnableds());
+      if (blacklist == null || !blacklist.Contains("Position"))
+        ret.Add(FetchPosition());
+      if (blacklist == null || !blacklist.Contains("PositionNames"))
+        ret.Add(FetchPositionNames());
+      if (blacklist == null || !blacklist.Contains("PositionEnableds"))
+        ret.Add(FetchPositionEnableds());
 
       return ret;
     }
@@ -1568,10 +1580,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Gain" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchGain());
+      if (blacklist == null || !blacklist.Contains("Gain"))
+        ret.Add(FetchGain());
 
       return ret;
     }
@@ -1839,11 +1852,13 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Position" />, <see cref="MidpointGain" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchPosition());
-      ret.Add(FetchMidpointGain());
+      if (blacklist == null || !blacklist.Contains("Position"))
+        ret.Add(FetchPosition());
+      if (blacklist == null || !blacklist.Contains("MidpointGain"))
+        ret.Add(FetchMidpointGain());
 
       return ret;
     }
@@ -2020,10 +2035,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="DelayTime" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchDelayTime());
+      if (blacklist == null || !blacklist.Contains("DelayTime"))
+        ret.Add(FetchDelayTime());
 
       return ret;
     }
@@ -2199,10 +2215,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="DelayValue" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchDelayValue());
+      if (blacklist == null || !blacklist.Contains("DelayValue"))
+        ret.Add(FetchDelayValue());
 
       return ret;
     }
@@ -2378,10 +2395,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Frequency" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchFrequency());
+      if (blacklist == null || !blacklist.Contains("Frequency"))
+        ret.Add(FetchFrequency());
 
       return ret;
     }
@@ -2898,14 +2916,19 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Frequency" />, <see cref="Passband" />, <see cref="Shape" />, <see cref="Order" />, <see cref="Parameter" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchFrequency());
-      ret.Add(FetchPassband());
-      ret.Add(FetchShape());
-      ret.Add(FetchOrder());
-      ret.Add(FetchParameter());
+      if (blacklist == null || !blacklist.Contains("Frequency"))
+        ret.Add(FetchFrequency());
+      if (blacklist == null || !blacklist.Contains("Passband"))
+        ret.Add(FetchPassband());
+      if (blacklist == null || !blacklist.Contains("Shape"))
+        ret.Add(FetchShape());
+      if (blacklist == null || !blacklist.Contains("Order"))
+        ret.Add(FetchOrder());
+      if (blacklist == null || !blacklist.Contains("Parameter"))
+        ret.Add(FetchParameter());
 
       return ret;
     }
@@ -3438,14 +3461,19 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Frequency" />, <see cref="Shape" />, <see cref="WidthParameter" />, <see cref="InbandGain" />, <see cref="ShapeParameter" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchFrequency());
-      ret.Add(FetchShape());
-      ret.Add(FetchWidthParameter());
-      ret.Add(FetchInbandGain());
-      ret.Add(FetchShapeParameter());
+      if (blacklist == null || !blacklist.Contains("Frequency"))
+        ret.Add(FetchFrequency());
+      if (blacklist == null || !blacklist.Contains("Shape"))
+        ret.Add(FetchShape());
+      if (blacklist == null || !blacklist.Contains("WidthParameter"))
+        ret.Add(FetchWidthParameter());
+      if (blacklist == null || !blacklist.Contains("InbandGain"))
+        ret.Add(FetchInbandGain());
+      if (blacklist == null || !blacklist.Contains("ShapeParameter"))
+        ret.Add(FetchShapeParameter());
 
       return ret;
     }
@@ -3706,11 +3734,13 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="SampleRate" />, <see cref="MaxOrder" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchSampleRate());
-      ret.Add(FetchMaxOrder());
+      if (blacklist == null || !blacklist.Contains("SampleRate"))
+        ret.Add(FetchSampleRate());
+      if (blacklist == null || !blacklist.Contains("MaxOrder"))
+        ret.Add(FetchMaxOrder());
 
       return ret;
     }
@@ -4053,12 +4083,15 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Length" />, <see cref="Coefficients" />, <see cref="SampleRate" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchLength());
-      ret.Add(FetchCoefficients());
-      ret.Add(FetchSampleRate());
+      if (blacklist == null || !blacklist.Contains("Length"))
+        ret.Add(FetchLength());
+      if (blacklist == null || !blacklist.Contains("Coefficients"))
+        ret.Add(FetchCoefficients());
+      if (blacklist == null || !blacklist.Contains("SampleRate"))
+        ret.Add(FetchSampleRate());
 
       return ret;
     }
@@ -4465,13 +4498,17 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="TransferFunction" />, <see cref="SampleRate" />, <see cref="TFMinLength" />, <see cref="TFMaxLength" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchTransferFunction());
-      ret.Add(FetchSampleRate());
-      ret.Add(FetchTFMinLength());
-      ret.Add(FetchTFMaxLength());
+      if (blacklist == null || !blacklist.Contains("TransferFunction"))
+        ret.Add(FetchTransferFunction());
+      if (blacklist == null || !blacklist.Contains("SampleRate"))
+        ret.Add(FetchSampleRate());
+      if (blacklist == null || !blacklist.Contains("TFMinLength"))
+        ret.Add(FetchTFMinLength());
+      if (blacklist == null || !blacklist.Contains("TFMaxLength"))
+        ret.Add(FetchTFMaxLength());
 
       return ret;
     }
@@ -5770,23 +5807,37 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Triggered" />, <see cref="DynamicGain" />, <see cref="Function" />, <see cref="Ratio" />, <see cref="Threshold" />, <see cref="ThresholdPresentationUnits" />, <see cref="DetectorLaw" />, <see cref="AttackTime" />, <see cref="ReleaseTime" />, <see cref="HoldTime" />, <see cref="DynamicGainCeiling" />, <see cref="DynamicGainFloor" />, <see cref="KneeParameter" />, <see cref="Slope" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchTriggered());
-      ret.Add(FetchDynamicGain());
-      ret.Add(FetchFunction());
-      ret.Add(FetchRatio());
-      ret.Add(FetchThreshold());
-      ret.Add(FetchThresholdPresentationUnits());
-      ret.Add(FetchDetectorLaw());
-      ret.Add(FetchAttackTime());
-      ret.Add(FetchReleaseTime());
-      ret.Add(FetchHoldTime());
-      ret.Add(FetchDynamicGainCeiling());
-      ret.Add(FetchDynamicGainFloor());
-      ret.Add(FetchKneeParameter());
-      ret.Add(FetchSlope());
+      if (blacklist == null || !blacklist.Contains("Triggered"))
+        ret.Add(FetchTriggered());
+      if (blacklist == null || !blacklist.Contains("DynamicGain"))
+        ret.Add(FetchDynamicGain());
+      if (blacklist == null || !blacklist.Contains("Function"))
+        ret.Add(FetchFunction());
+      if (blacklist == null || !blacklist.Contains("Ratio"))
+        ret.Add(FetchRatio());
+      if (blacklist == null || !blacklist.Contains("Threshold"))
+        ret.Add(FetchThreshold());
+      if (blacklist == null || !blacklist.Contains("ThresholdPresentationUnits"))
+        ret.Add(FetchThresholdPresentationUnits());
+      if (blacklist == null || !blacklist.Contains("DetectorLaw"))
+        ret.Add(FetchDetectorLaw());
+      if (blacklist == null || !blacklist.Contains("AttackTime"))
+        ret.Add(FetchAttackTime());
+      if (blacklist == null || !blacklist.Contains("ReleaseTime"))
+        ret.Add(FetchReleaseTime());
+      if (blacklist == null || !blacklist.Contains("HoldTime"))
+        ret.Add(FetchHoldTime());
+      if (blacklist == null || !blacklist.Contains("DynamicGainCeiling"))
+        ret.Add(FetchDynamicGainCeiling());
+      if (blacklist == null || !blacklist.Contains("DynamicGainFloor"))
+        ret.Add(FetchDynamicGainFloor());
+      if (blacklist == null || !blacklist.Contains("KneeParameter"))
+        ret.Add(FetchKneeParameter());
+      if (blacklist == null || !blacklist.Contains("Slope"))
+        ret.Add(FetchSlope());
 
       return ret;
     }
@@ -6235,13 +6286,17 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Law" />, <see cref="AttackTime" />, <see cref="ReleaseTime" />, <see cref="HoldTime" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchLaw());
-      ret.Add(FetchAttackTime());
-      ret.Add(FetchReleaseTime());
-      ret.Add(FetchHoldTime());
+      if (blacklist == null || !blacklist.Contains("Law"))
+        ret.Add(FetchLaw());
+      if (blacklist == null || !blacklist.Contains("AttackTime"))
+        ret.Add(FetchAttackTime());
+      if (blacklist == null || !blacklist.Contains("ReleaseTime"))
+        ret.Add(FetchReleaseTime());
+      if (blacklist == null || !blacklist.Contains("HoldTime"))
+        ret.Add(FetchHoldTime());
 
       return ret;
     }
@@ -6864,15 +6919,21 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="NSegments" />, <see cref="Threshold" />, <see cref="Slope" />, <see cref="KneeParameter" />, <see cref="DynamicGainFloor" />, <see cref="DynamicGainCeiling" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchNSegments());
-      ret.Add(FetchThreshold());
-      ret.Add(FetchSlope());
-      ret.Add(FetchKneeParameter());
-      ret.Add(FetchDynamicGainFloor());
-      ret.Add(FetchDynamicGainCeiling());
+      if (blacklist == null || !blacklist.Contains("NSegments"))
+        ret.Add(FetchNSegments());
+      if (blacklist == null || !blacklist.Contains("Threshold"))
+        ret.Add(FetchThreshold());
+      if (blacklist == null || !blacklist.Contains("Slope"))
+        ret.Add(FetchSlope());
+      if (blacklist == null || !blacklist.Contains("KneeParameter"))
+        ret.Add(FetchKneeParameter());
+      if (blacklist == null || !blacklist.Contains("DynamicGainFloor"))
+        ret.Add(FetchDynamicGainFloor());
+      if (blacklist == null || !blacklist.Contains("DynamicGainCeiling"))
+        ret.Add(FetchDynamicGainCeiling());
 
       return ret;
     }
@@ -7641,17 +7702,25 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Frequency1" />, <see cref="Frequency2" />, <see cref="Level" />, <see cref="Waveform" />, <see cref="SweepType" />, <see cref="SweepTime" />, <see cref="SweepRepeat" />, <see cref="Generating" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchFrequency1());
-      ret.Add(FetchFrequency2());
-      ret.Add(FetchLevel());
-      ret.Add(FetchWaveform());
-      ret.Add(FetchSweepType());
-      ret.Add(FetchSweepTime());
-      ret.Add(FetchSweepRepeat());
-      ret.Add(FetchGenerating());
+      if (blacklist == null || !blacklist.Contains("Frequency1"))
+        ret.Add(FetchFrequency1());
+      if (blacklist == null || !blacklist.Contains("Frequency2"))
+        ret.Add(FetchFrequency2());
+      if (blacklist == null || !blacklist.Contains("Level"))
+        ret.Add(FetchLevel());
+      if (blacklist == null || !blacklist.Contains("Waveform"))
+        ret.Add(FetchWaveform());
+      if (blacklist == null || !blacklist.Contains("SweepType"))
+        ret.Add(FetchSweepType());
+      if (blacklist == null || !blacklist.Contains("SweepTime"))
+        ret.Add(FetchSweepTime());
+      if (blacklist == null || !blacklist.Contains("SweepRepeat"))
+        ret.Add(FetchSweepRepeat());
+      if (blacklist == null || !blacklist.Contains("Generating"))
+        ret.Add(FetchGenerating());
 
       return ret;
     }
@@ -7730,8 +7799,8 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e.
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
 
       return ret;
@@ -7803,8 +7872,8 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e.
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
 
       return ret;
@@ -7980,10 +8049,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Temperature" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchTemperature());
+      if (blacklist == null || !blacklist.Contains("Temperature"))
+        ret.Add(FetchTemperature());
 
       return ret;
     }
@@ -8149,10 +8219,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Active" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchActive());
+      if (blacklist == null || !blacklist.Contains("Active"))
+        ret.Add(FetchActive());
 
       return ret;
     }
@@ -8220,8 +8291,8 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e.
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
 
       return ret;
@@ -8289,8 +8360,8 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e.
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
 
       return ret;
@@ -8456,10 +8527,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Setting" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchSetting());
+      if (blacklist == null || !blacklist.Contains("Setting"))
+        ret.Add(FetchSetting());
 
       return ret;
     }
@@ -8635,10 +8707,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Setting" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchSetting());
+      if (blacklist == null || !blacklist.Contains("Setting"))
+        ret.Add(FetchSetting());
 
       return ret;
     }
@@ -8814,10 +8887,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Setting" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchSetting());
+      if (blacklist == null || !blacklist.Contains("Setting"))
+        ret.Add(FetchSetting());
 
       return ret;
     }
@@ -8993,10 +9067,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Setting" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchSetting());
+      if (blacklist == null || !blacklist.Contains("Setting"))
+        ret.Add(FetchSetting());
 
       return ret;
     }
@@ -9172,10 +9247,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Setting" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchSetting());
+      if (blacklist == null || !blacklist.Contains("Setting"))
+        ret.Add(FetchSetting());
 
       return ret;
     }
@@ -9351,10 +9427,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Setting" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchSetting());
+      if (blacklist == null || !blacklist.Contains("Setting"))
+        ret.Add(FetchSetting());
 
       return ret;
     }
@@ -9530,10 +9607,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Setting" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchSetting());
+      if (blacklist == null || !blacklist.Contains("Setting"))
+        ret.Add(FetchSetting());
 
       return ret;
     }
@@ -9707,10 +9785,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Setting" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchSetting());
+      if (blacklist == null || !blacklist.Contains("Setting"))
+        ret.Add(FetchSetting());
 
       return ret;
     }
@@ -9886,10 +9965,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Setting" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchSetting());
+      if (blacklist == null || !blacklist.Contains("Setting"))
+        ret.Add(FetchSetting());
 
       return ret;
     }
@@ -10065,10 +10145,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Setting" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchSetting());
+      if (blacklist == null || !blacklist.Contains("Setting"))
+        ret.Add(FetchSetting());
 
       return ret;
     }
@@ -10244,10 +10325,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Setting" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchSetting());
+      if (blacklist == null || !blacklist.Contains("Setting"))
+        ret.Add(FetchSetting());
 
       return ret;
     }
@@ -10486,11 +10568,13 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Setting" />, <see cref="MaxLen" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchSetting());
-      ret.Add(FetchMaxLen());
+      if (blacklist == null || !blacklist.Contains("Setting"))
+        ret.Add(FetchSetting());
+      if (blacklist == null || !blacklist.Contains("MaxLen"))
+        ret.Add(FetchMaxLen());
 
       return ret;
     }
@@ -10655,10 +10739,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Bitstring" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchBitstring());
+      if (blacklist == null || !blacklist.Contains("Bitstring"))
+        ret.Add(FetchBitstring());
 
       return ret;
     }
@@ -10730,8 +10815,8 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e.
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
 
       return ret;
@@ -10899,10 +10984,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Law" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchLaw());
+      if (blacklist == null || !blacklist.Contains("Law"))
+        ret.Add(FetchLaw());
 
       return ret;
     }
@@ -11073,10 +11159,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Reading" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchReading());
+      if (blacklist == null || !blacklist.Contains("Reading"))
+        ret.Add(FetchReading());
 
       return ret;
     }
@@ -11247,10 +11334,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Reading" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchReading());
+      if (blacklist == null || !blacklist.Contains("Reading"))
+        ret.Add(FetchReading());
 
       return ret;
     }
@@ -11421,10 +11509,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Reading" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchReading());
+      if (blacklist == null || !blacklist.Contains("Reading"))
+        ret.Add(FetchReading());
 
       return ret;
     }
@@ -11595,10 +11684,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Reading" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchReading());
+      if (blacklist == null || !blacklist.Contains("Reading"))
+        ret.Add(FetchReading());
 
       return ret;
     }
@@ -11670,8 +11760,8 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e.
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
 
       return ret;
@@ -11842,10 +11932,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Reading" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchReading());
+      if (blacklist == null || !blacklist.Contains("Reading"))
+        ret.Add(FetchReading());
 
       return ret;
     }
@@ -12016,10 +12107,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Reading" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchReading());
+      if (blacklist == null || !blacklist.Contains("Reading"))
+        ret.Add(FetchReading());
 
       return ret;
     }
@@ -12190,10 +12282,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Reading" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchReading());
+      if (blacklist == null || !blacklist.Contains("Reading"))
+        ret.Add(FetchReading());
 
       return ret;
     }
@@ -12364,10 +12457,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Reading" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchReading());
+      if (blacklist == null || !blacklist.Contains("Reading"))
+        ret.Add(FetchReading());
 
       return ret;
     }
@@ -12530,10 +12624,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="ReadingState" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchReadingState());
+      if (blacklist == null || !blacklist.Contains("ReadingState"))
+        ret.Add(FetchReadingState());
 
       return ret;
     }
@@ -12694,10 +12789,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Reading" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchReading());
+      if (blacklist == null || !blacklist.Contains("Reading"))
+        ret.Add(FetchReading());
 
       return ret;
     }
@@ -12868,10 +12964,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Reading" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchReading());
+      if (blacklist == null || !blacklist.Contains("Reading"))
+        ret.Add(FetchReading());
 
       return ret;
     }
@@ -13042,10 +13139,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Reading" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchReading());
+      if (blacklist == null || !blacklist.Contains("Reading"))
+        ret.Add(FetchReading());
 
       return ret;
     }
@@ -13216,10 +13314,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Reading" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchReading());
+      if (blacklist == null || !blacklist.Contains("Reading"))
+        ret.Add(FetchReading());
 
       return ret;
     }
@@ -13390,10 +13489,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Reading" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchReading());
+      if (blacklist == null || !blacklist.Contains("Reading"))
+        ret.Add(FetchReading());
 
       return ret;
     }
@@ -13564,10 +13664,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Reading" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchReading());
+      if (blacklist == null || !blacklist.Contains("Reading"))
+        ret.Add(FetchReading());
 
       return ret;
     }
@@ -13738,10 +13839,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Reading" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchReading());
+      if (blacklist == null || !blacklist.Contains("Reading"))
+        ret.Add(FetchReading());
 
       return ret;
     }
@@ -13912,10 +14014,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Reading" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchReading());
+      if (blacklist == null || !blacklist.Contains("Reading"))
+        ret.Add(FetchReading());
 
       return ret;
     }
@@ -14086,10 +14189,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Reading" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchReading());
+      if (blacklist == null || !blacklist.Contains("Reading"))
+        ret.Add(FetchReading());
 
       return ret;
     }
@@ -14260,10 +14364,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Reading" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchReading());
+      if (blacklist == null || !blacklist.Contains("Reading"))
+        ret.Add(FetchReading());
 
       return ret;
     }
@@ -14505,11 +14610,13 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="String" />, <see cref="MaxLen" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchString());
-      ret.Add(FetchMaxLen());
+      if (blacklist == null || !blacklist.Contains("String"))
+        ret.Add(FetchString());
+      if (blacklist == null || !blacklist.Contains("MaxLen"))
+        ret.Add(FetchMaxLen());
 
       return ret;
     }
@@ -14671,10 +14778,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="BitString" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchBitString());
+      if (blacklist == null || !blacklist.Contains("BitString"))
+        ret.Add(FetchBitString());
 
       return ret;
     }
@@ -14746,8 +14854,8 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e.
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
 
       return ret;
@@ -15293,15 +15401,21 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Type" />, <see cref="Members" />, <see cref="SignalPaths" />, <see cref="MostRecentParamSetIdentifier" />, <see cref="GlobalType" />, <see cref="ONoMap" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchType());
-      ret.Add(FetchMembers());
-      ret.Add(FetchSignalPaths());
-      ret.Add(FetchMostRecentParamSetIdentifier());
-      ret.Add(FetchGlobalType());
-      ret.Add(FetchONoMap());
+      if (blacklist == null || !blacklist.Contains("Type"))
+        ret.Add(FetchType());
+      if (blacklist == null || !blacklist.Contains("Members"))
+        ret.Add(FetchMembers());
+      if (blacklist == null || !blacklist.Contains("SignalPaths"))
+        ret.Add(FetchSignalPaths());
+      if (blacklist == null || !blacklist.Contains("MostRecentParamSetIdentifier"))
+        ret.Add(FetchMostRecentParamSetIdentifier());
+      if (blacklist == null || !blacklist.Contains("GlobalType"))
+        ret.Add(FetchGlobalType());
+      if (blacklist == null || !blacklist.Contains("ONoMap"))
+        ret.Add(FetchONoMap());
 
       return ret;
     }
@@ -15695,13 +15809,17 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="ProtoPorts" />, <see cref="ProtoMembers" />, <see cref="ProtoSignalPaths" />, <see cref="GlobalType" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchProtoPorts());
-      ret.Add(FetchProtoMembers());
-      ret.Add(FetchProtoSignalPaths());
-      ret.Add(FetchGlobalType());
+      if (blacklist == null || !blacklist.Contains("ProtoPorts"))
+        ret.Add(FetchProtoPorts());
+      if (blacklist == null || !blacklist.Contains("ProtoMembers"))
+        ret.Add(FetchProtoMembers());
+      if (blacklist == null || !blacklist.Contains("ProtoSignalPaths"))
+        ret.Add(FetchProtoSignalPaths());
+      if (blacklist == null || !blacklist.Contains("GlobalType"))
+        ret.Add(FetchGlobalType());
 
       return ret;
     }
@@ -16118,13 +16236,17 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Members" />, <see cref="Proxy" />, <see cref="PortsPerRow" />, <see cref="PortsPerColumn" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchMembers());
-      ret.Add(FetchProxy());
-      ret.Add(FetchPortsPerRow());
-      ret.Add(FetchPortsPerColumn());
+      if (blacklist == null || !blacklist.Contains("Members"))
+        ret.Add(FetchMembers());
+      if (blacklist == null || !blacklist.Contains("Proxy"))
+        ret.Add(FetchProxy());
+      if (blacklist == null || !blacklist.Contains("PortsPerRow"))
+        ret.Add(FetchPortsPerRow());
+      if (blacklist == null || !blacklist.Contains("PortsPerColumn"))
+        ret.Add(FetchPortsPerColumn());
 
       return ret;
     }
@@ -16527,13 +16649,17 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="ActuatorOrSensor" />, <see cref="Groups" />, <see cref="Citizens" />, <see cref="Mode" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchActuatorOrSensor());
-      ret.Add(FetchGroups());
-      ret.Add(FetchCitizens());
-      ret.Add(FetchMode());
+      if (blacklist == null || !blacklist.Contains("ActuatorOrSensor"))
+        ret.Add(FetchActuatorOrSensor());
+      if (blacklist == null || !blacklist.Contains("Groups"))
+        ret.Add(FetchGroups());
+      if (blacklist == null || !blacklist.Contains("Citizens"))
+        ret.Add(FetchCitizens());
+      if (blacklist == null || !blacklist.Contains("Mode"))
+        ret.Add(FetchMode());
 
       return ret;
     }
@@ -17184,16 +17310,23 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="State" />, <see cref="RampedProperty" />, <see cref="TimeMode" />, <see cref="StartTime" />, <see cref="Duration" />, <see cref="InterpolationLaw" />, <see cref="Goal" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchState());
-      ret.Add(FetchRampedProperty());
-      ret.Add(FetchTimeMode());
-      ret.Add(FetchStartTime());
-      ret.Add(FetchDuration());
-      ret.Add(FetchInterpolationLaw());
-      ret.Add(FetchGoal());
+      if (blacklist == null || !blacklist.Contains("State"))
+        ret.Add(FetchState());
+      if (blacklist == null || !blacklist.Contains("RampedProperty"))
+        ret.Add(FetchRampedProperty());
+      if (blacklist == null || !blacklist.Contains("TimeMode"))
+        ret.Add(FetchTimeMode());
+      if (blacklist == null || !blacklist.Contains("StartTime"))
+        ret.Add(FetchStartTime());
+      if (blacklist == null || !blacklist.Contains("Duration"))
+        ret.Add(FetchDuration());
+      if (blacklist == null || !blacklist.Contains("InterpolationLaw"))
+        ret.Add(FetchInterpolationLaw());
+      if (blacklist == null || !blacklist.Contains("Goal"))
+        ret.Add(FetchGoal());
 
       return ret;
     }
@@ -17850,16 +17983,23 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="State" />, <see cref="ObservedProperty" />, <see cref="Threshold" />, <see cref="Operator" />, <see cref="TwoWay" />, <see cref="Hysteresis" />, <see cref="Period" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchState());
-      ret.Add(FetchObservedProperty());
-      ret.Add(FetchThreshold());
-      ret.Add(FetchOperator());
-      ret.Add(FetchTwoWay());
-      ret.Add(FetchHysteresis());
-      ret.Add(FetchPeriod());
+      if (blacklist == null || !blacklist.Contains("State"))
+        ret.Add(FetchState());
+      if (blacklist == null || !blacklist.Contains("ObservedProperty"))
+        ret.Add(FetchObservedProperty());
+      if (blacklist == null || !blacklist.Contains("Threshold"))
+        ret.Add(FetchThreshold());
+      if (blacklist == null || !blacklist.Contains("Operator"))
+        ret.Add(FetchOperator());
+      if (blacklist == null || !blacklist.Contains("TwoWay"))
+        ret.Add(FetchTwoWay());
+      if (blacklist == null || !blacklist.Contains("Hysteresis"))
+        ret.Add(FetchHysteresis());
+      if (blacklist == null || !blacklist.Contains("Period"))
+        ret.Add(FetchPeriod());
 
       return ret;
     }
@@ -18111,11 +18251,13 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Access" />, <see cref="Volumes" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchAccess());
-      ret.Add(FetchVolumes());
+      if (blacklist == null || !blacklist.Contains("Access"))
+        ret.Add(FetchAccess());
+      if (blacklist == null || !blacklist.Contains("Volumes"))
+        ret.Add(FetchVolumes());
 
       return ret;
     }
@@ -18737,16 +18879,23 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Type" />, <see cref="ModelInfo" />, <see cref="State" />, <see cref="Charging" />, <see cref="LoadFractionAvailable" />, <see cref="StorageFractionAvailable" />, <see cref="Location" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchType());
-      ret.Add(FetchModelInfo());
-      ret.Add(FetchState());
-      ret.Add(FetchCharging());
-      ret.Add(FetchLoadFractionAvailable());
-      ret.Add(FetchStorageFractionAvailable());
-      ret.Add(FetchLocation());
+      if (blacklist == null || !blacklist.Contains("Type"))
+        ret.Add(FetchType());
+      if (blacklist == null || !blacklist.Contains("ModelInfo"))
+        ret.Add(FetchModelInfo());
+      if (blacklist == null || !blacklist.Contains("State"))
+        ret.Add(FetchState());
+      if (blacklist == null || !blacklist.Contains("Charging"))
+        ret.Add(FetchCharging());
+      if (blacklist == null || !blacklist.Contains("LoadFractionAvailable"))
+        ret.Add(FetchLoadFractionAvailable());
+      if (blacklist == null || !blacklist.Contains("StorageFractionAvailable"))
+        ret.Add(FetchStorageFractionAvailable());
+      if (blacklist == null || !blacklist.Contains("Location"))
+        ret.Add(FetchLocation());
 
       return ret;
     }
@@ -18824,8 +18973,8 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e.
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
 
       return ret;
@@ -19480,16 +19629,23 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="State" />, <see cref="ObservedProperties" />, <see cref="Threshold" />, <see cref="Operator" />, <see cref="TwoWay" />, <see cref="Hysteresis" />, <see cref="Period" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchState());
-      ret.Add(FetchObservedProperties());
-      ret.Add(FetchThreshold());
-      ret.Add(FetchOperator());
-      ret.Add(FetchTwoWay());
-      ret.Add(FetchHysteresis());
-      ret.Add(FetchPeriod());
+      if (blacklist == null || !blacklist.Contains("State"))
+        ret.Add(FetchState());
+      if (blacklist == null || !blacklist.Contains("ObservedProperties"))
+        ret.Add(FetchObservedProperties());
+      if (blacklist == null || !blacklist.Contains("Threshold"))
+        ret.Add(FetchThreshold());
+      if (blacklist == null || !blacklist.Contains("Operator"))
+        ret.Add(FetchOperator());
+      if (blacklist == null || !blacklist.Contains("TwoWay"))
+        ret.Add(FetchTwoWay());
+      if (blacklist == null || !blacklist.Contains("Hysteresis"))
+        ret.Add(FetchHysteresis());
+      if (blacklist == null || !blacklist.Contains("Period"))
+        ret.Add(FetchPeriod());
 
       return ret;
     }
@@ -19896,13 +20052,17 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Availability" />, <see cref="Offset" />, <see cref="CurrentRate" />, <see cref="SupportedRates" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchAvailability());
-      ret.Add(FetchOffset());
-      ret.Add(FetchCurrentRate());
-      ret.Add(FetchSupportedRates());
+      if (blacklist == null || !blacklist.Contains("Availability"))
+        ret.Add(FetchAvailability());
+      if (blacklist == null || !blacklist.Contains("Offset"))
+        ret.Add(FetchOffset());
+      if (blacklist == null || !blacklist.Contains("CurrentRate"))
+        ret.Add(FetchCurrentRate());
+      if (blacklist == null || !blacklist.Contains("SupportedRates"))
+        ret.Add(FetchSupportedRates());
 
       return ret;
     }
@@ -20458,15 +20618,21 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Availability" />, <see cref="Protocol" />, <see cref="Parameters" />, <see cref="ReferenceType" />, <see cref="ReferenceID" />, <see cref="SyncStatus" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchAvailability());
-      ret.Add(FetchProtocol());
-      ret.Add(FetchParameters());
-      ret.Add(FetchReferenceType());
-      ret.Add(FetchReferenceID());
-      ret.Add(FetchSyncStatus());
+      if (blacklist == null || !blacklist.Contains("Availability"))
+        ret.Add(FetchAvailability());
+      if (blacklist == null || !blacklist.Contains("Protocol"))
+        ret.Add(FetchProtocol());
+      if (blacklist == null || !blacklist.Contains("Parameters"))
+        ret.Add(FetchParameters());
+      if (blacklist == null || !blacklist.Contains("ReferenceType"))
+        ret.Add(FetchReferenceType());
+      if (blacklist == null || !blacklist.Contains("ReferenceID"))
+        ret.Add(FetchReferenceID());
+      if (blacklist == null || !blacklist.Contains("SyncStatus"))
+        ret.Add(FetchSyncStatus());
 
       return ret;
     }
@@ -20797,12 +20963,15 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="CoordinateSystem" />, <see cref="PositionDescriptorFieldFlags" />, <see cref="PositionDescriptor" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchCoordinateSystem());
-      ret.Add(FetchPositionDescriptorFieldFlags());
-      ret.Add(FetchPositionDescriptor());
+      if (blacklist == null || !blacklist.Contains("CoordinateSystem"))
+        ret.Add(FetchCoordinateSystem());
+      if (blacklist == null || !blacklist.Contains("PositionDescriptorFieldFlags"))
+        ret.Add(FetchPositionDescriptorFieldFlags());
+      if (blacklist == null || !blacklist.Contains("PositionDescriptor"))
+        ret.Add(FetchPositionDescriptor());
 
       return ret;
     }
@@ -21043,11 +21212,13 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Label" />, <see cref="Owner" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchLabel());
-      ret.Add(FetchOwner());
+      if (blacklist == null || !blacklist.Contains("Label"))
+        ret.Add(FetchLabel());
+      if (blacklist == null || !blacklist.Contains("Owner"))
+        ret.Add(FetchOwner());
 
       return ret;
     }
@@ -21206,10 +21377,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Protocol" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchProtocol());
+      if (blacklist == null || !blacklist.Contains("Protocol"))
+        ret.Add(FetchProtocol());
 
       return ret;
     }
@@ -22060,19 +22232,29 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Protocol" />, <see cref="Ports" />, <see cref="MaxSourceConnectors" />, <see cref="MaxSinkConnectors" />, <see cref="MaxPinsPerConnector" />, <see cref="MaxPortsPerPin" />, <see cref="AlignmentLevel" />, <see cref="AlignmentGain" />, <see cref="SinkConnectors" />, <see cref="SourceConnectors" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchProtocol());
-      ret.Add(FetchPorts());
-      ret.Add(FetchMaxSourceConnectors());
-      ret.Add(FetchMaxSinkConnectors());
-      ret.Add(FetchMaxPinsPerConnector());
-      ret.Add(FetchMaxPortsPerPin());
-      ret.Add(FetchAlignmentLevel());
-      ret.Add(FetchAlignmentGain());
-      ret.Add(FetchSinkConnectors());
-      ret.Add(FetchSourceConnectors());
+      if (blacklist == null || !blacklist.Contains("Protocol"))
+        ret.Add(FetchProtocol());
+      if (blacklist == null || !blacklist.Contains("Ports"))
+        ret.Add(FetchPorts());
+      if (blacklist == null || !blacklist.Contains("MaxSourceConnectors"))
+        ret.Add(FetchMaxSourceConnectors());
+      if (blacklist == null || !blacklist.Contains("MaxSinkConnectors"))
+        ret.Add(FetchMaxSinkConnectors());
+      if (blacklist == null || !blacklist.Contains("MaxPinsPerConnector"))
+        ret.Add(FetchMaxPinsPerConnector());
+      if (blacklist == null || !blacklist.Contains("MaxPortsPerPin"))
+        ret.Add(FetchMaxPortsPerPin());
+      if (blacklist == null || !blacklist.Contains("AlignmentLevel"))
+        ret.Add(FetchAlignmentLevel());
+      if (blacklist == null || !blacklist.Contains("AlignmentGain"))
+        ret.Add(FetchAlignmentGain());
+      if (blacklist == null || !blacklist.Contains("SinkConnectors"))
+        ret.Add(FetchSinkConnectors());
+      if (blacklist == null || !blacklist.Contains("SourceConnectors"))
+        ret.Add(FetchSourceConnectors());
 
       return ret;
     }
@@ -22632,15 +22814,21 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Label" />, <see cref="Owner" />, <see cref="ServiceID" />, <see cref="SystemInterfaces" />, <see cref="State" />, <see cref="ErrorCode" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchLabel());
-      ret.Add(FetchOwner());
-      ret.Add(FetchServiceID());
-      ret.Add(FetchSystemInterfaces());
-      ret.Add(FetchState());
-      ret.Add(FetchErrorCode());
+      if (blacklist == null || !blacklist.Contains("Label"))
+        ret.Add(FetchLabel());
+      if (blacklist == null || !blacklist.Contains("Owner"))
+        ret.Add(FetchOwner());
+      if (blacklist == null || !blacklist.Contains("ServiceID"))
+        ret.Add(FetchServiceID());
+      if (blacklist == null || !blacklist.Contains("SystemInterfaces"))
+        ret.Add(FetchSystemInterfaces());
+      if (blacklist == null || !blacklist.Contains("State"))
+        ret.Add(FetchState());
+      if (blacklist == null || !blacklist.Contains("ErrorCode"))
+        ret.Add(FetchErrorCode());
 
       return ret;
     }
@@ -23735,22 +23923,35 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="ModelGUID" />, <see cref="SerialNumber" />, <see cref="ModelDescription" />, <see cref="DeviceName" />, <see cref="OcaVersion" />, <see cref="DeviceRole" />, <see cref="UserInventoryCode" />, <see cref="Enabled" />, <see cref="State" />, <see cref="ResetCause" />, <see cref="Message" />, <see cref="Managers" />, <see cref="DeviceRevisionID" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchModelGUID());
-      ret.Add(FetchSerialNumber());
-      ret.Add(FetchModelDescription());
-      ret.Add(FetchDeviceName());
-      ret.Add(FetchOcaVersion());
-      ret.Add(FetchDeviceRole());
-      ret.Add(FetchUserInventoryCode());
-      ret.Add(FetchEnabled());
-      ret.Add(FetchState());
-      ret.Add(FetchResetCause());
-      ret.Add(FetchMessage());
-      ret.Add(FetchManagers());
-      ret.Add(FetchDeviceRevisionID());
+      if (blacklist == null || !blacklist.Contains("ModelGUID"))
+        ret.Add(FetchModelGUID());
+      if (blacklist == null || !blacklist.Contains("SerialNumber"))
+        ret.Add(FetchSerialNumber());
+      if (blacklist == null || !blacklist.Contains("ModelDescription"))
+        ret.Add(FetchModelDescription());
+      if (blacklist == null || !blacklist.Contains("DeviceName"))
+        ret.Add(FetchDeviceName());
+      if (blacklist == null || !blacklist.Contains("OcaVersion"))
+        ret.Add(FetchOcaVersion());
+      if (blacklist == null || !blacklist.Contains("DeviceRole"))
+        ret.Add(FetchDeviceRole());
+      if (blacklist == null || !blacklist.Contains("UserInventoryCode"))
+        ret.Add(FetchUserInventoryCode());
+      if (blacklist == null || !blacklist.Contains("Enabled"))
+        ret.Add(FetchEnabled());
+      if (blacklist == null || !blacklist.Contains("State"))
+        ret.Add(FetchState());
+      if (blacklist == null || !blacklist.Contains("ResetCause"))
+        ret.Add(FetchResetCause());
+      if (blacklist == null || !blacklist.Contains("Message"))
+        ret.Add(FetchMessage());
+      if (blacklist == null || !blacklist.Contains("Managers"))
+        ret.Add(FetchManagers());
+      if (blacklist == null || !blacklist.Contains("DeviceRevisionID"))
+        ret.Add(FetchDeviceRevisionID());
 
       return ret;
     }
@@ -23836,8 +24037,8 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e.
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
 
       return ret;
@@ -24000,10 +24201,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="ComponentVersions" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchComponentVersions());
+      if (blacklist == null || !blacklist.Contains("ComponentVersions"))
+        ret.Add(FetchComponentVersions());
 
       return ret;
     }
@@ -24077,8 +24279,8 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e.
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
 
       return ret;
@@ -24472,13 +24674,17 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="State" />, <see cref="PowerSupplies" />, <see cref="ActivePowerSupplies" />, <see cref="AutoState" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchState());
-      ret.Add(FetchPowerSupplies());
-      ret.Add(FetchActivePowerSupplies());
-      ret.Add(FetchAutoState());
+      if (blacklist == null || !blacklist.Contains("State"))
+        ret.Add(FetchState());
+      if (blacklist == null || !blacklist.Contains("PowerSupplies"))
+        ret.Add(FetchPowerSupplies());
+      if (blacklist == null || !blacklist.Contains("ActivePowerSupplies"))
+        ret.Add(FetchActivePowerSupplies());
+      if (blacklist == null || !blacklist.Contains("AutoState"))
+        ret.Add(FetchAutoState());
 
       return ret;
     }
@@ -24879,13 +25085,17 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Networks" />, <see cref="StreamNetworks" />, <see cref="ControlNetworks" />, <see cref="MediaTransportNetworks" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchNetworks());
-      ret.Add(FetchStreamNetworks());
-      ret.Add(FetchControlNetworks());
-      ret.Add(FetchMediaTransportNetworks());
+      if (blacklist == null || !blacklist.Contains("Networks"))
+        ret.Add(FetchNetworks());
+      if (blacklist == null || !blacklist.Contains("StreamNetworks"))
+        ret.Add(FetchStreamNetworks());
+      if (blacklist == null || !blacklist.Contains("ControlNetworks"))
+        ret.Add(FetchControlNetworks());
+      if (blacklist == null || !blacklist.Contains("MediaTransportNetworks"))
+        ret.Add(FetchMediaTransportNetworks());
 
       return ret;
     }
@@ -25211,12 +25421,15 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="ClockSourceTypesSupported" />, <see cref="Clocks" />, <see cref="Clock3s" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchClockSourceTypesSupported());
-      ret.Add(FetchClocks());
-      ret.Add(FetchClock3s());
+      if (blacklist == null || !blacklist.Contains("ClockSourceTypesSupported"))
+        ret.Add(FetchClockSourceTypesSupported());
+      if (blacklist == null || !blacklist.Contains("Clocks"))
+        ret.Add(FetchClocks());
+      if (blacklist == null || !blacklist.Contains("Clock3s"))
+        ret.Add(FetchClock3s());
 
       return ret;
     }
@@ -25383,10 +25596,11 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="CurrentPatch" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchCurrentPatch());
+      if (blacklist == null || !blacklist.Contains("CurrentPatch"))
+        ret.Add(FetchCurrentPatch());
 
       return ret;
     }
@@ -25458,8 +25672,8 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e.
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
 
       return ret;
@@ -25773,12 +25987,15 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="TimeSources" />, <see cref="CurrentDeviceTimeSource" />, <see cref="DeviceTimePTP" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchTimeSources());
-      ret.Add(FetchCurrentDeviceTimeSource());
-      ret.Add(FetchDeviceTimePTP());
+      if (blacklist == null || !blacklist.Contains("TimeSources"))
+        ret.Add(FetchTimeSources());
+      if (blacklist == null || !blacklist.Contains("CurrentDeviceTimeSource"))
+        ret.Add(FetchCurrentDeviceTimeSource());
+      if (blacklist == null || !blacklist.Contains("DeviceTimePTP"))
+        ret.Add(FetchDeviceTimePTP());
 
       return ret;
     }
@@ -26016,11 +26233,13 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="State" />, <see cref="Tasks" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchState());
-      ret.Add(FetchTasks());
+      if (blacklist == null || !blacklist.Contains("State"))
+        ret.Add(FetchState());
+      if (blacklist == null || !blacklist.Contains("Tasks"))
+        ret.Add(FetchTasks());
 
       return ret;
     }
@@ -26259,11 +26478,13 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="AvailableEncodingSchemes" />, <see cref="AvailableDecodingSchemes" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchAvailableEncodingSchemes());
-      ret.Add(FetchAvailableDecodingSchemes());
+      if (blacklist == null || !blacklist.Contains("AvailableEncodingSchemes"))
+        ret.Add(FetchAvailableEncodingSchemes());
+      if (blacklist == null || !blacklist.Contains("AvailableDecodingSchemes"))
+        ret.Add(FetchAvailableDecodingSchemes());
 
       return ret;
     }
@@ -26336,8 +26557,8 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e.
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
 
       return ret;
@@ -26409,8 +26630,8 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e.
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
 
       return ret;
@@ -26973,15 +27194,21 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="ConnectorPins" />, <see cref="IDAdvertised" />, <see cref="Network" />, <see cref="RemoteChannelID" />, <see cref="SourceOrSink" />, <see cref="Status" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchConnectorPins());
-      ret.Add(FetchIDAdvertised());
-      ret.Add(FetchNetwork());
-      ret.Add(FetchRemoteChannelID());
-      ret.Add(FetchSourceOrSink());
-      ret.Add(FetchStatus());
+      if (blacklist == null || !blacklist.Contains("ConnectorPins"))
+        ret.Add(FetchConnectorPins());
+      if (blacklist == null || !blacklist.Contains("IDAdvertised"))
+        ret.Add(FetchIDAdvertised());
+      if (blacklist == null || !blacklist.Contains("Network"))
+        ret.Add(FetchNetwork());
+      if (blacklist == null || !blacklist.Contains("RemoteChannelID"))
+        ret.Add(FetchRemoteChannelID());
+      if (blacklist == null || !blacklist.Contains("SourceOrSink"))
+        ret.Add(FetchSourceOrSink());
+      if (blacklist == null || !blacklist.Contains("Status"))
+        ret.Add(FetchStatus());
 
       return ret;
     }
@@ -27692,17 +27919,25 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="LinkType" />, <see cref="IDAdvertised" />, <see cref="ControlProtocol" />, <see cref="MediaProtocol" />, <see cref="Status" />, <see cref="SystemInterfaces" />, <see cref="MediaPorts" />, <see cref="Statistics" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchLinkType());
-      ret.Add(FetchIDAdvertised());
-      ret.Add(FetchControlProtocol());
-      ret.Add(FetchMediaProtocol());
-      ret.Add(FetchStatus());
-      ret.Add(FetchSystemInterfaces());
-      ret.Add(FetchMediaPorts());
-      ret.Add(FetchStatistics());
+      if (blacklist == null || !blacklist.Contains("LinkType"))
+        ret.Add(FetchLinkType());
+      if (blacklist == null || !blacklist.Contains("IDAdvertised"))
+        ret.Add(FetchIDAdvertised());
+      if (blacklist == null || !blacklist.Contains("ControlProtocol"))
+        ret.Add(FetchControlProtocol());
+      if (blacklist == null || !blacklist.Contains("MediaProtocol"))
+        ret.Add(FetchMediaProtocol());
+      if (blacklist == null || !blacklist.Contains("Status"))
+        ret.Add(FetchStatus());
+      if (blacklist == null || !blacklist.Contains("SystemInterfaces"))
+        ret.Add(FetchSystemInterfaces());
+      if (blacklist == null || !blacklist.Contains("MediaPorts"))
+        ret.Add(FetchMediaPorts());
+      if (blacklist == null || !blacklist.Contains("Statistics"))
+        ret.Add(FetchStatistics());
 
       return ret;
     }
@@ -28108,13 +28343,17 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="Type" />, <see cref="DomainID" />, <see cref="CurrentRate" />, <see cref="LockState" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchType());
-      ret.Add(FetchDomainID());
-      ret.Add(FetchCurrentRate());
-      ret.Add(FetchLockState());
+      if (blacklist == null || !blacklist.Contains("Type"))
+        ret.Add(FetchType());
+      if (blacklist == null || !blacklist.Contains("DomainID"))
+        ret.Add(FetchDomainID());
+      if (blacklist == null || !blacklist.Contains("CurrentRate"))
+        ret.Add(FetchCurrentRate());
+      if (blacklist == null || !blacklist.Contains("LockState"))
+        ret.Add(FetchLockState());
 
       return ret;
     }
@@ -29063,20 +29302,31 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="ControlProtocol" />, <see cref="IDAdvertised" />, <see cref="LinkType" />, <see cref="MediaProtocol" />, <see cref="SignalChannelsSink" />, <see cref="SignalChannelsSource" />, <see cref="Statistics" />, <see cref="Status" />, <see cref="StreamConnectorsSink" />, <see cref="StreamConnectorsSource" />, <see cref="SystemInterfaces" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchControlProtocol());
-      ret.Add(FetchIDAdvertised());
-      ret.Add(FetchLinkType());
-      ret.Add(FetchMediaProtocol());
-      ret.Add(FetchSignalChannelsSink());
-      ret.Add(FetchSignalChannelsSource());
-      ret.Add(FetchStatistics());
-      ret.Add(FetchStatus());
-      ret.Add(FetchStreamConnectorsSink());
-      ret.Add(FetchStreamConnectorsSource());
-      ret.Add(FetchSystemInterfaces());
+      if (blacklist == null || !blacklist.Contains("ControlProtocol"))
+        ret.Add(FetchControlProtocol());
+      if (blacklist == null || !blacklist.Contains("IDAdvertised"))
+        ret.Add(FetchIDAdvertised());
+      if (blacklist == null || !blacklist.Contains("LinkType"))
+        ret.Add(FetchLinkType());
+      if (blacklist == null || !blacklist.Contains("MediaProtocol"))
+        ret.Add(FetchMediaProtocol());
+      if (blacklist == null || !blacklist.Contains("SignalChannelsSink"))
+        ret.Add(FetchSignalChannelsSink());
+      if (blacklist == null || !blacklist.Contains("SignalChannelsSource"))
+        ret.Add(FetchSignalChannelsSource());
+      if (blacklist == null || !blacklist.Contains("Statistics"))
+        ret.Add(FetchStatistics());
+      if (blacklist == null || !blacklist.Contains("Status"))
+        ret.Add(FetchStatus());
+      if (blacklist == null || !blacklist.Contains("StreamConnectorsSink"))
+        ret.Add(FetchStreamConnectorsSink());
+      if (blacklist == null || !blacklist.Contains("StreamConnectorsSource"))
+        ret.Add(FetchStreamConnectorsSource());
+      if (blacklist == null || !blacklist.Contains("SystemInterfaces"))
+        ret.Add(FetchSystemInterfaces());
 
       return ret;
     }
@@ -29645,15 +29895,21 @@ namespace DeusO.AES70.Controller {
     /// Fetch all properties, i.e. <see cref="IDAdvertised" />, <see cref="OwnerNetwork" />, <see cref="Pins" />, <see cref="SourceOrSink" />, <see cref="Status" />, <see cref="Streams" />
     /// and those defined in the base class.
     /// </summary>
-    public override List<Task> FetchAllProperties() {
-      List<Task> ret = base.FetchAllProperties();
+    public override List<Task> FetchAllProperties(HashSet<string> blacklist = null) {
+      List<Task> ret = base.FetchAllProperties(blacklist);
 
-      ret.Add(FetchIDAdvertised());
-      ret.Add(FetchOwnerNetwork());
-      ret.Add(FetchPins());
-      ret.Add(FetchSourceOrSink());
-      ret.Add(FetchStatus());
-      ret.Add(FetchStreams());
+      if (blacklist == null || !blacklist.Contains("IDAdvertised"))
+        ret.Add(FetchIDAdvertised());
+      if (blacklist == null || !blacklist.Contains("OwnerNetwork"))
+        ret.Add(FetchOwnerNetwork());
+      if (blacklist == null || !blacklist.Contains("Pins"))
+        ret.Add(FetchPins());
+      if (blacklist == null || !blacklist.Contains("SourceOrSink"))
+        ret.Add(FetchSourceOrSink());
+      if (blacklist == null || !blacklist.Contains("Status"))
+        ret.Add(FetchStatus());
+      if (blacklist == null || !blacklist.Contains("Streams"))
+        ret.Add(FetchStreams());
 
       return ret;
     }
