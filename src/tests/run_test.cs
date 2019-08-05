@@ -1,3 +1,4 @@
+using DeusO.AES70;
 using DeusO.AES70.Controller;
 using System.Net;
 using System;
@@ -13,7 +14,11 @@ public class DeviceTest {
   public int repeat = 1;
   public bool focus = false;
 
-  public DeviceTest() { }
+  public ConnectionStatistics stats;
+
+  public DeviceTest() {
+    stats.Reset();
+  }
 
   public virtual Task GetTimeout() {
     return Task.Delay(60 * 1000);
@@ -59,6 +64,8 @@ public class DeviceTest {
       Task timeout_t = GetTimeout();
 
       await Task.WhenAny(run_t, closed_t, timeout_t);
+
+      stats.Add(device.connection.stats);
 
       // wait a bit more. maybe something needs to finish.
       await Task.Delay(100);
@@ -112,7 +119,8 @@ public static class RunTests {
       await test.Run(ip, port, type);
     }
     watch.Stop();
-    Console.WriteLine(" {0} ms per run.", watch.ElapsedMilliseconds / repeat);
+    Console.WriteLine(" {0} ms per run. Stats: {1}", watch.ElapsedMilliseconds / repeat,
+                      test.stats.Format());
   }
 
   public static async Task run_tests(Tuple<IPAddress, int, string> target) {
