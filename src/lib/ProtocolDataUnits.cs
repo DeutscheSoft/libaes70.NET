@@ -1003,21 +1003,12 @@ namespace DeusO.AES70 {
     /// <summary>
     /// Creates a message writer for the given protocol version.
     /// </summary>
-    public MessageWriter(ushort ProtocolVersion) {
+    public MessageWriter(ushort ProtocolVersion = 1) {
       this.ProtocolVersion = ProtocolVersion;
     }
 
-    /// <summary>
-    /// Creates a message writer for protocol version 1.
-    /// </summary>
-    public MessageWriter() : this(1) {
-    }
-
-    /// <summary>
-    /// Encode one message into the buffer.
-    /// </summary>
-    /// <param name="pdus">The protocol data units for this message. All need to be of the same type.</param>
-    public void CreateMessage(PDUType[] pdus) {
+    static uint EncodedLength(PDUType[] pdus)
+    {
       uint bytes = MSG_HEADER_SIZE;
 
       if (pdus == null || pdus.Length == 0) {
@@ -1036,6 +1027,42 @@ namespace DeusO.AES70 {
         bytes += pdu.OCP1EncodedLength();
       }
 
+      // one additional byte for the sync value
+      return bytes + 1;
+    }
+
+    static uint EncodeMessageTo(byte[] buffer, uint pos, PDUType[] pdus, uint bytes, ushort ProtocolVersion = 1)
+    {
+      byte type = pdus[0].GetPDUType();
+
+      buffer[pos++] = 0x3b;
+      pos = OCP1.EncodeUInt16(buffer, pos, ProtocolVersion);
+      // We do not count the sync_value
+      pos = OCP1.EncodeUInt32(buffer, pos, bytes - 1);
+      buffer[pos++] = type;
+      pos = OCP1.EncodeUInt16(buffer, pos, (ushort)pdus.Length);
+
+      foreach (PDUType pdu in pdus) {
+        pos = pdu.OCP1Encode(buffer, pos);
+      }
+      return pos;
+    }
+
+    public static byte[] EncodeMessage(PDUType[] pdus)
+    {
+      uint bytes = EncodedLength(pdus);
+      byte[] buffer = new byte[bytes];
+      EncodeMessageTo(buffer, 0, pdus, bytes);
+      return buffer;
+    }
+
+    /// <summary>
+    /// Encode one message into the buffer.
+    /// </summary>
+    /// <param name="pdus">The protocol data units for this message. All need to be of the same type.</param>
+    public void CreateMessage(PDUType[] pdus) {
+      uint bytes = EncodedLength(pdus);
+
       lock (this)
       {
         this.buffer.MakeSpace(bytes+1);
@@ -1045,16 +1072,7 @@ namespace DeusO.AES70 {
         uint pos = this.buffer.end;
         byte[] buffer = this.buffer.buffer;
 
-        buffer[pos++] = 0x3b;
-        pos = OCP1.EncodeUInt16(buffer, pos, ProtocolVersion);
-        // We do not count the sync_value
-        pos = OCP1.EncodeUInt32(buffer, pos, bytes);
-        buffer[pos++] = type;
-        pos = OCP1.EncodeUInt16(buffer, pos, (ushort)pdus.Length);
-
-        foreach (PDUType pdu in pdus) {
-          pos = pdu.OCP1Encode(buffer, pos);
-        }
+        pos = EncodeMessageTo(buffer, pos, pdus, bytes, this.ProtocolVersion);
 
         //Console.WriteLine("Creating message of length {0}.", pos - this.buffer.end);
         this.buffer.end = pos;
