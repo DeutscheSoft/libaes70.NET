@@ -17,11 +17,6 @@ namespace DeusO.AES70 {
     protected MessageParser parser = new MessageParser();
 
     /// <summary>
-    /// The message writer of this connection.
-    /// </summary>
-    protected MessageWriter writer = new MessageWriter();
-
-    /// <summary>
     /// Close the connection.
     /// </summary>
     public abstract void Close();
@@ -103,11 +98,7 @@ namespace DeusO.AES70 {
     /// Send a message.
     /// </summary>
     /// <param name="message"></param>
-    public virtual void SendMessage(PDUType[] message) {
-      writer.CreateMessage(message);
-
-      TriggerSend();
-    }
+    public abstract void SendMessage(PDUType[] message);
 
     /// <summary>
     /// Send a message.
@@ -241,6 +232,11 @@ namespace DeusO.AES70 {
     TcpClient client;
 
     /// <summary>
+    /// The message writer of this connection.
+    /// </summary>
+    protected MessageWriter writer = new MessageWriter();
+
+    /// <summary>
     /// Creates a TCPConnection for the given <c>TcpClient</c>.
     /// </summary>
     public TCPConnection(TcpClient client) : base(client.GetStream()) {
@@ -305,6 +301,12 @@ namespace DeusO.AES70 {
       BeginReceive();
     }
 
+    public override void SendMessage(PDUType[] message) {
+      writer.CreateMessage(message);
+
+      TriggerSend();
+    }
+
     protected override async void Sender() {
       uint written = 0;
 
@@ -349,7 +351,7 @@ namespace DeusO.AES70 {
     uint packet_delay;
     uint packet_size_limit;
 
-    Queue<byte[]> packets = new Queue<byte[]>();
+    Queue<PDUType> packets = new Queue<PDUType>();
 
     /// <summary>
     /// Creates a TCPConnection for the given <c>TcpClient</c>.
@@ -456,7 +458,7 @@ namespace DeusO.AES70 {
     }
 
     public void EndReceive(IAsyncResult result) {
-      PDUType[] message;
+      List<PDUType[]> messages = new List<PDUType[]>();
 
       ResetKeepaliveTimeout();
 
@@ -464,11 +466,11 @@ namespace DeusO.AES70 {
         System.Net.IPEndPoint src = new System.Net.IPEndPoint(dst.Address, dst.Port);
         byte[] data = client.EndReceive(result, ref src);
 
-        message = parser.Parse(data);
+        var tmp = parser.Parse(data);
 
-        while (message != null) {
-          OnMessage(message, CallbackState);
-          message = parser.Parse();
+        while (tmp != null) {
+          messages.Add(tmp);
+          tmp = parser.Parse();
         }
 
         if (parser.GetLength() != 0)
@@ -480,16 +482,17 @@ namespace DeusO.AES70 {
       }
 
       BeginReceive();
+
+      foreach (var message in messages)
+        OnMessage(message, CallbackState);
     }
 
     public override void SendMessage(PDUType[] message) {
+
       lock (senderLock)
       {
-        writer.CreateMessage(message);
-
-        byte[] packet = writer.GetPackets();
-
-        packets.Enqueue(packet);
+        for (var i = 0; i < message.Length; i++)
+          packets.Enqueue(message[i]);
       }
 
       TriggerSend();
@@ -498,7 +501,9 @@ namespace DeusO.AES70 {
     protected override async void Sender() {
       try {
         do {
-          byte[] packet;
+          List<PDUType> message = new List<PDUType>();
+          // use packet limit but remove message header size
+          int length = (int)this.packet_size_limit - 10;
 
           lock (senderLock)
           {
@@ -508,10 +513,33 @@ namespace DeusO.AES70 {
               break;
             }
 
-            packet = packets.Dequeue();
+            byte type;
+            {
+              PDUType pdu = packets.Dequeue();
+              message.Add(pdu);
+              type = pdu.GetPDUType();
+              length -= (int)pdu.OCP1EncodedLength();
+            }
+
+
+            while (packets.Count > 0)
+            {
+              PDUType pdu = packets.Peek();
+              if (pdu.GetPDUType() != type) break;
+              uint len = pdu.OCP1EncodedLength();
+
+              if (len > length) break;
+
+              length -= (int)len;
+              message.Add(pdu);
+              packets.Dequeue();
+            }
           }
-          await client.SendAsync(packet, packet.Length);
+
+          byte[] packet = MessageWriter.EncodeMessage(message.ToArray());
+
           ResetKeepalive();
+          await client.SendAsync(packet, packet.Length);
           if (this.packet_delay > 0)
             await Task.Delay((int)this.packet_delay);
         } while (true);
