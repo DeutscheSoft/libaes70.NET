@@ -47,6 +47,7 @@
     <Compile Include="..\..\src\tests\fetch_tree.cs" />
     <Compile Include="..\..\src\tests\iterate_tree.cs" />
     <Compile Include="..\..\src\tests\iterate_all_properties.cs" />
+    <Compile Include="..\..\src\tests\iterate_some_properties.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
