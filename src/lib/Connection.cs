@@ -372,35 +372,60 @@ namespace DeusO.AES70 {
     /// maximum packet rate. Defaults to 5.</param>
     /// <param name="size_limit">The size limit of UDP packets sent. Defaults to 256.
     /// Individual messages are combined into until this limit is reached.</param>
+    /// <param name="timeout">Time in milliseconds until the connection attempt should
+    /// time out. This value is also used as the initial keep alive interval of the connection.
+    /// Defaults to 1000.</param>
     /// <returns>The established connection.</returns>
-    public static async Task<UDPConnection> Connect(System.Net.IPAddress address, int port, uint delay = 5, uint size_limit = 256) {
+    public static async Task<UDPConnection> Connect(System.Net.IPAddress address, int port, uint delay = 5, uint size_limit = 256, uint timeout = 1000) {
       var client = new UdpClient();
 
       UDPConnection connection = new UDPConnection(client, new System.Net.IPEndPoint(address, port), delay, size_limit);
 
-      connection.SetKeepaliveInterval(1000);
+      await connection.WaitForKeepalive(timeout);
 
-      await connection.WaitForKeepalive();
+      connection.SetKeepaliveInterval(timeout);
 
       return connection;
     }
 
-    private async Task WaitForKeepalive()
+    private async Task WaitForKeepalive(uint timeout)
     {
       System.Net.Sockets.UdpReceiveResult res;
+      var timer = new System.Diagnostics.Stopwatch();
+      timer.Start();
 
-      try
+      var keepalive_msg = new Keepalive((timeout + 999) / 1000, false);
+      PDUType[] msg = { keepalive_msg };
+      SendMessage(msg);
+
+      do
       {
-        do
+        var receive_t = client.ReceiveAsync();
+        long elapsed = timer.ElapsedMilliseconds;
+
+        if (elapsed > timeout)
         {
-          res = await client.ReceiveAsync();
-        } while (!res.RemoteEndPoint.Equals(dst));
-      }
-      catch(Exception e)
-      {
-        OnClosed(e);
-        throw e;
-      }
+          Close();
+          throw new TimeoutException();
+        }
+
+        await Task.WhenAny(receive_t, Task.Delay((int)(timeout - elapsed)));
+
+        if (receive_t.IsFaulted)
+        {
+          Close();
+          throw receive_t.Exception;
+        }
+
+        if (!receive_t.IsCompleted)
+        {
+          // timeout
+          Close();
+          throw new TimeoutException();
+        }
+
+        res = receive_t.Result;
+      } while (!res.RemoteEndPoint.Equals(dst));
 
       PDUType[] packets = parser.Parse(res.Buffer);
 
