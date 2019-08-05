@@ -450,12 +450,19 @@ namespace DeusO.AES70.Controller {
 
     /// <summary>
     /// Fetch the ObjectProperties of <see cref="Item" />. The properties object
-    /// is internally cached.
+    /// is internally cached if blacklist if null.
     /// </summary>
+    /// <param name="blacklist">A blacklist of property names which are not supposed
+    /// to be cached.</param>
     public async Task<ObjectPropertiesBase> FetchProperties(HashSet<string> blacklist = null) {
       ObjectPropertiesBase p = _properties;
 
       if (p != null) return p;
+
+      if (blacklist != null)
+      {
+        return await Item.FetchProperties(blacklist);
+      }
 
       TaskCompletionSource<ObjectPropertiesBase> tmp;
 
@@ -469,7 +476,7 @@ namespace DeusO.AES70.Controller {
       if (tmp != null)
         return await tmp.Task;
 
-      _properties = await Item.FetchProperties(blacklist);
+      _properties = await Item.FetchProperties();
 
       return _properties;
     }
