@@ -250,19 +250,20 @@ namespace DeusO.AES70.Controller {
           do_subscribe = true;
           _event_handlers[handle] = handler;
         }
-        if (do_subscribe) {
-          // NOTE: setting the full method to zero
-          // should be legal, but some devices do not like
-          // that.
-          return SubscriptionManager.AddSubscription(
-              ev,
-              new OcaMethod(1, new OcaMethodID(2, 3)),
-              null,
-              OcaNotificationDeliveryMode.Reliable,
-              null);
-        } else {
-          return Task.Run(() => { });
-        }
+      }
+
+      if (do_subscribe) {
+        // NOTE: setting the full method to zero
+        // should be legal, but some devices do not like
+        // that.
+        return SubscriptionManager.AddSubscription(
+            ev,
+            new OcaMethod(1, new OcaMethodID(2, 3)),
+            null,
+            OcaNotificationDeliveryMode.Reliable,
+            null);
+      } else {
+        return Task.Run(() => { });
       }
     }
     
@@ -290,6 +291,7 @@ namespace DeusO.AES70.Controller {
           }
         }
       }
+
       if (do_unsubscribe) {
         return SubscriptionManager.RemoveSubscription(
             ev,
@@ -313,16 +315,22 @@ namespace DeusO.AES70.Controller {
       if (handler != null)
         handler(this, e);
 
+      Dictionary<uint,TaskCompletionSource<Response>> tmp;
+
       lock (pending_calls) {
-        foreach (KeyValuePair<uint, TaskCompletionSource<Response>> k in pending_calls) {
-          k.Value.SetException(e);
-        }
+        tmp = new Dictionary<uint,TaskCompletionSource<Response>>(pending_calls);
         pending_calls.Clear();
+      }
+
+      foreach (var k in tmp) {
+        k.Value.SetException(e);
       }
     }
 
     /// <summary>internal method</summary>
     protected static void LowHandleMessage(PDUType[] message, object state) {
+      if (message.Length == 0) return;
+
       Device me = (Device)state;
 
       me.HandleMessage(message);
@@ -332,22 +340,22 @@ namespace DeusO.AES70.Controller {
     protected void HandleMessage(PDUType[] message) {
       byte type = message[0].GetPDUType();
 
-      switch (message[0].GetPDUType()) {
+      switch (type) {
       case PDU.RSP:
         {
           for (int i = 0; i < message.Length; i++) {
             Response rsp = (Response)message[i];
-            TaskCompletionSource<Response> source;
+            TaskCompletionSource<Response> source = null;
 
             lock (pending_calls)
             {
               if (pending_calls.TryGetValue(rsp.handle, out source)) {
                 pending_calls.Remove(rsp.handle);
-                source.SetResult(rsp);
-              } else {
-                //
               }
             }
+
+            if (source != null)
+              source.SetResult(rsp);
           }
         }
         break;
@@ -360,19 +368,20 @@ namespace DeusO.AES70.Controller {
                            ((ulong)ev.EventID.EventIndex) |
                            ((ulong)ev.EmitterONo << 32);
 
-            EventHandler<Parameters> handler;
+            EventHandler<Parameters> handler = null;
 
-            if (_event_handlers.TryGetValue(handle, out handler)) {
-              handler(this, ntf.parameters);
-              // Call
+            lock (_event_handlers) {
+              _event_handlers.TryGetValue(handle, out handler);
             }
+            if (handler != null)
+              handler(this, ntf.parameters);
           }
         }
         break;
       case PDU.KEEPALIVE:
         break;
       default:
-        Console.WriteLine("Unexpected message type: {0}", type);
+        //Console.WriteLine("Unexpected message type: {0}", type);
         break;
       }
     }
