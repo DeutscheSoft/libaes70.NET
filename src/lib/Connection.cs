@@ -363,16 +363,24 @@ namespace DeusO.AES70 {
       try {
         int bytes = parser.EndReceive(client.Client, result, out err);
 
-        stats.AddRxBytes(bytes);
+        // the other side has closed the connection.
+        if (bytes == 0)
+        {
+          Close();
+        }
+        else
+        {
+          stats.AddRxBytes(bytes);
 
-        message = parser.Parse();
-
-        while (message != null) {
-          stats.AddRxMessages(1);
-          stats.AddRxPDUs(message.Length);
-
-          OnMessage(message, CallbackState);
           message = parser.Parse();
+
+          while (message != null) {
+            stats.AddRxMessages(1);
+            stats.AddRxPDUs(message.Length);
+
+            OnMessage(message, CallbackState);
+            message = parser.Parse();
+          }
         }
       } catch (Exception e) {
         // connection was closed
@@ -380,8 +388,6 @@ namespace DeusO.AES70 {
         Close();
         return;
       }
-
-      // FIXME: handle err, maybe we are closed.
 
       BeginReceive();
     }
