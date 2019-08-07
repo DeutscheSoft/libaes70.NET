@@ -57,11 +57,11 @@ public class DeviceTest {
 
       Closed = new TaskCompletionSource<bool>();
 
-      device.OnClose += this.device_closed;
-
       Task run_t = Run(device);
       Task closed_t = Closed.Task;
       Task timeout_t = GetTimeout();
+
+      device.OnClose += this.device_closed;
 
       await Task.WhenAny(run_t, closed_t, timeout_t);
 
