@@ -1,6 +1,9 @@
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Net.Sockets;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
 
 namespace DeusO.AES70 {
 
@@ -985,6 +988,140 @@ namespace DeusO.AES70 {
     }
   }
 
+  internal struct EncodedPDU
+  {
+    public byte type;
+    public byte[] data;
+  }
+
+  internal struct MessageHeader
+  {
+    public uint length;
+    public ushort count;
+    public byte type;
+  }
+
+  public class MessageGenerator
+  {
+    private ConcurrentQueue<EncodedPDU> queue = new ConcurrentQueue<EncodedPDU>();
+
+    public int Count
+    {
+      get { return queue.Count; }
+    }
+
+    public void Add(PDUType pdu)
+    {
+      byte[] data = new byte[pdu.OCP1EncodedLength()];
+      pdu.OCP1Encode(data, 0);
+
+      EncodedPDU tmp;
+
+      tmp.type = pdu.GetPDUType();
+      tmp.data = data;
+
+      queue.Enqueue(tmp);
+    }
+
+    public byte[] Generate(uint message_limit, uint packet_limit)
+    {
+      List<EncodedPDU> pdus = new List<EncodedPDU>();
+      List<MessageHeader> messages = new List<MessageHeader>();
+
+      uint packet_length = 0;
+      bool more_space = true;
+
+      while (packet_length < packet_limit && more_space && queue.Count > 0)
+      {
+        uint message_length = 10;
+        byte type;
+        uint pdu_count = 1;
+
+        {
+          EncodedPDU pdu;
+
+          if (!queue.TryDequeue(out pdu))
+            break;
+
+          pdus.Add(pdu);
+
+          message_length += (uint)pdu.data.Length;
+          type = pdu.type;
+        }
+
+        while (message_length < message_limit && pdu_count < 0xfffe)
+        {
+          EncodedPDU pdu;
+
+          if (!queue.TryPeek(out pdu))
+            break;
+
+          if (pdu.type != type)
+            break;
+
+          // we never bundle keepalive messages, however if they
+          // are identical we can just drop them
+          if (type == PDU.KEEPALIVE)
+          {
+            // this is not the fastest way to compare these arrays but this is
+            // also not an important case to optimize.
+            if (pdus[0].data.SequenceEqual(pdu.data))
+            {
+              // drop the packet and continue
+              queue.TryDequeue(out pdu);
+              continue;
+            }
+            break;
+          }
+
+          uint length = (uint)pdu.data.Length;
+
+          if (message_length + length > message_limit ||
+              message_length + packet_length + length > packet_limit)
+          {
+            more_space = false;
+            break;
+          }
+
+          message_length += length;
+          pdus.Add(pdu);
+          queue.TryDequeue(out pdu);
+          pdu_count++;
+        }
+
+        MessageHeader header;
+        header.length = message_length;
+        header.count = (ushort)pdu_count;
+        header.type = type;
+
+        messages.Add(header);
+        packet_length += message_length;
+      }
+
+      if (packet_length == 0) return null;
+
+      byte[] data = new byte[packet_length];
+      uint pos = 0;
+      int j = 0;
+
+      foreach (MessageHeader msg in messages)
+      {
+        pos = MessageWriter.EncodeHeaderTo(data, pos, msg.type, msg.count, msg.length);
+
+        for (int k = 0; k < (int)msg.count; k++)
+        {
+          byte[] pdu = pdus[j + k].data;
+          Buffer.BlockCopy(pdu, 0, data, (int)pos, pdu.Length);
+          pos += (uint)pdu.Length;
+        }
+
+        j += msg.count;
+      }
+
+      return data;
+    }
+  }
+
   /// <summary>
   /// A class for writing OCP.1 encoded messages.
   /// </summary>
@@ -1029,16 +1166,24 @@ namespace DeusO.AES70 {
       return bytes + 1;
     }
 
+    public static uint EncodeHeaderTo(byte[] dst, uint pos, byte type, ushort count, uint bytes, ushort ProtocolVersion = 1)
+    {
+      dst[pos++] = 0x3b;
+      pos = OCP1.EncodeUInt16(dst, pos, ProtocolVersion);
+      // We do not count the sync_value
+      pos = OCP1.EncodeUInt32(dst, pos, bytes - 1);
+      dst[pos++] = type;
+      pos = OCP1.EncodeUInt16(dst, pos, count);
+
+      return pos;
+    }
+
     static uint EncodeMessageTo(byte[] buffer, uint pos, PDUType[] pdus, uint bytes, ushort ProtocolVersion = 1)
     {
       byte type = pdus[0].GetPDUType();
+      ushort count = (ushort)pdus.Length;
 
-      buffer[pos++] = 0x3b;
-      pos = OCP1.EncodeUInt16(buffer, pos, ProtocolVersion);
-      // We do not count the sync_value
-      pos = OCP1.EncodeUInt32(buffer, pos, bytes - 1);
-      buffer[pos++] = type;
-      pos = OCP1.EncodeUInt16(buffer, pos, (ushort)pdus.Length);
+      pos = EncodeHeaderTo(buffer, pos, type, count, bytes, ProtocolVersion);
 
       foreach (PDUType pdu in pdus) {
         pos = pdu.OCP1Encode(buffer, pos);
