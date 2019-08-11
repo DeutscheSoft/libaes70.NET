@@ -79,10 +79,6 @@ namespace DeusO.AES70 {
   /// Base class for representing all connection types.
   /// </summary>
   public abstract class Connection {
-
-    /// <summary>
-    /// The message parser of this connection.
-    /// </summary>
     protected MessageParser parser = new MessageParser();
 
     /// <summary>
@@ -107,15 +103,18 @@ namespace DeusO.AES70 {
       return stats;
     }
 
+    // used to synchronize a couple of methods which are called
+    // rarely
+    private readonly object _lock = new object();
+
     protected object CallbackState;
     protected MessageCallback OnMessage;
     protected CloseCallback OnClose;
 
-    protected readonly object closeLock = new object();
 
     protected void OnClosed(Exception e) {
       CloseCallback cb;
-      lock (closeLock)
+      lock (_lock)
       {
         cb = OnClose;
 
@@ -136,76 +135,214 @@ namespace DeusO.AES70 {
                                CloseCallback onclose,
                                object state = null)
     {
-      stats.Reset();
-
-      if (OnMessage != null) {
-        throw new Exception("Connection is already in non-blocking mode.");
-      }
-
-      if (state == null) state = this;
-
-      OnMessage = onmessage;
-      OnClose = onclose;
-      CallbackState = state;
-
-      BeginReceive();
-    }
-
-    protected abstract void BeginReceive();
-
-    protected bool sending = false;
-    protected readonly object senderLock = new object();
-
-    protected abstract void Sender();
-
-    protected void TriggerSend()
-    {
-      if (sending) return;
-
-      lock (senderLock)
+      lock (_lock)
       {
-        if (sending)
-          return;
+        if (OnMessage != null) {
+          throw new Exception("Connection is already in non-blocking mode.");
+        }
 
-        sending = true;
+        stats.Reset();
+
+        if (state == null) state = this;
+
+        OnMessage = onmessage;
+        OnClose = onclose;
+        CallbackState = state;
       }
-      Task.Run((Action)Sender);
+
+      // start both rx and tx timers
+      rxTime.Start();
+      txTime.Start();
+      Receiver();
     }
 
-    /// <summary>
-    /// Send a message.
-    /// </summary>
-    /// <param name="message"></param>
-    public abstract void SendMessage(PDUType[] message);
+    protected System.Diagnostics.Stopwatch rxTime = new System.Diagnostics.Stopwatch();
+    protected System.Diagnostics.Stopwatch txTime = new System.Diagnostics.Stopwatch();
 
-    /// <summary>
-    /// Send a message.
-    /// </summary>
-    /// <param name="message"></param>
-    public void SendMessage(PDUType message) {
-      PDUType[] a = { message };
-      SendMessage(a);
-    }
+    // 1 if the sender is currently running, 0 otherwise
+    protected int sending = 0;
+
+    // Maximum number of bytes sent in one 'chunk'
+    protected uint packet_size_limit = 256;
+
+    // Maximum number of bytes sent in one AES70 message
+    protected uint message_size_limit = 256;
+
+    // Delay between sending chunks (setting this to 1 here
+    // helps avoid small writes on TCP connections).
+    protected uint send_delay = 1;
+
+    // True if this is a TCP connection, false for UDP.
+    protected bool is_reliable = true;
+
+    MessageGenerator send_queue = new MessageGenerator();
 
     /*
      * Keepalive handling
      */
     private Timer keepalive_timer;
-    private Timer keepalive_timer_timeout;
     private Keepalive keepalive_msg;
-    private long keepalive_send_interval;
-    private long keepalive_timeout_interval;
+    private long keepalive_interval;
 
-    private static void keepalive_send(object state) {
-      Connection con = (Connection)state;
-
-      con.SendKeepalive();
+    public long GetTxIdleTime()
+    {
+      return txTime.ElapsedMilliseconds;
     }
 
-    private static void keepalive_timeout(object state) {
+    public long GetRxIdleTime()
+    {
+      return rxTime.ElapsedMilliseconds;
+    }
+
+    abstract protected Task SendData(byte[] data);
+    abstract protected Task<byte[]> ReceiveData();
+
+    protected async void Receiver()
+    {
+      while (true)
+      {
+        Task<byte[]> receive_t = ReceiveData();
+
+        PDUType[] message;
+
+        try
+        {
+          while (null != (message = parser.Parse()))
+          {
+            stats.AddRxMessages(1);
+            stats.AddRxPDUs(message.Length);
+
+            OnMessage(message, CallbackState);
+          }
+        }
+        catch (Exception e)
+        {
+          // parsing error. received garbage
+          OnClosed(e);
+          Close();
+          break;
+        }
+
+        byte[] data;
+
+        try
+        {
+          data = await receive_t;
+
+          // shutdown from other side
+          if (data == null || data.Length == 0)
+          {
+            Close();
+          }
+          else
+          {
+            stats.AddRxBytes(data.Length);
+            rxTime.Reset();
+          }
+        }
+        catch (Exception e)
+        {
+          OnClosed(e);
+          break;
+        }
+
+        if (!is_reliable && parser.GetLength() > 0)
+        {
+          OnClosed(new ProtocolError("Incomplete Message in UDP packet."));
+          Close();
+          break;
+        }
+
+        if (data != null)
+          parser.Feed(data);
+      }
+    }
+
+    private void CheckKeepalive()
+    {
+      if (keepalive_interval * 3 <= GetRxIdleTime())
+      {
+        OnClosed(new TimeoutException());
+        Close();
+        return;
+      }
+      else if (keepalive_interval <= GetRxIdleTime() && send_queue.Count == 0)
+      {
+        SendMessage(keepalive_msg);
+      }
+    }
+
+    protected async void Sender()
+    {
+      byte[] data;
+
+      while (null != (data = send_queue.Generate(this.packet_size_limit, this.packet_size_limit)))
+      {
+        try
+        {
+          long t = txTime.ElapsedMilliseconds;
+
+          if (t < this.send_delay)
+            await Task.Delay((int)(this.send_delay - (int)t));
+
+          txTime.Reset();
+          await SendData(data);
+          stats.AddTxBytes(data.Length);
+          stats.AddTxMessages(1);
+        }
+        catch (Exception e)
+        {
+          OnClosed(e);
+          break;
+        }
+      }
+
+      Interlocked.Exchange(ref sending, 0);
+      Interlocked.MemoryBarrier();
+
+      // Someone might have added something to the queue again.
+      if (send_queue.Count > 0) TriggerSend();
+    }
+
+    protected void TriggerSend()
+    {
+      if (sending != 0) return;
+
+      if (0 == Interlocked.CompareExchange(ref sending, 1, 0))
+      {
+        Sender();
+      }
+    }
+
+    /// <summary>
+    /// Send a message.
+    /// </summary>
+    /// <param name="message"></param>
+    public void SendMessage(PDUType[] message)
+    {
+      foreach (PDUType pdu in message)
+      {
+        send_queue.Add(pdu);
+      }
+      stats.AddTxPDUs(message.Length);
+      TriggerSend();
+    }
+
+    /// <summary>
+    /// Send a message.
+    /// </summary>
+    /// <param name="message"></param>
+    public void SendMessage(PDUType pdu)
+    {
+      send_queue.Add(pdu);
+      stats.AddTxPDUs(1);
+      TriggerSend();
+    }
+
+    private static void keepalive_callback(object state) {
       Connection con = (Connection)state;
 
-      con.KeepaliveTimeout();
+      con.CheckKeepalive();
     }
 
     /// <summary>
@@ -220,32 +357,6 @@ namespace DeusO.AES70 {
       Close();
     }
 
-    // this is called when a package has been received. we reset the keepalive
-    // timeout
-    protected void ResetKeepaliveTimeout() {
-      Timer timer = keepalive_timer_timeout;
-
-      if (timer == null) return;
-
-      long interval;
-
-      interval = keepalive_timeout_interval;
-
-      timer.Change(interval, interval);
-    }
-
-    // this is called when a package has been sent. we reset the keepalive
-    // timer
-    protected void ResetKeepalive() {
-      Timer timer = keepalive_timer;
-
-      if (timer == null) return;
-
-      long interval = keepalive_send_interval;
-
-      timer.Change(interval, interval);
-    }
-
     /// <summary>
     /// Sets the keepalive interval in milliseconds.
     /// </summary>
@@ -256,29 +367,23 @@ namespace DeusO.AES70 {
     /// do not support Millisecond timeout intervals. However, the client
     /// side keep-alive packets are sent in the interval specified.
     /// </remarks>
-    public void SetKeepaliveInterval(uint time) {
-      uint seconds = (time + 999) / 1000;
-      uint milliseconds = time;
+    public void SetKeepaliveInterval(uint milliseconds) {
+      uint seconds = (milliseconds + 999) / 1000;
 
-      time = seconds * 1000 * 3;
+      if (keepalive_interval == milliseconds) return;
 
-      if (keepalive_send_interval == milliseconds) return;
+      lock (_lock)
+      {
+        uint timer_interval = milliseconds / 2;
 
-      if (keepalive_timer == null) {
-        lock (this) {
-          keepalive_send_interval = milliseconds;
-          keepalive_timeout_interval = time;
+        keepalive_interval = milliseconds;
 
-          if (keepalive_timer == null) {
-            keepalive_msg = new Keepalive(seconds, false);
-            keepalive_timer = new Timer(keepalive_send, this, 0, keepalive_send_interval);
-            keepalive_timer_timeout = new Timer(keepalive_timeout, this,
-                                                keepalive_timeout_interval, keepalive_timeout_interval);
-          } else {
-            keepalive_msg.Seconds = seconds;
-            keepalive_timer.Change(0, keepalive_send_interval);
-            ResetKeepaliveTimeout();
-          }
+        if (keepalive_timer == null) {
+          keepalive_msg = new Keepalive(seconds, false);
+          keepalive_timer = new Timer(keepalive_callback, this, 0, timer_interval);
+        } else {
+          keepalive_msg.Seconds = seconds;
+          keepalive_timer.Change(0, timer_interval);
         }
       }
     }
@@ -310,15 +415,12 @@ namespace DeusO.AES70 {
     TcpClient client;
 
     /// <summary>
-    /// The message writer of this connection.
-    /// </summary>
-    protected MessageWriter writer = new MessageWriter();
-
-    /// <summary>
     /// Creates a TCPConnection for the given <c>TcpClient</c>.
     /// </summary>
     public TCPConnection(TcpClient client) : base(client.GetStream()) {
       this.client = client;
+      this.packet_size_limit = 1400; // one MTU
+      this.message_size_limit = 256 * 1024; // 256K
       client.NoDelay = true;
     }
 
@@ -336,94 +438,22 @@ namespace DeusO.AES70 {
       return new TCPConnection(client);
     }
 
-    protected override void BeginReceive() {
-      try {
-        parser.BeginReceive(client.Client, SocketFlags.None,
-                            new AsyncCallback(BeginReceiveCallback),
-                            this);
-      } catch (Exception e) {
-        // connection was closed
-        OnClosed(e);
-        return;
-      }
+    protected override async Task<byte[]> ReceiveData()
+    {
+      // read 32k chunks
+      byte[] buffer = new byte[32 * 1024];
+      int bytes = await stream.ReadAsync(buffer, 0, 32 * 1024);
+
+      if (bytes == 0) return null;
+
+      Array.Resize<byte>(ref buffer, bytes);
+
+      return buffer;
     }
 
-    static private void BeginReceiveCallback(IAsyncResult result) {
-      TCPConnection con = (TCPConnection)result.AsyncState;
-
-      con.EndReceive(result);
-    }
-
-    public void EndReceive(IAsyncResult result) {
-      SocketError err;
-      PDUType[] message;
-
-      ResetKeepaliveTimeout();
-
-      try {
-        int bytes = parser.EndReceive(client.Client, result, out err);
-
-        // the other side has closed the connection.
-        if (bytes == 0)
-        {
-          Close();
-        }
-        else
-        {
-          stats.AddRxBytes(bytes);
-
-          message = parser.Parse();
-
-          while (message != null) {
-            stats.AddRxMessages(1);
-            stats.AddRxPDUs(message.Length);
-
-            OnMessage(message, CallbackState);
-            message = parser.Parse();
-          }
-        }
-      } catch (Exception e) {
-        // connection was closed
-        OnClosed(e);
-        Close();
-        return;
-      }
-
-      BeginReceive();
-    }
-
-    public override void SendMessage(PDUType[] message) {
-      writer.CreateMessage(message);
-
-      stats.AddTxMessages(1);
-      stats.AddTxPDUs(message.Length);
-
-      TriggerSend();
-    }
-
-    protected override async void Sender() {
-      uint written = 0;
-
-      try {
-        do {
-          await Task.Delay(2);
-
-          lock (senderLock)
-          {
-            if (writer.GetLength() == 0) {
-              sending = false;
-              break;
-            }
-          }
-          written += await writer.WriteAsync(stream);
-          ResetKeepalive();
-        } while (true);
-      } catch (Exception e) {
-        OnClosed(e);
-        return;
-      }
-
-      stats.AddTxBytes(written);
+    protected override async Task SendData(byte[] data)
+    {
+      await stream.WriteAsync(data, 0, data.Length);
     }
 
     /// <summary>
@@ -444,10 +474,6 @@ namespace DeusO.AES70 {
   public class UDPConnection : Connection, IDisposable {
     UdpClient client;
     System.Net.IPEndPoint dst;
-    uint packet_delay;
-    uint packet_size_limit;
-
-    Queue<PDUType> packets = new Queue<PDUType>();
 
     /// <summary>
     /// Creates a TCPConnection for the given <c>TcpClient</c>.
@@ -455,8 +481,10 @@ namespace DeusO.AES70 {
     public UDPConnection(UdpClient client, System.Net.IPEndPoint dst, uint delay, uint size_limit) {
       this.client = client;
       this.dst = dst;
-      this.packet_delay = delay;
+      this.send_delay = delay;
       this.packet_size_limit = size_limit;
+      this.message_size_limit = size_limit;
+      this.is_reliable = false;
       client.Connect(dst);
     }
 
@@ -486,18 +514,6 @@ namespace DeusO.AES70 {
       return connection;
     }
 
-    private async Task<byte[]> ReceiveFrom()
-    {
-      System.Net.Sockets.UdpReceiveResult res;
-      do
-      {
-        res = await client.ReceiveAsync();
-      }
-      while (!res.RemoteEndPoint.Equals(dst));
-
-      return res.Buffer;
-    }
-
     private async Task WaitForKeepalive(uint timeout)
     {
       byte[] data = null;
@@ -508,7 +524,7 @@ namespace DeusO.AES70 {
       PDUType[] msg = { keepalive_msg };
 
       // start receiving data
-      var receive_t = ReceiveFrom();
+      var receive_t = ReceiveData();
 
       for (int i = 0; i < 4; i++)
       {
@@ -548,123 +564,27 @@ namespace DeusO.AES70 {
         throw new ProtocolError("Data left in buffer.");
     }
 
-    protected override void BeginReceive() {
-      try {
-        client.BeginReceive(new AsyncCallback(BeginReceiveCallback),
-                            this);
-      } catch (Exception e) {
-        // connection was closed
-        OnClosed(e);
-        return;
-      }
-    }
+    protected override async Task<byte[]> ReceiveData()
+    {
+      byte[] data;
 
-    static private void BeginReceiveCallback(IAsyncResult result) {
-      UDPConnection con = (UDPConnection)result.AsyncState;
-
-      con.EndReceive(result);
-    }
-
-    public void EndReceive(IAsyncResult result) {
-      List<PDUType[]> messages = new List<PDUType[]>();
-
-      ResetKeepaliveTimeout();
-
-      try {
-        System.Net.IPEndPoint src = new System.Net.IPEndPoint(dst.Address, dst.Port);
-        byte[] data = client.EndReceive(result, ref src);
-
-        stats.AddRxBytes(data.Length);
-
-        var tmp = parser.Parse(data);
-
-        while (tmp != null) {
-          stats.AddRxPDUs(tmp.Length);
-          messages.Add(tmp);
-          tmp = parser.Parse();
-        }
-
-        if (parser.GetLength() != 0)
-          throw new ProtocolError("Garbage at end of UDP packet.");
-      } catch (Exception e) {
-        // connection was closed
-        OnClosed(e);
-        return;
-      }
-
-      BeginReceive();
-
-      stats.AddRxMessages(messages.Count);
-
-      foreach (var message in messages)
-        OnMessage(message, CallbackState);
-    }
-
-    public override void SendMessage(PDUType[] message) {
-
-      lock (senderLock)
+      while (true)
       {
-        for (var i = 0; i < message.Length; i++)
-          packets.Enqueue(message[i]);
+        var res = await client.ReceiveAsync();
+
+        if (res.RemoteEndPoint.Equals(dst))
+        {
+          data = res.Buffer;
+          break;
+        }
       }
 
-      TriggerSend();
+      return data;
     }
 
-    protected override async void Sender() {
-      try {
-        do {
-          List<PDUType> message = new List<PDUType>();
-          // use packet limit but remove message header size
-          int length = (int)this.packet_size_limit - 10;
-
-          lock (senderLock)
-          {
-            if (packets.Count == 0)
-            {
-              sending = false;
-              break;
-            }
-
-            byte type;
-            {
-              PDUType pdu = packets.Dequeue();
-              message.Add(pdu);
-              type = pdu.GetPDUType();
-              length -= (int)pdu.OCP1EncodedLength();
-            }
-
-            while (packets.Count > 0)
-            {
-              PDUType pdu = packets.Peek();
-              if (pdu.GetPDUType() != type || type == PDU.KEEPALIVE) break;
-              uint len = pdu.OCP1EncodedLength();
-
-              if (len > length) break;
-
-              length -= (int)len;
-              message.Add(pdu);
-              packets.Dequeue();
-            }
-          }
-
-          byte[] packet = MessageWriter.EncodeMessage(message.ToArray());
-
-          ResetKeepalive();
-          await client.SendAsync(packet, packet.Length);
-
-          stats.AddTxPDUs(message.Count);
-          stats.AddTxMessages(1);
-          stats.AddTxBytes(packet.Length);
-
-          if (this.packet_delay > 0)
-            await Task.Delay((int)this.packet_delay);
-        } while (true);
-      } catch (Exception e) {
-        OnClosed(e);
-        Close();
-        return;
-      }
+    protected override async Task SendData(byte[] data)
+    {
+      await client.SendAsync(data, data.Length);
     }
 
     /// <summary>
