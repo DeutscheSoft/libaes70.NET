@@ -163,10 +163,10 @@ namespace DeusO.AES70 {
     protected int sending = 0;
 
     // Maximum number of bytes sent in one 'chunk'
-    protected uint packet_size_limit = 256;
+    protected uint packet_size_limit = 128;
 
     // Maximum number of bytes sent in one AES70 message
-    protected uint message_size_limit = 256;
+    protected uint message_size_limit = 128;
 
     // Delay between sending chunks (setting this to 1 here
     // helps avoid small writes on TCP connections).
