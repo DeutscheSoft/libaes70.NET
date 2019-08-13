@@ -33,6 +33,7 @@ public class DeviceTest {
 
   public virtual async Task Run(IPAddress ip, int port, string type = "tcp") {
     Device device = null;
+    bool enable_retry = false;
 
     try {
       Task<Device> connect_t;
@@ -42,24 +43,36 @@ public class DeviceTest {
       } else if (type == "udp") {
         // use a default packet delay of 10 ms
         connect_t = Device.ConnectUDP(ip, port, 10);
+        enable_retry = true;
       } else {
         fail("Unknown type.");
         return;
       }
 
-      await Task.WhenAny(connect_t, Task.Delay(2000));
-
-      if (!connect_t.IsCompleted) {
-        fail("Could not connect.");
+      if (await Task.WhenAny(connect_t, Task.Delay(2000)) != connect_t)
+      {
+        throw new Exception("Failed to connect.");
       }
 
-      device = connect_t.Result;
+      try
+      {
+        device = await connect_t;
+      }
+      catch (TimeoutException)
+      {
+        throw new Exception("Failed to connect.");
+      }
 
       Closed = new TaskCompletionSource<bool>();
 
       Task run_t = Run(device);
       Task closed_t = Closed.Task;
       Task timeout_t = GetTimeout();
+
+      if (enable_retry)
+      {
+        device.EnableRetry();
+      }
 
       device.OnClose += this.device_closed;
 
