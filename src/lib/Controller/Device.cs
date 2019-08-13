@@ -1,9 +1,25 @@
 using DeusO.AES70;
-using System.Threading.Tasks;
 using System;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Diagnostics;
 using System.Collections.Generic;
 
 namespace DeusO.AES70.Controller {
+
+  internal class PendingCommand
+  {
+    public CommandRrq cmd;
+    public TaskCompletionSource<Response> source = new TaskCompletionSource<Response>();
+    public Stopwatch time = new Stopwatch();
+    public uint retries = 0;
+
+    public PendingCommand(CommandRrq cmd)
+    {
+      this.cmd = cmd;
+    }
+  };
+
   /// <summary>
   /// A remote OCA Device.
   /// </summary>
@@ -22,23 +38,88 @@ namespace DeusO.AES70.Controller {
 
     private uint last_id = 0;
 
-    private Dictionary<uint,TaskCompletionSource<Response>>
-      pending_calls = new Dictionary<uint,TaskCompletionSource<Response>>();
+    // access to both containers is protected by lock (pending_calls)
+    private Dictionary<uint,PendingCommand>
+      pending_calls = new Dictionary<uint,PendingCommand>();
+    private Queue<PendingCommand> queued_commands = new Queue<PendingCommand>();
 
-    /// <summary>internal method</summary>
-    private uint GetHandle(out TaskCompletionSource<Response> source) {
-      uint handle;
-      source = new TaskCompletionSource<Response>();
+    private Timer retry_timer = null;
+    private uint retry_interval = 0;
+    private uint command_limit = 0;
+    private uint retry_limit = 0;
 
-      lock (pending_calls) {
-        do {
-          handle = last_id++;
-        } while (pending_calls.ContainsKey(handle));
+    private void SendMoreCommands()
+    {
+      lock (pending_calls)
+      {
+        // there is no command limit, which means there is nothing
+        // queued
+        if (command_limit == 0) return;
 
-        pending_calls.Add(handle, source);
+        while (pending_calls.Count < command_limit && queued_commands.Count > 0)
+        {
+          uint handle;
+          PendingCommand entry = queued_commands.Dequeue();
+
+          do {
+            handle = last_id++;
+          } while (pending_calls.ContainsKey(handle));
+
+          entry.cmd.handle = handle;
+          entry.time.Start();
+          pending_calls.Add(handle, entry);
+          connection.SendMessage(entry.cmd);
+        }
+      }
+    }
+
+    private static void OnRetryCommands(object state)
+    {
+      Device dev = (Device)state;
+      dev.RetryCommands();
+    }
+
+    private void RetryCommands()
+    {
+      bool send_more;
+      var to_delete = new List<PendingCommand>();
+
+      lock (pending_calls)
+      {
+        foreach (var k in pending_calls)
+        {
+          PendingCommand entry = k.Value;
+
+          if (entry.time.ElapsedMilliseconds > retry_interval)
+          {
+            if (retry_limit > 0 && entry.retries >= retry_limit)
+            {
+              // timeout
+              to_delete.Add(entry);
+            }
+            else
+            {
+              entry.retries++;
+              connection.SendMessage(entry.cmd);
+              entry.time.Restart();
+            }
+          }
+        }
+
+        send_more = to_delete.Count > 0;
+
+        foreach (PendingCommand entry in to_delete)
+        {
+          pending_calls.Remove(entry.cmd.handle);
+        }
       }
 
-      return handle;
+      foreach (PendingCommand entry in to_delete)
+      {
+        entry.source.SetException(new TimeoutException());
+      }
+
+      if (send_more) SendMoreCommands();
     }
 
     /// <summary>
@@ -315,15 +396,21 @@ namespace DeusO.AES70.Controller {
       if (handler != null)
         handler(this, e);
 
-      Dictionary<uint,TaskCompletionSource<Response>> tmp;
+      Dictionary<uint,PendingCommand> tmp;
 
       lock (pending_calls) {
-        tmp = new Dictionary<uint,TaskCompletionSource<Response>>(pending_calls);
+        tmp = new Dictionary<uint,PendingCommand>(pending_calls);
         pending_calls.Clear();
+        if (retry_timer != null)
+        {
+          retry_timer.Dispose();
+          retry_timer = null;
+        }
       }
 
-      foreach (var k in tmp) {
-        k.Value.SetException(e);
+      foreach (var k in tmp)
+      {
+        k.Value.source.SetException(e);
       }
     }
 
@@ -345,18 +432,20 @@ namespace DeusO.AES70.Controller {
         {
           for (int i = 0; i < message.Length; i++) {
             Response rsp = (Response)message[i];
-            TaskCompletionSource<Response> source = null;
+            PendingCommand entry = null;
 
             lock (pending_calls)
             {
-              if (pending_calls.TryGetValue(rsp.handle, out source)) {
+              if (pending_calls.TryGetValue(rsp.handle, out entry)) {
                 pending_calls.Remove(rsp.handle);
               }
             }
 
-            if (source != null)
-              source.SetResult(rsp);
+            if (entry != null)
+              entry.source.SetResult(rsp);
           }
+
+          SendMoreCommands();
         }
         break;
       case PDU.NTF:
@@ -397,13 +486,30 @@ namespace DeusO.AES70.Controller {
     public Task<Response> SendCommandRrq(uint target, OcaMethodID method,
                                          Parameters parameters)
     {
-      TaskCompletionSource<Response> source;
+      PendingCommand entry = new PendingCommand(new CommandRrq(0, target, method, parameters));
 
-      CommandRrq cmd = new CommandRrq(GetHandle(out source), target, method, parameters);
+      lock (pending_calls)
+      {
+        if (command_limit > 0 && pending_calls.Count >= command_limit)
+        {
+          queued_commands.Enqueue(entry);
+          return entry.source.Task;
+        }
+        else
+        {
+          uint handle;
+          do {
+            handle = last_id++;
+          } while (pending_calls.ContainsKey(handle));
+          entry.cmd.handle = handle;
+          pending_calls.Add(handle, entry);
+        }
+      }
 
-      connection.SendMessage(cmd);
+      entry.time.Start();
+      connection.SendMessage(entry.cmd);
       
-      return source.Task;
+      return entry.source.Task;
     }
     
     /// <summary>
@@ -476,6 +582,54 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public void Close() {
       connection.Close();
+    }
+
+    /// Number of commands which are currently awaiting responses from the
+    /// remote device.
+    public int PendingCommands
+    {
+      get {
+        return pending_calls.Count;
+      }
+    }
+
+    /// Number of commands which are currently waiting to be sent to the remote
+    /// device.
+    public int QueuedCommands
+    {
+      get {
+        return queued_commands.Count;
+      }
+    }
+
+    /// <summary>
+    /// Enable all commands to be automatically retried after a given amount of
+    /// time. This also necessarily requires a maximum number of commands the be
+    /// in flight in parallel.
+    /// If automatic retry is active, all command will fail with a
+    /// TimoutException after retry_limit * retry_interval unless a Response
+    /// has been received.
+    /// <param name="retry_interval">Number of milliseconds after which a
+    /// command should be retried.</param>
+    /// <param name="command_limit">Maximum number of commands which may be
+    /// pending a response at the same time.</param>
+    /// <param name="retry_limit">Maximum number of retries per command.</param>
+    /// </summary>
+    public void EnableRetry(uint retry_interval = 200, uint command_limit = 10, uint retry_limit = 3)
+    {
+      if (retry_interval == 0)
+        throw new ArgumentException("retry_interval must be positive.");
+
+      if (command_limit == 0)
+        throw new ArgumentException("command_limit must be positive.");
+
+      lock (pending_calls)
+      {
+        this.retry_interval = retry_interval;
+        this.command_limit = command_limit;
+        this.retry_limit = retry_limit;
+        this.retry_timer = new Timer(OnRetryCommands, this, 0, (int)retry_limit / 2);
+      }
     }
   }
 }
