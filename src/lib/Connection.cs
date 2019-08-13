@@ -486,19 +486,34 @@ namespace DeusO.AES70 {
       return connection;
     }
 
-    private async Task WaitForKeepalive(uint timeout)
+    private async Task<byte[]> ReceiveFrom()
     {
       System.Net.Sockets.UdpReceiveResult res;
+      do
+      {
+        res = await client.ReceiveAsync();
+      }
+      while (!res.RemoteEndPoint.Equals(dst));
+
+      return res.Buffer;
+    }
+
+    private async Task WaitForKeepalive(uint timeout)
+    {
+      byte[] data = null;
       var timer = new System.Diagnostics.Stopwatch();
       timer.Start();
 
       var keepalive_msg = new Keepalive((timeout + 999) / 1000, false);
       PDUType[] msg = { keepalive_msg };
-      SendMessage(msg);
 
-      do
+      // start receiving data
+      var receive_t = ReceiveFrom();
+
+      for (int i = 0; i < 4; i++)
       {
-        var receive_t = client.ReceiveAsync();
+        SendMessage(msg);
+
         long elapsed = timer.ElapsedMilliseconds;
 
         if (elapsed > timeout)
@@ -507,25 +522,22 @@ namespace DeusO.AES70 {
           throw new TimeoutException();
         }
 
-        await Task.WhenAny(receive_t, Task.Delay((int)(timeout - elapsed)));
+        int t = Math.Min((int)(timeout - elapsed), (int)(timeout / 4));
 
-        if (receive_t.IsFaulted)
+        if (await Task.WhenAny(receive_t, Task.Delay(t)) == receive_t)
         {
-          Close();
-          throw receive_t.Exception;
+          data = await receive_t;
         }
-
-        if (!receive_t.IsCompleted)
+        else
         {
-          // timeout
-          Close();
-          throw new TimeoutException();
+          continue;
         }
+      }
 
-        res = receive_t.Result;
-      } while (!res.RemoteEndPoint.Equals(dst));
+      if (data == null)
+        throw new TimeoutException();
 
-      PDUType[] packets = parser.Parse(res.Buffer);
+      PDUType[] packets = parser.Parse(data);
 
       if (packets.Length != 1 || !(packets[0] is Keepalive))
       {
