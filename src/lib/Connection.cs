@@ -622,11 +622,10 @@ namespace DeusO.AES70 {
               length -= (int)pdu.OCP1EncodedLength();
             }
 
-
             while (packets.Count > 0)
             {
               PDUType pdu = packets.Peek();
-              if (pdu.GetPDUType() != type) break;
+              if (pdu.GetPDUType() != type || type == PDU.KEEPALIVE) break;
               uint len = pdu.OCP1EncodedLength();
 
               if (len > length) break;
