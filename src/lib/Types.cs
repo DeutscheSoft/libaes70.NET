@@ -474,6 +474,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaClassAuthorityID v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaClassAuthorityID' /> and all their properties
@@ -585,6 +590,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaVersion v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaVersion' /> and all their properties
@@ -669,6 +679,11 @@ namespace DeusO.AES70 {
       pos = OCP1.EncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, ClassID);
       pos = OCP1.EncodeUInt16(buffer, pos, ClassVersion);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaClassIdentification v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -757,6 +772,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaOPath v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaOPath' /> and all their properties
@@ -843,6 +863,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaObjectIdentification v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaObjectIdentification' /> and all their properties
@@ -921,6 +946,11 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt16(buffer, pos, DefLevel);
       pos = OCP1.EncodeUInt16(buffer, pos, MethodIndex);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaMethodID v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -1003,6 +1033,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaPropertyID v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaPropertyID' /> and all their properties
@@ -1081,6 +1116,11 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt16(buffer, pos, DefLevel);
       pos = OCP1.EncodeUInt16(buffer, pos, EventIndex);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaEventID v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -1181,6 +1221,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaPropertyDescriptor v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaPropertyDescriptor' /> and all their properties
@@ -1263,6 +1308,11 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt32(buffer, pos, ONo);
       pos = Descriptor.OCP1Encode(buffer, pos);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaProperty v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -1418,6 +1468,11 @@ namespace DeusO.AES70 {
       pos = OCP1.EncoderBlobFixedLen(3)(buffer, pos, Authority);
       pos = OCP1.EncodeUInt32(buffer, pos, ID);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaGlobalTypeIdentifier v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -1605,6 +1660,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaPositionDescriptor v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaPositionDescriptor' /> and all their properties
@@ -1708,6 +1768,11 @@ namespace DeusO.AES70 {
       pos = OCP1.EncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, ClassID);
       pos = OCP1.EncodeUInt16(buffer, pos, ClassVersion);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaManagerDescriptor v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -1975,6 +2040,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaModelGUID v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaModelGUID' /> and all their properties
@@ -2068,6 +2138,11 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeString(buffer, pos, Name);
       pos = OCP1.EncodeString(buffer, pos, Version);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaModelDescription v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -2197,6 +2272,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaEvent v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaEvent' /> and all their properties
@@ -2276,6 +2356,11 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt32(buffer, pos, ONo);
       pos = MethodID.OCP1Encode(buffer, pos);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaMethod v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -2518,6 +2603,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaMediaConnectorStatus v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaMediaConnectorStatus' /> and all their properties
@@ -2658,6 +2748,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaTaskStatus v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaTaskStatus' /> and all their properties
@@ -2734,6 +2829,11 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt32(buffer, pos, Library);
       pos = OCP1.EncodeUInt32(buffer, pos, ID);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaLibVolIdentifier v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -2832,6 +2932,11 @@ namespace DeusO.AES70 {
       pos = OCP1.EncoderEnum8<OcaPortMode>(buffer, pos, Mode);
       pos = OCP1.EncodeUInt16(buffer, pos, Index);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaPortID v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -2972,6 +3077,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaMediaConnection v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaMediaConnection' /> and all their properties
@@ -3067,6 +3177,11 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeString(buffer, pos, CodecParameters);
       pos = OCP1.EncodeUInt32(buffer, pos, ClockONo);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaMediaCoding v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -3216,12 +3331,17 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt16(buffer, pos, IDInternal);
       pos = OCP1.EncodeString(buffer, pos, IDExternal);
       pos = Connection.OCP1Encode(buffer, pos);
-      pos = OCP1.EncoderArray<OcaMediaCoding>(OCP1.EncodeClass<OcaMediaCoding>())(buffer, pos, AvailableCodings);
+      pos = OCP1.EncoderArray<OcaMediaCoding>(OcaMediaCoding.OCP1Encoder)(buffer, pos, AvailableCodings);
       pos = OCP1.EncodeUInt16(buffer, pos, PinCount);
-      pos = OCP1.EncoderMap<System.UInt16, OcaPortID>(OCP1.EncodeUInt16, OCP1.EncodeClass<OcaPortID>())(buffer, pos, ChannelPinMap);
+      pos = OCP1.EncoderMap<System.UInt16, OcaPortID>(OCP1.EncodeUInt16, OcaPortID.OCP1Encoder)(buffer, pos, ChannelPinMap);
       pos = OCP1.EncodeSingle(buffer, pos, AlignmentLevel);
       pos = CurrentCoding.OCP1Encode(buffer, pos);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaMediaSourceConnector v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -3390,13 +3510,18 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt16(buffer, pos, IDInternal);
       pos = OCP1.EncodeString(buffer, pos, IDExternal);
       pos = Connection.OCP1Encode(buffer, pos);
-      pos = OCP1.EncoderArray<OcaMediaCoding>(OCP1.EncodeClass<OcaMediaCoding>())(buffer, pos, AvailableCodings);
+      pos = OCP1.EncoderArray<OcaMediaCoding>(OcaMediaCoding.OCP1Encoder)(buffer, pos, AvailableCodings);
       pos = OCP1.EncodeUInt16(buffer, pos, PinCount);
-      pos = OCP1.EncoderMultiMap<System.UInt16, OcaPortID>(OCP1.EncodeUInt16, OCP1.EncodeClass<OcaPortID>())(buffer, pos, ChannelPinMap);
+      pos = OCP1.EncoderMultiMap<System.UInt16, OcaPortID>(OCP1.EncodeUInt16, OcaPortID.OCP1Encoder)(buffer, pos, ChannelPinMap);
       pos = OCP1.EncodeSingle(buffer, pos, AlignmentLevel);
       pos = OCP1.EncodeSingle(buffer, pos, AlignmentGain);
       pos = CurrentCoding.OCP1Encode(buffer, pos);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaMediaSinkConnector v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -3582,6 +3707,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaDBr v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaDBr' /> and all their properties
@@ -3665,6 +3795,11 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeSingle(buffer, pos, Magnitude);
       pos = OCP1.EncodeSingle(buffer, pos, Phase);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaImpedance v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -3811,6 +3946,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaDelayValue v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaDelayValue' /> and all their properties
@@ -3904,6 +4044,11 @@ namespace DeusO.AES70 {
       pos = OCP1.EncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, Amplitude);
       pos = OCP1.EncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, Phase);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaTransferFunction v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -4131,6 +4276,11 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeSingle(buffer, pos, Frequency);
       pos = OCP1.EncodeUInt32(buffer, pos, PollInterval);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaPilotToneDetectorSpec v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -4421,6 +4571,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaBlockMember v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaBlockMember' /> and all their properties
@@ -4517,6 +4672,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaPort v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaPort' /> and all their properties
@@ -4600,6 +4760,11 @@ namespace DeusO.AES70 {
       pos = SourcePort.OCP1Encode(buffer, pos);
       pos = SinkPort.OCP1Encode(buffer, pos);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaSignalPath v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -4688,6 +4853,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaProtoObjectIdentification v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaProtoObjectIdentification' /> and all their properties
@@ -4767,6 +4937,11 @@ namespace DeusO.AES70 {
       pos = OCP1.EncoderEnum8<OcaPortMode>(buffer, pos, Mode);
       pos = OCP1.EncodeUInt16(buffer, pos, Index);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaProtoPortID v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -4867,6 +5042,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaProtoPort v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaProtoPort' /> and all their properties
@@ -4950,6 +5130,11 @@ namespace DeusO.AES70 {
       pos = SourceProtoPort.OCP1Encode(buffer, pos);
       pos = SinkProtoPort.OCP1Encode(buffer, pos);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaProtoSignalPath v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -5068,6 +5253,11 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeString(buffer, pos, Role);
       pos = OCP1.EncodeString(buffer, pos, Label);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaObjectSearchResult v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -5269,6 +5459,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaGrouperGroup v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaGrouperGroup' /> and all their properties
@@ -5366,6 +5561,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaGrouperCitizen v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaGrouperCitizen' /> and all their properties
@@ -5444,6 +5644,11 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt16(buffer, pos, GroupIndex);
       pos = OCP1.EncodeUInt16(buffer, pos, CitizenIndex);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaGrouperEnrollment v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -5744,6 +5949,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaTimePTP v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaTimePTP' /> and all their properties
@@ -5909,6 +6119,11 @@ namespace DeusO.AES70 {
       pos = Duration.OCP1Encode(buffer, pos);
       pos = OCP1.EncodeBlob(buffer, pos, ApplicationSpecificParameters);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaTask v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -6120,6 +6335,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaLibVolType v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaLibVolType' /> and all their properties
@@ -6204,6 +6424,11 @@ namespace DeusO.AES70 {
       pos = Type.OCP1Encode(buffer, pos);
       pos = OCP1.EncodeUInt32(buffer, pos, ONo);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaLibraryIdentifier v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -6354,6 +6579,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaLibVolMetadata v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaLibVolMetadata' /> and all their properties
@@ -6439,6 +6669,11 @@ namespace DeusO.AES70 {
       pos = Metadata.OCP1Encode(buffer, pos);
       pos = OCP1.EncodeBlob(buffer, pos, Data);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaLibVol v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -6534,6 +6769,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaLibVolData_ParamSet v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaLibVolData_ParamSet' /> and all their properties
@@ -6611,6 +6851,11 @@ namespace DeusO.AES70 {
       pos = ParamSetIdentifier.OCP1Encode(buffer, pos);
       pos = OCP1.EncodeUInt32(buffer, pos, TargetBlockONo);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaLibParamSetAssignment v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -6724,6 +6969,11 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeBlob(buffer, pos, SystemInterfaceParameters);
       pos = OCP1.EncodeBlob(buffer, pos, MyNetworkAddress);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaNetworkSystemInterfaceDescriptor v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -7017,6 +7267,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaMediaClockRate v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaMediaClockRate' /> and all their properties
@@ -7215,6 +7470,11 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaNetworkSystemInterfaceID v)
+    {
+      return v.OCP1Encode(buffer, pos);
+    }
+
     /// <summary>
     /// Checks equality. Returns <c>true</c> if <c>o</c> is
     /// also of class <see cref='OcaNetworkSystemInterfaceID' /> and all their properties
@@ -7291,6 +7551,11 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt32(buffer, pos, rxPacketErrors);
       pos = OCP1.EncodeUInt32(buffer, pos, txPacketErrors);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaNetworkStatistics v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -7415,6 +7680,11 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeBlob(buffer, pos, NodeID);
       pos = OCP1.EncodeBlob(buffer, pos, StreamConnectorID);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaStreamConnectorIdentification v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>
@@ -7647,6 +7917,11 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeBlob(buffer, pos, StreamParameters);
       pos = OCP1.EncoderEnum8<OcaStreamType>(buffer, pos, StreamType);
       return pos;
+    }
+
+    public static uint OCP1Encoder(byte[] buffer, uint pos, OcaStream v)
+    {
+      return v.OCP1Encode(buffer, pos);
     }
 
     /// <summary>

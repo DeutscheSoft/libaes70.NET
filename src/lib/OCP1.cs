@@ -1032,14 +1032,5 @@ namespace DeusO.AES70 {
         return pos;
       };
     }
-
-    /// <summary>
-    /// Encoder for a <c>Class</c>.
-    /// </summary>
-    public static EncodeFunc<T> EncodeClass<T>()
-      where T : IDataType
-    {
-      return (byte[] buffer, uint pos, T v) => v.OCP1Encode(buffer, pos);
-    }
   }
 }

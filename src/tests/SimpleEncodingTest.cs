@@ -838,7 +838,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaClassAuthorityID>(11, TestHelpers.RandomOcaClassAuthorityID)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaClassAuthorityID>(11, OCP1.EncodedLengthClass<OcaClassAuthorityID>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaClassAuthorityID>(11, OCP1.EncodeClass<OcaClassAuthorityID>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaClassAuthorityID>(11, OcaClassAuthorityID.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -854,7 +854,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaClassAuthorityID>(11, OCP1.EncodeClass<OcaClassAuthorityID>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaClassAuthorityID>(11, OcaClassAuthorityID.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -930,7 +930,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaVersion>(11, TestHelpers.RandomOcaVersion)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaVersion>(11, OCP1.EncodedLengthClass<OcaVersion>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaVersion>(11, OCP1.EncodeClass<OcaVersion>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaVersion>(11, OcaVersion.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -946,7 +946,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaVersion>(11, OCP1.EncodeClass<OcaVersion>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaVersion>(11, OcaVersion.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -1022,7 +1022,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaClassIdentification>(11, TestHelpers.RandomOcaClassIdentification)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaClassIdentification>(11, OCP1.EncodedLengthClass<OcaClassIdentification>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaClassIdentification>(11, OCP1.EncodeClass<OcaClassIdentification>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaClassIdentification>(11, OcaClassIdentification.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -1038,7 +1038,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaClassIdentification>(11, OCP1.EncodeClass<OcaClassIdentification>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaClassIdentification>(11, OcaClassIdentification.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -1114,7 +1114,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaOPath>(11, TestHelpers.RandomOcaOPath)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaOPath>(11, OCP1.EncodedLengthClass<OcaOPath>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaOPath>(11, OCP1.EncodeClass<OcaOPath>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaOPath>(11, OcaOPath.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -1130,7 +1130,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaOPath>(11, OCP1.EncodeClass<OcaOPath>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaOPath>(11, OcaOPath.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -1160,7 +1160,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaObjectIdentification>(11, TestHelpers.RandomOcaObjectIdentification)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaObjectIdentification>(11, OCP1.EncodedLengthClass<OcaObjectIdentification>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaObjectIdentification>(11, OCP1.EncodeClass<OcaObjectIdentification>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaObjectIdentification>(11, OcaObjectIdentification.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -1176,7 +1176,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaObjectIdentification>(11, OCP1.EncodeClass<OcaObjectIdentification>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaObjectIdentification>(11, OcaObjectIdentification.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -1206,7 +1206,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaMethodID>(11, TestHelpers.RandomOcaMethodID)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaMethodID>(11, OCP1.EncodedLengthClass<OcaMethodID>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaMethodID>(11, OCP1.EncodeClass<OcaMethodID>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaMethodID>(11, OcaMethodID.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -1222,7 +1222,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaMethodID>(11, OCP1.EncodeClass<OcaMethodID>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaMethodID>(11, OcaMethodID.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -1252,7 +1252,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaPropertyID>(11, TestHelpers.RandomOcaPropertyID)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaPropertyID>(11, OCP1.EncodedLengthClass<OcaPropertyID>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaPropertyID>(11, OCP1.EncodeClass<OcaPropertyID>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaPropertyID>(11, OcaPropertyID.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -1268,7 +1268,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaPropertyID>(11, OCP1.EncodeClass<OcaPropertyID>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaPropertyID>(11, OcaPropertyID.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -1298,7 +1298,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaEventID>(11, TestHelpers.RandomOcaEventID)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaEventID>(11, OCP1.EncodedLengthClass<OcaEventID>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaEventID>(11, OCP1.EncodeClass<OcaEventID>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaEventID>(11, OcaEventID.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -1314,7 +1314,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaEventID>(11, OCP1.EncodeClass<OcaEventID>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaEventID>(11, OcaEventID.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -1344,7 +1344,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaPropertyDescriptor>(11, TestHelpers.RandomOcaPropertyDescriptor)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaPropertyDescriptor>(11, OCP1.EncodedLengthClass<OcaPropertyDescriptor>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaPropertyDescriptor>(11, OCP1.EncodeClass<OcaPropertyDescriptor>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaPropertyDescriptor>(11, OcaPropertyDescriptor.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -1360,7 +1360,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaPropertyDescriptor>(11, OCP1.EncodeClass<OcaPropertyDescriptor>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaPropertyDescriptor>(11, OcaPropertyDescriptor.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -1390,7 +1390,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaProperty>(11, TestHelpers.RandomOcaProperty)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaProperty>(11, OCP1.EncodedLengthClass<OcaProperty>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaProperty>(11, OCP1.EncodeClass<OcaProperty>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaProperty>(11, OcaProperty.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -1406,7 +1406,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaProperty>(11, OCP1.EncodeClass<OcaProperty>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaProperty>(11, OcaProperty.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -1482,7 +1482,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaGlobalTypeIdentifier>(11, TestHelpers.RandomOcaGlobalTypeIdentifier)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaGlobalTypeIdentifier>(11, OCP1.EncodedLengthClass<OcaGlobalTypeIdentifier>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaGlobalTypeIdentifier>(11, OCP1.EncodeClass<OcaGlobalTypeIdentifier>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaGlobalTypeIdentifier>(11, OcaGlobalTypeIdentifier.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -1498,7 +1498,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaGlobalTypeIdentifier>(11, OCP1.EncodeClass<OcaGlobalTypeIdentifier>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaGlobalTypeIdentifier>(11, OcaGlobalTypeIdentifier.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -1712,7 +1712,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaPositionDescriptor>(11, TestHelpers.RandomOcaPositionDescriptor)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaPositionDescriptor>(11, OCP1.EncodedLengthClass<OcaPositionDescriptor>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaPositionDescriptor>(11, OCP1.EncodeClass<OcaPositionDescriptor>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaPositionDescriptor>(11, OcaPositionDescriptor.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -1728,7 +1728,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaPositionDescriptor>(11, OCP1.EncodeClass<OcaPositionDescriptor>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaPositionDescriptor>(11, OcaPositionDescriptor.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -1758,7 +1758,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaManagerDescriptor>(11, TestHelpers.RandomOcaManagerDescriptor)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaManagerDescriptor>(11, OCP1.EncodedLengthClass<OcaManagerDescriptor>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaManagerDescriptor>(11, OCP1.EncodeClass<OcaManagerDescriptor>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaManagerDescriptor>(11, OcaManagerDescriptor.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -1774,7 +1774,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaManagerDescriptor>(11, OCP1.EncodeClass<OcaManagerDescriptor>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaManagerDescriptor>(11, OcaManagerDescriptor.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -1804,7 +1804,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaModelGUID>(11, TestHelpers.RandomOcaModelGUID)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaModelGUID>(11, OCP1.EncodedLengthClass<OcaModelGUID>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaModelGUID>(11, OCP1.EncodeClass<OcaModelGUID>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaModelGUID>(11, OcaModelGUID.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -1820,7 +1820,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaModelGUID>(11, OCP1.EncodeClass<OcaModelGUID>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaModelGUID>(11, OcaModelGUID.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -1850,7 +1850,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaModelDescription>(11, TestHelpers.RandomOcaModelDescription)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaModelDescription>(11, OCP1.EncodedLengthClass<OcaModelDescription>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaModelDescription>(11, OCP1.EncodeClass<OcaModelDescription>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaModelDescription>(11, OcaModelDescription.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -1866,7 +1866,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaModelDescription>(11, OCP1.EncodeClass<OcaModelDescription>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaModelDescription>(11, OcaModelDescription.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -1988,7 +1988,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaEvent>(11, TestHelpers.RandomOcaEvent)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaEvent>(11, OCP1.EncodedLengthClass<OcaEvent>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaEvent>(11, OCP1.EncodeClass<OcaEvent>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaEvent>(11, OcaEvent.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -2004,7 +2004,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaEvent>(11, OCP1.EncodeClass<OcaEvent>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaEvent>(11, OcaEvent.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -2034,7 +2034,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaMethod>(11, TestHelpers.RandomOcaMethod)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaMethod>(11, OCP1.EncodedLengthClass<OcaMethod>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaMethod>(11, OCP1.EncodeClass<OcaMethod>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaMethod>(11, OcaMethod.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -2050,7 +2050,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaMethod>(11, OCP1.EncodeClass<OcaMethod>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaMethod>(11, OcaMethod.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -2264,7 +2264,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaMediaConnectorStatus>(11, TestHelpers.RandomOcaMediaConnectorStatus)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaMediaConnectorStatus>(11, OCP1.EncodedLengthClass<OcaMediaConnectorStatus>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaMediaConnectorStatus>(11, OCP1.EncodeClass<OcaMediaConnectorStatus>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaMediaConnectorStatus>(11, OcaMediaConnectorStatus.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -2280,7 +2280,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaMediaConnectorStatus>(11, OCP1.EncodeClass<OcaMediaConnectorStatus>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaMediaConnectorStatus>(11, OcaMediaConnectorStatus.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -2402,7 +2402,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaTaskStatus>(11, TestHelpers.RandomOcaTaskStatus)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaTaskStatus>(11, OCP1.EncodedLengthClass<OcaTaskStatus>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaTaskStatus>(11, OCP1.EncodeClass<OcaTaskStatus>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaTaskStatus>(11, OcaTaskStatus.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -2418,7 +2418,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaTaskStatus>(11, OCP1.EncodeClass<OcaTaskStatus>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaTaskStatus>(11, OcaTaskStatus.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -2448,7 +2448,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaLibVolIdentifier>(11, TestHelpers.RandomOcaLibVolIdentifier)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaLibVolIdentifier>(11, OCP1.EncodedLengthClass<OcaLibVolIdentifier>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaLibVolIdentifier>(11, OCP1.EncodeClass<OcaLibVolIdentifier>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaLibVolIdentifier>(11, OcaLibVolIdentifier.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -2464,7 +2464,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaLibVolIdentifier>(11, OCP1.EncodeClass<OcaLibVolIdentifier>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaLibVolIdentifier>(11, OcaLibVolIdentifier.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -2632,7 +2632,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaPortID>(11, TestHelpers.RandomOcaPortID)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaPortID>(11, OCP1.EncodedLengthClass<OcaPortID>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaPortID>(11, OCP1.EncodeClass<OcaPortID>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaPortID>(11, OcaPortID.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -2648,7 +2648,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaPortID>(11, OCP1.EncodeClass<OcaPortID>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaPortID>(11, OcaPortID.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -2724,7 +2724,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaMediaConnection>(11, TestHelpers.RandomOcaMediaConnection)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaMediaConnection>(11, OCP1.EncodedLengthClass<OcaMediaConnection>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaMediaConnection>(11, OCP1.EncodeClass<OcaMediaConnection>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaMediaConnection>(11, OcaMediaConnection.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -2740,7 +2740,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaMediaConnection>(11, OCP1.EncodeClass<OcaMediaConnection>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaMediaConnection>(11, OcaMediaConnection.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -2816,7 +2816,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaMediaCoding>(11, TestHelpers.RandomOcaMediaCoding)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaMediaCoding>(11, OCP1.EncodedLengthClass<OcaMediaCoding>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaMediaCoding>(11, OCP1.EncodeClass<OcaMediaCoding>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaMediaCoding>(11, OcaMediaCoding.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -2832,7 +2832,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaMediaCoding>(11, OCP1.EncodeClass<OcaMediaCoding>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaMediaCoding>(11, OcaMediaCoding.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -2862,7 +2862,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaMediaSourceConnector>(11, TestHelpers.RandomOcaMediaSourceConnector)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaMediaSourceConnector>(11, OCP1.EncodedLengthClass<OcaMediaSourceConnector>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaMediaSourceConnector>(11, OCP1.EncodeClass<OcaMediaSourceConnector>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaMediaSourceConnector>(11, OcaMediaSourceConnector.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -2878,7 +2878,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaMediaSourceConnector>(11, OCP1.EncodeClass<OcaMediaSourceConnector>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaMediaSourceConnector>(11, OcaMediaSourceConnector.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -2908,7 +2908,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaMediaSinkConnector>(11, TestHelpers.RandomOcaMediaSinkConnector)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaMediaSinkConnector>(11, OCP1.EncodedLengthClass<OcaMediaSinkConnector>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaMediaSinkConnector>(11, OCP1.EncodeClass<OcaMediaSinkConnector>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaMediaSinkConnector>(11, OcaMediaSinkConnector.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -2924,7 +2924,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaMediaSinkConnector>(11, OCP1.EncodeClass<OcaMediaSinkConnector>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaMediaSinkConnector>(11, OcaMediaSinkConnector.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -3138,7 +3138,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaDBr>(11, TestHelpers.RandomOcaDBr)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaDBr>(11, OCP1.EncodedLengthClass<OcaDBr>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaDBr>(11, OCP1.EncodeClass<OcaDBr>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaDBr>(11, OcaDBr.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -3154,7 +3154,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaDBr>(11, OCP1.EncodeClass<OcaDBr>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaDBr>(11, OcaDBr.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -3368,7 +3368,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaImpedance>(11, TestHelpers.RandomOcaImpedance)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaImpedance>(11, OCP1.EncodedLengthClass<OcaImpedance>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaImpedance>(11, OCP1.EncodeClass<OcaImpedance>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaImpedance>(11, OcaImpedance.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -3384,7 +3384,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaImpedance>(11, OCP1.EncodeClass<OcaImpedance>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaImpedance>(11, OcaImpedance.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -3552,7 +3552,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaDelayValue>(11, TestHelpers.RandomOcaDelayValue)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaDelayValue>(11, OCP1.EncodedLengthClass<OcaDelayValue>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaDelayValue>(11, OCP1.EncodeClass<OcaDelayValue>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaDelayValue>(11, OcaDelayValue.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -3568,7 +3568,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaDelayValue>(11, OCP1.EncodeClass<OcaDelayValue>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaDelayValue>(11, OcaDelayValue.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -3690,7 +3690,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaTransferFunction>(11, TestHelpers.RandomOcaTransferFunction)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaTransferFunction>(11, OCP1.EncodedLengthClass<OcaTransferFunction>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaTransferFunction>(11, OCP1.EncodeClass<OcaTransferFunction>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaTransferFunction>(11, OcaTransferFunction.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -3706,7 +3706,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaTransferFunction>(11, OCP1.EncodeClass<OcaTransferFunction>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaTransferFunction>(11, OcaTransferFunction.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -3966,7 +3966,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaPilotToneDetectorSpec>(11, TestHelpers.RandomOcaPilotToneDetectorSpec)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaPilotToneDetectorSpec>(11, OCP1.EncodedLengthClass<OcaPilotToneDetectorSpec>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaPilotToneDetectorSpec>(11, OCP1.EncodeClass<OcaPilotToneDetectorSpec>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaPilotToneDetectorSpec>(11, OcaPilotToneDetectorSpec.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -3982,7 +3982,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaPilotToneDetectorSpec>(11, OCP1.EncodeClass<OcaPilotToneDetectorSpec>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaPilotToneDetectorSpec>(11, OcaPilotToneDetectorSpec.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -4380,7 +4380,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaBlockMember>(11, TestHelpers.RandomOcaBlockMember)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaBlockMember>(11, OCP1.EncodedLengthClass<OcaBlockMember>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaBlockMember>(11, OCP1.EncodeClass<OcaBlockMember>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaBlockMember>(11, OcaBlockMember.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -4396,7 +4396,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaBlockMember>(11, OCP1.EncodeClass<OcaBlockMember>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaBlockMember>(11, OcaBlockMember.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -4426,7 +4426,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaPort>(11, TestHelpers.RandomOcaPort)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaPort>(11, OCP1.EncodedLengthClass<OcaPort>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaPort>(11, OCP1.EncodeClass<OcaPort>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaPort>(11, OcaPort.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -4442,7 +4442,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaPort>(11, OCP1.EncodeClass<OcaPort>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaPort>(11, OcaPort.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -4472,7 +4472,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaSignalPath>(11, TestHelpers.RandomOcaSignalPath)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaSignalPath>(11, OCP1.EncodedLengthClass<OcaSignalPath>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaSignalPath>(11, OCP1.EncodeClass<OcaSignalPath>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaSignalPath>(11, OcaSignalPath.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -4488,7 +4488,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaSignalPath>(11, OCP1.EncodeClass<OcaSignalPath>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaSignalPath>(11, OcaSignalPath.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -4610,7 +4610,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaProtoObjectIdentification>(11, TestHelpers.RandomOcaProtoObjectIdentification)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaProtoObjectIdentification>(11, OCP1.EncodedLengthClass<OcaProtoObjectIdentification>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaProtoObjectIdentification>(11, OCP1.EncodeClass<OcaProtoObjectIdentification>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaProtoObjectIdentification>(11, OcaProtoObjectIdentification.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -4626,7 +4626,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaProtoObjectIdentification>(11, OCP1.EncodeClass<OcaProtoObjectIdentification>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaProtoObjectIdentification>(11, OcaProtoObjectIdentification.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -4656,7 +4656,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaProtoPortID>(11, TestHelpers.RandomOcaProtoPortID)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaProtoPortID>(11, OCP1.EncodedLengthClass<OcaProtoPortID>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaProtoPortID>(11, OCP1.EncodeClass<OcaProtoPortID>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaProtoPortID>(11, OcaProtoPortID.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -4672,7 +4672,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaProtoPortID>(11, OCP1.EncodeClass<OcaProtoPortID>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaProtoPortID>(11, OcaProtoPortID.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -4702,7 +4702,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaProtoPort>(11, TestHelpers.RandomOcaProtoPort)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaProtoPort>(11, OCP1.EncodedLengthClass<OcaProtoPort>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaProtoPort>(11, OCP1.EncodeClass<OcaProtoPort>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaProtoPort>(11, OcaProtoPort.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -4718,7 +4718,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaProtoPort>(11, OCP1.EncodeClass<OcaProtoPort>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaProtoPort>(11, OcaProtoPort.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -4748,7 +4748,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaProtoSignalPath>(11, TestHelpers.RandomOcaProtoSignalPath)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaProtoSignalPath>(11, OCP1.EncodedLengthClass<OcaProtoSignalPath>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaProtoSignalPath>(11, OCP1.EncodeClass<OcaProtoSignalPath>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaProtoSignalPath>(11, OcaProtoSignalPath.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -4764,7 +4764,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaProtoSignalPath>(11, OCP1.EncodeClass<OcaProtoSignalPath>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaProtoSignalPath>(11, OcaProtoSignalPath.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -4840,7 +4840,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaObjectSearchResult>(11, TestHelpers.RandomOcaObjectSearchResult)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaObjectSearchResult>(11, OCP1.EncodedLengthClass<OcaObjectSearchResult>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaObjectSearchResult>(11, OCP1.EncodeClass<OcaObjectSearchResult>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaObjectSearchResult>(11, OcaObjectSearchResult.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -4856,7 +4856,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaObjectSearchResult>(11, OCP1.EncodeClass<OcaObjectSearchResult>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaObjectSearchResult>(11, OcaObjectSearchResult.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -4886,7 +4886,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaGrouperGroup>(11, TestHelpers.RandomOcaGrouperGroup)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaGrouperGroup>(11, OCP1.EncodedLengthClass<OcaGrouperGroup>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaGrouperGroup>(11, OCP1.EncodeClass<OcaGrouperGroup>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaGrouperGroup>(11, OcaGrouperGroup.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -4902,7 +4902,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaGrouperGroup>(11, OCP1.EncodeClass<OcaGrouperGroup>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaGrouperGroup>(11, OcaGrouperGroup.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -4932,7 +4932,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaGrouperCitizen>(11, TestHelpers.RandomOcaGrouperCitizen)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaGrouperCitizen>(11, OCP1.EncodedLengthClass<OcaGrouperCitizen>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaGrouperCitizen>(11, OCP1.EncodeClass<OcaGrouperCitizen>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaGrouperCitizen>(11, OcaGrouperCitizen.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -4948,7 +4948,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaGrouperCitizen>(11, OCP1.EncodeClass<OcaGrouperCitizen>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaGrouperCitizen>(11, OcaGrouperCitizen.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -4978,7 +4978,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaGrouperEnrollment>(11, TestHelpers.RandomOcaGrouperEnrollment)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaGrouperEnrollment>(11, OCP1.EncodedLengthClass<OcaGrouperEnrollment>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaGrouperEnrollment>(11, OCP1.EncodeClass<OcaGrouperEnrollment>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaGrouperEnrollment>(11, OcaGrouperEnrollment.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -4994,7 +4994,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaGrouperEnrollment>(11, OCP1.EncodeClass<OcaGrouperEnrollment>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaGrouperEnrollment>(11, OcaGrouperEnrollment.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -5530,7 +5530,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaTimePTP>(11, TestHelpers.RandomOcaTimePTP)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaTimePTP>(11, OCP1.EncodedLengthClass<OcaTimePTP>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaTimePTP>(11, OCP1.EncodeClass<OcaTimePTP>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaTimePTP>(11, OcaTimePTP.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -5546,7 +5546,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaTimePTP>(11, OCP1.EncodeClass<OcaTimePTP>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaTimePTP>(11, OcaTimePTP.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -5576,7 +5576,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaTask>(11, TestHelpers.RandomOcaTask)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaTask>(11, OCP1.EncodedLengthClass<OcaTask>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaTask>(11, OCP1.EncodeClass<OcaTask>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaTask>(11, OcaTask.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -5592,7 +5592,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaTask>(11, OCP1.EncodeClass<OcaTask>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaTask>(11, OcaTask.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -5806,7 +5806,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaLibVolType>(11, TestHelpers.RandomOcaLibVolType)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaLibVolType>(11, OCP1.EncodedLengthClass<OcaLibVolType>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaLibVolType>(11, OCP1.EncodeClass<OcaLibVolType>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaLibVolType>(11, OcaLibVolType.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -5822,7 +5822,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaLibVolType>(11, OCP1.EncodeClass<OcaLibVolType>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaLibVolType>(11, OcaLibVolType.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -5852,7 +5852,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaLibraryIdentifier>(11, TestHelpers.RandomOcaLibraryIdentifier)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaLibraryIdentifier>(11, OCP1.EncodedLengthClass<OcaLibraryIdentifier>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaLibraryIdentifier>(11, OCP1.EncodeClass<OcaLibraryIdentifier>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaLibraryIdentifier>(11, OcaLibraryIdentifier.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -5868,7 +5868,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaLibraryIdentifier>(11, OCP1.EncodeClass<OcaLibraryIdentifier>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaLibraryIdentifier>(11, OcaLibraryIdentifier.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -5944,7 +5944,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaLibVolMetadata>(11, TestHelpers.RandomOcaLibVolMetadata)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaLibVolMetadata>(11, OCP1.EncodedLengthClass<OcaLibVolMetadata>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaLibVolMetadata>(11, OCP1.EncodeClass<OcaLibVolMetadata>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaLibVolMetadata>(11, OcaLibVolMetadata.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -5960,7 +5960,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaLibVolMetadata>(11, OCP1.EncodeClass<OcaLibVolMetadata>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaLibVolMetadata>(11, OcaLibVolMetadata.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -5990,7 +5990,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaLibVol>(11, TestHelpers.RandomOcaLibVol)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaLibVol>(11, OCP1.EncodedLengthClass<OcaLibVol>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaLibVol>(11, OCP1.EncodeClass<OcaLibVol>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaLibVol>(11, OcaLibVol.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -6006,7 +6006,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaLibVol>(11, OCP1.EncodeClass<OcaLibVol>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaLibVol>(11, OcaLibVol.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -6036,7 +6036,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaLibVolData_ParamSet>(11, TestHelpers.RandomOcaLibVolData_ParamSet)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaLibVolData_ParamSet>(11, OCP1.EncodedLengthClass<OcaLibVolData_ParamSet>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaLibVolData_ParamSet>(11, OCP1.EncodeClass<OcaLibVolData_ParamSet>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaLibVolData_ParamSet>(11, OcaLibVolData_ParamSet.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -6052,7 +6052,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaLibVolData_ParamSet>(11, OCP1.EncodeClass<OcaLibVolData_ParamSet>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaLibVolData_ParamSet>(11, OcaLibVolData_ParamSet.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -6082,7 +6082,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaLibParamSetAssignment>(11, TestHelpers.RandomOcaLibParamSetAssignment)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaLibParamSetAssignment>(11, OCP1.EncodedLengthClass<OcaLibParamSetAssignment>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaLibParamSetAssignment>(11, OCP1.EncodeClass<OcaLibParamSetAssignment>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaLibParamSetAssignment>(11, OcaLibParamSetAssignment.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -6098,7 +6098,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaLibParamSetAssignment>(11, OCP1.EncodeClass<OcaLibParamSetAssignment>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaLibParamSetAssignment>(11, OcaLibParamSetAssignment.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -6174,7 +6174,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaNetworkSystemInterfaceDescriptor>(11, TestHelpers.RandomOcaNetworkSystemInterfaceDescriptor)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaNetworkSystemInterfaceDescriptor>(11, OCP1.EncodedLengthClass<OcaNetworkSystemInterfaceDescriptor>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaNetworkSystemInterfaceDescriptor>(11, OCP1.EncodeClass<OcaNetworkSystemInterfaceDescriptor>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaNetworkSystemInterfaceDescriptor>(11, OcaNetworkSystemInterfaceDescriptor.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -6190,7 +6190,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaNetworkSystemInterfaceDescriptor>(11, OCP1.EncodeClass<OcaNetworkSystemInterfaceDescriptor>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaNetworkSystemInterfaceDescriptor>(11, OcaNetworkSystemInterfaceDescriptor.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -6542,7 +6542,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaMediaClockRate>(11, TestHelpers.RandomOcaMediaClockRate)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaMediaClockRate>(11, OCP1.EncodedLengthClass<OcaMediaClockRate>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaMediaClockRate>(11, OCP1.EncodeClass<OcaMediaClockRate>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaMediaClockRate>(11, OcaMediaClockRate.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -6558,7 +6558,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaMediaClockRate>(11, OCP1.EncodeClass<OcaMediaClockRate>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaMediaClockRate>(11, OcaMediaClockRate.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -6864,7 +6864,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaNetworkSystemInterfaceID>(11, TestHelpers.RandomOcaNetworkSystemInterfaceID)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaNetworkSystemInterfaceID>(11, OCP1.EncodedLengthClass<OcaNetworkSystemInterfaceID>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaNetworkSystemInterfaceID>(11, OCP1.EncodeClass<OcaNetworkSystemInterfaceID>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaNetworkSystemInterfaceID>(11, OcaNetworkSystemInterfaceID.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -6880,7 +6880,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaNetworkSystemInterfaceID>(11, OCP1.EncodeClass<OcaNetworkSystemInterfaceID>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaNetworkSystemInterfaceID>(11, OcaNetworkSystemInterfaceID.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -6910,7 +6910,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaNetworkStatistics>(11, TestHelpers.RandomOcaNetworkStatistics)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaNetworkStatistics>(11, OCP1.EncodedLengthClass<OcaNetworkStatistics>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaNetworkStatistics>(11, OCP1.EncodeClass<OcaNetworkStatistics>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaNetworkStatistics>(11, OcaNetworkStatistics.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -6926,7 +6926,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaNetworkStatistics>(11, OCP1.EncodeClass<OcaNetworkStatistics>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaNetworkStatistics>(11, OcaNetworkStatistics.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -6956,7 +6956,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaStreamConnectorIdentification>(11, TestHelpers.RandomOcaStreamConnectorIdentification)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaStreamConnectorIdentification>(11, OCP1.EncodedLengthClass<OcaStreamConnectorIdentification>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaStreamConnectorIdentification>(11, OCP1.EncodeClass<OcaStreamConnectorIdentification>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaStreamConnectorIdentification>(11, OcaStreamConnectorIdentification.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -6972,7 +6972,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaStreamConnectorIdentification>(11, OCP1.EncodeClass<OcaStreamConnectorIdentification>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaStreamConnectorIdentification>(11, OcaStreamConnectorIdentification.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
@@ -7140,7 +7140,7 @@ public static class TestApp {
       val = TestHelpers.RandomArrayFixedLen<OcaStream>(11, TestHelpers.RandomOcaStream)(random);
       len = OCP1.EncodedLengthArrayFixedLen<OcaStream>(11, OCP1.EncodedLengthClass<OcaStream>())(val);
       buffer = new byte[len];
-      end = OCP1.EncoderArrayFixedLen<OcaStream>(11, OCP1.EncodeClass<OcaStream>())(buffer, 0, val);
+      end = OCP1.EncoderArrayFixedLen<OcaStream>(11, OcaStream.OCP1Encoder)(buffer, 0, val);
 
       if (end != len) {
         Console.WriteLine("Encoder returned wrong position. {0} vs. {1}", end, len);
@@ -7156,7 +7156,7 @@ public static class TestApp {
 
       if (val != val_decoded && val.Equals(val_decoded)) {
         byte[] nbuffer = new byte[len];
-        end = OCP1.EncoderArrayFixedLen<OcaStream>(11, OCP1.EncodeClass<OcaStream>())(nbuffer, 0, val_decoded);
+        end = OCP1.EncoderArrayFixedLen<OcaStream>(11, OcaStream.OCP1Encoder)(nbuffer, 0, val_decoded);
 
         if (!buffer.SequenceEqual(nbuffer)) {
           Console.WriteLine("Not equal after decode: {0} vs. {1}", val, val_decoded);
