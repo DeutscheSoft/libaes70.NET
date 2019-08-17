@@ -6,7 +6,7 @@ using System.Collections.Generic;
 
 namespace DeusO.AES70 {
 
-  public struct ConnectionStatistics
+  public class ConnectionStatistics
   {
     public long TxBytes;
     public long TxMessages;
@@ -15,6 +15,14 @@ namespace DeusO.AES70 {
     public long RxBytes;
     public long RxMessages;
     public long RxPDUs;
+
+    public long Retries;
+    public long Timeouts;
+
+    public ConnectionStatistics()
+    {
+      Reset();
+    }
 
     public void Reset()
     {
@@ -25,6 +33,9 @@ namespace DeusO.AES70 {
       RxBytes = 0;
       RxMessages = 0;
       RxPDUs = 0;
+
+      Retries = 0;
+      Timeouts = 0;
     }
 
     public void Add(ConnectionStatistics other)
@@ -35,6 +46,8 @@ namespace DeusO.AES70 {
       Interlocked.Add(ref RxBytes, other.RxBytes);
       Interlocked.Add(ref RxMessages, other.RxMessages);
       Interlocked.Add(ref RxPDUs, other.RxPDUs);
+      Interlocked.Add(ref Retries, other.Retries);
+      Interlocked.Add(ref Timeouts, other.Timeouts);
     }
 
     public void AddRxBytes(long bytes)
@@ -67,11 +80,23 @@ namespace DeusO.AES70 {
       Interlocked.Add(ref TxPDUs, bytes);
     }
 
+    public void AddRetries(long n = 1)
+    {
+      Interlocked.Add(ref Retries, n);
+    }
+
+    public void AddTimeouts(long n = 1)
+    {
+      Interlocked.Add(ref Timeouts, n);
+    }
+
     public string Format()
     {
-      return String.Format("Rx: {0} bytes, {1} messages, {2} pdus; Tx: {3} bytes, {4} messages, {5} pdus",
+      string fmt = "Rx: {0} bytes, {1} messages, {2} pdus; Tx: {3} bytes, {4} messages, {5} pdus, {6} Retries, {7} Timeouts";
+      return String.Format(fmt,
                            RxBytes, RxMessages, RxPDUs,
-                           TxBytes, TxMessages, TxPDUs);
+                           TxBytes, TxMessages, TxPDUs,
+                           Retries, Timeouts);
     }
   }
 
@@ -96,7 +121,7 @@ namespace DeusO.AES70 {
     /// </summary>
     public delegate void CloseCallback(object state, Exception e);
 
-    public ConnectionStatistics stats;
+    public ConnectionStatistics stats = new ConnectionStatistics();
 
     public ConnectionStatistics GetStats()
     {

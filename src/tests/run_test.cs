@@ -14,10 +14,9 @@ public class DeviceTest {
   public int repeat = 1;
   public bool focus = false;
 
-  public ConnectionStatistics stats;
+  public ConnectionStatistics stats = new ConnectionStatistics();
 
   public DeviceTest() {
-    stats.Reset();
   }
 
   public virtual Task GetTimeout() {

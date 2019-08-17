@@ -96,10 +96,12 @@ namespace DeusO.AES70.Controller {
             {
               // timeout
               to_delete.Add(entry);
+              connection.stats.AddTimeouts(1);
             }
             else
             {
               entry.retries++;
+              connection.stats.AddRetries(1);
               connection.SendMessage(entry.cmd);
               entry.time.Restart();
             }
