@@ -569,7 +569,8 @@ namespace DeusO.AES70 {
     /// </summary>
     public static uint EncodedLengthString(string v) {
       uint bytes = 2;
-      bytes += (uint)System.Text.Encoding.UTF8.GetByteCount(v);
+      if (v != null)
+        bytes += (uint)System.Text.Encoding.UTF8.GetByteCount(v);
       return bytes;
     }
 
@@ -610,6 +611,10 @@ namespace DeusO.AES70 {
     {
       return (T[] v) => {
         uint bytes = 2;
+
+        if (v == null)
+          return bytes;
+
         for (int i = 0; i < v.Length; i++) {
           bytes += len(v[i]);
         }
@@ -885,10 +890,11 @@ namespace DeusO.AES70 {
     public static uint EncodeString(byte[] buffer, uint pos,
                                     string v) {
       /* FIXME: check length */
-      ushort codepoints = (ushort)v.Length;
+      ushort codepoints = (v == null) ? (ushort)0 : (ushort)v.Length;
       pos = EncodeUInt16(buffer, pos, codepoints);
-      pos += (uint)System.Text.Encoding.UTF8.GetBytes(
-        v, 0, (int)codepoints, buffer, (int)pos);
+      if (codepoints > 0)
+        pos += (uint)System.Text.Encoding.UTF8.GetBytes(
+          v, 0, (int)codepoints, buffer, (int)pos);
       return pos;
     }
 
@@ -932,7 +938,7 @@ namespace DeusO.AES70 {
       EncodeFunc<T> encode)
     {
       return (byte[] buffer, uint pos, T[] v) => {
-        ushort n = (ushort)v.Length;
+        ushort n = (v == null) ? (ushort)0 : (ushort)v.Length;
         pos = EncodeUInt16(buffer, pos, n);
 
         for (ushort i = 0; i < n; i++) {
