@@ -398,7 +398,49 @@ namespace DeusO.AES70 {
     /// One bit
     /// </summary>
     OcaBit = 16,
+    _Min = 0,
+    _Max = 16,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaBaseDataType.
+  /// </summary>
+  public static class EncodersOcaBaseDataType
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaBaseDataType.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaBaseDataType v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaBaseDataType. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaBaseDataType._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaBaseDataType v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaBaseDataType._Min && tmp <= (byte)OcaBaseDataType._Max)
+        v = (OcaBaseDataType)tmp;
+      else
+        v = OcaBaseDataType._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaBaseDataType.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaBaseDataType v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Class authority identifier. Identifies the authority for a class's
@@ -514,7 +556,49 @@ namespace DeusO.AES70 {
     /// The boot loader image.
     /// </summary>
     BootLoader = 0,
+    _Min = 0,
+    _Max = 0,
+    _Invalid = 65535,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaComponent.
+  /// </summary>
+  public static class EncodersOcaComponent
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaComponent.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaComponent v)
+    {
+      return 2;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaComponent. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaComponent._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaComponent v)
+    {
+      ushort tmp;
+      pos = OCP1.DecodeUInt16(buffer, pos, out tmp);
+      if (tmp >= (ushort)OcaComponent._Min && tmp <= (ushort)OcaComponent._Max)
+        v = (OcaComponent)tmp;
+      else
+        v = OcaComponent._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaComponent.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaComponent v)
+    {
+      return OCP1.EncodeUInt16(buffer, pos, (ushort)v);
+    }
+  }
+
 
   /// <summary>
   /// Representation of a version number of a (hardware/software) component
@@ -567,7 +651,7 @@ namespace DeusO.AES70 {
       pos = OCP1.DecodeUInt32(buffer, pos, out Major);
       pos = OCP1.DecodeUInt32(buffer, pos, out Minor);
       pos = OCP1.DecodeUInt32(buffer, pos, out Build);
-      pos = OCP1.DecoderEnum16<OcaComponent>(buffer, pos, out Component);
+      pos = EncodersOcaComponent.OCP1Decode(buffer, pos, out Component);
       v = new OcaVersion(Major, Minor, Build, Component);
       return pos;
     }
@@ -586,7 +670,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt32(buffer, pos, Major);
       pos = OCP1.EncodeUInt32(buffer, pos, Minor);
       pos = OCP1.EncodeUInt32(buffer, pos, Build);
-      pos = OCP1.EncoderEnum16<OcaComponent>(buffer, pos, Component);
+      pos = EncodersOcaComponent.OCP1Encode(buffer, pos, Component);
       return pos;
     }
 
@@ -1196,7 +1280,7 @@ namespace DeusO.AES70 {
       OcaMethodID GetterMethodID;
       OcaMethodID SetterMethodID;
       pos = OcaPropertyID.OCP1Decode(buffer, pos, out PropertyID);
-      pos = OCP1.DecoderEnum8<OcaBaseDataType>(buffer, pos, out BaseDataType);
+      pos = EncodersOcaBaseDataType.OCP1Decode(buffer, pos, out BaseDataType);
       pos = OcaMethodID.OCP1Decode(buffer, pos, out GetterMethodID);
       pos = OcaMethodID.OCP1Decode(buffer, pos, out SetterMethodID);
       v = new OcaPropertyDescriptor(PropertyID, BaseDataType, GetterMethodID, SetterMethodID);
@@ -1215,7 +1299,7 @@ namespace DeusO.AES70 {
     /// </summary>
     public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = PropertyID.OCP1Encode(buffer, pos);
-      pos = OCP1.EncoderEnum8<OcaBaseDataType>(buffer, pos, BaseDataType);
+      pos = EncodersOcaBaseDataType.OCP1Encode(buffer, pos, BaseDataType);
       pos = GetterMethodID.OCP1Encode(buffer, pos);
       pos = SetterMethodID.OCP1Encode(buffer, pos);
       return pos;
@@ -1403,7 +1487,49 @@ namespace DeusO.AES70 {
     /// This was not documented in the OCA standard.
     /// </summary>
     BufferOverflow = 14,
+    _Min = 0,
+    _Max = 14,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaStatus.
+  /// </summary>
+  public static class EncodersOcaStatus
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaStatus.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaStatus v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaStatus. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaStatus._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaStatus v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaStatus._Min && tmp <= (byte)OcaStatus._Max)
+        v = (OcaStatus)tmp;
+      else
+        v = OcaStatus._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaStatus.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaStatus v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Globally unique identifier of something that belongs to an
@@ -1529,7 +1655,49 @@ namespace DeusO.AES70 {
     /// Match all strings that contain the given key. Case-insensitive.
     /// </summary>
     ContainsCaseInsensitive = 5,
+    _Min = 0,
+    _Max = 5,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaStringComparisonType.
+  /// </summary>
+  public static class EncodersOcaStringComparisonType
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaStringComparisonType.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaStringComparisonType v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaStringComparisonType. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaStringComparisonType._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaStringComparisonType v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaStringComparisonType._Min && tmp <= (byte)OcaStringComparisonType._Max)
+        v = (OcaStringComparisonType)tmp;
+      else
+        v = OcaStringComparisonType._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaStringComparisonType.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaStringComparisonType v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Enumeration that designates the type of position coordinate system
@@ -1580,7 +1748,49 @@ namespace DeusO.AES70 {
     /// numbered starting from this value.
     /// </summary>
     ProprietaryBase = 128,
+    _Min = 1,
+    _Max = 128,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaPositionCoordinateSystem.
+  /// </summary>
+  public static class EncodersOcaPositionCoordinateSystem
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaPositionCoordinateSystem.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaPositionCoordinateSystem v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaPositionCoordinateSystem. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaPositionCoordinateSystem._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaPositionCoordinateSystem v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaPositionCoordinateSystem._Min && tmp <= (byte)OcaPositionCoordinateSystem._Max)
+        v = (OcaPositionCoordinateSystem)tmp;
+      else
+        v = OcaPositionCoordinateSystem._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaPositionCoordinateSystem.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaPositionCoordinateSystem v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// A six-axis c1,c2,c3,c4,c5,c6) coordinate. For mechanical systems,
@@ -1636,7 +1846,7 @@ namespace DeusO.AES70 {
       OcaPositionCoordinateSystem CoordinateSystem;
       OcaBitSet16 FieldFlags;
       System.Single[] Values;
-      pos = OCP1.DecoderEnum8<OcaPositionCoordinateSystem>(buffer, pos, out CoordinateSystem);
+      pos = EncodersOcaPositionCoordinateSystem.OCP1Decode(buffer, pos, out CoordinateSystem);
       pos = OCP1.DecoderBitSet16<OcaBitSet16>(buffer, pos, out FieldFlags);
       pos = OCP1.DecoderArrayFixedLen<System.Single>(6, OCP1.DecodeSingle)(buffer, pos, out Values);
       v = new OcaPositionDescriptor(CoordinateSystem, FieldFlags, Values);
@@ -1654,7 +1864,7 @@ namespace DeusO.AES70 {
     /// Encode this object.
     /// </summary>
     public uint OCP1Encode(System.Byte[] buffer, uint pos) {
-      pos = OCP1.EncoderEnum8<OcaPositionCoordinateSystem>(buffer, pos, CoordinateSystem);
+      pos = EncodersOcaPositionCoordinateSystem.OCP1Encode(buffer, pos, CoordinateSystem);
       pos = OCP1.EncoderBitSet16<OcaBitSet16>(buffer, pos, FieldFlags);
       pos = OCP1.EncoderArrayFixedLen<System.Single>(6, OCP1.EncodeSingle)(buffer, pos, Values);
       return pos;
@@ -2190,7 +2400,49 @@ namespace DeusO.AES70 {
     /// or hardware reset pin).
     /// </summary>
     ExternalRequest = 3,
+    _Min = 0,
+    _Max = 3,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaResetCause.
+  /// </summary>
+  public static class EncodersOcaResetCause
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaResetCause.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaResetCause v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaResetCause. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaResetCause._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaResetCause v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaResetCause._Min && tmp <= (byte)OcaResetCause._Max)
+        v = (OcaResetCause)tmp;
+      else
+        v = OcaResetCause._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaResetCause.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaResetCause v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Enumeration defining the power states that OCA devices can be in. The
@@ -2215,7 +2467,49 @@ namespace DeusO.AES70 {
     /// a transport-dependent wakeup mechanism.
     /// </summary>
     Off = 3,
+    _Min = 0,
+    _Max = 3,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaPowerState.
+  /// </summary>
+  public static class EncodersOcaPowerState
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaPowerState.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaPowerState v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaPowerState. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaPowerState._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaPowerState v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaPowerState._Min && tmp <= (byte)OcaPowerState._Max)
+        v = (OcaPowerState)tmp;
+      else
+        v = OcaPowerState._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaPowerState.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaPowerState v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Representation of an OCA event, i.e. the unique combination of emitter
@@ -2415,7 +2709,49 @@ namespace DeusO.AES70 {
     /// An item of a list or a map property has been deleted.
     /// </summary>
     ItemDeleted = 6,
+    _Min = 1,
+    _Max = 6,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaPropertyChangeType.
+  /// </summary>
+  public static class EncodersOcaPropertyChangeType
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaPropertyChangeType.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaPropertyChangeType v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaPropertyChangeType. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaPropertyChangeType._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaPropertyChangeType v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaPropertyChangeType._Min && tmp <= (byte)OcaPropertyChangeType._Max)
+        v = (OcaPropertyChangeType)tmp;
+      else
+        v = OcaPropertyChangeType._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaPropertyChangeType.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaPropertyChangeType v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Event data for the OcaLibVolChanged event, which signals a change in
@@ -2537,7 +2873,49 @@ namespace DeusO.AES70 {
     /// been freed.
     /// </summary>
     Fault = 4,
+    _Min = 0,
+    _Max = 4,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaMediaConnectorState.
+  /// </summary>
+  public static class EncodersOcaMediaConnectorState
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaMediaConnectorState.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaMediaConnectorState v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaMediaConnectorState. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaMediaConnectorState._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaMediaConnectorState v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaMediaConnectorState._Min && tmp <= (byte)OcaMediaConnectorState._Max)
+        v = (OcaMediaConnectorState)tmp;
+      else
+        v = OcaMediaConnectorState._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaMediaConnectorState.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaMediaConnectorState v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Represents the current status of a media (source or sink) connector.
@@ -2580,7 +2958,7 @@ namespace DeusO.AES70 {
       OcaMediaConnectorState State;
       System.UInt16 ErrorCode;
       pos = OCP1.DecodeUInt16(buffer, pos, out ConnectorID);
-      pos = OCP1.DecoderEnum8<OcaMediaConnectorState>(buffer, pos, out State);
+      pos = EncodersOcaMediaConnectorState.OCP1Decode(buffer, pos, out State);
       pos = OCP1.DecodeUInt16(buffer, pos, out ErrorCode);
       v = new OcaMediaConnectorStatus(ConnectorID, State, ErrorCode);
       return pos;
@@ -2598,7 +2976,7 @@ namespace DeusO.AES70 {
     /// </summary>
     public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt16(buffer, pos, ConnectorID);
-      pos = OCP1.EncoderEnum8<OcaMediaConnectorState>(buffer, pos, State);
+      pos = EncodersOcaMediaConnectorState.OCP1Encode(buffer, pos, State);
       pos = OCP1.EncodeUInt16(buffer, pos, ErrorCode);
       return pos;
     }
@@ -2678,7 +3056,49 @@ namespace DeusO.AES70 {
     /// Task was forcibly terminated by an Abort command.
     /// </summary>
     Aborted = 8,
+    _Min = 0,
+    _Max = 8,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaTaskState.
+  /// </summary>
+  public static class EncodersOcaTaskState
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaTaskState.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaTaskState v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaTaskState. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaTaskState._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaTaskState v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaTaskState._Min && tmp <= (byte)OcaTaskState._Max)
+        v = (OcaTaskState)tmp;
+      else
+        v = OcaTaskState._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaTaskState.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaTaskState v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Status of an OcaTask: task state plus a nonspecific blob named
@@ -2725,7 +3145,7 @@ namespace DeusO.AES70 {
       OcaTaskState State;
       System.UInt16 ErrorCode;
       pos = OCP1.DecodeUInt32(buffer, pos, out ID);
-      pos = OCP1.DecoderEnum8<OcaTaskState>(buffer, pos, out State);
+      pos = EncodersOcaTaskState.OCP1Decode(buffer, pos, out State);
       pos = OCP1.DecodeUInt16(buffer, pos, out ErrorCode);
       v = new OcaTaskStatus(ID, State, ErrorCode);
       return pos;
@@ -2743,7 +3163,7 @@ namespace DeusO.AES70 {
     /// </summary>
     public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt32(buffer, pos, ID);
-      pos = OCP1.EncoderEnum8<OcaTaskState>(buffer, pos, State);
+      pos = EncodersOcaTaskState.OCP1Encode(buffer, pos, State);
       pos = OCP1.EncodeUInt16(buffer, pos, ErrorCode);
       return pos;
     }
@@ -2876,7 +3296,49 @@ namespace DeusO.AES70 {
     /// Output port
     /// </summary>
     Output = 2,
+    _Min = 1,
+    _Max = 2,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaPortMode.
+  /// </summary>
+  public static class EncodersOcaPortMode
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaPortMode.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaPortMode v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaPortMode. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaPortMode._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaPortMode v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaPortMode._Min && tmp <= (byte)OcaPortMode._Max)
+        v = (OcaPortMode)tmp;
+      else
+        v = OcaPortMode._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaPortMode.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaPortMode v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Unique identifier of input or output port within a given worker or
@@ -2912,7 +3374,7 @@ namespace DeusO.AES70 {
                                   out OcaPortID v) {
       OcaPortMode Mode;
       System.UInt16 Index;
-      pos = OCP1.DecoderEnum8<OcaPortMode>(buffer, pos, out Mode);
+      pos = EncodersOcaPortMode.OCP1Decode(buffer, pos, out Mode);
       pos = OCP1.DecodeUInt16(buffer, pos, out Index);
       v = new OcaPortID(Mode, Index);
       return pos;
@@ -2929,7 +3391,7 @@ namespace DeusO.AES70 {
     /// Encode this object.
     /// </summary>
     public uint OCP1Encode(System.Byte[] buffer, uint pos) {
-      pos = OCP1.EncoderEnum8<OcaPortMode>(buffer, pos, Mode);
+      pos = EncodersOcaPortMode.OCP1Encode(buffer, pos, Mode);
       pos = OCP1.EncodeUInt16(buffer, pos, Index);
       return pos;
     }
@@ -2979,7 +3441,49 @@ namespace DeusO.AES70 {
     /// Multicast stream
     /// </summary>
     Multicast = 2,
+    _Min = 0,
+    _Max = 2,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaMediaStreamCastMode.
+  /// </summary>
+  public static class EncodersOcaMediaStreamCastMode
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaMediaStreamCastMode.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaMediaStreamCastMode v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaMediaStreamCastMode. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaMediaStreamCastMode._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaMediaStreamCastMode v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaMediaStreamCastMode._Min && tmp <= (byte)OcaMediaStreamCastMode._Max)
+        v = (OcaMediaStreamCastMode)tmp;
+      else
+        v = OcaMediaStreamCastMode._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaMediaStreamCastMode.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaMediaStreamCastMode v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// A single-channel or multichannel connection between a local media
@@ -3048,7 +3552,7 @@ namespace DeusO.AES70 {
       System.UInt16 StreamChannelCount;
       pos = OCP1.DecodeBoolean(buffer, pos, out Secure);
       pos = OCP1.DecodeBlob(buffer, pos, out StreamParameters);
-      pos = OCP1.DecoderEnum8<OcaMediaStreamCastMode>(buffer, pos, out StreamCastMode);
+      pos = EncodersOcaMediaStreamCastMode.OCP1Decode(buffer, pos, out StreamCastMode);
       pos = OCP1.DecodeUInt16(buffer, pos, out StreamChannelCount);
       v = new OcaMediaConnection(Secure, StreamParameters, StreamCastMode, StreamChannelCount);
       return pos;
@@ -3072,7 +3576,7 @@ namespace DeusO.AES70 {
     public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeBoolean(buffer, pos, Secure);
       pos = OCP1.EncodeBlob(buffer, pos, StreamParameters);
-      pos = OCP1.EncoderEnum8<OcaMediaStreamCastMode>(buffer, pos, StreamCastMode);
+      pos = EncodersOcaMediaStreamCastMode.OCP1Encode(buffer, pos, StreamCastMode);
       pos = OCP1.EncodeUInt16(buffer, pos, StreamChannelCount);
       return pos;
     }
@@ -3613,7 +4117,49 @@ namespace DeusO.AES70 {
     /// A member has been removed from a group.
     /// </summary>
     unEnrollment = 7,
+    _Min = 1,
+    _Max = 7,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaGrouperStatusChangeType.
+  /// </summary>
+  public static class EncodersOcaGrouperStatusChangeType
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaGrouperStatusChangeType.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaGrouperStatusChangeType v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaGrouperStatusChangeType. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaGrouperStatusChangeType._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaGrouperStatusChangeType v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaGrouperStatusChangeType._Min && tmp <= (byte)OcaGrouperStatusChangeType._Max)
+        v = (OcaGrouperStatusChangeType)tmp;
+      else
+        v = OcaGrouperStatusChangeType._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaGrouperStatusChangeType.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaGrouperStatusChangeType v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Class that defines the event data parameter for the StatusChange event
@@ -3634,7 +4180,49 @@ namespace DeusO.AES70 {
     /// Fast delivery mode, e.g. UDP.
     /// </summary>
     Fast = 2,
+    _Min = 1,
+    _Max = 2,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaNotificationDeliveryMode.
+  /// </summary>
+  public static class EncodersOcaNotificationDeliveryMode
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaNotificationDeliveryMode.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaNotificationDeliveryMode v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaNotificationDeliveryMode. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaNotificationDeliveryMode._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaNotificationDeliveryMode v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaNotificationDeliveryMode._Min && tmp <= (byte)OcaNotificationDeliveryMode._Max)
+        v = (OcaNotificationDeliveryMode)tmp;
+      else
+        v = OcaNotificationDeliveryMode._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaNotificationDeliveryMode.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaNotificationDeliveryMode v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Enum describing
@@ -3649,7 +4237,49 @@ namespace DeusO.AES70 {
     /// Events are disabled.
     /// </summary>
     EventsDisabled = 2,
+    _Min = 1,
+    _Max = 2,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaSubscriptionManagerState.
+  /// </summary>
+  public static class EncodersOcaSubscriptionManagerState
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaSubscriptionManagerState.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaSubscriptionManagerState v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaSubscriptionManagerState. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaSubscriptionManagerState._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaSubscriptionManagerState v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaSubscriptionManagerState._Min && tmp <= (byte)OcaSubscriptionManagerState._Max)
+        v = (OcaSubscriptionManagerState)tmp;
+      else
+        v = OcaSubscriptionManagerState._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaSubscriptionManagerState.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaSubscriptionManagerState v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// An absolute level expressed in dB above the given absolute reference
@@ -3838,7 +4468,49 @@ namespace DeusO.AES70 {
     /// This was not documented in the OCA standard.
     /// </summary>
     Unmuted = 2,
+    _Min = 1,
+    _Max = 2,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaMuteState.
+  /// </summary>
+  public static class EncodersOcaMuteState
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaMuteState.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaMuteState v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaMuteState. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaMuteState._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaMuteState v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaMuteState._Min && tmp <= (byte)OcaMuteState._Max)
+        v = (OcaMuteState)tmp;
+      else
+        v = OcaMuteState._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaMuteState.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaMuteState v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Polarity states
@@ -3852,7 +4524,49 @@ namespace DeusO.AES70 {
     /// This was not documented in the OCA standard.
     /// </summary>
     Inverted = 2,
+    _Min = 1,
+    _Max = 2,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaPolarityState.
+  /// </summary>
+  public static class EncodersOcaPolarityState
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaPolarityState.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaPolarityState v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaPolarityState. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaPolarityState._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaPolarityState v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaPolarityState._Min && tmp <= (byte)OcaPolarityState._Max)
+        v = (OcaPolarityState)tmp;
+      else
+        v = OcaPolarityState._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaPolarityState.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaPolarityState v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Enumeration of types of delay units that are available in OCA.
@@ -3890,7 +4604,49 @@ namespace DeusO.AES70 {
     /// Samples
     /// </summary>
     Feet = 8,
+    _Min = 1,
+    _Max = 8,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaDelayUnit.
+  /// </summary>
+  public static class EncodersOcaDelayUnit
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaDelayUnit.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaDelayUnit v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaDelayUnit. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaDelayUnit._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaDelayUnit v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaDelayUnit._Min && tmp <= (byte)OcaDelayUnit._Max)
+        v = (OcaDelayUnit)tmp;
+      else
+        v = OcaDelayUnit._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaDelayUnit.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaDelayUnit v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Multifield descriptor that defines a delay value element.
@@ -3925,7 +4681,7 @@ namespace DeusO.AES70 {
       System.Single DelayValue;
       OcaDelayUnit DelayUnit;
       pos = OCP1.DecodeSingle(buffer, pos, out DelayValue);
-      pos = OCP1.DecoderEnum8<OcaDelayUnit>(buffer, pos, out DelayUnit);
+      pos = EncodersOcaDelayUnit.OCP1Decode(buffer, pos, out DelayUnit);
       v = new OcaDelayValue(DelayValue, DelayUnit);
       return pos;
     }
@@ -3942,7 +4698,7 @@ namespace DeusO.AES70 {
     /// </summary>
     public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeSingle(buffer, pos, DelayValue);
-      pos = OCP1.EncoderEnum8<OcaDelayUnit>(buffer, pos, DelayUnit);
+      pos = EncodersOcaDelayUnit.OCP1Encode(buffer, pos, DelayUnit);
       return pos;
     }
 
@@ -4096,7 +4852,49 @@ namespace DeusO.AES70 {
     /// Linkwitz-Riley
     /// </summary>
     LinkwitzRiley = 4,
+    _Min = 1,
+    _Max = 4,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaClassicalFilterShape.
+  /// </summary>
+  public static class EncodersOcaClassicalFilterShape
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaClassicalFilterShape.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaClassicalFilterShape v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaClassicalFilterShape. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaClassicalFilterShape._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaClassicalFilterShape v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaClassicalFilterShape._Min && tmp <= (byte)OcaClassicalFilterShape._Max)
+        v = (OcaClassicalFilterShape)tmp;
+      else
+        v = OcaClassicalFilterShape._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaClassicalFilterShape.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaClassicalFilterShape v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Enumeration of passband types that can be used by OCA objects.
@@ -4122,7 +4920,49 @@ namespace DeusO.AES70 {
     /// All pass
     /// </summary>
     AllPass = 5,
+    _Min = 1,
+    _Max = 5,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaFilterPassband.
+  /// </summary>
+  public static class EncodersOcaFilterPassband
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaFilterPassband.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaFilterPassband v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaFilterPassband. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaFilterPassband._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaFilterPassband v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaFilterPassband._Min && tmp <= (byte)OcaFilterPassband._Max)
+        v = (OcaFilterPassband)tmp;
+      else
+        v = OcaFilterPassband._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaFilterPassband.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaFilterPassband v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Enumeration of curve shapes used by OcaFilterParametric.
@@ -4180,7 +5020,49 @@ namespace DeusO.AES70 {
     /// Notch
     /// </summary>
     ToneControlHighSliding = 12,
+    _Min = 0,
+    _Max = 12,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaParametricEQShape.
+  /// </summary>
+  public static class EncodersOcaParametricEQShape
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaParametricEQShape.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaParametricEQShape v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaParametricEQShape. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaParametricEQShape._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaParametricEQShape v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaParametricEQShape._Min && tmp <= (byte)OcaParametricEQShape._Max)
+        v = (OcaParametricEQShape)tmp;
+      else
+        v = OcaParametricEQShape._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaParametricEQShape.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaParametricEQShape v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Enumeration of the types of dynamics functions available from class
@@ -4209,7 +5091,49 @@ namespace DeusO.AES70 {
     /// Gate function (expand with fixed 'infinite' downward expansion ratio).
     /// </summary>
     Gate = 4,
+    _Min = 0,
+    _Max = 4,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaDynamicsFunction.
+  /// </summary>
+  public static class EncodersOcaDynamicsFunction
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaDynamicsFunction.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaDynamicsFunction v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaDynamicsFunction. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaDynamicsFunction._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaDynamicsFunction v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaDynamicsFunction._Min && tmp <= (byte)OcaDynamicsFunction._Max)
+        v = (OcaDynamicsFunction)tmp;
+      else
+        v = OcaDynamicsFunction._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaDynamicsFunction.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaDynamicsFunction v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Multifield descriptor for a pilot tone detector element.
@@ -4343,7 +5267,49 @@ namespace DeusO.AES70 {
     /// Polarity test waveform (asymmetrical).
     /// </summary>
     PolarityTest = 7,
+    _Min = 0,
+    _Max = 7,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaWaveformType.
+  /// </summary>
+  public static class EncodersOcaWaveformType
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaWaveformType.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaWaveformType v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaWaveformType. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaWaveformType._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaWaveformType v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaWaveformType._Min && tmp <= (byte)OcaWaveformType._Max)
+        v = (OcaWaveformType)tmp;
+      else
+        v = OcaWaveformType._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaWaveformType.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaWaveformType v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Enumeration of waveform types that can be used by OCA objects.
@@ -4361,7 +5327,49 @@ namespace DeusO.AES70 {
     /// No sweep.
     /// </summary>
     None = 0,
+    _Min = 0,
+    _Max = 2,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaSweepType.
+  /// </summary>
+  public static class EncodersOcaSweepType
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaSweepType.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaSweepType v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaSweepType. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaSweepType._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaSweepType v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaSweepType._Min && tmp <= (byte)OcaSweepType._Max)
+        v = (OcaSweepType)tmp;
+      else
+        v = OcaSweepType._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaSweepType.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaSweepType v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Enumeration of units of measure that can be used in OCA classes. Only
@@ -4395,7 +5403,49 @@ namespace DeusO.AES70 {
     /// Voltage in Volts.
     /// </summary>
     Volt = 3,
+    _Min = 0,
+    _Max = 5,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaUnitOfMeasure.
+  /// </summary>
+  public static class EncodersOcaUnitOfMeasure
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaUnitOfMeasure.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaUnitOfMeasure v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaUnitOfMeasure. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaUnitOfMeasure._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaUnitOfMeasure v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaUnitOfMeasure._Min && tmp <= (byte)OcaUnitOfMeasure._Max)
+        v = (OcaUnitOfMeasure)tmp;
+      else
+        v = OcaUnitOfMeasure._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaUnitOfMeasure.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaUnitOfMeasure v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Enumeration of presentation units that can be used in OCA classes.
@@ -4421,7 +5471,49 @@ namespace DeusO.AES70 {
     /// Voltage in plain volts.
     /// </summary>
     V = 2,
+    _Min = 0,
+    _Max = 2,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaPresentationUnit.
+  /// </summary>
+  public static class EncodersOcaPresentationUnit
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaPresentationUnit.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaPresentationUnit v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaPresentationUnit. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaPresentationUnit._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaPresentationUnit v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaPresentationUnit._Min && tmp <= (byte)OcaPresentationUnit._Max)
+        v = (OcaPresentationUnit)tmp;
+      else
+        v = OcaPresentationUnit._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaPresentationUnit.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaPresentationUnit v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Enumeration of the types of level detector characteristics. Used in
@@ -4440,7 +5532,49 @@ namespace DeusO.AES70 {
     /// Detect peak value.
     /// </summary>
     Peak = 2,
+    _Min = 0,
+    _Max = 2,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaLevelDetectionLaw.
+  /// </summary>
+  public static class EncodersOcaLevelDetectionLaw
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaLevelDetectionLaw.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaLevelDetectionLaw v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaLevelDetectionLaw. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaLevelDetectionLaw._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaLevelDetectionLaw v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaLevelDetectionLaw._Min && tmp <= (byte)OcaLevelDetectionLaw._Max)
+        v = (OcaLevelDetectionLaw)tmp;
+      else
+        v = OcaLevelDetectionLaw._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaLevelDetectionLaw.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaLevelDetectionLaw v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Enum that describes whether an OcaSensor's current reading value can
@@ -4468,7 +5602,49 @@ namespace DeusO.AES70 {
     /// Sensor is in an error state, reading is not valid.
     /// </summary>
     Error = 4,
+    _Min = 0,
+    _Max = 4,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaSensorReadingState.
+  /// </summary>
+  public static class EncodersOcaSensorReadingState
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaSensorReadingState.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaSensorReadingState v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaSensorReadingState. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaSensorReadingState._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaSensorReadingState v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaSensorReadingState._Min && tmp <= (byte)OcaSensorReadingState._Max)
+        v = (OcaSensorReadingState)tmp;
+      else
+        v = OcaSensorReadingState._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaSensorReadingState.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaSensorReadingState v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Enumeration of level meter laws.
@@ -4508,7 +5684,49 @@ namespace DeusO.AES70 {
     /// 0 to 127 are reserved.
     /// </summary>
     ProprietaryValueBase = 128,
+    _Min = 1,
+    _Max = 128,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaLevelMeterLaw.
+  /// </summary>
+  public static class EncodersOcaLevelMeterLaw
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaLevelMeterLaw.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaLevelMeterLaw v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaLevelMeterLaw. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaLevelMeterLaw._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaLevelMeterLaw v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaLevelMeterLaw._Min && tmp <= (byte)OcaLevelMeterLaw._Max)
+        v = (OcaLevelMeterLaw)tmp;
+      else
+        v = OcaLevelMeterLaw._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaLevelMeterLaw.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaLevelMeterLaw v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Describes an object that is a member of a block.
@@ -4917,7 +6135,7 @@ namespace DeusO.AES70 {
                                   out OcaProtoPortID v) {
       OcaPortMode Mode;
       System.UInt16 Index;
-      pos = OCP1.DecoderEnum8<OcaPortMode>(buffer, pos, out Mode);
+      pos = EncodersOcaPortMode.OCP1Decode(buffer, pos, out Mode);
       pos = OCP1.DecodeUInt16(buffer, pos, out Index);
       v = new OcaProtoPortID(Mode, Index);
       return pos;
@@ -4934,7 +6152,7 @@ namespace DeusO.AES70 {
     /// Encode this object.
     /// </summary>
     public uint OCP1Encode(System.Byte[] buffer, uint pos) {
-      pos = OCP1.EncoderEnum8<OcaPortMode>(buffer, pos, Mode);
+      pos = EncodersOcaPortMode.OCP1Encode(buffer, pos, Mode);
       pos = OCP1.EncodeUInt16(buffer, pos, Index);
       return pos;
     }
@@ -5689,7 +6907,49 @@ namespace DeusO.AES70 {
     /// mode.
     /// </summary>
     PeerToPeer = 2,
+    _Min = 1,
+    _Max = 2,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaGrouperMode.
+  /// </summary>
+  public static class EncodersOcaGrouperMode
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaGrouperMode.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaGrouperMode v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaGrouperMode. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaGrouperMode._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaGrouperMode v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaGrouperMode._Min && tmp <= (byte)OcaGrouperMode._Max)
+        v = (OcaGrouperMode)tmp;
+      else
+        v = OcaGrouperMode._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaGrouperMode.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaGrouperMode v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Interpolation law for ramper to use.
@@ -5703,7 +6963,49 @@ namespace DeusO.AES70 {
     /// Observer is triggered.
     /// </summary>
     Triggered = 1,
+    _Min = 0,
+    _Max = 1,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaObserverState.
+  /// </summary>
+  public static class EncodersOcaObserverState
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaObserverState.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaObserverState v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaObserverState. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaObserverState._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaObserverState v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaObserverState._Min && tmp <= (byte)OcaObserverState._Max)
+        v = (OcaObserverState)tmp;
+      else
+        v = OcaObserverState._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaObserverState.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaObserverState v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Enumeration of relational operators that can be used in OCA classes.
@@ -5737,7 +7039,49 @@ namespace DeusO.AES70 {
     /// The less than or equal (&lt;=) operator.
     /// </summary>
     LessThanOrEqual = 6,
+    _Min = 0,
+    _Max = 6,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaRelationalOperator.
+  /// </summary>
+  public static class EncodersOcaRelationalOperator
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaRelationalOperator.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaRelationalOperator v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaRelationalOperator. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaRelationalOperator._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaRelationalOperator v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaRelationalOperator._Min && tmp <= (byte)OcaRelationalOperator._Max)
+        v = (OcaRelationalOperator)tmp;
+      else
+        v = OcaRelationalOperator._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaRelationalOperator.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaRelationalOperator v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Type of power supply.
@@ -5763,7 +7107,49 @@ namespace DeusO.AES70 {
     /// Solar power supply
     /// </summary>
     Solar = 4,
+    _Min = 0,
+    _Max = 4,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaPowerSupplyType.
+  /// </summary>
+  public static class EncodersOcaPowerSupplyType
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaPowerSupplyType.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaPowerSupplyType v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaPowerSupplyType. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaPowerSupplyType._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaPowerSupplyType v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaPowerSupplyType._Min && tmp <= (byte)OcaPowerSupplyType._Max)
+        v = (OcaPowerSupplyType)tmp;
+      else
+        v = OcaPowerSupplyType._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaPowerSupplyType.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaPowerSupplyType v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Physical location of a device power supply.
@@ -5781,7 +7167,49 @@ namespace DeusO.AES70 {
     /// Power supply is physically outside the device.
     /// </summary>
     External = 3,
+    _Min = 1,
+    _Max = 3,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaPowerSupplyLocation.
+  /// </summary>
+  public static class EncodersOcaPowerSupplyLocation
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaPowerSupplyLocation.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaPowerSupplyLocation v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaPowerSupplyLocation. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaPowerSupplyLocation._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaPowerSupplyLocation v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaPowerSupplyLocation._Min && tmp <= (byte)OcaPowerSupplyLocation._Max)
+        v = (OcaPowerSupplyLocation)tmp;
+      else
+        v = OcaPowerSupplyLocation._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaPowerSupplyLocation.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaPowerSupplyLocation v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Status of a device power supply.
@@ -5803,7 +7231,49 @@ namespace DeusO.AES70 {
     /// Power supply is currently supplying power to the device.
     /// </summary>
     Active = 3,
+    _Min = 0,
+    _Max = 3,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaPowerSupplyState.
+  /// </summary>
+  public static class EncodersOcaPowerSupplyState
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaPowerSupplyState.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaPowerSupplyState v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaPowerSupplyState. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaPowerSupplyState._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaPowerSupplyState v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaPowerSupplyState._Min && tmp <= (byte)OcaPowerSupplyState._Max)
+        v = (OcaPowerSupplyState)tmp;
+      else
+        v = OcaPowerSupplyState._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaPowerSupplyState.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaPowerSupplyState v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Command repertoire of OcaRamper's Control method.
@@ -5822,7 +7292,49 @@ namespace DeusO.AES70 {
     /// whichever is appropriate. Else return to
     /// </summary>
     Halt = 3,
+    _Min = 1,
+    _Max = 3,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaRamperCommand.
+  /// </summary>
+  public static class EncodersOcaRamperCommand
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaRamperCommand.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaRamperCommand v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaRamperCommand. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaRamperCommand._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaRamperCommand v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaRamperCommand._Min && tmp <= (byte)OcaRamperCommand._Max)
+        v = (OcaRamperCommand)tmp;
+      else
+        v = OcaRamperCommand._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaRamperCommand.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaRamperCommand v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// States of the ramper. Here are the rules for ramper state change:  A
@@ -5864,7 +7376,49 @@ namespace DeusO.AES70 {
     /// Ramper is currently executing a ramp.
     /// </summary>
     Ramping = 5,
+    _Min = 1,
+    _Max = 5,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaRamperState.
+  /// </summary>
+  public static class EncodersOcaRamperState
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaRamperState.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaRamperState v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaRamperState. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaRamperState._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaRamperState v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaRamperState._Min && tmp <= (byte)OcaRamperState._Max)
+        v = (OcaRamperState)tmp;
+      else
+        v = OcaRamperState._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaRamperState.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaRamperState v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Time mode of <see cref="DeusO.AES70.OcaTask" /> agent.
@@ -5880,7 +7434,49 @@ namespace DeusO.AES70 {
     /// <see cref="DeusO.AES70.OcaTask" /> time mode is relative.
     /// </summary>
     Relative = 2,
+    _Min = 1,
+    _Max = 2,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaTimeMode.
+  /// </summary>
+  public static class EncodersOcaTimeMode
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaTimeMode.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaTimeMode v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaTimeMode. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaTimeMode._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaTimeMode v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaTimeMode._Min && tmp <= (byte)OcaTimeMode._Max)
+        v = (OcaTimeMode)tmp;
+      else
+        v = OcaTimeMode._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaTimeMode.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaTimeMode v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// An absolute or relative PTP time. Format is standard PTP format: - 48
@@ -6079,7 +7675,7 @@ namespace DeusO.AES70 {
       pos = OCP1.DecodeString(buffer, pos, out Label);
       pos = OcaLibVolIdentifier.OCP1Decode(buffer, pos, out ProgramID);
       pos = OCP1.DecodeUInt16(buffer, pos, out GroupID);
-      pos = OCP1.DecoderEnum8<OcaTimeMode>(buffer, pos, out TimeMode);
+      pos = EncodersOcaTimeMode.OCP1Decode(buffer, pos, out TimeMode);
       pos = OCP1.DecodeUInt32(buffer, pos, out TimeSourceONo);
       pos = OcaTimePTP.OCP1Decode(buffer, pos, out StartTime);
       pos = OcaTimePTP.OCP1Decode(buffer, pos, out Duration);
@@ -6113,7 +7709,7 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeString(buffer, pos, Label);
       pos = ProgramID.OCP1Encode(buffer, pos);
       pos = OCP1.EncodeUInt16(buffer, pos, GroupID);
-      pos = OCP1.EncoderEnum8<OcaTimeMode>(buffer, pos, TimeMode);
+      pos = EncodersOcaTimeMode.OCP1Encode(buffer, pos, TimeMode);
       pos = OCP1.EncodeUInt32(buffer, pos, TimeSourceONo);
       pos = StartTime.OCP1Encode(buffer, pos);
       pos = Duration.OCP1Encode(buffer, pos);
@@ -6194,7 +7790,49 @@ namespace DeusO.AES70 {
     /// De-initialize task. Place it into the NotPrepared state.
     /// </summary>
     Clear = 7,
+    _Min = 0,
+    _Max = 7,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaTaskCommand.
+  /// </summary>
+  public static class EncodersOcaTaskCommand
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaTaskCommand.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaTaskCommand v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaTaskCommand. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaTaskCommand._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaTaskCommand v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaTaskCommand._Min && tmp <= (byte)OcaTaskCommand._Max)
+        v = (OcaTaskCommand)tmp;
+      else
+        v = OcaTaskCommand._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaTaskCommand.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaTaskCommand v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// States of <see cref="DeusO.AES70.Controller.OcaTaskManager" /> object.
@@ -6224,7 +7862,49 @@ namespace DeusO.AES70 {
     /// Task processing is disabled. No tasks are running.
     /// </summary>
     Disabled = 2,
+    _Min = 0,
+    _Max = 2,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaTaskManagerState.
+  /// </summary>
+  public static class EncodersOcaTaskManagerState
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaTaskManagerState.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaTaskManagerState v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaTaskManagerState. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaTaskManagerState._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaTaskManagerState v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaTaskManagerState._Min && tmp <= (byte)OcaTaskManagerState._Max)
+        v = (OcaTaskManagerState)tmp;
+      else
+        v = OcaTaskManagerState._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaTaskManagerState.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaTaskManagerState v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Interpolation law for ramper to use.
@@ -6246,7 +7926,49 @@ namespace DeusO.AES70 {
     /// Exponential interpolation law
     /// </summary>
     Exponential = 4,
+    _Min = 1,
+    _Max = 4,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaRamperInterpolationLaw.
+  /// </summary>
+  public static class EncodersOcaRamperInterpolationLaw
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaRamperInterpolationLaw.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaRamperInterpolationLaw v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaRamperInterpolationLaw. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaRamperInterpolationLaw._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaRamperInterpolationLaw v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaRamperInterpolationLaw._Min && tmp <= (byte)OcaRamperInterpolationLaw._Max)
+        v = (OcaRamperInterpolationLaw)tmp;
+      else
+        v = OcaRamperInterpolationLaw._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaRamperInterpolationLaw.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaRamperInterpolationLaw v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Enum that describes type of data in a standard library volume.
@@ -6268,7 +7990,49 @@ namespace DeusO.AES70 {
     /// A program that may be run by an <see cref="DeusO.AES70.OcaTask" />
     /// </summary>
     Program = 3,
+    _Min = 0,
+    _Max = 3,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaLibVolStandardTypeID.
+  /// </summary>
+  public static class EncodersOcaLibVolStandardTypeID
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaLibVolStandardTypeID.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaLibVolStandardTypeID v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaLibVolStandardTypeID. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaLibVolStandardTypeID._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaLibVolStandardTypeID v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaLibVolStandardTypeID._Min && tmp <= (byte)OcaLibVolStandardTypeID._Max)
+        v = (OcaLibVolStandardTypeID)tmp;
+      else
+        v = OcaLibVolStandardTypeID._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaLibVolStandardTypeID.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaLibVolStandardTypeID v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Globally unique identifier of a library type.
@@ -6475,7 +8239,49 @@ namespace DeusO.AES70 {
     /// All operations allowed.
     /// </summary>
     Full = 3,
+    _Min = 0,
+    _Max = 3,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaLibAccess.
+  /// </summary>
+  public static class EncodersOcaLibAccess
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaLibAccess.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaLibAccess v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaLibAccess. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaLibAccess._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaLibAccess v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaLibAccess._Min && tmp <= (byte)OcaLibAccess._Max)
+        v = (OcaLibAccess)tmp;
+      else
+        v = OcaLibAccess._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaLibAccess.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaLibAccess v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Descriptor of a library volume. See 03
@@ -6544,7 +8350,7 @@ namespace DeusO.AES70 {
       OcaTimePTP UpDate;
       pos = OCP1.DecodeString(buffer, pos, out Name);
       pos = OcaLibVolType.OCP1Decode(buffer, pos, out VolType);
-      pos = OCP1.DecoderEnum8<OcaLibAccess>(buffer, pos, out Access);
+      pos = EncodersOcaLibAccess.OCP1Decode(buffer, pos, out Access);
       pos = OCP1.DecodeUInt32(buffer, pos, out Version);
       pos = OCP1.DecodeString(buffer, pos, out Creator);
       pos = OcaTimePTP.OCP1Decode(buffer, pos, out UpDate);
@@ -6572,7 +8378,7 @@ namespace DeusO.AES70 {
     public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeString(buffer, pos, Name);
       pos = VolType.OCP1Encode(buffer, pos);
-      pos = OCP1.EncoderEnum8<OcaLibAccess>(buffer, pos, Access);
+      pos = EncodersOcaLibAccess.OCP1Encode(buffer, pos, Access);
       pos = OCP1.EncodeUInt32(buffer, pos, Version);
       pos = OCP1.EncodeString(buffer, pos, Creator);
       pos = UpDate.OCP1Encode(buffer, pos);
@@ -6906,7 +8712,49 @@ namespace DeusO.AES70 {
     /// Low-speed serial point-to-point
     /// </summary>
     SerialP2P = 4,
+    _Min = 0,
+    _Max = 4,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaNetworkLinkType.
+  /// </summary>
+  public static class EncodersOcaNetworkLinkType
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaNetworkLinkType.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaNetworkLinkType v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaNetworkLinkType. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaNetworkLinkType._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaNetworkLinkType v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaNetworkLinkType._Min && tmp <= (byte)OcaNetworkLinkType._Max)
+        v = (OcaNetworkLinkType)tmp;
+      else
+        v = OcaNetworkLinkType._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaNetworkLinkType.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaNetworkLinkType v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Descriptor of a system interface used by a network. Format is data
@@ -7050,7 +8898,49 @@ namespace DeusO.AES70 {
     /// operating storage elements have not been freed.
     /// </summary>
     Fault = 8,
+    _Min = 0,
+    _Max = 8,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaApplicationNetworkState.
+  /// </summary>
+  public static class EncodersOcaApplicationNetworkState
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaApplicationNetworkState.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaApplicationNetworkState v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaApplicationNetworkState. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaApplicationNetworkState._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaApplicationNetworkState v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaApplicationNetworkState._Min && tmp <= (byte)OcaApplicationNetworkState._Max)
+        v = (OcaApplicationNetworkState)tmp;
+      else
+        v = OcaApplicationNetworkState._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaApplicationNetworkState.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaApplicationNetworkState v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Command values for OcaMediaNetwork.Control().
@@ -7086,7 +8976,49 @@ namespace DeusO.AES70 {
     /// disconnect from the host data network. Resulting state = NotReady.
     /// </summary>
     Reset = 5,
+    _Min = 0,
+    _Max = 5,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaApplicationNetworkCommand.
+  /// </summary>
+  public static class EncodersOcaApplicationNetworkCommand
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaApplicationNetworkCommand.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaApplicationNetworkCommand v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaApplicationNetworkCommand. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaApplicationNetworkCommand._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaApplicationNetworkCommand v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaApplicationNetworkCommand._Min && tmp <= (byte)OcaApplicationNetworkCommand._Max)
+        v = (OcaApplicationNetworkCommand)tmp;
+      else
+        v = OcaApplicationNetworkCommand._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaApplicationNetworkCommand.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaApplicationNetworkCommand v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Media transport protocols available.
@@ -7129,7 +9061,49 @@ namespace DeusO.AES70 {
     /// options
     /// </summary>
     ExtensionPoint = 65,
+    _Min = 0,
+    _Max = 65,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaNetworkMediaProtocol.
+  /// </summary>
+  public static class EncodersOcaNetworkMediaProtocol
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaNetworkMediaProtocol.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaNetworkMediaProtocol v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaNetworkMediaProtocol. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaNetworkMediaProtocol._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaNetworkMediaProtocol v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaNetworkMediaProtocol._Min && tmp <= (byte)OcaNetworkMediaProtocol._Max)
+        v = (OcaNetworkMediaProtocol)tmp;
+      else
+        v = OcaNetworkMediaProtocol._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaNetworkMediaProtocol.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaNetworkMediaProtocol v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Network control protocols available.
@@ -7152,7 +9126,49 @@ namespace DeusO.AES70 {
     /// serial links and other purposes.
     /// </summary>
     OCP03 = 3,
+    _Min = 0,
+    _Max = 3,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaNetworkControlProtocol.
+  /// </summary>
+  public static class EncodersOcaNetworkControlProtocol
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaNetworkControlProtocol.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaNetworkControlProtocol v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaNetworkControlProtocol. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaNetworkControlProtocol._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaNetworkControlProtocol v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaNetworkControlProtocol._Min && tmp <= (byte)OcaNetworkControlProtocol._Max)
+        v = (OcaNetworkControlProtocol)tmp;
+      else
+        v = OcaNetworkControlProtocol._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaNetworkControlProtocol.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaNetworkControlProtocol v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Command values for OcaMediaNetwork.ControlConnector(...)
@@ -7172,7 +9188,49 @@ namespace DeusO.AES70 {
     /// Resulting state = Paused.
     /// </summary>
     Pause = 2,
+    _Min = 0,
+    _Max = 2,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaMediaConnectorCommand.
+  /// </summary>
+  public static class EncodersOcaMediaConnectorCommand
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaMediaConnectorCommand.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaMediaConnectorCommand v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaMediaConnectorCommand. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaMediaConnectorCommand._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaMediaConnectorCommand v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaMediaConnectorCommand._Min && tmp <= (byte)OcaMediaConnectorCommand._Max)
+        v = (OcaMediaConnectorCommand)tmp;
+      else
+        v = OcaMediaConnectorCommand._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaMediaConnectorCommand.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaMediaConnectorCommand v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Lock states of media clocks.
@@ -7186,7 +9244,49 @@ namespace DeusO.AES70 {
     /// Media clock is available.
     /// </summary>
     Available = 1,
+    _Min = 0,
+    _Max = 1,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaMediaClockAvailability.
+  /// </summary>
+  public static class EncodersOcaMediaClockAvailability
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaMediaClockAvailability.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaMediaClockAvailability v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaMediaClockAvailability. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaMediaClockAvailability._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaMediaClockAvailability v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaMediaClockAvailability._Min && tmp <= (byte)OcaMediaClockAvailability._Max)
+        v = (OcaMediaClockAvailability)tmp;
+      else
+        v = OcaMediaClockAvailability._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaMediaClockAvailability.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaMediaClockAvailability v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Media clock nominal rate and associated parameters.
@@ -7324,7 +9424,49 @@ namespace DeusO.AES70 {
     /// Time reference is the Russian GLONASS global positioning system.
     /// </summary>
     GLONASS = 5,
+    _Min = 0,
+    _Max = 5,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaTimeReferenceType.
+  /// </summary>
+  public static class EncodersOcaTimeReferenceType
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaTimeReferenceType.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaTimeReferenceType v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaTimeReferenceType. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaTimeReferenceType._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaTimeReferenceType v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaTimeReferenceType._Min && tmp <= (byte)OcaTimeReferenceType._Max)
+        v = (OcaTimeReferenceType)tmp;
+      else
+        v = OcaTimeReferenceType._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaTimeReferenceType.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaTimeReferenceType v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Types of time sources. See RFC7273 particularly sections 4.4-4.8 .
@@ -7370,7 +9512,49 @@ namespace DeusO.AES70 {
     /// Time protocol is Genlock
     /// </summary>
     Genlock = 9,
+    _Min = 0,
+    _Max = 9,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaTimeProtocol.
+  /// </summary>
+  public static class EncodersOcaTimeProtocol
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaTimeProtocol.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaTimeProtocol v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaTimeProtocol. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaTimeProtocol._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaTimeProtocol v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaTimeProtocol._Min && tmp <= (byte)OcaTimeProtocol._Max)
+        v = (OcaTimeProtocol)tmp;
+      else
+        v = OcaTimeProtocol._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaTimeProtocol.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaTimeProtocol v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// States of time sources
@@ -7384,7 +9568,49 @@ namespace DeusO.AES70 {
     /// Time source is available.
     /// </summary>
     Available = 1,
+    _Min = 0,
+    _Max = 1,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaTimeSourceAvailability.
+  /// </summary>
+  public static class EncodersOcaTimeSourceAvailability
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaTimeSourceAvailability.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaTimeSourceAvailability v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaTimeSourceAvailability. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaTimeSourceAvailability._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaTimeSourceAvailability v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaTimeSourceAvailability._Min && tmp <= (byte)OcaTimeSourceAvailability._Max)
+        v = (OcaTimeSourceAvailability)tmp;
+      else
+        v = OcaTimeSourceAvailability._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaTimeSourceAvailability.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaTimeSourceAvailability v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Synchronization statuses.
@@ -7406,7 +9632,49 @@ namespace DeusO.AES70 {
     /// Time source is synchronized with reference.
     /// </summary>
     Synchronized = 3,
+    _Min = 0,
+    _Max = 3,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaTimeSourceSyncStatus.
+  /// </summary>
+  public static class EncodersOcaTimeSourceSyncStatus
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaTimeSourceSyncStatus.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaTimeSourceSyncStatus v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaTimeSourceSyncStatus. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaTimeSourceSyncStatus._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaTimeSourceSyncStatus v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaTimeSourceSyncStatus._Min && tmp <= (byte)OcaTimeSourceSyncStatus._Max)
+        v = (OcaTimeSourceSyncStatus)tmp;
+      else
+        v = OcaTimeSourceSyncStatus._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaTimeSourceSyncStatus.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaTimeSourceSyncStatus v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// ID of a system interface used by a network. Format is data network
@@ -7727,7 +9995,49 @@ namespace DeusO.AES70 {
     /// Multicast stream
     /// </summary>
     Multicast = 2,
+    _Min = 0,
+    _Max = 2,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaStreamType.
+  /// </summary>
+  public static class EncodersOcaStreamType
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaStreamType.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaStreamType v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaStreamType. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaStreamType._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaStreamType v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaStreamType._Min && tmp <= (byte)OcaStreamType._Max)
+        v = (OcaStreamType)tmp;
+      else
+        v = OcaStreamType._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaStreamType.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaStreamType v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Status options for a stream.
@@ -7745,7 +10055,49 @@ namespace DeusO.AES70 {
     /// Connection is set up, but data transfer has been halted.
     /// </summary>
     Paused = 2,
+    _Min = 0,
+    _Max = 2,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaStreamStatus.
+  /// </summary>
+  public static class EncodersOcaStreamStatus
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaStreamStatus.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaStreamStatus v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaStreamStatus. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaStreamStatus._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaStreamStatus v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaStreamStatus._Min && tmp <= (byte)OcaStreamStatus._Max)
+        v = (OcaStreamStatus)tmp;
+      else
+        v = OcaStreamStatus._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaStreamStatus.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaStreamStatus v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// A single-channel or multichannel signal flow between a local stream
@@ -7875,9 +10227,9 @@ namespace DeusO.AES70 {
       pos = OCP1.DecodeUInt16(buffer, pos, out Priority);
       pos = OcaStreamConnectorIdentification.OCP1Decode(buffer, pos, out RemoteConnectorIdentification);
       pos = OCP1.DecodeBoolean(buffer, pos, out Secure);
-      pos = OCP1.DecoderEnum8<OcaStreamStatus>(buffer, pos, out Status);
+      pos = EncodersOcaStreamStatus.OCP1Decode(buffer, pos, out Status);
       pos = OCP1.DecodeBlob(buffer, pos, out StreamParameters);
-      pos = OCP1.DecoderEnum8<OcaStreamType>(buffer, pos, out StreamType);
+      pos = EncodersOcaStreamType.OCP1Decode(buffer, pos, out StreamType);
       v = new OcaStream(ErrorNumber, IDAdvertised, Index, Label, LocalConnectorONo, Priority, RemoteConnectorIdentification, Secure, Status, StreamParameters, StreamType);
       return pos;
     }
@@ -7913,9 +10265,9 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt16(buffer, pos, Priority);
       pos = RemoteConnectorIdentification.OCP1Encode(buffer, pos);
       pos = OCP1.EncodeBoolean(buffer, pos, Secure);
-      pos = OCP1.EncoderEnum8<OcaStreamStatus>(buffer, pos, Status);
+      pos = EncodersOcaStreamStatus.OCP1Encode(buffer, pos, Status);
       pos = OCP1.EncodeBlob(buffer, pos, StreamParameters);
-      pos = OCP1.EncoderEnum8<OcaStreamType>(buffer, pos, StreamType);
+      pos = EncodersOcaStreamType.OCP1Encode(buffer, pos, StreamType);
       return pos;
     }
 
@@ -7972,7 +10324,49 @@ namespace DeusO.AES70 {
     /// Media clock is stopped.
     /// </summary>
     Stopped = 4,
+    _Min = 0,
+    _Max = 4,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaMediaClockLockState.
+  /// </summary>
+  public static class EncodersOcaMediaClockLockState
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaMediaClockLockState.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaMediaClockLockState v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaMediaClockLockState. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaMediaClockLockState._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaMediaClockLockState v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaMediaClockLockState._Min && tmp <= (byte)OcaMediaClockLockState._Max)
+        v = (OcaMediaClockLockState)tmp;
+      else
+        v = OcaMediaClockLockState._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaMediaClockLockState.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaMediaClockLockState v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Types of media clocks.
@@ -7994,7 +10388,49 @@ namespace DeusO.AES70 {
     /// External media clock input on this device
     /// </summary>
     External = 3,
+    _Min = 0,
+    _Max = 3,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaMediaClockType.
+  /// </summary>
+  public static class EncodersOcaMediaClockType
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaMediaClockType.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaMediaClockType v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaMediaClockType. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaMediaClockType._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaMediaClockType v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaMediaClockType._Min && tmp <= (byte)OcaMediaClockType._Max)
+        v = (OcaMediaClockType)tmp;
+      else
+        v = OcaMediaClockType._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaMediaClockType.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaMediaClockType v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Network status enum.
@@ -8017,7 +10453,49 @@ namespace DeusO.AES70 {
     /// connections and/or control sessions have been closed.
     /// </summary>
     Stopped = 3,
+    _Min = 0,
+    _Max = 3,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaNetworkStatus.
+  /// </summary>
+  public static class EncodersOcaNetworkStatus
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaNetworkStatus.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaNetworkStatus v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaNetworkStatus. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaNetworkStatus._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaNetworkStatus v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaNetworkStatus._Min && tmp <= (byte)OcaNetworkStatus._Max)
+        v = (OcaNetworkStatus)tmp;
+      else
+        v = OcaNetworkStatus._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaNetworkStatus.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaNetworkStatus v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Status options for a stream connector.
@@ -8041,7 +10519,49 @@ namespace DeusO.AES70 {
     /// been halted by controller request.
     /// </summary>
     Paused = 3,
+    _Min = 0,
+    _Max = 3,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaStreamConnectorStatus.
+  /// </summary>
+  public static class EncodersOcaStreamConnectorStatus
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaStreamConnectorStatus.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaStreamConnectorStatus v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaStreamConnectorStatus. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaStreamConnectorStatus._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaStreamConnectorStatus v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaStreamConnectorStatus._Min && tmp <= (byte)OcaStreamConnectorStatus._Max)
+        v = (OcaStreamConnectorStatus)tmp;
+      else
+        v = OcaStreamConnectorStatus._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaStreamConnectorStatus.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaStreamConnectorStatus v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// Status options for a stream.
@@ -8059,7 +10579,49 @@ namespace DeusO.AES70 {
     /// Channel is set up, but data transfer has been halted.
     /// </summary>
     Muted = 2,
+    _Min = 0,
+    _Max = 2,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaNetworkSignalChannelStatus.
+  /// </summary>
+  public static class EncodersOcaNetworkSignalChannelStatus
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaNetworkSignalChannelStatus.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaNetworkSignalChannelStatus v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaNetworkSignalChannelStatus. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaNetworkSignalChannelStatus._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaNetworkSignalChannelStatus v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaNetworkSignalChannelStatus._Min && tmp <= (byte)OcaNetworkSignalChannelStatus._Max)
+        v = (OcaNetworkSignalChannelStatus)tmp;
+      else
+        v = OcaNetworkSignalChannelStatus._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaNetworkSignalChannelStatus.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaNetworkSignalChannelStatus v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 
   /// <summary>
   /// enum that describes whether a port is a source (= sends program into
@@ -8079,5 +10641,47 @@ namespace DeusO.AES70 {
     /// Port is sink (=listener)
     /// </summary>
     Sink = 2,
+    _Min = 0,
+    _Max = 2,
+    _Invalid = 255,
   };
+
+  /// <summary>
+  /// This class contains functions for OCP1 encoding OcaNetworkMediaSourceOrSink.
+  /// </summary>
+  public static class EncodersOcaNetworkMediaSourceOrSink
+  {
+    /// <summary>
+    /// Returns the length in bytes of the OCP1 encoding of OcaNetworkMediaSourceOrSink.
+    /// </summary>
+    public static uint OCP1EncodedLength(OcaNetworkMediaSourceOrSink v)
+    {
+      return 1;
+    }
+
+    /// <summary>
+    /// Decoder function for Enum OcaNetworkMediaSourceOrSink. If the decoded value is not in
+    /// the valid range for the given enum, v is set to OcaNetworkMediaSourceOrSink._Invalid.
+    /// </summary>
+    public static uint OCP1Decode(byte[] buffer, uint pos, out OcaNetworkMediaSourceOrSink v)
+    {
+      byte tmp;
+      pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+      if (tmp >= (byte)OcaNetworkMediaSourceOrSink._Min && tmp <= (byte)OcaNetworkMediaSourceOrSink._Max)
+        v = (OcaNetworkMediaSourceOrSink)tmp;
+      else
+        v = OcaNetworkMediaSourceOrSink._Invalid;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder function for Enum OcaNetworkMediaSourceOrSink.
+    /// </summary>
+    public static uint OCP1Encode(byte[] buffer, uint pos, OcaNetworkMediaSourceOrSink v)
+    {
+      return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+    }
+  }
+
 }

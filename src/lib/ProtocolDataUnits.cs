@@ -509,7 +509,7 @@ namespace DeusO.AES70 {
       }
       size -= MIN_SIZE;
       pos = OCP1.DecodeUInt32(buffer, pos, out handle);
-      pos = OCP1.DecoderEnum8<OcaStatus>(buffer, pos, out status);
+      pos = EncodersOcaStatus.OCP1Decode(buffer, pos, out status);
       pos = Parameters.OCP1Decode(buffer, pos, size, out parameters);
       v = new Response(handle, status, parameters);
       return pos;
@@ -521,7 +521,7 @@ namespace DeusO.AES70 {
     public uint OCP1Encode(byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt32(buffer, pos, OCP1EncodedLength());
       pos = OCP1.EncodeUInt32(buffer, pos, handle);
-      pos = OCP1.EncoderEnum8<OcaStatus>(buffer, pos, status);
+      pos = EncodersOcaStatus.OCP1Encode(buffer, pos, status);
       pos = parameters.OCP1Encode(buffer, pos);
       return pos;
     }

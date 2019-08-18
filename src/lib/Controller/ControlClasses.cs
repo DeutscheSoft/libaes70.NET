@@ -288,7 +288,7 @@ namespace DeusO.AES70.Controller {
       PropertyValue = new byte[len];
       Buffer.BlockCopy(p.data, (int)pos, PropertyValue, 0, len);
       pos += (uint)len;
-      pos = OCP1.DecoderEnum8<OcaPropertyChangeType>(p.data, pos, out ChangeType);
+      pos = EncodersOcaPropertyChangeType.OCP1Decode(p.data, pos, out ChangeType);
 
       handler(this, new Tuple<OcaPropertyID, System.Byte[], OcaPropertyChangeType>(PropertyID, PropertyValue, ChangeType));
     }
@@ -612,7 +612,7 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
 
         pos = OCP1.EncodeString(buffer, pos, Label);
-        pos = OCP1.EncoderEnum8<OcaPortMode>(buffer, pos, Mode);
+        pos = EncodersOcaPortMode.OCP1Encode(buffer, pos, Mode);
 
         p = new Parameters(2, buffer);
       }
@@ -1268,7 +1268,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaMuteState state;
-      OCP1.DecoderEnum8<OcaMuteState>(response.parameters.data, 0, out state);
+      EncodersOcaMuteState.OCP1Decode(response.parameters.data, 0, out state);
       return state;
     }
 
@@ -1306,7 +1306,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaMuteState>(buffer, pos, state);
+        pos = EncodersOcaMuteState.OCP1Encode(buffer, pos, state);
 
         p = new Parameters(1, buffer);
       }
@@ -1504,7 +1504,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaPolarityState state;
-      OCP1.DecoderEnum8<OcaPolarityState>(response.parameters.data, 0, out state);
+      EncodersOcaPolarityState.OCP1Decode(response.parameters.data, 0, out state);
       return state;
     }
 
@@ -1542,7 +1542,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaPolarityState>(buffer, pos, state);
+        pos = EncodersOcaPolarityState.OCP1Encode(buffer, pos, state);
 
         p = new Parameters(1, buffer);
       }
@@ -3321,7 +3321,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaDelayUnit>(buffer, pos, UoM);
+        pos = EncodersOcaDelayUnit.OCP1Encode(buffer, pos, UoM);
 
         p = new Parameters(1, buffer);
       }
@@ -3882,7 +3882,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaFilterPassband Passband;
-      OCP1.DecoderEnum8<OcaFilterPassband>(response.parameters.data, 0, out Passband);
+      EncodersOcaFilterPassband.OCP1Decode(response.parameters.data, 0, out Passband);
       return Passband;
     }
 
@@ -3920,7 +3920,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaFilterPassband>(buffer, pos, Passband);
+        pos = EncodersOcaFilterPassband.OCP1Encode(buffer, pos, Passband);
 
         p = new Parameters(1, buffer);
       }
@@ -3961,7 +3961,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaClassicalFilterShape Shape;
-      OCP1.DecoderEnum8<OcaClassicalFilterShape>(response.parameters.data, 0, out Shape);
+      EncodersOcaClassicalFilterShape.OCP1Decode(response.parameters.data, 0, out Shape);
       return Shape;
     }
 
@@ -3999,7 +3999,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaClassicalFilterShape>(buffer, pos, Shape);
+        pos = EncodersOcaClassicalFilterShape.OCP1Encode(buffer, pos, Shape);
 
         p = new Parameters(1, buffer);
       }
@@ -4244,8 +4244,8 @@ namespace DeusO.AES70.Controller {
 
         pos = OCP1.EncoderBitSet16<OcaBitSet16>(buffer, pos, Mask);
         pos = OCP1.EncodeSingle(buffer, pos, Frequency);
-        pos = OCP1.EncoderEnum8<OcaFilterPassband>(buffer, pos, Passband);
-        pos = OCP1.EncoderEnum8<OcaClassicalFilterShape>(buffer, pos, Shape);
+        pos = EncodersOcaFilterPassband.OCP1Encode(buffer, pos, Passband);
+        pos = EncodersOcaClassicalFilterShape.OCP1Encode(buffer, pos, Shape);
         pos = OCP1.EncodeUInt16(buffer, pos, Order);
         pos = OCP1.EncodeSingle(buffer, pos, Parameter);
 
@@ -4574,7 +4574,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaParametricEQShape type;
-      OCP1.DecoderEnum8<OcaParametricEQShape>(response.parameters.data, 0, out type);
+      EncodersOcaParametricEQShape.OCP1Decode(response.parameters.data, 0, out type);
       return type;
     }
 
@@ -4612,7 +4612,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaParametricEQShape>(buffer, pos, type);
+        pos = EncodersOcaParametricEQShape.OCP1Encode(buffer, pos, type);
 
         p = new Parameters(1, buffer);
       }
@@ -4955,7 +4955,7 @@ namespace DeusO.AES70.Controller {
 
         pos = OCP1.EncoderBitSet16<OcaBitSet16>(buffer, pos, Mask);
         pos = OCP1.EncodeSingle(buffer, pos, Frequency);
-        pos = OCP1.EncoderEnum8<OcaParametricEQShape>(buffer, pos, Shape);
+        pos = EncodersOcaParametricEQShape.OCP1Encode(buffer, pos, Shape);
         pos = OCP1.EncodeSingle(buffer, pos, WidthParameter);
         pos = OCP1.EncodeSingle(buffer, pos, InBandGain);
         pos = OCP1.EncodeSingle(buffer, pos, ShapeParameter);
@@ -6488,7 +6488,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaDynamicsFunction Func;
-      OCP1.DecoderEnum8<OcaDynamicsFunction>(response.parameters.data, 0, out Func);
+      EncodersOcaDynamicsFunction.OCP1Decode(response.parameters.data, 0, out Func);
       return Func;
     }
 
@@ -6526,7 +6526,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaDynamicsFunction>(buffer, pos, Func);
+        pos = EncodersOcaDynamicsFunction.OCP1Encode(buffer, pos, Func);
 
         p = new Parameters(1, buffer);
       }
@@ -6767,7 +6767,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaPresentationUnit Units;
-      OCP1.DecoderEnum8<OcaPresentationUnit>(response.parameters.data, 0, out Units);
+      EncodersOcaPresentationUnit.OCP1Decode(response.parameters.data, 0, out Units);
       return Units;
     }
 
@@ -6805,7 +6805,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaPresentationUnit>(buffer, pos, Units);
+        pos = EncodersOcaPresentationUnit.OCP1Encode(buffer, pos, Units);
 
         p = new Parameters(1, buffer);
       }
@@ -6846,7 +6846,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaLevelDetectionLaw Law;
-      OCP1.DecoderEnum8<OcaLevelDetectionLaw>(response.parameters.data, 0, out Law);
+      EncodersOcaLevelDetectionLaw.OCP1Decode(response.parameters.data, 0, out Law);
       return Law;
     }
 
@@ -6884,7 +6884,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaLevelDetectionLaw>(buffer, pos, Law);
+        pos = EncodersOcaLevelDetectionLaw.OCP1Encode(buffer, pos, Law);
 
         p = new Parameters(1, buffer);
       }
@@ -7625,10 +7625,10 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
 
         pos = OCP1.EncoderBitSet16<OcaBitSet16>(buffer, pos, Mask);
-        pos = OCP1.EncoderEnum8<OcaDynamicsFunction>(buffer, pos, Function);
+        pos = EncodersOcaDynamicsFunction.OCP1Encode(buffer, pos, Function);
         pos = Threshold.OCP1Encode(buffer, pos);
-        pos = OCP1.EncoderEnum8<OcaPresentationUnit>(buffer, pos, ThresholdPresentationUnits);
-        pos = OCP1.EncoderEnum8<OcaLevelDetectionLaw>(buffer, pos, DetectorLaw);
+        pos = EncodersOcaPresentationUnit.OCP1Encode(buffer, pos, ThresholdPresentationUnits);
+        pos = EncodersOcaLevelDetectionLaw.OCP1Encode(buffer, pos, DetectorLaw);
         pos = OCP1.EncodeSingle(buffer, pos, AttackTime);
         pos = OCP1.EncodeSingle(buffer, pos, ReleaseTime);
         pos = OCP1.EncodeSingle(buffer, pos, HoldTime);
@@ -7932,7 +7932,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaLevelDetectionLaw Law;
-      OCP1.DecoderEnum8<OcaLevelDetectionLaw>(response.parameters.data, 0, out Law);
+      EncodersOcaLevelDetectionLaw.OCP1Decode(response.parameters.data, 0, out Law);
       return Law;
     }
 
@@ -7970,7 +7970,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaLevelDetectionLaw>(buffer, pos, Law);
+        pos = EncodersOcaLevelDetectionLaw.OCP1Encode(buffer, pos, Law);
 
         p = new Parameters(1, buffer);
       }
@@ -8312,7 +8312,7 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
 
         pos = OCP1.EncoderBitSet16<OcaBitSet16>(buffer, pos, Mask);
-        pos = OCP1.EncoderEnum8<OcaLevelDetectionLaw>(buffer, pos, Law);
+        pos = EncodersOcaLevelDetectionLaw.OCP1Encode(buffer, pos, Law);
         pos = OCP1.EncodeSingle(buffer, pos, AttackTime);
         pos = OCP1.EncodeSingle(buffer, pos, ReleaseTime);
         pos = OCP1.EncodeSingle(buffer, pos, HoldTime);
@@ -9710,7 +9710,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaWaveformType waveform;
-      OCP1.DecoderEnum8<OcaWaveformType>(response.parameters.data, 0, out waveform);
+      EncodersOcaWaveformType.OCP1Decode(response.parameters.data, 0, out waveform);
       return waveform;
     }
 
@@ -9748,7 +9748,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaWaveformType>(buffer, pos, waveform);
+        pos = EncodersOcaWaveformType.OCP1Encode(buffer, pos, waveform);
 
         p = new Parameters(1, buffer);
       }
@@ -9789,7 +9789,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaSweepType sweepType;
-      OCP1.DecoderEnum8<OcaSweepType>(response.parameters.data, 0, out sweepType);
+      EncodersOcaSweepType.OCP1Decode(response.parameters.data, 0, out sweepType);
       return sweepType;
     }
 
@@ -9827,7 +9827,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaSweepType>(buffer, pos, sweepType);
+        pos = EncodersOcaSweepType.OCP1Encode(buffer, pos, sweepType);
 
         p = new Parameters(1, buffer);
       }
@@ -10156,8 +10156,8 @@ namespace DeusO.AES70.Controller {
         pos = OCP1.EncodeSingle(buffer, pos, Frequency1);
         pos = OCP1.EncodeSingle(buffer, pos, Frequency2);
         pos = OCP1.EncodeSingle(buffer, pos, Level);
-        pos = OCP1.EncoderEnum8<OcaWaveformType>(buffer, pos, Waveform);
-        pos = OCP1.EncoderEnum8<OcaSweepType>(buffer, pos, SweepType);
+        pos = EncodersOcaWaveformType.OCP1Encode(buffer, pos, Waveform);
+        pos = EncodersOcaSweepType.OCP1Encode(buffer, pos, SweepType);
         pos = OCP1.EncodeSingle(buffer, pos, SweepTime);
         pos = OCP1.EncodeBoolean(buffer, pos, SweepRepeat);
 
@@ -14802,7 +14802,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaLevelMeterLaw law;
-      OCP1.DecoderEnum8<OcaLevelMeterLaw>(response.parameters.data, 0, out law);
+      EncodersOcaLevelMeterLaw.OCP1Decode(response.parameters.data, 0, out law);
       return law;
     }
 
@@ -14841,7 +14841,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaLevelMeterLaw>(buffer, pos, law);
+        pos = EncodersOcaLevelMeterLaw.OCP1Encode(buffer, pos, law);
 
         p = new Parameters(1, buffer);
       }
@@ -16890,7 +16890,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaSensorReadingState state;
-      OCP1.DecoderEnum8<OcaSensorReadingState>(response.parameters.data, 0, out state);
+      EncodersOcaSensorReadingState.OCP1Decode(response.parameters.data, 0, out state);
       return state;
     }
 
@@ -20497,7 +20497,7 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
 
         pos = OCP1.EncodeString(buffer, pos, SearchName);
-        pos = OCP1.EncoderEnum8<OcaStringComparisonType>(buffer, pos, NameComparisonType);
+        pos = EncodersOcaStringComparisonType.OCP1Encode(buffer, pos, NameComparisonType);
         pos = OCP1.EncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, SearchClassID);
         pos = OCP1.EncoderBitSet16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
 
@@ -20554,7 +20554,7 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
 
         pos = OCP1.EncodeString(buffer, pos, SearchName);
-        pos = OCP1.EncoderEnum8<OcaStringComparisonType>(buffer, pos, NameComparisonType);
+        pos = EncodersOcaStringComparisonType.OCP1Encode(buffer, pos, NameComparisonType);
         pos = OCP1.EncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, SearchClassID);
         pos = OCP1.EncoderBitSet16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
 
@@ -20662,7 +20662,7 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
 
         pos = OCP1.EncodeString(buffer, pos, SearchName);
-        pos = OCP1.EncoderEnum8<OcaStringComparisonType>(buffer, pos, NameComparisonType);
+        pos = EncodersOcaStringComparisonType.OCP1Encode(buffer, pos, NameComparisonType);
         pos = OCP1.EncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, SearchClassID);
         pos = OCP1.EncoderBitSet16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
 
@@ -20930,7 +20930,7 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
 
         pos = OCP1.EncodeString(buffer, pos, name);
-        pos = OCP1.EncoderEnum8<OcaPortMode>(buffer, pos, portmode);
+        pos = EncodersOcaPortMode.OCP1Encode(buffer, pos, portmode);
 
         p = new Parameters(2, buffer);
       }
@@ -23123,7 +23123,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaGrouperMode Mode;
-      OCP1.DecoderEnum8<OcaGrouperMode>(response.parameters.data, 0, out Mode);
+      EncodersOcaGrouperMode.OCP1Decode(response.parameters.data, 0, out Mode);
       return Mode;
     }
 
@@ -23161,7 +23161,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaGrouperMode>(buffer, pos, Mode);
+        pos = EncodersOcaGrouperMode.OCP1Encode(buffer, pos, Mode);
 
         p = new Parameters(1, buffer);
       }
@@ -23199,7 +23199,7 @@ namespace DeusO.AES70.Controller {
       OcaGrouperStatusChangeType changeType;
       pos = OCP1.DecodeUInt16(p.data, pos, out groupIndex);
       pos = OCP1.DecodeUInt16(p.data, pos, out citizenIndex);
-      pos = OCP1.DecoderEnum8<OcaGrouperStatusChangeType>(p.data, pos, out changeType);
+      pos = EncodersOcaGrouperStatusChangeType.OCP1Decode(p.data, pos, out changeType);
 
       handler(this, new Tuple<System.UInt16, System.UInt16, OcaGrouperStatusChangeType>(groupIndex, citizenIndex, changeType));
     }
@@ -23512,7 +23512,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaRamperCommand>(buffer, pos, Command);
+        pos = EncodersOcaRamperCommand.OCP1Encode(buffer, pos, Command);
 
         p = new Parameters(1, buffer);
       }
@@ -23553,7 +23553,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaRamperState State;
-      OCP1.DecoderEnum8<OcaRamperState>(response.parameters.data, 0, out State);
+      EncodersOcaRamperState.OCP1Decode(response.parameters.data, 0, out State);
       return State;
     }
 
@@ -23670,7 +23670,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaTimeMode TimeMode;
-      OCP1.DecoderEnum8<OcaTimeMode>(response.parameters.data, 0, out TimeMode);
+      EncodersOcaTimeMode.OCP1Decode(response.parameters.data, 0, out TimeMode);
       return TimeMode;
     }
 
@@ -23708,7 +23708,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaTimeMode>(buffer, pos, TimeMode);
+        pos = EncodersOcaTimeMode.OCP1Encode(buffer, pos, TimeMode);
 
         p = new Parameters(1, buffer);
       }
@@ -23926,7 +23926,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaRamperInterpolationLaw law;
-      OCP1.DecoderEnum8<OcaRamperInterpolationLaw>(response.parameters.data, 0, out law);
+      EncodersOcaRamperInterpolationLaw.OCP1Decode(response.parameters.data, 0, out law);
       return law;
     }
 
@@ -23964,7 +23964,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaRamperInterpolationLaw>(buffer, pos, law);
+        pos = EncodersOcaRamperInterpolationLaw.OCP1Encode(buffer, pos, law);
 
         p = new Parameters(1, buffer);
       }
@@ -24337,7 +24337,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaObserverState state;
-      OCP1.DecoderEnum8<OcaObserverState>(response.parameters.data, 0, out state);
+      EncodersOcaObserverState.OCP1Decode(response.parameters.data, 0, out state);
       return state;
     }
 
@@ -24537,7 +24537,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaRelationalOperator operator_;
-      OCP1.DecoderEnum8<OcaRelationalOperator>(response.parameters.data, 0, out operator_);
+      EncodersOcaRelationalOperator.OCP1Decode(response.parameters.data, 0, out operator_);
       return operator_;
     }
 
@@ -24575,7 +24575,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaRelationalOperator>(buffer, pos, _operator);
+        pos = EncodersOcaRelationalOperator.OCP1Encode(buffer, pos, _operator);
 
         p = new Parameters(1, buffer);
       }
@@ -25391,7 +25391,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaLibAccess Access;
-      OCP1.DecoderEnum8<OcaLibAccess>(response.parameters.data, 0, out Access);
+      EncodersOcaLibAccess.OCP1Decode(response.parameters.data, 0, out Access);
       return Access;
     }
 
@@ -25430,7 +25430,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaLibAccess>(buffer, pos, Access);
+        pos = EncodersOcaLibAccess.OCP1Encode(buffer, pos, Access);
 
         p = new Parameters(1, buffer);
       }
@@ -25467,7 +25467,7 @@ namespace DeusO.AES70.Controller {
       System.UInt32 VolumeID;
       OcaPropertyChangeType ChangeType;
       pos = OCP1.DecodeUInt32(p.data, pos, out VolumeID);
-      pos = OCP1.DecoderEnum8<OcaPropertyChangeType>(p.data, pos, out ChangeType);
+      pos = EncodersOcaPropertyChangeType.OCP1Decode(p.data, pos, out ChangeType);
 
       handler(this, new Tuple<System.UInt32, OcaPropertyChangeType>(VolumeID, ChangeType));
     }
@@ -25701,7 +25701,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaPowerSupplyType type;
-      OCP1.DecoderEnum8<OcaPowerSupplyType>(response.parameters.data, 0, out type);
+      EncodersOcaPowerSupplyType.OCP1Decode(response.parameters.data, 0, out type);
       return type;
     }
 
@@ -25777,7 +25777,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaPowerSupplyState state;
-      OCP1.DecoderEnum8<OcaPowerSupplyState>(response.parameters.data, 0, out state);
+      EncodersOcaPowerSupplyState.OCP1Decode(response.parameters.data, 0, out state);
       return state;
     }
 
@@ -25815,7 +25815,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaPowerSupplyState>(buffer, pos, state);
+        pos = EncodersOcaPowerSupplyState.OCP1Encode(buffer, pos, state);
 
         p = new Parameters(1, buffer);
       }
@@ -25970,7 +25970,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaPowerSupplyLocation Location;
-      OCP1.DecoderEnum8<OcaPowerSupplyLocation>(response.parameters.data, 0, out Location);
+      EncodersOcaPowerSupplyLocation.OCP1Decode(response.parameters.data, 0, out Location);
       return Location;
     }
 
@@ -26209,7 +26209,7 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
 
         pos = OCP1.EncodeBlob(buffer, pos, Context);
-        pos = eventData.OCP1Encode(buffer, pos);
+        pos = OcaEvent.OCP1Encoder(buffer, pos, eventData);
 
         p = new Parameters(2, buffer);
       }
@@ -26399,7 +26399,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaObserverState state;
-      OCP1.DecoderEnum8<OcaObserverState>(response.parameters.data, 0, out state);
+      EncodersOcaObserverState.OCP1Decode(response.parameters.data, 0, out state);
       return state;
     }
 
@@ -26611,7 +26611,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaRelationalOperator operator_;
-      OCP1.DecoderEnum8<OcaRelationalOperator>(response.parameters.data, 0, out operator_);
+      EncodersOcaRelationalOperator.OCP1Decode(response.parameters.data, 0, out operator_);
       return operator_;
     }
 
@@ -26649,7 +26649,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaRelationalOperator>(buffer, pos, _operator);
+        pos = EncodersOcaRelationalOperator.OCP1Encode(buffer, pos, _operator);
 
         p = new Parameters(1, buffer);
       }
@@ -27208,7 +27208,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaMediaClockAvailability Availability;
-      OCP1.DecoderEnum8<OcaMediaClockAvailability>(response.parameters.data, 0, out Availability);
+      EncodersOcaMediaClockAvailability.OCP1Decode(response.parameters.data, 0, out Availability);
       return Availability;
     }
 
@@ -27247,7 +27247,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaMediaClockAvailability>(buffer, pos, Availability);
+        pos = EncodersOcaMediaClockAvailability.OCP1Encode(buffer, pos, Availability);
 
         p = new Parameters(1, buffer);
       }
@@ -27698,7 +27698,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaTimeSourceAvailability Availability;
-      OCP1.DecoderEnum8<OcaTimeSourceAvailability>(response.parameters.data, 0, out Availability);
+      EncodersOcaTimeSourceAvailability.OCP1Decode(response.parameters.data, 0, out Availability);
       return Availability;
     }
 
@@ -27736,7 +27736,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaTimeProtocol Protocol;
-      OCP1.DecoderEnum8<OcaTimeProtocol>(response.parameters.data, 0, out Protocol);
+      EncodersOcaTimeProtocol.OCP1Decode(response.parameters.data, 0, out Protocol);
       return Protocol;
     }
 
@@ -27774,7 +27774,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaTimeProtocol>(buffer, pos, Protocol);
+        pos = EncodersOcaTimeProtocol.OCP1Encode(buffer, pos, Protocol);
 
         p = new Parameters(1, buffer);
       }
@@ -27896,7 +27896,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaTimeReferenceType ReferenceType;
-      OCP1.DecoderEnum8<OcaTimeReferenceType>(response.parameters.data, 0, out ReferenceType);
+      EncodersOcaTimeReferenceType.OCP1Decode(response.parameters.data, 0, out ReferenceType);
       return ReferenceType;
     }
 
@@ -27935,7 +27935,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaTimeReferenceType>(buffer, pos, ReferenceType);
+        pos = EncodersOcaTimeReferenceType.OCP1Encode(buffer, pos, ReferenceType);
 
         p = new Parameters(1, buffer);
       }
@@ -28060,7 +28060,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaTimeSourceSyncStatus SyncStatus;
-      OCP1.DecoderEnum8<OcaTimeSourceSyncStatus>(response.parameters.data, 0, out SyncStatus);
+      EncodersOcaTimeSourceSyncStatus.OCP1Decode(response.parameters.data, 0, out SyncStatus);
       return SyncStatus;
     }
 
@@ -28319,7 +28319,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaPositionCoordinateSystem CoordinateSystem;
-      OCP1.DecoderEnum8<OcaPositionCoordinateSystem>(response.parameters.data, 0, out CoordinateSystem);
+      EncodersOcaPositionCoordinateSystem.OCP1Decode(response.parameters.data, 0, out CoordinateSystem);
       return CoordinateSystem;
     }
 
@@ -29009,7 +29009,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaNetworkControlProtocol Protocol;
-      OCP1.DecoderEnum8<OcaNetworkControlProtocol>(response.parameters.data, 0, out Protocol);
+      EncodersOcaNetworkControlProtocol.OCP1Decode(response.parameters.data, 0, out Protocol);
       return Protocol;
     }
 
@@ -29200,7 +29200,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaNetworkMediaProtocol Protocol;
-      OCP1.DecoderEnum8<OcaNetworkMediaProtocol>(response.parameters.data, 0, out Protocol);
+      EncodersOcaNetworkMediaProtocol.OCP1Decode(response.parameters.data, 0, out Protocol);
       return Protocol;
     }
 
@@ -29791,7 +29791,7 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
 
         pos = Connector.OCP1Encode(buffer, pos);
-        pos = OCP1.EncoderEnum8<OcaMediaConnectorState>(buffer, pos, InitialStatus);
+        pos = EncodersOcaMediaConnectorState.OCP1Encode(buffer, pos, InitialStatus);
 
         p = new Parameters(2, buffer);
       }
@@ -29909,7 +29909,7 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
 
         pos = OCP1.EncodeUInt16(buffer, pos, ConnectorID);
-        pos = OCP1.EncoderEnum8<OcaMediaConnectorCommand>(buffer, pos, Command);
+        pos = EncodersOcaMediaConnectorCommand.OCP1Encode(buffer, pos, Command);
 
         p = new Parameters(2, buffer);
       }
@@ -30377,7 +30377,7 @@ namespace DeusO.AES70.Controller {
       OcaPropertyChangeType ChangeType;
       OcaMediaConnectorElement ChangedElement;
       pos = OcaMediaSourceConnector.OCP1Decode(p.data, pos, out SourceConnector);
-      pos = OCP1.DecoderEnum8<OcaPropertyChangeType>(p.data, pos, out ChangeType);
+      pos = EncodersOcaPropertyChangeType.OCP1Decode(p.data, pos, out ChangeType);
       pos = OCP1.DecoderBitSet16<OcaMediaConnectorElement>(p.data, pos, out ChangedElement);
 
       handler(this, new Tuple<OcaMediaSourceConnector, OcaPropertyChangeType, OcaMediaConnectorElement>(SourceConnector, ChangeType, ChangedElement));
@@ -30423,7 +30423,7 @@ namespace DeusO.AES70.Controller {
       OcaPropertyChangeType ChangeType;
       OcaMediaConnectorElement ChangedElement;
       pos = OcaMediaSinkConnector.OCP1Decode(p.data, pos, out SinkConnector);
-      pos = OCP1.DecoderEnum8<OcaPropertyChangeType>(p.data, pos, out ChangeType);
+      pos = EncodersOcaPropertyChangeType.OCP1Decode(p.data, pos, out ChangeType);
       pos = OCP1.DecoderBitSet16<OcaMediaConnectorElement>(p.data, pos, out ChangedElement);
 
       handler(this, new Tuple<OcaMediaSinkConnector, OcaPropertyChangeType, OcaMediaConnectorElement>(SinkConnector, ChangeType, ChangedElement));
@@ -30994,7 +30994,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaApplicationNetworkState State;
-      OCP1.DecoderEnum8<OcaApplicationNetworkState>(response.parameters.data, 0, out State);
+      EncodersOcaApplicationNetworkState.OCP1Decode(response.parameters.data, 0, out State);
       return State;
     }
 
@@ -31072,7 +31072,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaApplicationNetworkCommand>(buffer, pos, Command);
+        pos = EncodersOcaApplicationNetworkCommand.OCP1Encode(buffer, pos, Command);
 
         p = new Parameters(1, buffer);
       }
@@ -31917,7 +31917,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaResetCause resetCause;
-      OCP1.DecoderEnum8<OcaResetCause>(response.parameters.data, 0, out resetCause);
+      EncodersOcaResetCause.OCP1Decode(response.parameters.data, 0, out resetCause);
       return resetCause;
     }
 
@@ -32844,7 +32844,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum16<OcaComponent>(buffer, pos, component);
+        pos = EncodersOcaComponent.OCP1Encode(buffer, pos, component);
 
         p = new Parameters(1, buffer);
       }
@@ -33031,7 +33031,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum16<OcaComponent>(buffer, pos, component);
+        pos = EncodersOcaComponent.OCP1Encode(buffer, pos, component);
         pos = OCP1.EncodeBlob(buffer, pos, serverAddress);
         pos = OCP1.EncodeString(buffer, pos, updateFileName);
 
@@ -33355,7 +33355,7 @@ namespace DeusO.AES70.Controller {
         pos = Event.OCP1Encode(buffer, pos);
         pos = Subscriber.OCP1Encode(buffer, pos);
         pos = OCP1.EncodeBlob(buffer, pos, SubscriberContext);
-        pos = OCP1.EncoderEnum8<OcaNotificationDeliveryMode>(buffer, pos, NotificationDeliveryMode);
+        pos = EncodersOcaNotificationDeliveryMode.OCP1Encode(buffer, pos, NotificationDeliveryMode);
         pos = OCP1.EncodeBlob(buffer, pos, DestinationInformation);
 
         p = new Parameters(5, buffer);
@@ -33512,7 +33512,7 @@ namespace DeusO.AES70.Controller {
         pos = Property.OCP1Encode(buffer, pos);
         pos = Subscriber.OCP1Encode(buffer, pos);
         pos = OCP1.EncodeBlob(buffer, pos, SubscriberContext);
-        pos = OCP1.EncoderEnum8<OcaNotificationDeliveryMode>(buffer, pos, NotificationDeliveryMode);
+        pos = EncodersOcaNotificationDeliveryMode.OCP1Encode(buffer, pos, NotificationDeliveryMode);
         pos = OCP1.EncodeBlob(buffer, pos, DestinationInformation);
 
         p = new Parameters(6, buffer);
@@ -33885,7 +33885,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaPowerState State;
-      OCP1.DecoderEnum8<OcaPowerState>(response.parameters.data, 0, out State);
+      EncodersOcaPowerState.OCP1Decode(response.parameters.data, 0, out State);
       return State;
     }
 
@@ -33924,7 +33924,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaPowerState>(buffer, pos, State);
+        pos = EncodersOcaPowerState.OCP1Encode(buffer, pos, State);
 
         p = new Parameters(1, buffer);
       }
@@ -34710,7 +34710,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaMediaClockType[] MediaClockTypes;
-      OCP1.DecoderArray<OcaMediaClockType>(OCP1.DecoderEnum8<OcaMediaClockType>)(response.parameters.data, 0, out MediaClockTypes);
+      OCP1.DecoderArray<OcaMediaClockType>(EncodersOcaMediaClockType.OCP1Decode)(response.parameters.data, 0, out MediaClockTypes);
       return MediaClockTypes;
     }
 
@@ -35998,7 +35998,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaTaskCommand>(buffer, pos, Command);
+        pos = EncodersOcaTaskCommand.OCP1Encode(buffer, pos, Command);
         pos = OCP1.EncodeBlob(buffer, pos, ApplicationTaskParameter);
 
         p = new Parameters(2, buffer);
@@ -36043,7 +36043,7 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
 
         pos = OCP1.EncodeUInt16(buffer, pos, GroupID);
-        pos = OCP1.EncoderEnum8<OcaTaskCommand>(buffer, pos, Command);
+        pos = EncodersOcaTaskCommand.OCP1Encode(buffer, pos, Command);
         pos = OCP1.EncodeBlob(buffer, pos, ApplicationTaskParameter);
 
         p = new Parameters(3, buffer);
@@ -36088,7 +36088,7 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
 
         pos = OCP1.EncodeUInt32(buffer, pos, TaskID);
-        pos = OCP1.EncoderEnum8<OcaTaskCommand>(buffer, pos, Command);
+        pos = EncodersOcaTaskCommand.OCP1Encode(buffer, pos, Command);
         pos = OCP1.EncodeBlob(buffer, pos, ApplicationTaskParameter);
 
         p = new Parameters(3, buffer);
@@ -36130,7 +36130,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaTaskManagerState State;
-      OCP1.DecoderEnum8<OcaTaskManagerState>(response.parameters.data, 0, out State);
+      EncodersOcaTaskManagerState.OCP1Decode(response.parameters.data, 0, out State);
       return State;
     }
 
@@ -37383,7 +37383,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaNetworkMediaSourceOrSink SourceOrSink;
-      OCP1.DecoderEnum8<OcaNetworkMediaSourceOrSink>(response.parameters.data, 0, out SourceOrSink);
+      EncodersOcaNetworkMediaSourceOrSink.OCP1Decode(response.parameters.data, 0, out SourceOrSink);
       return SourceOrSink;
     }
 
@@ -37421,7 +37421,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaNetworkSignalChannelStatus Status;
-      OCP1.DecoderEnum8<OcaNetworkSignalChannelStatus>(response.parameters.data, 0, out Status);
+      EncodersOcaNetworkSignalChannelStatus.OCP1Decode(response.parameters.data, 0, out Status);
       return Status;
     }
 
@@ -37830,7 +37830,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaNetworkLinkType Type;
-      OCP1.DecoderEnum8<OcaNetworkLinkType>(response.parameters.data, 0, out Type);
+      EncodersOcaNetworkLinkType.OCP1Decode(response.parameters.data, 0, out Type);
       return Type;
     }
 
@@ -37947,7 +37947,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaNetworkControlProtocol Protocol;
-      OCP1.DecoderEnum8<OcaNetworkControlProtocol>(response.parameters.data, 0, out Protocol);
+      EncodersOcaNetworkControlProtocol.OCP1Decode(response.parameters.data, 0, out Protocol);
       return Protocol;
     }
 
@@ -37985,7 +37985,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaNetworkMediaProtocol Protocol;
-      OCP1.DecoderEnum8<OcaNetworkMediaProtocol>(response.parameters.data, 0, out Protocol);
+      EncodersOcaNetworkMediaProtocol.OCP1Decode(response.parameters.data, 0, out Protocol);
       return Protocol;
     }
 
@@ -38023,7 +38023,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaNetworkStatus Status;
-      OCP1.DecoderEnum8<OcaNetworkStatus>(response.parameters.data, 0, out Status);
+      EncodersOcaNetworkStatus.OCP1Decode(response.parameters.data, 0, out Status);
       return Status;
     }
 
@@ -38515,7 +38515,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaMediaClockType Type;
-      OCP1.DecoderEnum8<OcaMediaClockType>(response.parameters.data, 0, out Type);
+      EncodersOcaMediaClockType.OCP1Decode(response.parameters.data, 0, out Type);
       return Type;
     }
 
@@ -38554,7 +38554,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaMediaClockType>(buffer, pos, Type);
+        pos = EncodersOcaMediaClockType.OCP1Encode(buffer, pos, Type);
 
         p = new Parameters(1, buffer);
       }
@@ -38794,7 +38794,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaMediaClockLockState state;
-      OCP1.DecoderEnum8<OcaMediaClockLockState>(response.parameters.data, 0, out state);
+      EncodersOcaMediaClockLockState.OCP1Decode(response.parameters.data, 0, out state);
       return state;
     }
 
@@ -39012,7 +39012,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaNetworkLinkType Type;
-      OCP1.DecoderEnum8<OcaNetworkLinkType>(response.parameters.data, 0, out Type);
+      EncodersOcaNetworkLinkType.OCP1Decode(response.parameters.data, 0, out Type);
       return Type;
     }
 
@@ -39129,7 +39129,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaNetworkControlProtocol Protocol;
-      OCP1.DecoderEnum8<OcaNetworkControlProtocol>(response.parameters.data, 0, out Protocol);
+      EncodersOcaNetworkControlProtocol.OCP1Decode(response.parameters.data, 0, out Protocol);
       return Protocol;
     }
 
@@ -39167,7 +39167,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaNetworkMediaProtocol Protocol;
-      OCP1.DecoderEnum8<OcaNetworkMediaProtocol>(response.parameters.data, 0, out Protocol);
+      EncodersOcaNetworkMediaProtocol.OCP1Decode(response.parameters.data, 0, out Protocol);
       return Protocol;
     }
 
@@ -39205,7 +39205,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaNetworkStatus Status;
-      OCP1.DecoderEnum8<OcaNetworkStatus>(response.parameters.data, 0, out Status);
+      EncodersOcaNetworkStatus.OCP1Decode(response.parameters.data, 0, out Status);
       return Status;
     }
 
@@ -40347,7 +40347,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaNetworkMediaSourceOrSink SourceOrSink;
-      OCP1.DecoderEnum8<OcaNetworkMediaSourceOrSink>(response.parameters.data, 0, out SourceOrSink);
+      EncodersOcaNetworkMediaSourceOrSink.OCP1Decode(response.parameters.data, 0, out SourceOrSink);
       return SourceOrSink;
     }
 
@@ -40385,7 +40385,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaStreamConnectorStatus Status;
-      OCP1.DecoderEnum8<OcaStreamConnectorStatus>(response.parameters.data, 0, out Status);
+      EncodersOcaStreamConnectorStatus.OCP1Decode(response.parameters.data, 0, out Status);
       return Status;
     }
 
@@ -40549,7 +40549,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderEnum8<OcaNetworkMediaSourceOrSink>(buffer, pos, SourceOrSink);
+        pos = EncodersOcaNetworkMediaSourceOrSink.OCP1Encode(buffer, pos, SourceOrSink);
 
         p = new Parameters(1, buffer);
       }

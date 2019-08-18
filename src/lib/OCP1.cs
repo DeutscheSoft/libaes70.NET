@@ -288,32 +288,6 @@ namespace DeusO.AES70 {
     }
 
     /// <summary>
-    /// Decode one <c>Enum8</c>.
-    /// </summary>
-    public static uint DecoderEnum8<T>(byte[] buffer, uint pos,
-                                            out T v)
-      where T : struct, IConvertible
-    {
-      byte tmp;
-      pos = DecodeUInt8(buffer, pos, out tmp);
-      v = (T)Enum.ToObject(typeof(T), tmp);
-      return pos;
-    }
-
-    /// <summary>
-    /// Decode one <c>Enum16</c>.
-    /// </summary>
-    public static uint DecoderEnum16<T>(byte[] buffer, uint pos,
-                                       out T v)
-      where T : struct, IConvertible
-    {
-      ushort tmp;
-      pos = DecodeUInt16(buffer, pos, out tmp);
-      v = (T)Enum.ToObject(typeof(T), tmp);
-      return pos;
-    }
-
-    /// <summary>
     /// Decode one <c>BitSet16</c>.
     /// </summary>
     public static uint DecoderBitSet16<T>(byte[] buffer, uint pos,
@@ -528,20 +502,6 @@ namespace DeusO.AES70 {
     /// Returns the length of the encoding of <c>Double</c>.
     /// </summary>
     public static uint EncodedLengthDouble(double v) { return 8; }
-
-    /// <summary>
-    /// Returns the length of the encoding of <c>Enum8</c>.
-    /// </summary>
-    public static uint EncodedLengthEnum8<T>(T v) {
-      return 1;
-    }
-
-    /// <summary>
-    /// Returns the length of the encoding of <c>Enum16</c>.
-    /// </summary>
-    public static uint EncodedLengthEnum16<T>(T v) {
-      return 2;
-    }
 
     /// <summary>
     /// Returns the length of the encoding of <c>BitSet16</c>.
@@ -896,28 +856,6 @@ namespace DeusO.AES70 {
         pos += (uint)System.Text.Encoding.UTF8.GetBytes(
           v, 0, (int)codepoints, buffer, (int)pos);
       return pos;
-    }
-
-    /// <summary>
-    /// Encodes an <c>Enum8</c>.
-    /// </summary>
-    public static uint EncoderEnum8<T>(byte[] buffer, uint pos,
-                                      T v)
-      where T : struct, IConvertible
-    {
-      byte tmp = Convert.ToByte(v);
-      return EncodeUInt8(buffer, pos, tmp);
-    }
-
-    /// <summary>
-    /// Encodes an <c>Enum16</c>.
-    /// </summary>
-    public static uint EncoderEnum16<T>(byte[] buffer, uint pos,
-                                       T v)
-      where T : struct, IConvertible
-    {
-      ushort tmp = Convert.ToUInt16(v);
-      return EncodeUInt16(buffer, pos, tmp);
     }
 
     /// <summary>
