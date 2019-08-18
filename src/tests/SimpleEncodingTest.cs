@@ -836,7 +836,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaClassAuthorityID>(11, TestHelpers.RandomOcaClassAuthorityID)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaClassAuthorityID>(11, OCP1.EncodedLengthClass<OcaClassAuthorityID>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaClassAuthorityID>(11, OcaClassAuthorityID.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaClassAuthorityID>(11, OcaClassAuthorityID.OCP1Encoder)(buffer, 0, val);
 
@@ -928,7 +928,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaVersion>(11, TestHelpers.RandomOcaVersion)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaVersion>(11, OCP1.EncodedLengthClass<OcaVersion>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaVersion>(11, OcaVersion.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaVersion>(11, OcaVersion.OCP1Encoder)(buffer, 0, val);
 
@@ -1020,7 +1020,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaClassIdentification>(11, TestHelpers.RandomOcaClassIdentification)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaClassIdentification>(11, OCP1.EncodedLengthClass<OcaClassIdentification>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaClassIdentification>(11, OcaClassIdentification.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaClassIdentification>(11, OcaClassIdentification.OCP1Encoder)(buffer, 0, val);
 
@@ -1112,7 +1112,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaOPath>(11, TestHelpers.RandomOcaOPath)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaOPath>(11, OCP1.EncodedLengthClass<OcaOPath>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaOPath>(11, OcaOPath.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaOPath>(11, OcaOPath.OCP1Encoder)(buffer, 0, val);
 
@@ -1158,7 +1158,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaObjectIdentification>(11, TestHelpers.RandomOcaObjectIdentification)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaObjectIdentification>(11, OCP1.EncodedLengthClass<OcaObjectIdentification>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaObjectIdentification>(11, OcaObjectIdentification.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaObjectIdentification>(11, OcaObjectIdentification.OCP1Encoder)(buffer, 0, val);
 
@@ -1204,7 +1204,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaMethodID>(11, TestHelpers.RandomOcaMethodID)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaMethodID>(11, OCP1.EncodedLengthClass<OcaMethodID>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaMethodID>(11, OcaMethodID.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaMethodID>(11, OcaMethodID.OCP1Encoder)(buffer, 0, val);
 
@@ -1250,7 +1250,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaPropertyID>(11, TestHelpers.RandomOcaPropertyID)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaPropertyID>(11, OCP1.EncodedLengthClass<OcaPropertyID>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaPropertyID>(11, OcaPropertyID.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaPropertyID>(11, OcaPropertyID.OCP1Encoder)(buffer, 0, val);
 
@@ -1296,7 +1296,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaEventID>(11, TestHelpers.RandomOcaEventID)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaEventID>(11, OCP1.EncodedLengthClass<OcaEventID>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaEventID>(11, OcaEventID.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaEventID>(11, OcaEventID.OCP1Encoder)(buffer, 0, val);
 
@@ -1342,7 +1342,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaPropertyDescriptor>(11, TestHelpers.RandomOcaPropertyDescriptor)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaPropertyDescriptor>(11, OCP1.EncodedLengthClass<OcaPropertyDescriptor>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaPropertyDescriptor>(11, OcaPropertyDescriptor.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaPropertyDescriptor>(11, OcaPropertyDescriptor.OCP1Encoder)(buffer, 0, val);
 
@@ -1388,7 +1388,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaProperty>(11, TestHelpers.RandomOcaProperty)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaProperty>(11, OCP1.EncodedLengthClass<OcaProperty>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaProperty>(11, OcaProperty.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaProperty>(11, OcaProperty.OCP1Encoder)(buffer, 0, val);
 
@@ -1480,7 +1480,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaGlobalTypeIdentifier>(11, TestHelpers.RandomOcaGlobalTypeIdentifier)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaGlobalTypeIdentifier>(11, OCP1.EncodedLengthClass<OcaGlobalTypeIdentifier>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaGlobalTypeIdentifier>(11, OcaGlobalTypeIdentifier.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaGlobalTypeIdentifier>(11, OcaGlobalTypeIdentifier.OCP1Encoder)(buffer, 0, val);
 
@@ -1710,7 +1710,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaPositionDescriptor>(11, TestHelpers.RandomOcaPositionDescriptor)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaPositionDescriptor>(11, OCP1.EncodedLengthClass<OcaPositionDescriptor>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaPositionDescriptor>(11, OcaPositionDescriptor.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaPositionDescriptor>(11, OcaPositionDescriptor.OCP1Encoder)(buffer, 0, val);
 
@@ -1756,7 +1756,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaManagerDescriptor>(11, TestHelpers.RandomOcaManagerDescriptor)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaManagerDescriptor>(11, OCP1.EncodedLengthClass<OcaManagerDescriptor>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaManagerDescriptor>(11, OcaManagerDescriptor.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaManagerDescriptor>(11, OcaManagerDescriptor.OCP1Encoder)(buffer, 0, val);
 
@@ -1802,7 +1802,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaModelGUID>(11, TestHelpers.RandomOcaModelGUID)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaModelGUID>(11, OCP1.EncodedLengthClass<OcaModelGUID>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaModelGUID>(11, OcaModelGUID.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaModelGUID>(11, OcaModelGUID.OCP1Encoder)(buffer, 0, val);
 
@@ -1848,7 +1848,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaModelDescription>(11, TestHelpers.RandomOcaModelDescription)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaModelDescription>(11, OCP1.EncodedLengthClass<OcaModelDescription>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaModelDescription>(11, OcaModelDescription.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaModelDescription>(11, OcaModelDescription.OCP1Encoder)(buffer, 0, val);
 
@@ -1986,7 +1986,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaEvent>(11, TestHelpers.RandomOcaEvent)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaEvent>(11, OCP1.EncodedLengthClass<OcaEvent>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaEvent>(11, OcaEvent.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaEvent>(11, OcaEvent.OCP1Encoder)(buffer, 0, val);
 
@@ -2032,7 +2032,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaMethod>(11, TestHelpers.RandomOcaMethod)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaMethod>(11, OCP1.EncodedLengthClass<OcaMethod>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaMethod>(11, OcaMethod.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaMethod>(11, OcaMethod.OCP1Encoder)(buffer, 0, val);
 
@@ -2262,7 +2262,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaMediaConnectorStatus>(11, TestHelpers.RandomOcaMediaConnectorStatus)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaMediaConnectorStatus>(11, OCP1.EncodedLengthClass<OcaMediaConnectorStatus>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaMediaConnectorStatus>(11, OcaMediaConnectorStatus.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaMediaConnectorStatus>(11, OcaMediaConnectorStatus.OCP1Encoder)(buffer, 0, val);
 
@@ -2400,7 +2400,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaTaskStatus>(11, TestHelpers.RandomOcaTaskStatus)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaTaskStatus>(11, OCP1.EncodedLengthClass<OcaTaskStatus>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaTaskStatus>(11, OcaTaskStatus.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaTaskStatus>(11, OcaTaskStatus.OCP1Encoder)(buffer, 0, val);
 
@@ -2446,7 +2446,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaLibVolIdentifier>(11, TestHelpers.RandomOcaLibVolIdentifier)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaLibVolIdentifier>(11, OCP1.EncodedLengthClass<OcaLibVolIdentifier>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaLibVolIdentifier>(11, OcaLibVolIdentifier.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaLibVolIdentifier>(11, OcaLibVolIdentifier.OCP1Encoder)(buffer, 0, val);
 
@@ -2630,7 +2630,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaPortID>(11, TestHelpers.RandomOcaPortID)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaPortID>(11, OCP1.EncodedLengthClass<OcaPortID>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaPortID>(11, OcaPortID.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaPortID>(11, OcaPortID.OCP1Encoder)(buffer, 0, val);
 
@@ -2722,7 +2722,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaMediaConnection>(11, TestHelpers.RandomOcaMediaConnection)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaMediaConnection>(11, OCP1.EncodedLengthClass<OcaMediaConnection>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaMediaConnection>(11, OcaMediaConnection.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaMediaConnection>(11, OcaMediaConnection.OCP1Encoder)(buffer, 0, val);
 
@@ -2814,7 +2814,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaMediaCoding>(11, TestHelpers.RandomOcaMediaCoding)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaMediaCoding>(11, OCP1.EncodedLengthClass<OcaMediaCoding>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaMediaCoding>(11, OcaMediaCoding.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaMediaCoding>(11, OcaMediaCoding.OCP1Encoder)(buffer, 0, val);
 
@@ -2860,7 +2860,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaMediaSourceConnector>(11, TestHelpers.RandomOcaMediaSourceConnector)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaMediaSourceConnector>(11, OCP1.EncodedLengthClass<OcaMediaSourceConnector>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaMediaSourceConnector>(11, OcaMediaSourceConnector.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaMediaSourceConnector>(11, OcaMediaSourceConnector.OCP1Encoder)(buffer, 0, val);
 
@@ -2906,7 +2906,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaMediaSinkConnector>(11, TestHelpers.RandomOcaMediaSinkConnector)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaMediaSinkConnector>(11, OCP1.EncodedLengthClass<OcaMediaSinkConnector>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaMediaSinkConnector>(11, OcaMediaSinkConnector.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaMediaSinkConnector>(11, OcaMediaSinkConnector.OCP1Encoder)(buffer, 0, val);
 
@@ -3136,7 +3136,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaDBr>(11, TestHelpers.RandomOcaDBr)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaDBr>(11, OCP1.EncodedLengthClass<OcaDBr>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaDBr>(11, OcaDBr.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaDBr>(11, OcaDBr.OCP1Encoder)(buffer, 0, val);
 
@@ -3366,7 +3366,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaImpedance>(11, TestHelpers.RandomOcaImpedance)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaImpedance>(11, OCP1.EncodedLengthClass<OcaImpedance>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaImpedance>(11, OcaImpedance.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaImpedance>(11, OcaImpedance.OCP1Encoder)(buffer, 0, val);
 
@@ -3550,7 +3550,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaDelayValue>(11, TestHelpers.RandomOcaDelayValue)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaDelayValue>(11, OCP1.EncodedLengthClass<OcaDelayValue>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaDelayValue>(11, OcaDelayValue.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaDelayValue>(11, OcaDelayValue.OCP1Encoder)(buffer, 0, val);
 
@@ -3688,7 +3688,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaTransferFunction>(11, TestHelpers.RandomOcaTransferFunction)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaTransferFunction>(11, OCP1.EncodedLengthClass<OcaTransferFunction>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaTransferFunction>(11, OcaTransferFunction.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaTransferFunction>(11, OcaTransferFunction.OCP1Encoder)(buffer, 0, val);
 
@@ -3964,7 +3964,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaPilotToneDetectorSpec>(11, TestHelpers.RandomOcaPilotToneDetectorSpec)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaPilotToneDetectorSpec>(11, OCP1.EncodedLengthClass<OcaPilotToneDetectorSpec>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaPilotToneDetectorSpec>(11, OcaPilotToneDetectorSpec.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaPilotToneDetectorSpec>(11, OcaPilotToneDetectorSpec.OCP1Encoder)(buffer, 0, val);
 
@@ -4378,7 +4378,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaBlockMember>(11, TestHelpers.RandomOcaBlockMember)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaBlockMember>(11, OCP1.EncodedLengthClass<OcaBlockMember>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaBlockMember>(11, OcaBlockMember.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaBlockMember>(11, OcaBlockMember.OCP1Encoder)(buffer, 0, val);
 
@@ -4424,7 +4424,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaPort>(11, TestHelpers.RandomOcaPort)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaPort>(11, OCP1.EncodedLengthClass<OcaPort>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaPort>(11, OcaPort.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaPort>(11, OcaPort.OCP1Encoder)(buffer, 0, val);
 
@@ -4470,7 +4470,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaSignalPath>(11, TestHelpers.RandomOcaSignalPath)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaSignalPath>(11, OCP1.EncodedLengthClass<OcaSignalPath>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaSignalPath>(11, OcaSignalPath.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaSignalPath>(11, OcaSignalPath.OCP1Encoder)(buffer, 0, val);
 
@@ -4608,7 +4608,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaProtoObjectIdentification>(11, TestHelpers.RandomOcaProtoObjectIdentification)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaProtoObjectIdentification>(11, OCP1.EncodedLengthClass<OcaProtoObjectIdentification>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaProtoObjectIdentification>(11, OcaProtoObjectIdentification.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaProtoObjectIdentification>(11, OcaProtoObjectIdentification.OCP1Encoder)(buffer, 0, val);
 
@@ -4654,7 +4654,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaProtoPortID>(11, TestHelpers.RandomOcaProtoPortID)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaProtoPortID>(11, OCP1.EncodedLengthClass<OcaProtoPortID>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaProtoPortID>(11, OcaProtoPortID.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaProtoPortID>(11, OcaProtoPortID.OCP1Encoder)(buffer, 0, val);
 
@@ -4700,7 +4700,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaProtoPort>(11, TestHelpers.RandomOcaProtoPort)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaProtoPort>(11, OCP1.EncodedLengthClass<OcaProtoPort>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaProtoPort>(11, OcaProtoPort.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaProtoPort>(11, OcaProtoPort.OCP1Encoder)(buffer, 0, val);
 
@@ -4746,7 +4746,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaProtoSignalPath>(11, TestHelpers.RandomOcaProtoSignalPath)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaProtoSignalPath>(11, OCP1.EncodedLengthClass<OcaProtoSignalPath>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaProtoSignalPath>(11, OcaProtoSignalPath.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaProtoSignalPath>(11, OcaProtoSignalPath.OCP1Encoder)(buffer, 0, val);
 
@@ -4838,7 +4838,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaObjectSearchResult>(11, TestHelpers.RandomOcaObjectSearchResult)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaObjectSearchResult>(11, OCP1.EncodedLengthClass<OcaObjectSearchResult>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaObjectSearchResult>(11, OcaObjectSearchResult.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaObjectSearchResult>(11, OcaObjectSearchResult.OCP1Encoder)(buffer, 0, val);
 
@@ -4884,7 +4884,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaGrouperGroup>(11, TestHelpers.RandomOcaGrouperGroup)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaGrouperGroup>(11, OCP1.EncodedLengthClass<OcaGrouperGroup>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaGrouperGroup>(11, OcaGrouperGroup.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaGrouperGroup>(11, OcaGrouperGroup.OCP1Encoder)(buffer, 0, val);
 
@@ -4930,7 +4930,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaGrouperCitizen>(11, TestHelpers.RandomOcaGrouperCitizen)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaGrouperCitizen>(11, OCP1.EncodedLengthClass<OcaGrouperCitizen>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaGrouperCitizen>(11, OcaGrouperCitizen.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaGrouperCitizen>(11, OcaGrouperCitizen.OCP1Encoder)(buffer, 0, val);
 
@@ -4976,7 +4976,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaGrouperEnrollment>(11, TestHelpers.RandomOcaGrouperEnrollment)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaGrouperEnrollment>(11, OCP1.EncodedLengthClass<OcaGrouperEnrollment>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaGrouperEnrollment>(11, OcaGrouperEnrollment.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaGrouperEnrollment>(11, OcaGrouperEnrollment.OCP1Encoder)(buffer, 0, val);
 
@@ -5528,7 +5528,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaTimePTP>(11, TestHelpers.RandomOcaTimePTP)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaTimePTP>(11, OCP1.EncodedLengthClass<OcaTimePTP>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaTimePTP>(11, OcaTimePTP.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaTimePTP>(11, OcaTimePTP.OCP1Encoder)(buffer, 0, val);
 
@@ -5574,7 +5574,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaTask>(11, TestHelpers.RandomOcaTask)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaTask>(11, OCP1.EncodedLengthClass<OcaTask>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaTask>(11, OcaTask.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaTask>(11, OcaTask.OCP1Encoder)(buffer, 0, val);
 
@@ -5804,7 +5804,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaLibVolType>(11, TestHelpers.RandomOcaLibVolType)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaLibVolType>(11, OCP1.EncodedLengthClass<OcaLibVolType>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaLibVolType>(11, OcaLibVolType.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaLibVolType>(11, OcaLibVolType.OCP1Encoder)(buffer, 0, val);
 
@@ -5850,7 +5850,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaLibraryIdentifier>(11, TestHelpers.RandomOcaLibraryIdentifier)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaLibraryIdentifier>(11, OCP1.EncodedLengthClass<OcaLibraryIdentifier>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaLibraryIdentifier>(11, OcaLibraryIdentifier.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaLibraryIdentifier>(11, OcaLibraryIdentifier.OCP1Encoder)(buffer, 0, val);
 
@@ -5942,7 +5942,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaLibVolMetadata>(11, TestHelpers.RandomOcaLibVolMetadata)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaLibVolMetadata>(11, OCP1.EncodedLengthClass<OcaLibVolMetadata>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaLibVolMetadata>(11, OcaLibVolMetadata.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaLibVolMetadata>(11, OcaLibVolMetadata.OCP1Encoder)(buffer, 0, val);
 
@@ -5988,7 +5988,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaLibVol>(11, TestHelpers.RandomOcaLibVol)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaLibVol>(11, OCP1.EncodedLengthClass<OcaLibVol>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaLibVol>(11, OcaLibVol.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaLibVol>(11, OcaLibVol.OCP1Encoder)(buffer, 0, val);
 
@@ -6034,7 +6034,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaLibVolData_ParamSet>(11, TestHelpers.RandomOcaLibVolData_ParamSet)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaLibVolData_ParamSet>(11, OCP1.EncodedLengthClass<OcaLibVolData_ParamSet>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaLibVolData_ParamSet>(11, OcaLibVolData_ParamSet.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaLibVolData_ParamSet>(11, OcaLibVolData_ParamSet.OCP1Encoder)(buffer, 0, val);
 
@@ -6080,7 +6080,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaLibParamSetAssignment>(11, TestHelpers.RandomOcaLibParamSetAssignment)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaLibParamSetAssignment>(11, OCP1.EncodedLengthClass<OcaLibParamSetAssignment>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaLibParamSetAssignment>(11, OcaLibParamSetAssignment.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaLibParamSetAssignment>(11, OcaLibParamSetAssignment.OCP1Encoder)(buffer, 0, val);
 
@@ -6172,7 +6172,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaNetworkSystemInterfaceDescriptor>(11, TestHelpers.RandomOcaNetworkSystemInterfaceDescriptor)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaNetworkSystemInterfaceDescriptor>(11, OCP1.EncodedLengthClass<OcaNetworkSystemInterfaceDescriptor>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaNetworkSystemInterfaceDescriptor>(11, OcaNetworkSystemInterfaceDescriptor.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaNetworkSystemInterfaceDescriptor>(11, OcaNetworkSystemInterfaceDescriptor.OCP1Encoder)(buffer, 0, val);
 
@@ -6540,7 +6540,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaMediaClockRate>(11, TestHelpers.RandomOcaMediaClockRate)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaMediaClockRate>(11, OCP1.EncodedLengthClass<OcaMediaClockRate>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaMediaClockRate>(11, OcaMediaClockRate.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaMediaClockRate>(11, OcaMediaClockRate.OCP1Encoder)(buffer, 0, val);
 
@@ -6862,7 +6862,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaNetworkSystemInterfaceID>(11, TestHelpers.RandomOcaNetworkSystemInterfaceID)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaNetworkSystemInterfaceID>(11, OCP1.EncodedLengthClass<OcaNetworkSystemInterfaceID>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaNetworkSystemInterfaceID>(11, OcaNetworkSystemInterfaceID.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaNetworkSystemInterfaceID>(11, OcaNetworkSystemInterfaceID.OCP1Encoder)(buffer, 0, val);
 
@@ -6908,7 +6908,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaNetworkStatistics>(11, TestHelpers.RandomOcaNetworkStatistics)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaNetworkStatistics>(11, OCP1.EncodedLengthClass<OcaNetworkStatistics>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaNetworkStatistics>(11, OcaNetworkStatistics.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaNetworkStatistics>(11, OcaNetworkStatistics.OCP1Encoder)(buffer, 0, val);
 
@@ -6954,7 +6954,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaStreamConnectorIdentification>(11, TestHelpers.RandomOcaStreamConnectorIdentification)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaStreamConnectorIdentification>(11, OCP1.EncodedLengthClass<OcaStreamConnectorIdentification>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaStreamConnectorIdentification>(11, OcaStreamConnectorIdentification.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaStreamConnectorIdentification>(11, OcaStreamConnectorIdentification.OCP1Encoder)(buffer, 0, val);
 
@@ -7138,7 +7138,7 @@ public static class TestApp {
       byte[] buffer;
 
       val = TestHelpers.RandomArrayFixedLen<OcaStream>(11, TestHelpers.RandomOcaStream)(random);
-      len = OCP1.EncodedLengthArrayFixedLen<OcaStream>(11, OCP1.EncodedLengthClass<OcaStream>())(val);
+      len = OCP1.EncodedLengthArrayFixedLen<OcaStream>(11, OcaStream.OCP1EncodedLength)(val);
       buffer = new byte[len];
       end = OCP1.EncoderArrayFixedLen<OcaStream>(11, OcaStream.OCP1Encoder)(buffer, 0, val);
 

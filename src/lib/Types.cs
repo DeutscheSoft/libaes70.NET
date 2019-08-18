@@ -506,6 +506,11 @@ namespace DeusO.AES70 {
       return bytes;
     }
 
+    public static uint OCP1EncodedLength(OcaClassAuthorityID v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -663,6 +668,11 @@ namespace DeusO.AES70 {
       return 14;
     }
 
+    public static uint OCP1EncodedLength(OcaVersion v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -756,6 +766,11 @@ namespace DeusO.AES70 {
       return bytes;
     }
 
+    public static uint OCP1EncodedLength(OcaClassIdentification v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -845,6 +860,11 @@ namespace DeusO.AES70 {
       bytes += OCP1.EncodedLengthBlob(HostID);
       bytes += 4;
       return bytes;
+    }
+
+    public static uint OCP1EncodedLength(OcaOPath v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -938,6 +958,11 @@ namespace DeusO.AES70 {
       return bytes;
     }
 
+    public static uint OCP1EncodedLength(OcaObjectIdentification v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -1021,6 +1046,11 @@ namespace DeusO.AES70 {
     /// </summary>
     public uint OCP1EncodedLength() {
       return 4;
+    }
+
+    public static uint OCP1EncodedLength(OcaMethodID v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -1108,6 +1138,11 @@ namespace DeusO.AES70 {
       return 4;
     }
 
+    public static uint OCP1EncodedLength(OcaPropertyID v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -1191,6 +1226,11 @@ namespace DeusO.AES70 {
     /// </summary>
     public uint OCP1EncodedLength() {
       return 4;
+    }
+
+    public static uint OCP1EncodedLength(OcaEventID v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -1294,6 +1334,11 @@ namespace DeusO.AES70 {
       return 13;
     }
 
+    public static uint OCP1EncodedLength(OcaPropertyDescriptor v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -1383,6 +1428,11 @@ namespace DeusO.AES70 {
     /// </summary>
     public uint OCP1EncodedLength() {
       return 17;
+    }
+
+    public static uint OCP1EncodedLength(OcaProperty v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -1585,6 +1635,11 @@ namespace DeusO.AES70 {
       bytes += OCP1.EncodedLengthBlobFixedLen(3)(Authority);
       bytes += 4;
       return bytes;
+    }
+
+    public static uint OCP1EncodedLength(OcaGlobalTypeIdentifier v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -1860,6 +1915,11 @@ namespace DeusO.AES70 {
       return 27;
     }
 
+    public static uint OCP1EncodedLength(OcaPositionDescriptor v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -1967,6 +2027,11 @@ namespace DeusO.AES70 {
       bytes += OCP1.EncodedLengthArray<System.UInt16>(OCP1.EncodedLengthUInt16)(ClassID);
       bytes += 2;
       return bytes;
+    }
+
+    public static uint OCP1EncodedLength(OcaManagerDescriptor v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -2240,6 +2305,11 @@ namespace DeusO.AES70 {
       return bytes;
     }
 
+    public static uint OCP1EncodedLength(OcaModelGUID v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -2338,6 +2408,11 @@ namespace DeusO.AES70 {
       bytes += OCP1.EncodedLengthString(Name);
       bytes += OCP1.EncodedLengthString(Version);
       return bytes;
+    }
+
+    public static uint OCP1EncodedLength(OcaModelDescription v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -2557,6 +2632,11 @@ namespace DeusO.AES70 {
       return 8;
     }
 
+    public static uint OCP1EncodedLength(OcaEvent v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -2641,6 +2721,11 @@ namespace DeusO.AES70 {
     /// </summary>
     public uint OCP1EncodedLength() {
       return 8;
+    }
+
+    public static uint OCP1EncodedLength(OcaMethod v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -2971,6 +3056,11 @@ namespace DeusO.AES70 {
       return 5;
     }
 
+    public static uint OCP1EncodedLength(OcaMediaConnectorStatus v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -3158,6 +3248,11 @@ namespace DeusO.AES70 {
       return 7;
     }
 
+    public static uint OCP1EncodedLength(OcaTaskStatus v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -3240,6 +3335,11 @@ namespace DeusO.AES70 {
     /// </summary>
     public uint OCP1EncodedLength() {
       return 8;
+    }
+
+    public static uint OCP1EncodedLength(OcaLibVolIdentifier v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -3385,6 +3485,11 @@ namespace DeusO.AES70 {
     /// </summary>
     public uint OCP1EncodedLength() {
       return 3;
+    }
+
+    public static uint OCP1EncodedLength(OcaPortID v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -3570,6 +3675,11 @@ namespace DeusO.AES70 {
       return bytes;
     }
 
+    public static uint OCP1EncodedLength(OcaMediaConnection v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -3671,6 +3781,11 @@ namespace DeusO.AES70 {
       bytes += OCP1.EncodedLengthString(CodecParameters);
       bytes += 4;
       return bytes;
+    }
+
+    public static uint OCP1EncodedLength(OcaMediaCoding v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -3820,12 +3935,17 @@ namespace DeusO.AES70 {
       bytes += 2;
       bytes += OCP1.EncodedLengthString(IDExternal);
       bytes += Connection.OCP1EncodedLength();
-      bytes += OCP1.EncodedLengthArray<OcaMediaCoding>(OCP1.EncodedLengthClass<OcaMediaCoding>())(AvailableCodings);
+      bytes += OCP1.EncodedLengthArray<OcaMediaCoding>(OcaMediaCoding.OCP1EncodedLength)(AvailableCodings);
       bytes += 2;
       bytes += 2 + (uint)ChannelPinMap.Count * 5;
       bytes += 4;
       bytes += CurrentCoding.OCP1EncodedLength();
       return bytes;
+    }
+
+    public static uint OCP1EncodedLength(OcaMediaSourceConnector v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -3998,13 +4118,18 @@ namespace DeusO.AES70 {
       bytes += 2;
       bytes += OCP1.EncodedLengthString(IDExternal);
       bytes += Connection.OCP1EncodedLength();
-      bytes += OCP1.EncodedLengthArray<OcaMediaCoding>(OCP1.EncodedLengthClass<OcaMediaCoding>())(AvailableCodings);
+      bytes += OCP1.EncodedLengthArray<OcaMediaCoding>(OcaMediaCoding.OCP1EncodedLength)(AvailableCodings);
       bytes += 2;
-      bytes += OCP1.EncodedLengthMultiMap<System.UInt16, OcaPortID>(OCP1.EncodedLengthUInt16, OCP1.EncodedLengthClass<OcaPortID>())(ChannelPinMap);
+      bytes += OCP1.EncodedLengthMultiMap<System.UInt16, OcaPortID>(OCP1.EncodedLengthUInt16, OcaPortID.OCP1EncodedLength)(ChannelPinMap);
       bytes += 4;
       bytes += 4;
       bytes += CurrentCoding.OCP1EncodedLength();
       return bytes;
+    }
+
+    public static uint OCP1EncodedLength(OcaMediaSinkConnector v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -4328,6 +4453,11 @@ namespace DeusO.AES70 {
       return 8;
     }
 
+    public static uint OCP1EncodedLength(OcaDBr v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -4416,6 +4546,11 @@ namespace DeusO.AES70 {
     /// </summary>
     public uint OCP1EncodedLength() {
       return 8;
+    }
+
+    public static uint OCP1EncodedLength(OcaImpedance v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -4693,6 +4828,11 @@ namespace DeusO.AES70 {
       return 5;
     }
 
+    public static uint OCP1EncodedLength(OcaDelayValue v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -4790,6 +4930,11 @@ namespace DeusO.AES70 {
       bytes += 2 + (uint)Amplitude.Length * 4;
       bytes += 2 + (uint)Phase.Length * 4;
       return bytes;
+    }
+
+    public static uint OCP1EncodedLength(OcaTransferFunction v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -5190,6 +5335,11 @@ namespace DeusO.AES70 {
     /// </summary>
     public uint OCP1EncodedLength() {
       return 16;
+    }
+
+    public static uint OCP1EncodedLength(OcaPilotToneDetectorSpec v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -5780,6 +5930,11 @@ namespace DeusO.AES70 {
       return bytes;
     }
 
+    public static uint OCP1EncodedLength(OcaBlockMember v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -5880,6 +6035,11 @@ namespace DeusO.AES70 {
       return bytes;
     }
 
+    public static uint OCP1EncodedLength(OcaPort v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -5969,6 +6129,11 @@ namespace DeusO.AES70 {
       bytes += SourcePort.OCP1EncodedLength();
       bytes += SinkPort.OCP1EncodedLength();
       return bytes;
+    }
+
+    public static uint OCP1EncodedLength(OcaSignalPath v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -6062,6 +6227,11 @@ namespace DeusO.AES70 {
       return bytes;
     }
 
+    public static uint OCP1EncodedLength(OcaProtoObjectIdentification v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -6146,6 +6316,11 @@ namespace DeusO.AES70 {
     /// </summary>
     public uint OCP1EncodedLength() {
       return 3;
+    }
+
+    public static uint OCP1EncodedLength(OcaProtoPortID v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -6250,6 +6425,11 @@ namespace DeusO.AES70 {
       return bytes;
     }
 
+    public static uint OCP1EncodedLength(OcaProtoPort v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -6339,6 +6519,11 @@ namespace DeusO.AES70 {
       bytes += SourceProtoPort.OCP1EncodedLength();
       bytes += SinkProtoPort.OCP1EncodedLength();
       return bytes;
+    }
+
+    public static uint OCP1EncodedLength(OcaProtoSignalPath v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -6459,6 +6644,11 @@ namespace DeusO.AES70 {
       bytes += OCP1.EncodedLengthString(Role);
       bytes += OCP1.EncodedLengthString(Label);
       return bytes;
+    }
+
+    public static uint OCP1EncodedLength(OcaObjectSearchResult v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -6667,6 +6857,11 @@ namespace DeusO.AES70 {
       return bytes;
     }
 
+    public static uint OCP1EncodedLength(OcaGrouperGroup v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -6769,6 +6964,11 @@ namespace DeusO.AES70 {
       return bytes;
     }
 
+    public static uint OCP1EncodedLength(OcaGrouperCitizen v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -6853,6 +7053,11 @@ namespace DeusO.AES70 {
     /// </summary>
     public uint OCP1EncodedLength() {
       return 4;
+    }
+
+    public static uint OCP1EncodedLength(OcaGrouperEnrollment v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -7535,6 +7740,11 @@ namespace DeusO.AES70 {
       return 13;
     }
 
+    public static uint OCP1EncodedLength(OcaTimePTP v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -7699,6 +7909,11 @@ namespace DeusO.AES70 {
       bytes += 13;
       bytes += OCP1.EncodedLengthBlob(ApplicationSpecificParameters);
       return bytes;
+    }
+
+    public static uint OCP1EncodedLength(OcaTask v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -8090,6 +8305,11 @@ namespace DeusO.AES70 {
       return bytes;
     }
 
+    public static uint OCP1EncodedLength(OcaLibVolType v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -8179,6 +8399,11 @@ namespace DeusO.AES70 {
       bytes += Type.OCP1EncodedLength();
       bytes += 4;
       return bytes;
+    }
+
+    public static uint OCP1EncodedLength(OcaLibraryIdentifier v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -8372,6 +8597,11 @@ namespace DeusO.AES70 {
       return bytes;
     }
 
+    public static uint OCP1EncodedLength(OcaLibVolMetadata v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -8466,6 +8696,11 @@ namespace DeusO.AES70 {
       bytes += Metadata.OCP1EncodedLength();
       bytes += OCP1.EncodedLengthBlob(Data);
       return bytes;
+    }
+
+    public static uint OCP1EncodedLength(OcaLibVol v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -8566,6 +8801,11 @@ namespace DeusO.AES70 {
       return bytes;
     }
 
+    public static uint OCP1EncodedLength(OcaLibVolData_ParamSet v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -8648,6 +8888,11 @@ namespace DeusO.AES70 {
     /// </summary>
     public uint OCP1EncodedLength() {
       return 12;
+    }
+
+    public static uint OCP1EncodedLength(OcaLibParamSetAssignment v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -8808,6 +9053,11 @@ namespace DeusO.AES70 {
       bytes += OCP1.EncodedLengthBlob(SystemInterfaceParameters);
       bytes += OCP1.EncodedLengthBlob(MyNetworkAddress);
       return bytes;
+    }
+
+    public static uint OCP1EncodedLength(OcaNetworkSystemInterfaceDescriptor v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -9356,6 +9606,11 @@ namespace DeusO.AES70 {
       return 16;
     }
 
+    public static uint OCP1EncodedLength(OcaMediaClockRate v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -9729,6 +9984,11 @@ namespace DeusO.AES70 {
       return bytes;
     }
 
+    public static uint OCP1EncodedLength(OcaNetworkSystemInterfaceID v)
+    {
+      return v.OCP1EncodedLength();
+    }
+
     /// <summary>
     /// Encode this object.
     /// </summary>
@@ -9810,6 +10070,11 @@ namespace DeusO.AES70 {
     /// </summary>
     public uint OCP1EncodedLength() {
       return 8;
+    }
+
+    public static uint OCP1EncodedLength(OcaNetworkStatistics v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -9937,6 +10202,11 @@ namespace DeusO.AES70 {
       bytes += OCP1.EncodedLengthBlob(NodeID);
       bytes += OCP1.EncodedLengthBlob(StreamConnectorID);
       return bytes;
+    }
+
+    public static uint OCP1EncodedLength(OcaStreamConnectorIdentification v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>
@@ -10251,6 +10521,11 @@ namespace DeusO.AES70 {
       bytes += OCP1.EncodedLengthBlob(StreamParameters);
       bytes += 1;
       return bytes;
+    }
+
+    public static uint OCP1EncodedLength(OcaStream v)
+    {
+      return v.OCP1EncodedLength();
     }
 
     /// <summary>

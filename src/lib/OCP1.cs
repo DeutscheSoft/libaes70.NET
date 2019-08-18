@@ -555,15 +555,6 @@ namespace DeusO.AES70 {
     }
 
     /// <summary>
-    /// Returns the length of the encoding of a <c>Class</c>.
-    /// </summary>
-    public static EncodedLengthFunc<T> EncodedLengthClass<T>()
-      where T : IDataType
-    {
-      return (T v) => v.OCP1EncodedLength();
-    }
-
-    /// <summary>
     /// Returns the length of the encoding of an <c>Array</c>.
     /// </summary>
     public static EncodedLengthFunc<T[]> EncodedLengthArray<T>(

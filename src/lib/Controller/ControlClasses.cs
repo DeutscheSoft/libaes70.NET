@@ -29989,7 +29989,7 @@ namespace DeusO.AES70.Controller {
         uint bytes = 0;
 
         bytes += 2;
-        bytes += OCP1.EncodedLengthMultiMap<System.UInt16, OcaPortID>(OCP1.EncodedLengthUInt16, OCP1.EncodedLengthClass<OcaPortID>())(ChannelPinMap);
+        bytes += OCP1.EncodedLengthMultiMap<System.UInt16, OcaPortID>(OCP1.EncodedLengthUInt16, OcaPortID.OCP1EncodedLength)(ChannelPinMap);
 
         byte[] buffer = new byte[bytes];
         uint pos = 0;
@@ -30947,7 +30947,7 @@ namespace DeusO.AES70.Controller {
       {
         uint bytes = 0;
 
-        bytes += OCP1.EncodedLengthArray<OcaNetworkSystemInterfaceDescriptor>(OCP1.EncodedLengthClass<OcaNetworkSystemInterfaceDescriptor>())(Descriptors);
+        bytes += OCP1.EncodedLengthArray<OcaNetworkSystemInterfaceDescriptor>(OcaNetworkSystemInterfaceDescriptor.OCP1EncodedLength)(Descriptors);
 
         byte[] buffer = new byte[bytes];
         uint pos = 0;
@@ -38163,7 +38163,7 @@ namespace DeusO.AES70.Controller {
       {
         uint bytes = 0;
 
-        bytes += OCP1.EncodedLengthArray<OcaNetworkSystemInterfaceID>(OCP1.EncodedLengthClass<OcaNetworkSystemInterfaceID>())(Interfaces);
+        bytes += OCP1.EncodedLengthArray<OcaNetworkSystemInterfaceID>(OcaNetworkSystemInterfaceID.OCP1EncodedLength)(Interfaces);
 
         byte[] buffer = new byte[bytes];
         uint pos = 0;
@@ -39345,7 +39345,7 @@ namespace DeusO.AES70.Controller {
       {
         uint bytes = 0;
 
-        bytes += OCP1.EncodedLengthArray<OcaNetworkSystemInterfaceID>(OCP1.EncodedLengthClass<OcaNetworkSystemInterfaceID>())(Interfaces);
+        bytes += OCP1.EncodedLengthArray<OcaNetworkSystemInterfaceID>(OcaNetworkSystemInterfaceID.OCP1EncodedLength)(Interfaces);
 
         byte[] buffer = new byte[bytes];
         uint pos = 0;
