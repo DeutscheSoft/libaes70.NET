@@ -750,7 +750,7 @@ namespace DeusO.AES70 {
                                   out OcaClassIdentification v) {
       System.UInt16[] ClassID;
       System.UInt16 ClassVersion;
-      pos = OCP1.DecoderArray<System.UInt16>(OCP1.DecodeUInt16)(buffer, pos, out ClassID);
+      pos = OCP1.DecodeArray<System.UInt16>(buffer, pos, out ClassID, OCP1.DecodeUInt16);
       pos = OCP1.DecodeUInt16(buffer, pos, out ClassVersion);
       v = new OcaClassIdentification(ClassID, ClassVersion);
       return pos;
@@ -2011,7 +2011,7 @@ namespace DeusO.AES70 {
       System.UInt16 ClassVersion;
       pos = OCP1.DecodeUInt32(buffer, pos, out ObjectNumber);
       pos = OCP1.DecodeString(buffer, pos, out Name);
-      pos = OCP1.DecoderArray<System.UInt16>(OCP1.DecodeUInt16)(buffer, pos, out ClassID);
+      pos = OCP1.DecodeArray<System.UInt16>(buffer, pos, out ClassID, OCP1.DecodeUInt16);
       pos = OCP1.DecodeUInt16(buffer, pos, out ClassVersion);
       v = new OcaManagerDescriptor(ObjectNumber, Name, ClassID, ClassVersion);
       return pos;
@@ -3918,7 +3918,7 @@ namespace DeusO.AES70 {
       pos = OCP1.DecodeUInt16(buffer, pos, out IDInternal);
       pos = OCP1.DecodeString(buffer, pos, out IDExternal);
       pos = OcaMediaConnection.OCP1Decode(buffer, pos, out Connection);
-      pos = OCP1.DecoderArray<OcaMediaCoding>(OcaMediaCoding.OCP1Decode)(buffer, pos, out AvailableCodings);
+      pos = OCP1.DecodeArray<OcaMediaCoding>(buffer, pos, out AvailableCodings, OcaMediaCoding.OCP1Decode);
       pos = OCP1.DecodeUInt16(buffer, pos, out PinCount);
       pos = OCP1.DecoderMap<System.UInt16, OcaPortID>(OCP1.DecodeUInt16, OcaPortID.OCP1Decode)(buffer, pos, out ChannelPinMap);
       pos = OCP1.DecodeSingle(buffer, pos, out AlignmentLevel);
@@ -4100,7 +4100,7 @@ namespace DeusO.AES70 {
       pos = OCP1.DecodeUInt16(buffer, pos, out IDInternal);
       pos = OCP1.DecodeString(buffer, pos, out IDExternal);
       pos = OcaMediaConnection.OCP1Decode(buffer, pos, out Connection);
-      pos = OCP1.DecoderArray<OcaMediaCoding>(OcaMediaCoding.OCP1Decode)(buffer, pos, out AvailableCodings);
+      pos = OCP1.DecodeArray<OcaMediaCoding>(buffer, pos, out AvailableCodings, OcaMediaCoding.OCP1Decode);
       pos = OCP1.DecodeUInt16(buffer, pos, out PinCount);
       pos = OCP1.DecoderMultiMap<System.UInt16, OcaPortID>(OCP1.DecodeUInt16, OcaPortID.OCP1Decode)(buffer, pos, out ChannelPinMap);
       pos = OCP1.DecodeSingle(buffer, pos, out AlignmentLevel);
@@ -4914,9 +4914,9 @@ namespace DeusO.AES70 {
       System.Single[] Frequency;
       System.Single[] Amplitude;
       System.Single[] Phase;
-      pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(buffer, pos, out Frequency);
-      pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(buffer, pos, out Amplitude);
-      pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(buffer, pos, out Phase);
+      pos = OCP1.DecodeArray<System.Single>(buffer, pos, out Frequency, OCP1.DecodeSingle);
+      pos = OCP1.DecodeArray<System.Single>(buffer, pos, out Amplitude, OCP1.DecodeSingle);
+      pos = OCP1.DecodeArray<System.Single>(buffer, pos, out Phase, OCP1.DecodeSingle);
       v = new OcaTransferFunction(Frequency, Amplitude, Phase);
       return pos;
     }
@@ -6626,7 +6626,7 @@ namespace DeusO.AES70 {
       System.String Label;
       pos = OCP1.DecodeUInt32(buffer, pos, out ONo);
       pos = OcaClassIdentification.OCP1Decode(buffer, pos, out ClassIdentification);
-      pos = OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(buffer, pos, out ContainerPath);
+      pos = OCP1.DecodeArray<System.UInt32>(buffer, pos, out ContainerPath, OCP1.DecodeUInt32);
       pos = OCP1.DecodeString(buffer, pos, out Role);
       pos = OCP1.DecodeString(buffer, pos, out Label);
       v = new OcaObjectSearchResult(ONo, ClassIdentification, ContainerPath, Role, Label);
@@ -6640,7 +6640,7 @@ namespace DeusO.AES70 {
       uint bytes = 0;
       bytes += 4;
       bytes += ClassIdentification.OCP1EncodedLength();
-      bytes += OCP1.EncodedLengthArray<System.UInt32>(OCP1.EncodedLengthUInt32)(ContainerPath);
+      bytes += 2 + (uint)ContainerPath.Length * 4;
       bytes += OCP1.EncodedLengthString(Role);
       bytes += OCP1.EncodedLengthString(Label);
       return bytes;

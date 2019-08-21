@@ -712,7 +712,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaPort[] OcaPorts;
-      OCP1.DecoderArray<OcaPort>(OcaPort.OCP1Decode)(response.parameters.data, 0, out OcaPorts);
+      OCP1.DecodeArray<OcaPort>(response.parameters.data, 0, out OcaPorts, OcaPort.OCP1Decode);
       return OcaPorts;
     }
 
@@ -1059,9 +1059,9 @@ namespace DeusO.AES70.Controller {
             count = 2;
 
           if (count == 0) break;
-          pos = OCP1.DecoderArray<System.String>(OCP1.DecodeString)(p.data, pos, out NamePath);
+          pos = OCP1.DecodeArray<System.String>(p.data, pos, out NamePath, OCP1.DecodeString);
           if (count == 1) break;
-          pos = OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(p.data, pos, out ONoPath);
+          pos = OCP1.DecodeArray<System.UInt32>(p.data, pos, out ONoPath, OCP1.DecodeUInt32);
         } while (false);
 
         return new Arguments<System.String[], System.UInt32[]>(count, NamePath, ONoPath);
@@ -1962,7 +1962,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       System.String[] Names;
-      OCP1.DecoderArray<System.String>(OCP1.DecodeString)(response.parameters.data, 0, out Names);
+      OCP1.DecodeArray<System.String>(response.parameters.data, 0, out Names, OCP1.DecodeString);
       return Names;
     }
 
@@ -2137,7 +2137,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       System.Boolean[] enableds;
-      OCP1.DecoderArray<System.Boolean>(OCP1.DecodeBoolean)(response.parameters.data, 0, out enableds);
+      OCP1.DecodeArray<System.Boolean>(response.parameters.data, 0, out enableds, OCP1.DecodeBoolean);
       return enableds;
     }
 
@@ -5265,9 +5265,9 @@ namespace DeusO.AES70.Controller {
             count = 2;
 
           if (count == 0) break;
-          pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out A);
+          pos = OCP1.DecodeArray<System.Single>(p.data, pos, out A, OCP1.DecodeSingle);
           if (count == 1) break;
-          pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out B);
+          pos = OCP1.DecodeArray<System.Single>(p.data, pos, out B, OCP1.DecodeSingle);
         } while (false);
 
         return new Arguments<System.Single[], System.Single[]>(count, A, B);
@@ -5718,7 +5718,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       System.Single[] Coefficients;
-      OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(response.parameters.data, 0, out Coefficients);
+      OCP1.DecodeArray<System.Single>(response.parameters.data, 0, out Coefficients, OCP1.DecodeSingle);
       return Coefficients;
     }
 
@@ -8778,7 +8778,7 @@ namespace DeusO.AES70.Controller {
             count = 3;
 
           if (count == 0) break;
-          pos = OCP1.DecoderArray<OcaDBr>(OcaDBr.OCP1Decode)(p.data, pos, out Threshold);
+          pos = OCP1.DecodeArray<OcaDBr>(p.data, pos, out Threshold, OcaDBr.OCP1Decode);
           if (count == 1) break;
           pos = OCP1.DecodeSingle(p.data, pos, out minThreshold);
           if (count == 2) break;
@@ -8878,11 +8878,11 @@ namespace DeusO.AES70.Controller {
             count = 3;
 
           if (count == 0) break;
-          pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out slope);
+          pos = OCP1.DecodeArray<System.Single>(p.data, pos, out slope, OCP1.DecodeSingle);
           if (count == 1) break;
-          pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out minSlope);
+          pos = OCP1.DecodeArray<System.Single>(p.data, pos, out minSlope, OCP1.DecodeSingle);
           if (count == 2) break;
-          pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out maxSlope);
+          pos = OCP1.DecodeArray<System.Single>(p.data, pos, out maxSlope, OCP1.DecodeSingle);
         } while (false);
 
         return new Arguments<System.Single[], System.Single[], System.Single[]>(count, slope, minSlope, maxSlope);
@@ -8978,11 +8978,11 @@ namespace DeusO.AES70.Controller {
             count = 3;
 
           if (count == 0) break;
-          pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out parameter);
+          pos = OCP1.DecodeArray<System.Single>(p.data, pos, out parameter, OCP1.DecodeSingle);
           if (count == 1) break;
-          pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out minParameter);
+          pos = OCP1.DecodeArray<System.Single>(p.data, pos, out minParameter, OCP1.DecodeSingle);
           if (count == 2) break;
-          pos = OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(p.data, pos, out maxParameter);
+          pos = OCP1.DecodeArray<System.Single>(p.data, pos, out maxParameter, OCP1.DecodeSingle);
         } while (false);
 
         return new Arguments<System.Single[], System.Single[], System.Single[]>(count, parameter, minParameter, maxParameter);
@@ -20247,7 +20247,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaObjectIdentification[] Members;
-      OCP1.DecoderArray<OcaObjectIdentification>(OcaObjectIdentification.OCP1Decode)(response.parameters.data, 0, out Members);
+      OCP1.DecodeArray<OcaObjectIdentification>(response.parameters.data, 0, out Members, OcaObjectIdentification.OCP1Decode);
       return Members;
     }
 
@@ -20291,7 +20291,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaBlockMember[] Members;
-      OCP1.DecoderArray<OcaBlockMember>(OcaBlockMember.OCP1Decode)(response.parameters.data, 0, out Members);
+      OCP1.DecodeArray<OcaBlockMember>(response.parameters.data, 0, out Members, OcaBlockMember.OCP1Decode);
       return Members;
     }
 
@@ -20774,7 +20774,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaObjectSearchResult[] Result;
-      OCP1.DecoderArray<OcaObjectSearchResult>(OcaObjectSearchResult.OCP1Decode)(response.parameters.data, 0, out Result);
+      OCP1.DecodeArray<OcaObjectSearchResult>(response.parameters.data, 0, out Result, OcaObjectSearchResult.OCP1Decode);
       return Result;
     }
 
@@ -20833,7 +20833,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaObjectSearchResult[] Result;
-      OCP1.DecoderArray<OcaObjectSearchResult>(OcaObjectSearchResult.OCP1Decode)(response.parameters.data, 0, out Result);
+      OCP1.DecodeArray<OcaObjectSearchResult>(response.parameters.data, 0, out Result, OcaObjectSearchResult.OCP1Decode);
       return Result;
     }
 
@@ -20887,7 +20887,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaObjectSearchResult[] Result;
-      OCP1.DecoderArray<OcaObjectSearchResult>(OcaObjectSearchResult.OCP1Decode)(response.parameters.data, 0, out Result);
+      OCP1.DecodeArray<OcaObjectSearchResult>(response.parameters.data, 0, out Result, OcaObjectSearchResult.OCP1Decode);
       return Result;
     }
 
@@ -20945,7 +20945,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaObjectSearchResult[] Result;
-      OCP1.DecoderArray<OcaObjectSearchResult>(OcaObjectSearchResult.OCP1Decode)(response.parameters.data, 0, out Result);
+      OCP1.DecodeArray<OcaObjectSearchResult>(response.parameters.data, 0, out Result, OcaObjectSearchResult.OCP1Decode);
       return Result;
     }
 
@@ -21295,7 +21295,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaProtoPort[] Ports;
-      OCP1.DecoderArray<OcaProtoPort>(OcaProtoPort.OCP1Decode)(response.parameters.data, 0, out Ports);
+      OCP1.DecodeArray<OcaProtoPort>(response.parameters.data, 0, out Ports, OcaProtoPort.OCP1Decode);
       return Ports;
     }
 
@@ -21432,7 +21432,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaProtoObjectIdentification[] Members;
-      OCP1.DecoderArray<OcaProtoObjectIdentification>(OcaProtoObjectIdentification.OCP1Decode)(response.parameters.data, 0, out Members);
+      OCP1.DecodeArray<OcaProtoObjectIdentification>(response.parameters.data, 0, out Members, OcaProtoObjectIdentification.OCP1Decode);
       return Members;
     }
 
@@ -22995,7 +22995,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaGrouperGroup[] GroupList;
-      OCP1.DecoderArray<OcaGrouperGroup>(OcaGrouperGroup.OCP1Decode)(response.parameters.data, 0, out GroupList);
+      OCP1.DecodeArray<OcaGrouperGroup>(response.parameters.data, 0, out GroupList, OcaGrouperGroup.OCP1Decode);
       return GroupList;
     }
 
@@ -23177,7 +23177,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaGrouperCitizen[] List;
-      OCP1.DecoderArray<OcaGrouperCitizen>(OcaGrouperCitizen.OCP1Decode)(response.parameters.data, 0, out List);
+      OCP1.DecodeArray<OcaGrouperCitizen>(response.parameters.data, 0, out List, OcaGrouperCitizen.OCP1Decode);
       return List;
     }
 
@@ -23322,7 +23322,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaGrouperCitizen[] Members;
-      OCP1.DecoderArray<OcaGrouperCitizen>(OcaGrouperCitizen.OCP1Decode)(response.parameters.data, 0, out Members);
+      OCP1.DecodeArray<OcaGrouperCitizen>(response.parameters.data, 0, out Members, OcaGrouperCitizen.OCP1Decode);
       return Members;
     }
 
@@ -26730,7 +26730,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       System.Double[] Observation;
-      OCP1.DecoderArray<System.Double>(OCP1.DecodeDouble)(response.parameters.data, 0, out Observation);
+      OCP1.DecodeArray<System.Double>(response.parameters.data, 0, out Observation, OCP1.DecodeDouble);
       return Observation;
     }
 
@@ -26821,7 +26821,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaProperty[] property;
-      OCP1.DecoderArray<OcaProperty>(OcaProperty.OCP1Decode)(response.parameters.data, 0, out property);
+      OCP1.DecodeArray<OcaProperty>(response.parameters.data, 0, out property, OcaProperty.OCP1Decode);
       return property;
     }
 
@@ -27314,7 +27314,7 @@ namespace DeusO.AES70.Controller {
       OcaEvent Event;
       System.Double[] Reading;
       pos = OcaEvent.OCP1Decode(p.data, pos, out Event);
-      pos = OCP1.DecoderArray<System.Double>(OCP1.DecodeDouble)(p.data, pos, out Reading);
+      pos = OCP1.DecodeArray<System.Double>(p.data, pos, out Reading, OCP1.DecodeDouble);
 
       handler(this, new Tuple<OcaEvent, System.Double[]>(Event, Reading));
     }
@@ -29228,9 +29228,9 @@ namespace DeusO.AES70.Controller {
             count = 2;
 
           if (count == 0) break;
-          pos = OCP1.DecoderArray<System.String>(OCP1.DecodeString)(p.data, pos, out NamePath);
+          pos = OCP1.DecodeArray<System.String>(p.data, pos, out NamePath, OCP1.DecodeString);
           if (count == 1) break;
-          pos = OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(p.data, pos, out ONoPath);
+          pos = OCP1.DecodeArray<System.UInt32>(p.data, pos, out ONoPath, OCP1.DecodeUInt32);
         } while (false);
 
         return new Arguments<System.String[], System.UInt32[]>(count, NamePath, ONoPath);
@@ -29667,7 +29667,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaPort[] OcaPorts;
-      OCP1.DecoderArray<OcaPort>(OcaPort.OCP1Decode)(response.parameters.data, 0, out OcaPorts);
+      OCP1.DecodeArray<OcaPort>(response.parameters.data, 0, out OcaPorts, OcaPort.OCP1Decode);
       return OcaPorts;
     }
 
@@ -29963,7 +29963,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaMediaSourceConnector[] Connectors;
-      OCP1.DecoderArray<OcaMediaSourceConnector>(OcaMediaSourceConnector.OCP1Decode)(response.parameters.data, 0, out Connectors);
+      OCP1.DecodeArray<OcaMediaSourceConnector>(response.parameters.data, 0, out Connectors, OcaMediaSourceConnector.OCP1Decode);
       return Connectors;
     }
 
@@ -30055,7 +30055,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaMediaSinkConnector[] Connectors;
-      OCP1.DecoderArray<OcaMediaSinkConnector>(OcaMediaSinkConnector.OCP1Decode)(response.parameters.data, 0, out Connectors);
+      OCP1.DecodeArray<OcaMediaSinkConnector>(response.parameters.data, 0, out Connectors, OcaMediaSinkConnector.OCP1Decode);
       return Connectors;
     }
 
@@ -30146,7 +30146,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaMediaConnectorStatus[] Statuses;
-      OCP1.DecoderArray<OcaMediaConnectorStatus>(OcaMediaConnectorStatus.OCP1Decode)(response.parameters.data, 0, out Statuses);
+      OCP1.DecodeArray<OcaMediaConnectorStatus>(response.parameters.data, 0, out Statuses, OcaMediaConnectorStatus.OCP1Decode);
       return Statuses;
     }
 
@@ -31379,7 +31379,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaNetworkSystemInterfaceDescriptor[] SystemInterfaces;
-      OCP1.DecoderArray<OcaNetworkSystemInterfaceDescriptor>(OcaNetworkSystemInterfaceDescriptor.OCP1Decode)(response.parameters.data, 0, out SystemInterfaces);
+      OCP1.DecodeArray<OcaNetworkSystemInterfaceDescriptor>(response.parameters.data, 0, out SystemInterfaces, OcaNetworkSystemInterfaceDescriptor.OCP1Decode);
       return SystemInterfaces;
     }
 
@@ -31596,9 +31596,9 @@ namespace DeusO.AES70.Controller {
             count = 2;
 
           if (count == 0) break;
-          pos = OCP1.DecoderArray<System.String>(OCP1.DecodeString)(p.data, pos, out NamePath);
+          pos = OCP1.DecodeArray<System.String>(p.data, pos, out NamePath, OCP1.DecodeString);
           if (count == 1) break;
-          pos = OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(p.data, pos, out ONoPath);
+          pos = OCP1.DecodeArray<System.UInt32>(p.data, pos, out ONoPath, OCP1.DecodeUInt32);
         } while (false);
 
         return new Arguments<System.String[], System.UInt32[]>(count, NamePath, ONoPath);
@@ -32573,7 +32573,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaManagerDescriptor[] Managers;
-      OCP1.DecoderArray<OcaManagerDescriptor>(OcaManagerDescriptor.OCP1Decode)(response.parameters.data, 0, out Managers);
+      OCP1.DecodeArray<OcaManagerDescriptor>(response.parameters.data, 0, out Managers, OcaManagerDescriptor.OCP1Decode);
       return Managers;
     }
 
@@ -33261,7 +33261,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaVersion[] componentVersions;
-      OCP1.DecoderArray<OcaVersion>(OcaVersion.OCP1Decode)(response.parameters.data, 0, out componentVersions);
+      OCP1.DecodeArray<OcaVersion>(response.parameters.data, 0, out componentVersions, OcaVersion.OCP1Decode);
       return componentVersions;
     }
 
@@ -34192,7 +34192,7 @@ namespace DeusO.AES70.Controller {
       uint pos = 0;
 
       System.UInt32[] objectList;
-      pos = OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(p.data, pos, out objectList);
+      pos = OCP1.DecodeArray<System.UInt32>(p.data, pos, out objectList, OCP1.DecodeUInt32);
 
       handler(this, new Tuple<System.UInt32[]>(objectList));
     }
@@ -34471,7 +34471,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       System.UInt32[] psuList;
-      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out psuList);
+      OCP1.DecodeArray<System.UInt32>(response.parameters.data, 0, out psuList, OCP1.DecodeUInt32);
       return psuList;
     }
 
@@ -34511,7 +34511,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       System.UInt32[] psuList;
-      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out psuList);
+      OCP1.DecodeArray<System.UInt32>(response.parameters.data, 0, out psuList, OCP1.DecodeUInt32);
       return psuList;
     }
 
@@ -34829,7 +34829,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       System.UInt32[] Networks;
-      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out Networks);
+      OCP1.DecodeArray<System.UInt32>(response.parameters.data, 0, out Networks, OCP1.DecodeUInt32);
       return Networks;
     }
 
@@ -34873,7 +34873,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       System.UInt32[] StreamNetworks;
-      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out StreamNetworks);
+      OCP1.DecodeArray<System.UInt32>(response.parameters.data, 0, out StreamNetworks, OCP1.DecodeUInt32);
       return StreamNetworks;
     }
 
@@ -34917,7 +34917,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       System.UInt32[] ControlNetworks;
-      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out ControlNetworks);
+      OCP1.DecodeArray<System.UInt32>(response.parameters.data, 0, out ControlNetworks, OCP1.DecodeUInt32);
       return ControlNetworks;
     }
 
@@ -34961,7 +34961,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       System.UInt32[] MediaTransportNetworks;
-      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out MediaTransportNetworks);
+      OCP1.DecodeArray<System.UInt32>(response.parameters.data, 0, out MediaTransportNetworks, OCP1.DecodeUInt32);
       return MediaTransportNetworks;
     }
 
@@ -35188,7 +35188,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       System.UInt32[] Clocks;
-      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out Clocks);
+      OCP1.DecodeArray<System.UInt32>(response.parameters.data, 0, out Clocks, OCP1.DecodeUInt32);
       return Clocks;
     }
 
@@ -35232,7 +35232,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaMediaClockType[] MediaClockTypes;
-      OCP1.DecoderArray<OcaMediaClockType>(EncodersOcaMediaClockType.OCP1Decode)(response.parameters.data, 0, out MediaClockTypes);
+      OCP1.DecodeArray<OcaMediaClockType>(response.parameters.data, 0, out MediaClockTypes, EncodersOcaMediaClockType.OCP1Decode);
       return MediaClockTypes;
     }
 
@@ -35276,7 +35276,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       System.UInt32[] Clocks;
-      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out Clocks);
+      OCP1.DecodeArray<System.UInt32>(response.parameters.data, 0, out Clocks, OCP1.DecodeUInt32);
       return Clocks;
     }
 
@@ -35645,7 +35645,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaLibraryIdentifier[] Libraries;
-      OCP1.DecoderArray<OcaLibraryIdentifier>(OcaLibraryIdentifier.OCP1Decode)(response.parameters.data, 0, out Libraries);
+      OCP1.DecodeArray<OcaLibraryIdentifier>(response.parameters.data, 0, out Libraries, OcaLibraryIdentifier.OCP1Decode);
       return Libraries;
     }
 
@@ -36112,7 +36112,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       System.UInt32[] TimeSourceONos;
-      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out TimeSourceONos);
+      OCP1.DecodeArray<System.UInt32>(response.parameters.data, 0, out TimeSourceONos, OCP1.DecodeUInt32);
       return TimeSourceONos;
     }
 
@@ -38713,7 +38713,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaNetworkSystemInterfaceID[] Interfaces;
-      OCP1.DecoderArray<OcaNetworkSystemInterfaceID>(OcaNetworkSystemInterfaceID.OCP1Decode)(response.parameters.data, 0, out Interfaces);
+      OCP1.DecodeArray<OcaNetworkSystemInterfaceID>(response.parameters.data, 0, out Interfaces, OcaNetworkSystemInterfaceID.OCP1Decode);
       return Interfaces;
     }
 
@@ -38796,7 +38796,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       System.UInt32[] Ports;
-      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out Ports);
+      OCP1.DecodeArray<System.UInt32>(response.parameters.data, 0, out Ports, OCP1.DecodeUInt32);
       return Ports;
     }
 
@@ -39269,7 +39269,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaMediaClockRate[] ID;
-      OCP1.DecoderArray<OcaMediaClockRate>(OcaMediaClockRate.OCP1Decode)(response.parameters.data, 0, out ID);
+      OCP1.DecodeArray<OcaMediaClockRate>(response.parameters.data, 0, out ID, OcaMediaClockRate.OCP1Decode);
       return ID;
     }
 
@@ -39921,7 +39921,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaNetworkSystemInterfaceID[] Interfaces;
-      OCP1.DecoderArray<OcaNetworkSystemInterfaceID>(OcaNetworkSystemInterfaceID.OCP1Decode)(response.parameters.data, 0, out Interfaces);
+      OCP1.DecodeArray<OcaNetworkSystemInterfaceID>(response.parameters.data, 0, out Interfaces, OcaNetworkSystemInterfaceID.OCP1Decode);
       return Interfaces;
     }
 
@@ -40013,7 +40013,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       System.UInt32[] StreamConnectors;
-      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out StreamConnectors);
+      OCP1.DecodeArray<System.UInt32>(response.parameters.data, 0, out StreamConnectors, OCP1.DecodeUInt32);
       return StreamConnectors;
     }
 
@@ -40130,7 +40130,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       System.UInt32[] StreamConnectors;
-      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out StreamConnectors);
+      OCP1.DecodeArray<System.UInt32>(response.parameters.data, 0, out StreamConnectors, OCP1.DecodeUInt32);
       return StreamConnectors;
     }
 
@@ -40247,7 +40247,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       System.UInt32[] SignalChannels;
-      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out SignalChannels);
+      OCP1.DecodeArray<System.UInt32>(response.parameters.data, 0, out SignalChannels, OCP1.DecodeUInt32);
       return SignalChannels;
     }
 
@@ -40364,7 +40364,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       System.UInt32[] SignalChannels;
-      OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(response.parameters.data, 0, out SignalChannels);
+      OCP1.DecodeArray<System.UInt32>(response.parameters.data, 0, out SignalChannels, OCP1.DecodeUInt32);
       return SignalChannels;
     }
 

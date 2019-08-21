@@ -667,7 +667,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 2) {
         OcaPort[] tmp;
-        OCP1.DecoderArray<OcaPort>(OcaPort.OCP1Decode)(data, 0, out tmp);
+        OCP1.DecodeArray<OcaPort>(data, 0, out tmp, OcaPort.OCP1Decode);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnPortsChanged(tmp);
@@ -1393,7 +1393,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 2) {
         System.String[] tmp;
-        OCP1.DecoderArray<System.String>(OCP1.DecodeString)(data, 0, out tmp);
+        OCP1.DecodeArray<System.String>(data, 0, out tmp, OCP1.DecodeString);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnPositionNamesChanged(tmp);
@@ -1404,7 +1404,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 3) {
         System.Boolean[] tmp;
-        OCP1.DecoderArray<System.Boolean>(OCP1.DecodeBoolean)(data, 0, out tmp);
+        OCP1.DecodeArray<System.Boolean>(data, 0, out tmp, OCP1.DecodeBoolean);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnPositionEnabledsChanged(tmp);
@@ -4140,7 +4140,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 2) {
         System.Single[] tmp;
-        OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(data, 0, out tmp);
+        OCP1.DecodeArray<System.Single>(data, 0, out tmp, OCP1.DecodeSingle);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnCoefficientsChanged(tmp);
@@ -7018,7 +7018,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 2) {
         OcaDBr[] tmp;
-        OCP1.DecoderArray<OcaDBr>(OcaDBr.OCP1Decode)(data, 0, out tmp);
+        OCP1.DecodeArray<OcaDBr>(data, 0, out tmp, OcaDBr.OCP1Decode);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnThresholdChanged(tmp);
@@ -7029,7 +7029,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 3) {
         System.Single[] tmp;
-        OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(data, 0, out tmp);
+        OCP1.DecodeArray<System.Single>(data, 0, out tmp, OCP1.DecodeSingle);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnSlopeChanged(tmp);
@@ -7040,7 +7040,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 4) {
         System.Single[] tmp;
-        OCP1.DecoderArray<System.Single>(OCP1.DecodeSingle)(data, 0, out tmp);
+        OCP1.DecodeArray<System.Single>(data, 0, out tmp, OCP1.DecodeSingle);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnKneeParameterChanged(tmp);
@@ -15638,7 +15638,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 2) {
         OcaObjectIdentification[] tmp;
-        OCP1.DecoderArray<OcaObjectIdentification>(OcaObjectIdentification.OCP1Decode)(data, 0, out tmp);
+        OCP1.DecodeArray<OcaObjectIdentification>(data, 0, out tmp, OcaObjectIdentification.OCP1Decode);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnMembersChanged(tmp);
@@ -16065,7 +16065,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 1) {
         OcaProtoPort[] tmp;
-        OCP1.DecoderArray<OcaProtoPort>(OcaProtoPort.OCP1Decode)(data, 0, out tmp);
+        OCP1.DecodeArray<OcaProtoPort>(data, 0, out tmp, OcaProtoPort.OCP1Decode);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnProtoPortsChanged(tmp);
@@ -16076,7 +16076,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 2) {
         OcaProtoObjectIdentification[] tmp;
-        OCP1.DecoderArray<OcaProtoObjectIdentification>(OcaProtoObjectIdentification.OCP1Decode)(data, 0, out tmp);
+        OCP1.DecodeArray<OcaProtoObjectIdentification>(data, 0, out tmp, OcaProtoObjectIdentification.OCP1Decode);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnProtoMembersChanged(tmp);
@@ -16932,7 +16932,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 2) {
         OcaGrouperGroup[] tmp;
-        OCP1.DecoderArray<OcaGrouperGroup>(OcaGrouperGroup.OCP1Decode)(data, 0, out tmp);
+        OCP1.DecodeArray<OcaGrouperGroup>(data, 0, out tmp, OcaGrouperGroup.OCP1Decode);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnGroupsChanged(tmp);
@@ -16943,7 +16943,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 3) {
         OcaGrouperCitizen[] tmp;
-        OCP1.DecoderArray<OcaGrouperCitizen>(OcaGrouperCitizen.OCP1Decode)(data, 0, out tmp);
+        OCP1.DecodeArray<OcaGrouperCitizen>(data, 0, out tmp, OcaGrouperCitizen.OCP1Decode);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnCitizensChanged(tmp);
@@ -19940,7 +19940,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 2) {
         OcaProperty[] tmp;
-        OCP1.DecoderArray<OcaProperty>(OcaProperty.OCP1Decode)(data, 0, out tmp);
+        OCP1.DecodeArray<OcaProperty>(data, 0, out tmp, OcaProperty.OCP1Decode);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnObservedPropertiesChanged(tmp);
@@ -22587,7 +22587,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 2) {
         OcaPort[] tmp;
-        OCP1.DecoderArray<OcaPort>(OcaPort.OCP1Decode)(data, 0, out tmp);
+        OCP1.DecodeArray<OcaPort>(data, 0, out tmp, OcaPort.OCP1Decode);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnPortsChanged(tmp);
@@ -23225,7 +23225,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 4) {
         OcaNetworkSystemInterfaceDescriptor[] tmp;
-        OCP1.DecoderArray<OcaNetworkSystemInterfaceDescriptor>(OcaNetworkSystemInterfaceDescriptor.OCP1Decode)(data, 0, out tmp);
+        OCP1.DecodeArray<OcaNetworkSystemInterfaceDescriptor>(data, 0, out tmp, OcaNetworkSystemInterfaceDescriptor.OCP1Decode);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnSystemInterfacesChanged(tmp);
@@ -24371,7 +24371,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 13) {
         OcaManagerDescriptor[] tmp;
-        OCP1.DecoderArray<OcaManagerDescriptor>(OcaManagerDescriptor.OCP1Decode)(data, 0, out tmp);
+        OCP1.DecodeArray<OcaManagerDescriptor>(data, 0, out tmp, OcaManagerDescriptor.OCP1Decode);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnManagersChanged(tmp);
@@ -24662,7 +24662,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 1) {
         OcaVersion[] tmp;
-        OCP1.DecoderArray<OcaVersion>(OcaVersion.OCP1Decode)(data, 0, out tmp);
+        OCP1.DecodeArray<OcaVersion>(data, 0, out tmp, OcaVersion.OCP1Decode);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnComponentVersionsChanged(tmp);
@@ -25121,7 +25121,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 2) {
         System.UInt32[] tmp;
-        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        OCP1.DecodeArray<System.UInt32>(data, 0, out tmp, OCP1.DecodeUInt32);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnPowerSuppliesChanged(tmp);
@@ -25132,7 +25132,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 3) {
         System.UInt32[] tmp;
-        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        OCP1.DecodeArray<System.UInt32>(data, 0, out tmp, OCP1.DecodeUInt32);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnActivePowerSuppliesChanged(tmp);
@@ -25529,7 +25529,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 1) {
         System.UInt32[] tmp;
-        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        OCP1.DecodeArray<System.UInt32>(data, 0, out tmp, OCP1.DecodeUInt32);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnNetworksChanged(tmp);
@@ -25540,7 +25540,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 2) {
         System.UInt32[] tmp;
-        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        OCP1.DecodeArray<System.UInt32>(data, 0, out tmp, OCP1.DecodeUInt32);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnStreamNetworksChanged(tmp);
@@ -25551,7 +25551,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 3) {
         System.UInt32[] tmp;
-        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        OCP1.DecodeArray<System.UInt32>(data, 0, out tmp, OCP1.DecodeUInt32);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnControlNetworksChanged(tmp);
@@ -25562,7 +25562,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 4) {
         System.UInt32[] tmp;
-        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        OCP1.DecodeArray<System.UInt32>(data, 0, out tmp, OCP1.DecodeUInt32);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnMediaTransportNetworksChanged(tmp);
@@ -25882,7 +25882,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 1) {
         OcaMediaClockType[] tmp;
-        OCP1.DecoderArray<OcaMediaClockType>(EncodersOcaMediaClockType.OCP1Decode)(data, 0, out tmp);
+        OCP1.DecodeArray<OcaMediaClockType>(data, 0, out tmp, EncodersOcaMediaClockType.OCP1Decode);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnClockSourceTypesSupportedChanged(tmp);
@@ -25893,7 +25893,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 2) {
         System.UInt32[] tmp;
-        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        OCP1.DecodeArray<System.UInt32>(data, 0, out tmp, OCP1.DecodeUInt32);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnClocksChanged(tmp);
@@ -25904,7 +25904,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 3) {
         System.UInt32[] tmp;
-        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        OCP1.DecodeArray<System.UInt32>(data, 0, out tmp, OCP1.DecodeUInt32);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnClock3sChanged(tmp);
@@ -26467,7 +26467,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 1) {
         System.UInt32[] tmp;
-        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        OCP1.DecodeArray<System.UInt32>(data, 0, out tmp, OCP1.DecodeUInt32);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnTimeSourcesChanged(tmp);
@@ -28424,7 +28424,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 6) {
         OcaNetworkSystemInterfaceID[] tmp;
-        OCP1.DecoderArray<OcaNetworkSystemInterfaceID>(OcaNetworkSystemInterfaceID.OCP1Decode)(data, 0, out tmp);
+        OCP1.DecodeArray<OcaNetworkSystemInterfaceID>(data, 0, out tmp, OcaNetworkSystemInterfaceID.OCP1Decode);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnSystemInterfacesChanged(tmp);
@@ -28435,7 +28435,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 7) {
         System.UInt32[] tmp;
-        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        OCP1.DecodeArray<System.UInt32>(data, 0, out tmp, OCP1.DecodeUInt32);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnMediaPortsChanged(tmp);
@@ -29793,7 +29793,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 10) {
         System.UInt32[] tmp;
-        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        OCP1.DecodeArray<System.UInt32>(data, 0, out tmp, OCP1.DecodeUInt32);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnSignalChannelsSinkChanged(tmp);
@@ -29804,7 +29804,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 9) {
         System.UInt32[] tmp;
-        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        OCP1.DecodeArray<System.UInt32>(data, 0, out tmp, OCP1.DecodeUInt32);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnSignalChannelsSourceChanged(tmp);
@@ -29837,7 +29837,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 8) {
         System.UInt32[] tmp;
-        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        OCP1.DecodeArray<System.UInt32>(data, 0, out tmp, OCP1.DecodeUInt32);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnStreamConnectorsSinkChanged(tmp);
@@ -29848,7 +29848,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 7) {
         System.UInt32[] tmp;
-        OCP1.DecoderArray<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        OCP1.DecodeArray<System.UInt32>(data, 0, out tmp, OCP1.DecodeUInt32);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnStreamConnectorsSourceChanged(tmp);
@@ -29859,7 +29859,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 6) {
         OcaNetworkSystemInterfaceID[] tmp;
-        OCP1.DecoderArray<OcaNetworkSystemInterfaceID>(OcaNetworkSystemInterfaceID.OCP1Decode)(data, 0, out tmp);
+        OCP1.DecodeArray<OcaNetworkSystemInterfaceID>(data, 0, out tmp, OcaNetworkSystemInterfaceID.OCP1Decode);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnSystemInterfacesChanged(tmp);

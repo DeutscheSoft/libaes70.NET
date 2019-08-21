@@ -301,6 +301,24 @@ namespace DeusO.AES70 {
       return pos;
     }
 
+    /// <summary>
+    /// Decoder for a <c>Array</c>.
+    /// </summary>
+    public static uint DecodeArray<T>(byte[] buffer, uint pos, out T[] v,
+                                      DecodeFunc<T> decode)
+    {
+      ushort n;
+      pos = DecodeUInt16(buffer, pos, out n);
+      T[] ret = new T[n];
+
+      for (ushort i = 0; i < n; i++) {
+        pos = decode(buffer, pos, out ret[i]);
+      }
+
+      v = ret;
+
+      return pos;
+    }
 
     /// <summary>
     /// Decoder for a <c>Array</c>.
@@ -309,17 +327,7 @@ namespace DeusO.AES70 {
       DecodeFunc<T> decode)
     {
       return (byte[] buffer, uint pos, out T[] v) => {
-        ushort n;
-        pos = DecodeUInt16(buffer, pos, out n);
-        T[] ret = new T[n];
-
-        for (ushort i = 0; i < n; i++) {
-          pos = decode(buffer, pos, out ret[i]);
-        }
-
-        v = ret;
-
-        return pos;
+        return DecodeArray<T>(buffer, pos, out v, decode);
       };
     }
 
