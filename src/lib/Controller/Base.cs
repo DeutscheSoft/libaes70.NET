@@ -520,7 +520,7 @@ namespace DeusO.AES70.Controller {
         return false;
       }
 
-      OcaBlockMember[] members = tmp;
+      OcaBlockMember[] members = (OcaBlockMember[])tmp;
 
       var nodes = new Dictionary<uint,ObjectTree>();
 

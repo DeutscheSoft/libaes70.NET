@@ -52,7 +52,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetClassIdentification()
+    public async Task<object> TryGetClassIdentification()
     {
       Parameters p;
       p = new Parameters();
@@ -74,14 +74,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaClassIdentification> GetClassIdentification()
     {
-      var ret = await TryGetClassIdentification();
+      var tmp = await TryGetClassIdentification();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaClassIdentification)tmp;
     }
 
     /// <summary>
@@ -91,7 +93,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetLockable()
+    public async Task<object> TryGetLockable()
     {
       Parameters p;
       p = new Parameters();
@@ -112,14 +114,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetLockable()
     {
-      var ret = await TryGetLockable();
+      var tmp = await TryGetLockable();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Boolean)tmp;
     }
 
     /// <summary>
@@ -199,7 +203,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetRole()
+    public async Task<object> TryGetRole()
     {
       Parameters p;
       p = new Parameters();
@@ -220,14 +224,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetRole()
     {
-      var ret = await TryGetRole();
+      var tmp = await TryGetRole();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.String)tmp;
     }
 
     /// <summary>
@@ -520,7 +526,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetEnabled()
+    public async Task<object> TryGetEnabled()
     {
       Parameters p;
       p = new Parameters();
@@ -541,14 +547,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetEnabled()
     {
-      var ret = await TryGetEnabled();
+      var tmp = await TryGetEnabled();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Boolean)tmp;
     }
 
     /// <summary>
@@ -599,7 +607,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryAddPort(System.String Label, OcaPortMode Mode)
+    public async Task<object> TryAddPort(System.String Label, OcaPortMode Mode)
     {
       Parameters p;
       {
@@ -633,14 +641,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaPortID> AddPort(System.String Label, OcaPortMode Mode)
     {
-      var ret = await TryAddPort(Label, Mode);
+      var tmp = await TryAddPort(Label, Mode);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaPortID)tmp;
     }
 
     /// <summary>
@@ -691,7 +701,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetPorts()
+    public async Task<object> TryGetPorts()
     {
       Parameters p;
       p = new Parameters();
@@ -712,14 +722,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaPort[]> GetPorts()
     {
-      var ret = await TryGetPorts();
+      var tmp = await TryGetPorts();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaPort[])tmp;
     }
 
     /// <summary>
@@ -729,7 +741,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetPortName(OcaPortID PortID)
+    public async Task<object> TryGetPortName(OcaPortID PortID)
     {
       Parameters p;
       {
@@ -761,14 +773,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetPortName(OcaPortID PortID)
     {
-      var ret = await TryGetPortName(PortID);
+      var tmp = await TryGetPortName(PortID);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.String)tmp;
     }
 
     /// <summary>
@@ -821,7 +835,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetLabel()
+    public async Task<object> TryGetLabel()
     {
       Parameters p;
       p = new Parameters();
@@ -842,14 +856,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetLabel()
     {
-      var ret = await TryGetLabel();
+      var tmp = await TryGetLabel();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.String)tmp;
     }
 
     /// <summary>
@@ -900,7 +916,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetOwner()
+    public async Task<object> TryGetOwner()
     {
       Parameters p;
       p = new Parameters();
@@ -921,14 +937,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32> GetOwner()
     {
-      var ret = await TryGetOwner();
+      var tmp = await TryGetOwner();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32)tmp;
     }
 
     /// <summary>
@@ -938,7 +956,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetLatency()
+    public async Task<object> TryGetLatency()
     {
       Parameters p;
       p = new Parameters();
@@ -959,14 +977,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Single> GetLatency()
     {
-      var ret = await TryGetLatency();
+      var tmp = await TryGetLatency();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Single)tmp;
     }
 
     /// <summary>
@@ -1017,7 +1037,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetPath()
+    public async Task<object> TryGetPath()
     {
       Parameters p;
       p = new Parameters();
@@ -1054,14 +1074,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.String[], System.UInt32[]>> GetPath()
     {
-      var ret = await TryGetPath();
+      var tmp = await TryGetPath();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.String[], System.UInt32[]>)tmp;
     }
 
 
@@ -1257,7 +1279,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetState()
+    public async Task<object> TryGetState()
     {
       Parameters p;
       p = new Parameters();
@@ -1278,14 +1300,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaMuteState> GetState()
     {
-      var ret = await TryGetState();
+      var tmp = await TryGetState();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaMuteState)tmp;
     }
 
     /// <summary>
@@ -1493,7 +1517,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetState()
+    public async Task<object> TryGetState()
     {
       Parameters p;
       p = new Parameters();
@@ -1514,14 +1538,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaPolarityState> GetState()
     {
-      var ret = await TryGetState();
+      var tmp = await TryGetState();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaPolarityState)tmp;
     }
 
     /// <summary>
@@ -1730,7 +1756,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetPosition()
+    public async Task<object> TryGetPosition()
     {
       Parameters p;
       p = new Parameters();
@@ -1771,14 +1797,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.UInt16, System.UInt16, System.UInt16>> GetPosition()
     {
-      var ret = await TryGetPosition();
+      var tmp = await TryGetPosition();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.UInt16, System.UInt16, System.UInt16>)tmp;
     }
 
     /// <summary>
@@ -1829,7 +1857,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetPositionName(System.UInt16 Index)
+    public async Task<object> TryGetPositionName(System.UInt16 Index)
     {
       Parameters p;
       {
@@ -1861,14 +1889,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetPositionName(System.UInt16 Index)
     {
-      var ret = await TryGetPositionName(Index);
+      var tmp = await TryGetPositionName(Index);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.String)tmp;
     }
 
     /// <summary>
@@ -1921,7 +1951,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetPositionNames()
+    public async Task<object> TryGetPositionNames()
     {
       Parameters p;
       p = new Parameters();
@@ -1942,14 +1972,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String[]> GetPositionNames()
     {
-      var ret = await TryGetPositionNames();
+      var tmp = await TryGetPositionNames();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.String[])tmp;
     }
 
     /// <summary>
@@ -2000,7 +2032,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetPositionEnabled(System.UInt16 Index)
+    public async Task<object> TryGetPositionEnabled(System.UInt16 Index)
     {
       Parameters p;
       {
@@ -2032,14 +2064,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetPositionEnabled(System.UInt16 Index)
     {
-      var ret = await TryGetPositionEnabled(Index);
+      var tmp = await TryGetPositionEnabled(Index);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Boolean)tmp;
     }
 
     /// <summary>
@@ -2092,7 +2126,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetPositionEnableds()
+    public async Task<object> TryGetPositionEnableds()
     {
       Parameters p;
       p = new Parameters();
@@ -2113,14 +2147,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean[]> GetPositionEnableds()
     {
-      var ret = await TryGetPositionEnableds();
+      var tmp = await TryGetPositionEnableds();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Boolean[])tmp;
     }
 
     /// <summary>
@@ -2342,7 +2378,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetGain()
+    public async Task<object> TryGetGain()
     {
       Parameters p;
       p = new Parameters();
@@ -2382,14 +2418,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetGain()
     {
-      var ret = await TryGetGain();
+      var tmp = await TryGetGain();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -2597,7 +2635,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetPosition()
+    public async Task<object> TryGetPosition()
     {
       Parameters p;
       p = new Parameters();
@@ -2637,14 +2675,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetPosition()
     {
-      var ret = await TryGetPosition();
+      var tmp = await TryGetPosition();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -2695,7 +2735,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetMidpointGain()
+    public async Task<object> TryGetMidpointGain()
     {
       Parameters p;
       p = new Parameters();
@@ -2735,14 +2775,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetMidpointGain()
     {
-      var ret = await TryGetMidpointGain();
+      var tmp = await TryGetMidpointGain();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -2957,7 +2999,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetDelayTime()
+    public async Task<object> TryGetDelayTime()
     {
       Parameters p;
       p = new Parameters();
@@ -2997,14 +3039,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetDelayTime()
     {
-      var ret = await TryGetDelayTime();
+      var tmp = await TryGetDelayTime();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -3212,7 +3256,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetDelayValue()
+    public async Task<object> TryGetDelayValue()
     {
       Parameters p;
       p = new Parameters();
@@ -3252,14 +3296,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<OcaDelayValue, OcaDelayValue, OcaDelayValue>> GetDelayValue()
     {
-      var ret = await TryGetDelayValue();
+      var tmp = await TryGetDelayValue();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<OcaDelayValue, OcaDelayValue, OcaDelayValue>)tmp;
     }
 
     /// <summary>
@@ -3310,7 +3356,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetDelayValueConverted(OcaDelayUnit UoM)
+    public async Task<object> TryGetDelayValueConverted(OcaDelayUnit UoM)
     {
       Parameters p;
       {
@@ -3342,14 +3388,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaDelayValue> GetDelayValueConverted(OcaDelayUnit UoM)
     {
-      var ret = await TryGetDelayValueConverted(UoM);
+      var tmp = await TryGetDelayValueConverted(UoM);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaDelayValue)tmp;
     }
 
 
@@ -3518,7 +3566,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetFrequency()
+    public async Task<object> TryGetFrequency()
     {
       Parameters p;
       p = new Parameters();
@@ -3558,14 +3606,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetFrequency()
     {
-      var ret = await TryGetFrequency();
+      var tmp = await TryGetFrequency();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -3773,7 +3823,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetFrequency()
+    public async Task<object> TryGetFrequency()
     {
       Parameters p;
       p = new Parameters();
@@ -3813,14 +3863,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetFrequency()
     {
-      var ret = await TryGetFrequency();
+      var tmp = await TryGetFrequency();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -3871,7 +3923,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetPassband()
+    public async Task<object> TryGetPassband()
     {
       Parameters p;
       p = new Parameters();
@@ -3892,14 +3944,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaFilterPassband> GetPassband()
     {
-      var ret = await TryGetPassband();
+      var tmp = await TryGetPassband();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaFilterPassband)tmp;
     }
 
     /// <summary>
@@ -3950,7 +4004,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetShape()
+    public async Task<object> TryGetShape()
     {
       Parameters p;
       p = new Parameters();
@@ -3971,14 +4025,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaClassicalFilterShape> GetShape()
     {
-      var ret = await TryGetShape();
+      var tmp = await TryGetShape();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaClassicalFilterShape)tmp;
     }
 
     /// <summary>
@@ -4029,7 +4085,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetOrder()
+    public async Task<object> TryGetOrder()
     {
       Parameters p;
       p = new Parameters();
@@ -4069,14 +4125,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.UInt16, System.UInt16, System.UInt16>> GetOrder()
     {
-      var ret = await TryGetOrder();
+      var tmp = await TryGetOrder();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.UInt16, System.UInt16, System.UInt16>)tmp;
     }
 
     /// <summary>
@@ -4127,7 +4185,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetParameter()
+    public async Task<object> TryGetParameter()
     {
       Parameters p;
       p = new Parameters();
@@ -4167,14 +4225,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetParameter()
     {
-      var ret = await TryGetParameter();
+      var tmp = await TryGetParameter();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -4465,7 +4525,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetFrequency()
+    public async Task<object> TryGetFrequency()
     {
       Parameters p;
       p = new Parameters();
@@ -4505,14 +4565,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetFrequency()
     {
-      var ret = await TryGetFrequency();
+      var tmp = await TryGetFrequency();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -4563,7 +4625,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetShape()
+    public async Task<object> TryGetShape()
     {
       Parameters p;
       p = new Parameters();
@@ -4584,14 +4646,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaParametricEQShape> GetShape()
     {
-      var ret = await TryGetShape();
+      var tmp = await TryGetShape();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaParametricEQShape)tmp;
     }
 
     /// <summary>
@@ -4642,7 +4706,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetWidthParameter()
+    public async Task<object> TryGetWidthParameter()
     {
       Parameters p;
       p = new Parameters();
@@ -4682,14 +4746,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetWidthParameter()
     {
-      var ret = await TryGetWidthParameter();
+      var tmp = await TryGetWidthParameter();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -4740,7 +4806,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetInbandGain()
+    public async Task<object> TryGetInbandGain()
     {
       Parameters p;
       p = new Parameters();
@@ -4780,14 +4846,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetInbandGain()
     {
-      var ret = await TryGetInbandGain();
+      var tmp = await TryGetInbandGain();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -4838,7 +4906,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetShapeParameter()
+    public async Task<object> TryGetShapeParameter()
     {
       Parameters p;
       p = new Parameters();
@@ -4878,14 +4946,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetShapeParameter()
     {
-      var ret = await TryGetShapeParameter();
+      var tmp = await TryGetShapeParameter();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -5173,7 +5243,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetCoefficients()
+    public async Task<object> TryGetCoefficients()
     {
       Parameters p;
       p = new Parameters();
@@ -5209,14 +5279,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single[], System.Single[]>> GetCoefficients()
     {
-      var ret = await TryGetCoefficients();
+      var tmp = await TryGetCoefficients();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single[], System.Single[]>)tmp;
     }
 
     /// <summary>
@@ -5266,7 +5338,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSampleRate()
+    public async Task<object> TryGetSampleRate()
     {
       Parameters p;
       p = new Parameters();
@@ -5305,14 +5377,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetSampleRate()
     {
-      var ret = await TryGetSampleRate();
+      var tmp = await TryGetSampleRate();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -5361,7 +5435,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetMaxOrder()
+    public async Task<object> TryGetMaxOrder()
     {
       Parameters p;
       p = new Parameters();
@@ -5382,14 +5456,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Byte> GetMaxOrder()
     {
-      var ret = await TryGetMaxOrder();
+      var tmp = await TryGetMaxOrder();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Byte)tmp;
     }
 
 
@@ -5572,7 +5648,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetLength()
+    public async Task<object> TryGetLength()
     {
       Parameters p;
       p = new Parameters();
@@ -5612,14 +5688,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.UInt32, System.UInt32, System.UInt32>> GetLength()
     {
-      var ret = await TryGetLength();
+      var tmp = await TryGetLength();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.UInt32, System.UInt32, System.UInt32>)tmp;
     }
 
     /// <summary>
@@ -5629,7 +5707,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetCoefficients()
+    public async Task<object> TryGetCoefficients()
     {
       Parameters p;
       p = new Parameters();
@@ -5650,14 +5728,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Single[]> GetCoefficients()
     {
-      var ret = await TryGetCoefficients();
+      var tmp = await TryGetCoefficients();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Single[])tmp;
     }
 
     /// <summary>
@@ -5708,7 +5788,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSampleRate()
+    public async Task<object> TryGetSampleRate()
     {
       Parameters p;
       p = new Parameters();
@@ -5748,14 +5828,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetSampleRate()
     {
-      var ret = await TryGetSampleRate();
+      var tmp = await TryGetSampleRate();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -5976,7 +6058,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetTransferFunction()
+    public async Task<object> TryGetTransferFunction()
     {
       Parameters p;
       p = new Parameters();
@@ -5996,14 +6078,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaTransferFunction> GetTransferFunction()
     {
-      var ret = await TryGetTransferFunction();
+      var tmp = await TryGetTransferFunction();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaTransferFunction)tmp;
     }
 
     /// <summary>
@@ -6051,7 +6135,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSampleRate()
+    public async Task<object> TryGetSampleRate()
     {
       Parameters p;
       p = new Parameters();
@@ -6090,14 +6174,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetSampleRate()
     {
-      var ret = await TryGetSampleRate();
+      var tmp = await TryGetSampleRate();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -6146,7 +6232,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetTFMinLength()
+    public async Task<object> TryGetTFMinLength()
     {
       Parameters p;
       p = new Parameters();
@@ -6167,14 +6253,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetTFMinLength()
     {
-      var ret = await TryGetTFMinLength();
+      var tmp = await TryGetTFMinLength();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt16)tmp;
     }
 
     /// <summary>
@@ -6184,7 +6272,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetTFMaxLength()
+    public async Task<object> TryGetTFMaxLength()
     {
       Parameters p;
       p = new Parameters();
@@ -6205,14 +6293,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetTFMaxLength()
     {
-      var ret = await TryGetTFMaxLength();
+      var tmp = await TryGetTFMaxLength();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt16)tmp;
     }
 
 
@@ -6401,7 +6491,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetTriggered()
+    public async Task<object> TryGetTriggered()
     {
       Parameters p;
       p = new Parameters();
@@ -6422,14 +6512,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetTriggered()
     {
-      var ret = await TryGetTriggered();
+      var tmp = await TryGetTriggered();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Boolean)tmp;
     }
 
     /// <summary>
@@ -6439,7 +6531,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetDynamicGain()
+    public async Task<object> TryGetDynamicGain()
     {
       Parameters p;
       p = new Parameters();
@@ -6460,14 +6552,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Single> GetDynamicGain()
     {
-      var ret = await TryGetDynamicGain();
+      var tmp = await TryGetDynamicGain();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Single)tmp;
     }
 
     /// <summary>
@@ -6477,7 +6571,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetFunction()
+    public async Task<object> TryGetFunction()
     {
       Parameters p;
       p = new Parameters();
@@ -6498,14 +6592,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaDynamicsFunction> GetFunction()
     {
-      var ret = await TryGetFunction();
+      var tmp = await TryGetFunction();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaDynamicsFunction)tmp;
     }
 
     /// <summary>
@@ -6557,7 +6653,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetRatio()
+    public async Task<object> TryGetRatio()
     {
       Parameters p;
       p = new Parameters();
@@ -6598,14 +6694,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetRatio()
     {
-      var ret = await TryGetRatio();
+      var tmp = await TryGetRatio();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -6658,7 +6756,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetThreshold()
+    public async Task<object> TryGetThreshold()
     {
       Parameters p;
       p = new Parameters();
@@ -6698,14 +6796,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<OcaDBr, System.Single, System.Single>> GetThreshold()
     {
-      var ret = await TryGetThreshold();
+      var tmp = await TryGetThreshold();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<OcaDBr, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -6756,7 +6856,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetThresholdPresentationUnits()
+    public async Task<object> TryGetThresholdPresentationUnits()
     {
       Parameters p;
       p = new Parameters();
@@ -6777,14 +6877,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaPresentationUnit> GetThresholdPresentationUnits()
     {
-      var ret = await TryGetThresholdPresentationUnits();
+      var tmp = await TryGetThresholdPresentationUnits();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaPresentationUnit)tmp;
     }
 
     /// <summary>
@@ -6835,7 +6937,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetDetectorLaw()
+    public async Task<object> TryGetDetectorLaw()
     {
       Parameters p;
       p = new Parameters();
@@ -6856,14 +6958,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaLevelDetectionLaw> GetDetectorLaw()
     {
-      var ret = await TryGetDetectorLaw();
+      var tmp = await TryGetDetectorLaw();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaLevelDetectionLaw)tmp;
     }
 
     /// <summary>
@@ -6914,7 +7018,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetAttackTime()
+    public async Task<object> TryGetAttackTime()
     {
       Parameters p;
       p = new Parameters();
@@ -6954,14 +7058,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetAttackTime()
     {
-      var ret = await TryGetAttackTime();
+      var tmp = await TryGetAttackTime();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -7012,7 +7118,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetReleaseTime()
+    public async Task<object> TryGetReleaseTime()
     {
       Parameters p;
       p = new Parameters();
@@ -7052,14 +7158,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetReleaseTime()
     {
-      var ret = await TryGetReleaseTime();
+      var tmp = await TryGetReleaseTime();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -7110,7 +7218,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetHoldTime()
+    public async Task<object> TryGetHoldTime()
     {
       Parameters p;
       p = new Parameters();
@@ -7150,14 +7258,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetHoldTime()
     {
-      var ret = await TryGetHoldTime();
+      var tmp = await TryGetHoldTime();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -7208,7 +7318,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetDynamicGainFloor()
+    public async Task<object> TryGetDynamicGainFloor()
     {
       Parameters p;
       p = new Parameters();
@@ -7248,14 +7358,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetDynamicGainFloor()
     {
-      var ret = await TryGetDynamicGainFloor();
+      var tmp = await TryGetDynamicGainFloor();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -7306,7 +7418,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetDynamicGainCeiling()
+    public async Task<object> TryGetDynamicGainCeiling()
     {
       Parameters p;
       p = new Parameters();
@@ -7346,14 +7458,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetDynamicGainCeiling()
     {
-      var ret = await TryGetDynamicGainCeiling();
+      var tmp = await TryGetDynamicGainCeiling();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -7404,7 +7518,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetKneeParameter()
+    public async Task<object> TryGetKneeParameter()
     {
       Parameters p;
       p = new Parameters();
@@ -7444,14 +7558,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetKneeParameter()
     {
-      var ret = await TryGetKneeParameter();
+      var tmp = await TryGetKneeParameter();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -7502,7 +7618,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSlope()
+    public async Task<object> TryGetSlope()
     {
       Parameters p;
       p = new Parameters();
@@ -7542,14 +7658,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetSlope()
     {
-      var ret = await TryGetSlope();
+      var tmp = await TryGetSlope();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -7921,7 +8039,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetLaw()
+    public async Task<object> TryGetLaw()
     {
       Parameters p;
       p = new Parameters();
@@ -7942,14 +8060,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaLevelDetectionLaw> GetLaw()
     {
-      var ret = await TryGetLaw();
+      var tmp = await TryGetLaw();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaLevelDetectionLaw)tmp;
     }
 
     /// <summary>
@@ -8000,7 +8120,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetAttackTime()
+    public async Task<object> TryGetAttackTime()
     {
       Parameters p;
       p = new Parameters();
@@ -8040,14 +8160,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetAttackTime()
     {
-      var ret = await TryGetAttackTime();
+      var tmp = await TryGetAttackTime();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -8098,7 +8220,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetReleaseTime()
+    public async Task<object> TryGetReleaseTime()
     {
       Parameters p;
       p = new Parameters();
@@ -8138,14 +8260,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetReleaseTime()
     {
-      var ret = await TryGetReleaseTime();
+      var tmp = await TryGetReleaseTime();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -8196,7 +8320,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetHoldTime()
+    public async Task<object> TryGetHoldTime()
     {
       Parameters p;
       p = new Parameters();
@@ -8236,14 +8360,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetHoldTime()
     {
-      var ret = await TryGetHoldTime();
+      var tmp = await TryGetHoldTime();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -8525,7 +8651,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetNSegments()
+    public async Task<object> TryGetNSegments()
     {
       Parameters p;
       p = new Parameters();
@@ -8565,14 +8691,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Byte, System.Byte, System.Byte>> GetNSegments()
     {
-      var ret = await TryGetNSegments();
+      var tmp = await TryGetNSegments();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Byte, System.Byte, System.Byte>)tmp;
     }
 
     /// <summary>
@@ -8627,7 +8755,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetThreshold()
+    public async Task<object> TryGetThreshold()
     {
       Parameters p;
       p = new Parameters();
@@ -8667,14 +8795,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<OcaDBr[], System.Single, System.Single>> GetThreshold()
     {
-      var ret = await TryGetThreshold();
+      var tmp = await TryGetThreshold();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<OcaDBr[], System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -8725,7 +8855,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSlope()
+    public async Task<object> TryGetSlope()
     {
       Parameters p;
       p = new Parameters();
@@ -8765,14 +8895,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single[], System.Single[], System.Single[]>> GetSlope()
     {
-      var ret = await TryGetSlope();
+      var tmp = await TryGetSlope();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single[], System.Single[], System.Single[]>)tmp;
     }
 
     /// <summary>
@@ -8823,7 +8955,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetKneeParameter()
+    public async Task<object> TryGetKneeParameter()
     {
       Parameters p;
       p = new Parameters();
@@ -8863,14 +8995,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single[], System.Single[], System.Single[]>> GetKneeParameter()
     {
-      var ret = await TryGetKneeParameter();
+      var tmp = await TryGetKneeParameter();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single[], System.Single[], System.Single[]>)tmp;
     }
 
     /// <summary>
@@ -8921,7 +9055,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetDynamicGainCeiling()
+    public async Task<object> TryGetDynamicGainCeiling()
     {
       Parameters p;
       p = new Parameters();
@@ -8961,14 +9095,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetDynamicGainCeiling()
     {
-      var ret = await TryGetDynamicGainCeiling();
+      var tmp = await TryGetDynamicGainCeiling();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -9019,7 +9155,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetDynamicGainFloor()
+    public async Task<object> TryGetDynamicGainFloor()
     {
       Parameters p;
       p = new Parameters();
@@ -9059,14 +9195,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetDynamicGainFloor()
     {
-      var ret = await TryGetDynamicGainFloor();
+      var tmp = await TryGetDynamicGainFloor();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -9405,7 +9543,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetFrequency1()
+    public async Task<object> TryGetFrequency1()
     {
       Parameters p;
       p = new Parameters();
@@ -9445,14 +9583,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetFrequency1()
     {
-      var ret = await TryGetFrequency1();
+      var tmp = await TryGetFrequency1();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -9503,7 +9643,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetFrequency2()
+    public async Task<object> TryGetFrequency2()
     {
       Parameters p;
       p = new Parameters();
@@ -9543,14 +9683,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetFrequency2()
     {
-      var ret = await TryGetFrequency2();
+      var tmp = await TryGetFrequency2();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -9601,7 +9743,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetLevel()
+    public async Task<object> TryGetLevel()
     {
       Parameters p;
       p = new Parameters();
@@ -9641,14 +9783,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetLevel()
     {
-      var ret = await TryGetLevel();
+      var tmp = await TryGetLevel();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -9699,7 +9843,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetWaveform()
+    public async Task<object> TryGetWaveform()
     {
       Parameters p;
       p = new Parameters();
@@ -9720,14 +9864,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaWaveformType> GetWaveform()
     {
-      var ret = await TryGetWaveform();
+      var tmp = await TryGetWaveform();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaWaveformType)tmp;
     }
 
     /// <summary>
@@ -9778,7 +9924,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSweepType()
+    public async Task<object> TryGetSweepType()
     {
       Parameters p;
       p = new Parameters();
@@ -9799,14 +9945,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaSweepType> GetSweepType()
     {
-      var ret = await TryGetSweepType();
+      var tmp = await TryGetSweepType();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaSweepType)tmp;
     }
 
     /// <summary>
@@ -9857,7 +10005,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSweepTime()
+    public async Task<object> TryGetSweepTime()
     {
       Parameters p;
       p = new Parameters();
@@ -9897,14 +10045,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetSweepTime()
     {
-      var ret = await TryGetSweepTime();
+      var tmp = await TryGetSweepTime();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -9955,7 +10105,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSweepRepeat()
+    public async Task<object> TryGetSweepRepeat()
     {
       Parameters p;
       p = new Parameters();
@@ -9976,14 +10126,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetSweepRepeat()
     {
-      var ret = await TryGetSweepRepeat();
+      var tmp = await TryGetSweepRepeat();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Boolean)tmp;
     }
 
     /// <summary>
@@ -10034,7 +10186,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetGenerating()
+    public async Task<object> TryGetGenerating()
     {
       Parameters p;
       p = new Parameters();
@@ -10055,14 +10207,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetGenerating()
     {
-      var ret = await TryGetGenerating();
+      var tmp = await TryGetGenerating();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Boolean)tmp;
     }
 
     /// <summary>
@@ -10593,7 +10747,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetTemperature()
+    public async Task<object> TryGetTemperature()
     {
       Parameters p;
       p = new Parameters();
@@ -10633,14 +10787,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetTemperature()
     {
-      var ret = await TryGetTemperature();
+      var tmp = await TryGetTemperature();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -10848,7 +11004,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetActive()
+    public async Task<object> TryGetActive()
     {
       Parameters p;
       p = new Parameters();
@@ -10869,14 +11025,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetActive()
     {
-      var ret = await TryGetActive();
+      var tmp = await TryGetActive();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Boolean)tmp;
     }
 
     /// <summary>
@@ -11269,7 +11427,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSetting()
+    public async Task<object> TryGetSetting()
     {
       Parameters p;
       p = new Parameters();
@@ -11290,14 +11448,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetSetting()
     {
-      var ret = await TryGetSetting();
+      var tmp = await TryGetSetting();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Boolean)tmp;
     }
 
     /// <summary>
@@ -11505,7 +11665,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSetting()
+    public async Task<object> TryGetSetting()
     {
       Parameters p;
       p = new Parameters();
@@ -11545,14 +11705,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.SByte, System.SByte, System.SByte>> GetSetting()
     {
-      var ret = await TryGetSetting();
+      var tmp = await TryGetSetting();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.SByte, System.SByte, System.SByte>)tmp;
     }
 
     /// <summary>
@@ -11760,7 +11922,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSetting()
+    public async Task<object> TryGetSetting()
     {
       Parameters p;
       p = new Parameters();
@@ -11800,14 +11962,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Int16, System.Int16, System.Int16>> GetSetting()
     {
-      var ret = await TryGetSetting();
+      var tmp = await TryGetSetting();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Int16, System.Int16, System.Int16>)tmp;
     }
 
     /// <summary>
@@ -12015,7 +12179,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSetting()
+    public async Task<object> TryGetSetting()
     {
       Parameters p;
       p = new Parameters();
@@ -12055,14 +12219,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Int32, System.Int32, System.Int32>> GetSetting()
     {
-      var ret = await TryGetSetting();
+      var tmp = await TryGetSetting();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Int32, System.Int32, System.Int32>)tmp;
     }
 
     /// <summary>
@@ -12270,7 +12436,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSetting()
+    public async Task<object> TryGetSetting()
     {
       Parameters p;
       p = new Parameters();
@@ -12310,14 +12476,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Int64, System.Int64, System.Int64>> GetSetting()
     {
-      var ret = await TryGetSetting();
+      var tmp = await TryGetSetting();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Int64, System.Int64, System.Int64>)tmp;
     }
 
     /// <summary>
@@ -12525,7 +12693,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSetting()
+    public async Task<object> TryGetSetting()
     {
       Parameters p;
       p = new Parameters();
@@ -12565,14 +12733,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Byte, System.Byte, System.Byte>> GetSetting()
     {
-      var ret = await TryGetSetting();
+      var tmp = await TryGetSetting();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Byte, System.Byte, System.Byte>)tmp;
     }
 
     /// <summary>
@@ -12780,7 +12950,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSetting()
+    public async Task<object> TryGetSetting()
     {
       Parameters p;
       p = new Parameters();
@@ -12820,14 +12990,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.UInt16, System.UInt16, System.UInt16>> GetSetting()
     {
-      var ret = await TryGetSetting();
+      var tmp = await TryGetSetting();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.UInt16, System.UInt16, System.UInt16>)tmp;
     }
 
     /// <summary>
@@ -13033,7 +13205,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSetting()
+    public async Task<object> TryGetSetting()
     {
       Parameters p;
       p = new Parameters();
@@ -13073,14 +13245,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.UInt32, System.UInt32, System.UInt32>> GetSetting()
     {
-      var ret = await TryGetSetting();
+      var tmp = await TryGetSetting();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.UInt32, System.UInt32, System.UInt32>)tmp;
     }
 
     /// <summary>
@@ -13288,7 +13462,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSetting()
+    public async Task<object> TryGetSetting()
     {
       Parameters p;
       p = new Parameters();
@@ -13328,14 +13502,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.UInt64, System.UInt64, System.UInt64>> GetSetting()
     {
-      var ret = await TryGetSetting();
+      var tmp = await TryGetSetting();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.UInt64, System.UInt64, System.UInt64>)tmp;
     }
 
     /// <summary>
@@ -13543,7 +13719,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSetting()
+    public async Task<object> TryGetSetting()
     {
       Parameters p;
       p = new Parameters();
@@ -13583,14 +13759,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetSetting()
     {
-      var ret = await TryGetSetting();
+      var tmp = await TryGetSetting();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -13798,7 +13976,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSetting()
+    public async Task<object> TryGetSetting()
     {
       Parameters p;
       p = new Parameters();
@@ -13838,14 +14016,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Double, System.Double, System.Double>> GetSetting()
     {
-      var ret = await TryGetSetting();
+      var tmp = await TryGetSetting();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Double, System.Double, System.Double>)tmp;
     }
 
     /// <summary>
@@ -14053,7 +14233,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSetting()
+    public async Task<object> TryGetSetting()
     {
       Parameters p;
       p = new Parameters();
@@ -14074,14 +14254,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetSetting()
     {
-      var ret = await TryGetSetting();
+      var tmp = await TryGetSetting();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.String)tmp;
     }
 
     /// <summary>
@@ -14131,7 +14313,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetMaxLen()
+    public async Task<object> TryGetMaxLen()
     {
       Parameters p;
       p = new Parameters();
@@ -14151,14 +14333,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetMaxLen()
     {
-      var ret = await TryGetMaxLen();
+      var tmp = await TryGetMaxLen();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt16)tmp;
     }
 
 
@@ -14332,7 +14516,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetNrBits()
+    public async Task<object> TryGetNrBits()
     {
       Parameters p;
       p = new Parameters();
@@ -14353,14 +14537,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetNrBits()
     {
-      var ret = await TryGetNrBits();
+      var tmp = await TryGetNrBits();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt16)tmp;
     }
 
     /// <summary>
@@ -14370,7 +14556,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetBit(System.UInt16 bitNr)
+    public async Task<object> TryGetBit(System.UInt16 bitNr)
     {
       Parameters p;
       {
@@ -14402,14 +14588,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetBit(System.UInt16 bitNr)
     {
-      var ret = await TryGetBit(bitNr);
+      var tmp = await TryGetBit(bitNr);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Boolean)tmp;
     }
 
     /// <summary>
@@ -14462,7 +14650,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetBitstring()
+    public async Task<object> TryGetBitstring()
     {
       Parameters p;
       p = new Parameters();
@@ -14483,14 +14671,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<BitArray> GetBitstring()
     {
-      var ret = await TryGetBitstring();
+      var tmp = await TryGetBitstring();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (BitArray)tmp;
     }
 
     /// <summary>
@@ -14791,7 +14981,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetLaw()
+    public async Task<object> TryGetLaw()
     {
       Parameters p;
       p = new Parameters();
@@ -14812,14 +15002,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaLevelMeterLaw> GetLaw()
     {
-      var ret = await TryGetLaw();
+      var tmp = await TryGetLaw();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaLevelMeterLaw)tmp;
     }
 
     /// <summary>
@@ -15032,7 +15224,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetReading()
+    public async Task<object> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -15072,14 +15264,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
     {
-      var ret = await TryGetReading();
+      var tmp = await TryGetReading();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
 
@@ -15246,7 +15440,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetReading()
+    public async Task<object> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -15286,14 +15480,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
     {
-      var ret = await TryGetReading();
+      var tmp = await TryGetReading();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
 
@@ -15460,7 +15656,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetReading()
+    public async Task<object> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -15500,14 +15696,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
     {
-      var ret = await TryGetReading();
+      var tmp = await TryGetReading();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
 
@@ -15674,7 +15872,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetReading()
+    public async Task<object> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -15714,14 +15912,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
     {
-      var ret = await TryGetReading();
+      var tmp = await TryGetReading();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
 
@@ -16021,7 +16221,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetReading()
+    public async Task<object> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -16061,14 +16261,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
     {
-      var ret = await TryGetReading();
+      var tmp = await TryGetReading();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
 
@@ -16235,7 +16437,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetReading()
+    public async Task<object> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -16275,14 +16477,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
     {
-      var ret = await TryGetReading();
+      var tmp = await TryGetReading();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
 
@@ -16449,7 +16653,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetReading()
+    public async Task<object> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -16489,14 +16693,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<OcaImpedance, OcaImpedance, OcaImpedance>> GetReading()
     {
-      var ret = await TryGetReading();
+      var tmp = await TryGetReading();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<OcaImpedance, OcaImpedance, OcaImpedance>)tmp;
     }
 
 
@@ -16663,7 +16869,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetReading()
+    public async Task<object> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -16703,14 +16909,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
     {
-      var ret = await TryGetReading();
+      var tmp = await TryGetReading();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
 
@@ -16879,7 +17087,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetReadingState()
+    public async Task<object> TryGetReadingState()
     {
       Parameters p;
       p = new Parameters();
@@ -16900,14 +17108,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaSensorReadingState> GetReadingState()
     {
-      var ret = await TryGetReadingState();
+      var tmp = await TryGetReadingState();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaSensorReadingState)tmp;
     }
 
 
@@ -17074,7 +17284,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetReading()
+    public async Task<object> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -17095,14 +17305,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetReading()
     {
-      var ret = await TryGetReading();
+      var tmp = await TryGetReading();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Boolean)tmp;
     }
 
 
@@ -17269,7 +17481,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetReading()
+    public async Task<object> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -17309,14 +17521,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.SByte, System.SByte, System.SByte>> GetReading()
     {
-      var ret = await TryGetReading();
+      var tmp = await TryGetReading();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.SByte, System.SByte, System.SByte>)tmp;
     }
 
 
@@ -17483,7 +17697,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetReading()
+    public async Task<object> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -17523,14 +17737,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Int16, System.Int16, System.Int16>> GetReading()
     {
-      var ret = await TryGetReading();
+      var tmp = await TryGetReading();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Int16, System.Int16, System.Int16>)tmp;
     }
 
 
@@ -17697,7 +17913,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetReading()
+    public async Task<object> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -17737,14 +17953,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Int32, System.Int32, System.Int32>> GetReading()
     {
-      var ret = await TryGetReading();
+      var tmp = await TryGetReading();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Int32, System.Int32, System.Int32>)tmp;
     }
 
 
@@ -17911,7 +18129,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetReading()
+    public async Task<object> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -17951,14 +18169,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Int64, System.Int64, System.Int64>> GetReading()
     {
-      var ret = await TryGetReading();
+      var tmp = await TryGetReading();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Int64, System.Int64, System.Int64>)tmp;
     }
 
 
@@ -18125,7 +18345,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetReading()
+    public async Task<object> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -18165,14 +18385,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Byte, System.Byte, System.Byte>> GetReading()
     {
-      var ret = await TryGetReading();
+      var tmp = await TryGetReading();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Byte, System.Byte, System.Byte>)tmp;
     }
 
 
@@ -18339,7 +18561,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetReading()
+    public async Task<object> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -18379,14 +18601,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.UInt16, System.UInt16, System.UInt16>> GetReading()
     {
-      var ret = await TryGetReading();
+      var tmp = await TryGetReading();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.UInt16, System.UInt16, System.UInt16>)tmp;
     }
 
 
@@ -18553,7 +18777,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetReading()
+    public async Task<object> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -18593,14 +18817,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.UInt32, System.UInt32, System.UInt32>> GetReading()
     {
-      var ret = await TryGetReading();
+      var tmp = await TryGetReading();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.UInt32, System.UInt32, System.UInt32>)tmp;
     }
 
 
@@ -18767,7 +18993,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetReading()
+    public async Task<object> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -18807,14 +19033,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetReading()
     {
-      var ret = await TryGetReading();
+      var tmp = await TryGetReading();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
 
@@ -18981,7 +19209,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetReading()
+    public async Task<object> TryGetReading()
     {
       Parameters p;
       p = new Parameters();
@@ -19021,14 +19249,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Double, System.Double, System.Double>> GetReading()
     {
-      var ret = await TryGetReading();
+      var tmp = await TryGetReading();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Double, System.Double, System.Double>)tmp;
     }
 
 
@@ -19195,7 +19425,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetString()
+    public async Task<object> TryGetString()
     {
       Parameters p;
       p = new Parameters();
@@ -19216,14 +19446,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetString()
     {
-      var ret = await TryGetString();
+      var tmp = await TryGetString();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.String)tmp;
     }
 
     /// <summary>
@@ -19233,7 +19465,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetMaxLen()
+    public async Task<object> TryGetMaxLen()
     {
       Parameters p;
       p = new Parameters();
@@ -19254,14 +19486,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetMaxLen()
     {
-      var ret = await TryGetMaxLen();
+      var tmp = await TryGetMaxLen();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt16)tmp;
     }
 
     /// <summary>
@@ -19476,7 +19710,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetNrBits()
+    public async Task<object> TryGetNrBits()
     {
       Parameters p;
       p = new Parameters();
@@ -19497,14 +19731,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetNrBits()
     {
-      var ret = await TryGetNrBits();
+      var tmp = await TryGetNrBits();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt16)tmp;
     }
 
     /// <summary>
@@ -19514,7 +19750,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetBit(System.UInt16 bitNr)
+    public async Task<object> TryGetBit(System.UInt16 bitNr)
     {
       Parameters p;
       {
@@ -19546,14 +19782,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Byte> GetBit(System.UInt16 bitNr)
     {
-      var ret = await TryGetBit(bitNr);
+      var tmp = await TryGetBit(bitNr);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Byte)tmp;
     }
 
     /// <summary>
@@ -19563,7 +19801,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetBitString()
+    public async Task<object> TryGetBitString()
     {
       Parameters p;
       p = new Parameters();
@@ -19584,14 +19822,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<BitArray> GetBitString()
     {
-      var ret = await TryGetBitString();
+      var tmp = await TryGetBitString();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (BitArray)tmp;
     }
 
 
@@ -19855,7 +20095,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetBlockType()
+    public async Task<object> TryGetBlockType()
     {
       Parameters p;
       p = new Parameters();
@@ -19879,14 +20119,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32> GetBlockType()
     {
-      var ret = await TryGetBlockType();
+      var tmp = await TryGetBlockType();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32)tmp;
     }
 
     /// <summary>
@@ -19897,7 +20139,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryConstructMemberUsingFactory(System.UInt32 FactoryONo)
+    public async Task<object> TryConstructMemberUsingFactory(System.UInt32 FactoryONo)
     {
       Parameters p;
       {
@@ -19930,14 +20172,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32> ConstructMemberUsingFactory(System.UInt32 FactoryONo)
     {
-      var ret = await TryConstructMemberUsingFactory(FactoryONo);
+      var tmp = await TryConstructMemberUsingFactory(FactoryONo);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32)tmp;
     }
 
     /// <summary>
@@ -19992,7 +20236,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetMembers()
+    public async Task<object> TryGetMembers()
     {
       Parameters p;
       p = new Parameters();
@@ -20015,14 +20259,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaObjectIdentification[]> GetMembers()
     {
-      var ret = await TryGetMembers();
+      var tmp = await TryGetMembers();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaObjectIdentification[])tmp;
     }
 
     /// <summary>
@@ -20034,7 +20280,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetMembersRecursive()
+    public async Task<object> TryGetMembersRecursive()
     {
       Parameters p;
       p = new Parameters();
@@ -20057,14 +20303,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaBlockMember[]> GetMembersRecursive()
     {
-      var ret = await TryGetMembersRecursive();
+      var tmp = await TryGetMembersRecursive();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaBlockMember[])tmp;
     }
 
     /// <summary>
@@ -20074,7 +20322,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryAddSignalPath(OcaSignalPath Path)
+    public async Task<object> TryAddSignalPath(OcaSignalPath Path)
     {
       Parameters p;
       {
@@ -20106,14 +20354,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> AddSignalPath(OcaSignalPath Path)
     {
-      var ret = await TryAddSignalPath(Path);
+      var tmp = await TryAddSignalPath(Path);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt16)tmp;
     }
 
     /// <summary>
@@ -20165,7 +20415,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSignalPaths()
+    public async Task<object> TryGetSignalPaths()
     {
       Parameters p;
       p = new Parameters();
@@ -20187,14 +20437,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Dictionary<System.UInt16, OcaSignalPath>> GetSignalPaths()
     {
-      var ret = await TryGetSignalPaths();
+      var tmp = await TryGetSignalPaths();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Dictionary<System.UInt16, OcaSignalPath>)tmp;
     }
 
     /// <summary>
@@ -20204,7 +20456,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSignalPathsRecursive()
+    public async Task<object> TryGetSignalPathsRecursive()
     {
       Parameters p;
       p = new Parameters();
@@ -20225,14 +20477,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Dictionary<System.UInt16, OcaSignalPath>> GetSignalPathsRecursive()
     {
-      var ret = await TryGetSignalPathsRecursive();
+      var tmp = await TryGetSignalPathsRecursive();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Dictionary<System.UInt16, OcaSignalPath>)tmp;
     }
 
     /// <summary>
@@ -20242,7 +20496,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetMostRecentParamSetIdentifier()
+    public async Task<object> TryGetMostRecentParamSetIdentifier()
     {
       Parameters p;
       p = new Parameters();
@@ -20263,14 +20517,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaLibVolIdentifier> GetMostRecentParamSetIdentifier()
     {
-      var ret = await TryGetMostRecentParamSetIdentifier();
+      var tmp = await TryGetMostRecentParamSetIdentifier();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaLibVolIdentifier)tmp;
     }
 
     /// <summary>
@@ -20281,7 +20537,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryApplyParamSet()
+    public async Task<object> TryApplyParamSet()
     {
       Parameters p;
       p = new Parameters();
@@ -20303,14 +20559,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaLibVolIdentifier> ApplyParamSet()
     {
-      var ret = await TryApplyParamSet();
+      var tmp = await TryApplyParamSet();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaLibVolIdentifier)tmp;
     }
 
     /// <summary>
@@ -20320,7 +20578,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetCurrentParamSetData()
+    public async Task<object> TryGetCurrentParamSetData()
     {
       Parameters p;
       p = new Parameters();
@@ -20341,14 +20599,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaLibVolData_ParamSet> GetCurrentParamSetData()
     {
-      var ret = await TryGetCurrentParamSetData();
+      var tmp = await TryGetCurrentParamSetData();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaLibVolData_ParamSet)tmp;
     }
 
     /// <summary>
@@ -20403,7 +20663,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetGlobalType()
+    public async Task<object> TryGetGlobalType()
     {
       Parameters p;
       p = new Parameters();
@@ -20426,14 +20686,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaGlobalTypeIdentifier> GetGlobalType()
     {
-      var ret = await TryGetGlobalType();
+      var tmp = await TryGetGlobalType();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaGlobalTypeIdentifier)tmp;
     }
 
     /// <summary>
@@ -20443,7 +20705,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetONoMap()
+    public async Task<object> TryGetONoMap()
     {
       Parameters p;
       p = new Parameters();
@@ -20464,14 +20726,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Dictionary<System.UInt32, System.UInt32>> GetONoMap()
     {
-      var ret = await TryGetONoMap();
+      var tmp = await TryGetONoMap();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Dictionary<System.UInt32, System.UInt32>)tmp;
     }
 
     /// <summary>
@@ -20482,7 +20746,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryFindObjectsByRole(System.String SearchName, OcaStringComparisonType NameComparisonType, System.UInt16[] SearchClassID, OcaObjectSearchResultFlags ResultFlags)
+    public async Task<object> TryFindObjectsByRole(System.String SearchName, OcaStringComparisonType NameComparisonType, System.UInt16[] SearchClassID, OcaObjectSearchResultFlags ResultFlags)
     {
       Parameters p;
       {
@@ -20521,14 +20785,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaObjectSearchResult[]> FindObjectsByRole(System.String SearchName, OcaStringComparisonType NameComparisonType, System.UInt16[] SearchClassID, OcaObjectSearchResultFlags ResultFlags)
     {
-      var ret = await TryFindObjectsByRole(SearchName, NameComparisonType, SearchClassID, ResultFlags);
+      var tmp = await TryFindObjectsByRole(SearchName, NameComparisonType, SearchClassID, ResultFlags);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaObjectSearchResult[])tmp;
     }
 
     /// <summary>
@@ -20539,7 +20805,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryFindObjectsByRoleRecursive(System.String SearchName, OcaStringComparisonType NameComparisonType, System.UInt16[] SearchClassID, OcaObjectSearchResultFlags ResultFlags)
+    public async Task<object> TryFindObjectsByRoleRecursive(System.String SearchName, OcaStringComparisonType NameComparisonType, System.UInt16[] SearchClassID, OcaObjectSearchResultFlags ResultFlags)
     {
       Parameters p;
       {
@@ -20578,14 +20844,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaObjectSearchResult[]> FindObjectsByRoleRecursive(System.String SearchName, OcaStringComparisonType NameComparisonType, System.UInt16[] SearchClassID, OcaObjectSearchResultFlags ResultFlags)
     {
-      var ret = await TryFindObjectsByRoleRecursive(SearchName, NameComparisonType, SearchClassID, ResultFlags);
+      var tmp = await TryFindObjectsByRoleRecursive(SearchName, NameComparisonType, SearchClassID, ResultFlags);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaObjectSearchResult[])tmp;
     }
 
     /// <summary>
@@ -20595,7 +20863,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryFindObjectsByPath(System.String[] SearchPath, OcaObjectSearchResultFlags ResultFlags)
+    public async Task<object> TryFindObjectsByPath(System.String[] SearchPath, OcaObjectSearchResultFlags ResultFlags)
     {
       Parameters p;
       {
@@ -20629,14 +20897,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaObjectSearchResult[]> FindObjectsByPath(System.String[] SearchPath, OcaObjectSearchResultFlags ResultFlags)
     {
-      var ret = await TryFindObjectsByPath(SearchPath, ResultFlags);
+      var tmp = await TryFindObjectsByPath(SearchPath, ResultFlags);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaObjectSearchResult[])tmp;
     }
 
     /// <summary>
@@ -20647,7 +20917,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryFindObjectsByLabelRecursive(System.String SearchName, OcaStringComparisonType NameComparisonType, System.UInt16[] SearchClassID, OcaObjectSearchResultFlags ResultFlags)
+    public async Task<object> TryFindObjectsByLabelRecursive(System.String SearchName, OcaStringComparisonType NameComparisonType, System.UInt16[] SearchClassID, OcaObjectSearchResultFlags ResultFlags)
     {
       Parameters p;
       {
@@ -20686,14 +20956,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaObjectSearchResult[]> FindObjectsByLabelRecursive(System.String SearchName, OcaStringComparisonType NameComparisonType, System.UInt16[] SearchClassID, OcaObjectSearchResultFlags ResultFlags)
     {
-      var ret = await TryFindObjectsByLabelRecursive(SearchName, NameComparisonType, SearchClassID, ResultFlags);
+      var tmp = await TryFindObjectsByLabelRecursive(SearchName, NameComparisonType, SearchClassID, ResultFlags);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaObjectSearchResult[])tmp;
     }
 
 
@@ -20917,7 +21189,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryDefineProtoPort(System.String name, OcaPortMode portmode)
+    public async Task<object> TryDefineProtoPort(System.String name, OcaPortMode portmode)
     {
       Parameters p;
       {
@@ -20952,14 +21224,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaProtoPortID> DefineProtoPort(System.String name, OcaPortMode portmode)
     {
-      var ret = await TryDefineProtoPort(name, portmode);
+      var tmp = await TryDefineProtoPort(name, portmode);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaProtoPortID)tmp;
     }
 
     /// <summary>
@@ -21010,7 +21284,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetProtoPorts()
+    public async Task<object> TryGetProtoPorts()
     {
       Parameters p;
       p = new Parameters();
@@ -21031,14 +21305,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaProtoPort[]> GetProtoPorts()
     {
-      var ret = await TryGetProtoPorts();
+      var tmp = await TryGetProtoPorts();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaProtoPort[])tmp;
     }
 
     /// <summary>
@@ -21049,7 +21325,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryDefineProtoMemberUsingFactory(System.UInt32 FactoryONo)
+    public async Task<object> TryDefineProtoMemberUsingFactory(System.UInt32 FactoryONo)
     {
       Parameters p;
       {
@@ -21082,14 +21358,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32> DefineProtoMemberUsingFactory(System.UInt32 FactoryONo)
     {
-      var ret = await TryDefineProtoMemberUsingFactory(FactoryONo);
+      var tmp = await TryDefineProtoMemberUsingFactory(FactoryONo);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32)tmp;
     }
 
     /// <summary>
@@ -21143,7 +21421,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetProtoMembers()
+    public async Task<object> TryGetProtoMembers()
     {
       Parameters p;
       p = new Parameters();
@@ -21165,14 +21443,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaProtoObjectIdentification[]> GetProtoMembers()
     {
-      var ret = await TryGetProtoMembers();
+      var tmp = await TryGetProtoMembers();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaProtoObjectIdentification[])tmp;
     }
 
     /// <summary>
@@ -21182,7 +21462,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryDefineProtoSignalPath(OcaProtoSignalPath Path)
+    public async Task<object> TryDefineProtoSignalPath(OcaProtoSignalPath Path)
     {
       Parameters p;
       {
@@ -21214,14 +21494,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> DefineProtoSignalPath(OcaProtoSignalPath Path)
     {
-      var ret = await TryDefineProtoSignalPath(Path);
+      var tmp = await TryDefineProtoSignalPath(Path);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt16)tmp;
     }
 
     /// <summary>
@@ -21231,7 +21513,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryUndefineProtoSignalPath()
+    public async Task<object> TryUndefineProtoSignalPath()
     {
       Parameters p;
       p = new Parameters();
@@ -21252,14 +21534,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> UndefineProtoSignalPath()
     {
-      var ret = await TryUndefineProtoSignalPath();
+      var tmp = await TryUndefineProtoSignalPath();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt16)tmp;
     }
 
     /// <summary>
@@ -21270,7 +21554,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetProtoSignalPaths()
+    public async Task<object> TryGetProtoSignalPaths()
     {
       Parameters p;
       p = new Parameters();
@@ -21292,14 +21576,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Dictionary<System.UInt16, OcaProtoSignalPath>> GetProtoSignalPaths()
     {
-      var ret = await TryGetProtoSignalPaths();
+      var tmp = await TryGetProtoSignalPaths();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Dictionary<System.UInt16, OcaProtoSignalPath>)tmp;
     }
 
     /// <summary>
@@ -21310,7 +21596,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetGlobalType()
+    public async Task<object> TryGetGlobalType()
     {
       Parameters p;
       p = new Parameters();
@@ -21332,14 +21618,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaGlobalTypeIdentifier> GetGlobalType()
     {
-      var ret = await TryGetGlobalType();
+      var tmp = await TryGetGlobalType();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaGlobalTypeIdentifier)tmp;
     }
 
     /// <summary>
@@ -21597,7 +21885,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetCurrentXY()
+    public async Task<object> TryGetCurrentXY()
     {
       Parameters p;
       p = new Parameters();
@@ -21635,14 +21923,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.UInt16, System.UInt16>> GetCurrentXY()
     {
-      var ret = await TryGetCurrentXY();
+      var tmp = await TryGetCurrentXY();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.UInt16, System.UInt16>)tmp;
     }
 
     /// <summary>
@@ -21695,7 +21985,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSize()
+    public async Task<object> TryGetSize()
     {
       Parameters p;
       p = new Parameters();
@@ -21744,14 +22034,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.UInt16, System.UInt16, System.UInt16, System.UInt16, System.UInt16, System.UInt16>> GetSize()
     {
-      var ret = await TryGetSize();
+      var tmp = await TryGetSize();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.UInt16, System.UInt16, System.UInt16, System.UInt16, System.UInt16, System.UInt16>)tmp;
     }
 
     /// <summary>
@@ -21806,7 +22098,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetMembers()
+    public async Task<object> TryGetMembers()
     {
       Parameters p;
       p = new Parameters();
@@ -21827,14 +22119,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[,]> GetMembers()
     {
-      var ret = await TryGetMembers();
+      var tmp = await TryGetMembers();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32[,])tmp;
     }
 
     /// <summary>
@@ -21888,7 +22182,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetMember(System.UInt16 x, System.UInt16 y)
+    public async Task<object> TryGetMember(System.UInt16 x, System.UInt16 y)
     {
       Parameters p;
       {
@@ -21923,14 +22217,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32> GetMember(System.UInt16 x, System.UInt16 y)
     {
-      var ret = await TryGetMember(x, y);
+      var tmp = await TryGetMember(x, y);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32)tmp;
     }
 
     /// <summary>
@@ -21984,7 +22280,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetProxy()
+    public async Task<object> TryGetProxy()
     {
       Parameters p;
       p = new Parameters();
@@ -22004,14 +22300,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32> GetProxy()
     {
-      var ret = await TryGetProxy();
+      var tmp = await TryGetProxy();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32)tmp;
     }
 
     /// <summary>
@@ -22059,7 +22357,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetPortsPerRow()
+    public async Task<object> TryGetPortsPerRow()
     {
       Parameters p;
       p = new Parameters();
@@ -22079,14 +22377,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Byte> GetPortsPerRow()
     {
-      var ret = await TryGetPortsPerRow();
+      var tmp = await TryGetPortsPerRow();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Byte)tmp;
     }
 
     /// <summary>
@@ -22134,7 +22434,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetPortsPerColumn()
+    public async Task<object> TryGetPortsPerColumn()
     {
       Parameters p;
       p = new Parameters();
@@ -22154,14 +22454,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Byte> GetPortsPerColumn()
     {
-      var ret = await TryGetPortsPerColumn();
+      var tmp = await TryGetPortsPerColumn();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Byte)tmp;
     }
 
     /// <summary>
@@ -22531,7 +22833,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryAddGroup(System.String Name)
+    public async Task<object> TryAddGroup(System.String Name)
     {
       Parameters p;
       {
@@ -22580,14 +22882,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.UInt16, System.UInt32>> AddGroup(System.String Name)
     {
-      var ret = await TryAddGroup(Name);
+      var tmp = await TryAddGroup(Name);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.UInt16, System.UInt32>)tmp;
     }
 
     /// <summary>
@@ -22640,7 +22944,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetGroupCount()
+    public async Task<object> TryGetGroupCount()
     {
       Parameters p;
       p = new Parameters();
@@ -22661,14 +22965,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetGroupCount()
     {
-      var ret = await TryGetGroupCount();
+      var tmp = await TryGetGroupCount();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt16)tmp;
     }
 
     /// <summary>
@@ -22678,7 +22984,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetGroupList()
+    public async Task<object> TryGetGroupList()
     {
       Parameters p;
       p = new Parameters();
@@ -22699,14 +23005,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaGrouperGroup[]> GetGroupList()
     {
-      var ret = await TryGetGroupList();
+      var tmp = await TryGetGroupList();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaGrouperGroup[])tmp;
     }
 
     /// <summary>
@@ -22719,7 +23027,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryAddCitizen(OcaGrouperCitizen Citizen)
+    public async Task<object> TryAddCitizen(OcaGrouperCitizen Citizen)
     {
       Parameters p;
       {
@@ -22754,14 +23062,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> AddCitizen(OcaGrouperCitizen Citizen)
     {
-      var ret = await TryAddCitizen(Citizen);
+      var tmp = await TryAddCitizen(Citizen);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt16)tmp;
     }
 
     /// <summary>
@@ -22816,7 +23126,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetCitizenCount()
+    public async Task<object> TryGetCitizenCount()
     {
       Parameters p;
       p = new Parameters();
@@ -22837,14 +23147,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetCitizenCount()
     {
-      var ret = await TryGetCitizenCount();
+      var tmp = await TryGetCitizenCount();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt16)tmp;
     }
 
     /// <summary>
@@ -22854,7 +23166,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetCitizenList()
+    public async Task<object> TryGetCitizenList()
     {
       Parameters p;
       p = new Parameters();
@@ -22875,14 +23187,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaGrouperCitizen[]> GetCitizenList()
     {
-      var ret = await TryGetCitizenList();
+      var tmp = await TryGetCitizenList();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaGrouperCitizen[])tmp;
     }
 
     /// <summary>
@@ -22892,7 +23206,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetEnrollment(OcaGrouperEnrollment Enrollment)
+    public async Task<object> TryGetEnrollment(OcaGrouperEnrollment Enrollment)
     {
       Parameters p;
       {
@@ -22924,14 +23238,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetEnrollment(OcaGrouperEnrollment Enrollment)
     {
-      var ret = await TryGetEnrollment(Enrollment);
+      var tmp = await TryGetEnrollment(Enrollment);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Boolean)tmp;
     }
 
     /// <summary>
@@ -22984,7 +23300,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetGroupMemberList(System.UInt16 Index)
+    public async Task<object> TryGetGroupMemberList(System.UInt16 Index)
     {
       Parameters p;
       {
@@ -23016,14 +23332,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaGrouperCitizen[]> GetGroupMemberList(System.UInt16 Index)
     {
-      var ret = await TryGetGroupMemberList(Index);
+      var tmp = await TryGetGroupMemberList(Index);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaGrouperCitizen[])tmp;
     }
 
     /// <summary>
@@ -23033,7 +23351,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetActuatorOrSensor()
+    public async Task<object> TryGetActuatorOrSensor()
     {
       Parameters p;
       p = new Parameters();
@@ -23054,14 +23372,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetActuatorOrSensor()
     {
-      var ret = await TryGetActuatorOrSensor();
+      var tmp = await TryGetActuatorOrSensor();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Boolean)tmp;
     }
 
     /// <summary>
@@ -23112,7 +23432,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetMode()
+    public async Task<object> TryGetMode()
     {
       Parameters p;
       p = new Parameters();
@@ -23133,14 +23453,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaGrouperMode> GetMode()
     {
-      var ret = await TryGetMode();
+      var tmp = await TryGetMode();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaGrouperMode)tmp;
     }
 
     /// <summary>
@@ -23542,7 +23864,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetState()
+    public async Task<object> TryGetState()
     {
       Parameters p;
       p = new Parameters();
@@ -23563,14 +23885,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaRamperState> GetState()
     {
-      var ret = await TryGetState();
+      var tmp = await TryGetState();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaRamperState)tmp;
     }
 
     /// <summary>
@@ -23580,7 +23904,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetRampedProperty()
+    public async Task<object> TryGetRampedProperty()
     {
       Parameters p;
       p = new Parameters();
@@ -23601,14 +23925,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaProperty> GetRampedProperty()
     {
-      var ret = await TryGetRampedProperty();
+      var tmp = await TryGetRampedProperty();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaProperty)tmp;
     }
 
     /// <summary>
@@ -23659,7 +23985,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetTimeMode()
+    public async Task<object> TryGetTimeMode()
     {
       Parameters p;
       p = new Parameters();
@@ -23680,14 +24006,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaTimeMode> GetTimeMode()
     {
-      var ret = await TryGetTimeMode();
+      var tmp = await TryGetTimeMode();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaTimeMode)tmp;
     }
 
     /// <summary>
@@ -23738,7 +24066,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetStartTime()
+    public async Task<object> TryGetStartTime()
     {
       Parameters p;
       p = new Parameters();
@@ -23759,14 +24087,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt64> GetStartTime()
     {
-      var ret = await TryGetStartTime();
+      var tmp = await TryGetStartTime();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt64)tmp;
     }
 
     /// <summary>
@@ -23817,7 +24147,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetDuration()
+    public async Task<object> TryGetDuration()
     {
       Parameters p;
       p = new Parameters();
@@ -23857,14 +24187,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetDuration()
     {
-      var ret = await TryGetDuration();
+      var tmp = await TryGetDuration();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -23915,7 +24247,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetInterpolationLaw()
+    public async Task<object> TryGetInterpolationLaw()
     {
       Parameters p;
       p = new Parameters();
@@ -23936,14 +24268,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaRamperInterpolationLaw> GetInterpolationLaw()
     {
-      var ret = await TryGetInterpolationLaw();
+      var tmp = await TryGetInterpolationLaw();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaRamperInterpolationLaw)tmp;
     }
 
     /// <summary>
@@ -23994,7 +24328,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetGoal()
+    public async Task<object> TryGetGoal()
     {
       Parameters p;
       p = new Parameters();
@@ -24015,14 +24349,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Double> GetGoal()
     {
-      var ret = await TryGetGoal();
+      var tmp = await TryGetGoal();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Double)tmp;
     }
 
     /// <summary>
@@ -24285,7 +24621,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetLastObservation()
+    public async Task<object> TryGetLastObservation()
     {
       Parameters p;
       p = new Parameters();
@@ -24309,14 +24645,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Double> GetLastObservation()
     {
-      var ret = await TryGetLastObservation();
+      var tmp = await TryGetLastObservation();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Double)tmp;
     }
 
     /// <summary>
@@ -24326,7 +24664,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetState()
+    public async Task<object> TryGetState()
     {
       Parameters p;
       p = new Parameters();
@@ -24347,14 +24685,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaObserverState> GetState()
     {
-      var ret = await TryGetState();
+      var tmp = await TryGetState();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaObserverState)tmp;
     }
 
     /// <summary>
@@ -24365,7 +24705,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetObservedProperty()
+    public async Task<object> TryGetObservedProperty()
     {
       Parameters p;
       p = new Parameters();
@@ -24387,14 +24727,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaProperty> GetObservedProperty()
     {
-      var ret = await TryGetObservedProperty();
+      var tmp = await TryGetObservedProperty();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaProperty)tmp;
     }
 
     /// <summary>
@@ -24447,7 +24789,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetThreshold()
+    public async Task<object> TryGetThreshold()
     {
       Parameters p;
       p = new Parameters();
@@ -24468,14 +24810,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Double> GetThreshold()
     {
-      var ret = await TryGetThreshold();
+      var tmp = await TryGetThreshold();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Double)tmp;
     }
 
     /// <summary>
@@ -24526,7 +24870,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetOperator()
+    public async Task<object> TryGetOperator()
     {
       Parameters p;
       p = new Parameters();
@@ -24547,14 +24891,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaRelationalOperator> GetOperator()
     {
-      var ret = await TryGetOperator();
+      var tmp = await TryGetOperator();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaRelationalOperator)tmp;
     }
 
     /// <summary>
@@ -24605,7 +24951,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetTwoWay()
+    public async Task<object> TryGetTwoWay()
     {
       Parameters p;
       p = new Parameters();
@@ -24626,14 +24972,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetTwoWay()
     {
-      var ret = await TryGetTwoWay();
+      var tmp = await TryGetTwoWay();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Boolean)tmp;
     }
 
     /// <summary>
@@ -24684,7 +25032,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetHysteresis()
+    public async Task<object> TryGetHysteresis()
     {
       Parameters p;
       p = new Parameters();
@@ -24705,14 +25053,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Double> GetHysteresis()
     {
-      var ret = await TryGetHysteresis();
+      var tmp = await TryGetHysteresis();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Double)tmp;
     }
 
     /// <summary>
@@ -24763,7 +25113,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetPeriod()
+    public async Task<object> TryGetPeriod()
     {
       Parameters p;
       p = new Parameters();
@@ -24784,14 +25134,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Single> GetPeriod()
     {
-      var ret = await TryGetPeriod();
+      var tmp = await TryGetPeriod();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Single)tmp;
     }
 
     /// <summary>
@@ -25119,7 +25471,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryAddVolume(OcaLibVol Volume)
+    public async Task<object> TryAddVolume(OcaLibVol Volume)
     {
       Parameters p;
       {
@@ -25153,14 +25505,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32> AddVolume(OcaLibVol Volume)
     {
-      var ret = await TryAddVolume(Volume);
+      var tmp = await TryAddVolume(Volume);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32)tmp;
     }
 
     /// <summary>
@@ -25260,7 +25614,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetVolume()
+    public async Task<object> TryGetVolume()
     {
       Parameters p;
       p = new Parameters();
@@ -25283,14 +25637,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaLibVol> GetVolume()
     {
-      var ret = await TryGetVolume();
+      var tmp = await TryGetVolume();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaLibVol)tmp;
     }
 
     /// <summary>
@@ -25300,7 +25656,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetVolumeCount()
+    public async Task<object> TryGetVolumeCount()
     {
       Parameters p;
       p = new Parameters();
@@ -25321,14 +25677,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetVolumeCount()
     {
-      var ret = await TryGetVolumeCount();
+      var tmp = await TryGetVolumeCount();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt16)tmp;
     }
 
     /// <summary>
@@ -25340,7 +25698,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetVolumes()
+    public async Task<object> TryGetVolumes()
     {
       Parameters p;
       p = new Parameters();
@@ -25363,14 +25721,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Dictionary<System.UInt32, OcaLibVol>> GetVolumes()
     {
-      var ret = await TryGetVolumes();
+      var tmp = await TryGetVolumes();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Dictionary<System.UInt32, OcaLibVol>)tmp;
     }
 
     /// <summary>
@@ -25380,7 +25740,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetAccess()
+    public async Task<object> TryGetAccess()
     {
       Parameters p;
       p = new Parameters();
@@ -25401,14 +25761,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaLibAccess> GetAccess()
     {
-      var ret = await TryGetAccess();
+      var tmp = await TryGetAccess();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaLibAccess)tmp;
     }
 
     /// <summary>
@@ -25690,7 +26052,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetPowerSupplyType()
+    public async Task<object> TryGetPowerSupplyType()
     {
       Parameters p;
       p = new Parameters();
@@ -25711,14 +26073,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaPowerSupplyType> GetPowerSupplyType()
     {
-      var ret = await TryGetPowerSupplyType();
+      var tmp = await TryGetPowerSupplyType();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaPowerSupplyType)tmp;
     }
 
     /// <summary>
@@ -25728,7 +26092,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetModelInfo()
+    public async Task<object> TryGetModelInfo()
     {
       Parameters p;
       p = new Parameters();
@@ -25749,14 +26113,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetModelInfo()
     {
-      var ret = await TryGetModelInfo();
+      var tmp = await TryGetModelInfo();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.String)tmp;
     }
 
     /// <summary>
@@ -25766,7 +26132,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetState()
+    public async Task<object> TryGetState()
     {
       Parameters p;
       p = new Parameters();
@@ -25787,14 +26153,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaPowerSupplyState> GetState()
     {
-      var ret = await TryGetState();
+      var tmp = await TryGetState();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaPowerSupplyState)tmp;
     }
 
     /// <summary>
@@ -25845,7 +26213,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetCharging()
+    public async Task<object> TryGetCharging()
     {
       Parameters p;
       p = new Parameters();
@@ -25866,14 +26234,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetCharging()
     {
-      var ret = await TryGetCharging();
+      var tmp = await TryGetCharging();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Boolean)tmp;
     }
 
     /// <summary>
@@ -25883,7 +26253,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetLoadFractionAvailable()
+    public async Task<object> TryGetLoadFractionAvailable()
     {
       Parameters p;
       p = new Parameters();
@@ -25904,14 +26274,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Single> GetLoadFractionAvailable()
     {
-      var ret = await TryGetLoadFractionAvailable();
+      var tmp = await TryGetLoadFractionAvailable();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Single)tmp;
     }
 
     /// <summary>
@@ -25921,7 +26293,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetStorageFractionAvailable()
+    public async Task<object> TryGetStorageFractionAvailable()
     {
       Parameters p;
       p = new Parameters();
@@ -25942,14 +26314,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Single> GetStorageFractionAvailable()
     {
-      var ret = await TryGetStorageFractionAvailable();
+      var tmp = await TryGetStorageFractionAvailable();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Single)tmp;
     }
 
     /// <summary>
@@ -25959,7 +26333,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetLocation()
+    public async Task<object> TryGetLocation()
     {
       Parameters p;
       p = new Parameters();
@@ -25980,14 +26354,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaPowerSupplyLocation> GetLocation()
     {
-      var ret = await TryGetLocation();
+      var tmp = await TryGetLocation();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaPowerSupplyLocation)tmp;
     }
 
 
@@ -26343,7 +26719,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetLastObservation()
+    public async Task<object> TryGetLastObservation()
     {
       Parameters p;
       p = new Parameters();
@@ -26371,14 +26747,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Double[]> GetLastObservation()
     {
-      var ret = await TryGetLastObservation();
+      var tmp = await TryGetLastObservation();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Double[])tmp;
     }
 
     /// <summary>
@@ -26388,7 +26766,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetState()
+    public async Task<object> TryGetState()
     {
       Parameters p;
       p = new Parameters();
@@ -26409,14 +26787,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaObserverState> GetState()
     {
-      var ret = await TryGetState();
+      var tmp = await TryGetState();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaObserverState)tmp;
     }
 
     /// <summary>
@@ -26430,7 +26810,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetObservedProperties()
+    public async Task<object> TryGetObservedProperties()
     {
       Parameters p;
       p = new Parameters();
@@ -26455,14 +26835,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaProperty[]> GetObservedProperties()
     {
-      var ret = await TryGetObservedProperties();
+      var tmp = await TryGetObservedProperties();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaProperty[])tmp;
     }
 
     /// <summary>
@@ -26521,7 +26903,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetThreshold()
+    public async Task<object> TryGetThreshold()
     {
       Parameters p;
       p = new Parameters();
@@ -26542,14 +26924,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Double> GetThreshold()
     {
-      var ret = await TryGetThreshold();
+      var tmp = await TryGetThreshold();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Double)tmp;
     }
 
     /// <summary>
@@ -26600,7 +26984,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetOperator()
+    public async Task<object> TryGetOperator()
     {
       Parameters p;
       p = new Parameters();
@@ -26621,14 +27005,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaRelationalOperator> GetOperator()
     {
-      var ret = await TryGetOperator();
+      var tmp = await TryGetOperator();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaRelationalOperator)tmp;
     }
 
     /// <summary>
@@ -26679,7 +27065,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetTwoWay()
+    public async Task<object> TryGetTwoWay()
     {
       Parameters p;
       p = new Parameters();
@@ -26700,14 +27086,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetTwoWay()
     {
-      var ret = await TryGetTwoWay();
+      var tmp = await TryGetTwoWay();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Boolean)tmp;
     }
 
     /// <summary>
@@ -26758,7 +27146,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetHysteresis()
+    public async Task<object> TryGetHysteresis()
     {
       Parameters p;
       p = new Parameters();
@@ -26779,14 +27167,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Double> GetHysteresis()
     {
-      var ret = await TryGetHysteresis();
+      var tmp = await TryGetHysteresis();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Double)tmp;
     }
 
     /// <summary>
@@ -26837,7 +27227,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetPeriod()
+    public async Task<object> TryGetPeriod()
     {
       Parameters p;
       p = new Parameters();
@@ -26858,14 +27248,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Single> GetPeriod()
     {
-      var ret = await TryGetPeriod();
+      var tmp = await TryGetPeriod();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Single)tmp;
     }
 
     /// <summary>
@@ -27197,7 +27589,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetAvailability()
+    public async Task<object> TryGetAvailability()
     {
       Parameters p;
       p = new Parameters();
@@ -27218,14 +27610,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaMediaClockAvailability> GetAvailability()
     {
-      var ret = await TryGetAvailability();
+      var tmp = await TryGetAvailability();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaMediaClockAvailability)tmp;
     }
 
     /// <summary>
@@ -27279,7 +27673,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetCurrentRate()
+    public async Task<object> TryGetCurrentRate()
     {
       Parameters p;
       p = new Parameters();
@@ -27317,14 +27711,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<OcaMediaClockRate, System.UInt32>> GetCurrentRate()
     {
-      var ret = await TryGetCurrentRate();
+      var tmp = await TryGetCurrentRate();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<OcaMediaClockRate, System.UInt32>)tmp;
     }
 
     /// <summary>
@@ -27382,7 +27778,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetOffset()
+    public async Task<object> TryGetOffset()
     {
       Parameters p;
       p = new Parameters();
@@ -27404,14 +27800,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaTimePTP> GetOffset()
     {
-      var ret = await TryGetOffset();
+      var tmp = await TryGetOffset();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaTimePTP)tmp;
     }
 
     /// <summary>
@@ -27467,7 +27865,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSupportedRates()
+    public async Task<object> TryGetSupportedRates()
     {
       Parameters p;
       p = new Parameters();
@@ -27489,14 +27887,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Dictionary<System.UInt32, OcaMediaClockRate[]>> GetSupportedRates()
     {
-      var ret = await TryGetSupportedRates();
+      var tmp = await TryGetSupportedRates();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Dictionary<System.UInt32, OcaMediaClockRate[]>)tmp;
     }
 
 
@@ -27687,7 +28087,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetAvailability()
+    public async Task<object> TryGetAvailability()
     {
       Parameters p;
       p = new Parameters();
@@ -27708,14 +28108,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaTimeSourceAvailability> GetAvailability()
     {
-      var ret = await TryGetAvailability();
+      var tmp = await TryGetAvailability();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaTimeSourceAvailability)tmp;
     }
 
     /// <summary>
@@ -27725,7 +28127,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetProtocol()
+    public async Task<object> TryGetProtocol()
     {
       Parameters p;
       p = new Parameters();
@@ -27746,14 +28148,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaTimeProtocol> GetProtocol()
     {
-      var ret = await TryGetProtocol();
+      var tmp = await TryGetProtocol();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaTimeProtocol)tmp;
     }
 
     /// <summary>
@@ -27804,7 +28208,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetParameters()
+    public async Task<object> TryGetParameters()
     {
       Parameters p;
       p = new Parameters();
@@ -27825,14 +28229,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetParameters()
     {
-      var ret = await TryGetParameters();
+      var tmp = await TryGetParameters();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.String)tmp;
     }
 
     /// <summary>
@@ -27885,7 +28291,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetReferenceType()
+    public async Task<object> TryGetReferenceType()
     {
       Parameters p;
       p = new Parameters();
@@ -27906,14 +28312,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaTimeReferenceType> GetReferenceType()
     {
-      var ret = await TryGetReferenceType();
+      var tmp = await TryGetReferenceType();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaTimeReferenceType)tmp;
     }
 
     /// <summary>
@@ -27967,7 +28375,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetReferenceID()
+    public async Task<object> TryGetReferenceID()
     {
       Parameters p;
       p = new Parameters();
@@ -27989,14 +28397,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetReferenceID()
     {
-      var ret = await TryGetReferenceID();
+      var tmp = await TryGetReferenceID();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.String)tmp;
     }
 
     /// <summary>
@@ -28049,7 +28459,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSyncStatus()
+    public async Task<object> TryGetSyncStatus()
     {
       Parameters p;
       p = new Parameters();
@@ -28070,14 +28480,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaTimeSourceSyncStatus> GetSyncStatus()
     {
-      var ret = await TryGetSyncStatus();
+      var tmp = await TryGetSyncStatus();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaTimeSourceSyncStatus)tmp;
     }
 
     /// <summary>
@@ -28308,7 +28720,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetCoordinateSystem()
+    public async Task<object> TryGetCoordinateSystem()
     {
       Parameters p;
       p = new Parameters();
@@ -28329,14 +28741,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaPositionCoordinateSystem> GetCoordinateSystem()
     {
-      var ret = await TryGetCoordinateSystem();
+      var tmp = await TryGetCoordinateSystem();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaPositionCoordinateSystem)tmp;
     }
 
     /// <summary>
@@ -28346,7 +28760,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetPositionDescriptorFieldFlags()
+    public async Task<object> TryGetPositionDescriptorFieldFlags()
     {
       Parameters p;
       p = new Parameters();
@@ -28367,14 +28781,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaBitSet16> GetPositionDescriptorFieldFlags()
     {
-      var ret = await TryGetPositionDescriptorFieldFlags();
+      var tmp = await TryGetPositionDescriptorFieldFlags();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaBitSet16)tmp;
     }
 
     /// <summary>
@@ -28384,7 +28800,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetPositionDescriptor()
+    public async Task<object> TryGetPositionDescriptor()
     {
       Parameters p;
       p = new Parameters();
@@ -28424,14 +28840,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<OcaPositionDescriptor, OcaPositionDescriptor, OcaPositionDescriptor>> GetPositionDescriptor()
     {
-      var ret = await TryGetPositionDescriptor();
+      var tmp = await TryGetPositionDescriptor();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<OcaPositionDescriptor, OcaPositionDescriptor, OcaPositionDescriptor>)tmp;
     }
 
     /// <summary>
@@ -28667,7 +29085,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetLabel()
+    public async Task<object> TryGetLabel()
     {
       Parameters p;
       p = new Parameters();
@@ -28688,14 +29106,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetLabel()
     {
-      var ret = await TryGetLabel();
+      var tmp = await TryGetLabel();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.String)tmp;
     }
 
     /// <summary>
@@ -28746,7 +29166,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetOwner()
+    public async Task<object> TryGetOwner()
     {
       Parameters p;
       p = new Parameters();
@@ -28767,14 +29187,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32> GetOwner()
     {
-      var ret = await TryGetOwner();
+      var tmp = await TryGetOwner();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32)tmp;
     }
 
     /// <summary>
@@ -28784,7 +29206,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetPath()
+    public async Task<object> TryGetPath()
     {
       Parameters p;
       p = new Parameters();
@@ -28821,14 +29243,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.String[], System.UInt32[]>> GetPath()
     {
-      var ret = await TryGetPath();
+      var tmp = await TryGetPath();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.String[], System.UInt32[]>)tmp;
     }
 
 
@@ -28998,7 +29422,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetControlProtocol()
+    public async Task<object> TryGetControlProtocol()
     {
       Parameters p;
       p = new Parameters();
@@ -29019,14 +29443,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkControlProtocol> GetControlProtocol()
     {
-      var ret = await TryGetControlProtocol();
+      var tmp = await TryGetControlProtocol();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaNetworkControlProtocol)tmp;
     }
 
 
@@ -29189,7 +29615,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetMediaProtocol()
+    public async Task<object> TryGetMediaProtocol()
     {
       Parameters p;
       p = new Parameters();
@@ -29210,14 +29636,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkMediaProtocol> GetMediaProtocol()
     {
-      var ret = await TryGetMediaProtocol();
+      var tmp = await TryGetMediaProtocol();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaNetworkMediaProtocol)tmp;
     }
 
     /// <summary>
@@ -29228,7 +29656,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetPorts()
+    public async Task<object> TryGetPorts()
     {
       Parameters p;
       p = new Parameters();
@@ -29250,14 +29678,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaPort[]> GetPorts()
     {
-      var ret = await TryGetPorts();
+      var tmp = await TryGetPorts();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaPort[])tmp;
     }
 
     /// <summary>
@@ -29267,7 +29697,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetPortName(OcaPortID PortID)
+    public async Task<object> TryGetPortName(OcaPortID PortID)
     {
       Parameters p;
       {
@@ -29299,14 +29729,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetPortName(OcaPortID PortID)
     {
-      var ret = await TryGetPortName(PortID);
+      var tmp = await TryGetPortName(PortID);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.String)tmp;
     }
 
     /// <summary>
@@ -29359,7 +29791,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetMaxSourceConnectors()
+    public async Task<object> TryGetMaxSourceConnectors()
     {
       Parameters p;
       p = new Parameters();
@@ -29380,14 +29812,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetMaxSourceConnectors()
     {
-      var ret = await TryGetMaxSourceConnectors();
+      var tmp = await TryGetMaxSourceConnectors();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt16)tmp;
     }
 
     /// <summary>
@@ -29397,7 +29831,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetMaxSinkConnectors()
+    public async Task<object> TryGetMaxSinkConnectors()
     {
       Parameters p;
       p = new Parameters();
@@ -29418,14 +29852,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetMaxSinkConnectors()
     {
-      var ret = await TryGetMaxSinkConnectors();
+      var tmp = await TryGetMaxSinkConnectors();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt16)tmp;
     }
 
     /// <summary>
@@ -29435,7 +29871,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetMaxPinsPerConnector()
+    public async Task<object> TryGetMaxPinsPerConnector()
     {
       Parameters p;
       p = new Parameters();
@@ -29456,14 +29892,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetMaxPinsPerConnector()
     {
-      var ret = await TryGetMaxPinsPerConnector();
+      var tmp = await TryGetMaxPinsPerConnector();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt16)tmp;
     }
 
     /// <summary>
@@ -29473,7 +29911,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetMaxPortsPerPin()
+    public async Task<object> TryGetMaxPortsPerPin()
     {
       Parameters p;
       p = new Parameters();
@@ -29494,14 +29932,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetMaxPortsPerPin()
     {
-      var ret = await TryGetMaxPortsPerPin();
+      var tmp = await TryGetMaxPortsPerPin();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt16)tmp;
     }
 
     /// <summary>
@@ -29512,7 +29952,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSourceConnectors()
+    public async Task<object> TryGetSourceConnectors()
     {
       Parameters p;
       p = new Parameters();
@@ -29534,14 +29974,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaMediaSourceConnector[]> GetSourceConnectors()
     {
-      var ret = await TryGetSourceConnectors();
+      var tmp = await TryGetSourceConnectors();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaMediaSourceConnector[])tmp;
     }
 
     /// <summary>
@@ -29551,7 +29993,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSourceConnector(System.UInt16 ID)
+    public async Task<object> TryGetSourceConnector(System.UInt16 ID)
     {
       Parameters p;
       {
@@ -29583,14 +30025,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaMediaSourceConnector> GetSourceConnector(System.UInt16 ID)
     {
-      var ret = await TryGetSourceConnector(ID);
+      var tmp = await TryGetSourceConnector(ID);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaMediaSourceConnector)tmp;
     }
 
     /// <summary>
@@ -29600,7 +30044,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSinkConnectors()
+    public async Task<object> TryGetSinkConnectors()
     {
       Parameters p;
       p = new Parameters();
@@ -29621,14 +30065,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaMediaSinkConnector[]> GetSinkConnectors()
     {
-      var ret = await TryGetSinkConnectors();
+      var tmp = await TryGetSinkConnectors();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaMediaSinkConnector[])tmp;
     }
 
     /// <summary>
@@ -29638,7 +30084,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSinkConnector(System.UInt16 ID)
+    public async Task<object> TryGetSinkConnector(System.UInt16 ID)
     {
       Parameters p;
       {
@@ -29670,14 +30116,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaMediaSinkConnector> GetSinkConnector(System.UInt16 ID)
     {
-      var ret = await TryGetSinkConnector(ID);
+      var tmp = await TryGetSinkConnector(ID);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaMediaSinkConnector)tmp;
     }
 
     /// <summary>
@@ -29687,7 +30135,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetConnectorsStatuses()
+    public async Task<object> TryGetConnectorsStatuses()
     {
       Parameters p;
       p = new Parameters();
@@ -29708,14 +30156,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaMediaConnectorStatus[]> GetConnectorsStatuses()
     {
-      var ret = await TryGetConnectorsStatuses();
+      var tmp = await TryGetConnectorsStatuses();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaMediaConnectorStatus[])tmp;
     }
 
     /// <summary>
@@ -29725,7 +30175,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetConnectorStatus(System.UInt16 ConnectorID)
+    public async Task<object> TryGetConnectorStatus(System.UInt16 ConnectorID)
     {
       Parameters p;
       {
@@ -29757,14 +30207,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaMediaConnectorStatus> GetConnectorStatus(System.UInt16 ConnectorID)
     {
-      var ret = await TryGetConnectorStatus(ConnectorID);
+      var tmp = await TryGetConnectorStatus(ConnectorID);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaMediaConnectorStatus)tmp;
     }
 
     /// <summary>
@@ -29778,7 +30230,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryAddSourceConnector(OcaMediaSourceConnector Connector, OcaMediaConnectorState InitialStatus)
+    public async Task<object> TryAddSourceConnector(OcaMediaSourceConnector Connector, OcaMediaConnectorState InitialStatus)
     {
       Parameters p;
       {
@@ -29816,14 +30268,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaMediaSourceConnector> AddSourceConnector(OcaMediaSourceConnector Connector, OcaMediaConnectorState InitialStatus)
     {
-      var ret = await TryAddSourceConnector(Connector, InitialStatus);
+      var tmp = await TryAddSourceConnector(Connector, InitialStatus);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaMediaSourceConnector)tmp;
     }
 
     /// <summary>
@@ -29839,7 +30293,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryAddSinkConnector(OcaMediaConnectorStatus InitialStatus, OcaMediaSinkConnector Connector)
+    public async Task<object> TryAddSinkConnector(OcaMediaConnectorStatus InitialStatus, OcaMediaSinkConnector Connector)
     {
       Parameters p;
       {
@@ -29879,14 +30333,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaMediaSinkConnector> AddSinkConnector(OcaMediaConnectorStatus InitialStatus, OcaMediaSinkConnector Connector)
     {
-      var ret = await TryAddSinkConnector(InitialStatus, Connector);
+      var tmp = await TryAddSinkConnector(InitialStatus, Connector);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaMediaSinkConnector)tmp;
     }
 
     /// <summary>
@@ -30253,7 +30709,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetAlignmentLevel()
+    public async Task<object> TryGetAlignmentLevel()
     {
       Parameters p;
       p = new Parameters();
@@ -30294,14 +30750,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetAlignmentLevel()
     {
-      var ret = await TryGetAlignmentLevel();
+      var tmp = await TryGetAlignmentLevel();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
     /// <summary>
@@ -30312,7 +30770,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetAlignmentGain()
+    public async Task<object> TryGetAlignmentGain()
     {
       Parameters p;
       p = new Parameters();
@@ -30353,14 +30811,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.Single, System.Single, System.Single>> GetAlignmentGain()
     {
-      var ret = await TryGetAlignmentGain();
+      var tmp = await TryGetAlignmentGain();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.Single, System.Single, System.Single>)tmp;
     }
 
 
@@ -30706,7 +31166,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetLabel()
+    public async Task<object> TryGetLabel()
     {
       Parameters p;
       p = new Parameters();
@@ -30727,14 +31187,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetLabel()
     {
-      var ret = await TryGetLabel();
+      var tmp = await TryGetLabel();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.String)tmp;
     }
 
     /// <summary>
@@ -30785,7 +31247,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetOwner()
+    public async Task<object> TryGetOwner()
     {
       Parameters p;
       p = new Parameters();
@@ -30806,14 +31268,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32> GetOwner()
     {
-      var ret = await TryGetOwner();
+      var tmp = await TryGetOwner();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32)tmp;
     }
 
     /// <summary>
@@ -30823,7 +31287,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetServiceID()
+    public async Task<object> TryGetServiceID()
     {
       Parameters p;
       p = new Parameters();
@@ -30844,14 +31308,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Byte[]> GetServiceID()
     {
-      var ret = await TryGetServiceID();
+      var tmp = await TryGetServiceID();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Byte[])tmp;
     }
 
     /// <summary>
@@ -30902,7 +31368,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSystemInterfaces()
+    public async Task<object> TryGetSystemInterfaces()
     {
       Parameters p;
       p = new Parameters();
@@ -30923,14 +31389,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkSystemInterfaceDescriptor[]> GetSystemInterfaces()
     {
-      var ret = await TryGetSystemInterfaces();
+      var tmp = await TryGetSystemInterfaces();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaNetworkSystemInterfaceDescriptor[])tmp;
     }
 
     /// <summary>
@@ -30983,7 +31451,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetState()
+    public async Task<object> TryGetState()
     {
       Parameters p;
       p = new Parameters();
@@ -31004,14 +31472,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaApplicationNetworkState> GetState()
     {
-      var ret = await TryGetState();
+      var tmp = await TryGetState();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaApplicationNetworkState)tmp;
     }
 
     /// <summary>
@@ -31022,7 +31492,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetErrorCode()
+    public async Task<object> TryGetErrorCode()
     {
       Parameters p;
       p = new Parameters();
@@ -31044,14 +31514,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetErrorCode()
     {
-      var ret = await TryGetErrorCode();
+      var tmp = await TryGetErrorCode();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt16)tmp;
     }
 
     /// <summary>
@@ -31102,7 +31574,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetPath()
+    public async Task<object> TryGetPath()
     {
       Parameters p;
       p = new Parameters();
@@ -31139,14 +31611,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Arguments<System.String[], System.UInt32[]>> GetPath()
     {
-      var ret = await TryGetPath();
+      var tmp = await TryGetPath();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Arguments<System.String[], System.UInt32[]>)tmp;
     }
 
 
@@ -31350,7 +31824,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetOcaVersion()
+    public async Task<object> TryGetOcaVersion()
     {
       Parameters p;
       p = new Parameters();
@@ -31372,14 +31846,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetOcaVersion()
     {
-      var ret = await TryGetOcaVersion();
+      var tmp = await TryGetOcaVersion();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt16)tmp;
     }
 
     /// <summary>
@@ -31389,7 +31865,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetModelGUID()
+    public async Task<object> TryGetModelGUID()
     {
       Parameters p;
       p = new Parameters();
@@ -31410,14 +31886,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaModelGUID> GetModelGUID()
     {
-      var ret = await TryGetModelGUID();
+      var tmp = await TryGetModelGUID();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaModelGUID)tmp;
     }
 
     /// <summary>
@@ -31427,7 +31905,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSerialNumber()
+    public async Task<object> TryGetSerialNumber()
     {
       Parameters p;
       p = new Parameters();
@@ -31448,14 +31926,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetSerialNumber()
     {
-      var ret = await TryGetSerialNumber();
+      var tmp = await TryGetSerialNumber();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.String)tmp;
     }
 
     /// <summary>
@@ -31465,7 +31945,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetDeviceName()
+    public async Task<object> TryGetDeviceName()
     {
       Parameters p;
       p = new Parameters();
@@ -31486,14 +31966,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetDeviceName()
     {
-      var ret = await TryGetDeviceName();
+      var tmp = await TryGetDeviceName();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.String)tmp;
     }
 
     /// <summary>
@@ -31544,7 +32026,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetModelDescription()
+    public async Task<object> TryGetModelDescription()
     {
       Parameters p;
       p = new Parameters();
@@ -31565,14 +32047,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaModelDescription> GetModelDescription()
     {
-      var ret = await TryGetModelDescription();
+      var tmp = await TryGetModelDescription();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaModelDescription)tmp;
     }
 
     /// <summary>
@@ -31582,7 +32066,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetDeviceRole()
+    public async Task<object> TryGetDeviceRole()
     {
       Parameters p;
       p = new Parameters();
@@ -31603,14 +32087,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetDeviceRole()
     {
-      var ret = await TryGetDeviceRole();
+      var tmp = await TryGetDeviceRole();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.String)tmp;
     }
 
     /// <summary>
@@ -31661,7 +32147,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetUserInventoryCode()
+    public async Task<object> TryGetUserInventoryCode()
     {
       Parameters p;
       p = new Parameters();
@@ -31682,14 +32168,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetUserInventoryCode()
     {
-      var ret = await TryGetUserInventoryCode();
+      var tmp = await TryGetUserInventoryCode();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.String)tmp;
     }
 
     /// <summary>
@@ -31740,7 +32228,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetEnabled()
+    public async Task<object> TryGetEnabled()
     {
       Parameters p;
       p = new Parameters();
@@ -31761,14 +32249,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetEnabled()
     {
-      var ret = await TryGetEnabled();
+      var tmp = await TryGetEnabled();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Boolean)tmp;
     }
 
     /// <summary>
@@ -31819,7 +32309,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetState()
+    public async Task<object> TryGetState()
     {
       Parameters p;
       p = new Parameters();
@@ -31840,14 +32330,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaDeviceState> GetState()
     {
-      var ret = await TryGetState();
+      var tmp = await TryGetState();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaDeviceState)tmp;
     }
 
     /// <summary>
@@ -31906,7 +32398,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetResetCause()
+    public async Task<object> TryGetResetCause()
     {
       Parameters p;
       p = new Parameters();
@@ -31927,14 +32419,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaResetCause> GetResetCause()
     {
-      var ret = await TryGetResetCause();
+      var tmp = await TryGetResetCause();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaResetCause)tmp;
     }
 
     /// <summary>
@@ -31986,7 +32480,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetMessage()
+    public async Task<object> TryGetMessage()
     {
       Parameters p;
       p = new Parameters();
@@ -32007,14 +32501,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetMessage()
     {
-      var ret = await TryGetMessage();
+      var tmp = await TryGetMessage();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.String)tmp;
     }
 
     /// <summary>
@@ -32066,7 +32562,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetManagers()
+    public async Task<object> TryGetManagers()
     {
       Parameters p;
       p = new Parameters();
@@ -32088,14 +32584,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaManagerDescriptor[]> GetManagers()
     {
-      var ret = await TryGetManagers();
+      var tmp = await TryGetManagers();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaManagerDescriptor[])tmp;
     }
 
     /// <summary>
@@ -32105,7 +32603,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetDeviceRevisionID()
+    public async Task<object> TryGetDeviceRevisionID()
     {
       Parameters p;
       p = new Parameters();
@@ -32126,14 +32624,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetDeviceRevisionID()
     {
-      var ret = await TryGetDeviceRevisionID();
+      var tmp = await TryGetDeviceRevisionID();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.String)tmp;
     }
 
 
@@ -32750,7 +33250,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetComponentVersions()
+    public async Task<object> TryGetComponentVersions()
     {
       Parameters p;
       p = new Parameters();
@@ -32771,14 +33271,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaVersion[]> GetComponentVersions()
     {
-      var ret = await TryGetComponentVersions();
+      var tmp = await TryGetComponentVersions();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaVersion[])tmp;
     }
 
     /// <summary>
@@ -33605,7 +34107,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetMaximumSubscriberContextLength()
+    public async Task<object> TryGetMaximumSubscriberContextLength()
     {
       Parameters p;
       p = new Parameters();
@@ -33630,14 +34132,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetMaximumSubscriberContextLength()
     {
-      var ret = await TryGetMaximumSubscriberContextLength();
+      var tmp = await TryGetMaximumSubscriberContextLength();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt16)tmp;
     }
 
 
@@ -33874,7 +34378,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetState()
+    public async Task<object> TryGetState()
     {
       Parameters p;
       p = new Parameters();
@@ -33896,14 +34400,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaPowerState> GetState()
     {
-      var ret = await TryGetState();
+      var tmp = await TryGetState();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaPowerState)tmp;
     }
 
     /// <summary>
@@ -33954,7 +34460,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetPowerSupplies()
+    public async Task<object> TryGetPowerSupplies()
     {
       Parameters p;
       p = new Parameters();
@@ -33975,14 +34481,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetPowerSupplies()
     {
-      var ret = await TryGetPowerSupplies();
+      var tmp = await TryGetPowerSupplies();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32[])tmp;
     }
 
     /// <summary>
@@ -33992,7 +34500,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetActivePowerSupplies()
+    public async Task<object> TryGetActivePowerSupplies()
     {
       Parameters p;
       p = new Parameters();
@@ -34013,14 +34521,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetActivePowerSupplies()
     {
-      var ret = await TryGetActivePowerSupplies();
+      var tmp = await TryGetActivePowerSupplies();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32[])tmp;
     }
 
     /// <summary>
@@ -34081,7 +34591,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetAutoState()
+    public async Task<object> TryGetAutoState()
     {
       Parameters p;
       p = new Parameters();
@@ -34102,14 +34612,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Boolean> GetAutoState()
     {
-      var ret = await TryGetAutoState();
+      var tmp = await TryGetAutoState();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Boolean)tmp;
     }
 
 
@@ -34306,7 +34818,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetNetworks()
+    public async Task<object> TryGetNetworks()
     {
       Parameters p;
       p = new Parameters();
@@ -34329,14 +34841,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetNetworks()
     {
-      var ret = await TryGetNetworks();
+      var tmp = await TryGetNetworks();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32[])tmp;
     }
 
     /// <summary>
@@ -34348,7 +34862,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetStreamNetworks()
+    public async Task<object> TryGetStreamNetworks()
     {
       Parameters p;
       p = new Parameters();
@@ -34371,14 +34885,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetStreamNetworks()
     {
-      var ret = await TryGetStreamNetworks();
+      var tmp = await TryGetStreamNetworks();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32[])tmp;
     }
 
     /// <summary>
@@ -34390,7 +34906,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetControlNetworks()
+    public async Task<object> TryGetControlNetworks()
     {
       Parameters p;
       p = new Parameters();
@@ -34413,14 +34929,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetControlNetworks()
     {
-      var ret = await TryGetControlNetworks();
+      var tmp = await TryGetControlNetworks();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32[])tmp;
     }
 
     /// <summary>
@@ -34432,7 +34950,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetMediaTransportNetworks()
+    public async Task<object> TryGetMediaTransportNetworks()
     {
       Parameters p;
       p = new Parameters();
@@ -34455,14 +34973,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetMediaTransportNetworks()
     {
-      var ret = await TryGetMediaTransportNetworks();
+      var tmp = await TryGetMediaTransportNetworks();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32[])tmp;
     }
 
 
@@ -34657,7 +35177,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetClocks()
+    public async Task<object> TryGetClocks()
     {
       Parameters p;
       p = new Parameters();
@@ -34680,14 +35200,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetClocks()
     {
-      var ret = await TryGetClocks();
+      var tmp = await TryGetClocks();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32[])tmp;
     }
 
     /// <summary>
@@ -34699,7 +35221,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetMediaClockTypesSupported()
+    public async Task<object> TryGetMediaClockTypesSupported()
     {
       Parameters p;
       p = new Parameters();
@@ -34722,14 +35244,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaMediaClockType[]> GetMediaClockTypesSupported()
     {
-      var ret = await TryGetMediaClockTypesSupported();
+      var tmp = await TryGetMediaClockTypesSupported();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaMediaClockType[])tmp;
     }
 
     /// <summary>
@@ -34741,7 +35265,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetClock3s()
+    public async Task<object> TryGetClock3s()
     {
       Parameters p;
       p = new Parameters();
@@ -34764,14 +35288,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetClock3s()
     {
-      var ret = await TryGetClock3s();
+      var tmp = await TryGetClock3s();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32[])tmp;
     }
 
 
@@ -34956,7 +35482,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryAddLibrary(OcaLibVolType Type)
+    public async Task<object> TryAddLibrary(OcaLibVolType Type)
     {
       Parameters p;
       {
@@ -34988,14 +35514,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaLibraryIdentifier> AddLibrary(OcaLibVolType Type)
     {
-      var ret = await TryAddLibrary(Type);
+      var tmp = await TryAddLibrary(Type);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaLibraryIdentifier)tmp;
     }
 
     /// <summary>
@@ -35044,7 +35572,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetLibraryCount(OcaLibVolType Type)
+    public async Task<object> TryGetLibraryCount(OcaLibVolType Type)
     {
       Parameters p;
       {
@@ -35076,14 +35604,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetLibraryCount(OcaLibVolType Type)
     {
-      var ret = await TryGetLibraryCount(Type);
+      var tmp = await TryGetLibraryCount(Type);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt16)tmp;
     }
 
     /// <summary>
@@ -35093,7 +35623,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetLibraryList(OcaLibVolType Type)
+    public async Task<object> TryGetLibraryList(OcaLibVolType Type)
     {
       Parameters p;
       {
@@ -35125,14 +35655,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaLibraryIdentifier[]> GetLibraryList(OcaLibVolType Type)
     {
-      var ret = await TryGetLibraryList(Type);
+      var tmp = await TryGetLibraryList(Type);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaLibraryIdentifier[])tmp;
     }
 
     /// <summary>
@@ -35142,7 +35674,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetCurrentPatch()
+    public async Task<object> TryGetCurrentPatch()
     {
       Parameters p;
       p = new Parameters();
@@ -35163,14 +35695,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaLibVolIdentifier> GetCurrentPatch()
     {
-      var ret = await TryGetCurrentPatch();
+      var tmp = await TryGetCurrentPatch();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaLibVolIdentifier)tmp;
     }
 
     /// <summary>
@@ -35479,7 +36013,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetDeviceTimeNTP()
+    public async Task<object> TryGetDeviceTimeNTP()
     {
       Parameters p;
       p = new Parameters();
@@ -35501,14 +36035,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt64> GetDeviceTimeNTP()
     {
-      var ret = await TryGetDeviceTimeNTP();
+      var tmp = await TryGetDeviceTimeNTP();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt64)tmp;
     }
 
     /// <summary>
@@ -35565,7 +36101,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetTimeSources()
+    public async Task<object> TryGetTimeSources()
     {
       Parameters p;
       p = new Parameters();
@@ -35588,14 +36124,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetTimeSources()
     {
-      var ret = await TryGetTimeSources();
+      var tmp = await TryGetTimeSources();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32[])tmp;
     }
 
     /// <summary>
@@ -35605,7 +36143,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetCurrentDeviceTimeSource()
+    public async Task<object> TryGetCurrentDeviceTimeSource()
     {
       Parameters p;
       p = new Parameters();
@@ -35626,14 +36164,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32> GetCurrentDeviceTimeSource()
     {
-      var ret = await TryGetCurrentDeviceTimeSource();
+      var tmp = await TryGetCurrentDeviceTimeSource();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32)tmp;
     }
 
     /// <summary>
@@ -35684,7 +36224,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetDeviceTimePTP()
+    public async Task<object> TryGetDeviceTimePTP()
     {
       Parameters p;
       p = new Parameters();
@@ -35705,14 +36245,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaTimePTP> GetDeviceTimePTP()
     {
-      var ret = await TryGetDeviceTimePTP();
+      var tmp = await TryGetDeviceTimePTP();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaTimePTP)tmp;
     }
 
     /// <summary>
@@ -36119,7 +36661,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetState()
+    public async Task<object> TryGetState()
     {
       Parameters p;
       p = new Parameters();
@@ -36140,14 +36682,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaTaskManagerState> GetState()
     {
-      var ret = await TryGetState();
+      var tmp = await TryGetState();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaTaskManagerState)tmp;
     }
 
     /// <summary>
@@ -36156,7 +36700,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetTaskStatuses()
+    public async Task<object> TryGetTaskStatuses()
     {
       Parameters p;
       p = new Parameters();
@@ -36176,14 +36720,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaTaskStatus> GetTaskStatuses()
     {
-      var ret = await TryGetTaskStatuses();
+      var tmp = await TryGetTaskStatuses();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaTaskStatus)tmp;
     }
 
     /// <summary>
@@ -36192,7 +36738,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetTaskStatus(System.UInt32 TaskID)
+    public async Task<object> TryGetTaskStatus(System.UInt32 TaskID)
     {
       Parameters p;
       {
@@ -36223,14 +36769,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaTaskStatus> GetTaskStatus(System.UInt32 TaskID)
     {
-      var ret = await TryGetTaskStatus(TaskID);
+      var tmp = await TryGetTaskStatus(TaskID);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaTaskStatus)tmp;
     }
 
     /// <summary>
@@ -36242,7 +36790,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryAddTask(OcaTask Task)
+    public async Task<object> TryAddTask(OcaTask Task)
     {
       Parameters p;
       {
@@ -36276,14 +36824,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaTask> AddTask(OcaTask Task)
     {
-      var ret = await TryAddTask(Task);
+      var tmp = await TryAddTask(Task);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaTask)tmp;
     }
 
     /// <summary>
@@ -36293,7 +36843,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetTasks()
+    public async Task<object> TryGetTasks()
     {
       Parameters p;
       p = new Parameters();
@@ -36314,14 +36864,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Dictionary<System.UInt32, OcaTask>> GetTasks()
     {
-      var ret = await TryGetTasks();
+      var tmp = await TryGetTasks();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Dictionary<System.UInt32, OcaTask>)tmp;
     }
 
     /// <summary>
@@ -36331,7 +36883,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetTask(System.UInt32 ID)
+    public async Task<object> TryGetTask(System.UInt32 ID)
     {
       Parameters p;
       {
@@ -36363,14 +36915,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaTask> GetTask(System.UInt32 ID)
     {
-      var ret = await TryGetTask(ID);
+      var tmp = await TryGetTask(ID);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaTask)tmp;
     }
 
     /// <summary>
@@ -36687,7 +37241,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetAvailableEncodingSchemes()
+    public async Task<object> TryGetAvailableEncodingSchemes()
     {
       Parameters p;
       p = new Parameters();
@@ -36708,14 +37262,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Dictionary<System.UInt16, System.String>> GetAvailableEncodingSchemes()
     {
-      var ret = await TryGetAvailableEncodingSchemes();
+      var tmp = await TryGetAvailableEncodingSchemes();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Dictionary<System.UInt16, System.String>)tmp;
     }
 
     /// <summary>
@@ -36725,7 +37281,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetAvailableDecodingSchemes()
+    public async Task<object> TryGetAvailableDecodingSchemes()
     {
       Parameters p;
       p = new Parameters();
@@ -36746,14 +37302,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Dictionary<System.UInt16, System.String>> GetAvailableDecodingSchemes()
     {
-      var ret = await TryGetAvailableDecodingSchemes();
+      var tmp = await TryGetAvailableDecodingSchemes();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Dictionary<System.UInt16, System.String>)tmp;
     }
 
 
@@ -36930,7 +37488,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetLockStatus(System.UInt32 ONo)
+    public async Task<object> TryGetLockStatus(System.UInt32 ONo)
     {
       Parameters p;
       {
@@ -36962,14 +37520,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.String> GetLockStatus(System.UInt32 ONo)
     {
-      var ret = await TryGetLockStatus(ONo);
+      var tmp = await TryGetLockStatus(ONo);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.String)tmp;
     }
 
 
@@ -37215,7 +37775,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetConnectorPins()
+    public async Task<object> TryGetConnectorPins()
     {
       Parameters p;
       p = new Parameters();
@@ -37237,14 +37797,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Dictionary<System.UInt32, System.UInt16>> GetConnectorPins()
     {
-      var ret = await TryGetConnectorPins();
+      var tmp = await TryGetConnectorPins();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Dictionary<System.UInt32, System.UInt16>)tmp;
     }
 
     /// <summary>
@@ -37254,7 +37816,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetIDAdvertised()
+    public async Task<object> TryGetIDAdvertised()
     {
       Parameters p;
       p = new Parameters();
@@ -37275,14 +37837,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Byte[]> GetIDAdvertised()
     {
-      var ret = await TryGetIDAdvertised();
+      var tmp = await TryGetIDAdvertised();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Byte[])tmp;
     }
 
     /// <summary>
@@ -37292,7 +37856,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetNetwork()
+    public async Task<object> TryGetNetwork()
     {
       Parameters p;
       p = new Parameters();
@@ -37313,14 +37877,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32> GetNetwork()
     {
-      var ret = await TryGetNetwork();
+      var tmp = await TryGetNetwork();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32)tmp;
     }
 
     /// <summary>
@@ -37332,7 +37898,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetRemoteChannelID()
+    public async Task<object> TryGetRemoteChannelID()
     {
       Parameters p;
       p = new Parameters();
@@ -37355,14 +37921,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Byte[]> GetRemoteChannelID()
     {
-      var ret = await TryGetRemoteChannelID();
+      var tmp = await TryGetRemoteChannelID();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Byte[])tmp;
     }
 
     /// <summary>
@@ -37372,7 +37940,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSourceOrSink()
+    public async Task<object> TryGetSourceOrSink()
     {
       Parameters p;
       p = new Parameters();
@@ -37393,14 +37961,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkMediaSourceOrSink> GetSourceOrSink()
     {
-      var ret = await TryGetSourceOrSink();
+      var tmp = await TryGetSourceOrSink();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaNetworkMediaSourceOrSink)tmp;
     }
 
     /// <summary>
@@ -37410,7 +37980,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetStatus()
+    public async Task<object> TryGetStatus()
     {
       Parameters p;
       p = new Parameters();
@@ -37431,14 +38001,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkSignalChannelStatus> GetStatus()
     {
-      var ret = await TryGetStatus();
+      var tmp = await TryGetStatus();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaNetworkSignalChannelStatus)tmp;
     }
 
     /// <summary>
@@ -37819,7 +38391,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetLinkType()
+    public async Task<object> TryGetLinkType()
     {
       Parameters p;
       p = new Parameters();
@@ -37840,14 +38412,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkLinkType> GetLinkType()
     {
-      var ret = await TryGetLinkType();
+      var tmp = await TryGetLinkType();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaNetworkLinkType)tmp;
     }
 
     /// <summary>
@@ -37857,7 +38431,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetIDAdvertised()
+    public async Task<object> TryGetIDAdvertised()
     {
       Parameters p;
       p = new Parameters();
@@ -37878,14 +38452,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Byte[]> GetIDAdvertised()
     {
-      var ret = await TryGetIDAdvertised();
+      var tmp = await TryGetIDAdvertised();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Byte[])tmp;
     }
 
     /// <summary>
@@ -37936,7 +38512,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetControlProtocol()
+    public async Task<object> TryGetControlProtocol()
     {
       Parameters p;
       p = new Parameters();
@@ -37957,14 +38533,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkControlProtocol> GetControlProtocol()
     {
-      var ret = await TryGetControlProtocol();
+      var tmp = await TryGetControlProtocol();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaNetworkControlProtocol)tmp;
     }
 
     /// <summary>
@@ -37974,7 +38552,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetMediaProtocol()
+    public async Task<object> TryGetMediaProtocol()
     {
       Parameters p;
       p = new Parameters();
@@ -37995,14 +38573,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkMediaProtocol> GetMediaProtocol()
     {
-      var ret = await TryGetMediaProtocol();
+      var tmp = await TryGetMediaProtocol();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaNetworkMediaProtocol)tmp;
     }
 
     /// <summary>
@@ -38012,7 +38592,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetStatus()
+    public async Task<object> TryGetStatus()
     {
       Parameters p;
       p = new Parameters();
@@ -38033,14 +38613,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkStatus> GetStatus()
     {
-      var ret = await TryGetStatus();
+      var tmp = await TryGetStatus();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaNetworkStatus)tmp;
     }
 
     /// <summary>
@@ -38050,7 +38632,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetStatistics()
+    public async Task<object> TryGetStatistics()
     {
       Parameters p;
       p = new Parameters();
@@ -38071,14 +38653,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkStatistics> GetStatistics()
     {
-      var ret = await TryGetStatistics();
+      var tmp = await TryGetStatistics();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaNetworkStatistics)tmp;
     }
 
     /// <summary>
@@ -38118,7 +38702,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSystemInterfaces()
+    public async Task<object> TryGetSystemInterfaces()
     {
       Parameters p;
       p = new Parameters();
@@ -38139,14 +38723,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkSystemInterfaceID[]> GetSystemInterfaces()
     {
-      var ret = await TryGetSystemInterfaces();
+      var tmp = await TryGetSystemInterfaces();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaNetworkSystemInterfaceID[])tmp;
     }
 
     /// <summary>
@@ -38199,7 +38785,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetMediaPorts()
+    public async Task<object> TryGetMediaPorts()
     {
       Parameters p;
       p = new Parameters();
@@ -38220,14 +38806,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetMediaPorts()
     {
-      var ret = await TryGetMediaPorts();
+      var tmp = await TryGetMediaPorts();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32[])tmp;
     }
 
     /// <summary>
@@ -38504,7 +39092,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetMediaClockType()
+    public async Task<object> TryGetMediaClockType()
     {
       Parameters p;
       p = new Parameters();
@@ -38525,14 +39113,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaMediaClockType> GetMediaClockType()
     {
-      var ret = await TryGetMediaClockType();
+      var tmp = await TryGetMediaClockType();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaMediaClockType)tmp;
     }
 
     /// <summary>
@@ -38585,7 +39175,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetDomainID()
+    public async Task<object> TryGetDomainID()
     {
       Parameters p;
       p = new Parameters();
@@ -38606,14 +39196,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> GetDomainID()
     {
-      var ret = await TryGetDomainID();
+      var tmp = await TryGetDomainID();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt16)tmp;
     }
 
     /// <summary>
@@ -38666,7 +39258,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSupportedRates()
+    public async Task<object> TryGetSupportedRates()
     {
       Parameters p;
       p = new Parameters();
@@ -38687,14 +39279,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaMediaClockRate[]> GetSupportedRates()
     {
-      var ret = await TryGetSupportedRates();
+      var tmp = await TryGetSupportedRates();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaMediaClockRate[])tmp;
     }
 
     /// <summary>
@@ -38704,7 +39298,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetCurrentRate()
+    public async Task<object> TryGetCurrentRate()
     {
       Parameters p;
       p = new Parameters();
@@ -38725,14 +39319,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaMediaClockRate> GetCurrentRate()
     {
-      var ret = await TryGetCurrentRate();
+      var tmp = await TryGetCurrentRate();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaMediaClockRate)tmp;
     }
 
     /// <summary>
@@ -38783,7 +39379,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetLockState()
+    public async Task<object> TryGetLockState()
     {
       Parameters p;
       p = new Parameters();
@@ -38804,14 +39400,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaMediaClockLockState> GetLockState()
     {
-      var ret = await TryGetLockState();
+      var tmp = await TryGetLockState();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaMediaClockLockState)tmp;
     }
 
 
@@ -39001,7 +39599,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetLinkType()
+    public async Task<object> TryGetLinkType()
     {
       Parameters p;
       p = new Parameters();
@@ -39022,14 +39620,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkLinkType> GetLinkType()
     {
-      var ret = await TryGetLinkType();
+      var tmp = await TryGetLinkType();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaNetworkLinkType)tmp;
     }
 
     /// <summary>
@@ -39039,7 +39639,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetIDAdvertised()
+    public async Task<object> TryGetIDAdvertised()
     {
       Parameters p;
       p = new Parameters();
@@ -39060,14 +39660,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Byte[]> GetIDAdvertised()
     {
-      var ret = await TryGetIDAdvertised();
+      var tmp = await TryGetIDAdvertised();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Byte[])tmp;
     }
 
     /// <summary>
@@ -39118,7 +39720,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetControlProtocol()
+    public async Task<object> TryGetControlProtocol()
     {
       Parameters p;
       p = new Parameters();
@@ -39139,14 +39741,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkControlProtocol> GetControlProtocol()
     {
-      var ret = await TryGetControlProtocol();
+      var tmp = await TryGetControlProtocol();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaNetworkControlProtocol)tmp;
     }
 
     /// <summary>
@@ -39156,7 +39760,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetMediaProtocol()
+    public async Task<object> TryGetMediaProtocol()
     {
       Parameters p;
       p = new Parameters();
@@ -39177,14 +39781,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkMediaProtocol> GetMediaProtocol()
     {
-      var ret = await TryGetMediaProtocol();
+      var tmp = await TryGetMediaProtocol();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaNetworkMediaProtocol)tmp;
     }
 
     /// <summary>
@@ -39194,7 +39800,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetStatus()
+    public async Task<object> TryGetStatus()
     {
       Parameters p;
       p = new Parameters();
@@ -39215,14 +39821,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkStatus> GetStatus()
     {
-      var ret = await TryGetStatus();
+      var tmp = await TryGetStatus();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaNetworkStatus)tmp;
     }
 
     /// <summary>
@@ -39232,7 +39840,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetStatistics()
+    public async Task<object> TryGetStatistics()
     {
       Parameters p;
       p = new Parameters();
@@ -39253,14 +39861,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkStatistics> GetStatistics()
     {
-      var ret = await TryGetStatistics();
+      var tmp = await TryGetStatistics();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaNetworkStatistics)tmp;
     }
 
     /// <summary>
@@ -39300,7 +39910,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSystemInterfaces()
+    public async Task<object> TryGetSystemInterfaces()
     {
       Parameters p;
       p = new Parameters();
@@ -39321,14 +39931,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkSystemInterfaceID[]> GetSystemInterfaces()
     {
-      var ret = await TryGetSystemInterfaces();
+      var tmp = await TryGetSystemInterfaces();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaNetworkSystemInterfaceID[])tmp;
     }
 
     /// <summary>
@@ -39390,7 +40002,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetStreamConnectorsSource()
+    public async Task<object> TryGetStreamConnectorsSource()
     {
       Parameters p;
       p = new Parameters();
@@ -39420,14 +40032,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetStreamConnectorsSource()
     {
-      var ret = await TryGetStreamConnectorsSource();
+      var tmp = await TryGetStreamConnectorsSource();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32[])tmp;
     }
 
     /// <summary>
@@ -39505,7 +40119,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetStreamConnectorsSink()
+    public async Task<object> TryGetStreamConnectorsSink()
     {
       Parameters p;
       p = new Parameters();
@@ -39535,14 +40149,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetStreamConnectorsSink()
     {
-      var ret = await TryGetStreamConnectorsSink();
+      var tmp = await TryGetStreamConnectorsSink();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32[])tmp;
     }
 
     /// <summary>
@@ -39620,7 +40236,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSignalChannelsSource()
+    public async Task<object> TryGetSignalChannelsSource()
     {
       Parameters p;
       p = new Parameters();
@@ -39650,14 +40266,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetSignalChannelsSource()
     {
-      var ret = await TryGetSignalChannelsSource();
+      var tmp = await TryGetSignalChannelsSource();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32[])tmp;
     }
 
     /// <summary>
@@ -39735,7 +40353,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSignalChannelsSink()
+    public async Task<object> TryGetSignalChannelsSink()
     {
       Parameters p;
       p = new Parameters();
@@ -39765,14 +40383,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32[]> GetSignalChannelsSink()
     {
-      var ret = await TryGetSignalChannelsSink();
+      var tmp = await TryGetSignalChannelsSink();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32[])tmp;
     }
 
     /// <summary>
@@ -40126,7 +40746,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryConnectStream(OcaStream Stream)
+    public async Task<object> TryConnectStream(OcaStream Stream)
     {
       Parameters p;
       {
@@ -40158,14 +40778,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt16> ConnectStream(OcaStream Stream)
     {
-      var ret = await TryConnectStream(Stream);
+      var tmp = await TryConnectStream(Stream);
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt16)tmp;
     }
 
     /// <summary>
@@ -40216,7 +40838,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetIDAdvertised()
+    public async Task<object> TryGetIDAdvertised()
     {
       Parameters p;
       p = new Parameters();
@@ -40237,14 +40859,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.Byte[]> GetIDAdvertised()
     {
-      var ret = await TryGetIDAdvertised();
+      var tmp = await TryGetIDAdvertised();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.Byte[])tmp;
     }
 
     /// <summary>
@@ -40255,7 +40879,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetOwnerNetwork()
+    public async Task<object> TryGetOwnerNetwork()
     {
       Parameters p;
       p = new Parameters();
@@ -40277,14 +40901,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<System.UInt32> GetOwnerNetwork()
     {
-      var ret = await TryGetOwnerNetwork();
+      var tmp = await TryGetOwnerNetwork();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (System.UInt32)tmp;
     }
 
     /// <summary>
@@ -40296,7 +40922,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetPins()
+    public async Task<object> TryGetPins()
     {
       Parameters p;
       p = new Parameters();
@@ -40319,14 +40945,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Dictionary<System.UInt16, System.UInt32>> GetPins()
     {
-      var ret = await TryGetPins();
+      var tmp = await TryGetPins();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Dictionary<System.UInt16, System.UInt32>)tmp;
     }
 
     /// <summary>
@@ -40336,7 +40964,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetSourceOrSink()
+    public async Task<object> TryGetSourceOrSink()
     {
       Parameters p;
       p = new Parameters();
@@ -40357,14 +40985,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaNetworkMediaSourceOrSink> GetSourceOrSink()
     {
-      var ret = await TryGetSourceOrSink();
+      var tmp = await TryGetSourceOrSink();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaNetworkMediaSourceOrSink)tmp;
     }
 
     /// <summary>
@@ -40374,7 +41004,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetStatus()
+    public async Task<object> TryGetStatus()
     {
       Parameters p;
       p = new Parameters();
@@ -40395,14 +41025,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<OcaStreamConnectorStatus> GetStatus()
     {
-      var ret = await TryGetStatus();
+      var tmp = await TryGetStatus();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (OcaStreamConnectorStatus)tmp;
     }
 
     /// <summary>
@@ -40412,7 +41044,7 @@ namespace DeusO.AES70.Controller {
     /// <returns>
     /// Returns the return value on success, or the OcaStatus code on failure.
     /// </returns>
-    public async Task<dynamic> TryGetStreams()
+    public async Task<object> TryGetStreams()
     {
       Parameters p;
       p = new Parameters();
@@ -40433,14 +41065,16 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     public async Task<Dictionary<System.UInt16, OcaStream>> GetStreams()
     {
-      var ret = await TryGetStreams();
+      var tmp = await TryGetStreams();
 
-      if (ret is OcaStatus && ret != OcaStatus.OK)
+      if (tmp is OcaStatus)
       {
-        throw new CommandError(ret);
+        OcaStatus status = (OcaStatus)tmp;
+        if (status != OcaStatus.OK)
+          throw new CommandError(status);
       }
 
-      return ret;
+      return (Dictionary<System.UInt16, OcaStream>)tmp;
     }
 
     /// <summary>

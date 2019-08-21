@@ -80,16 +80,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnLockableChanged" />.
     /// </remarks>
     public async Task FetchLockable() {
-      var tmp = await ((OcaRootBase)o).TryGetLockable();
+      object tmp = await ((OcaRootBase)o).TryGetLockable();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnLockableChanged(tmp);
+      var ret = (System.Boolean)tmp;
+      OnLockableChanged(ret);
     }
 
     /// <summary>
@@ -146,16 +148,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnRoleChanged" />.
     /// </remarks>
     public async Task FetchRole() {
-      var tmp = await ((OcaRootBase)o).TryGetRole();
+      object tmp = await ((OcaRootBase)o).TryGetRole();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnRoleChanged(tmp);
+      var ret = (System.String)tmp;
+      OnRoleChanged(ret);
     }
 
     /// <summary>
@@ -327,16 +331,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnEnabledChanged" />.
     /// </remarks>
     public async Task FetchEnabled() {
-      var tmp = await ((OcaWorkerBase)o).TryGetEnabled();
+      object tmp = await ((OcaWorkerBase)o).TryGetEnabled();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnEnabledChanged(tmp);
+      var ret = (System.Boolean)tmp;
+      OnEnabledChanged(ret);
     }
 
     /// <summary>
@@ -400,16 +406,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnPortsChanged" />.
     /// </remarks>
     public async Task FetchPorts() {
-      var tmp = await ((OcaWorkerBase)o).TryGetPorts();
+      object tmp = await ((OcaWorkerBase)o).TryGetPorts();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnPortsChanged(tmp);
+      var ret = (OcaPort[])tmp;
+      OnPortsChanged(ret);
     }
 
     /// <summary>
@@ -466,16 +474,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnLabelChanged" />.
     /// </remarks>
     public async Task FetchLabel() {
-      var tmp = await ((OcaWorkerBase)o).TryGetLabel();
+      object tmp = await ((OcaWorkerBase)o).TryGetLabel();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnLabelChanged(tmp);
+      var ret = (System.String)tmp;
+      OnLabelChanged(ret);
     }
 
     /// <summary>
@@ -535,16 +545,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnOwnerChanged" />.
     /// </remarks>
     public async Task FetchOwner() {
-      var tmp = await ((OcaWorkerBase)o).TryGetOwner();
+      object tmp = await ((OcaWorkerBase)o).TryGetOwner();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnOwnerChanged(tmp);
+      var ret = (System.UInt32)tmp;
+      OnOwnerChanged(ret);
     }
 
     /// <summary>
@@ -599,16 +611,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnLatencyChanged" />.
     /// </remarks>
     public async Task FetchLatency() {
-      var tmp = await ((OcaWorkerBase)o).TryGetLatency();
+      object tmp = await ((OcaWorkerBase)o).TryGetLatency();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnLatencyChanged(tmp);
+      var ret = (System.Single)tmp;
+      OnLatencyChanged(ret);
     }
 
     /// <summary>
@@ -826,16 +840,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnStateChanged" />.
     /// </remarks>
     public async Task FetchState() {
-      var tmp = await ((OcaMuteBase)o).TryGetState();
+      object tmp = await ((OcaMuteBase)o).TryGetState();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnStateChanged(tmp);
+      var ret = (OcaMuteState)tmp;
+      OnStateChanged(ret);
     }
 
     /// <summary>
@@ -996,16 +1012,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnStateChanged" />.
     /// </remarks>
     public async Task FetchState() {
-      var tmp = await ((OcaPolarityBase)o).TryGetState();
+      object tmp = await ((OcaPolarityBase)o).TryGetState();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnStateChanged(tmp);
+      var ret = (OcaPolarityState)tmp;
+      OnStateChanged(ret);
     }
 
     /// <summary>
@@ -1172,20 +1190,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnPositionChanged" />.
     /// </remarks>
     public async Task FetchPosition() {
-      var tmp = await ((OcaSwitchBase)o).TryGetPosition();
+      object tmp = await ((OcaSwitchBase)o).TryGetPosition();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnPositionChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinPosition = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxPosition = tmp.Item3;
+      var ret = (Arguments<System.UInt16, System.UInt16, System.UInt16>)tmp;
+
+      OnPositionChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinPosition = ret.Item2;
+      if (ret.Count > 2)
+        MaxPosition = ret.Item3;
     }
 
     /// <summary>
@@ -1248,16 +1269,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnPositionNamesChanged" />.
     /// </remarks>
     public async Task FetchPositionNames() {
-      var tmp = await ((OcaSwitchBase)o).TryGetPositionNames();
+      object tmp = await ((OcaSwitchBase)o).TryGetPositionNames();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnPositionNamesChanged(tmp);
+      var ret = (System.String[])tmp;
+      OnPositionNamesChanged(ret);
     }
 
     /// <summary>
@@ -1315,16 +1338,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnPositionEnabledsChanged" />.
     /// </remarks>
     public async Task FetchPositionEnableds() {
-      var tmp = await ((OcaSwitchBase)o).TryGetPositionEnableds();
+      object tmp = await ((OcaSwitchBase)o).TryGetPositionEnableds();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnPositionEnabledsChanged(tmp);
+      var ret = (System.Boolean[])tmp;
+      OnPositionEnabledsChanged(ret);
     }
 
     /// <summary>
@@ -1519,20 +1544,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnGainChanged" />.
     /// </remarks>
     public async Task FetchGain() {
-      var tmp = await ((OcaGainBase)o).TryGetGain();
+      object tmp = await ((OcaGainBase)o).TryGetGain();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnGainChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinGain = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxGain = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnGainChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinGain = ret.Item2;
+      if (ret.Count > 2)
+        MaxGain = ret.Item3;
     }
 
     /// <summary>
@@ -1699,20 +1727,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnPositionChanged" />.
     /// </remarks>
     public async Task FetchPosition() {
-      var tmp = await ((OcaPanBalanceBase)o).TryGetPosition();
+      object tmp = await ((OcaPanBalanceBase)o).TryGetPosition();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnPositionChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinPosition = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxPosition = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnPositionChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinPosition = ret.Item2;
+      if (ret.Count > 2)
+        MaxPosition = ret.Item3;
     }
 
     /// <summary>
@@ -1779,20 +1810,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnMidpointGainChanged" />.
     /// </remarks>
     public async Task FetchMidpointGain() {
-      var tmp = await ((OcaPanBalanceBase)o).TryGetMidpointGain();
+      object tmp = await ((OcaPanBalanceBase)o).TryGetMidpointGain();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnMidpointGainChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinMidpointGain = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxMidpointGain = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnMidpointGainChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinMidpointGain = ret.Item2;
+      if (ret.Count > 2)
+        MaxMidpointGain = ret.Item3;
     }
 
     /// <summary>
@@ -1974,20 +2008,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnDelayTimeChanged" />.
     /// </remarks>
     public async Task FetchDelayTime() {
-      var tmp = await ((OcaDelayBase)o).TryGetDelayTime();
+      object tmp = await ((OcaDelayBase)o).TryGetDelayTime();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnDelayTimeChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinDelayTime = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxDelayTime = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnDelayTimeChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinDelayTime = ret.Item2;
+      if (ret.Count > 2)
+        MaxDelayTime = ret.Item3;
     }
 
     /// <summary>
@@ -2154,20 +2191,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnDelayValueChanged" />.
     /// </remarks>
     public async Task FetchDelayValue() {
-      var tmp = await ((OcaDelayExtendedBase)o).TryGetDelayValue();
+      object tmp = await ((OcaDelayExtendedBase)o).TryGetDelayValue();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnDelayValueChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinDelayValue = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxDelayValue = tmp.Item3;
+      var ret = (Arguments<OcaDelayValue, OcaDelayValue, OcaDelayValue>)tmp;
+
+      OnDelayValueChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinDelayValue = ret.Item2;
+      if (ret.Count > 2)
+        MaxDelayValue = ret.Item3;
     }
 
     /// <summary>
@@ -2334,20 +2374,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnFrequencyChanged" />.
     /// </remarks>
     public async Task FetchFrequency() {
-      var tmp = await ((OcaFrequencyActuatorBase)o).TryGetFrequency();
+      object tmp = await ((OcaFrequencyActuatorBase)o).TryGetFrequency();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnFrequencyChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinFrequency = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxFrequency = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnFrequencyChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinFrequency = ret.Item2;
+      if (ret.Count > 2)
+        MaxFrequency = ret.Item3;
     }
 
     /// <summary>
@@ -2514,20 +2557,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnFrequencyChanged" />.
     /// </remarks>
     public async Task FetchFrequency() {
-      var tmp = await ((OcaFilterClassicalBase)o).TryGetFrequency();
+      object tmp = await ((OcaFilterClassicalBase)o).TryGetFrequency();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnFrequencyChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinFrequency = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxFrequency = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnFrequencyChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinFrequency = ret.Item2;
+      if (ret.Count > 2)
+        MaxFrequency = ret.Item3;
     }
 
     /// <summary>
@@ -2587,16 +2633,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnPassbandChanged" />.
     /// </remarks>
     public async Task FetchPassband() {
-      var tmp = await ((OcaFilterClassicalBase)o).TryGetPassband();
+      object tmp = await ((OcaFilterClassicalBase)o).TryGetPassband();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnPassbandChanged(tmp);
+      var ret = (OcaFilterPassband)tmp;
+      OnPassbandChanged(ret);
     }
 
     /// <summary>
@@ -2656,16 +2704,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnShapeChanged" />.
     /// </remarks>
     public async Task FetchShape() {
-      var tmp = await ((OcaFilterClassicalBase)o).TryGetShape();
+      object tmp = await ((OcaFilterClassicalBase)o).TryGetShape();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnShapeChanged(tmp);
+      var ret = (OcaClassicalFilterShape)tmp;
+      OnShapeChanged(ret);
     }
 
     /// <summary>
@@ -2731,20 +2781,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnOrderChanged" />.
     /// </remarks>
     public async Task FetchOrder() {
-      var tmp = await ((OcaFilterClassicalBase)o).TryGetOrder();
+      object tmp = await ((OcaFilterClassicalBase)o).TryGetOrder();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnOrderChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinOrder = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxOrder = tmp.Item3;
+      var ret = (Arguments<System.UInt16, System.UInt16, System.UInt16>)tmp;
+
+      OnOrderChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinOrder = ret.Item2;
+      if (ret.Count > 2)
+        MaxOrder = ret.Item3;
     }
 
     /// <summary>
@@ -2810,20 +2863,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnParameterChanged" />.
     /// </remarks>
     public async Task FetchParameter() {
-      var tmp = await ((OcaFilterClassicalBase)o).TryGetParameter();
+      object tmp = await ((OcaFilterClassicalBase)o).TryGetParameter();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnParameterChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinParameter = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxParameter = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnParameterChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinParameter = ret.Item2;
+      if (ret.Count > 2)
+        MaxParameter = ret.Item3;
     }
 
     /// <summary>
@@ -3047,20 +3103,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnFrequencyChanged" />.
     /// </remarks>
     public async Task FetchFrequency() {
-      var tmp = await ((OcaFilterParametricBase)o).TryGetFrequency();
+      object tmp = await ((OcaFilterParametricBase)o).TryGetFrequency();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnFrequencyChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinFrequency = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxFrequency = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnFrequencyChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinFrequency = ret.Item2;
+      if (ret.Count > 2)
+        MaxFrequency = ret.Item3;
     }
 
     /// <summary>
@@ -3120,16 +3179,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnShapeChanged" />.
     /// </remarks>
     public async Task FetchShape() {
-      var tmp = await ((OcaFilterParametricBase)o).TryGetShape();
+      object tmp = await ((OcaFilterParametricBase)o).TryGetShape();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnShapeChanged(tmp);
+      var ret = (OcaParametricEQShape)tmp;
+      OnShapeChanged(ret);
     }
 
     /// <summary>
@@ -3195,20 +3256,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnWidthParameterChanged" />.
     /// </remarks>
     public async Task FetchWidthParameter() {
-      var tmp = await ((OcaFilterParametricBase)o).TryGetWidthParameter();
+      object tmp = await ((OcaFilterParametricBase)o).TryGetWidthParameter();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnWidthParameterChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinWidthParameter = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxWidthParameter = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnWidthParameterChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinWidthParameter = ret.Item2;
+      if (ret.Count > 2)
+        MaxWidthParameter = ret.Item3;
     }
 
     /// <summary>
@@ -3275,20 +3339,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnInbandGainChanged" />.
     /// </remarks>
     public async Task FetchInbandGain() {
-      var tmp = await ((OcaFilterParametricBase)o).TryGetInbandGain();
+      object tmp = await ((OcaFilterParametricBase)o).TryGetInbandGain();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnInbandGainChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinInbandGain = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxInbandGain = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnInbandGainChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinInbandGain = ret.Item2;
+      if (ret.Count > 2)
+        MaxInbandGain = ret.Item3;
     }
 
     /// <summary>
@@ -3354,20 +3421,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnShapeParameterChanged" />.
     /// </remarks>
     public async Task FetchShapeParameter() {
-      var tmp = await ((OcaFilterParametricBase)o).TryGetShapeParameter();
+      object tmp = await ((OcaFilterParametricBase)o).TryGetShapeParameter();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnShapeParameterChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinShapeParameter = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxShapeParameter = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnShapeParameterChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinShapeParameter = ret.Item2;
+      if (ret.Count > 2)
+        MaxShapeParameter = ret.Item3;
     }
 
     /// <summary>
@@ -3596,20 +3666,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSampleRateChanged" />.
     /// </remarks>
     public async Task FetchSampleRate() {
-      var tmp = await ((OcaFilterPolynomialBase)o).TryGetSampleRate();
+      object tmp = await ((OcaFilterPolynomialBase)o).TryGetSampleRate();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSampleRateChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinSampleRate = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxSampleRate = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnSampleRateChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinSampleRate = ret.Item2;
+      if (ret.Count > 2)
+        MaxSampleRate = ret.Item3;
     }
 
     /// <summary>
@@ -3670,16 +3743,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnMaxOrderChanged" />.
     /// </remarks>
     public async Task FetchMaxOrder() {
-      var tmp = await ((OcaFilterPolynomialBase)o).TryGetMaxOrder();
+      object tmp = await ((OcaFilterPolynomialBase)o).TryGetMaxOrder();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnMaxOrderChanged(tmp);
+      var ret = (System.Byte)tmp;
+      OnMaxOrderChanged(ret);
     }
 
     /// <summary>
@@ -3856,20 +3931,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnLengthChanged" />.
     /// </remarks>
     public async Task FetchLength() {
-      var tmp = await ((OcaFilterFIRBase)o).TryGetLength();
+      object tmp = await ((OcaFilterFIRBase)o).TryGetLength();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnLengthChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinLength = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxLength = tmp.Item3;
+      var ret = (Arguments<System.UInt32, System.UInt32, System.UInt32>)tmp;
+
+      OnLengthChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinLength = ret.Item2;
+      if (ret.Count > 2)
+        MaxLength = ret.Item3;
     }
 
     /// <summary>
@@ -3925,16 +4003,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnCoefficientsChanged" />.
     /// </remarks>
     public async Task FetchCoefficients() {
-      var tmp = await ((OcaFilterFIRBase)o).TryGetCoefficients();
+      object tmp = await ((OcaFilterFIRBase)o).TryGetCoefficients();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnCoefficientsChanged(tmp);
+      var ret = (System.Single[])tmp;
+      OnCoefficientsChanged(ret);
     }
 
     /// <summary>
@@ -3999,20 +4079,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSampleRateChanged" />.
     /// </remarks>
     public async Task FetchSampleRate() {
-      var tmp = await ((OcaFilterFIRBase)o).TryGetSampleRate();
+      object tmp = await ((OcaFilterFIRBase)o).TryGetSampleRate();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSampleRateChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinSampleRate = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxSampleRate = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnSampleRateChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinSampleRate = ret.Item2;
+      if (ret.Count > 2)
+        MaxSampleRate = ret.Item3;
     }
 
     /// <summary>
@@ -4202,16 +4285,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnTransferFunctionChanged" />.
     /// </remarks>
     public async Task FetchTransferFunction() {
-      var tmp = await ((OcaFilterArbitraryCurveBase)o).TryGetTransferFunction();
+      object tmp = await ((OcaFilterArbitraryCurveBase)o).TryGetTransferFunction();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnTransferFunctionChanged(tmp);
+      var ret = (OcaTransferFunction)tmp;
+      OnTransferFunctionChanged(ret);
     }
 
     /// <summary>
@@ -4275,20 +4360,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSampleRateChanged" />.
     /// </remarks>
     public async Task FetchSampleRate() {
-      var tmp = await ((OcaFilterArbitraryCurveBase)o).TryGetSampleRate();
+      object tmp = await ((OcaFilterArbitraryCurveBase)o).TryGetSampleRate();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSampleRateChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinSampleRate = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxSampleRate = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnSampleRateChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinSampleRate = ret.Item2;
+      if (ret.Count > 2)
+        MaxSampleRate = ret.Item3;
     }
 
     /// <summary>
@@ -4349,16 +4437,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnTFMinLengthChanged" />.
     /// </remarks>
     public async Task FetchTFMinLength() {
-      var tmp = await ((OcaFilterArbitraryCurveBase)o).TryGetTFMinLength();
+      object tmp = await ((OcaFilterArbitraryCurveBase)o).TryGetTFMinLength();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnTFMinLengthChanged(tmp);
+      var ret = (System.UInt16)tmp;
+      OnTFMinLengthChanged(ret);
     }
 
     /// <summary>
@@ -4413,16 +4503,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnTFMaxLengthChanged" />.
     /// </remarks>
     public async Task FetchTFMaxLength() {
-      var tmp = await ((OcaFilterArbitraryCurveBase)o).TryGetTFMaxLength();
+      object tmp = await ((OcaFilterArbitraryCurveBase)o).TryGetTFMaxLength();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnTFMaxLengthChanged(tmp);
+      var ret = (System.UInt16)tmp;
+      OnTFMaxLengthChanged(ret);
     }
 
     /// <summary>
@@ -4620,16 +4712,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnTriggeredChanged" />.
     /// </remarks>
     public async Task FetchTriggered() {
-      var tmp = await ((OcaDynamicsBase)o).TryGetTriggered();
+      object tmp = await ((OcaDynamicsBase)o).TryGetTriggered();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnTriggeredChanged(tmp);
+      var ret = (System.Boolean)tmp;
+      OnTriggeredChanged(ret);
     }
 
     /// <summary>
@@ -4687,16 +4781,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnDynamicGainChanged" />.
     /// </remarks>
     public async Task FetchDynamicGain() {
-      var tmp = await ((OcaDynamicsBase)o).TryGetDynamicGain();
+      object tmp = await ((OcaDynamicsBase)o).TryGetDynamicGain();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnDynamicGainChanged(tmp);
+      var ret = (System.Single)tmp;
+      OnDynamicGainChanged(ret);
     }
 
     /// <summary>
@@ -4751,16 +4847,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnFunctionChanged" />.
     /// </remarks>
     public async Task FetchFunction() {
-      var tmp = await ((OcaDynamicsBase)o).TryGetFunction();
+      object tmp = await ((OcaDynamicsBase)o).TryGetFunction();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnFunctionChanged(tmp);
+      var ret = (OcaDynamicsFunction)tmp;
+      OnFunctionChanged(ret);
     }
 
     /// <summary>
@@ -4826,20 +4924,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnRatioChanged" />.
     /// </remarks>
     public async Task FetchRatio() {
-      var tmp = await ((OcaDynamicsBase)o).TryGetRatio();
+      object tmp = await ((OcaDynamicsBase)o).TryGetRatio();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnRatioChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinRatio = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxRatio = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnRatioChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinRatio = ret.Item2;
+      if (ret.Count > 2)
+        MaxRatio = ret.Item3;
     }
 
     /// <summary>
@@ -4908,20 +5009,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnThresholdChanged" />.
     /// </remarks>
     public async Task FetchThreshold() {
-      var tmp = await ((OcaDynamicsBase)o).TryGetThreshold();
+      object tmp = await ((OcaDynamicsBase)o).TryGetThreshold();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnThresholdChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinThreshold = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxThreshold = tmp.Item3;
+      var ret = (Arguments<OcaDBr, System.Single, System.Single>)tmp;
+
+      OnThresholdChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinThreshold = ret.Item2;
+      if (ret.Count > 2)
+        MaxThreshold = ret.Item3;
     }
 
     /// <summary>
@@ -4981,16 +5085,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnThresholdPresentationUnitsChanged" />.
     /// </remarks>
     public async Task FetchThresholdPresentationUnits() {
-      var tmp = await ((OcaDynamicsBase)o).TryGetThresholdPresentationUnits();
+      object tmp = await ((OcaDynamicsBase)o).TryGetThresholdPresentationUnits();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnThresholdPresentationUnitsChanged(tmp);
+      var ret = (OcaPresentationUnit)tmp;
+      OnThresholdPresentationUnitsChanged(ret);
     }
 
     /// <summary>
@@ -5050,16 +5156,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnDetectorLawChanged" />.
     /// </remarks>
     public async Task FetchDetectorLaw() {
-      var tmp = await ((OcaDynamicsBase)o).TryGetDetectorLaw();
+      object tmp = await ((OcaDynamicsBase)o).TryGetDetectorLaw();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnDetectorLawChanged(tmp);
+      var ret = (OcaLevelDetectionLaw)tmp;
+      OnDetectorLawChanged(ret);
     }
 
     /// <summary>
@@ -5125,20 +5233,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnAttackTimeChanged" />.
     /// </remarks>
     public async Task FetchAttackTime() {
-      var tmp = await ((OcaDynamicsBase)o).TryGetAttackTime();
+      object tmp = await ((OcaDynamicsBase)o).TryGetAttackTime();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnAttackTimeChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinAttackTime = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxAttackTime = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnAttackTimeChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinAttackTime = ret.Item2;
+      if (ret.Count > 2)
+        MaxAttackTime = ret.Item3;
     }
 
     /// <summary>
@@ -5204,20 +5315,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnReleaseTimeChanged" />.
     /// </remarks>
     public async Task FetchReleaseTime() {
-      var tmp = await ((OcaDynamicsBase)o).TryGetReleaseTime();
+      object tmp = await ((OcaDynamicsBase)o).TryGetReleaseTime();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnReleaseTimeChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinReleaseTime = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxReleaseTime = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnReleaseTimeChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinReleaseTime = ret.Item2;
+      if (ret.Count > 2)
+        MaxReleaseTime = ret.Item3;
     }
 
     /// <summary>
@@ -5283,20 +5397,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnHoldTimeChanged" />.
     /// </remarks>
     public async Task FetchHoldTime() {
-      var tmp = await ((OcaDynamicsBase)o).TryGetHoldTime();
+      object tmp = await ((OcaDynamicsBase)o).TryGetHoldTime();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnHoldTimeChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinHoldTime = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxHoldTime = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnHoldTimeChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinHoldTime = ret.Item2;
+      if (ret.Count > 2)
+        MaxHoldTime = ret.Item3;
     }
 
     /// <summary>
@@ -5362,20 +5479,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnDynamicGainCeilingChanged" />.
     /// </remarks>
     public async Task FetchDynamicGainCeiling() {
-      var tmp = await ((OcaDynamicsBase)o).TryGetDynamicGainCeiling();
+      object tmp = await ((OcaDynamicsBase)o).TryGetDynamicGainCeiling();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnDynamicGainCeilingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinDynamicGainCeiling = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxDynamicGainCeiling = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnDynamicGainCeilingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinDynamicGainCeiling = ret.Item2;
+      if (ret.Count > 2)
+        MaxDynamicGainCeiling = ret.Item3;
     }
 
     /// <summary>
@@ -5441,20 +5561,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnDynamicGainFloorChanged" />.
     /// </remarks>
     public async Task FetchDynamicGainFloor() {
-      var tmp = await ((OcaDynamicsBase)o).TryGetDynamicGainFloor();
+      object tmp = await ((OcaDynamicsBase)o).TryGetDynamicGainFloor();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnDynamicGainFloorChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinDynamicGainFloor = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxDynamicGainFloor = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnDynamicGainFloorChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinDynamicGainFloor = ret.Item2;
+      if (ret.Count > 2)
+        MaxDynamicGainFloor = ret.Item3;
     }
 
     /// <summary>
@@ -5520,20 +5643,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnKneeParameterChanged" />.
     /// </remarks>
     public async Task FetchKneeParameter() {
-      var tmp = await ((OcaDynamicsBase)o).TryGetKneeParameter();
+      object tmp = await ((OcaDynamicsBase)o).TryGetKneeParameter();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnKneeParameterChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinKneeParameter = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxKneeParameter = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnKneeParameterChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinKneeParameter = ret.Item2;
+      if (ret.Count > 2)
+        MaxKneeParameter = ret.Item3;
     }
 
     /// <summary>
@@ -5599,20 +5725,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSlopeChanged" />.
     /// </remarks>
     public async Task FetchSlope() {
-      var tmp = await ((OcaDynamicsBase)o).TryGetSlope();
+      object tmp = await ((OcaDynamicsBase)o).TryGetSlope();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSlopeChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinSlope = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxSlope = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnSlopeChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinSlope = ret.Item2;
+      if (ret.Count > 2)
+        MaxSlope = ret.Item3;
     }
 
     /// <summary>
@@ -5959,16 +6088,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnLawChanged" />.
     /// </remarks>
     public async Task FetchLaw() {
-      var tmp = await ((OcaDynamicsDetectorBase)o).TryGetLaw();
+      object tmp = await ((OcaDynamicsDetectorBase)o).TryGetLaw();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnLawChanged(tmp);
+      var ret = (OcaLevelDetectionLaw)tmp;
+      OnLawChanged(ret);
     }
 
     /// <summary>
@@ -6034,20 +6165,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnAttackTimeChanged" />.
     /// </remarks>
     public async Task FetchAttackTime() {
-      var tmp = await ((OcaDynamicsDetectorBase)o).TryGetAttackTime();
+      object tmp = await ((OcaDynamicsDetectorBase)o).TryGetAttackTime();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnAttackTimeChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinAttackTime = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxAttackTime = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnAttackTimeChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinAttackTime = ret.Item2;
+      if (ret.Count > 2)
+        MaxAttackTime = ret.Item3;
     }
 
     /// <summary>
@@ -6113,20 +6247,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnReleaseTimeChanged" />.
     /// </remarks>
     public async Task FetchReleaseTime() {
-      var tmp = await ((OcaDynamicsDetectorBase)o).TryGetReleaseTime();
+      object tmp = await ((OcaDynamicsDetectorBase)o).TryGetReleaseTime();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnReleaseTimeChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinReleaseTime = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxReleaseTime = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnReleaseTimeChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinReleaseTime = ret.Item2;
+      if (ret.Count > 2)
+        MaxReleaseTime = ret.Item3;
     }
 
     /// <summary>
@@ -6192,20 +6329,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnHoldTimeChanged" />.
     /// </remarks>
     public async Task FetchHoldTime() {
-      var tmp = await ((OcaDynamicsDetectorBase)o).TryGetHoldTime();
+      object tmp = await ((OcaDynamicsDetectorBase)o).TryGetHoldTime();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnHoldTimeChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinHoldTime = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxHoldTime = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnHoldTimeChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinHoldTime = ret.Item2;
+      if (ret.Count > 2)
+        MaxHoldTime = ret.Item3;
     }
 
     /// <summary>
@@ -6414,20 +6554,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnNSegmentsChanged" />.
     /// </remarks>
     public async Task FetchNSegments() {
-      var tmp = await ((OcaDynamicsCurveBase)o).TryGetNSegments();
+      object tmp = await ((OcaDynamicsCurveBase)o).TryGetNSegments();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnNSegmentsChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinNSegments = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxNSegments = tmp.Item3;
+      var ret = (Arguments<System.Byte, System.Byte, System.Byte>)tmp;
+
+      OnNSegmentsChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinNSegments = ret.Item2;
+      if (ret.Count > 2)
+        MaxNSegments = ret.Item3;
     }
 
     /// <summary>
@@ -6493,20 +6636,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnThresholdChanged" />.
     /// </remarks>
     public async Task FetchThreshold() {
-      var tmp = await ((OcaDynamicsCurveBase)o).TryGetThreshold();
+      object tmp = await ((OcaDynamicsCurveBase)o).TryGetThreshold();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnThresholdChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinThreshold = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxThreshold = tmp.Item3;
+      var ret = (Arguments<OcaDBr[], System.Single, System.Single>)tmp;
+
+      OnThresholdChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinThreshold = ret.Item2;
+      if (ret.Count > 2)
+        MaxThreshold = ret.Item3;
     }
 
     /// <summary>
@@ -6570,20 +6716,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSlopeChanged" />.
     /// </remarks>
     public async Task FetchSlope() {
-      var tmp = await ((OcaDynamicsCurveBase)o).TryGetSlope();
+      object tmp = await ((OcaDynamicsCurveBase)o).TryGetSlope();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSlopeChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinSlope = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxSlope = tmp.Item3;
+      var ret = (Arguments<System.Single[], System.Single[], System.Single[]>)tmp;
+
+      OnSlopeChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinSlope = ret.Item2;
+      if (ret.Count > 2)
+        MaxSlope = ret.Item3;
     }
 
     /// <summary>
@@ -6647,20 +6796,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnKneeParameterChanged" />.
     /// </remarks>
     public async Task FetchKneeParameter() {
-      var tmp = await ((OcaDynamicsCurveBase)o).TryGetKneeParameter();
+      object tmp = await ((OcaDynamicsCurveBase)o).TryGetKneeParameter();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnKneeParameterChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinKneeParameter = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxKneeParameter = tmp.Item3;
+      var ret = (Arguments<System.Single[], System.Single[], System.Single[]>)tmp;
+
+      OnKneeParameterChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinKneeParameter = ret.Item2;
+      if (ret.Count > 2)
+        MaxKneeParameter = ret.Item3;
     }
 
     /// <summary>
@@ -6724,20 +6876,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnDynamicGainFloorChanged" />.
     /// </remarks>
     public async Task FetchDynamicGainFloor() {
-      var tmp = await ((OcaDynamicsCurveBase)o).TryGetDynamicGainFloor();
+      object tmp = await ((OcaDynamicsCurveBase)o).TryGetDynamicGainFloor();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnDynamicGainFloorChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinDynamicGainFloor = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxDynamicGainFloor = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnDynamicGainFloorChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinDynamicGainFloor = ret.Item2;
+      if (ret.Count > 2)
+        MaxDynamicGainFloor = ret.Item3;
     }
 
     /// <summary>
@@ -6803,20 +6958,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnDynamicGainCeilingChanged" />.
     /// </remarks>
     public async Task FetchDynamicGainCeiling() {
-      var tmp = await ((OcaDynamicsCurveBase)o).TryGetDynamicGainCeiling();
+      object tmp = await ((OcaDynamicsCurveBase)o).TryGetDynamicGainCeiling();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnDynamicGainCeilingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinDynamicGainCeiling = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxDynamicGainCeiling = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnDynamicGainCeilingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinDynamicGainCeiling = ret.Item2;
+      if (ret.Count > 2)
+        MaxDynamicGainCeiling = ret.Item3;
     }
 
     /// <summary>
@@ -7053,20 +7211,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnFrequency1Changed" />.
     /// </remarks>
     public async Task FetchFrequency1() {
-      var tmp = await ((OcaSignalGeneratorBase)o).TryGetFrequency1();
+      object tmp = await ((OcaSignalGeneratorBase)o).TryGetFrequency1();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnFrequency1Changed(tmp.Item1);
-      if (tmp.Count > 1)
-        MinFrequency1 = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxFrequency1 = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnFrequency1Changed(ret.Item1);
+      if (ret.Count > 1)
+        MinFrequency1 = ret.Item2;
+      if (ret.Count > 2)
+        MaxFrequency1 = ret.Item3;
     }
 
     /// <summary>
@@ -7132,20 +7293,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnFrequency2Changed" />.
     /// </remarks>
     public async Task FetchFrequency2() {
-      var tmp = await ((OcaSignalGeneratorBase)o).TryGetFrequency2();
+      object tmp = await ((OcaSignalGeneratorBase)o).TryGetFrequency2();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnFrequency2Changed(tmp.Item1);
-      if (tmp.Count > 1)
-        MinFrequency2 = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxFrequency2 = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnFrequency2Changed(ret.Item1);
+      if (ret.Count > 1)
+        MinFrequency2 = ret.Item2;
+      if (ret.Count > 2)
+        MaxFrequency2 = ret.Item3;
     }
 
     /// <summary>
@@ -7211,20 +7375,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnLevelChanged" />.
     /// </remarks>
     public async Task FetchLevel() {
-      var tmp = await ((OcaSignalGeneratorBase)o).TryGetLevel();
+      object tmp = await ((OcaSignalGeneratorBase)o).TryGetLevel();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnLevelChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinLevel = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxLevel = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnLevelChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinLevel = ret.Item2;
+      if (ret.Count > 2)
+        MaxLevel = ret.Item3;
     }
 
     /// <summary>
@@ -7284,16 +7451,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnWaveformChanged" />.
     /// </remarks>
     public async Task FetchWaveform() {
-      var tmp = await ((OcaSignalGeneratorBase)o).TryGetWaveform();
+      object tmp = await ((OcaSignalGeneratorBase)o).TryGetWaveform();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnWaveformChanged(tmp);
+      var ret = (OcaWaveformType)tmp;
+      OnWaveformChanged(ret);
     }
 
     /// <summary>
@@ -7354,16 +7523,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSweepTypeChanged" />.
     /// </remarks>
     public async Task FetchSweepType() {
-      var tmp = await ((OcaSignalGeneratorBase)o).TryGetSweepType();
+      object tmp = await ((OcaSignalGeneratorBase)o).TryGetSweepType();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSweepTypeChanged(tmp);
+      var ret = (OcaSweepType)tmp;
+      OnSweepTypeChanged(ret);
     }
 
     /// <summary>
@@ -7430,20 +7601,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSweepTimeChanged" />.
     /// </remarks>
     public async Task FetchSweepTime() {
-      var tmp = await ((OcaSignalGeneratorBase)o).TryGetSweepTime();
+      object tmp = await ((OcaSignalGeneratorBase)o).TryGetSweepTime();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSweepTimeChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinSweepTime = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxSweepTime = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnSweepTimeChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinSweepTime = ret.Item2;
+      if (ret.Count > 2)
+        MaxSweepTime = ret.Item3;
     }
 
     /// <summary>
@@ -7503,16 +7677,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSweepRepeatChanged" />.
     /// </remarks>
     public async Task FetchSweepRepeat() {
-      var tmp = await ((OcaSignalGeneratorBase)o).TryGetSweepRepeat();
+      object tmp = await ((OcaSignalGeneratorBase)o).TryGetSweepRepeat();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSweepRepeatChanged(tmp);
+      var ret = (System.Boolean)tmp;
+      OnSweepRepeatChanged(ret);
     }
 
     /// <summary>
@@ -7572,16 +7748,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnGeneratingChanged" />.
     /// </remarks>
     public async Task FetchGenerating() {
-      var tmp = await ((OcaSignalGeneratorBase)o).TryGetGenerating();
+      object tmp = await ((OcaSignalGeneratorBase)o).TryGetGenerating();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnGeneratingChanged(tmp);
+      var ret = (System.Boolean)tmp;
+      OnGeneratingChanged(ret);
     }
 
     /// <summary>
@@ -7988,20 +8166,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnTemperatureChanged" />.
     /// </remarks>
     public async Task FetchTemperature() {
-      var tmp = await ((OcaTemperatureActuatorBase)o).TryGetTemperature();
+      object tmp = await ((OcaTemperatureActuatorBase)o).TryGetTemperature();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnTemperatureChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinTemperature = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxTemperature = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnTemperatureChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinTemperature = ret.Item2;
+      if (ret.Count > 2)
+        MaxTemperature = ret.Item3;
     }
 
     /// <summary>
@@ -8162,16 +8343,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnActiveChanged" />.
     /// </remarks>
     public async Task FetchActive() {
-      var tmp = await ((OcaIdentificationActuatorBase)o).TryGetActive();
+      object tmp = await ((OcaIdentificationActuatorBase)o).TryGetActive();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnActiveChanged(tmp);
+      var ret = (System.Boolean)tmp;
+      OnActiveChanged(ret);
     }
 
     /// <summary>
@@ -8470,16 +8653,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSettingChanged" />.
     /// </remarks>
     public async Task FetchSetting() {
-      var tmp = await ((OcaBooleanActuatorBase)o).TryGetSetting();
+      object tmp = await ((OcaBooleanActuatorBase)o).TryGetSetting();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSettingChanged(tmp);
+      var ret = (System.Boolean)tmp;
+      OnSettingChanged(ret);
     }
 
     /// <summary>
@@ -8646,20 +8831,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSettingChanged" />.
     /// </remarks>
     public async Task FetchSetting() {
-      var tmp = await ((OcaInt8ActuatorBase)o).TryGetSetting();
+      object tmp = await ((OcaInt8ActuatorBase)o).TryGetSetting();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSettingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinSetting = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxSetting = tmp.Item3;
+      var ret = (Arguments<System.SByte, System.SByte, System.SByte>)tmp;
+
+      OnSettingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinSetting = ret.Item2;
+      if (ret.Count > 2)
+        MaxSetting = ret.Item3;
     }
 
     /// <summary>
@@ -8826,20 +9014,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSettingChanged" />.
     /// </remarks>
     public async Task FetchSetting() {
-      var tmp = await ((OcaInt16ActuatorBase)o).TryGetSetting();
+      object tmp = await ((OcaInt16ActuatorBase)o).TryGetSetting();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSettingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinSetting = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxSetting = tmp.Item3;
+      var ret = (Arguments<System.Int16, System.Int16, System.Int16>)tmp;
+
+      OnSettingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinSetting = ret.Item2;
+      if (ret.Count > 2)
+        MaxSetting = ret.Item3;
     }
 
     /// <summary>
@@ -9006,20 +9197,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSettingChanged" />.
     /// </remarks>
     public async Task FetchSetting() {
-      var tmp = await ((OcaInt32ActuatorBase)o).TryGetSetting();
+      object tmp = await ((OcaInt32ActuatorBase)o).TryGetSetting();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSettingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinSetting = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxSetting = tmp.Item3;
+      var ret = (Arguments<System.Int32, System.Int32, System.Int32>)tmp;
+
+      OnSettingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinSetting = ret.Item2;
+      if (ret.Count > 2)
+        MaxSetting = ret.Item3;
     }
 
     /// <summary>
@@ -9186,20 +9380,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSettingChanged" />.
     /// </remarks>
     public async Task FetchSetting() {
-      var tmp = await ((OcaInt64ActuatorBase)o).TryGetSetting();
+      object tmp = await ((OcaInt64ActuatorBase)o).TryGetSetting();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSettingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinSetting = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxSetting = tmp.Item3;
+      var ret = (Arguments<System.Int64, System.Int64, System.Int64>)tmp;
+
+      OnSettingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinSetting = ret.Item2;
+      if (ret.Count > 2)
+        MaxSetting = ret.Item3;
     }
 
     /// <summary>
@@ -9366,20 +9563,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSettingChanged" />.
     /// </remarks>
     public async Task FetchSetting() {
-      var tmp = await ((OcaUint8ActuatorBase)o).TryGetSetting();
+      object tmp = await ((OcaUint8ActuatorBase)o).TryGetSetting();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSettingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinSetting = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxSetting = tmp.Item3;
+      var ret = (Arguments<System.Byte, System.Byte, System.Byte>)tmp;
+
+      OnSettingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinSetting = ret.Item2;
+      if (ret.Count > 2)
+        MaxSetting = ret.Item3;
     }
 
     /// <summary>
@@ -9546,20 +9746,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSettingChanged" />.
     /// </remarks>
     public async Task FetchSetting() {
-      var tmp = await ((OcaUint16ActuatorBase)o).TryGetSetting();
+      object tmp = await ((OcaUint16ActuatorBase)o).TryGetSetting();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSettingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinSetting = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxSetting = tmp.Item3;
+      var ret = (Arguments<System.UInt16, System.UInt16, System.UInt16>)tmp;
+
+      OnSettingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinSetting = ret.Item2;
+      if (ret.Count > 2)
+        MaxSetting = ret.Item3;
     }
 
     /// <summary>
@@ -9724,20 +9927,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSettingChanged" />.
     /// </remarks>
     public async Task FetchSetting() {
-      var tmp = await ((OcaUint32ActuatorBase)o).TryGetSetting();
+      object tmp = await ((OcaUint32ActuatorBase)o).TryGetSetting();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSettingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinSetting = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxSetting = tmp.Item3;
+      var ret = (Arguments<System.UInt32, System.UInt32, System.UInt32>)tmp;
+
+      OnSettingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinSetting = ret.Item2;
+      if (ret.Count > 2)
+        MaxSetting = ret.Item3;
     }
 
     /// <summary>
@@ -9904,20 +10110,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSettingChanged" />.
     /// </remarks>
     public async Task FetchSetting() {
-      var tmp = await ((OcaUint64ActuatorBase)o).TryGetSetting();
+      object tmp = await ((OcaUint64ActuatorBase)o).TryGetSetting();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSettingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinSetting = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxSetting = tmp.Item3;
+      var ret = (Arguments<System.UInt64, System.UInt64, System.UInt64>)tmp;
+
+      OnSettingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinSetting = ret.Item2;
+      if (ret.Count > 2)
+        MaxSetting = ret.Item3;
     }
 
     /// <summary>
@@ -10084,20 +10293,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSettingChanged" />.
     /// </remarks>
     public async Task FetchSetting() {
-      var tmp = await ((OcaFloat32ActuatorBase)o).TryGetSetting();
+      object tmp = await ((OcaFloat32ActuatorBase)o).TryGetSetting();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSettingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinSetting = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxSetting = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnSettingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinSetting = ret.Item2;
+      if (ret.Count > 2)
+        MaxSetting = ret.Item3;
     }
 
     /// <summary>
@@ -10264,20 +10476,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSettingChanged" />.
     /// </remarks>
     public async Task FetchSetting() {
-      var tmp = await ((OcaFloat64ActuatorBase)o).TryGetSetting();
+      object tmp = await ((OcaFloat64ActuatorBase)o).TryGetSetting();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSettingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinSetting = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxSetting = tmp.Item3;
+      var ret = (Arguments<System.Double, System.Double, System.Double>)tmp;
+
+      OnSettingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinSetting = ret.Item2;
+      if (ret.Count > 2)
+        MaxSetting = ret.Item3;
     }
 
     /// <summary>
@@ -10438,16 +10653,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSettingChanged" />.
     /// </remarks>
     public async Task FetchSetting() {
-      var tmp = await ((OcaStringActuatorBase)o).TryGetSetting();
+      object tmp = await ((OcaStringActuatorBase)o).TryGetSetting();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSettingChanged(tmp);
+      var ret = (System.String)tmp;
+      OnSettingChanged(ret);
     }
 
     /// <summary>
@@ -10505,16 +10722,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnMaxLenChanged" />.
     /// </remarks>
     public async Task FetchMaxLen() {
-      var tmp = await ((OcaStringActuatorBase)o).TryGetMaxLen();
+      object tmp = await ((OcaStringActuatorBase)o).TryGetMaxLen();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnMaxLenChanged(tmp);
+      var ret = (System.UInt16)tmp;
+      OnMaxLenChanged(ret);
     }
 
     /// <summary>
@@ -10684,16 +10903,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnBitstringChanged" />.
     /// </remarks>
     public async Task FetchBitstring() {
-      var tmp = await ((OcaBitstringActuatorBase)o).TryGetBitstring();
+      object tmp = await ((OcaBitstringActuatorBase)o).TryGetBitstring();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnBitstringChanged(tmp);
+      var ret = (BitArray)tmp;
+      OnBitstringChanged(ret);
     }
 
     /// <summary>
@@ -10925,16 +11146,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnLawChanged" />.
     /// </remarks>
     public async Task FetchLaw() {
-      var tmp = await ((OcaAudioLevelSensorBase)o).TryGetLaw();
+      object tmp = await ((OcaAudioLevelSensorBase)o).TryGetLaw();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnLawChanged(tmp);
+      var ret = (OcaLevelMeterLaw)tmp;
+      OnLawChanged(ret);
     }
 
     /// <summary>
@@ -11103,20 +11326,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnReadingChanged" />.
     /// </remarks>
     public async Task FetchReading() {
-      var tmp = await ((OcaLevelSensorBase)o).TryGetReading();
+      object tmp = await ((OcaLevelSensorBase)o).TryGetReading();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnReadingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinReading = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxReading = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnReadingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinReading = ret.Item2;
+      if (ret.Count > 2)
+        MaxReading = ret.Item3;
     }
 
     /// <summary>
@@ -11278,20 +11504,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnReadingChanged" />.
     /// </remarks>
     public async Task FetchReading() {
-      var tmp = await ((OcaTimeIntervalSensorBase)o).TryGetReading();
+      object tmp = await ((OcaTimeIntervalSensorBase)o).TryGetReading();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnReadingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinReading = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxReading = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnReadingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinReading = ret.Item2;
+      if (ret.Count > 2)
+        MaxReading = ret.Item3;
     }
 
     /// <summary>
@@ -11453,20 +11682,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnReadingChanged" />.
     /// </remarks>
     public async Task FetchReading() {
-      var tmp = await ((OcaFrequencySensorBase)o).TryGetReading();
+      object tmp = await ((OcaFrequencySensorBase)o).TryGetReading();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnReadingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinReading = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxReading = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnReadingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinReading = ret.Item2;
+      if (ret.Count > 2)
+        MaxReading = ret.Item3;
     }
 
     /// <summary>
@@ -11628,20 +11860,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnReadingChanged" />.
     /// </remarks>
     public async Task FetchReading() {
-      var tmp = await ((OcaTemperatureSensorBase)o).TryGetReading();
+      object tmp = await ((OcaTemperatureSensorBase)o).TryGetReading();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnReadingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinReading = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxReading = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnReadingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinReading = ret.Item2;
+      if (ret.Count > 2)
+        MaxReading = ret.Item3;
     }
 
     /// <summary>
@@ -11876,20 +12111,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnReadingChanged" />.
     /// </remarks>
     public async Task FetchReading() {
-      var tmp = await ((OcaVoltageSensorBase)o).TryGetReading();
+      object tmp = await ((OcaVoltageSensorBase)o).TryGetReading();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnReadingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinReading = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxReading = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnReadingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinReading = ret.Item2;
+      if (ret.Count > 2)
+        MaxReading = ret.Item3;
     }
 
     /// <summary>
@@ -12051,20 +12289,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnReadingChanged" />.
     /// </remarks>
     public async Task FetchReading() {
-      var tmp = await ((OcaCurrentSensorBase)o).TryGetReading();
+      object tmp = await ((OcaCurrentSensorBase)o).TryGetReading();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnReadingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinReading = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxReading = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnReadingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinReading = ret.Item2;
+      if (ret.Count > 2)
+        MaxReading = ret.Item3;
     }
 
     /// <summary>
@@ -12226,20 +12467,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnReadingChanged" />.
     /// </remarks>
     public async Task FetchReading() {
-      var tmp = await ((OcaImpedanceSensorBase)o).TryGetReading();
+      object tmp = await ((OcaImpedanceSensorBase)o).TryGetReading();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnReadingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinReading = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxReading = tmp.Item3;
+      var ret = (Arguments<OcaImpedance, OcaImpedance, OcaImpedance>)tmp;
+
+      OnReadingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinReading = ret.Item2;
+      if (ret.Count > 2)
+        MaxReading = ret.Item3;
     }
 
     /// <summary>
@@ -12401,20 +12645,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnReadingChanged" />.
     /// </remarks>
     public async Task FetchReading() {
-      var tmp = await ((OcaGainSensorBase)o).TryGetReading();
+      object tmp = await ((OcaGainSensorBase)o).TryGetReading();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnReadingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinReading = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxReading = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnReadingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinReading = ret.Item2;
+      if (ret.Count > 2)
+        MaxReading = ret.Item3;
     }
 
     /// <summary>
@@ -12571,16 +12818,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnReadingStateChanged" />.
     /// </remarks>
     public async Task FetchReadingState() {
-      var tmp = await ((OcaSensorBase)o).TryGetReadingState();
+      object tmp = await ((OcaSensorBase)o).TryGetReadingState();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnReadingStateChanged(tmp);
+      var ret = (OcaSensorReadingState)tmp;
+      OnReadingStateChanged(ret);
     }
 
     /// <summary>
@@ -12737,16 +12986,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnReadingChanged" />.
     /// </remarks>
     public async Task FetchReading() {
-      var tmp = await ((OcaBooleanSensorBase)o).TryGetReading();
+      object tmp = await ((OcaBooleanSensorBase)o).TryGetReading();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnReadingChanged(tmp);
+      var ret = (System.Boolean)tmp;
+      OnReadingChanged(ret);
     }
 
     /// <summary>
@@ -12908,20 +13159,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnReadingChanged" />.
     /// </remarks>
     public async Task FetchReading() {
-      var tmp = await ((OcaInt8SensorBase)o).TryGetReading();
+      object tmp = await ((OcaInt8SensorBase)o).TryGetReading();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnReadingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinReading = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxReading = tmp.Item3;
+      var ret = (Arguments<System.SByte, System.SByte, System.SByte>)tmp;
+
+      OnReadingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinReading = ret.Item2;
+      if (ret.Count > 2)
+        MaxReading = ret.Item3;
     }
 
     /// <summary>
@@ -13083,20 +13337,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnReadingChanged" />.
     /// </remarks>
     public async Task FetchReading() {
-      var tmp = await ((OcaInt16SensorBase)o).TryGetReading();
+      object tmp = await ((OcaInt16SensorBase)o).TryGetReading();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnReadingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinReading = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxReading = tmp.Item3;
+      var ret = (Arguments<System.Int16, System.Int16, System.Int16>)tmp;
+
+      OnReadingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinReading = ret.Item2;
+      if (ret.Count > 2)
+        MaxReading = ret.Item3;
     }
 
     /// <summary>
@@ -13258,20 +13515,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnReadingChanged" />.
     /// </remarks>
     public async Task FetchReading() {
-      var tmp = await ((OcaInt32SensorBase)o).TryGetReading();
+      object tmp = await ((OcaInt32SensorBase)o).TryGetReading();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnReadingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinReading = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxReading = tmp.Item3;
+      var ret = (Arguments<System.Int32, System.Int32, System.Int32>)tmp;
+
+      OnReadingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinReading = ret.Item2;
+      if (ret.Count > 2)
+        MaxReading = ret.Item3;
     }
 
     /// <summary>
@@ -13433,20 +13693,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnReadingChanged" />.
     /// </remarks>
     public async Task FetchReading() {
-      var tmp = await ((OcaInt64SensorBase)o).TryGetReading();
+      object tmp = await ((OcaInt64SensorBase)o).TryGetReading();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnReadingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinReading = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxReading = tmp.Item3;
+      var ret = (Arguments<System.Int64, System.Int64, System.Int64>)tmp;
+
+      OnReadingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinReading = ret.Item2;
+      if (ret.Count > 2)
+        MaxReading = ret.Item3;
     }
 
     /// <summary>
@@ -13608,20 +13871,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnReadingChanged" />.
     /// </remarks>
     public async Task FetchReading() {
-      var tmp = await ((OcaUint8SensorBase)o).TryGetReading();
+      object tmp = await ((OcaUint8SensorBase)o).TryGetReading();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnReadingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinReading = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxReading = tmp.Item3;
+      var ret = (Arguments<System.Byte, System.Byte, System.Byte>)tmp;
+
+      OnReadingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinReading = ret.Item2;
+      if (ret.Count > 2)
+        MaxReading = ret.Item3;
     }
 
     /// <summary>
@@ -13783,20 +14049,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnReadingChanged" />.
     /// </remarks>
     public async Task FetchReading() {
-      var tmp = await ((OcaUint16SensorBase)o).TryGetReading();
+      object tmp = await ((OcaUint16SensorBase)o).TryGetReading();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnReadingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinReading = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxReading = tmp.Item3;
+      var ret = (Arguments<System.UInt16, System.UInt16, System.UInt16>)tmp;
+
+      OnReadingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinReading = ret.Item2;
+      if (ret.Count > 2)
+        MaxReading = ret.Item3;
     }
 
     /// <summary>
@@ -13958,20 +14227,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnReadingChanged" />.
     /// </remarks>
     public async Task FetchReading() {
-      var tmp = await ((OcaUint32SensorBase)o).TryGetReading();
+      object tmp = await ((OcaUint32SensorBase)o).TryGetReading();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnReadingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinReading = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxReading = tmp.Item3;
+      var ret = (Arguments<System.UInt32, System.UInt32, System.UInt32>)tmp;
+
+      OnReadingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinReading = ret.Item2;
+      if (ret.Count > 2)
+        MaxReading = ret.Item3;
     }
 
     /// <summary>
@@ -14133,20 +14405,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnReadingChanged" />.
     /// </remarks>
     public async Task FetchReading() {
-      var tmp = await ((OcaFloat32SensorBase)o).TryGetReading();
+      object tmp = await ((OcaFloat32SensorBase)o).TryGetReading();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnReadingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinReading = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxReading = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnReadingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinReading = ret.Item2;
+      if (ret.Count > 2)
+        MaxReading = ret.Item3;
     }
 
     /// <summary>
@@ -14308,20 +14583,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnReadingChanged" />.
     /// </remarks>
     public async Task FetchReading() {
-      var tmp = await ((OcaFloat64SensorBase)o).TryGetReading();
+      object tmp = await ((OcaFloat64SensorBase)o).TryGetReading();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnReadingChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinReading = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxReading = tmp.Item3;
+      var ret = (Arguments<System.Double, System.Double, System.Double>)tmp;
+
+      OnReadingChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinReading = ret.Item2;
+      if (ret.Count > 2)
+        MaxReading = ret.Item3;
     }
 
     /// <summary>
@@ -14477,16 +14755,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnStringChanged" />.
     /// </remarks>
     public async Task FetchString() {
-      var tmp = await ((OcaStringSensorBase)o).TryGetString();
+      object tmp = await ((OcaStringSensorBase)o).TryGetString();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnStringChanged(tmp);
+      var ret = (System.String)tmp;
+      OnStringChanged(ret);
     }
 
     /// <summary>
@@ -14541,16 +14821,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnMaxLenChanged" />.
     /// </remarks>
     public async Task FetchMaxLen() {
-      var tmp = await ((OcaStringSensorBase)o).TryGetMaxLen();
+      object tmp = await ((OcaStringSensorBase)o).TryGetMaxLen();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnMaxLenChanged(tmp);
+      var ret = (System.UInt16)tmp;
+      OnMaxLenChanged(ret);
     }
 
     /// <summary>
@@ -14726,16 +15008,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnBitStringChanged" />.
     /// </remarks>
     public async Task FetchBitString() {
-      var tmp = await ((OcaBitstringSensorBase)o).TryGetBitString();
+      object tmp = await ((OcaBitstringSensorBase)o).TryGetBitString();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnBitStringChanged(tmp);
+      var ret = (BitArray)tmp;
+      OnBitStringChanged(ret);
     }
 
     /// <summary>
@@ -14965,16 +15249,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnTypeChanged" />.
     /// </remarks>
     public async Task FetchType() {
-      var tmp = await ((OcaBlockBase)o).TryGetBlockType();
+      object tmp = await ((OcaBlockBase)o).TryGetBlockType();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnTypeChanged(tmp);
+      var ret = (System.UInt32)tmp;
+      OnTypeChanged(ret);
     }
 
     /// <summary>
@@ -15033,16 +15319,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnMembersChanged" />.
     /// </remarks>
     public async Task FetchMembers() {
-      var tmp = await ((OcaBlockBase)o).TryGetMembers();
+      object tmp = await ((OcaBlockBase)o).TryGetMembers();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnMembersChanged(tmp);
+      var ret = (OcaObjectIdentification[])tmp;
+      OnMembersChanged(ret);
     }
 
     /// <summary>
@@ -15097,16 +15385,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSignalPathsChanged" />.
     /// </remarks>
     public async Task FetchSignalPaths() {
-      var tmp = await ((OcaBlockBase)o).TryGetSignalPaths();
+      object tmp = await ((OcaBlockBase)o).TryGetSignalPaths();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSignalPathsChanged(tmp);
+      var ret = (Dictionary<System.UInt16, OcaSignalPath>)tmp;
+      OnSignalPathsChanged(ret);
     }
 
     /// <summary>
@@ -15161,16 +15451,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnMostRecentParamSetIdentifierChanged" />.
     /// </remarks>
     public async Task FetchMostRecentParamSetIdentifier() {
-      var tmp = await ((OcaBlockBase)o).TryGetMostRecentParamSetIdentifier();
+      object tmp = await ((OcaBlockBase)o).TryGetMostRecentParamSetIdentifier();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnMostRecentParamSetIdentifierChanged(tmp);
+      var ret = (OcaLibVolIdentifier)tmp;
+      OnMostRecentParamSetIdentifierChanged(ret);
     }
 
     /// <summary>
@@ -15226,16 +15518,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnGlobalTypeChanged" />.
     /// </remarks>
     public async Task FetchGlobalType() {
-      var tmp = await ((OcaBlockBase)o).TryGetGlobalType();
+      object tmp = await ((OcaBlockBase)o).TryGetGlobalType();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnGlobalTypeChanged(tmp);
+      var ret = (OcaGlobalTypeIdentifier)tmp;
+      OnGlobalTypeChanged(ret);
     }
 
     /// <summary>
@@ -15291,16 +15585,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnONoMapChanged" />.
     /// </remarks>
     public async Task FetchONoMap() {
-      var tmp = await ((OcaBlockBase)o).TryGetONoMap();
+      object tmp = await ((OcaBlockBase)o).TryGetONoMap();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnONoMapChanged(tmp);
+      var ret = (Dictionary<System.UInt32, System.UInt32>)tmp;
+      OnONoMapChanged(ret);
     }
 
     /// <summary>
@@ -15527,16 +15823,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnProtoPortsChanged" />.
     /// </remarks>
     public async Task FetchProtoPorts() {
-      var tmp = await ((OcaBlockFactoryBase)o).TryGetProtoPorts();
+      object tmp = await ((OcaBlockFactoryBase)o).TryGetProtoPorts();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnProtoPortsChanged(tmp);
+      var ret = (OcaProtoPort[])tmp;
+      OnProtoPortsChanged(ret);
     }
 
     /// <summary>
@@ -15592,16 +15890,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnProtoMembersChanged" />.
     /// </remarks>
     public async Task FetchProtoMembers() {
-      var tmp = await ((OcaBlockFactoryBase)o).TryGetProtoMembers();
+      object tmp = await ((OcaBlockFactoryBase)o).TryGetProtoMembers();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnProtoMembersChanged(tmp);
+      var ret = (OcaProtoObjectIdentification[])tmp;
+      OnProtoMembersChanged(ret);
     }
 
     /// <summary>
@@ -15656,16 +15956,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnProtoSignalPathsChanged" />.
     /// </remarks>
     public async Task FetchProtoSignalPaths() {
-      var tmp = await ((OcaBlockFactoryBase)o).TryGetProtoSignalPaths();
+      object tmp = await ((OcaBlockFactoryBase)o).TryGetProtoSignalPaths();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnProtoSignalPathsChanged(tmp);
+      var ret = (Dictionary<System.UInt16, OcaProtoSignalPath>)tmp;
+      OnProtoSignalPathsChanged(ret);
     }
 
     /// <summary>
@@ -15720,16 +16022,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnGlobalTypeChanged" />.
     /// </remarks>
     public async Task FetchGlobalType() {
-      var tmp = await ((OcaBlockFactoryBase)o).TryGetGlobalType();
+      object tmp = await ((OcaBlockFactoryBase)o).TryGetGlobalType();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnGlobalTypeChanged(tmp);
+      var ret = (OcaGlobalTypeIdentifier)tmp;
+      OnGlobalTypeChanged(ret);
     }
 
     /// <summary>
@@ -15939,16 +16243,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnMembersChanged" />.
     /// </remarks>
     public async Task FetchMembers() {
-      var tmp = await ((OcaMatrixBase)o).TryGetMembers();
+      object tmp = await ((OcaMatrixBase)o).TryGetMembers();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnMembersChanged(tmp);
+      var ret = (System.UInt32[,])tmp;
+      OnMembersChanged(ret);
     }
 
     /// <summary>
@@ -16006,16 +16312,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnProxyChanged" />.
     /// </remarks>
     public async Task FetchProxy() {
-      var tmp = await ((OcaMatrixBase)o).TryGetProxy();
+      object tmp = await ((OcaMatrixBase)o).TryGetProxy();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnProxyChanged(tmp);
+      var ret = (System.UInt32)tmp;
+      OnProxyChanged(ret);
     }
 
     /// <summary>
@@ -16075,16 +16383,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnPortsPerRowChanged" />.
     /// </remarks>
     public async Task FetchPortsPerRow() {
-      var tmp = await ((OcaMatrixBase)o).TryGetPortsPerRow();
+      object tmp = await ((OcaMatrixBase)o).TryGetPortsPerRow();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnPortsPerRowChanged(tmp);
+      var ret = (System.Byte)tmp;
+      OnPortsPerRowChanged(ret);
     }
 
     /// <summary>
@@ -16145,16 +16455,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnPortsPerColumnChanged" />.
     /// </remarks>
     public async Task FetchPortsPerColumn() {
-      var tmp = await ((OcaMatrixBase)o).TryGetPortsPerColumn();
+      object tmp = await ((OcaMatrixBase)o).TryGetPortsPerColumn();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnPortsPerColumnChanged(tmp);
+      var ret = (System.Byte)tmp;
+      OnPortsPerColumnChanged(ret);
     }
 
     /// <summary>
@@ -16358,16 +16670,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnActuatorOrSensorChanged" />.
     /// </remarks>
     public async Task FetchActuatorOrSensor() {
-      var tmp = await ((OcaGrouperBase)o).TryGetActuatorOrSensor();
+      object tmp = await ((OcaGrouperBase)o).TryGetActuatorOrSensor();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnActuatorOrSensorChanged(tmp);
+      var ret = (System.Boolean)tmp;
+      OnActuatorOrSensorChanged(ret);
     }
 
     /// <summary>
@@ -16427,16 +16741,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnGroupsChanged" />.
     /// </remarks>
     public async Task FetchGroups() {
-      var tmp = await ((OcaGrouperBase)o).TryGetGroupList();
+      object tmp = await ((OcaGrouperBase)o).TryGetGroupList();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnGroupsChanged(tmp);
+      var ret = (OcaGrouperGroup[])tmp;
+      OnGroupsChanged(ret);
     }
 
     /// <summary>
@@ -16492,16 +16808,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnCitizensChanged" />.
     /// </remarks>
     public async Task FetchCitizens() {
-      var tmp = await ((OcaGrouperBase)o).TryGetCitizenList();
+      object tmp = await ((OcaGrouperBase)o).TryGetCitizenList();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnCitizensChanged(tmp);
+      var ret = (OcaGrouperCitizen[])tmp;
+      OnCitizensChanged(ret);
     }
 
     /// <summary>
@@ -16558,16 +16876,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnModeChanged" />.
     /// </remarks>
     public async Task FetchMode() {
-      var tmp = await ((OcaGrouperBase)o).TryGetMode();
+      object tmp = await ((OcaGrouperBase)o).TryGetMode();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnModeChanged(tmp);
+      var ret = (OcaGrouperMode)tmp;
+      OnModeChanged(ret);
     }
 
     /// <summary>
@@ -16767,16 +17087,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnStateChanged" />.
     /// </remarks>
     public async Task FetchState() {
-      var tmp = await ((OcaRamperBase)o).TryGetState();
+      object tmp = await ((OcaRamperBase)o).TryGetState();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnStateChanged(tmp);
+      var ret = (OcaRamperState)tmp;
+      OnStateChanged(ret);
     }
 
     /// <summary>
@@ -16831,16 +17153,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnRampedPropertyChanged" />.
     /// </remarks>
     public async Task FetchRampedProperty() {
-      var tmp = await ((OcaRamperBase)o).TryGetRampedProperty();
+      object tmp = await ((OcaRamperBase)o).TryGetRampedProperty();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnRampedPropertyChanged(tmp);
+      var ret = (OcaProperty)tmp;
+      OnRampedPropertyChanged(ret);
     }
 
     /// <summary>
@@ -16898,16 +17222,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnTimeModeChanged" />.
     /// </remarks>
     public async Task FetchTimeMode() {
-      var tmp = await ((OcaRamperBase)o).TryGetTimeMode();
+      object tmp = await ((OcaRamperBase)o).TryGetTimeMode();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnTimeModeChanged(tmp);
+      var ret = (OcaTimeMode)tmp;
+      OnTimeModeChanged(ret);
     }
 
     /// <summary>
@@ -16967,16 +17293,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnStartTimeChanged" />.
     /// </remarks>
     public async Task FetchStartTime() {
-      var tmp = await ((OcaRamperBase)o).TryGetStartTime();
+      object tmp = await ((OcaRamperBase)o).TryGetStartTime();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnStartTimeChanged(tmp);
+      var ret = (System.UInt64)tmp;
+      OnStartTimeChanged(ret);
     }
 
     /// <summary>
@@ -17045,20 +17373,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnDurationChanged" />.
     /// </remarks>
     public async Task FetchDuration() {
-      var tmp = await ((OcaRamperBase)o).TryGetDuration();
+      object tmp = await ((OcaRamperBase)o).TryGetDuration();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnDurationChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinDuration = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxDuration = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnDurationChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinDuration = ret.Item2;
+      if (ret.Count > 2)
+        MaxDuration = ret.Item3;
     }
 
     /// <summary>
@@ -17118,16 +17449,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnInterpolationLawChanged" />.
     /// </remarks>
     public async Task FetchInterpolationLaw() {
-      var tmp = await ((OcaRamperBase)o).TryGetInterpolationLaw();
+      object tmp = await ((OcaRamperBase)o).TryGetInterpolationLaw();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnInterpolationLawChanged(tmp);
+      var ret = (OcaRamperInterpolationLaw)tmp;
+      OnInterpolationLawChanged(ret);
     }
 
     /// <summary>
@@ -17187,16 +17520,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnGoalChanged" />.
     /// </remarks>
     public async Task FetchGoal() {
-      var tmp = await ((OcaRamperBase)o).TryGetGoal();
+      object tmp = await ((OcaRamperBase)o).TryGetGoal();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnGoalChanged(tmp);
+      var ret = (System.Double)tmp;
+      OnGoalChanged(ret);
     }
 
     /// <summary>
@@ -17441,16 +17776,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnStateChanged" />.
     /// </remarks>
     public async Task FetchState() {
-      var tmp = await ((OcaNumericObserverBase)o).TryGetState();
+      object tmp = await ((OcaNumericObserverBase)o).TryGetState();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnStateChanged(tmp);
+      var ret = (OcaObserverState)tmp;
+      OnStateChanged(ret);
     }
 
     /// <summary>
@@ -17505,16 +17842,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnObservedPropertyChanged" />.
     /// </remarks>
     public async Task FetchObservedProperty() {
-      var tmp = await ((OcaNumericObserverBase)o).TryGetObservedProperty();
+      object tmp = await ((OcaNumericObserverBase)o).TryGetObservedProperty();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnObservedPropertyChanged(tmp);
+      var ret = (OcaProperty)tmp;
+      OnObservedPropertyChanged(ret);
     }
 
     /// <summary>
@@ -17572,16 +17911,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnThresholdChanged" />.
     /// </remarks>
     public async Task FetchThreshold() {
-      var tmp = await ((OcaNumericObserverBase)o).TryGetThreshold();
+      object tmp = await ((OcaNumericObserverBase)o).TryGetThreshold();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnThresholdChanged(tmp);
+      var ret = (System.Double)tmp;
+      OnThresholdChanged(ret);
     }
 
     /// <summary>
@@ -17641,16 +17982,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnOperatorChanged" />.
     /// </remarks>
     public async Task FetchOperator() {
-      var tmp = await ((OcaNumericObserverBase)o).TryGetOperator();
+      object tmp = await ((OcaNumericObserverBase)o).TryGetOperator();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnOperatorChanged(tmp);
+      var ret = (OcaRelationalOperator)tmp;
+      OnOperatorChanged(ret);
     }
 
     /// <summary>
@@ -17711,16 +18054,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnTwoWayChanged" />.
     /// </remarks>
     public async Task FetchTwoWay() {
-      var tmp = await ((OcaNumericObserverBase)o).TryGetTwoWay();
+      object tmp = await ((OcaNumericObserverBase)o).TryGetTwoWay();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnTwoWayChanged(tmp);
+      var ret = (System.Boolean)tmp;
+      OnTwoWayChanged(ret);
     }
 
     /// <summary>
@@ -17785,16 +18130,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnHysteresisChanged" />.
     /// </remarks>
     public async Task FetchHysteresis() {
-      var tmp = await ((OcaNumericObserverBase)o).TryGetHysteresis();
+      object tmp = await ((OcaNumericObserverBase)o).TryGetHysteresis();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnHysteresisChanged(tmp);
+      var ret = (System.Double)tmp;
+      OnHysteresisChanged(ret);
     }
 
     /// <summary>
@@ -17859,16 +18206,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnPeriodChanged" />.
     /// </remarks>
     public async Task FetchPeriod() {
-      var tmp = await ((OcaNumericObserverBase)o).TryGetPeriod();
+      object tmp = await ((OcaNumericObserverBase)o).TryGetPeriod();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnPeriodChanged(tmp);
+      var ret = (System.Single)tmp;
+      OnPeriodChanged(ret);
     }
 
     /// <summary>
@@ -18116,16 +18465,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnAccessChanged" />.
     /// </remarks>
     public async Task FetchAccess() {
-      var tmp = await ((OcaLibraryBase)o).TryGetAccess();
+      object tmp = await ((OcaLibraryBase)o).TryGetAccess();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnAccessChanged(tmp);
+      var ret = (OcaLibAccess)tmp;
+      OnAccessChanged(ret);
     }
 
     /// <summary>
@@ -18185,16 +18536,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnVolumesChanged" />.
     /// </remarks>
     public async Task FetchVolumes() {
-      var tmp = await ((OcaLibraryBase)o).TryGetVolumes();
+      object tmp = await ((OcaLibraryBase)o).TryGetVolumes();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnVolumesChanged(tmp);
+      var ret = (Dictionary<System.UInt32, OcaLibVol>)tmp;
+      OnVolumesChanged(ret);
     }
 
     /// <summary>
@@ -18367,16 +18720,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnTypeChanged" />.
     /// </remarks>
     public async Task FetchType() {
-      var tmp = await ((OcaPowerSupplyBase)o).TryGetPowerSupplyType();
+      object tmp = await ((OcaPowerSupplyBase)o).TryGetPowerSupplyType();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnTypeChanged(tmp);
+      var ret = (OcaPowerSupplyType)tmp;
+      OnTypeChanged(ret);
     }
 
     /// <summary>
@@ -18431,16 +18786,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnModelInfoChanged" />.
     /// </remarks>
     public async Task FetchModelInfo() {
-      var tmp = await ((OcaPowerSupplyBase)o).TryGetModelInfo();
+      object tmp = await ((OcaPowerSupplyBase)o).TryGetModelInfo();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnModelInfoChanged(tmp);
+      var ret = (System.String)tmp;
+      OnModelInfoChanged(ret);
     }
 
     /// <summary>
@@ -18496,16 +18853,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnStateChanged" />.
     /// </remarks>
     public async Task FetchState() {
-      var tmp = await ((OcaPowerSupplyBase)o).TryGetState();
+      object tmp = await ((OcaPowerSupplyBase)o).TryGetState();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnStateChanged(tmp);
+      var ret = (OcaPowerSupplyState)tmp;
+      OnStateChanged(ret);
     }
 
     /// <summary>
@@ -18565,16 +18924,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnChargingChanged" />.
     /// </remarks>
     public async Task FetchCharging() {
-      var tmp = await ((OcaPowerSupplyBase)o).TryGetCharging();
+      object tmp = await ((OcaPowerSupplyBase)o).TryGetCharging();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnChargingChanged(tmp);
+      var ret = (System.Boolean)tmp;
+      OnChargingChanged(ret);
     }
 
     /// <summary>
@@ -18629,16 +18990,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnLoadFractionAvailableChanged" />.
     /// </remarks>
     public async Task FetchLoadFractionAvailable() {
-      var tmp = await ((OcaPowerSupplyBase)o).TryGetLoadFractionAvailable();
+      object tmp = await ((OcaPowerSupplyBase)o).TryGetLoadFractionAvailable();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnLoadFractionAvailableChanged(tmp);
+      var ret = (System.Single)tmp;
+      OnLoadFractionAvailableChanged(ret);
     }
 
     /// <summary>
@@ -18695,16 +19058,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnStorageFractionAvailableChanged" />.
     /// </remarks>
     public async Task FetchStorageFractionAvailable() {
-      var tmp = await ((OcaPowerSupplyBase)o).TryGetStorageFractionAvailable();
+      object tmp = await ((OcaPowerSupplyBase)o).TryGetStorageFractionAvailable();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnStorageFractionAvailableChanged(tmp);
+      var ret = (System.Single)tmp;
+      OnStorageFractionAvailableChanged(ret);
     }
 
     /// <summary>
@@ -18761,16 +19126,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnLocationChanged" />.
     /// </remarks>
     public async Task FetchLocation() {
-      var tmp = await ((OcaPowerSupplyBase)o).TryGetLocation();
+      object tmp = await ((OcaPowerSupplyBase)o).TryGetLocation();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnLocationChanged(tmp);
+      var ret = (OcaPowerSupplyLocation)tmp;
+      OnLocationChanged(ret);
     }
 
     /// <summary>
@@ -19083,16 +19450,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnStateChanged" />.
     /// </remarks>
     public async Task FetchState() {
-      var tmp = await ((OcaNumericObserverListBase)o).TryGetState();
+      object tmp = await ((OcaNumericObserverListBase)o).TryGetState();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnStateChanged(tmp);
+      var ret = (OcaObserverState)tmp;
+      OnStateChanged(ret);
     }
 
     /// <summary>
@@ -19147,16 +19516,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnObservedPropertiesChanged" />.
     /// </remarks>
     public async Task FetchObservedProperties() {
-      var tmp = await ((OcaNumericObserverListBase)o).TryGetObservedProperties();
+      object tmp = await ((OcaNumericObserverListBase)o).TryGetObservedProperties();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnObservedPropertiesChanged(tmp);
+      var ret = (OcaProperty[])tmp;
+      OnObservedPropertiesChanged(ret);
     }
 
     /// <summary>
@@ -19214,16 +19585,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnThresholdChanged" />.
     /// </remarks>
     public async Task FetchThreshold() {
-      var tmp = await ((OcaNumericObserverListBase)o).TryGetThreshold();
+      object tmp = await ((OcaNumericObserverListBase)o).TryGetThreshold();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnThresholdChanged(tmp);
+      var ret = (System.Double)tmp;
+      OnThresholdChanged(ret);
     }
 
     /// <summary>
@@ -19283,16 +19656,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnOperatorChanged" />.
     /// </remarks>
     public async Task FetchOperator() {
-      var tmp = await ((OcaNumericObserverListBase)o).TryGetOperator();
+      object tmp = await ((OcaNumericObserverListBase)o).TryGetOperator();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnOperatorChanged(tmp);
+      var ret = (OcaRelationalOperator)tmp;
+      OnOperatorChanged(ret);
     }
 
     /// <summary>
@@ -19353,16 +19728,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnTwoWayChanged" />.
     /// </remarks>
     public async Task FetchTwoWay() {
-      var tmp = await ((OcaNumericObserverListBase)o).TryGetTwoWay();
+      object tmp = await ((OcaNumericObserverListBase)o).TryGetTwoWay();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnTwoWayChanged(tmp);
+      var ret = (System.Boolean)tmp;
+      OnTwoWayChanged(ret);
     }
 
     /// <summary>
@@ -19427,16 +19804,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnHysteresisChanged" />.
     /// </remarks>
     public async Task FetchHysteresis() {
-      var tmp = await ((OcaNumericObserverListBase)o).TryGetHysteresis();
+      object tmp = await ((OcaNumericObserverListBase)o).TryGetHysteresis();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnHysteresisChanged(tmp);
+      var ret = (System.Double)tmp;
+      OnHysteresisChanged(ret);
     }
 
     /// <summary>
@@ -19505,16 +19884,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnPeriodChanged" />.
     /// </remarks>
     public async Task FetchPeriod() {
-      var tmp = await ((OcaNumericObserverListBase)o).TryGetPeriod();
+      object tmp = await ((OcaNumericObserverListBase)o).TryGetPeriod();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnPeriodChanged(tmp);
+      var ret = (System.Single)tmp;
+      OnPeriodChanged(ret);
     }
 
     /// <summary>
@@ -19758,16 +20139,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnAvailabilityChanged" />.
     /// </remarks>
     public async Task FetchAvailability() {
-      var tmp = await ((OcaMediaClock3Base)o).TryGetAvailability();
+      object tmp = await ((OcaMediaClock3Base)o).TryGetAvailability();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnAvailabilityChanged(tmp);
+      var ret = (OcaMediaClockAvailability)tmp;
+      OnAvailabilityChanged(ret);
     }
 
     /// <summary>
@@ -19829,16 +20212,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnOffsetChanged" />.
     /// </remarks>
     public async Task FetchOffset() {
-      var tmp = await ((OcaMediaClock3Base)o).TryGetOffset();
+      object tmp = await ((OcaMediaClock3Base)o).TryGetOffset();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnOffsetChanged(tmp);
+      var ret = (OcaTimePTP)tmp;
+      OnOffsetChanged(ret);
     }
 
     /// <summary>
@@ -19900,16 +20285,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnCurrentRateChanged" />.
     /// </remarks>
     public async Task FetchCurrentRate() {
-      var tmp = await ((OcaMediaClock3Base)o).TryGetCurrentRate();
+      object tmp = await ((OcaMediaClock3Base)o).TryGetCurrentRate();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnCurrentRateChanged(tmp);
+      var ret = (Arguments<OcaMediaClockRate, System.UInt32>)tmp;
+      OnCurrentRateChanged(ret);
     }
 
     /// <summary>
@@ -19964,16 +20351,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSupportedRatesChanged" />.
     /// </remarks>
     public async Task FetchSupportedRates() {
-      var tmp = await ((OcaMediaClock3Base)o).TryGetSupportedRates();
+      object tmp = await ((OcaMediaClock3Base)o).TryGetSupportedRates();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSupportedRatesChanged(tmp);
+      var ret = (Dictionary<System.UInt32, OcaMediaClockRate[]>)tmp;
+      OnSupportedRatesChanged(ret);
     }
 
     /// <summary>
@@ -20172,16 +20561,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnAvailabilityChanged" />.
     /// </remarks>
     public async Task FetchAvailability() {
-      var tmp = await ((OcaTimeSourceBase)o).TryGetAvailability();
+      object tmp = await ((OcaTimeSourceBase)o).TryGetAvailability();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnAvailabilityChanged(tmp);
+      var ret = (OcaTimeSourceAvailability)tmp;
+      OnAvailabilityChanged(ret);
     }
 
     /// <summary>
@@ -20236,16 +20627,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnProtocolChanged" />.
     /// </remarks>
     public async Task FetchProtocol() {
-      var tmp = await ((OcaTimeSourceBase)o).TryGetProtocol();
+      object tmp = await ((OcaTimeSourceBase)o).TryGetProtocol();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnProtocolChanged(tmp);
+      var ret = (OcaTimeProtocol)tmp;
+      OnProtocolChanged(ret);
     }
 
     /// <summary>
@@ -20305,16 +20698,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnParametersChanged" />.
     /// </remarks>
     public async Task FetchParameters() {
-      var tmp = await ((OcaTimeSourceBase)o).TryGetParameters();
+      object tmp = await ((OcaTimeSourceBase)o).TryGetParameters();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnParametersChanged(tmp);
+      var ret = (System.String)tmp;
+      OnParametersChanged(ret);
     }
 
     /// <summary>
@@ -20374,16 +20769,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnReferenceTypeChanged" />.
     /// </remarks>
     public async Task FetchReferenceType() {
-      var tmp = await ((OcaTimeSourceBase)o).TryGetReferenceType();
+      object tmp = await ((OcaTimeSourceBase)o).TryGetReferenceType();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnReferenceTypeChanged(tmp);
+      var ret = (OcaTimeReferenceType)tmp;
+      OnReferenceTypeChanged(ret);
     }
 
     /// <summary>
@@ -20443,16 +20840,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnReferenceIDChanged" />.
     /// </remarks>
     public async Task FetchReferenceID() {
-      var tmp = await ((OcaTimeSourceBase)o).TryGetReferenceID();
+      object tmp = await ((OcaTimeSourceBase)o).TryGetReferenceID();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnReferenceIDChanged(tmp);
+      var ret = (System.String)tmp;
+      OnReferenceIDChanged(ret);
     }
 
     /// <summary>
@@ -20511,16 +20910,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSyncStatusChanged" />.
     /// </remarks>
     public async Task FetchSyncStatus() {
-      var tmp = await ((OcaTimeSourceBase)o).TryGetSyncStatus();
+      object tmp = await ((OcaTimeSourceBase)o).TryGetSyncStatus();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSyncStatusChanged(tmp);
+      var ret = (OcaTimeSourceSyncStatus)tmp;
+      OnSyncStatusChanged(ret);
     }
 
     /// <summary>
@@ -20744,16 +21145,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnCoordinateSystemChanged" />.
     /// </remarks>
     public async Task FetchCoordinateSystem() {
-      var tmp = await ((OcaPhysicalPositionBase)o).TryGetCoordinateSystem();
+      object tmp = await ((OcaPhysicalPositionBase)o).TryGetCoordinateSystem();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnCoordinateSystemChanged(tmp);
+      var ret = (OcaPositionCoordinateSystem)tmp;
+      OnCoordinateSystemChanged(ret);
     }
 
     /// <summary>
@@ -20809,16 +21212,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnPositionDescriptorFieldFlagsChanged" />.
     /// </remarks>
     public async Task FetchPositionDescriptorFieldFlags() {
-      var tmp = await ((OcaPhysicalPositionBase)o).TryGetPositionDescriptorFieldFlags();
+      object tmp = await ((OcaPhysicalPositionBase)o).TryGetPositionDescriptorFieldFlags();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnPositionDescriptorFieldFlagsChanged(tmp);
+      var ret = (OcaBitSet16)tmp;
+      OnPositionDescriptorFieldFlagsChanged(ret);
     }
 
     /// <summary>
@@ -20881,20 +21286,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnPositionDescriptorChanged" />.
     /// </remarks>
     public async Task FetchPositionDescriptor() {
-      var tmp = await ((OcaPhysicalPositionBase)o).TryGetPositionDescriptor();
+      object tmp = await ((OcaPhysicalPositionBase)o).TryGetPositionDescriptor();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnPositionDescriptorChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinPositionDescriptor = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxPositionDescriptor = tmp.Item3;
+      var ret = (Arguments<OcaPositionDescriptor, OcaPositionDescriptor, OcaPositionDescriptor>)tmp;
+
+      OnPositionDescriptorChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinPositionDescriptor = ret.Item2;
+      if (ret.Count > 2)
+        MaxPositionDescriptor = ret.Item3;
     }
 
     /// <summary>
@@ -21082,16 +21490,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnLabelChanged" />.
     /// </remarks>
     public async Task FetchLabel() {
-      var tmp = await ((OcaAgentBase)o).TryGetLabel();
+      object tmp = await ((OcaAgentBase)o).TryGetLabel();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnLabelChanged(tmp);
+      var ret = (System.String)tmp;
+      OnLabelChanged(ret);
     }
 
     /// <summary>
@@ -21149,16 +21559,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnOwnerChanged" />.
     /// </remarks>
     public async Task FetchOwner() {
-      var tmp = await ((OcaAgentBase)o).TryGetOwner();
+      object tmp = await ((OcaAgentBase)o).TryGetOwner();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnOwnerChanged(tmp);
+      var ret = (System.UInt32)tmp;
+      OnOwnerChanged(ret);
     }
 
     /// <summary>
@@ -21324,16 +21736,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnProtocolChanged" />.
     /// </remarks>
     public async Task FetchProtocol() {
-      var tmp = await ((OcaControlNetworkBase)o).TryGetControlProtocol();
+      object tmp = await ((OcaControlNetworkBase)o).TryGetControlProtocol();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnProtocolChanged(tmp);
+      var ret = (OcaNetworkControlProtocol)tmp;
+      OnProtocolChanged(ret);
     }
 
     /// <summary>
@@ -21486,16 +21900,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnProtocolChanged" />.
     /// </remarks>
     public async Task FetchProtocol() {
-      var tmp = await ((OcaMediaTransportNetworkBase)o).TryGetMediaProtocol();
+      object tmp = await ((OcaMediaTransportNetworkBase)o).TryGetMediaProtocol();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnProtocolChanged(tmp);
+      var ret = (OcaNetworkMediaProtocol)tmp;
+      OnProtocolChanged(ret);
     }
 
     /// <summary>
@@ -21550,16 +21966,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnPortsChanged" />.
     /// </remarks>
     public async Task FetchPorts() {
-      var tmp = await ((OcaMediaTransportNetworkBase)o).TryGetPorts();
+      object tmp = await ((OcaMediaTransportNetworkBase)o).TryGetPorts();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnPortsChanged(tmp);
+      var ret = (OcaPort[])tmp;
+      OnPortsChanged(ret);
     }
 
     /// <summary>
@@ -21619,16 +22037,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnMaxSourceConnectorsChanged" />.
     /// </remarks>
     public async Task FetchMaxSourceConnectors() {
-      var tmp = await ((OcaMediaTransportNetworkBase)o).TryGetMaxSourceConnectors();
+      object tmp = await ((OcaMediaTransportNetworkBase)o).TryGetMaxSourceConnectors();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnMaxSourceConnectorsChanged(tmp);
+      var ret = (System.UInt16)tmp;
+      OnMaxSourceConnectorsChanged(ret);
     }
 
     /// <summary>
@@ -21684,16 +22104,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnMaxSinkConnectorsChanged" />.
     /// </remarks>
     public async Task FetchMaxSinkConnectors() {
-      var tmp = await ((OcaMediaTransportNetworkBase)o).TryGetMaxSinkConnectors();
+      object tmp = await ((OcaMediaTransportNetworkBase)o).TryGetMaxSinkConnectors();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnMaxSinkConnectorsChanged(tmp);
+      var ret = (System.UInt16)tmp;
+      OnMaxSinkConnectorsChanged(ret);
     }
 
     /// <summary>
@@ -21749,16 +22171,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnMaxPinsPerConnectorChanged" />.
     /// </remarks>
     public async Task FetchMaxPinsPerConnector() {
-      var tmp = await ((OcaMediaTransportNetworkBase)o).TryGetMaxPinsPerConnector();
+      object tmp = await ((OcaMediaTransportNetworkBase)o).TryGetMaxPinsPerConnector();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnMaxPinsPerConnectorChanged(tmp);
+      var ret = (System.UInt16)tmp;
+      OnMaxPinsPerConnectorChanged(ret);
     }
 
     /// <summary>
@@ -21814,16 +22238,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnMaxPortsPerPinChanged" />.
     /// </remarks>
     public async Task FetchMaxPortsPerPin() {
-      var tmp = await ((OcaMediaTransportNetworkBase)o).TryGetMaxPortsPerPin();
+      object tmp = await ((OcaMediaTransportNetworkBase)o).TryGetMaxPortsPerPin();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnMaxPortsPerPinChanged(tmp);
+      var ret = (System.UInt16)tmp;
+      OnMaxPortsPerPinChanged(ret);
     }
 
     /// <summary>
@@ -21885,20 +22311,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnAlignmentLevelChanged" />.
     /// </remarks>
     public async Task FetchAlignmentLevel() {
-      var tmp = await ((OcaMediaTransportNetworkBase)o).TryGetAlignmentLevel();
+      object tmp = await ((OcaMediaTransportNetworkBase)o).TryGetAlignmentLevel();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnAlignmentLevelChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinAlignmentLevel = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxAlignmentLevel = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnAlignmentLevelChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinAlignmentLevel = ret.Item2;
+      if (ret.Count > 2)
+        MaxAlignmentLevel = ret.Item3;
     }
 
     /// <summary>
@@ -21963,20 +22392,23 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnAlignmentGainChanged" />.
     /// </remarks>
     public async Task FetchAlignmentGain() {
-      var tmp = await ((OcaMediaTransportNetworkBase)o).TryGetAlignmentGain();
+      object tmp = await ((OcaMediaTransportNetworkBase)o).TryGetAlignmentGain();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnAlignmentGainChanged(tmp.Item1);
-      if (tmp.Count > 1)
-        MinAlignmentGain = tmp.Item2;
-      if (tmp.Count > 2)
-        MaxAlignmentGain = tmp.Item3;
+      var ret = (Arguments<System.Single, System.Single, System.Single>)tmp;
+
+      OnAlignmentGainChanged(ret.Item1);
+      if (ret.Count > 1)
+        MinAlignmentGain = ret.Item2;
+      if (ret.Count > 2)
+        MaxAlignmentGain = ret.Item3;
     }
 
     /// <summary>
@@ -22035,16 +22467,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSinkConnectorsChanged" />.
     /// </remarks>
     public async Task FetchSinkConnectors() {
-      var tmp = await ((OcaMediaTransportNetworkBase)o).TryGetSinkConnectors();
+      object tmp = await ((OcaMediaTransportNetworkBase)o).TryGetSinkConnectors();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSinkConnectorsChanged(tmp);
+      var ret = (OcaMediaSinkConnector[])tmp;
+      OnSinkConnectorsChanged(ret);
     }
 
     /// <summary>
@@ -22101,16 +22535,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSourceConnectorsChanged" />.
     /// </remarks>
     public async Task FetchSourceConnectors() {
-      var tmp = await ((OcaMediaTransportNetworkBase)o).TryGetSourceConnectors();
+      object tmp = await ((OcaMediaTransportNetworkBase)o).TryGetSourceConnectors();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSourceConnectorsChanged(tmp);
+      var ret = (OcaMediaSourceConnector[])tmp;
+      OnSourceConnectorsChanged(ret);
     }
 
     /// <summary>
@@ -22366,16 +22802,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnLabelChanged" />.
     /// </remarks>
     public async Task FetchLabel() {
-      var tmp = await ((OcaApplicationNetworkBase)o).TryGetLabel();
+      object tmp = await ((OcaApplicationNetworkBase)o).TryGetLabel();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnLabelChanged(tmp);
+      var ret = (System.String)tmp;
+      OnLabelChanged(ret);
     }
 
     /// <summary>
@@ -22435,16 +22873,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnOwnerChanged" />.
     /// </remarks>
     public async Task FetchOwner() {
-      var tmp = await ((OcaApplicationNetworkBase)o).TryGetOwner();
+      object tmp = await ((OcaApplicationNetworkBase)o).TryGetOwner();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnOwnerChanged(tmp);
+      var ret = (System.UInt32)tmp;
+      OnOwnerChanged(ret);
     }
 
     /// <summary>
@@ -22499,16 +22939,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnServiceIDChanged" />.
     /// </remarks>
     public async Task FetchServiceID() {
-      var tmp = await ((OcaApplicationNetworkBase)o).TryGetServiceID();
+      object tmp = await ((OcaApplicationNetworkBase)o).TryGetServiceID();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnServiceIDChanged(tmp);
+      var ret = (System.Byte[])tmp;
+      OnServiceIDChanged(ret);
     }
 
     /// <summary>
@@ -22571,16 +23013,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSystemInterfacesChanged" />.
     /// </remarks>
     public async Task FetchSystemInterfaces() {
-      var tmp = await ((OcaApplicationNetworkBase)o).TryGetSystemInterfaces();
+      object tmp = await ((OcaApplicationNetworkBase)o).TryGetSystemInterfaces();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSystemInterfacesChanged(tmp);
+      var ret = (OcaNetworkSystemInterfaceDescriptor[])tmp;
+      OnSystemInterfacesChanged(ret);
     }
 
     /// <summary>
@@ -22643,16 +23087,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnStateChanged" />.
     /// </remarks>
     public async Task FetchState() {
-      var tmp = await ((OcaApplicationNetworkBase)o).TryGetState();
+      object tmp = await ((OcaApplicationNetworkBase)o).TryGetState();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnStateChanged(tmp);
+      var ret = (OcaApplicationNetworkState)tmp;
+      OnStateChanged(ret);
     }
 
     /// <summary>
@@ -22707,16 +23153,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnErrorCodeChanged" />.
     /// </remarks>
     public async Task FetchErrorCode() {
-      var tmp = await ((OcaApplicationNetworkBase)o).TryGetErrorCode();
+      object tmp = await ((OcaApplicationNetworkBase)o).TryGetErrorCode();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnErrorCodeChanged(tmp);
+      var ret = (System.UInt16)tmp;
+      OnErrorCodeChanged(ret);
     }
 
     /// <summary>
@@ -22942,16 +23390,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnModelGUIDChanged" />.
     /// </remarks>
     public async Task FetchModelGUID() {
-      var tmp = await ((OcaDeviceManagerBase)o).TryGetModelGUID();
+      object tmp = await ((OcaDeviceManagerBase)o).TryGetModelGUID();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnModelGUIDChanged(tmp);
+      var ret = (OcaModelGUID)tmp;
+      OnModelGUIDChanged(ret);
     }
 
     /// <summary>
@@ -23009,16 +23459,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSerialNumberChanged" />.
     /// </remarks>
     public async Task FetchSerialNumber() {
-      var tmp = await ((OcaDeviceManagerBase)o).TryGetSerialNumber();
+      object tmp = await ((OcaDeviceManagerBase)o).TryGetSerialNumber();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSerialNumberChanged(tmp);
+      var ret = (System.String)tmp;
+      OnSerialNumberChanged(ret);
     }
 
     /// <summary>
@@ -23074,16 +23526,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnModelDescriptionChanged" />.
     /// </remarks>
     public async Task FetchModelDescription() {
-      var tmp = await ((OcaDeviceManagerBase)o).TryGetModelDescription();
+      object tmp = await ((OcaDeviceManagerBase)o).TryGetModelDescription();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnModelDescriptionChanged(tmp);
+      var ret = (OcaModelDescription)tmp;
+      OnModelDescriptionChanged(ret);
     }
 
     /// <summary>
@@ -23139,16 +23593,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnDeviceNameChanged" />.
     /// </remarks>
     public async Task FetchDeviceName() {
-      var tmp = await ((OcaDeviceManagerBase)o).TryGetDeviceName();
+      object tmp = await ((OcaDeviceManagerBase)o).TryGetDeviceName();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnDeviceNameChanged(tmp);
+      var ret = (System.String)tmp;
+      OnDeviceNameChanged(ret);
     }
 
     /// <summary>
@@ -23207,16 +23663,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnOcaVersionChanged" />.
     /// </remarks>
     public async Task FetchOcaVersion() {
-      var tmp = await ((OcaDeviceManagerBase)o).TryGetOcaVersion();
+      object tmp = await ((OcaDeviceManagerBase)o).TryGetOcaVersion();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnOcaVersionChanged(tmp);
+      var ret = (System.UInt16)tmp;
+      OnOcaVersionChanged(ret);
     }
 
     /// <summary>
@@ -23272,16 +23730,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnDeviceRoleChanged" />.
     /// </remarks>
     public async Task FetchDeviceRole() {
-      var tmp = await ((OcaDeviceManagerBase)o).TryGetDeviceRole();
+      object tmp = await ((OcaDeviceManagerBase)o).TryGetDeviceRole();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnDeviceRoleChanged(tmp);
+      var ret = (System.String)tmp;
+      OnDeviceRoleChanged(ret);
     }
 
     /// <summary>
@@ -23339,16 +23799,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnUserInventoryCodeChanged" />.
     /// </remarks>
     public async Task FetchUserInventoryCode() {
-      var tmp = await ((OcaDeviceManagerBase)o).TryGetUserInventoryCode();
+      object tmp = await ((OcaDeviceManagerBase)o).TryGetUserInventoryCode();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnUserInventoryCodeChanged(tmp);
+      var ret = (System.String)tmp;
+      OnUserInventoryCodeChanged(ret);
     }
 
     /// <summary>
@@ -23406,16 +23868,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnEnabledChanged" />.
     /// </remarks>
     public async Task FetchEnabled() {
-      var tmp = await ((OcaDeviceManagerBase)o).TryGetEnabled();
+      object tmp = await ((OcaDeviceManagerBase)o).TryGetEnabled();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnEnabledChanged(tmp);
+      var ret = (System.Boolean)tmp;
+      OnEnabledChanged(ret);
     }
 
     /// <summary>
@@ -23475,16 +23939,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnStateChanged" />.
     /// </remarks>
     public async Task FetchState() {
-      var tmp = await ((OcaDeviceManagerBase)o).TryGetState();
+      object tmp = await ((OcaDeviceManagerBase)o).TryGetState();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnStateChanged(tmp);
+      var ret = (OcaDeviceState)tmp;
+      OnStateChanged(ret);
     }
 
     /// <summary>
@@ -23541,16 +24007,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnResetCauseChanged" />.
     /// </remarks>
     public async Task FetchResetCause() {
-      var tmp = await ((OcaDeviceManagerBase)o).TryGetResetCause();
+      object tmp = await ((OcaDeviceManagerBase)o).TryGetResetCause();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnResetCauseChanged(tmp);
+      var ret = (OcaResetCause)tmp;
+      OnResetCauseChanged(ret);
     }
 
     /// <summary>
@@ -23605,16 +24073,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnMessageChanged" />.
     /// </remarks>
     public async Task FetchMessage() {
-      var tmp = await ((OcaDeviceManagerBase)o).TryGetMessage();
+      object tmp = await ((OcaDeviceManagerBase)o).TryGetMessage();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnMessageChanged(tmp);
+      var ret = (System.String)tmp;
+      OnMessageChanged(ret);
     }
 
     /// <summary>
@@ -23673,16 +24143,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnManagersChanged" />.
     /// </remarks>
     public async Task FetchManagers() {
-      var tmp = await ((OcaDeviceManagerBase)o).TryGetManagers();
+      object tmp = await ((OcaDeviceManagerBase)o).TryGetManagers();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnManagersChanged(tmp);
+      var ret = (OcaManagerDescriptor[])tmp;
+      OnManagersChanged(ret);
     }
 
     /// <summary>
@@ -23737,16 +24209,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnDeviceRevisionIDChanged" />.
     /// </remarks>
     public async Task FetchDeviceRevisionID() {
-      var tmp = await ((OcaDeviceManagerBase)o).TryGetDeviceRevisionID();
+      object tmp = await ((OcaDeviceManagerBase)o).TryGetDeviceRevisionID();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnDeviceRevisionIDChanged(tmp);
+      var ret = (System.String)tmp;
+      OnDeviceRevisionIDChanged(ret);
     }
 
     /// <summary>
@@ -24147,16 +24621,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnComponentVersionsChanged" />.
     /// </remarks>
     public async Task FetchComponentVersions() {
-      var tmp = await ((OcaFirmwareManagerBase)o).TryGetComponentVersions();
+      object tmp = await ((OcaFirmwareManagerBase)o).TryGetComponentVersions();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnComponentVersionsChanged(tmp);
+      var ret = (OcaVersion[])tmp;
+      OnComponentVersionsChanged(ret);
     }
 
     /// <summary>
@@ -24389,16 +24865,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnStateChanged" />.
     /// </remarks>
     public async Task FetchState() {
-      var tmp = await ((OcaPowerManagerBase)o).TryGetState();
+      object tmp = await ((OcaPowerManagerBase)o).TryGetState();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnStateChanged(tmp);
+      var ret = (OcaPowerState)tmp;
+      OnStateChanged(ret);
     }
 
     /// <summary>
@@ -24458,16 +24936,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnPowerSuppliesChanged" />.
     /// </remarks>
     public async Task FetchPowerSupplies() {
-      var tmp = await ((OcaPowerManagerBase)o).TryGetPowerSupplies();
+      object tmp = await ((OcaPowerManagerBase)o).TryGetPowerSupplies();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnPowerSuppliesChanged(tmp);
+      var ret = (System.UInt32[])tmp;
+      OnPowerSuppliesChanged(ret);
     }
 
     /// <summary>
@@ -24522,16 +25002,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnActivePowerSuppliesChanged" />.
     /// </remarks>
     public async Task FetchActivePowerSupplies() {
-      var tmp = await ((OcaPowerManagerBase)o).TryGetActivePowerSupplies();
+      object tmp = await ((OcaPowerManagerBase)o).TryGetActivePowerSupplies();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnActivePowerSuppliesChanged(tmp);
+      var ret = (System.UInt32[])tmp;
+      OnActivePowerSuppliesChanged(ret);
     }
 
     /// <summary>
@@ -24586,16 +25068,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnAutoStateChanged" />.
     /// </remarks>
     public async Task FetchAutoState() {
-      var tmp = await ((OcaPowerManagerBase)o).TryGetAutoState();
+      object tmp = await ((OcaPowerManagerBase)o).TryGetAutoState();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnAutoStateChanged(tmp);
+      var ret = (System.Boolean)tmp;
+      OnAutoStateChanged(ret);
     }
 
     /// <summary>
@@ -24797,16 +25281,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnNetworksChanged" />.
     /// </remarks>
     public async Task FetchNetworks() {
-      var tmp = await ((OcaNetworkManagerBase)o).TryGetNetworks();
+      object tmp = await ((OcaNetworkManagerBase)o).TryGetNetworks();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnNetworksChanged(tmp);
+      var ret = (System.UInt32[])tmp;
+      OnNetworksChanged(ret);
     }
 
     /// <summary>
@@ -24863,16 +25349,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnStreamNetworksChanged" />.
     /// </remarks>
     public async Task FetchStreamNetworks() {
-      var tmp = await ((OcaNetworkManagerBase)o).TryGetStreamNetworks();
+      object tmp = await ((OcaNetworkManagerBase)o).TryGetStreamNetworks();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnStreamNetworksChanged(tmp);
+      var ret = (System.UInt32[])tmp;
+      OnStreamNetworksChanged(ret);
     }
 
     /// <summary>
@@ -24930,16 +25418,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnControlNetworksChanged" />.
     /// </remarks>
     public async Task FetchControlNetworks() {
-      var tmp = await ((OcaNetworkManagerBase)o).TryGetControlNetworks();
+      object tmp = await ((OcaNetworkManagerBase)o).TryGetControlNetworks();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnControlNetworksChanged(tmp);
+      var ret = (System.UInt32[])tmp;
+      OnControlNetworksChanged(ret);
     }
 
     /// <summary>
@@ -24997,16 +25487,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnMediaTransportNetworksChanged" />.
     /// </remarks>
     public async Task FetchMediaTransportNetworks() {
-      var tmp = await ((OcaNetworkManagerBase)o).TryGetMediaTransportNetworks();
+      object tmp = await ((OcaNetworkManagerBase)o).TryGetMediaTransportNetworks();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnMediaTransportNetworksChanged(tmp);
+      var ret = (System.UInt32[])tmp;
+      OnMediaTransportNetworksChanged(ret);
     }
 
     /// <summary>
@@ -25207,16 +25699,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnClockSourceTypesSupportedChanged" />.
     /// </remarks>
     public async Task FetchClockSourceTypesSupported() {
-      var tmp = await ((OcaMediaClockManagerBase)o).TryGetMediaClockTypesSupported();
+      object tmp = await ((OcaMediaClockManagerBase)o).TryGetMediaClockTypesSupported();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnClockSourceTypesSupportedChanged(tmp);
+      var ret = (OcaMediaClockType[])tmp;
+      OnClockSourceTypesSupportedChanged(ret);
     }
 
     /// <summary>
@@ -25280,16 +25774,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnClocksChanged" />.
     /// </remarks>
     public async Task FetchClocks() {
-      var tmp = await ((OcaMediaClockManagerBase)o).TryGetClocks();
+      object tmp = await ((OcaMediaClockManagerBase)o).TryGetClocks();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnClocksChanged(tmp);
+      var ret = (System.UInt32[])tmp;
+      OnClocksChanged(ret);
     }
 
     /// <summary>
@@ -25346,16 +25842,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnClock3sChanged" />.
     /// </remarks>
     public async Task FetchClock3s() {
-      var tmp = await ((OcaMediaClockManagerBase)o).TryGetClock3s();
+      object tmp = await ((OcaMediaClockManagerBase)o).TryGetClock3s();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnClock3sChanged(tmp);
+      var ret = (System.UInt32[])tmp;
+      OnClock3sChanged(ret);
     }
 
     /// <summary>
@@ -25542,16 +26040,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnCurrentPatchChanged" />.
     /// </remarks>
     public async Task FetchCurrentPatch() {
-      var tmp = await ((OcaLibraryManagerBase)o).TryGetCurrentPatch();
+      object tmp = await ((OcaLibraryManagerBase)o).TryGetCurrentPatch();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnCurrentPatchChanged(tmp);
+      var ret = (OcaLibVolIdentifier)tmp;
+      OnCurrentPatchChanged(ret);
     }
 
     /// <summary>
@@ -25782,16 +26282,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnTimeSourcesChanged" />.
     /// </remarks>
     public async Task FetchTimeSources() {
-      var tmp = await ((OcaDeviceTimeManagerBase)o).TryGetTimeSources();
+      object tmp = await ((OcaDeviceTimeManagerBase)o).TryGetTimeSources();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnTimeSourcesChanged(tmp);
+      var ret = (System.UInt32[])tmp;
+      OnTimeSourcesChanged(ret);
     }
 
     /// <summary>
@@ -25848,16 +26350,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnCurrentDeviceTimeSourceChanged" />.
     /// </remarks>
     public async Task FetchCurrentDeviceTimeSource() {
-      var tmp = await ((OcaDeviceTimeManagerBase)o).TryGetCurrentDeviceTimeSource();
+      object tmp = await ((OcaDeviceTimeManagerBase)o).TryGetCurrentDeviceTimeSource();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnCurrentDeviceTimeSourceChanged(tmp);
+      var ret = (System.UInt32)tmp;
+      OnCurrentDeviceTimeSourceChanged(ret);
     }
 
     /// <summary>
@@ -25918,16 +26422,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnDeviceTimePTPChanged" />.
     /// </remarks>
     public async Task FetchDeviceTimePTP() {
-      var tmp = await ((OcaDeviceTimeManagerBase)o).TryGetDeviceTimePTP();
+      object tmp = await ((OcaDeviceTimeManagerBase)o).TryGetDeviceTimePTP();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnDeviceTimePTPChanged(tmp);
+      var ret = (OcaTimePTP)tmp;
+      OnDeviceTimePTPChanged(ret);
     }
 
     /// <summary>
@@ -26105,16 +26611,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnStateChanged" />.
     /// </remarks>
     public async Task FetchState() {
-      var tmp = await ((OcaTaskManagerBase)o).TryGetState();
+      object tmp = await ((OcaTaskManagerBase)o).TryGetState();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnStateChanged(tmp);
+      var ret = (OcaTaskManagerState)tmp;
+      OnStateChanged(ret);
     }
 
     /// <summary>
@@ -26170,16 +26678,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnTasksChanged" />.
     /// </remarks>
     public async Task FetchTasks() {
-      var tmp = await ((OcaTaskManagerBase)o).TryGetTasks();
+      object tmp = await ((OcaTaskManagerBase)o).TryGetTasks();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnTasksChanged(tmp);
+      var ret = (Dictionary<System.UInt32, OcaTask>)tmp;
+      OnTasksChanged(ret);
     }
 
     /// <summary>
@@ -26349,16 +26859,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnAvailableEncodingSchemesChanged" />.
     /// </remarks>
     public async Task FetchAvailableEncodingSchemes() {
-      var tmp = await ((OcaCodingManagerBase)o).TryGetAvailableEncodingSchemes();
+      object tmp = await ((OcaCodingManagerBase)o).TryGetAvailableEncodingSchemes();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnAvailableEncodingSchemesChanged(tmp);
+      var ret = (Dictionary<System.UInt16, System.String>)tmp;
+      OnAvailableEncodingSchemesChanged(ret);
     }
 
     /// <summary>
@@ -26414,16 +26926,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnAvailableDecodingSchemesChanged" />.
     /// </remarks>
     public async Task FetchAvailableDecodingSchemes() {
-      var tmp = await ((OcaCodingManagerBase)o).TryGetAvailableDecodingSchemes();
+      object tmp = await ((OcaCodingManagerBase)o).TryGetAvailableDecodingSchemes();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnAvailableDecodingSchemesChanged(tmp);
+      var ret = (Dictionary<System.UInt16, System.String>)tmp;
+      OnAvailableDecodingSchemesChanged(ret);
     }
 
     /// <summary>
@@ -26734,16 +27248,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnConnectorPinsChanged" />.
     /// </remarks>
     public async Task FetchConnectorPins() {
-      var tmp = await ((OcaNetworkSignalChannelBase)o).TryGetConnectorPins();
+      object tmp = await ((OcaNetworkSignalChannelBase)o).TryGetConnectorPins();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnConnectorPinsChanged(tmp);
+      var ret = (Dictionary<System.UInt32, System.UInt16>)tmp;
+      OnConnectorPinsChanged(ret);
     }
 
     /// <summary>
@@ -26812,16 +27328,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnIDAdvertisedChanged" />.
     /// </remarks>
     public async Task FetchIDAdvertised() {
-      var tmp = await ((OcaNetworkSignalChannelBase)o).TryGetIDAdvertised();
+      object tmp = await ((OcaNetworkSignalChannelBase)o).TryGetIDAdvertised();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnIDAdvertisedChanged(tmp);
+      var ret = (System.Byte[])tmp;
+      OnIDAdvertisedChanged(ret);
     }
 
     /// <summary>
@@ -26883,16 +27401,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnNetworkChanged" />.
     /// </remarks>
     public async Task FetchNetwork() {
-      var tmp = await ((OcaNetworkSignalChannelBase)o).TryGetNetwork();
+      object tmp = await ((OcaNetworkSignalChannelBase)o).TryGetNetwork();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnNetworkChanged(tmp);
+      var ret = (System.UInt32)tmp;
+      OnNetworkChanged(ret);
     }
 
     /// <summary>
@@ -26953,16 +27473,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnRemoteChannelIDChanged" />.
     /// </remarks>
     public async Task FetchRemoteChannelID() {
-      var tmp = await ((OcaNetworkSignalChannelBase)o).TryGetRemoteChannelID();
+      object tmp = await ((OcaNetworkSignalChannelBase)o).TryGetRemoteChannelID();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnRemoteChannelIDChanged(tmp);
+      var ret = (System.Byte[])tmp;
+      OnRemoteChannelIDChanged(ret);
     }
 
     /// <summary>
@@ -27020,16 +27542,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSourceOrSinkChanged" />.
     /// </remarks>
     public async Task FetchSourceOrSink() {
-      var tmp = await ((OcaNetworkSignalChannelBase)o).TryGetSourceOrSink();
+      object tmp = await ((OcaNetworkSignalChannelBase)o).TryGetSourceOrSink();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSourceOrSinkChanged(tmp);
+      var ret = (OcaNetworkMediaSourceOrSink)tmp;
+      OnSourceOrSinkChanged(ret);
     }
 
     /// <summary>
@@ -27087,16 +27611,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnStatusChanged" />.
     /// </remarks>
     public async Task FetchStatus() {
-      var tmp = await ((OcaNetworkSignalChannelBase)o).TryGetStatus();
+      object tmp = await ((OcaNetworkSignalChannelBase)o).TryGetStatus();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnStatusChanged(tmp);
+      var ret = (OcaNetworkSignalChannelStatus)tmp;
+      OnStatusChanged(ret);
     }
 
     /// <summary>
@@ -27318,16 +27844,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnLinkTypeChanged" />.
     /// </remarks>
     public async Task FetchLinkType() {
-      var tmp = await ((OcaNetworkBase)o).TryGetLinkType();
+      object tmp = await ((OcaNetworkBase)o).TryGetLinkType();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnLinkTypeChanged(tmp);
+      var ret = (OcaNetworkLinkType)tmp;
+      OnLinkTypeChanged(ret);
     }
 
     /// <summary>
@@ -27386,16 +27914,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnIDAdvertisedChanged" />.
     /// </remarks>
     public async Task FetchIDAdvertised() {
-      var tmp = await ((OcaNetworkBase)o).TryGetIDAdvertised();
+      object tmp = await ((OcaNetworkBase)o).TryGetIDAdvertised();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnIDAdvertisedChanged(tmp);
+      var ret = (System.Byte[])tmp;
+      OnIDAdvertisedChanged(ret);
     }
 
     /// <summary>
@@ -27459,16 +27989,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnControlProtocolChanged" />.
     /// </remarks>
     public async Task FetchControlProtocol() {
-      var tmp = await ((OcaNetworkBase)o).TryGetControlProtocol();
+      object tmp = await ((OcaNetworkBase)o).TryGetControlProtocol();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnControlProtocolChanged(tmp);
+      var ret = (OcaNetworkControlProtocol)tmp;
+      OnControlProtocolChanged(ret);
     }
 
     /// <summary>
@@ -27524,16 +28056,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnMediaProtocolChanged" />.
     /// </remarks>
     public async Task FetchMediaProtocol() {
-      var tmp = await ((OcaNetworkBase)o).TryGetMediaProtocol();
+      object tmp = await ((OcaNetworkBase)o).TryGetMediaProtocol();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnMediaProtocolChanged(tmp);
+      var ret = (OcaNetworkMediaProtocol)tmp;
+      OnMediaProtocolChanged(ret);
     }
 
     /// <summary>
@@ -27589,16 +28123,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnStatusChanged" />.
     /// </remarks>
     public async Task FetchStatus() {
-      var tmp = await ((OcaNetworkBase)o).TryGetStatus();
+      object tmp = await ((OcaNetworkBase)o).TryGetStatus();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnStatusChanged(tmp);
+      var ret = (OcaNetworkStatus)tmp;
+      OnStatusChanged(ret);
     }
 
     /// <summary>
@@ -27653,16 +28189,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSystemInterfacesChanged" />.
     /// </remarks>
     public async Task FetchSystemInterfaces() {
-      var tmp = await ((OcaNetworkBase)o).TryGetSystemInterfaces();
+      object tmp = await ((OcaNetworkBase)o).TryGetSystemInterfaces();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSystemInterfacesChanged(tmp);
+      var ret = (OcaNetworkSystemInterfaceID[])tmp;
+      OnSystemInterfacesChanged(ret);
     }
 
     /// <summary>
@@ -27725,16 +28263,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnMediaPortsChanged" />.
     /// </remarks>
     public async Task FetchMediaPorts() {
-      var tmp = await ((OcaNetworkBase)o).TryGetMediaPorts();
+      object tmp = await ((OcaNetworkBase)o).TryGetMediaPorts();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnMediaPortsChanged(tmp);
+      var ret = (System.UInt32[])tmp;
+      OnMediaPortsChanged(ret);
     }
 
     /// <summary>
@@ -27790,16 +28330,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnStatisticsChanged" />.
     /// </remarks>
     public async Task FetchStatistics() {
-      var tmp = await ((OcaNetworkBase)o).TryGetStatistics();
+      object tmp = await ((OcaNetworkBase)o).TryGetStatistics();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnStatisticsChanged(tmp);
+      var ret = (OcaNetworkStatistics)tmp;
+      OnStatisticsChanged(ret);
     }
 
     /// <summary>
@@ -28051,16 +28593,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnTypeChanged" />.
     /// </remarks>
     public async Task FetchType() {
-      var tmp = await ((OcaMediaClockBase)o).TryGetMediaClockType();
+      object tmp = await ((OcaMediaClockBase)o).TryGetMediaClockType();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnTypeChanged(tmp);
+      var ret = (OcaMediaClockType)tmp;
+      OnTypeChanged(ret);
     }
 
     /// <summary>
@@ -28120,16 +28664,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnDomainIDChanged" />.
     /// </remarks>
     public async Task FetchDomainID() {
-      var tmp = await ((OcaMediaClockBase)o).TryGetDomainID();
+      object tmp = await ((OcaMediaClockBase)o).TryGetDomainID();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnDomainIDChanged(tmp);
+      var ret = (System.UInt16)tmp;
+      OnDomainIDChanged(ret);
     }
 
     /// <summary>
@@ -28191,16 +28737,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnCurrentRateChanged" />.
     /// </remarks>
     public async Task FetchCurrentRate() {
-      var tmp = await ((OcaMediaClockBase)o).TryGetCurrentRate();
+      object tmp = await ((OcaMediaClockBase)o).TryGetCurrentRate();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnCurrentRateChanged(tmp);
+      var ret = (OcaMediaClockRate)tmp;
+      OnCurrentRateChanged(ret);
     }
 
     /// <summary>
@@ -28258,16 +28806,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnLockStateChanged" />.
     /// </remarks>
     public async Task FetchLockState() {
-      var tmp = await ((OcaMediaClockBase)o).TryGetLockState();
+      object tmp = await ((OcaMediaClockBase)o).TryGetLockState();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnLockStateChanged(tmp);
+      var ret = (OcaMediaClockLockState)tmp;
+      OnLockStateChanged(ret);
     }
 
     /// <summary>
@@ -28461,16 +29011,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnControlProtocolChanged" />.
     /// </remarks>
     public async Task FetchControlProtocol() {
-      var tmp = await ((OcaStreamNetworkBase)o).TryGetControlProtocol();
+      object tmp = await ((OcaStreamNetworkBase)o).TryGetControlProtocol();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnControlProtocolChanged(tmp);
+      var ret = (OcaNetworkControlProtocol)tmp;
+      OnControlProtocolChanged(ret);
     }
 
     /// <summary>
@@ -28526,16 +29078,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnIDAdvertisedChanged" />.
     /// </remarks>
     public async Task FetchIDAdvertised() {
-      var tmp = await ((OcaStreamNetworkBase)o).TryGetIDAdvertised();
+      object tmp = await ((OcaStreamNetworkBase)o).TryGetIDAdvertised();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnIDAdvertisedChanged(tmp);
+      var ret = (System.Byte[])tmp;
+      OnIDAdvertisedChanged(ret);
     }
 
     /// <summary>
@@ -28595,16 +29149,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnLinkTypeChanged" />.
     /// </remarks>
     public async Task FetchLinkType() {
-      var tmp = await ((OcaStreamNetworkBase)o).TryGetLinkType();
+      object tmp = await ((OcaStreamNetworkBase)o).TryGetLinkType();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnLinkTypeChanged(tmp);
+      var ret = (OcaNetworkLinkType)tmp;
+      OnLinkTypeChanged(ret);
     }
 
     /// <summary>
@@ -28663,16 +29219,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnMediaProtocolChanged" />.
     /// </remarks>
     public async Task FetchMediaProtocol() {
-      var tmp = await ((OcaStreamNetworkBase)o).TryGetMediaProtocol();
+      object tmp = await ((OcaStreamNetworkBase)o).TryGetMediaProtocol();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnMediaProtocolChanged(tmp);
+      var ret = (OcaNetworkMediaProtocol)tmp;
+      OnMediaProtocolChanged(ret);
     }
 
     /// <summary>
@@ -28728,16 +29286,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSignalChannelsSinkChanged" />.
     /// </remarks>
     public async Task FetchSignalChannelsSink() {
-      var tmp = await ((OcaStreamNetworkBase)o).TryGetSignalChannelsSink();
+      object tmp = await ((OcaStreamNetworkBase)o).TryGetSignalChannelsSink();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSignalChannelsSinkChanged(tmp);
+      var ret = (System.UInt32[])tmp;
+      OnSignalChannelsSinkChanged(ret);
     }
 
     /// <summary>
@@ -28797,16 +29357,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSignalChannelsSourceChanged" />.
     /// </remarks>
     public async Task FetchSignalChannelsSource() {
-      var tmp = await ((OcaStreamNetworkBase)o).TryGetSignalChannelsSource();
+      object tmp = await ((OcaStreamNetworkBase)o).TryGetSignalChannelsSource();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSignalChannelsSourceChanged(tmp);
+      var ret = (System.UInt32[])tmp;
+      OnSignalChannelsSourceChanged(ret);
     }
 
     /// <summary>
@@ -28866,16 +29428,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnStatisticsChanged" />.
     /// </remarks>
     public async Task FetchStatistics() {
-      var tmp = await ((OcaStreamNetworkBase)o).TryGetStatistics();
+      object tmp = await ((OcaStreamNetworkBase)o).TryGetStatistics();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnStatisticsChanged(tmp);
+      var ret = (OcaNetworkStatistics)tmp;
+      OnStatisticsChanged(ret);
     }
 
     /// <summary>
@@ -28930,16 +29494,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnStatusChanged" />.
     /// </remarks>
     public async Task FetchStatus() {
-      var tmp = await ((OcaStreamNetworkBase)o).TryGetStatus();
+      object tmp = await ((OcaStreamNetworkBase)o).TryGetStatus();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnStatusChanged(tmp);
+      var ret = (OcaNetworkStatus)tmp;
+      OnStatusChanged(ret);
     }
 
     /// <summary>
@@ -28994,16 +29560,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnStreamConnectorsSinkChanged" />.
     /// </remarks>
     public async Task FetchStreamConnectorsSink() {
-      var tmp = await ((OcaStreamNetworkBase)o).TryGetStreamConnectorsSink();
+      object tmp = await ((OcaStreamNetworkBase)o).TryGetStreamConnectorsSink();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnStreamConnectorsSinkChanged(tmp);
+      var ret = (System.UInt32[])tmp;
+      OnStreamConnectorsSinkChanged(ret);
     }
 
     /// <summary>
@@ -29063,16 +29631,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnStreamConnectorsSourceChanged" />.
     /// </remarks>
     public async Task FetchStreamConnectorsSource() {
-      var tmp = await ((OcaStreamNetworkBase)o).TryGetStreamConnectorsSource();
+      object tmp = await ((OcaStreamNetworkBase)o).TryGetStreamConnectorsSource();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnStreamConnectorsSourceChanged(tmp);
+      var ret = (System.UInt32[])tmp;
+      OnStreamConnectorsSourceChanged(ret);
     }
 
     /// <summary>
@@ -29132,16 +29702,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSystemInterfacesChanged" />.
     /// </remarks>
     public async Task FetchSystemInterfaces() {
-      var tmp = await ((OcaStreamNetworkBase)o).TryGetSystemInterfaces();
+      object tmp = await ((OcaStreamNetworkBase)o).TryGetSystemInterfaces();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSystemInterfacesChanged(tmp);
+      var ret = (OcaNetworkSystemInterfaceID[])tmp;
+      OnSystemInterfacesChanged(ret);
     }
 
     /// <summary>
@@ -29439,16 +30011,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnIDAdvertisedChanged" />.
     /// </remarks>
     public async Task FetchIDAdvertised() {
-      var tmp = await ((OcaStreamConnectorBase)o).TryGetIDAdvertised();
+      object tmp = await ((OcaStreamConnectorBase)o).TryGetIDAdvertised();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnIDAdvertisedChanged(tmp);
+      var ret = (System.Byte[])tmp;
+      OnIDAdvertisedChanged(ret);
     }
 
     /// <summary>
@@ -29508,16 +30082,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnOwnerNetworkChanged" />.
     /// </remarks>
     public async Task FetchOwnerNetwork() {
-      var tmp = await ((OcaStreamConnectorBase)o).TryGetOwnerNetwork();
+      object tmp = await ((OcaStreamConnectorBase)o).TryGetOwnerNetwork();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnOwnerNetworkChanged(tmp);
+      var ret = (System.UInt32)tmp;
+      OnOwnerNetworkChanged(ret);
     }
 
     /// <summary>
@@ -29584,16 +30160,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnPinsChanged" />.
     /// </remarks>
     public async Task FetchPins() {
-      var tmp = await ((OcaStreamConnectorBase)o).TryGetPins();
+      object tmp = await ((OcaStreamConnectorBase)o).TryGetPins();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnPinsChanged(tmp);
+      var ret = (Dictionary<System.UInt16, System.UInt32>)tmp;
+      OnPinsChanged(ret);
     }
 
     /// <summary>
@@ -29653,16 +30231,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnSourceOrSinkChanged" />.
     /// </remarks>
     public async Task FetchSourceOrSink() {
-      var tmp = await ((OcaStreamConnectorBase)o).TryGetSourceOrSink();
+      object tmp = await ((OcaStreamConnectorBase)o).TryGetSourceOrSink();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnSourceOrSinkChanged(tmp);
+      var ret = (OcaNetworkMediaSourceOrSink)tmp;
+      OnSourceOrSinkChanged(ret);
     }
 
     /// <summary>
@@ -29723,16 +30303,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnStatusChanged" />.
     /// </remarks>
     public async Task FetchStatus() {
-      var tmp = await ((OcaStreamConnectorBase)o).TryGetStatus();
+      object tmp = await ((OcaStreamConnectorBase)o).TryGetStatus();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnStatusChanged(tmp);
+      var ret = (OcaStreamConnectorStatus)tmp;
+      OnStatusChanged(ret);
     }
 
     /// <summary>
@@ -29787,16 +30369,18 @@ namespace DeusO.AES70.Controller {
     /// This method will raise <see cref="OnStreamsChanged" />.
     /// </remarks>
     public async Task FetchStreams() {
-      var tmp = await ((OcaStreamConnectorBase)o).TryGetStreams();
+      object tmp = await ((OcaStreamConnectorBase)o).TryGetStreams();
 
       if (tmp is OcaStatus)
       {
-        if (tmp == OcaStatus.NotImplemented) return;
+        OcaStatus status = (OcaStatus)tmp;
+        if (status == OcaStatus.NotImplemented) return;
 
-        throw new CommandError(tmp);
+        throw new CommandError(status);
       }
 
-      OnStreamsChanged(tmp);
+      var ret = (Dictionary<System.UInt16, OcaStream>)tmp;
+      OnStreamsChanged(ret);
     }
 
     /// <summary>
