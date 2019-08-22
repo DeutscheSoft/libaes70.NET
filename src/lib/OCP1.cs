@@ -850,11 +850,21 @@ namespace DeusO.AES70 {
     /// <summary>
     /// Encodes a fixed length <c>Blob</c>.
     /// </summary>
-    public static EncodeFunc<byte[]> MakeEncoderBlobFixedLen(ushort n) {
+    public static uint EncodeBlobFixedLen(byte[] buffer,
+      uint pos, byte[] v, ushort n)
+    {
+      Array.Copy(v, 0, buffer, pos, n);
+      pos += n;
+      return pos;
+    }
+
+    /// <summary>
+    /// Returns a delegate which encodes a fixed length <c>Blob</c>.
+    /// </summary>
+    public static EncodeFunc<byte[]> MakeEncoderBlobFixedLen(ushort n)
+    {
       return (byte[] buffer, uint pos, byte[] v) => {
-        Array.Copy(v, 0, buffer, pos, n);
-        pos += n;
-        return pos;
+        return EncodeBlobFixedLen(buffer, pos, v, n);
       };
     }
 
@@ -908,6 +918,15 @@ namespace DeusO.AES70 {
     /// <summary>
     /// Encodes a fixed length <c>Bitstring</c>.
     /// </summary>
+    public static uint EncodeBitstringFixedLen(byte[] buffer, uint pos,
+      BitArray v, ushort n)
+    {
+      return low_encode_bitstring(buffer, pos, v, n);
+    }
+
+    /// <summary>
+    /// Returns a delegate which encodes a fixed length <c>Bitstring</c>.
+    /// </summary>
     public static EncodeFunc<BitArray> MakeEncoderBitstringFixedLen(ushort n) {
       return (byte[] buffer, uint pos, BitArray v) => {
         return low_encode_bitstring(buffer, pos, v, n);
@@ -940,7 +959,7 @@ namespace DeusO.AES70 {
     }
 
     /// <summary>
-    /// Encoder for an <c>Array</c>.
+    /// Encodes an <c>Array</c>.
     /// </summary>
     public static uint EncodeArray<T>(byte[] buffer, uint pos, T[] v,
       EncodeFunc<T> encode)
@@ -956,7 +975,7 @@ namespace DeusO.AES70 {
     }
 
     /// <summary>
-    /// Encoder for an <c>Array</c>.
+    /// Returns a delegate which encodes for an <c>Array</c>.
     /// </summary>
     public static EncodeFunc<T[]> MakeEncoderArray<T>(
       EncodeFunc<T> encode)
@@ -967,64 +986,118 @@ namespace DeusO.AES70 {
     }
 
     /// <summary>
-    /// Encoder for a fixed length <c>Array</c>.
+    /// Encodes a fixed length <c>Array</c>.
+    /// </summary>
+    public static uint EncodeArrayFixedLen<T>(byte[] buffer, uint pos, T[] v,
+      int N, EncodeFunc<T> encode)
+    {
+      for (ushort i = 0; i < N; i++) {
+        pos = encode(buffer, pos, v[i]);
+      }
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Returns a delegate which encodes a fixed length <c>Array</c>.
     /// </summary>
     public static EncodeFunc<T[]> MakeEncoderArrayFixedLen<T>(
       int N,
       EncodeFunc<T> encode)
     {
       return (byte[] buffer, uint pos, T[] v) => {
-        for (ushort i = 0; i < N; i++) {
-          pos = encode(buffer, pos, v[i]);
-        }
-
-        return pos;
+        return EncodeArrayFixedLen<T>(buffer, pos, v, N, encode);
       };
     }
 
     /// <summary>
-    /// Encoder for a 2-dimensional <c>Array</c>.
+    /// Encodes a 2-dimensional <c>Array</c>.
+    /// </summary>
+    public static uint EncodeMatrix<T>(byte[] buffer, uint pos, T[,] v,
+      EncodeFunc<T> encode)
+    {
+      /* FIXME: check length */
+      ushort n = (ushort)v.GetLength(0);
+      ushort k = (ushort)v.GetLength(1);
+      pos = EncodeUInt16(buffer, pos, n);
+      pos = EncodeUInt16(buffer, pos, k);
+
+      /* FIXME: probably wrong */
+      for (ushort j = 0; j < k; j++) {
+        for (ushort i = 0; i < n; i++) {
+          pos = encode(buffer, pos, v[i, j]);
+        }
+      }
+
+      return pos;
+    }
+
+
+    /// <summary>
+    /// Returns a delegate which encodes a 2-dimensional <c>Array</c>.
     /// </summary>
     public static EncodeFunc<T[,]> MakeEncoderMatrix<T>(
       EncodeFunc<T> encode)
     {
       return (byte[] buffer, uint pos, T[,] v) => {
-        /* FIXME: check length */
-        ushort n = (ushort)v.GetLength(0);
-        ushort k = (ushort)v.GetLength(1);
-        pos = EncodeUInt16(buffer, pos, n);
-        pos = EncodeUInt16(buffer, pos, k);
-
-        /* FIXME: probably wrong */
-        for (ushort j = 0; j < k; j++) {
-          for (ushort i = 0; i < n; i++) {
-            pos = encode(buffer, pos, v[i, j]);
-          }
-        }
-
-        return pos;
+        return EncodeMatrix<T>(buffer, pos, v, encode);
       };
     }
 
     /// <summary>
-    /// Encoder for a <c>Map</c>.
+    /// Encodes a <c>Map</c>.
+    /// </summary>
+    public static uint EncodeMap<TKey,TValue>(
+      byte[] buffer, uint pos, Dictionary<TKey, TValue> v,
+      EncodeFunc<TKey> encode_key, EncodeFunc<TValue> encode_value)
+    {
+      ushort n = (ushort)v.Count;
+      pos = EncodeUInt16(buffer, pos, n);
+
+      foreach(KeyValuePair<TKey, TValue> entry in v) {
+        pos = encode_key(buffer, pos, entry.Key);
+        pos = encode_value(buffer, pos, entry.Value);
+      }
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Returns a delegate which encodes a <c>Map</c>.
     /// </summary>
     public static EncodeFunc<Dictionary<TKey, TValue>>
     MakeEncoderMap<TKey,TValue>(
       EncodeFunc<TKey> encode_key, EncodeFunc<TValue> encode_value)
     {
       return (byte[] buffer, uint pos, Dictionary<TKey, TValue> v) => {
-        /* FIXME: check count */
-        ushort n = (ushort)v.Count;
-        pos = EncodeUInt16(buffer, pos, n);
-
-        foreach(KeyValuePair<TKey, TValue> entry in v) {
-          pos = encode_key(buffer, pos, entry.Key);
-          pos = encode_value(buffer, pos, entry.Value);
-        }
-
-        return pos;
+        return EncodeMap<TKey,TValue>(buffer, pos, v, encode_key, encode_value);
       };
+    }
+
+    /// <summary>
+    /// Encodes a <c>MultiMap</c>.
+    /// </summary>
+    public static uint EncodeMultiMap<TKey, TValue>(
+      byte[] buffer, uint pos, Dictionary<TKey, List<TValue>> v,
+      EncodeFunc<TKey> encode_key, EncodeFunc<TValue> encode_value)
+    {
+      ushort n = 0;
+
+      uint len_pos = pos;
+
+      pos += 2;
+
+      foreach(KeyValuePair<TKey, List<TValue>> entry in v) {
+        foreach (TValue value in entry.Value) {
+          pos = encode_key(buffer, pos, entry.Key);
+          pos = encode_value(buffer, pos, value);
+          n ++;
+        }
+      }
+
+      EncodeUInt16(buffer, len_pos, n);
+
+      return pos;
     }
 
     /// <summary>
@@ -1034,25 +1107,8 @@ namespace DeusO.AES70 {
     MakeEncoderMultiMap<TKey, TValue>(
      EncodeFunc<TKey> encode_key, EncodeFunc<TValue> encode_value)
     {
-      return (byte[] buffer, uint pos, Dictionary<TKey, List<TValue>> v)
-          => {
-        ushort n = 0;
-
-        uint len_pos = pos;
-
-        pos += 2;
-
-        foreach(KeyValuePair<TKey, List<TValue>> entry in v) {
-          foreach (TValue value in entry.Value) {
-            pos = encode_key(buffer, pos, entry.Key);
-            pos = encode_value(buffer, pos, value);
-            n ++;
-          }
-        }
-
-        EncodeUInt16(buffer, len_pos, n);
-
-        return pos;
+      return (byte[] buffer, uint pos, Dictionary<TKey, List<TValue>> v) => {
+        return EncodeMultiMap<TKey, TValue>(buffer, pos, v, encode_key, encode_value);
       };
     }
   }
