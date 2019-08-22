@@ -237,7 +237,7 @@ namespace DeusO.AES70 {
       BitArray tmp = new BitArray((int)len);
 
       for (ushort k = 0; k < len; k++) {
-         tmp.Set((int)k, (buffer[ pos + k >> 3 ] & (128 >> (k & 7))) != 0);
+         tmp.Set((int)k, (buffer[ pos + (k >> 3) ] & (128 >> (k & 7))) != 0);
       }
 
       v = tmp;
