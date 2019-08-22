@@ -850,7 +850,7 @@ namespace DeusO.AES70 {
     /// <summary>
     /// Encodes a fixed length <c>Blob</c>.
     /// </summary>
-    public static EncodeFunc<byte[]> EncoderBlobFixedLen(ushort n) {
+    public static EncodeFunc<byte[]> MakeEncoderBlobFixedLen(ushort n) {
       return (byte[] buffer, uint pos, byte[] v) => {
         Array.Copy(v, 0, buffer, pos, n);
         pos += n;
@@ -908,7 +908,7 @@ namespace DeusO.AES70 {
     /// <summary>
     /// Encodes a fixed length <c>Bitstring</c>.
     /// </summary>
-    public static EncodeFunc<BitArray> EncoderBitstringFixedLen(ushort n) {
+    public static EncodeFunc<BitArray> MakeEncoderBitstringFixedLen(ushort n) {
       return (byte[] buffer, uint pos, BitArray v) => {
         return low_encode_bitstring(buffer, pos, v, n);
       };
@@ -958,7 +958,7 @@ namespace DeusO.AES70 {
     /// <summary>
     /// Encoder for an <c>Array</c>.
     /// </summary>
-    public static EncodeFunc<T[]> EncoderArray<T>(
+    public static EncodeFunc<T[]> MakeEncoderArray<T>(
       EncodeFunc<T> encode)
     {
       return (byte[] buffer, uint pos, T[] v) => {
@@ -969,7 +969,7 @@ namespace DeusO.AES70 {
     /// <summary>
     /// Encoder for a fixed length <c>Array</c>.
     /// </summary>
-    public static EncodeFunc<T[]> EncoderArrayFixedLen<T>(
+    public static EncodeFunc<T[]> MakeEncoderArrayFixedLen<T>(
       int N,
       EncodeFunc<T> encode)
     {
@@ -985,7 +985,7 @@ namespace DeusO.AES70 {
     /// <summary>
     /// Encoder for a 2-dimensional <c>Array</c>.
     /// </summary>
-    public static EncodeFunc<T[,]> EncoderMatrix<T>(
+    public static EncodeFunc<T[,]> MakeEncoderMatrix<T>(
       EncodeFunc<T> encode)
     {
       return (byte[] buffer, uint pos, T[,] v) => {
@@ -1010,7 +1010,7 @@ namespace DeusO.AES70 {
     /// Encoder for a <c>Map</c>.
     /// </summary>
     public static EncodeFunc<Dictionary<TKey, TValue>>
-    EncoderMap<TKey,TValue>(
+    MakeEncoderMap<TKey,TValue>(
       EncodeFunc<TKey> encode_key, EncodeFunc<TValue> encode_value)
     {
       return (byte[] buffer, uint pos, Dictionary<TKey, TValue> v) => {
@@ -1031,7 +1031,7 @@ namespace DeusO.AES70 {
     /// Encoder for a <c>MultiMap</c>.
     /// </summary>
     public static EncodeFunc<Dictionary<TKey, List<TValue>>>
-    EncoderMultiMap<TKey, TValue>(
+    MakeEncoderMultiMap<TKey, TValue>(
      EncodeFunc<TKey> encode_key, EncodeFunc<TValue> encode_value)
     {
       return (byte[] buffer, uint pos, Dictionary<TKey, List<TValue>> v)

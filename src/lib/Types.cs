@@ -517,7 +517,7 @@ namespace DeusO.AES70 {
     public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt16(buffer, pos, Sentinel);
       pos = OCP1.EncodeUInt8(buffer, pos, Reserved);
-      pos = OCP1.EncoderBlobFixedLen(3)(buffer, pos, OrganizationID);
+      pos = OCP1.MakeEncoderBlobFixedLen(3)(buffer, pos, OrganizationID);
       return pos;
     }
 
@@ -775,7 +775,7 @@ namespace DeusO.AES70 {
     /// Encode this object.
     /// </summary>
     public uint OCP1Encode(System.Byte[] buffer, uint pos) {
-      pos = OCP1.EncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, ClassID);
+      pos = OCP1.MakeEncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, ClassID);
       pos = OCP1.EncodeUInt16(buffer, pos, ClassVersion);
       return pos;
     }
@@ -1646,7 +1646,7 @@ namespace DeusO.AES70 {
     /// Encode this object.
     /// </summary>
     public uint OCP1Encode(System.Byte[] buffer, uint pos) {
-      pos = OCP1.EncoderBlobFixedLen(3)(buffer, pos, Authority);
+      pos = OCP1.MakeEncoderBlobFixedLen(3)(buffer, pos, Authority);
       pos = OCP1.EncodeUInt32(buffer, pos, ID);
       return pos;
     }
@@ -1926,7 +1926,7 @@ namespace DeusO.AES70 {
     public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = EncodersOcaPositionCoordinateSystem.OCP1Encode(buffer, pos, CoordinateSystem);
       pos = OCP1.EncodeBitSet16<OcaBitSet16>(buffer, pos, FieldFlags);
-      pos = OCP1.EncoderArrayFixedLen<System.Single>(6, OCP1.EncodeSingle)(buffer, pos, Values);
+      pos = OCP1.MakeEncoderArrayFixedLen<System.Single>(6, OCP1.EncodeSingle)(buffer, pos, Values);
       return pos;
     }
 
@@ -2040,7 +2040,7 @@ namespace DeusO.AES70 {
     public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt32(buffer, pos, ObjectNumber);
       pos = OCP1.EncodeString(buffer, pos, Name);
-      pos = OCP1.EncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, ClassID);
+      pos = OCP1.MakeEncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, ClassID);
       pos = OCP1.EncodeUInt16(buffer, pos, ClassVersion);
       return pos;
     }
@@ -2314,9 +2314,9 @@ namespace DeusO.AES70 {
     /// Encode this object.
     /// </summary>
     public uint OCP1Encode(System.Byte[] buffer, uint pos) {
-      pos = OCP1.EncoderBlobFixedLen(1)(buffer, pos, Reserved);
-      pos = OCP1.EncoderBlobFixedLen(3)(buffer, pos, MfrCode);
-      pos = OCP1.EncoderBlobFixedLen(4)(buffer, pos, ModelCode);
+      pos = OCP1.MakeEncoderBlobFixedLen(1)(buffer, pos, Reserved);
+      pos = OCP1.MakeEncoderBlobFixedLen(3)(buffer, pos, MfrCode);
+      pos = OCP1.MakeEncoderBlobFixedLen(4)(buffer, pos, ModelCode);
       return pos;
     }
 
@@ -3955,9 +3955,9 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt16(buffer, pos, IDInternal);
       pos = OCP1.EncodeString(buffer, pos, IDExternal);
       pos = Connection.OCP1Encode(buffer, pos);
-      pos = OCP1.EncoderArray<OcaMediaCoding>(OcaMediaCoding.OCP1Encoder)(buffer, pos, AvailableCodings);
+      pos = OCP1.MakeEncoderArray<OcaMediaCoding>(OcaMediaCoding.OCP1Encoder)(buffer, pos, AvailableCodings);
       pos = OCP1.EncodeUInt16(buffer, pos, PinCount);
-      pos = OCP1.EncoderMap<System.UInt16, OcaPortID>(OCP1.EncodeUInt16, OcaPortID.OCP1Encoder)(buffer, pos, ChannelPinMap);
+      pos = OCP1.MakeEncoderMap<System.UInt16, OcaPortID>(OCP1.EncodeUInt16, OcaPortID.OCP1Encoder)(buffer, pos, ChannelPinMap);
       pos = OCP1.EncodeSingle(buffer, pos, AlignmentLevel);
       pos = CurrentCoding.OCP1Encode(buffer, pos);
       return pos;
@@ -4139,9 +4139,9 @@ namespace DeusO.AES70 {
       pos = OCP1.EncodeUInt16(buffer, pos, IDInternal);
       pos = OCP1.EncodeString(buffer, pos, IDExternal);
       pos = Connection.OCP1Encode(buffer, pos);
-      pos = OCP1.EncoderArray<OcaMediaCoding>(OcaMediaCoding.OCP1Encoder)(buffer, pos, AvailableCodings);
+      pos = OCP1.MakeEncoderArray<OcaMediaCoding>(OcaMediaCoding.OCP1Encoder)(buffer, pos, AvailableCodings);
       pos = OCP1.EncodeUInt16(buffer, pos, PinCount);
-      pos = OCP1.EncoderMultiMap<System.UInt16, OcaPortID>(OCP1.EncodeUInt16, OcaPortID.OCP1Encoder)(buffer, pos, ChannelPinMap);
+      pos = OCP1.MakeEncoderMultiMap<System.UInt16, OcaPortID>(OCP1.EncodeUInt16, OcaPortID.OCP1Encoder)(buffer, pos, ChannelPinMap);
       pos = OCP1.EncodeSingle(buffer, pos, AlignmentLevel);
       pos = OCP1.EncodeSingle(buffer, pos, AlignmentGain);
       pos = CurrentCoding.OCP1Encode(buffer, pos);
@@ -4941,9 +4941,9 @@ namespace DeusO.AES70 {
     /// Encode this object.
     /// </summary>
     public uint OCP1Encode(System.Byte[] buffer, uint pos) {
-      pos = OCP1.EncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, Frequency);
-      pos = OCP1.EncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, Amplitude);
-      pos = OCP1.EncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, Phase);
+      pos = OCP1.MakeEncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, Frequency);
+      pos = OCP1.MakeEncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, Amplitude);
+      pos = OCP1.MakeEncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, Phase);
       return pos;
     }
 
@@ -6657,7 +6657,7 @@ namespace DeusO.AES70 {
     public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = OCP1.EncodeUInt32(buffer, pos, ONo);
       pos = ClassIdentification.OCP1Encode(buffer, pos);
-      pos = OCP1.EncoderArray<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, ContainerPath);
+      pos = OCP1.MakeEncoderArray<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, ContainerPath);
       pos = OCP1.EncodeString(buffer, pos, Role);
       pos = OCP1.EncodeString(buffer, pos, Label);
       return pos;
@@ -8314,7 +8314,7 @@ namespace DeusO.AES70 {
     /// Encode this object.
     /// </summary>
     public uint OCP1Encode(System.Byte[] buffer, uint pos) {
-      pos = OCP1.EncoderBlobFixedLen(3)(buffer, pos, Authority);
+      pos = OCP1.MakeEncoderBlobFixedLen(3)(buffer, pos, Authority);
       pos = OCP1.EncodeUInt32(buffer, pos, ID);
       return pos;
     }

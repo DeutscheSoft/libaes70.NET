@@ -2002,7 +2002,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderArray<System.String>(OCP1.EncodeString)(buffer, pos, Names);
+        pos = OCP1.MakeEncoderArray<System.String>(OCP1.EncodeString)(buffer, pos, Names);
 
         p = new Parameters(1, buffer);
       }
@@ -2177,7 +2177,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderArray<System.Boolean>(OCP1.EncodeBoolean)(buffer, pos, enableds);
+        pos = OCP1.MakeEncoderArray<System.Boolean>(OCP1.EncodeBoolean)(buffer, pos, enableds);
 
         p = new Parameters(1, buffer);
       }
@@ -5309,8 +5309,8 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, A);
-        pos = OCP1.EncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, B);
+        pos = OCP1.MakeEncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, A);
+        pos = OCP1.MakeEncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, B);
 
         p = new Parameters(2, buffer);
       }
@@ -5758,7 +5758,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, Coefficients);
+        pos = OCP1.MakeEncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, Coefficients);
 
         p = new Parameters(1, buffer);
       }
@@ -8825,7 +8825,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderArray<OcaDBr>(OcaDBr.OCP1Encoder)(buffer, pos, Threshold);
+        pos = OCP1.MakeEncoderArray<OcaDBr>(OcaDBr.OCP1Encoder)(buffer, pos, Threshold);
 
         p = new Parameters(1, buffer);
       }
@@ -8925,7 +8925,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, slope);
+        pos = OCP1.MakeEncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, slope);
 
         p = new Parameters(1, buffer);
       }
@@ -9025,7 +9025,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, parameter);
+        pos = OCP1.MakeEncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, parameter);
 
         p = new Parameters(1, buffer);
       }
@@ -9276,9 +9276,9 @@ namespace DeusO.AES70.Controller {
 
         pos = OCP1.EncodeBitSet16<OcaBitSet16>(buffer, pos, Mask);
         pos = OCP1.EncodeUInt8(buffer, pos, nSegments);
-        pos = OCP1.EncoderArray<OcaDBr>(OcaDBr.OCP1Encoder)(buffer, pos, Threshold);
-        pos = OCP1.EncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, Slope);
-        pos = OCP1.EncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, KneeParameter);
+        pos = OCP1.MakeEncoderArray<OcaDBr>(OcaDBr.OCP1Encoder)(buffer, pos, Threshold);
+        pos = OCP1.MakeEncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, Slope);
+        pos = OCP1.MakeEncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, KneeParameter);
         pos = OCP1.EncodeSingle(buffer, pos, DynamicGainFloor);
         pos = OCP1.EncodeSingle(buffer, pos, DynamicGainCeiling);
 
@@ -20762,7 +20762,7 @@ namespace DeusO.AES70.Controller {
 
         pos = OCP1.EncodeString(buffer, pos, SearchName);
         pos = EncodersOcaStringComparisonType.OCP1Encode(buffer, pos, NameComparisonType);
-        pos = OCP1.EncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, SearchClassID);
+        pos = OCP1.MakeEncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, SearchClassID);
         pos = OCP1.EncodeBitSet16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
 
         p = new Parameters(4, buffer);
@@ -20821,7 +20821,7 @@ namespace DeusO.AES70.Controller {
 
         pos = OCP1.EncodeString(buffer, pos, SearchName);
         pos = EncodersOcaStringComparisonType.OCP1Encode(buffer, pos, NameComparisonType);
-        pos = OCP1.EncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, SearchClassID);
+        pos = OCP1.MakeEncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, SearchClassID);
         pos = OCP1.EncodeBitSet16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
 
         p = new Parameters(4, buffer);
@@ -20875,7 +20875,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderArray<System.String>(OCP1.EncodeString)(buffer, pos, SearchPath);
+        pos = OCP1.MakeEncoderArray<System.String>(OCP1.EncodeString)(buffer, pos, SearchPath);
         pos = OCP1.EncodeBitSet16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
 
         p = new Parameters(2, buffer);
@@ -20933,7 +20933,7 @@ namespace DeusO.AES70.Controller {
 
         pos = OCP1.EncodeString(buffer, pos, SearchName);
         pos = EncodersOcaStringComparisonType.OCP1Encode(buffer, pos, NameComparisonType);
-        pos = OCP1.EncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, SearchClassID);
+        pos = OCP1.MakeEncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, SearchClassID);
         pos = OCP1.EncodeBitSet16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
 
         p = new Parameters(4, buffer);
@@ -22150,7 +22150,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderMatrix<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, members);
+        pos = OCP1.MakeEncoderMatrix<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, members);
 
         p = new Parameters(1, buffer);
       }
@@ -26869,7 +26869,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderArray<OcaProperty>(OcaProperty.OCP1Encoder)(buffer, pos, property);
+        pos = OCP1.MakeEncoderArray<OcaProperty>(OcaProperty.OCP1Encoder)(buffer, pos, property);
 
         p = new Parameters(1, buffer);
       }
@@ -30408,7 +30408,7 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
 
         pos = OCP1.EncodeUInt16(buffer, pos, ConnectorID);
-        pos = OCP1.EncoderMap<System.UInt16, OcaPortID>(OCP1.EncodeUInt16, OcaPortID.OCP1Encoder)(buffer, pos, ChannelPinMap);
+        pos = OCP1.MakeEncoderMap<System.UInt16, OcaPortID>(OCP1.EncodeUInt16, OcaPortID.OCP1Encoder)(buffer, pos, ChannelPinMap);
 
         p = new Parameters(2, buffer);
       }
@@ -30451,7 +30451,7 @@ namespace DeusO.AES70.Controller {
         uint pos = 0;
 
         pos = OCP1.EncodeUInt16(buffer, pos, ConnectorID);
-        pos = OCP1.EncoderMultiMap<System.UInt16, OcaPortID>(OCP1.EncodeUInt16, OcaPortID.OCP1Encoder)(buffer, pos, ChannelPinMap);
+        pos = OCP1.MakeEncoderMultiMap<System.UInt16, OcaPortID>(OCP1.EncodeUInt16, OcaPortID.OCP1Encoder)(buffer, pos, ChannelPinMap);
 
         p = new Parameters(2, buffer);
       }
@@ -31420,7 +31420,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderArray<OcaNetworkSystemInterfaceDescriptor>(OcaNetworkSystemInterfaceDescriptor.OCP1Encoder)(buffer, pos, Descriptors);
+        pos = OCP1.MakeEncoderArray<OcaNetworkSystemInterfaceDescriptor>(OcaNetworkSystemInterfaceDescriptor.OCP1Encoder)(buffer, pos, Descriptors);
 
         p = new Parameters(1, buffer);
       }
@@ -32364,7 +32364,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderBlobFixedLen(16)(buffer, pos, Key);
+        pos = OCP1.MakeEncoderBlobFixedLen(16)(buffer, pos, Key);
         pos = OCP1.EncodeBlob(buffer, pos, Address);
 
         p = new Parameters(2, buffer);
@@ -38754,7 +38754,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderArray<OcaNetworkSystemInterfaceID>(OcaNetworkSystemInterfaceID.OCP1Encoder)(buffer, pos, Interfaces);
+        pos = OCP1.MakeEncoderArray<OcaNetworkSystemInterfaceID>(OcaNetworkSystemInterfaceID.OCP1Encoder)(buffer, pos, Interfaces);
 
         p = new Parameters(1, buffer);
       }
@@ -39962,7 +39962,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderArray<OcaNetworkSystemInterfaceID>(OcaNetworkSystemInterfaceID.OCP1Encoder)(buffer, pos, Interfaces);
+        pos = OCP1.MakeEncoderArray<OcaNetworkSystemInterfaceID>(OcaNetworkSystemInterfaceID.OCP1Encoder)(buffer, pos, Interfaces);
 
         p = new Parameters(1, buffer);
       }
@@ -40071,7 +40071,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderArray<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, StreamConnectors);
+        pos = OCP1.MakeEncoderArray<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, StreamConnectors);
 
         p = new Parameters(1, buffer);
       }
@@ -40188,7 +40188,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderArray<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, StreamConnectors);
+        pos = OCP1.MakeEncoderArray<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, StreamConnectors);
 
         p = new Parameters(1, buffer);
       }
@@ -40305,7 +40305,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderArray<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, SignalChannels);
+        pos = OCP1.MakeEncoderArray<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, SignalChannels);
 
         p = new Parameters(1, buffer);
       }
@@ -40422,7 +40422,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderArray<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, SignalChannels);
+        pos = OCP1.MakeEncoderArray<System.UInt32>(OCP1.EncodeUInt32)(buffer, pos, SignalChannels);
 
         p = new Parameters(1, buffer);
       }
