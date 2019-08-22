@@ -16500,7 +16500,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 5) {
         System.UInt32[,] tmp;
-        OCP1.DecoderMatrix<System.UInt32>(OCP1.DecodeUInt32)(data, 0, out tmp);
+        OCP1.DecodeMatrix<System.UInt32>(data, 0, out tmp, OCP1.DecodeUInt32);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnMembersChanged(tmp);

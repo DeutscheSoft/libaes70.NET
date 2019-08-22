@@ -203,15 +203,24 @@ namespace DeusO.AES70 {
     }
 
     /// <summary>
-    /// Decoder for <c>BlobFixedLen</c>.
+    /// Decodes a <c>BlobFixedLen</c>.
+    /// </summary>
+    public static uint DecodeBlobFixedLen(byte[] buffer, uint pos,
+      out byte[] v, ushort n)
+    {
+      byte[] ret = new byte[n];
+      Array.Copy(buffer, pos, ret, 0, n);
+      pos += n;
+      v = ret;
+      return pos;
+    }
+
+    /// <summary>
+    /// Returns a delegate which decodes a <c>BlobFixedLen</c>.
     /// </summary>
     public static DecodeFunc<byte[]> DecoderBlobFixedLen(ushort n) {
       return (byte[] buffer, uint pos, out byte[] v) => {
-        byte[] ret = new byte[n];
-        Array.Copy(buffer, pos, ret, 0, n);
-        pos += n;
-        v = ret;
-        return pos;
+        return DecodeBlobFixedLen(buffer, pos, out v, n);
       };
     }
 
@@ -332,6 +341,25 @@ namespace DeusO.AES70 {
     }
 
     /// <summary>
+    /// Decodes a fixed length <c>Array</c>.
+    /// </summary>
+    public static uint DecodeArrayFixedLen<T>(
+      byte[] buffer, uint pos, out T[] v,
+      int N,
+      DecodeFunc<T> decode)
+    {
+      T[] ret = new T[N];
+
+      for (ushort i = 0; i < N; i++) {
+        pos = decode(buffer, pos, out ret[i]);
+      }
+
+      v = ret;
+
+      return pos;
+    }
+
+    /// <summary>
     /// Decoder for a fixed length <c>Array</c>.
     /// </summary>
     public static DecodeFunc<T[]> DecoderArrayFixedLen<T>(
@@ -339,42 +367,43 @@ namespace DeusO.AES70 {
       DecodeFunc<T> decode)
     {
       return (byte[] buffer, uint pos, out T[] v) => {
-        T[] ret = new T[N];
-
-        for (ushort i = 0; i < N; i++) {
-          pos = decode(buffer, pos, out ret[i]);
-        }
-
-        v = ret;
-
-        return pos;
+        return DecodeArrayFixedLen<T>(buffer, pos, out v, N, decode);
       };
     }
 
     /// <summary>
-    /// Decoder for a 2-dimensional <c>Array</c>.
+    /// Decodes a 2-dimensional <c>Array</c>.
+    /// </summary>
+    public static uint DecodeMatrix<T>(byte[] buffer, uint pos, out T[,] v,
+      DecodeFunc<T> decode)
+    {
+      ushort n;
+      ushort k;
+      pos = DecodeUInt16(buffer, pos, out n);
+      pos = DecodeUInt16(buffer, pos, out k);
+
+      T[,] ret = new T[n,k];
+
+      /* FIXME: probably wrong */
+      for (ushort j = 0; j < k; j++) {
+        for (ushort i = 0; i < n; i++) {
+          pos = decode(buffer, pos, out ret[i, j]);
+        }
+      }
+
+      v = ret;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Returns a delegate which Decodes a 2-dimensional <c>Array</c>.
     /// </summary>
     public static DecodeFunc<T[,]> DecoderMatrix<T>(
       DecodeFunc<T> decode)
     {
       return (byte[] buffer, uint pos, out T[,] v) => {
-        ushort n;
-        ushort k;
-        pos = DecodeUInt16(buffer, pos, out n);
-        pos = DecodeUInt16(buffer, pos, out k);
-
-        T[,] ret = new T[n,k];
-
-        /* FIXME: probably wrong */
-        for (ushort j = 0; j < k; j++) {
-          for (ushort i = 0; i < n; i++) {
-            pos = decode(buffer, pos, out ret[i, j]);
-          }
-        }
-
-        v = ret;
-
-        return pos;
+        return DecodeMatrix<T>(buffer, pos, out v, decode);
       };
     }
 
@@ -563,10 +592,18 @@ namespace DeusO.AES70 {
     /// <summary>
     /// Returns the length of the encoding of fixed length <c>Blob</c>.
     /// </summary>
+    public static uint EncodedLengthBlobFixedLen(byte[] v, uint n) {
+      /* check if length is correct and throw an exception otherwise */
+      return n;
+    }
+
+    /// <summary>
+    /// Returns a delegate which calculates the length of the encoding of
+    /// fixed length <c>Blob</c>.
+    /// </summary>
     public static EncodedLengthFunc<byte[]> MakeEncodedLengthBlobFixedLen(uint n) {
       return (byte[] v) => {
-        /* check if length is correct and throw an exception otherwise */
-        return n;
+        return EncodedLengthBlobFixedLen(v, n);
       };
     }
 
