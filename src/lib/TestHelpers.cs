@@ -178,7 +178,7 @@ namespace DeusO.AES70 {
     }
 
     public static OcaBaseDataType RandomOcaBaseDataType(Random random) {
-      return (OcaBaseDataType)Enum.ToObject(typeof(OcaBaseDataType), random.Next() % 17);
+      return (OcaBaseDataType)Enum.ToObject(typeof(OcaBaseDataType), random.Next((int)OcaBaseDataType._Min, (int)OcaBaseDataType._Max));
     }
     public static OcaClassAuthorityID RandomOcaClassAuthorityID(Random random) {
       System.UInt16 Sentinel = TestHelpers.RandomUInt16(random);
@@ -187,7 +187,7 @@ namespace DeusO.AES70 {
       return new OcaClassAuthorityID(Sentinel, Reserved, OrganizationID);
     }
     public static OcaComponent RandomOcaComponent(Random random) {
-      return (OcaComponent)Enum.ToObject(typeof(OcaComponent), random.Next() % 1);
+      return (OcaComponent)Enum.ToObject(typeof(OcaComponent), random.Next((int)OcaComponent._Min, (int)OcaComponent._Max));
     }
     public static OcaVersion RandomOcaVersion(Random random) {
       System.UInt32 Major = TestHelpers.RandomUInt32(random);
@@ -239,7 +239,7 @@ namespace DeusO.AES70 {
       return new OcaProperty(ONo, Descriptor);
     }
     public static OcaStatus RandomOcaStatus(Random random) {
-      return (OcaStatus)Enum.ToObject(typeof(OcaStatus), random.Next() % 15);
+      return (OcaStatus)Enum.ToObject(typeof(OcaStatus), random.Next((int)OcaStatus._Min, (int)OcaStatus._Max));
     }
     public static OcaGlobalTypeIdentifier RandomOcaGlobalTypeIdentifier(Random random) {
       byte[/* 3 */] Authority = TestHelpers.RandomBlobFixedLen(3)(random);
@@ -247,10 +247,10 @@ namespace DeusO.AES70 {
       return new OcaGlobalTypeIdentifier(Authority, ID);
     }
     public static OcaStringComparisonType RandomOcaStringComparisonType(Random random) {
-      return (OcaStringComparisonType)Enum.ToObject(typeof(OcaStringComparisonType), random.Next() % 6);
+      return (OcaStringComparisonType)Enum.ToObject(typeof(OcaStringComparisonType), random.Next((int)OcaStringComparisonType._Min, (int)OcaStringComparisonType._Max));
     }
     public static OcaPositionCoordinateSystem RandomOcaPositionCoordinateSystem(Random random) {
-      return (OcaPositionCoordinateSystem)Enum.ToObject(typeof(OcaPositionCoordinateSystem), random.Next() % 7);
+      return (OcaPositionCoordinateSystem)Enum.ToObject(typeof(OcaPositionCoordinateSystem), random.Next((int)OcaPositionCoordinateSystem._Min, (int)OcaPositionCoordinateSystem._Max));
     }
     public static OcaPositionDescriptor RandomOcaPositionDescriptor(Random random) {
       OcaPositionCoordinateSystem CoordinateSystem = TestHelpers.RandomOcaPositionCoordinateSystem(random);
@@ -281,10 +281,10 @@ namespace DeusO.AES70 {
       return new OcaModelDescription(Manufacturer, Name, Version);
     }
     public static OcaResetCause RandomOcaResetCause(Random random) {
-      return (OcaResetCause)Enum.ToObject(typeof(OcaResetCause), random.Next() % 4);
+      return (OcaResetCause)Enum.ToObject(typeof(OcaResetCause), random.Next((int)OcaResetCause._Min, (int)OcaResetCause._Max));
     }
     public static OcaPowerState RandomOcaPowerState(Random random) {
-      return (OcaPowerState)Enum.ToObject(typeof(OcaPowerState), random.Next() % 4);
+      return (OcaPowerState)Enum.ToObject(typeof(OcaPowerState), random.Next((int)OcaPowerState._Min, (int)OcaPowerState._Max));
     }
     public static OcaEvent RandomOcaEvent(Random random) {
       System.UInt32 EmitterONo = TestHelpers.RandomUInt32(random);
@@ -297,13 +297,13 @@ namespace DeusO.AES70 {
       return new OcaMethod(ONo, MethodID);
     }
     public static OcaPropertyChangeType RandomOcaPropertyChangeType(Random random) {
-      return (OcaPropertyChangeType)Enum.ToObject(typeof(OcaPropertyChangeType), random.Next() % 6);
+      return (OcaPropertyChangeType)Enum.ToObject(typeof(OcaPropertyChangeType), random.Next((int)OcaPropertyChangeType._Min, (int)OcaPropertyChangeType._Max));
     }
     public static OcaMediaConnectorElement RandomOcaMediaConnectorElement(Random random) {
       return new OcaMediaConnectorElement(RandomUInt16(random));
     }
     public static OcaMediaConnectorState RandomOcaMediaConnectorState(Random random) {
-      return (OcaMediaConnectorState)Enum.ToObject(typeof(OcaMediaConnectorState), random.Next() % 5);
+      return (OcaMediaConnectorState)Enum.ToObject(typeof(OcaMediaConnectorState), random.Next((int)OcaMediaConnectorState._Min, (int)OcaMediaConnectorState._Max));
     }
     public static OcaMediaConnectorStatus RandomOcaMediaConnectorStatus(Random random) {
       System.UInt16 ConnectorID = TestHelpers.RandomUInt16(random);
@@ -312,7 +312,7 @@ namespace DeusO.AES70 {
       return new OcaMediaConnectorStatus(ConnectorID, State, ErrorCode);
     }
     public static OcaTaskState RandomOcaTaskState(Random random) {
-      return (OcaTaskState)Enum.ToObject(typeof(OcaTaskState), random.Next() % 9);
+      return (OcaTaskState)Enum.ToObject(typeof(OcaTaskState), random.Next((int)OcaTaskState._Min, (int)OcaTaskState._Max));
     }
     public static OcaTaskStatus RandomOcaTaskStatus(Random random) {
       System.UInt32 ID = TestHelpers.RandomUInt32(random);
@@ -326,7 +326,7 @@ namespace DeusO.AES70 {
       return new OcaLibVolIdentifier(Library, ID);
     }
     public static OcaPortMode RandomOcaPortMode(Random random) {
-      return (OcaPortMode)Enum.ToObject(typeof(OcaPortMode), random.Next() % 2);
+      return (OcaPortMode)Enum.ToObject(typeof(OcaPortMode), random.Next((int)OcaPortMode._Min, (int)OcaPortMode._Max));
     }
     public static OcaPortID RandomOcaPortID(Random random) {
       OcaPortMode Mode = TestHelpers.RandomOcaPortMode(random);
@@ -334,7 +334,7 @@ namespace DeusO.AES70 {
       return new OcaPortID(Mode, Index);
     }
     public static OcaMediaStreamCastMode RandomOcaMediaStreamCastMode(Random random) {
-      return (OcaMediaStreamCastMode)Enum.ToObject(typeof(OcaMediaStreamCastMode), random.Next() % 3);
+      return (OcaMediaStreamCastMode)Enum.ToObject(typeof(OcaMediaStreamCastMode), random.Next((int)OcaMediaStreamCastMode._Min, (int)OcaMediaStreamCastMode._Max));
     }
     public static OcaMediaConnection RandomOcaMediaConnection(Random random) {
       System.Boolean Secure = TestHelpers.RandomBoolean(random);
@@ -373,13 +373,13 @@ namespace DeusO.AES70 {
       return new OcaMediaSinkConnector(IDInternal, IDExternal, Connection, AvailableCodings, PinCount, ChannelPinMap, AlignmentLevel, AlignmentGain, CurrentCoding);
     }
     public static OcaGrouperStatusChangeType RandomOcaGrouperStatusChangeType(Random random) {
-      return (OcaGrouperStatusChangeType)Enum.ToObject(typeof(OcaGrouperStatusChangeType), random.Next() % 7);
+      return (OcaGrouperStatusChangeType)Enum.ToObject(typeof(OcaGrouperStatusChangeType), random.Next((int)OcaGrouperStatusChangeType._Min, (int)OcaGrouperStatusChangeType._Max));
     }
     public static OcaNotificationDeliveryMode RandomOcaNotificationDeliveryMode(Random random) {
-      return (OcaNotificationDeliveryMode)Enum.ToObject(typeof(OcaNotificationDeliveryMode), random.Next() % 2);
+      return (OcaNotificationDeliveryMode)Enum.ToObject(typeof(OcaNotificationDeliveryMode), random.Next((int)OcaNotificationDeliveryMode._Min, (int)OcaNotificationDeliveryMode._Max));
     }
     public static OcaSubscriptionManagerState RandomOcaSubscriptionManagerState(Random random) {
-      return (OcaSubscriptionManagerState)Enum.ToObject(typeof(OcaSubscriptionManagerState), random.Next() % 2);
+      return (OcaSubscriptionManagerState)Enum.ToObject(typeof(OcaSubscriptionManagerState), random.Next((int)OcaSubscriptionManagerState._Min, (int)OcaSubscriptionManagerState._Max));
     }
     public static OcaDBr RandomOcaDBr(Random random) {
       System.Single Value = TestHelpers.RandomSingle(random);
@@ -392,13 +392,13 @@ namespace DeusO.AES70 {
       return new OcaImpedance(Magnitude, Phase);
     }
     public static OcaMuteState RandomOcaMuteState(Random random) {
-      return (OcaMuteState)Enum.ToObject(typeof(OcaMuteState), random.Next() % 2);
+      return (OcaMuteState)Enum.ToObject(typeof(OcaMuteState), random.Next((int)OcaMuteState._Min, (int)OcaMuteState._Max));
     }
     public static OcaPolarityState RandomOcaPolarityState(Random random) {
-      return (OcaPolarityState)Enum.ToObject(typeof(OcaPolarityState), random.Next() % 2);
+      return (OcaPolarityState)Enum.ToObject(typeof(OcaPolarityState), random.Next((int)OcaPolarityState._Min, (int)OcaPolarityState._Max));
     }
     public static OcaDelayUnit RandomOcaDelayUnit(Random random) {
-      return (OcaDelayUnit)Enum.ToObject(typeof(OcaDelayUnit), random.Next() % 8);
+      return (OcaDelayUnit)Enum.ToObject(typeof(OcaDelayUnit), random.Next((int)OcaDelayUnit._Min, (int)OcaDelayUnit._Max));
     }
     public static OcaDelayValue RandomOcaDelayValue(Random random) {
       System.Single DelayValue = TestHelpers.RandomSingle(random);
@@ -412,16 +412,16 @@ namespace DeusO.AES70 {
       return new OcaTransferFunction(Frequency, Amplitude, Phase);
     }
     public static OcaClassicalFilterShape RandomOcaClassicalFilterShape(Random random) {
-      return (OcaClassicalFilterShape)Enum.ToObject(typeof(OcaClassicalFilterShape), random.Next() % 4);
+      return (OcaClassicalFilterShape)Enum.ToObject(typeof(OcaClassicalFilterShape), random.Next((int)OcaClassicalFilterShape._Min, (int)OcaClassicalFilterShape._Max));
     }
     public static OcaFilterPassband RandomOcaFilterPassband(Random random) {
-      return (OcaFilterPassband)Enum.ToObject(typeof(OcaFilterPassband), random.Next() % 5);
+      return (OcaFilterPassband)Enum.ToObject(typeof(OcaFilterPassband), random.Next((int)OcaFilterPassband._Min, (int)OcaFilterPassband._Max));
     }
     public static OcaParametricEQShape RandomOcaParametricEQShape(Random random) {
-      return (OcaParametricEQShape)Enum.ToObject(typeof(OcaParametricEQShape), random.Next() % 13);
+      return (OcaParametricEQShape)Enum.ToObject(typeof(OcaParametricEQShape), random.Next((int)OcaParametricEQShape._Min, (int)OcaParametricEQShape._Max));
     }
     public static OcaDynamicsFunction RandomOcaDynamicsFunction(Random random) {
-      return (OcaDynamicsFunction)Enum.ToObject(typeof(OcaDynamicsFunction), random.Next() % 5);
+      return (OcaDynamicsFunction)Enum.ToObject(typeof(OcaDynamicsFunction), random.Next((int)OcaDynamicsFunction._Min, (int)OcaDynamicsFunction._Max));
     }
     public static OcaPilotToneDetectorSpec RandomOcaPilotToneDetectorSpec(Random random) {
       OcaDBr Threshold = TestHelpers.RandomOcaDBr(random);
@@ -430,25 +430,25 @@ namespace DeusO.AES70 {
       return new OcaPilotToneDetectorSpec(Threshold, Frequency, PollInterval);
     }
     public static OcaWaveformType RandomOcaWaveformType(Random random) {
-      return (OcaWaveformType)Enum.ToObject(typeof(OcaWaveformType), random.Next() % 8);
+      return (OcaWaveformType)Enum.ToObject(typeof(OcaWaveformType), random.Next((int)OcaWaveformType._Min, (int)OcaWaveformType._Max));
     }
     public static OcaSweepType RandomOcaSweepType(Random random) {
-      return (OcaSweepType)Enum.ToObject(typeof(OcaSweepType), random.Next() % 3);
+      return (OcaSweepType)Enum.ToObject(typeof(OcaSweepType), random.Next((int)OcaSweepType._Min, (int)OcaSweepType._Max));
     }
     public static OcaUnitOfMeasure RandomOcaUnitOfMeasure(Random random) {
-      return (OcaUnitOfMeasure)Enum.ToObject(typeof(OcaUnitOfMeasure), random.Next() % 6);
+      return (OcaUnitOfMeasure)Enum.ToObject(typeof(OcaUnitOfMeasure), random.Next((int)OcaUnitOfMeasure._Min, (int)OcaUnitOfMeasure._Max));
     }
     public static OcaPresentationUnit RandomOcaPresentationUnit(Random random) {
-      return (OcaPresentationUnit)Enum.ToObject(typeof(OcaPresentationUnit), random.Next() % 3);
+      return (OcaPresentationUnit)Enum.ToObject(typeof(OcaPresentationUnit), random.Next((int)OcaPresentationUnit._Min, (int)OcaPresentationUnit._Max));
     }
     public static OcaLevelDetectionLaw RandomOcaLevelDetectionLaw(Random random) {
-      return (OcaLevelDetectionLaw)Enum.ToObject(typeof(OcaLevelDetectionLaw), random.Next() % 3);
+      return (OcaLevelDetectionLaw)Enum.ToObject(typeof(OcaLevelDetectionLaw), random.Next((int)OcaLevelDetectionLaw._Min, (int)OcaLevelDetectionLaw._Max));
     }
     public static OcaSensorReadingState RandomOcaSensorReadingState(Random random) {
-      return (OcaSensorReadingState)Enum.ToObject(typeof(OcaSensorReadingState), random.Next() % 5);
+      return (OcaSensorReadingState)Enum.ToObject(typeof(OcaSensorReadingState), random.Next((int)OcaSensorReadingState._Min, (int)OcaSensorReadingState._Max));
     }
     public static OcaLevelMeterLaw RandomOcaLevelMeterLaw(Random random) {
-      return (OcaLevelMeterLaw)Enum.ToObject(typeof(OcaLevelMeterLaw), random.Next() % 8);
+      return (OcaLevelMeterLaw)Enum.ToObject(typeof(OcaLevelMeterLaw), random.Next((int)OcaLevelMeterLaw._Min, (int)OcaLevelMeterLaw._Max));
     }
     public static OcaBlockMember RandomOcaBlockMember(Random random) {
       OcaObjectIdentification MemberObjectIdentification = TestHelpers.RandomOcaObjectIdentification(random);
@@ -516,31 +516,31 @@ namespace DeusO.AES70 {
       return new OcaGrouperEnrollment(GroupIndex, CitizenIndex);
     }
     public static OcaGrouperMode RandomOcaGrouperMode(Random random) {
-      return (OcaGrouperMode)Enum.ToObject(typeof(OcaGrouperMode), random.Next() % 2);
+      return (OcaGrouperMode)Enum.ToObject(typeof(OcaGrouperMode), random.Next((int)OcaGrouperMode._Min, (int)OcaGrouperMode._Max));
     }
     public static OcaObserverState RandomOcaObserverState(Random random) {
-      return (OcaObserverState)Enum.ToObject(typeof(OcaObserverState), random.Next() % 2);
+      return (OcaObserverState)Enum.ToObject(typeof(OcaObserverState), random.Next((int)OcaObserverState._Min, (int)OcaObserverState._Max));
     }
     public static OcaRelationalOperator RandomOcaRelationalOperator(Random random) {
-      return (OcaRelationalOperator)Enum.ToObject(typeof(OcaRelationalOperator), random.Next() % 7);
+      return (OcaRelationalOperator)Enum.ToObject(typeof(OcaRelationalOperator), random.Next((int)OcaRelationalOperator._Min, (int)OcaRelationalOperator._Max));
     }
     public static OcaPowerSupplyType RandomOcaPowerSupplyType(Random random) {
-      return (OcaPowerSupplyType)Enum.ToObject(typeof(OcaPowerSupplyType), random.Next() % 5);
+      return (OcaPowerSupplyType)Enum.ToObject(typeof(OcaPowerSupplyType), random.Next((int)OcaPowerSupplyType._Min, (int)OcaPowerSupplyType._Max));
     }
     public static OcaPowerSupplyLocation RandomOcaPowerSupplyLocation(Random random) {
-      return (OcaPowerSupplyLocation)Enum.ToObject(typeof(OcaPowerSupplyLocation), random.Next() % 3);
+      return (OcaPowerSupplyLocation)Enum.ToObject(typeof(OcaPowerSupplyLocation), random.Next((int)OcaPowerSupplyLocation._Min, (int)OcaPowerSupplyLocation._Max));
     }
     public static OcaPowerSupplyState RandomOcaPowerSupplyState(Random random) {
-      return (OcaPowerSupplyState)Enum.ToObject(typeof(OcaPowerSupplyState), random.Next() % 4);
+      return (OcaPowerSupplyState)Enum.ToObject(typeof(OcaPowerSupplyState), random.Next((int)OcaPowerSupplyState._Min, (int)OcaPowerSupplyState._Max));
     }
     public static OcaRamperCommand RandomOcaRamperCommand(Random random) {
-      return (OcaRamperCommand)Enum.ToObject(typeof(OcaRamperCommand), random.Next() % 3);
+      return (OcaRamperCommand)Enum.ToObject(typeof(OcaRamperCommand), random.Next((int)OcaRamperCommand._Min, (int)OcaRamperCommand._Max));
     }
     public static OcaRamperState RandomOcaRamperState(Random random) {
-      return (OcaRamperState)Enum.ToObject(typeof(OcaRamperState), random.Next() % 5);
+      return (OcaRamperState)Enum.ToObject(typeof(OcaRamperState), random.Next((int)OcaRamperState._Min, (int)OcaRamperState._Max));
     }
     public static OcaTimeMode RandomOcaTimeMode(Random random) {
-      return (OcaTimeMode)Enum.ToObject(typeof(OcaTimeMode), random.Next() % 2);
+      return (OcaTimeMode)Enum.ToObject(typeof(OcaTimeMode), random.Next((int)OcaTimeMode._Min, (int)OcaTimeMode._Max));
     }
     public static OcaTimePTP RandomOcaTimePTP(Random random) {
       System.Boolean Negative = TestHelpers.RandomBoolean(random);
@@ -561,16 +561,16 @@ namespace DeusO.AES70 {
       return new OcaTask(ID, Label, ProgramID, GroupID, TimeMode, TimeSourceONo, StartTime, Duration, ApplicationSpecificParameters);
     }
     public static OcaTaskCommand RandomOcaTaskCommand(Random random) {
-      return (OcaTaskCommand)Enum.ToObject(typeof(OcaTaskCommand), random.Next() % 8);
+      return (OcaTaskCommand)Enum.ToObject(typeof(OcaTaskCommand), random.Next((int)OcaTaskCommand._Min, (int)OcaTaskCommand._Max));
     }
     public static OcaTaskManagerState RandomOcaTaskManagerState(Random random) {
-      return (OcaTaskManagerState)Enum.ToObject(typeof(OcaTaskManagerState), random.Next() % 3);
+      return (OcaTaskManagerState)Enum.ToObject(typeof(OcaTaskManagerState), random.Next((int)OcaTaskManagerState._Min, (int)OcaTaskManagerState._Max));
     }
     public static OcaRamperInterpolationLaw RandomOcaRamperInterpolationLaw(Random random) {
-      return (OcaRamperInterpolationLaw)Enum.ToObject(typeof(OcaRamperInterpolationLaw), random.Next() % 4);
+      return (OcaRamperInterpolationLaw)Enum.ToObject(typeof(OcaRamperInterpolationLaw), random.Next((int)OcaRamperInterpolationLaw._Min, (int)OcaRamperInterpolationLaw._Max));
     }
     public static OcaLibVolStandardTypeID RandomOcaLibVolStandardTypeID(Random random) {
-      return (OcaLibVolStandardTypeID)Enum.ToObject(typeof(OcaLibVolStandardTypeID), random.Next() % 4);
+      return (OcaLibVolStandardTypeID)Enum.ToObject(typeof(OcaLibVolStandardTypeID), random.Next((int)OcaLibVolStandardTypeID._Min, (int)OcaLibVolStandardTypeID._Max));
     }
     public static OcaLibVolType RandomOcaLibVolType(Random random) {
       byte[/* 3 */] Authority = TestHelpers.RandomBlobFixedLen(3)(random);
@@ -583,7 +583,7 @@ namespace DeusO.AES70 {
       return new OcaLibraryIdentifier(Type, ONo);
     }
     public static OcaLibAccess RandomOcaLibAccess(Random random) {
-      return (OcaLibAccess)Enum.ToObject(typeof(OcaLibAccess), random.Next() % 4);
+      return (OcaLibAccess)Enum.ToObject(typeof(OcaLibAccess), random.Next((int)OcaLibAccess._Min, (int)OcaLibAccess._Max));
     }
     public static OcaLibVolMetadata RandomOcaLibVolMetadata(Random random) {
       System.String Name = TestHelpers.RandomString(random);
@@ -610,7 +610,7 @@ namespace DeusO.AES70 {
       return new OcaLibParamSetAssignment(ParamSetIdentifier, TargetBlockONo);
     }
     public static OcaNetworkLinkType RandomOcaNetworkLinkType(Random random) {
-      return (OcaNetworkLinkType)Enum.ToObject(typeof(OcaNetworkLinkType), random.Next() % 5);
+      return (OcaNetworkLinkType)Enum.ToObject(typeof(OcaNetworkLinkType), random.Next((int)OcaNetworkLinkType._Min, (int)OcaNetworkLinkType._Max));
     }
     public static OcaNetworkSystemInterfaceDescriptor RandomOcaNetworkSystemInterfaceDescriptor(Random random) {
       System.Byte[] SystemInterfaceParameters = TestHelpers.RandomBlob(random);
@@ -618,22 +618,22 @@ namespace DeusO.AES70 {
       return new OcaNetworkSystemInterfaceDescriptor(SystemInterfaceParameters, MyNetworkAddress);
     }
     public static OcaApplicationNetworkState RandomOcaApplicationNetworkState(Random random) {
-      return (OcaApplicationNetworkState)Enum.ToObject(typeof(OcaApplicationNetworkState), random.Next() % 9);
+      return (OcaApplicationNetworkState)Enum.ToObject(typeof(OcaApplicationNetworkState), random.Next((int)OcaApplicationNetworkState._Min, (int)OcaApplicationNetworkState._Max));
     }
     public static OcaApplicationNetworkCommand RandomOcaApplicationNetworkCommand(Random random) {
-      return (OcaApplicationNetworkCommand)Enum.ToObject(typeof(OcaApplicationNetworkCommand), random.Next() % 6);
+      return (OcaApplicationNetworkCommand)Enum.ToObject(typeof(OcaApplicationNetworkCommand), random.Next((int)OcaApplicationNetworkCommand._Min, (int)OcaApplicationNetworkCommand._Max));
     }
     public static OcaNetworkMediaProtocol RandomOcaNetworkMediaProtocol(Random random) {
-      return (OcaNetworkMediaProtocol)Enum.ToObject(typeof(OcaNetworkMediaProtocol), random.Next() % 9);
+      return (OcaNetworkMediaProtocol)Enum.ToObject(typeof(OcaNetworkMediaProtocol), random.Next((int)OcaNetworkMediaProtocol._Min, (int)OcaNetworkMediaProtocol._Max));
     }
     public static OcaNetworkControlProtocol RandomOcaNetworkControlProtocol(Random random) {
-      return (OcaNetworkControlProtocol)Enum.ToObject(typeof(OcaNetworkControlProtocol), random.Next() % 4);
+      return (OcaNetworkControlProtocol)Enum.ToObject(typeof(OcaNetworkControlProtocol), random.Next((int)OcaNetworkControlProtocol._Min, (int)OcaNetworkControlProtocol._Max));
     }
     public static OcaMediaConnectorCommand RandomOcaMediaConnectorCommand(Random random) {
-      return (OcaMediaConnectorCommand)Enum.ToObject(typeof(OcaMediaConnectorCommand), random.Next() % 3);
+      return (OcaMediaConnectorCommand)Enum.ToObject(typeof(OcaMediaConnectorCommand), random.Next((int)OcaMediaConnectorCommand._Min, (int)OcaMediaConnectorCommand._Max));
     }
     public static OcaMediaClockAvailability RandomOcaMediaClockAvailability(Random random) {
-      return (OcaMediaClockAvailability)Enum.ToObject(typeof(OcaMediaClockAvailability), random.Next() % 2);
+      return (OcaMediaClockAvailability)Enum.ToObject(typeof(OcaMediaClockAvailability), random.Next((int)OcaMediaClockAvailability._Min, (int)OcaMediaClockAvailability._Max));
     }
     public static OcaMediaClockRate RandomOcaMediaClockRate(Random random) {
       System.Single NominalRate = TestHelpers.RandomSingle(random);
@@ -643,16 +643,16 @@ namespace DeusO.AES70 {
       return new OcaMediaClockRate(NominalRate, PullRange, Accuracy, JitterMax);
     }
     public static OcaTimeReferenceType RandomOcaTimeReferenceType(Random random) {
-      return (OcaTimeReferenceType)Enum.ToObject(typeof(OcaTimeReferenceType), random.Next() % 6);
+      return (OcaTimeReferenceType)Enum.ToObject(typeof(OcaTimeReferenceType), random.Next((int)OcaTimeReferenceType._Min, (int)OcaTimeReferenceType._Max));
     }
     public static OcaTimeProtocol RandomOcaTimeProtocol(Random random) {
-      return (OcaTimeProtocol)Enum.ToObject(typeof(OcaTimeProtocol), random.Next() % 10);
+      return (OcaTimeProtocol)Enum.ToObject(typeof(OcaTimeProtocol), random.Next((int)OcaTimeProtocol._Min, (int)OcaTimeProtocol._Max));
     }
     public static OcaTimeSourceAvailability RandomOcaTimeSourceAvailability(Random random) {
-      return (OcaTimeSourceAvailability)Enum.ToObject(typeof(OcaTimeSourceAvailability), random.Next() % 2);
+      return (OcaTimeSourceAvailability)Enum.ToObject(typeof(OcaTimeSourceAvailability), random.Next((int)OcaTimeSourceAvailability._Min, (int)OcaTimeSourceAvailability._Max));
     }
     public static OcaTimeSourceSyncStatus RandomOcaTimeSourceSyncStatus(Random random) {
-      return (OcaTimeSourceSyncStatus)Enum.ToObject(typeof(OcaTimeSourceSyncStatus), random.Next() % 4);
+      return (OcaTimeSourceSyncStatus)Enum.ToObject(typeof(OcaTimeSourceSyncStatus), random.Next((int)OcaTimeSourceSyncStatus._Min, (int)OcaTimeSourceSyncStatus._Max));
     }
     public static OcaNetworkSystemInterfaceID RandomOcaNetworkSystemInterfaceID(Random random) {
       System.Byte[] SystemInterfaceHandle = TestHelpers.RandomBlob(random);
@@ -672,10 +672,10 @@ namespace DeusO.AES70 {
       return new OcaStreamConnectorIdentification(HostID, NetworkAddress, NodeID, StreamConnectorID);
     }
     public static OcaStreamType RandomOcaStreamType(Random random) {
-      return (OcaStreamType)Enum.ToObject(typeof(OcaStreamType), random.Next() % 3);
+      return (OcaStreamType)Enum.ToObject(typeof(OcaStreamType), random.Next((int)OcaStreamType._Min, (int)OcaStreamType._Max));
     }
     public static OcaStreamStatus RandomOcaStreamStatus(Random random) {
-      return (OcaStreamStatus)Enum.ToObject(typeof(OcaStreamStatus), random.Next() % 3);
+      return (OcaStreamStatus)Enum.ToObject(typeof(OcaStreamStatus), random.Next((int)OcaStreamStatus._Min, (int)OcaStreamStatus._Max));
     }
     public static OcaStream RandomOcaStream(Random random) {
       System.UInt16 ErrorNumber = TestHelpers.RandomUInt16(random);
@@ -692,22 +692,22 @@ namespace DeusO.AES70 {
       return new OcaStream(ErrorNumber, IDAdvertised, Index, Label, LocalConnectorONo, Priority, RemoteConnectorIdentification, Secure, Status, StreamParameters, StreamType);
     }
     public static OcaMediaClockLockState RandomOcaMediaClockLockState(Random random) {
-      return (OcaMediaClockLockState)Enum.ToObject(typeof(OcaMediaClockLockState), random.Next() % 5);
+      return (OcaMediaClockLockState)Enum.ToObject(typeof(OcaMediaClockLockState), random.Next((int)OcaMediaClockLockState._Min, (int)OcaMediaClockLockState._Max));
     }
     public static OcaMediaClockType RandomOcaMediaClockType(Random random) {
-      return (OcaMediaClockType)Enum.ToObject(typeof(OcaMediaClockType), random.Next() % 4);
+      return (OcaMediaClockType)Enum.ToObject(typeof(OcaMediaClockType), random.Next((int)OcaMediaClockType._Min, (int)OcaMediaClockType._Max));
     }
     public static OcaNetworkStatus RandomOcaNetworkStatus(Random random) {
-      return (OcaNetworkStatus)Enum.ToObject(typeof(OcaNetworkStatus), random.Next() % 4);
+      return (OcaNetworkStatus)Enum.ToObject(typeof(OcaNetworkStatus), random.Next((int)OcaNetworkStatus._Min, (int)OcaNetworkStatus._Max));
     }
     public static OcaStreamConnectorStatus RandomOcaStreamConnectorStatus(Random random) {
-      return (OcaStreamConnectorStatus)Enum.ToObject(typeof(OcaStreamConnectorStatus), random.Next() % 4);
+      return (OcaStreamConnectorStatus)Enum.ToObject(typeof(OcaStreamConnectorStatus), random.Next((int)OcaStreamConnectorStatus._Min, (int)OcaStreamConnectorStatus._Max));
     }
     public static OcaNetworkSignalChannelStatus RandomOcaNetworkSignalChannelStatus(Random random) {
-      return (OcaNetworkSignalChannelStatus)Enum.ToObject(typeof(OcaNetworkSignalChannelStatus), random.Next() % 3);
+      return (OcaNetworkSignalChannelStatus)Enum.ToObject(typeof(OcaNetworkSignalChannelStatus), random.Next((int)OcaNetworkSignalChannelStatus._Min, (int)OcaNetworkSignalChannelStatus._Max));
     }
     public static OcaNetworkMediaSourceOrSink RandomOcaNetworkMediaSourceOrSink(Random random) {
-      return (OcaNetworkMediaSourceOrSink)Enum.ToObject(typeof(OcaNetworkMediaSourceOrSink), random.Next() % 3);
+      return (OcaNetworkMediaSourceOrSink)Enum.ToObject(typeof(OcaNetworkMediaSourceOrSink), random.Next((int)OcaNetworkMediaSourceOrSink._Min, (int)OcaNetworkMediaSourceOrSink._Max));
     }
   }
 }
