@@ -31,7 +31,7 @@ public class DisconnectTest : DeviceTest {
 public class KeepaliveTest : DeviceTest {
 
   public override Task Run(Device device) {
-    device.SetKeepaliveInterval(300);
-    return Task.Delay(4000);
+    device.SetKeepaliveInterval(1000);
+    return Task.Delay(6000);
   }
 }

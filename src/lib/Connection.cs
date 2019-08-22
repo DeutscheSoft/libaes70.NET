@@ -262,7 +262,7 @@ namespace DeusO.AES70 {
           else
           {
             stats.AddRxBytes(data.Length);
-            rxTime.Reset();
+            rxTime.Restart();
           }
         }
         catch (Exception e)
@@ -291,9 +291,9 @@ namespace DeusO.AES70 {
         Close();
         return;
       }
-      else if (keepalive_interval <= GetRxIdleTime() && send_queue.Count == 0)
+      else if (keepalive_interval <= GetTxIdleTime() && send_queue.Count == 0)
       {
-        SendMessage(keepalive_msg);
+        SendKeepalive();
       }
     }
 
@@ -310,7 +310,7 @@ namespace DeusO.AES70 {
           if (t < this.send_delay)
             await Task.Delay((int)(this.send_delay - (int)t));
 
-          txTime.Reset();
+          txTime.Restart();
           await SendData(data);
           stats.AddTxBytes(data.Length);
           stats.AddTxMessages(1);
@@ -318,6 +318,7 @@ namespace DeusO.AES70 {
         catch (Exception e)
         {
           OnClosed(e);
+          Close();
           break;
         }
       }
