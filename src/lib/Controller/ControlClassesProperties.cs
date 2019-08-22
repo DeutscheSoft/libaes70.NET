@@ -21345,7 +21345,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 2) {
         OcaBitSet16 tmp;
-        OCP1.DecoderBitSet16<OcaBitSet16>(data, 0, out tmp);
+        OCP1.DecodeBitSet16<OcaBitSet16>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnPositionDescriptorFieldFlagsChanged(tmp);
@@ -24338,7 +24338,7 @@ namespace DeusO.AES70.Controller {
 
       if (index == 9) {
         OcaDeviceState tmp;
-        OCP1.DecoderBitSet16<OcaDeviceState>(data, 0, out tmp);
+        OCP1.DecodeBitSet16<OcaDeviceState>(data, 0, out tmp);
         if (type == OcaPropertyChangeType.CurrentChanged)
         {
           OnStateChanged(tmp);

@@ -502,7 +502,7 @@ namespace DeusO.AES70 {
       uint bytes = 0;
       bytes += 2;
       bytes += 1;
-      bytes += OCP1.EncodedLengthBlobFixedLen(3)(OrganizationID);
+      bytes += OCP1.MakeEncodedLengthBlobFixedLen(3)(OrganizationID);
       return bytes;
     }
 
@@ -761,7 +761,7 @@ namespace DeusO.AES70 {
     /// </summary>
     public uint OCP1EncodedLength() {
       uint bytes = 0;
-      bytes += OCP1.EncodedLengthArray<System.UInt16>(OCP1.EncodedLengthUInt16)(ClassID);
+      bytes += OCP1.MakeEncodedLengthArray<System.UInt16>(OCP1.EncodedLengthUInt16)(ClassID);
       bytes += 2;
       return bytes;
     }
@@ -1632,7 +1632,7 @@ namespace DeusO.AES70 {
     /// </summary>
     public uint OCP1EncodedLength() {
       uint bytes = 0;
-      bytes += OCP1.EncodedLengthBlobFixedLen(3)(Authority);
+      bytes += OCP1.MakeEncodedLengthBlobFixedLen(3)(Authority);
       bytes += 4;
       return bytes;
     }
@@ -1902,7 +1902,7 @@ namespace DeusO.AES70 {
       OcaBitSet16 FieldFlags;
       System.Single[] Values;
       pos = EncodersOcaPositionCoordinateSystem.OCP1Decode(buffer, pos, out CoordinateSystem);
-      pos = OCP1.DecoderBitSet16<OcaBitSet16>(buffer, pos, out FieldFlags);
+      pos = OCP1.DecodeBitSet16<OcaBitSet16>(buffer, pos, out FieldFlags);
       pos = OCP1.DecoderArrayFixedLen<System.Single>(6, OCP1.DecodeSingle)(buffer, pos, out Values);
       v = new OcaPositionDescriptor(CoordinateSystem, FieldFlags, Values);
       return pos;
@@ -1925,7 +1925,7 @@ namespace DeusO.AES70 {
     /// </summary>
     public uint OCP1Encode(System.Byte[] buffer, uint pos) {
       pos = EncodersOcaPositionCoordinateSystem.OCP1Encode(buffer, pos, CoordinateSystem);
-      pos = OCP1.EncoderBitSet16<OcaBitSet16>(buffer, pos, FieldFlags);
+      pos = OCP1.EncodeBitSet16<OcaBitSet16>(buffer, pos, FieldFlags);
       pos = OCP1.EncoderArrayFixedLen<System.Single>(6, OCP1.EncodeSingle)(buffer, pos, Values);
       return pos;
     }
@@ -2024,7 +2024,7 @@ namespace DeusO.AES70 {
       uint bytes = 0;
       bytes += 4;
       bytes += OCP1.EncodedLengthString(Name);
-      bytes += OCP1.EncodedLengthArray<System.UInt16>(OCP1.EncodedLengthUInt16)(ClassID);
+      bytes += OCP1.MakeEncodedLengthArray<System.UInt16>(OCP1.EncodedLengthUInt16)(ClassID);
       bytes += 2;
       return bytes;
     }
@@ -2299,9 +2299,9 @@ namespace DeusO.AES70 {
     /// </summary>
     public uint OCP1EncodedLength() {
       uint bytes = 0;
-      bytes += OCP1.EncodedLengthBlobFixedLen(1)(Reserved);
-      bytes += OCP1.EncodedLengthBlobFixedLen(3)(MfrCode);
-      bytes += OCP1.EncodedLengthBlobFixedLen(4)(ModelCode);
+      bytes += OCP1.MakeEncodedLengthBlobFixedLen(1)(Reserved);
+      bytes += OCP1.MakeEncodedLengthBlobFixedLen(3)(MfrCode);
+      bytes += OCP1.MakeEncodedLengthBlobFixedLen(4)(ModelCode);
       return bytes;
     }
 
@@ -3935,7 +3935,7 @@ namespace DeusO.AES70 {
       bytes += 2;
       bytes += OCP1.EncodedLengthString(IDExternal);
       bytes += Connection.OCP1EncodedLength();
-      bytes += OCP1.EncodedLengthArray<OcaMediaCoding>(OcaMediaCoding.OCP1EncodedLength)(AvailableCodings);
+      bytes += OCP1.MakeEncodedLengthArray<OcaMediaCoding>(OcaMediaCoding.OCP1EncodedLength)(AvailableCodings);
       bytes += 2;
       bytes += 2 + (uint)ChannelPinMap.Count * 5;
       bytes += 4;
@@ -4118,9 +4118,9 @@ namespace DeusO.AES70 {
       bytes += 2;
       bytes += OCP1.EncodedLengthString(IDExternal);
       bytes += Connection.OCP1EncodedLength();
-      bytes += OCP1.EncodedLengthArray<OcaMediaCoding>(OcaMediaCoding.OCP1EncodedLength)(AvailableCodings);
+      bytes += OCP1.MakeEncodedLengthArray<OcaMediaCoding>(OcaMediaCoding.OCP1EncodedLength)(AvailableCodings);
       bytes += 2;
-      bytes += OCP1.EncodedLengthMultiMap<System.UInt16, OcaPortID>(OCP1.EncodedLengthUInt16, OcaPortID.OCP1EncodedLength)(ChannelPinMap);
+      bytes += OCP1.MakeEncodedLengthMultiMap<System.UInt16, OcaPortID>(OCP1.EncodedLengthUInt16, OcaPortID.OCP1EncodedLength)(ChannelPinMap);
       bytes += 4;
       bytes += 4;
       bytes += CurrentCoding.OCP1EncodedLength();
@@ -8300,7 +8300,7 @@ namespace DeusO.AES70 {
     /// </summary>
     public uint OCP1EncodedLength() {
       uint bytes = 0;
-      bytes += OCP1.EncodedLengthBlobFixedLen(3)(Authority);
+      bytes += OCP1.MakeEncodedLengthBlobFixedLen(3)(Authority);
       bytes += 4;
       return bytes;
     }

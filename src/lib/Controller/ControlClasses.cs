@@ -1997,7 +1997,7 @@ namespace DeusO.AES70.Controller {
       {
         uint bytes = 0;
 
-        bytes += OCP1.EncodedLengthArray<System.String>(OCP1.EncodedLengthString)(Names);
+        bytes += OCP1.MakeEncodedLengthArray<System.String>(OCP1.EncodedLengthString)(Names);
 
         byte[] buffer = new byte[bytes];
         uint pos = 0;
@@ -4302,7 +4302,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderBitSet16<OcaBitSet16>(buffer, pos, Mask);
+        pos = OCP1.EncodeBitSet16<OcaBitSet16>(buffer, pos, Mask);
         pos = OCP1.EncodeSingle(buffer, pos, Frequency);
         pos = EncodersOcaFilterPassband.OCP1Encode(buffer, pos, Passband);
         pos = EncodersOcaClassicalFilterShape.OCP1Encode(buffer, pos, Shape);
@@ -5023,7 +5023,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderBitSet16<OcaBitSet16>(buffer, pos, Mask);
+        pos = OCP1.EncodeBitSet16<OcaBitSet16>(buffer, pos, Mask);
         pos = OCP1.EncodeSingle(buffer, pos, Frequency);
         pos = EncodersOcaParametricEQShape.OCP1Encode(buffer, pos, Shape);
         pos = OCP1.EncodeSingle(buffer, pos, WidthParameter);
@@ -7742,7 +7742,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderBitSet16<OcaBitSet16>(buffer, pos, Mask);
+        pos = OCP1.EncodeBitSet16<OcaBitSet16>(buffer, pos, Mask);
         pos = EncodersOcaDynamicsFunction.OCP1Encode(buffer, pos, Function);
         pos = Threshold.OCP1Encode(buffer, pos);
         pos = EncodersOcaPresentationUnit.OCP1Encode(buffer, pos, ThresholdPresentationUnits);
@@ -8437,7 +8437,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderBitSet16<OcaBitSet16>(buffer, pos, Mask);
+        pos = OCP1.EncodeBitSet16<OcaBitSet16>(buffer, pos, Mask);
         pos = EncodersOcaLevelDetectionLaw.OCP1Encode(buffer, pos, Law);
         pos = OCP1.EncodeSingle(buffer, pos, AttackTime);
         pos = OCP1.EncodeSingle(buffer, pos, ReleaseTime);
@@ -9274,7 +9274,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderBitSet16<OcaBitSet16>(buffer, pos, Mask);
+        pos = OCP1.EncodeBitSet16<OcaBitSet16>(buffer, pos, Mask);
         pos = OCP1.EncodeUInt8(buffer, pos, nSegments);
         pos = OCP1.EncoderArray<OcaDBr>(OcaDBr.OCP1Encoder)(buffer, pos, Threshold);
         pos = OCP1.EncoderArray<System.Single>(OCP1.EncodeSingle)(buffer, pos, Slope);
@@ -10306,7 +10306,7 @@ namespace DeusO.AES70.Controller {
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
-        pos = OCP1.EncoderBitSet16<OcaBitSet16>(buffer, pos, Mask);
+        pos = OCP1.EncodeBitSet16<OcaBitSet16>(buffer, pos, Mask);
         pos = OCP1.EncodeSingle(buffer, pos, Frequency1);
         pos = OCP1.EncodeSingle(buffer, pos, Frequency2);
         pos = OCP1.EncodeSingle(buffer, pos, Level);
@@ -20754,7 +20754,7 @@ namespace DeusO.AES70.Controller {
 
         bytes += OCP1.EncodedLengthString(SearchName);
         bytes += 1;
-        bytes += OCP1.EncodedLengthArray<System.UInt16>(OCP1.EncodedLengthUInt16)(SearchClassID);
+        bytes += OCP1.MakeEncodedLengthArray<System.UInt16>(OCP1.EncodedLengthUInt16)(SearchClassID);
         bytes += OCP1.EncodedLengthBitSet16<OcaObjectSearchResultFlags>(ResultFlags);
 
         byte[] buffer = new byte[bytes];
@@ -20763,7 +20763,7 @@ namespace DeusO.AES70.Controller {
         pos = OCP1.EncodeString(buffer, pos, SearchName);
         pos = EncodersOcaStringComparisonType.OCP1Encode(buffer, pos, NameComparisonType);
         pos = OCP1.EncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, SearchClassID);
-        pos = OCP1.EncoderBitSet16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
+        pos = OCP1.EncodeBitSet16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
 
         p = new Parameters(4, buffer);
       }
@@ -20813,7 +20813,7 @@ namespace DeusO.AES70.Controller {
 
         bytes += OCP1.EncodedLengthString(SearchName);
         bytes += 1;
-        bytes += OCP1.EncodedLengthArray<System.UInt16>(OCP1.EncodedLengthUInt16)(SearchClassID);
+        bytes += OCP1.MakeEncodedLengthArray<System.UInt16>(OCP1.EncodedLengthUInt16)(SearchClassID);
         bytes += OCP1.EncodedLengthBitSet16<OcaObjectSearchResultFlags>(ResultFlags);
 
         byte[] buffer = new byte[bytes];
@@ -20822,7 +20822,7 @@ namespace DeusO.AES70.Controller {
         pos = OCP1.EncodeString(buffer, pos, SearchName);
         pos = EncodersOcaStringComparisonType.OCP1Encode(buffer, pos, NameComparisonType);
         pos = OCP1.EncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, SearchClassID);
-        pos = OCP1.EncoderBitSet16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
+        pos = OCP1.EncodeBitSet16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
 
         p = new Parameters(4, buffer);
       }
@@ -20869,14 +20869,14 @@ namespace DeusO.AES70.Controller {
       {
         uint bytes = 0;
 
-        bytes += OCP1.EncodedLengthArray<System.String>(OCP1.EncodedLengthString)(SearchPath);
+        bytes += OCP1.MakeEncodedLengthArray<System.String>(OCP1.EncodedLengthString)(SearchPath);
         bytes += OCP1.EncodedLengthBitSet16<OcaObjectSearchResultFlags>(ResultFlags);
 
         byte[] buffer = new byte[bytes];
         uint pos = 0;
 
         pos = OCP1.EncoderArray<System.String>(OCP1.EncodeString)(buffer, pos, SearchPath);
-        pos = OCP1.EncoderBitSet16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
+        pos = OCP1.EncodeBitSet16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
 
         p = new Parameters(2, buffer);
       }
@@ -20925,7 +20925,7 @@ namespace DeusO.AES70.Controller {
 
         bytes += OCP1.EncodedLengthString(SearchName);
         bytes += 1;
-        bytes += OCP1.EncodedLengthArray<System.UInt16>(OCP1.EncodedLengthUInt16)(SearchClassID);
+        bytes += OCP1.MakeEncodedLengthArray<System.UInt16>(OCP1.EncodedLengthUInt16)(SearchClassID);
         bytes += OCP1.EncodedLengthBitSet16<OcaObjectSearchResultFlags>(ResultFlags);
 
         byte[] buffer = new byte[bytes];
@@ -20934,7 +20934,7 @@ namespace DeusO.AES70.Controller {
         pos = OCP1.EncodeString(buffer, pos, SearchName);
         pos = EncodersOcaStringComparisonType.OCP1Encode(buffer, pos, NameComparisonType);
         pos = OCP1.EncoderArray<System.UInt16>(OCP1.EncodeUInt16)(buffer, pos, SearchClassID);
-        pos = OCP1.EncoderBitSet16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
+        pos = OCP1.EncodeBitSet16<OcaObjectSearchResultFlags>(buffer, pos, ResultFlags);
 
         p = new Parameters(4, buffer);
       }
@@ -22145,7 +22145,7 @@ namespace DeusO.AES70.Controller {
       {
         uint bytes = 0;
 
-        bytes += OCP1.EncodedLengthMatrix<System.UInt32>(OCP1.EncodedLengthUInt32)(members);
+        bytes += OCP1.MakeEncodedLengthMatrix<System.UInt32>(OCP1.EncodedLengthUInt32)(members);
 
         byte[] buffer = new byte[bytes];
         uint pos = 0;
@@ -28771,7 +28771,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaBitSet16 Flags;
-      OCP1.DecoderBitSet16<OcaBitSet16>(response.parameters.data, 0, out Flags);
+      OCP1.DecodeBitSet16<OcaBitSet16>(response.parameters.data, 0, out Flags);
       return Flags;
     }
 
@@ -30445,7 +30445,7 @@ namespace DeusO.AES70.Controller {
         uint bytes = 0;
 
         bytes += 2;
-        bytes += OCP1.EncodedLengthMultiMap<System.UInt16, OcaPortID>(OCP1.EncodedLengthUInt16, OcaPortID.OCP1EncodedLength)(ChannelPinMap);
+        bytes += OCP1.MakeEncodedLengthMultiMap<System.UInt16, OcaPortID>(OCP1.EncodedLengthUInt16, OcaPortID.OCP1EncodedLength)(ChannelPinMap);
 
         byte[] buffer = new byte[bytes];
         uint pos = 0;
@@ -30838,7 +30838,7 @@ namespace DeusO.AES70.Controller {
       OcaMediaConnectorElement ChangedElement;
       pos = OcaMediaSourceConnector.OCP1Decode(p.data, pos, out SourceConnector);
       pos = EncodersOcaPropertyChangeType.OCP1Decode(p.data, pos, out ChangeType);
-      pos = OCP1.DecoderBitSet16<OcaMediaConnectorElement>(p.data, pos, out ChangedElement);
+      pos = OCP1.DecodeBitSet16<OcaMediaConnectorElement>(p.data, pos, out ChangedElement);
 
       handler(this, new Tuple<OcaMediaSourceConnector, OcaPropertyChangeType, OcaMediaConnectorElement>(SourceConnector, ChangeType, ChangedElement));
     }
@@ -30884,7 +30884,7 @@ namespace DeusO.AES70.Controller {
       OcaMediaConnectorElement ChangedElement;
       pos = OcaMediaSinkConnector.OCP1Decode(p.data, pos, out SinkConnector);
       pos = EncodersOcaPropertyChangeType.OCP1Decode(p.data, pos, out ChangeType);
-      pos = OCP1.DecoderBitSet16<OcaMediaConnectorElement>(p.data, pos, out ChangedElement);
+      pos = OCP1.DecodeBitSet16<OcaMediaConnectorElement>(p.data, pos, out ChangedElement);
 
       handler(this, new Tuple<OcaMediaSinkConnector, OcaPropertyChangeType, OcaMediaConnectorElement>(SinkConnector, ChangeType, ChangedElement));
     }
@@ -31415,7 +31415,7 @@ namespace DeusO.AES70.Controller {
       {
         uint bytes = 0;
 
-        bytes += OCP1.EncodedLengthArray<OcaNetworkSystemInterfaceDescriptor>(OcaNetworkSystemInterfaceDescriptor.OCP1EncodedLength)(Descriptors);
+        bytes += OCP1.MakeEncodedLengthArray<OcaNetworkSystemInterfaceDescriptor>(OcaNetworkSystemInterfaceDescriptor.OCP1EncodedLength)(Descriptors);
 
         byte[] buffer = new byte[bytes];
         uint pos = 0;
@@ -32320,7 +32320,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       OcaDeviceState state;
-      OCP1.DecoderBitSet16<OcaDeviceState>(response.parameters.data, 0, out state);
+      OCP1.DecodeBitSet16<OcaDeviceState>(response.parameters.data, 0, out state);
       return state;
     }
 
@@ -32358,7 +32358,7 @@ namespace DeusO.AES70.Controller {
       {
         uint bytes = 0;
 
-        bytes += OCP1.EncodedLengthBlobFixedLen(16)(Key);
+        bytes += OCP1.MakeEncodedLengthBlobFixedLen(16)(Key);
         bytes += OCP1.EncodedLengthBlob(Address);
 
         byte[] buffer = new byte[bytes];
@@ -38749,7 +38749,7 @@ namespace DeusO.AES70.Controller {
       {
         uint bytes = 0;
 
-        bytes += OCP1.EncodedLengthArray<OcaNetworkSystemInterfaceID>(OcaNetworkSystemInterfaceID.OCP1EncodedLength)(Interfaces);
+        bytes += OCP1.MakeEncodedLengthArray<OcaNetworkSystemInterfaceID>(OcaNetworkSystemInterfaceID.OCP1EncodedLength)(Interfaces);
 
         byte[] buffer = new byte[bytes];
         uint pos = 0;
@@ -39957,7 +39957,7 @@ namespace DeusO.AES70.Controller {
       {
         uint bytes = 0;
 
-        bytes += OCP1.EncodedLengthArray<OcaNetworkSystemInterfaceID>(OcaNetworkSystemInterfaceID.OCP1EncodedLength)(Interfaces);
+        bytes += OCP1.MakeEncodedLengthArray<OcaNetworkSystemInterfaceID>(OcaNetworkSystemInterfaceID.OCP1EncodedLength)(Interfaces);
 
         byte[] buffer = new byte[bytes];
         uint pos = 0;

@@ -290,7 +290,7 @@ namespace DeusO.AES70 {
     /// <summary>
     /// Decode one <c>BitSet16</c>.
     /// </summary>
-    public static uint DecoderBitSet16<T>(byte[] buffer, uint pos,
+    public static uint DecodeBitSet16<T>(byte[] buffer, uint pos,
                                           out T v)
       where T : OcaBitSet16, new()
     {
@@ -563,7 +563,7 @@ namespace DeusO.AES70 {
     /// <summary>
     /// Returns the length of the encoding of fixed length <c>Blob</c>.
     /// </summary>
-    public static EncodedLengthFunc<byte[]> EncodedLengthBlobFixedLen(uint n) {
+    public static EncodedLengthFunc<byte[]> MakeEncodedLengthBlobFixedLen(uint n) {
       return (byte[] v) => {
         /* check if length is correct and throw an exception otherwise */
         return n;
@@ -573,7 +573,7 @@ namespace DeusO.AES70 {
     /// <summary>
     /// Returns the length of the encoding of fixed length <c>Bitstring</c>.
     /// </summary>
-    public static EncodedLengthFunc<BitArray> EncodedLengthBitstringFixedLen(ushort n) {
+    public static EncodedLengthFunc<BitArray> MakeEncodedLengthBitstringFixedLen(ushort n) {
       return (BitArray v) => {
         /* check if length is correct and throw an exception otherwise */
         return (uint)((n + 7) >> 3);
@@ -583,92 +583,145 @@ namespace DeusO.AES70 {
     /// <summary>
     /// Returns the length of the encoding of an <c>Array</c>.
     /// </summary>
-    public static EncodedLengthFunc<T[]> EncodedLengthArray<T>(
+    public static uint EncodedLengthArray<T>(T[] v, EncodedLengthFunc<T> len)
+    {
+      uint bytes = 2;
+
+      if (v == null)
+        return bytes;
+
+      for (int i = 0; i < v.Length; i++) {
+        bytes += len(v[i]);
+      }
+      return bytes;
+    }
+
+    /// <summary>
+    /// Returns a delegate which calculates the length of the encoding
+    /// of an <c>Array</c>.
+    /// </summary>
+    public static EncodedLengthFunc<T[]> MakeEncodedLengthArray<T>(
       EncodedLengthFunc<T> len)
     {
       return (T[] v) => {
-        uint bytes = 2;
-
-        if (v == null)
-          return bytes;
-
-        for (int i = 0; i < v.Length; i++) {
-          bytes += len(v[i]);
-        }
-        return bytes;
+        return EncodedLengthArray<T>(v, len);
       };
     }
 
     /// <summary>
     /// Returns the length of the encoding of a fixed length <c>Array</c>.
     /// </summary>
-    public static EncodedLengthFunc<T[]> EncodedLengthArrayFixedLen<T>(
+    public static uint EncodedLengthArrayFixedLen<T>(T[] v, int N,
+      EncodedLengthFunc<T> len)
+    {
+      uint bytes = 0;
+      for (int i = 0; i < N; i++) {
+        bytes += len(v[i]);
+      }
+      return bytes;
+    }
+
+    /// <summary>
+    /// Returns a delegate which calculates the length of the encoding of a
+    /// fixed length <c>Array</c>.
+    /// </summary>
+    public static EncodedLengthFunc<T[]> MakeEncodedLengthArrayFixedLen<T>(
       int N,
       EncodedLengthFunc<T> len)
     {
       return (T[] v) => {
-        uint bytes = 0;
-        for (int i = 0; i < N; i++) {
-          bytes += len(v[i]);
-        }
-        return bytes;
+        return EncodedLengthArrayFixedLen<T>(v, N, len);
       };
     }
 
     /// <summary>
     /// Returns the length of the encoding of a 2-dimensional <c>Array</c>.
     /// </summary>
-    public static EncodedLengthFunc<T[,]> EncodedLengthMatrix<T>(
+    public static uint EncodedLengthMatrix<T>(T[,] v,
+      EncodedLengthFunc<T> len)
+    {
+      uint bytes = 2 + 2;
+      for (int j = 0; j < v.GetLength(0); j++) {
+        for (int i = 0; i < v.GetLength(1); i++) {
+          bytes += len(v[j,i]);
+        }
+      }
+      return bytes;
+    }
+
+
+    /// <summary>
+    /// Returns a delegate which calculates the length of the encoding of
+    /// a 2-dimensional <c>Array</c>.
+    /// </summary>
+    public static EncodedLengthFunc<T[,]> MakeEncodedLengthMatrix<T>(
       EncodedLengthFunc<T> len)
     {
       return (T[,] v) => {
-        uint bytes = 2 + 2;
-        for (int j = 0; j < v.GetLength(0); j++) {
-          for (int i = 0; i < v.GetLength(1); i++) {
-            bytes += len(v[j,i]);
-          }
-        }
-        return bytes;
+        return EncodedLengthMatrix<T>(v, len);
       };
     }
 
     /// <summary>
     /// Returns the length of the encoding of a <c>Map</c>.
     /// </summary>
+    public static uint EncodedLengthMap<TKey,TValue>(
+      Dictionary<TKey, TValue> v,
+      EncodedLengthFunc<TKey> len_key,
+      EncodedLengthFunc<TValue> len_value)
+    {
+      uint bytes = 2;
+      foreach(KeyValuePair<TKey, TValue> entry in v)
+      {
+        bytes += len_key(entry.Key);
+        bytes += len_value(entry.Value);
+      }
+      return bytes;
+    }
+
+    /// <summary>
+    /// Returns a delegate which calculates the length of the encoding
+    /// of a <c>Map</c>.
+    /// </summary>
     public static EncodedLengthFunc<Dictionary<TKey, TValue>>
-    EncodedLengthMap<TKey,TValue>(
+    MakeEncodedLengthMap<TKey,TValue>(
       EncodedLengthFunc<TKey> len_key,
       EncodedLengthFunc<TValue> len_value)
     {
       return (Dictionary<TKey, TValue> v) => {
-        uint bytes = 2;
-        foreach(KeyValuePair<TKey, TValue> entry in v)
-        {
-          bytes += len_key(entry.Key);
-          bytes += len_value(entry.Value);
-        }
-        return bytes;
+        return EncodedLengthMap<TKey,TValue>(v, len_key, len_value);
       };
     }
 
     /// <summary>
     /// Returns the length of the encoding of a <c>MultiMap</c>.
     /// </summary>
+    public static uint EncodedLengthMultiMap<TKey,TValue>(
+      Dictionary<TKey, List<TValue>> v,
+      EncodedLengthFunc<TKey> len_key,
+      EncodedLengthFunc<TValue> len_value)
+    {
+      uint bytes = 2;
+      foreach(KeyValuePair<TKey, List<TValue>> entry in v)
+      {
+        uint key_bytes = len_key(entry.Key);
+        foreach (TValue tmp in entry.Value) {
+          bytes += key_bytes + len_value(tmp);
+        }
+      }
+      return bytes;
+    }
+
+    /// <summary>
+    /// Returns the length of the encoding of a <c>MultiMap</c>.
+    /// </summary>
     public static EncodedLengthFunc<Dictionary<TKey, List<TValue>>>
-    EncodedLengthMultiMap<TKey,TValue>(
+    MakeEncodedLengthMultiMap<TKey,TValue>(
       EncodedLengthFunc<TKey> len_key,
       EncodedLengthFunc<TValue> len_value)
     {
       return (Dictionary<TKey, List<TValue>> v) => {
-        uint bytes = 2;
-        foreach(KeyValuePair<TKey, List<TValue>> entry in v)
-        {
-          uint key_bytes = len_key(entry.Key);
-          foreach (TValue tmp in entry.Value) {
-            bytes += key_bytes + len_value(tmp);
-          }
-        }
-        return bytes;
+        return EncodedLengthMultiMap<TKey,TValue>(v, len_key, len_value);
       };
     }
 
@@ -878,7 +931,7 @@ namespace DeusO.AES70 {
     /// <summary>
     /// Encodes an <c>BitSet16</c>.
     /// </summary>
-    public static uint EncoderBitSet16<T>(byte[] buffer, uint pos,
+    public static uint EncodeBitSet16<T>(byte[] buffer, uint pos,
                                        T v)
       where T : OcaBitSet16
     {
@@ -889,18 +942,27 @@ namespace DeusO.AES70 {
     /// <summary>
     /// Encoder for an <c>Array</c>.
     /// </summary>
+    public static uint EncodeArray<T>(byte[] buffer, uint pos, T[] v,
+      EncodeFunc<T> encode)
+    {
+      ushort n = (v == null) ? (ushort)0 : (ushort)v.Length;
+      pos = EncodeUInt16(buffer, pos, n);
+
+      for (ushort i = 0; i < n; i++) {
+        pos = encode(buffer, pos, v[i]);
+      }
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Encoder for an <c>Array</c>.
+    /// </summary>
     public static EncodeFunc<T[]> EncoderArray<T>(
       EncodeFunc<T> encode)
     {
       return (byte[] buffer, uint pos, T[] v) => {
-        ushort n = (v == null) ? (ushort)0 : (ushort)v.Length;
-        pos = EncodeUInt16(buffer, pos, n);
-
-        for (ushort i = 0; i < n; i++) {
-          pos = encode(buffer, pos, v[i]);
-        }
-
-        return pos;
+        return EncodeArray<T>(buffer, pos, v, encode);
       };
     }
 
