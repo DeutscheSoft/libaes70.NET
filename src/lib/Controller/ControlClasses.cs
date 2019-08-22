@@ -20426,7 +20426,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       Dictionary<System.UInt16, OcaSignalPath> Members;
-      OCP1.DecoderMap<System.UInt16, OcaSignalPath>(OCP1.DecodeUInt16, OcaSignalPath.OCP1Decode)(response.parameters.data, 0, out Members);
+      OCP1.DecodeMap<System.UInt16, OcaSignalPath>(response.parameters.data, 0, out Members, OCP1.DecodeUInt16, OcaSignalPath.OCP1Decode);
       return Members;
     }
 
@@ -20467,7 +20467,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       Dictionary<System.UInt16, OcaSignalPath> Members;
-      OCP1.DecoderMap<System.UInt16, OcaSignalPath>(OCP1.DecodeUInt16, OcaSignalPath.OCP1Decode)(response.parameters.data, 0, out Members);
+      OCP1.DecodeMap<System.UInt16, OcaSignalPath>(response.parameters.data, 0, out Members, OCP1.DecodeUInt16, OcaSignalPath.OCP1Decode);
       return Members;
     }
 
@@ -20716,7 +20716,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       Dictionary<System.UInt32, System.UInt32> ONoMap;
-      OCP1.DecoderMap<System.UInt32, System.UInt32>(OCP1.DecodeUInt32, OCP1.DecodeUInt32)(response.parameters.data, 0, out ONoMap);
+      OCP1.DecodeMap<System.UInt32, System.UInt32>(response.parameters.data, 0, out ONoMap, OCP1.DecodeUInt32, OCP1.DecodeUInt32);
       return ONoMap;
     }
 
@@ -21565,7 +21565,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       Dictionary<System.UInt16, OcaProtoSignalPath> Members;
-      OCP1.DecoderMap<System.UInt16, OcaProtoSignalPath>(OCP1.DecodeUInt16, OcaProtoSignalPath.OCP1Decode)(response.parameters.data, 0, out Members);
+      OCP1.DecodeMap<System.UInt16, OcaProtoSignalPath>(response.parameters.data, 0, out Members, OCP1.DecodeUInt16, OcaProtoSignalPath.OCP1Decode);
       return Members;
     }
 
@@ -25709,7 +25709,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       Dictionary<System.UInt32, OcaLibVol> Volumes;
-      OCP1.DecoderMap<System.UInt32, OcaLibVol>(OCP1.DecodeUInt32, OcaLibVol.OCP1Decode)(response.parameters.data, 0, out Volumes);
+      OCP1.DecodeMap<System.UInt32, OcaLibVol>(response.parameters.data, 0, out Volumes, OCP1.DecodeUInt32, OcaLibVol.OCP1Decode);
       return Volumes;
     }
 
@@ -27876,7 +27876,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       Dictionary<System.UInt32, OcaMediaClockRate[]> Rates;
-      OCP1.DecoderMap<System.UInt32, OcaMediaClockRate[]>(OCP1.DecodeUInt32, OCP1.DecoderArray<OcaMediaClockRate>(OcaMediaClockRate.OCP1Decode))(response.parameters.data, 0, out Rates);
+      OCP1.DecodeMap<System.UInt32, OcaMediaClockRate[]>(response.parameters.data, 0, out Rates, OCP1.DecodeUInt32, OCP1.DecoderArray<OcaMediaClockRate>(OcaMediaClockRate.OCP1Decode));
       return Rates;
     }
 
@@ -36854,7 +36854,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       Dictionary<System.UInt32, OcaTask> Tasks;
-      OCP1.DecoderMap<System.UInt32, OcaTask>(OCP1.DecodeUInt32, OcaTask.OCP1Decode)(response.parameters.data, 0, out Tasks);
+      OCP1.DecodeMap<System.UInt32, OcaTask>(response.parameters.data, 0, out Tasks, OCP1.DecodeUInt32, OcaTask.OCP1Decode);
       return Tasks;
     }
 
@@ -37252,7 +37252,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       Dictionary<System.UInt16, System.String> Schemes;
-      OCP1.DecoderMap<System.UInt16, System.String>(OCP1.DecodeUInt16, OCP1.DecodeString)(response.parameters.data, 0, out Schemes);
+      OCP1.DecodeMap<System.UInt16, System.String>(response.parameters.data, 0, out Schemes, OCP1.DecodeUInt16, OCP1.DecodeString);
       return Schemes;
     }
 
@@ -37292,7 +37292,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       Dictionary<System.UInt16, System.String> Schemes;
-      OCP1.DecoderMap<System.UInt16, System.String>(OCP1.DecodeUInt16, OCP1.DecodeString)(response.parameters.data, 0, out Schemes);
+      OCP1.DecodeMap<System.UInt16, System.String>(response.parameters.data, 0, out Schemes, OCP1.DecodeUInt16, OCP1.DecodeString);
       return Schemes;
     }
 
@@ -37786,7 +37786,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       Dictionary<System.UInt32, System.UInt16> ConnectorPins;
-      OCP1.DecoderMap<System.UInt32, System.UInt16>(OCP1.DecodeUInt32, OCP1.DecodeUInt16)(response.parameters.data, 0, out ConnectorPins);
+      OCP1.DecodeMap<System.UInt32, System.UInt16>(response.parameters.data, 0, out ConnectorPins, OCP1.DecodeUInt32, OCP1.DecodeUInt16);
       return ConnectorPins;
     }
 
@@ -40933,7 +40933,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       Dictionary<System.UInt16, System.UInt32> Pins;
-      OCP1.DecoderMap<System.UInt16, System.UInt32>(OCP1.DecodeUInt16, OCP1.DecodeUInt32)(response.parameters.data, 0, out Pins);
+      OCP1.DecodeMap<System.UInt16, System.UInt32>(response.parameters.data, 0, out Pins, OCP1.DecodeUInt16, OCP1.DecodeUInt32);
       return Pins;
     }
 
@@ -41055,7 +41055,7 @@ namespace DeusO.AES70.Controller {
         return response.status;
       }
       Dictionary<System.UInt16, OcaStream> Streams;
-      OCP1.DecoderMap<System.UInt16, OcaStream>(OCP1.DecodeUInt16, OcaStream.OCP1Decode)(response.parameters.data, 0, out Streams);
+      OCP1.DecodeMap<System.UInt16, OcaStream>(response.parameters.data, 0, out Streams, OCP1.DecodeUInt16, OcaStream.OCP1Decode);
       return Streams;
     }
 

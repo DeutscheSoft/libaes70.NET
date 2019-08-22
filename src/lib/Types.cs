@@ -3920,7 +3920,7 @@ namespace DeusO.AES70 {
       pos = OcaMediaConnection.OCP1Decode(buffer, pos, out Connection);
       pos = OCP1.DecodeArray<OcaMediaCoding>(buffer, pos, out AvailableCodings, OcaMediaCoding.OCP1Decode);
       pos = OCP1.DecodeUInt16(buffer, pos, out PinCount);
-      pos = OCP1.DecoderMap<System.UInt16, OcaPortID>(OCP1.DecodeUInt16, OcaPortID.OCP1Decode)(buffer, pos, out ChannelPinMap);
+      pos = OCP1.DecodeMap<System.UInt16, OcaPortID>(buffer, pos, out ChannelPinMap, OCP1.DecodeUInt16, OcaPortID.OCP1Decode);
       pos = OCP1.DecodeSingle(buffer, pos, out AlignmentLevel);
       pos = OcaMediaCoding.OCP1Decode(buffer, pos, out CurrentCoding);
       v = new OcaMediaSourceConnector(IDInternal, IDExternal, Connection, AvailableCodings, PinCount, ChannelPinMap, AlignmentLevel, CurrentCoding);

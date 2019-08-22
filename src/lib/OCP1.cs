@@ -381,29 +381,38 @@ namespace DeusO.AES70 {
     /// <summary>
     /// Decoder for a <c>Map</c>.
     /// </summary>
+    public static uint DecodeMap<TKey,TValue>(byte[] buffer, uint pos, out Dictionary<TKey, TValue> v,
+      DecodeFunc<TKey> decode_key, DecodeFunc<TValue> decode_value)
+    {
+      ushort n;
+      pos = DecodeUInt16(buffer, pos, out n);
+
+      Dictionary<TKey, TValue> ret = new Dictionary<TKey, TValue>(n);
+
+      for (ushort i = 0; i < n; i++) {
+        TKey key;
+        TValue value;
+
+        pos = decode_key(buffer, pos, out key);
+        pos = decode_value(buffer, pos, out value);
+
+        ret.Add(key, value);
+      }
+
+      v = ret;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Decoder for a <c>Map</c>.
+    /// </summary>
     public static DecodeFunc<Dictionary<TKey, TValue>>
     DecoderMap<TKey,TValue>(
       DecodeFunc<TKey> decode_key, DecodeFunc<TValue> decode_value)
     {
       return (byte[] buffer, uint pos, out Dictionary<TKey, TValue> v) => {
-        ushort n;
-        pos = DecodeUInt16(buffer, pos, out n);
-
-        Dictionary<TKey, TValue> ret = new Dictionary<TKey, TValue>(n);
-
-        for (ushort i = 0; i < n; i++) {
-          TKey key;
-          TValue value;
-
-          pos = decode_key(buffer, pos, out key);
-          pos = decode_value(buffer, pos, out value);
-
-          ret.Add(key, value);
-        }
-
-        v = ret;
-
-        return pos;
+        return DecodeMap<TKey,TValue>(buffer, pos, out v, decode_key, decode_value);
       };
     }
 
