@@ -73,7 +73,7 @@ namespace DeusO.AES70 {
     }
 
     public static byte[] RandomBlob(Random random) {
-      return RandomBlob(random, (ushort)(random.Next() & 0xffff));
+      return RandomBlob(random, (ushort)(random.Next() & 0xff));
     }
 
     public static string RandomString(Random random) {
@@ -81,7 +81,7 @@ namespace DeusO.AES70 {
     }
 
     public static BitArray RandomBitstring(Random random) {
-      return new BitArray(RandomBlob(random, (ushort)(random.Next() & 0xfff)));
+      return new BitArray(RandomBlob(random, (ushort)(random.Next() & 0xff)));
     }
 
     public delegate T RandomFunc<T>(Random random);
@@ -102,7 +102,7 @@ namespace DeusO.AES70 {
 
     public static RandomFunc<T[]> RandomArray<T>(RandomFunc<T> gen) {
       return (Random random) => {
-        int n = RandomUInt16(random) & 0xfff;
+        int n = RandomUInt16(random) & 63;
         var ret = new T[n];
         for (int i = 0; i < n; i++) {
           ret[i] = gen(random);
@@ -123,8 +123,8 @@ namespace DeusO.AES70 {
 
     public static RandomFunc<T[,]> RandomMatrix<T>(RandomFunc<T> gen) {
       return (Random random) => {
-        int n = RandomUInt16(random) & 0xff;
-        int k = RandomUInt16(random) & 0xff;
+        int n = RandomUInt16(random) & 7;
+        int k = RandomUInt16(random) & 7;
         var ret = new T[n,k];
         for (int i = 0; i < n; i++) {
           for (int j = 0; i < k; i++) {
@@ -139,7 +139,7 @@ namespace DeusO.AES70 {
       RandomMap<TKey, TValue>(RandomFunc<TKey> gen_key,
                               RandomFunc<TValue> gen_value) {
       return (Random random) => {
-        int n = RandomUInt16(random) & 0xfff;
+        int n = RandomUInt16(random) & 63;
         var ret = new Dictionary<TKey, TValue>(n);
         for (int i = 0; i < n; i++) {
           TKey key;
@@ -156,7 +156,7 @@ namespace DeusO.AES70 {
       RandomMultiMap<TKey, TValue>(RandomFunc<TKey> gen_key,
                               RandomFunc<TValue> gen_value) {
       return (Random random) => {
-        int n = RandomUInt16(random) & 0xff;
+        int n = RandomUInt16(random) & 63;
         var ret = new Dictionary<TKey, List<TValue>>(n);
         for (ushort i = 0; i < n; i++) {
           var tmp = new List<TValue>();
