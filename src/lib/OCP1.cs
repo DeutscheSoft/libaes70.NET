@@ -419,39 +419,48 @@ namespace DeusO.AES70 {
     /// <summary>
     /// Decoder for a <c>Multi-Map</c>.
     /// </summary>
+    public static uint DecodeMultiMap<TKey, TValue>(byte[] buffer, uint pos, out Dictionary<TKey, List<TValue>> v,
+     DecodeFunc<TKey> decode_key, DecodeFunc<TValue> decode_value)
+    {
+      ushort n;
+
+      pos = DecodeUInt16(buffer, pos, out n);
+
+      Dictionary<TKey, List<TValue>> ret = new Dictionary<TKey, List<TValue>>(n);
+
+      for (ushort i = 0; i < n; i++) {
+        TKey key;
+        TValue value;
+
+        pos = decode_key(buffer, pos, out key);
+        pos = decode_value(buffer, pos, out value);
+
+        List<TValue> tmp;
+
+        if (ret.TryGetValue(key, out tmp)) {
+          tmp.Add(value);
+        } else {
+          tmp = new List<TValue>();
+          tmp.Add(value);
+          ret.Add(key, tmp);
+        }
+      }
+
+      v = ret;
+
+      return pos;
+    }
+
+    /// <summary>
+    /// Decoder for a <c>Multi-Map</c>.
+    /// </summary>
     public static DecodeFunc<Dictionary<TKey, List<TValue>>>
     DecoderMultiMap<TKey, TValue>(
      DecodeFunc<TKey> decode_key, DecodeFunc<TValue> decode_value)
     {
       return (byte[] buffer, uint pos, out Dictionary<TKey, List<TValue>> v)
           => {
-        ushort n;
-
-        pos = DecodeUInt16(buffer, pos, out n);
-
-        Dictionary<TKey, List<TValue>> ret = new Dictionary<TKey, List<TValue>>(n);
-
-        for (ushort i = 0; i < n; i++) {
-          TKey key;
-          TValue value;
-
-          pos = decode_key(buffer, pos, out key);
-          pos = decode_value(buffer, pos, out value);
-
-          List<TValue> tmp;
-
-          if (ret.TryGetValue(key, out tmp)) {
-            tmp.Add(value);
-          } else {
-            tmp = new List<TValue>();
-            tmp.Add(value);
-            ret.Add(key, tmp);
-          }
-        }
-
-        v = ret;
-
-        return pos;
+        return DecodeMultiMap<TKey, TValue>(buffer, pos, out v, decode_key, decode_value);
       };
     }
 
