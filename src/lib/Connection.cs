@@ -455,13 +455,29 @@ namespace DeusO.AES70 {
     /// </summary>
     /// <param name="address">The IP address.</param>
     /// <param name="port">The port.</param>
+    /// <param name="timeout">Time in milliseconds until the connection attempt should
+    /// time out. This value is also used as the initial keep alive interval of the connection.
+    /// Defaults to 1000.</param>
     /// <returns>The established connection.</returns>
-    public static async Task<TCPConnection> Connect(System.Net.IPAddress address, int port) {
+    public static async Task<TCPConnection> Connect(System.Net.IPAddress address, int port, uint timeout = 1000) {
       var client = new TcpClient();
 
-      await client.ConnectAsync(address, port);
+      var connect_t = client.ConnectAsync(address, port);
 
-      return new TCPConnection(client);
+      if (await Task.WhenAny(connect_t, Task.Delay((int)timeout)) != connect_t)
+      {
+        client.Close();
+        client.Dispose();
+        throw new TimeoutException();
+      }
+
+      await connect_t;
+
+      var connection = new TCPConnection(client);
+
+      connection.SetKeepaliveInterval(timeout);
+
+      return connection;
     }
 
     protected override async Task<byte[]> ReceiveData()

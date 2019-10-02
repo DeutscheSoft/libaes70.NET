@@ -535,10 +535,13 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     /// <param name="address">The IP address.</param>
     /// <param name="port">The port.</param>
+    /// <param name="timeout">Time in milliseconds until the connection attempt should
+    /// time out. This value is also used as the initial keep alive interval of the connection.
+    /// Defaults to 1000.</param>
     /// <returns></returns>
-    public static Task<Device> Connect(System.Net.IPAddress address, int port)
+    public static Task<Device> Connect(System.Net.IPAddress address, int port, uint timeout = 1000)
     {
-      return ConnectTCP(address, port);
+      return ConnectTCP(address, port, timeout);
     }
 
     /// <summary>
@@ -546,11 +549,14 @@ namespace DeusO.AES70.Controller {
     /// </summary>
     /// <param name="address">The IP address.</param>
     /// <param name="port">The port.</param>
+    /// <param name="timeout">Time in milliseconds until the connection attempt should
+    /// time out. This value is also used as the initial keep alive interval of the connection.
+    /// Defaults to 1000.</param>
     /// <returns></returns>
     public static async Task<Device> ConnectTCP(System.Net.IPAddress address,
-                                             int port)
+                                             int port, uint timeout = 1000)
     {
-      TCPConnection connection = await TCPConnection.Connect(address, port);
+      TCPConnection connection = await TCPConnection.Connect(address, port, timeout);
 
       return new Device(connection);
     }
@@ -563,10 +569,16 @@ namespace DeusO.AES70.Controller {
     /// <param name="delay">The delay between packets in ms. This can be used to
     /// reduce packet loss when communicating with devices that have a known
     /// maximum packet rate. Defaults to 5.</param>
+    /// <param name="size_limit">The size limit of UDP packets sent. Defaults to 256.
+    /// Individual messages are combined into until this limit is reached.</param>
+    /// <param name="timeout">Time in milliseconds until the connection attempt should
+    /// time out. This value is also used as the initial keep alive interval of the connection.
+    /// Defaults to 1000.</param>
     /// <returns></returns>
-    public static async Task<Device> ConnectUDP(System.Net.IPAddress address, int port, uint delay = 5)
+    public static async Task<Device> ConnectUDP(System.Net.IPAddress address, int port, uint delay = 5,
+                                                uint size_limit = 256, uint timeout = 1000)
     {
-      UDPConnection connection = await UDPConnection.Connect(address, port, delay);
+      UDPConnection connection = await UDPConnection.Connect(address, port, delay, size_limit, timeout);
 
       return new Device(connection);
     }

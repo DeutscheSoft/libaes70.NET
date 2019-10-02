@@ -35,3 +35,26 @@ public class KeepaliveTest : DeviceTest {
     return Task.Delay(6000);
   }
 }
+
+public class ConnectTimeout : DeviceTest {
+  public override async Task Run(IPAddress ip, int port, string type = "tcp") {
+    for (int i = 0; i < 10000; i++)
+    {
+      var connect_t = TCPConnection.Connect(ip, port, 1);
+
+      try
+      {
+        if (await Task.WhenAny(connect_t, Task.Delay(100)) != connect_t)
+        {
+          throw new Exception("Timeout did not trigger.\n");
+        }
+        var connection = await connect_t;
+
+        connection.Close();
+
+      } catch (TimeoutException)
+      {
+      }
+    }
+  }
+}
