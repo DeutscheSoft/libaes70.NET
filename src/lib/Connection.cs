@@ -471,7 +471,16 @@ namespace DeusO.AES70 {
         throw new TimeoutException();
       }
 
-      await connect_t;
+      try
+      {
+        await connect_t;
+      }
+      catch (Exception e)
+      {
+        client.Close();
+        client.Dispose();
+        throw e;
+      }
 
       var connection = new TCPConnection(client);
 
