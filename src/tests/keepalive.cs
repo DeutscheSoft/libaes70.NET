@@ -58,3 +58,21 @@ public class ConnectTimeout : DeviceTest {
     }
   }
 }
+
+public class ConnectFail : DeviceTest {
+  public override async Task Run(IPAddress ip, int port, string type = "tcp") {
+    for (int i = 0; i < 10000; i++)
+    {
+
+      try
+      {
+        var connection = await TCPConnection.Connect(ip, port+17);
+
+        connection.Close();
+      }
+      catch (Exception)
+      {
+      }
+    }
+  }
+}
