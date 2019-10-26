@@ -301,7 +301,7 @@ namespace DeusO.AES70 {
     {
       byte[] data;
 
-      while (null != (data = send_queue.Generate(this.packet_size_limit, this.packet_size_limit)))
+      while (null != (data = send_queue.Generate(this.message_size_limit, this.packet_size_limit)))
       {
         try
         {
@@ -446,7 +446,7 @@ namespace DeusO.AES70 {
     public TCPConnection(TcpClient client) : base(client.GetStream()) {
       this.client = client;
       this.packet_size_limit = 1400; // one MTU
-      this.message_size_limit = 256 * 1024; // 256K
+      this.message_size_limit = 1400; // one MTU
       client.NoDelay = true;
     }
 
