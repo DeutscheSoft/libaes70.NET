@@ -265,17 +265,20 @@ namespace DeusO.AES70 {
     private static uint utf8_encoded_length(byte[] buffer, uint pos, uint codepoints) {
       uint i = pos;
 
-      while (codepoints-- > 0) {
+      for (uint k = 0; k < codepoints; k++) {
         byte c = buffer[i];
         i ++;
-        if (c <= 0x9f) continue;
+        if (c <= 0x7f) continue;
+        if (c < 0xc2)
+          throw new ArgumentException("Buffer contains unexpected continuation byte.");
         i ++;
-        if (c == 0xa0) continue;
+        if (c <= 0xdf) continue;
         i ++;
-        if (c <= 0xf5) continue;
+        if (c <= 0xef) continue;
         i ++;
-        if (c <= 0xfb) continue;
-        i ++;
+        if (c <= 0xf4) continue;
+
+        throw new ArgumentException("Buffer contains invalid UTF8.");
       }
 
       return i - pos;
@@ -289,9 +292,7 @@ namespace DeusO.AES70 {
       ushort codepoints;
       pos = DecodeUInt16(buffer, pos, out codepoints);
       uint bytes = utf8_encoded_length(buffer, pos, codepoints);
-      byte[] tmp = new byte[bytes];
-      Array.Copy(buffer, pos, tmp, 0, bytes);
-      v = System.Text.Encoding.UTF8.GetString(tmp);
+      v = System.Text.Encoding.UTF8.GetString(buffer, (int)pos, (int)bytes);
       pos += bytes;
       return pos;
     }
@@ -976,11 +977,13 @@ namespace DeusO.AES70 {
     public static uint EncodeString(byte[] buffer, uint pos,
                                     string v) {
       /* FIXME: check length */
-      ushort codepoints = (v == null) ? (ushort)0 : (ushort)v.Length;
+      ushort codepoints = (v == null)
+          ?  (ushort)0
+          : (ushort)(System.Text.Encoding.UTF32.GetByteCount(v) / 4);
       pos = EncodeUInt16(buffer, pos, codepoints);
       if (codepoints > 0)
         pos += (uint)System.Text.Encoding.UTF8.GetBytes(
-          v, 0, (int)codepoints, buffer, (int)pos);
+          v, 0, (int)v.Length, buffer, (int)pos);
       return pos;
     }
 

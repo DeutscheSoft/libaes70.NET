@@ -77,7 +77,7 @@ namespace DeusO.AES70 {
     }
 
     public static string RandomString(Random random) {
-      return System.Text.Encoding.ASCII.GetString(RandomBlob(random));
+      return System.Text.Encoding.Unicode.GetString(RandomBlob(random));
     }
 
     public static BitArray RandomBitstring(Random random) {
