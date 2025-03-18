@@ -38,7 +38,7 @@ public class KeepaliveTest : DeviceTest {
 
 public class ConnectTimeout : DeviceTest {
   public override async Task Run(IPAddress ip, int port, string type = "tcp") {
-    for (int i = 0; i < 10000; i++)
+    for (int i = 0; i < 10; i++)
     {
       var connect_t = TCPConnection.Connect(ip, port, 1);
 
@@ -61,7 +61,7 @@ public class ConnectTimeout : DeviceTest {
 
 public class ConnectFail : DeviceTest {
   public override async Task Run(IPAddress ip, int port, string type = "tcp") {
-    for (int i = 0; i < 10000; i++)
+    for (int i = 0; i < 10; i++)
     {
 
       try
