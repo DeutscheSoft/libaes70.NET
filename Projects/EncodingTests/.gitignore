@@ -1,3 +1,2 @@
-bin/*
-obj/*
-ConnectTest.csproj.user
+/bin
+/obj

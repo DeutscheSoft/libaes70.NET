@@ -1,7 +1,7 @@
 .vs
 *.swp
-bin/*
-obj/*
-packages/
+/bin
+/obj
+/packages
 # unity creates lots of .meta files
 *.meta
