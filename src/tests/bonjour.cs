@@ -20,7 +20,10 @@ namespace BonjourTest
 
         public static async Task TestAllDevices()
         {
+            var targets = new List<Tuple<IPAddress, int, string>>();
             IReadOnlyList<IZeroconfHost> list = await ProbeForNetworkPrinters();
+
+            Console.WriteLine("Found {0} devices.", list.Count);
 
             foreach (var tmp in list)
             {
@@ -28,14 +31,20 @@ namespace BonjourTest
                 foreach (var srv in tmp.Services)
                 {
                     Console.WriteLine("{0}", srv.Value.Port);
-                    RunTests.run_tests(IPAddress.Parse(tmp.IPAddress), srv.Value.Port);
+                    targets.Add(Tuple.Create(IPAddress.Parse(tmp.IPAddress), srv.Value.Port, "tcp"));
                 }
+            }
+
+            foreach (var t in targets)
+            {
+                RunTests.run_tests(t).Wait();
             }
         }
 
         static void Main(string[] args)
         {
-            TestAllDevices();
+            TestAllDevices().Wait();
+            Console.WriteLine("Done.");
             Console.ReadLine();
         }
     }
