@@ -399,6 +399,8 @@ namespace DeusO.AES70 {
     public static uint OCP1Decode(byte[] buffer, uint pos, uint end,
                                            out Notification v) {
       uint size;
+      // handle contains both the object number of the target, and the
+      // message index.
       ulong handle;
       OcaEvent Event;
       byte[] context;
@@ -411,10 +413,12 @@ namespace DeusO.AES70 {
       if (size < MIN_SIZE) {
         throw new ProtocolError("Notification too small.");
       }
-      if (pos + size - 4 > end) {
+      uint pdu_end = pos + size - 4;
+
+      if (pdu_end > end) {
         throw new ProtocolError("Notification larger than message.");
       }
-      size -= MIN_SIZE;
+
       pos = OCP1.DecodeUInt64(buffer, pos, out handle);
       param_count = buffer[pos++];
       if (param_count == 0)
@@ -422,10 +426,10 @@ namespace DeusO.AES70 {
       pos = OCP1.DecodeBlob(buffer, pos, out context);
       pos = OcaEvent.OCP1Decode(buffer, pos, out Event);
 
-      byte[] data = new byte[end - pos];
-      Buffer.BlockCopy(buffer, (int)pos, data, 0, (int)(end - pos));
+      byte[] data = new byte[pdu_end - pos];
+      Buffer.BlockCopy(buffer, (int)pos, data, 0, (int)(pdu_end - pos));
 
-      pos = end;
+      pos = pdu_end;
 
       /* We do not include the Event */
       param_count --;
