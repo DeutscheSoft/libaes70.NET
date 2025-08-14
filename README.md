@@ -68,7 +68,6 @@ basic use-cases of this library.
 ## Building
 
 This repository contains both a visual studio solution for building the library itself, all tests
-and example programs. Additionally the `Makefile` in the top-level directory can be used to build
-the same code using [Mono](https://www.mono-project.com/).
+and example programs.
 
 Copyright (C) 2018 - 2025 DeusO GmbH
