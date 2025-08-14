@@ -1,4 +1,0 @@
-Changes since version 180206 (Version 180228)
- * Added GetAllOcaPropertyValues
- * Added GetAllOcaPropertyNames
- * Added Exists() to all control classes
