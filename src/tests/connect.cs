@@ -17,58 +17,58 @@ namespace ConnectTest
 
             for (int i = 0; i < argv.Length; i++)
             {
-              if (argv[i] == "-p")
-              {
-                parallel = true;
-                continue;
-              }
+                if (argv[i] == "-p")
+                {
+                    parallel = true;
+                    continue;
+                }
 
-              if (argv[i] == "--keep-running")
-              {
-                keep_running = true;
-                continue;
-              }
+                if (argv[i] == "--keep-running")
+                {
+                    keep_running = true;
+                    continue;
+                }
 
-              string[] tmp = argv[i].Split(':');
+                string[] tmp = argv[i].Split(':');
 
-              IPAddress ip;
-              int port;
-              string type;
+                IPAddress ip;
+                int port;
+                string type;
 
-              if (tmp.Length == 2)
-              {
-                ip = IPAddress.Parse(tmp[0]);
-                port = int.Parse(tmp[1]);
-                type = "tcp";
-              }
-              else if (tmp.Length == 3)
-              {
-                type = tmp[0];
-                ip = IPAddress.Parse(tmp[1]);
-                port = int.Parse(tmp[2]);
-              }
-              else
-              {
-                throw new Exception("Could not parse parameter.");
-              }
+                if (tmp.Length == 2)
+                {
+                    ip = IPAddress.Parse(tmp[0]);
+                    port = int.Parse(tmp[1]);
+                    type = "tcp";
+                }
+                else if (tmp.Length == 3)
+                {
+                    type = tmp[0];
+                    ip = IPAddress.Parse(tmp[1]);
+                    port = int.Parse(tmp[2]);
+                }
+                else
+                {
+                    throw new Exception("Could not parse parameter.");
+                }
 
-              targets.Add(Tuple.Create(ip, port, type));
+                targets.Add(Tuple.Create(ip, port, type));
             }
 
             do
             {
-              if (parallel)
-              {
-                var tasks = targets.Select(t => RunTests.run_tests(t)); 
-                Task.WaitAll(tasks.ToArray());
-              }
-              else
-              {
-                foreach (var t in targets)
+                if (parallel)
                 {
-                  RunTests.run_tests(t).Wait();
+                    var tasks = targets.Select(t => RunTests.run_tests(t));
+                    Task.WaitAll(tasks.ToArray());
                 }
-              }
+                else
+                {
+                    foreach (var t in targets)
+                    {
+                        RunTests.run_tests(t).Wait();
+                    }
+                }
             } while (keep_running);
 
             Console.WriteLine("Hit Return to exit.");

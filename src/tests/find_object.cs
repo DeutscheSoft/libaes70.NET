@@ -5,34 +5,36 @@ using System.ComponentModel;
 using System.Threading.Tasks;
 using System.Collections.Generic;
 
-public class FindObject : DeviceTest {
+public class FindObject : DeviceTest
+{
 
-   public FindObject() : base()
-   {
-    repeat = 1;
-   }
-
-  private async Task compare_size(ObjectTree tree, Dictionary<string,ObjectTree> map)
-  {
-    var my_map = await tree.FetchRoleMap();
-
-    if (my_map.Count != map.Count)
+    public FindObject() : base()
     {
-      fail("Mismatch in maps.");
+        repeat = 1;
     }
-  }
 
-  public override async Task Run(Device device) {
-    ObjectTree tree2 = await device.GetAllObjects();
-    ObjectTree tree = await device.GetAllObjects();
+    private async Task compare_size(ObjectTree tree, Dictionary<string, ObjectTree> map)
+    {
+        var my_map = await tree.FetchRoleMap();
 
-    var map = await tree.FetchRoleMap();
+        if (my_map.Count != map.Count)
+        {
+            fail("Mismatch in maps.");
+        }
+    }
 
-    List<Task> tasks = new List<Task>();
+    public override async Task Run(Device device)
+    {
+        ObjectTree tree2 = await device.GetAllObjects();
+        ObjectTree tree = await device.GetAllObjects();
 
-    for (int i = 0; i < 100; i++)
-      tasks.Add(compare_size(tree2, map));
+        var map = await tree.FetchRoleMap();
 
-    await Task.WhenAll(tasks);
-  }
+        List<Task> tasks = new List<Task>();
+
+        for (int i = 0; i < 100; i++)
+            tasks.Add(compare_size(tree2, map));
+
+        await Task.WhenAll(tasks);
+    }
 }

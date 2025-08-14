@@ -4,75 +4,88 @@ using DeusO.AES70;
 using DeusO.AES70.Controller;
 using System.Threading.Tasks;
 
-public class DisconnectTest : DeviceTest {
+public class DisconnectTest : DeviceTest
+{
 
-  public DisconnectTest() : base() {
-    repeat = 10;
-  }
-
-  public override async Task Run(Device device) {
-    Task<ObjectTree> t = device.GetAllObjects();
-
-    device.OnClose -= this.device_closed;
-    device.Close();
-
-    try {
-      await t;
-    } catch (Exception) {
-      // good
-      //Console.WriteLine("Got exception from GetAllObjects() call: {0}", e);
-      return;
+    public DisconnectTest() : base()
+    {
+        repeat = 10;
     }
 
-    fail("Close exception was not returned by RPC call.");
-  }
-}
-
-public class KeepaliveTest : DeviceTest {
-
-  public override Task Run(Device device) {
-    device.SetKeepaliveInterval(1000);
-    return Task.Delay(6000);
-  }
-}
-
-public class ConnectTimeout : DeviceTest {
-  public override async Task Run(IPAddress ip, int port, string type = "tcp") {
-    for (int i = 0; i < 10; i++)
+    public override async Task Run(Device device)
     {
-      var connect_t = TCPConnection.Connect(ip, port, 1);
+        Task<ObjectTree> t = device.GetAllObjects();
 
-      try
-      {
-        if (await Task.WhenAny(connect_t, Task.Delay(100)) != connect_t)
+        device.OnClose -= this.device_closed;
+        device.Close();
+
+        try
         {
-          throw new Exception("Timeout did not trigger.\n");
+            await t;
         }
-        var connection = await connect_t;
+        catch (Exception)
+        {
+            // good
+            //Console.WriteLine("Got exception from GetAllObjects() call: {0}", e);
+            return;
+        }
 
-        connection.Close();
-
-      } catch (TimeoutException)
-      {
-      }
+        fail("Close exception was not returned by RPC call.");
     }
-  }
 }
 
-public class ConnectFail : DeviceTest {
-  public override async Task Run(IPAddress ip, int port, string type = "tcp") {
-    for (int i = 0; i < 10; i++)
+public class KeepaliveTest : DeviceTest
+{
+
+    public override Task Run(Device device)
     {
-
-      try
-      {
-        var connection = await TCPConnection.Connect(ip, port+17);
-
-        connection.Close();
-      }
-      catch (Exception)
-      {
-      }
+        device.SetKeepaliveInterval(1000);
+        return Task.Delay(6000);
     }
-  }
+}
+
+public class ConnectTimeout : DeviceTest
+{
+    public override async Task Run(IPAddress ip, int port, string type = "tcp")
+    {
+        for (int i = 0; i < 10; i++)
+        {
+            var connect_t = TCPConnection.Connect(ip, port, 1);
+
+            try
+            {
+                if (await Task.WhenAny(connect_t, Task.Delay(100)) != connect_t)
+                {
+                    throw new Exception("Timeout did not trigger.\n");
+                }
+                var connection = await connect_t;
+
+                connection.Close();
+
+            }
+            catch (TimeoutException)
+            {
+            }
+        }
+    }
+}
+
+public class ConnectFail : DeviceTest
+{
+    public override async Task Run(IPAddress ip, int port, string type = "tcp")
+    {
+        for (int i = 0; i < 10; i++)
+        {
+
+            try
+            {
+                var connection = await TCPConnection.Connect(ip, port + 17);
+
+                connection.Close();
+            }
+            catch (Exception)
+            {
+            }
+        }
+    }
 }

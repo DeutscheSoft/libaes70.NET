@@ -5,14 +5,16 @@ using System.ComponentModel;
 using System.Threading.Tasks;
 using System.Collections.Generic;
 
-public class FetchTree : DeviceTest {
+public class FetchTree : DeviceTest
+{
 
-   public FetchTree() : base()
-   {
-    repeat = 1;
-   }
+    public FetchTree() : base()
+    {
+        repeat = 1;
+    }
 
-  public override async Task Run(Device device) {
-    await device.GetAllObjects();
-  }
+    public override async Task Run(Device device)
+    {
+        await device.GetAllObjects();
+    }
 }
