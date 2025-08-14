@@ -70,4 +70,10 @@ basic use-cases of this library.
 This repository contains both a visual studio solution for building the library itself, all tests
 and example programs.
 
+# License
+
+This software is released unter the terms of the MIT license. For further details inspect the
+[LICENSE](./LICENSE) file.
+
+Copyright (C) 2018 - 2025 Arne Goedeke
 Copyright (C) 2018 - 2025 DeusO GmbH
