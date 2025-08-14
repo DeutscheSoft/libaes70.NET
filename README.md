@@ -76,4 +76,5 @@ This software is released unter the terms of the MIT license. For further detail
 [LICENSE](./LICENSE) file.
 
 Copyright (C) 2018 - 2025 Arne Goedeke
+
 Copyright (C) 2018 - 2025 DeusO GmbH
