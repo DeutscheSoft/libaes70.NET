@@ -71,4 +71,4 @@ This repository contains both a visual studio solution for building the library 
 and example programs. Additionally the `Makefile` in the top-level directory can be used to build
 the same code using [Mono](https://www.mono-project.com/).
 
-Copyright (C) 2018 - DeusO GmbH
+Copyright (C) 2018 - 2025 DeusO GmbH
