@@ -71,6 +71,20 @@ basic use-cases of this library.
 This repository contains both a visual studio solution for building the library itself, all tests
 and example programs.
 
+## Testing
+
+The tests can be run using
+
+    dotnet test Projects/Tests
+
+Many tests require the `all_classes` example device from libaes70 and are skipped by default. In
+order to run them, start the device and pass its address in the environment variable
+`AES70_TEST_DEVICE_ALL_CLASSES`:
+
+    AES70_TEST_DEVICE_ALL_CLASSES=127.0.0.1:3000 dotnet test Projects/Tests
+
+The device needs to be reachable using both TCP and UDP on that port.
+
 # License
 
 This software is released unter the terms of the MIT license. For further details inspect the
