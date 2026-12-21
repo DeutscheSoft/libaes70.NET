@@ -426,12 +426,16 @@ namespace DeusO.AES70.Controller
             if (handler != null)
                 handler(this, e);
 
-            Dictionary<uint, PendingCommand> tmp;
+            List<PendingCommand> tmp;
 
             lock (pending_calls)
             {
-                tmp = new Dictionary<uint, PendingCommand>(pending_calls);
+                // fail both the commands which are awaiting a response and
+                // those which have not been sent, yet.
+                tmp = new List<PendingCommand>(pending_calls.Values);
+                tmp.AddRange(queued_commands);
                 pending_calls.Clear();
+                queued_commands.Clear();
                 if (retry_timer != null)
                 {
                     retry_timer.Dispose();
@@ -439,9 +443,9 @@ namespace DeusO.AES70.Controller
                 }
             }
 
-            foreach (var k in tmp)
+            foreach (PendingCommand entry in tmp)
             {
-                k.Value.source.SetException(e);
+                entry.source.SetException(e);
             }
         }
 
@@ -685,7 +689,13 @@ namespace DeusO.AES70.Controller
                 this.retry_interval = retry_interval;
                 this.command_limit = command_limit;
                 this.retry_limit = retry_limit;
-                this.retry_timer = new Timer(OnRetryCommands, this, 0, (int)retry_limit / 2);
+
+                if (this.retry_timer != null)
+                    this.retry_timer.Dispose();
+
+                // check twice per interval, but never use a period of zero
+                // since that would disable periodic signaling
+                this.retry_timer = new Timer(OnRetryCommands, this, 0, Math.Max(1, retry_interval / 2));
             }
         }
     }
