@@ -1,7 +1,8 @@
 # AES70.NET
 
 This repository contains a C# implementation of AES70-2018. It makes heavy use of the Task Parallel
-Library and `async`/`await`. It requires the .NET framework version 4.5 or higher.
+Library and `async`/`await`. The library targets .NET Standard 2.0, .NET Framework 4.7, .NET 6.0 and
+.NET 8.0. Building the tests requires the .NET 9.0 SDK.
 
 ## Introduction
 
