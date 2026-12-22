@@ -594,7 +594,7 @@ namespace DeusO.AES70.Controller
 
         /// <summary>
         /// Returns the task which creates the subscription for an event. It is the
-        /// same task <see cref="Subscribe" /> returned for the first handler.
+        /// same task <see cref="Subscribe(OcaEvent, EventHandler{Parameters}, EventHandler{NotificationError})" /> returned for the first handler.
         /// </summary>
         internal Task GetSubscription(OcaEvent ev)
         {

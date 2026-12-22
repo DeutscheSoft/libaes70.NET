@@ -361,7 +361,7 @@ namespace DeusO.AES70
         /// <summary>
         /// Send a message.
         /// </summary>
-        /// <param name="message"></param>
+        /// <param name="pdu"></param>
         public void SendMessage(PDUType pdu)
         {
             send_queue.Add(pdu);
@@ -491,11 +491,11 @@ namespace DeusO.AES70
             {
                 await connect_t;
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 client.Close();
                 client.Dispose();
-                throw e;
+                throw;
             }
 
             var connection = new TCPConnection(client);
