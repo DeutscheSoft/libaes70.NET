@@ -6,8 +6,6 @@
     <Nullable>disable</Nullable>
     <LangVersion>latest</LangVersion>
     <IsPackable>false</IsPackable>
-    <!-- SimpleEncodingTest.cs is generated and contains a Main() method -->
-    <GenerateProgramFile>false</GenerateProgramFile>
   </PropertyGroup>
 
   <ItemGroup>

@@ -95,7 +95,7 @@ namespace DeusO.AES70
             if (o == null || GetType() != o.GetType())
                 return false;
 
-            return data.Equals(data);
+            return data == ((OcaBitSet16)o).data;
         }
     }
 }

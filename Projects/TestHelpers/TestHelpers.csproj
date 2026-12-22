@@ -13,6 +13,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Include="..\..\src\lib\TestHelpers.cs" />
+    <Compile Include="..\..\src\lib\TestHelpers*.cs" />
   </ItemGroup>
 </Project>

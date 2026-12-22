@@ -251,11 +251,29 @@ namespace DeusO.AES70.Controller
         /// </summary>
         protected void RegisterPropertyChanged()
         {
+            // Errors are reported using the AsyncError event of the object.
+            RegisterPropertyChangedAsync();
+        }
+
+        /// <summary>
+        /// Like <see cref="RegisterPropertyChanged" />. The returned task completes
+        /// when the subscription exists in the device, or fails if the subscription
+        /// could not be created.
+        /// </summary>
+        protected Task RegisterPropertyChangedAsync()
+        {
             int count = System.Threading.Interlocked.Increment(ref HandlerCount);
-            if (count == 1 && this is OcaRootPropertiesBase)
+
+            if (!(this is OcaRootPropertiesBase))
+                return Task.FromResult(0);
+
+            if (count == 1)
             {
                 ((OcaRootBase)o).OcaPropertyChanged += this.OcaPropertyChangedHandler;
             }
+
+            // An earlier registration might still be waiting for its subscription.
+            return o.device.GetSubscription(new OcaEvent(o.ObjectNumber, new OcaEventID(1, 1)));
         }
 
         /// <summary>
@@ -331,12 +349,28 @@ namespace DeusO.AES70.Controller
         /// event.
         /// </summary>
         /// <returns>
-        /// Returns a list of Tasks, one for each property being updated.
+        /// Returns a list of Tasks. All properties have been updated when they are
+        /// completed.
         /// </returns>
         public virtual List<Task> SynchronizeAllProperties(HashSet<string> blacklist = null)
         {
-            RegisterPropertyChanged();
-            return FetchAllProperties(blacklist);
+            return new List<Task> { FetchAllPropertiesAfterSubscribing(RegisterPropertyChangedAsync(), blacklist) };
+        }
+
+        private async Task FetchAllPropertiesAfterSubscribing(Task subscription, HashSet<string> blacklist)
+        {
+            // Changes which happen after fetching a property but before the
+            // subscription exists would be lost.
+            try
+            {
+                await subscription;
+            }
+            catch (Exception)
+            {
+                // The values can still be fetched once. The error is reported
+                // using the AsyncError event of the object.
+            }
+            await Task.WhenAll(FetchAllProperties(blacklist));
         }
 
         /// <summary>

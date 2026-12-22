@@ -2,8 +2,7 @@
  * This file has been generated. Please do not modify
  * it directly.
  *
- *
- * Copyright 2017-2018 DeusO GmbH
+ * Copyright 2017-2026 DeusO GmbH
  */
 
 using System;
@@ -20,9 +19,6 @@ namespace DeusO.AES70
      *
      */
 
-
-    using OcaUint8 = System.Byte;
-
     using OcaBoolean = System.Boolean;
 
     using OcaInt8 = System.SByte;
@@ -32,6 +28,8 @@ namespace DeusO.AES70
     using OcaInt32 = System.Int32;
 
     using OcaInt64 = System.Int64;
+
+    using OcaUint8 = System.Byte;
 
     using OcaUint16 = System.UInt16;
 
@@ -49,10 +47,17 @@ namespace DeusO.AES70
 
     // using OcaBlob = System.Byte[];
 
+    // using OcaLongBlob = System.Byte[];
+
     // using OcaOrganizationID = byte[/* 3 */];
-    using OcaClassIDField = System.UInt16;
 
     // using OcaClassID = System.UInt16[];
+
+    using OcaID32 = System.UInt32;
+
+    using OcaWhen = OneOf.OneOf<OcaWhenPhysicalAbsolute, OcaWhenPhysicalRelative>;
+
+    using OcaMimeType = System.String;
 
     using OcaClassVersionNumber = System.UInt16;
 
@@ -60,15 +65,29 @@ namespace DeusO.AES70
 
     // using OcaNetworkHostID = System.Byte[];
 
-    // using OcaNamePath = System.String[];
+    // using OcaRolePath = System.String[];
 
     // using OcaONoPath = System.UInt32[];
 
-    using OcaParameterMask = OcaBitSet16;
+    // using OcaCounterSetID = System.Byte[];
 
-    using OcaPositionDescriptorFieldFlags = OcaBitSet16;
+    using OcaID16 = System.UInt16;
 
-    using OcaEventData = OcaEvent;
+    using OcaJsonValue = System.String;
+
+    using OcaParameterRecord = System.String;
+
+    using OcaAdaptationIdentifier = System.String;
+
+    using OcaUUID = System.String;
+
+    using OcaMediaTransportSessionID = System.UInt32;
+
+    using OcaMediaTransportSessionConnectionID = System.UInt32;
+
+    using OcaIOSessionHandle = System.UInt32;
+
+    using OcaLogSeverityLevel = System.Int32;
 
     using OcaLibVolID = System.UInt32;
 
@@ -96,29 +115,25 @@ namespace DeusO.AES70
 
     using OcaFrequency = System.Single;
 
-    using OcaFrequencyResponse = Dictionary<System.Single, System.Single>;
-
     using OcaPeriod = System.UInt32;
+
+    using OcaMediaStreamEndpointID = System.UInt32;
+
+    // using OcaAdaptationData = System.Byte[];
 
     using OcaTemperature = System.Single;
 
     using OcaProtoONo = System.UInt32;
 
-    using OcaProtoMember = System.UInt32;
-
     using OcaMatrixCoordinate = System.UInt16;
-
-    using OcaTaskGroupID = System.UInt16;
-
-    using OcaPTPSeconds = System.UInt64;
-
-    // using OcaLibVolData_Patch = OcaLibParamSetAssignment[];
 
     // using OcaLibVolData_Program = System.Byte[];
 
     // using OcaNetworkAddress = System.Byte[];
 
     // using OcaApplicationNetworkServiceID = System.Byte[];
+
+    // using OcaNetworkSystemInterfaceDescriptor = System.Byte[];
 
     using OcaSDPString = System.String;
 
@@ -141,6 +156,14 @@ namespace DeusO.AES70
     using OcaTimeNTP = System.UInt64;
 
     using OcaTimeOfDay = System.UInt64;
+
+    using OcaIP4Address = System.String;
+
+    using OcaIP4AddressAndPrefix = System.String;
+
+    using OcaIP6Address = System.String;
+
+    using OcaIP6AddressAndPrefix = System.String;
 
     /// <summary>
     /// Subclass of <see cref="System.Tuple" /> used
@@ -345,9 +368,6 @@ namespace DeusO.AES70
         }
     }
 
-
-
-
     /// <summary>
     /// Enum that describes all available base datatypes.
     /// </summary>
@@ -464,76 +484,131 @@ namespace DeusO.AES70
         }
     }
 
+    /// <summary>
+    /// Generic device states
+    /// </summary>
+    public enum OcaDeviceGenericState : byte
+    {
+        /// <summary>
+        /// Device is operating normally.
+        /// </summary>
+        NormalOperation = 0,
+        /// <summary>
+        /// Device is starting or restarting.
+        /// </summary>
+        Initializaing = 1,
+        /// <summary>
+        /// Device is installing firmware.
+        /// </summary>
+        Updating = 2,
+        /// <summary>
+        /// Device has encountered a terminal error and cannot continue to operate
+        /// normally without external intervention.
+        /// </summary>
+        Fault = 3,
+        /// <summary>
+        /// Base value for proprietary extensions
+        /// </summary>
+        ExpansionBase = 128,
+        _Min = 0,
+        _Max = 128,
+        _Invalid = 255,
+    };
 
     /// <summary>
-    /// Class authority identifier. Identifies the authority for a class's
-    /// definition.
+    /// This class contains functions for OCP1 encoding OcaDeviceGenericState.
     /// </summary>
-    public class OcaClassAuthorityID : OCP1.IDataType
+    public static class EncodersOcaDeviceGenericState
     {
-
         /// <summary>
-        /// Sentinel signifying an Authority ID
+        /// Returns the length in bytes of the OCP1 encoding of OcaDeviceGenericState.
         /// </summary>
-        public System.UInt16 Sentinel;
-
-        /// <summary>
-        /// Reserved, must be zero.
-        /// </summary>
-        public System.Byte Reserved;
-
-        /// <summary>
-        /// Authority's IEEE public Company ID (public CID) or IEEE Organizational
-        /// Unique Identifier (OUI), or the value zero, which signifies the
-        /// Authority of this AES70 standard.
-        /// </summary>
-        public byte[/* 3 */] OrganizationID;
-
-
-        /// <summary>
-        /// Default constructor. Leaves all properties uninitialized.
-        /// </summary>
-        public OcaClassAuthorityID() { }
-
-        /// <summary>
-        /// Initializes all properties to the given value.
-        /// </summary>
-        public OcaClassAuthorityID(System.UInt16 Sentinel, System.Byte Reserved, byte[/* 3 */] OrganizationID)
+        public static uint OCP1EncodedLength(OcaDeviceGenericState v)
         {
-            this.Sentinel = Sentinel;
-            this.Reserved = Reserved;
-            this.OrganizationID = OrganizationID;
+            return 1;
         }
 
         /// <summary>
-        /// Decode one instance of <see cref='OcaClassAuthorityID' />.
+        /// Decoder function for Enum OcaDeviceGenericState. If the decoded value is not in
+        /// the valid range for the given enum, v is set to OcaDeviceGenericState._Invalid.
         /// </summary>
-        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
-                                      out OcaClassAuthorityID v)
+        public static uint OCP1Decode(byte[] buffer, uint pos, out OcaDeviceGenericState v)
         {
-            System.UInt16 Sentinel;
-            System.Byte Reserved;
-            byte[/* 3 */] OrganizationID;
-            pos = OCP1.DecodeUInt16(buffer, pos, out Sentinel);
-            pos = OCP1.DecodeUInt8(buffer, pos, out Reserved);
-            pos = OCP1.DecodeBlobFixedLen(buffer, pos, out OrganizationID, 3);
-            v = new OcaClassAuthorityID(Sentinel, Reserved, OrganizationID);
+            byte tmp;
+            pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+            if (tmp >= (byte)OcaDeviceGenericState._Min && tmp <= (byte)OcaDeviceGenericState._Max)
+                v = (OcaDeviceGenericState)tmp;
+            else
+                v = OcaDeviceGenericState._Invalid;
+
             return pos;
         }
 
         /// <summary>
-        /// Returns the length of the encoding of <see cref='OcaClassAuthorityID' />.
+        /// Encoder function for Enum OcaDeviceGenericState.
+        /// </summary>
+        public static uint OCP1Encode(byte[] buffer, uint pos, OcaDeviceGenericState v)
+        {
+            return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+        }
+    }
+
+    /// <summary>
+    /// Operating state of device: generic state + device-specific details
+    /// </summary>
+    public class OcaDeviceOperationalState : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Generic device state
+        /// </summary>
+        public OcaDeviceGenericState Generic;
+
+        /// <summary>
+        /// Device-specific state details (optional)
+        /// </summary>
+        public System.Byte[] Details;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaDeviceOperationalState() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaDeviceOperationalState(OcaDeviceGenericState Generic, System.Byte[] Details)
+        {
+            this.Generic = Generic;
+            this.Details = Details;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaDeviceOperationalState' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaDeviceOperationalState v)
+        {
+            OcaDeviceGenericState Generic;
+            System.Byte[] Details;
+            pos = EncodersOcaDeviceGenericState.OCP1Decode(buffer, pos, out Generic);
+            pos = OCP1.DecodeBlob(buffer, pos, out Details);
+            v = new OcaDeviceOperationalState(Generic, Details);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaDeviceOperationalState' />.
         /// </summary>
         public uint OCP1EncodedLength()
         {
             uint bytes = 0;
-            bytes += 2;
             bytes += 1;
-            bytes += OCP1.EncodedLengthBlobFixedLen(OrganizationID, 3);
+            bytes += OCP1.EncodedLengthBlob(Details);
             return bytes;
         }
 
-        public static uint OCP1EncodedLength(OcaClassAuthorityID v)
+        public static uint OCP1EncodedLength(OcaDeviceOperationalState v)
         {
             return v.OCP1EncodedLength();
         }
@@ -543,20 +618,19 @@ namespace DeusO.AES70
         /// </summary>
         public uint OCP1Encode(System.Byte[] buffer, uint pos)
         {
-            pos = OCP1.EncodeUInt16(buffer, pos, Sentinel);
-            pos = OCP1.EncodeUInt8(buffer, pos, Reserved);
-            pos = OCP1.EncodeBlobFixedLen(buffer, pos, OrganizationID, 3);
+            pos = EncodersOcaDeviceGenericState.OCP1Encode(buffer, pos, Generic);
+            pos = OCP1.EncodeBlob(buffer, pos, Details);
             return pos;
         }
 
-        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaClassAuthorityID v)
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaDeviceOperationalState v)
         {
             return v.OCP1Encode(buffer, pos);
         }
 
         /// <summary>
         /// Checks equality. Returns <c>true</c> if <c>o</c> is
-        /// also of class <see cref='OcaClassAuthorityID' /> and all their properties
+        /// also of class <see cref='OcaDeviceOperationalState' /> and all their properties
         /// are equal.
         /// </summary>
         public override bool Equals(Object o)
@@ -564,22 +638,20 @@ namespace DeusO.AES70
             if (o == null || GetType() != o.GetType())
                 return false;
 
-            OcaClassAuthorityID tmp = (OcaClassAuthorityID)o;
+            OcaDeviceOperationalState tmp = (OcaDeviceOperationalState)o;
 
-            return Sentinel.Equals(tmp.Sentinel) && Reserved.Equals(tmp.Reserved) && OrganizationID.Equals(tmp.OrganizationID);
+            return ContentComparer.AreEqual(Generic, tmp.Generic) && ContentComparer.AreEqual(Details, tmp.Details);
         }
 
         /// <summary>
         /// Returns a hash value for this object. This method
-        /// is compatible with <see cref='OcaClassAuthorityID.Equals(Object)' />.
+        /// is compatible with <see cref='OcaDeviceOperationalState.Equals(Object)' />.
         /// </summary>
         public override int GetHashCode()
         {
-            return Sentinel.GetHashCode() ^ Reserved.GetHashCode() ^ OrganizationID.GetHashCode();
+            return ContentComparer.HashCode(Generic) ^ ContentComparer.HashCode(Details);
         }
-
     }
-
 
     /// <summary>
     /// Enumeration (16-bit) for of software &amp; firmware components in the
@@ -635,10 +707,9 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
-    /// Representation of a version number of a (hardware/software) component
-    /// of a device in the form of Major.Minor.Build (e.g. 1.0.123).
+    /// Representation of a version number of a (hardware/software) component of
+    /// a device in the form of Major.Minor.Build (e.g. 1.0.123).
     /// </summary>
     public struct OcaVersion : OCP1.IDataType
     {
@@ -663,8 +734,6 @@ namespace DeusO.AES70
         /// The component.
         /// </summary>
         public OcaComponent Component;
-
-
 
         /// <summary>
         /// Initializes all properties to the given value.
@@ -737,7 +806,7 @@ namespace DeusO.AES70
 
             OcaVersion tmp = (OcaVersion)o;
 
-            return Major.Equals(tmp.Major) && Minor.Equals(tmp.Minor) && Build.Equals(tmp.Build) && Component.Equals(tmp.Component);
+            return ContentComparer.AreEqual(Major, tmp.Major) && ContentComparer.AreEqual(Minor, tmp.Minor) && ContentComparer.AreEqual(Build, tmp.Build) && ContentComparer.AreEqual(Component, tmp.Component);
         }
 
         /// <summary>
@@ -746,11 +815,1224 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return Major.GetHashCode() ^ Minor.GetHashCode() ^ Build.GetHashCode() ^ Component.GetHashCode();
+            return ContentComparer.HashCode(Major) ^ ContentComparer.HashCode(Minor) ^ ContentComparer.HashCode(Build) ^ ContentComparer.HashCode(Component);
         }
-
     }
 
+    /// <summary>
+    /// Types of executable - program or commandset
+    /// </summary>
+    public enum OcaExecutableType : byte
+    {
+        /// <summary>
+        /// Executable type is undefined.
+        /// </summary>
+        Undefined = 0,
+        /// <summary>
+        /// Executable is a Program.
+        /// </summary>
+        Program = 1,
+        /// <summary>
+        /// Executable is a Commandset.
+        /// </summary>
+        Commandset = 2,
+        _Min = 0,
+        _Max = 2,
+        _Invalid = 255,
+    };
+
+    /// <summary>
+    /// This class contains functions for OCP1 encoding OcaExecutableType.
+    /// </summary>
+    public static class EncodersOcaExecutableType
+    {
+        /// <summary>
+        /// Returns the length in bytes of the OCP1 encoding of OcaExecutableType.
+        /// </summary>
+        public static uint OCP1EncodedLength(OcaExecutableType v)
+        {
+            return 1;
+        }
+
+        /// <summary>
+        /// Decoder function for Enum OcaExecutableType. If the decoded value is not in
+        /// the valid range for the given enum, v is set to OcaExecutableType._Invalid.
+        /// </summary>
+        public static uint OCP1Decode(byte[] buffer, uint pos, out OcaExecutableType v)
+        {
+            byte tmp;
+            pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+            if (tmp >= (byte)OcaExecutableType._Min && tmp <= (byte)OcaExecutableType._Max)
+                v = (OcaExecutableType)tmp;
+            else
+                v = OcaExecutableType._Invalid;
+
+            return pos;
+        }
+
+        /// <summary>
+        /// Encoder function for Enum OcaExecutableType.
+        /// </summary>
+        public static uint OCP1Encode(byte[] buffer, uint pos, OcaExecutableType v)
+        {
+            return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+        }
+    }
+
+    /// <summary>
+    /// Types of run queue item disposition
+    /// </summary>
+    public enum OcaJobDisposition : byte
+    {
+        /// <summary>
+        /// Task Scheduler has successfully started the Executable.
+        /// </summary>
+        RunStarted = 1,
+        /// <summary>
+        /// Controller explicitly deleted he queue item using the
+        /// DeleteRunQueueItem() or ClearRunQueue() method.
+        /// </summary>
+        ItemDeleted = 2,
+        /// <summary>
+        /// Executable could not start because designated Task was busy or no free
+        /// Task was available.
+        /// </summary>
+        FailedToStart_TaskNotAvailable = 3,
+        /// <summary>
+        /// Executable could not start because designated Task was incompatible with
+        /// the given Program or Commandset, or the requested RunMode was not
+        /// supported.
+        /// </summary>
+        FailedToStart_TaskNotCompatible = 4,
+        /// <summary>
+        /// Executable could not start because a required Device resource was
+        /// unavailable.
+        /// </summary>
+        FailedToStart_ResourceUnavailable = 5,
+        /// <summary>
+        /// Executable could not start because of a Device error.
+        /// </summary>
+        FailedToStart_DeviceError = 6,
+        _Min = 1,
+        _Max = 6,
+        _Invalid = 255,
+    };
+
+    /// <summary>
+    /// This class contains functions for OCP1 encoding OcaJobDisposition.
+    /// </summary>
+    public static class EncodersOcaJobDisposition
+    {
+        /// <summary>
+        /// Returns the length in bytes of the OCP1 encoding of OcaJobDisposition.
+        /// </summary>
+        public static uint OCP1EncodedLength(OcaJobDisposition v)
+        {
+            return 1;
+        }
+
+        /// <summary>
+        /// Decoder function for Enum OcaJobDisposition. If the decoded value is not in
+        /// the valid range for the given enum, v is set to OcaJobDisposition._Invalid.
+        /// </summary>
+        public static uint OCP1Decode(byte[] buffer, uint pos, out OcaJobDisposition v)
+        {
+            byte tmp;
+            pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+            if (tmp >= (byte)OcaJobDisposition._Min && tmp <= (byte)OcaJobDisposition._Max)
+                v = (OcaJobDisposition)tmp;
+            else
+                v = OcaJobDisposition._Invalid;
+
+            return pos;
+        }
+
+        /// <summary>
+        /// Encoder function for Enum OcaJobDisposition.
+        /// </summary>
+        public static uint OCP1Encode(byte[] buffer, uint pos, OcaJobDisposition v)
+        {
+            return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+        }
+    }
+
+    /// <summary>
+    /// Two-bit bitset that specifies run mode: Bit 1: ExecutionOrder 0 =
+    /// sequential, 1 = arbitrary // execution order of steps Bit 2:
+    /// RollBackOnError 0 = no rollback, 1 = rollback Thus, the RunMode value
+    /// for simple sequential execution with no rollback mechanism shall be
+    /// 0b00.
+    /// </summary>
+    public class OcaProgramRunMode : OcaBitSet16
+    {
+        public OcaProgramRunMode() : base()
+        {
+        }
+
+        public OcaProgramRunMode(ushort data) : base(data)
+        {
+        }
+
+        /// <summary>
+        /// 0 =&gt; Program steps (e.g. commands) shall be executed in given
+        /// sequence. 1 =&gt; Program steps may be executed nonsequentially, perhaps
+        /// even in parallel.
+        /// </summary>
+        public bool ExecutionOrder
+        {
+            get
+            {
+                return this[0];
+            }
+            set
+            {
+                this[0] = value;
+            }
+        }
+
+        /// <summary>
+        /// 0 -&gt; Device shall leave partial results in place after an error halt.
+        /// 1 -&gt; Device shall undo partial results after an error halt.
+        /// </summary>
+        public bool RollbackOnError
+        {
+            get
+            {
+                return this[1];
+            }
+            set
+            {
+                this[1] = value;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Absolute or relative time. Time values in PTP presentation format with
+    /// added sign. - 48 bit integer seconds - 32 bit integer nanoseconds -
+    /// boolean sign (positive=TRUE) field. Absolute times are always positive.
+    /// Relative times may be positive or negative.
+    /// </summary>
+    public struct OcaTime : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// TRUE if and only if time value is negative. Absolute times are always
+        /// positive.
+        /// </summary>
+        public System.Boolean Negative;
+
+        /// <summary>
+        /// 64-bit integer whose value shall not exceed that of an unsigned 48 bit
+        /// integer.
+        /// </summary>
+        public System.UInt64 Seconds;
+
+        /// <summary>
+        /// 32 bits of nanoseconds
+        /// </summary>
+        public System.UInt32 Nanoseconds;
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaTime(System.Boolean Negative, System.UInt64 Seconds, System.UInt32 Nanoseconds)
+        {
+            this.Negative = Negative;
+            this.Seconds = Seconds;
+            this.Nanoseconds = Nanoseconds;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaTime' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaTime v)
+        {
+            System.Boolean Negative;
+            System.UInt64 Seconds;
+            System.UInt32 Nanoseconds;
+            pos = OCP1.DecodeBoolean(buffer, pos, out Negative);
+            pos = OCP1.DecodeUInt64(buffer, pos, out Seconds);
+            pos = OCP1.DecodeUInt32(buffer, pos, out Nanoseconds);
+            v = new OcaTime(Negative, Seconds, Nanoseconds);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaTime' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            return 13;
+        }
+
+        public static uint OCP1EncodedLength(OcaTime v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeBoolean(buffer, pos, Negative);
+            pos = OCP1.EncodeUInt64(buffer, pos, Seconds);
+            pos = OCP1.EncodeUInt32(buffer, pos, Nanoseconds);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaTime v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaTime' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaTime tmp = (OcaTime)o;
+
+            return ContentComparer.AreEqual(Negative, tmp.Negative) && ContentComparer.AreEqual(Seconds, tmp.Seconds) && ContentComparer.AreEqual(Nanoseconds, tmp.Nanoseconds);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaTime.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(Negative) ^ ContentComparer.HashCode(Seconds) ^ ContentComparer.HashCode(Nanoseconds);
+        }
+    }
+
+    /// <summary>
+    /// Absolute physical time.
+    /// </summary>
+    public class OcaWhenPhysicalAbsolute : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// ONo of an OcaTimeSource object or zero to use device time - 4 bytes
+        /// </summary>
+        public System.UInt32 TimeRefONo;
+
+        /// <summary>
+        /// Absolute physical time.
+        /// </summary>
+        public OcaTime Value;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaWhenPhysicalAbsolute() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaWhenPhysicalAbsolute(System.UInt32 TimeRefONo, OcaTime Value)
+        {
+            this.TimeRefONo = TimeRefONo;
+            this.Value = Value;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaWhenPhysicalAbsolute' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaWhenPhysicalAbsolute v)
+        {
+            System.UInt32 TimeRefONo;
+            OcaTime Value;
+            pos = OCP1.DecodeUInt32(buffer, pos, out TimeRefONo);
+            pos = OcaTime.OCP1Decode(buffer, pos, out Value);
+            v = new OcaWhenPhysicalAbsolute(TimeRefONo, Value);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaWhenPhysicalAbsolute' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            return 17;
+        }
+
+        public static uint OCP1EncodedLength(OcaWhenPhysicalAbsolute v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeUInt32(buffer, pos, TimeRefONo);
+            pos = Value.OCP1Encode(buffer, pos);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaWhenPhysicalAbsolute v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaWhenPhysicalAbsolute' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaWhenPhysicalAbsolute tmp = (OcaWhenPhysicalAbsolute)o;
+
+            return ContentComparer.AreEqual(TimeRefONo, tmp.TimeRefONo) && ContentComparer.AreEqual(Value, tmp.Value);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaWhenPhysicalAbsolute.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(TimeRefONo) ^ ContentComparer.HashCode(Value);
+        }
+    }
+
+    /// <summary>
+    /// Physical time relative to time of method call.
+    /// </summary>
+    public class OcaWhenPhysicalRelative : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// ONo of an OcaTimeSource object or zero to use device time
+        /// </summary>
+        public System.UInt32 TimeRefONo;
+
+        /// <summary>
+        /// Time relative to time when method using this datatype was called
+        /// </summary>
+        public OcaTime Value;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaWhenPhysicalRelative() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaWhenPhysicalRelative(System.UInt32 TimeRefONo, OcaTime Value)
+        {
+            this.TimeRefONo = TimeRefONo;
+            this.Value = Value;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaWhenPhysicalRelative' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaWhenPhysicalRelative v)
+        {
+            System.UInt32 TimeRefONo;
+            OcaTime Value;
+            pos = OCP1.DecodeUInt32(buffer, pos, out TimeRefONo);
+            pos = OcaTime.OCP1Decode(buffer, pos, out Value);
+            v = new OcaWhenPhysicalRelative(TimeRefONo, Value);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaWhenPhysicalRelative' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            return 17;
+        }
+
+        public static uint OCP1EncodedLength(OcaWhenPhysicalRelative v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeUInt32(buffer, pos, TimeRefONo);
+            pos = Value.OCP1Encode(buffer, pos);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaWhenPhysicalRelative v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaWhenPhysicalRelative' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaWhenPhysicalRelative tmp = (OcaWhenPhysicalRelative)o;
+
+            return ContentComparer.AreEqual(TimeRefONo, tmp.TimeRefONo) && ContentComparer.AreEqual(Value, tmp.Value);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaWhenPhysicalRelative.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(TimeRefONo) ^ ContentComparer.HashCode(Value);
+        }
+    }
+
+    /// <summary>
+    /// An item of the Job Queue in OcaTaskAgentManager.
+    /// </summary>
+    public class OcaJobQueueItem : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// ID of this queue item.
+        /// </summary>
+        public System.UInt32 ID;
+
+        /// <summary>
+        /// ONo of Executable to run
+        /// </summary>
+        public System.UInt32 ProgramONo;
+
+        /// <summary>
+        /// Run mode
+        /// </summary>
+        public OcaProgramRunMode RunMode;
+
+        /// <summary>
+        /// Run parameters to use
+        /// </summary>
+        public System.Byte[] RunParameters;
+
+        /// <summary>
+        /// When to run the Task
+        /// </summary>
+        public OneOf.OneOf<OcaWhenPhysicalAbsolute, OcaWhenPhysicalRelative> RunWhen;
+
+        /// <summary>
+        /// Where to run the Task. Special values are as follows: 0 do not run 1 run
+        /// on any available task in the scheduler's task list 2-4095 reserved
+        /// 4096-up Value of ONo of OcaTaskAgent to use
+        /// </summary>
+        public System.UInt32 RunWhere;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaJobQueueItem() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaJobQueueItem(System.UInt32 ID, System.UInt32 ProgramONo, OcaProgramRunMode RunMode, System.Byte[] RunParameters, OneOf.OneOf<OcaWhenPhysicalAbsolute, OcaWhenPhysicalRelative> RunWhen, System.UInt32 RunWhere)
+        {
+            this.ID = ID;
+            this.ProgramONo = ProgramONo;
+            this.RunMode = RunMode;
+            this.RunParameters = RunParameters;
+            this.RunWhen = RunWhen;
+            this.RunWhere = RunWhere;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaJobQueueItem' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaJobQueueItem v)
+        {
+            System.UInt32 ID;
+            System.UInt32 ProgramONo;
+            OcaProgramRunMode RunMode;
+            System.Byte[] RunParameters;
+            OneOf.OneOf<OcaWhenPhysicalAbsolute, OcaWhenPhysicalRelative> RunWhen;
+            System.UInt32 RunWhere;
+            pos = OCP1.DecodeUInt32(buffer, pos, out ID);
+            pos = OCP1.DecodeUInt32(buffer, pos, out ProgramONo);
+            pos = OCP1.DecodeBitSet16<OcaProgramRunMode>(buffer, pos, out RunMode);
+            pos = OCP1.DecodeBlob(buffer, pos, out RunParameters);
+            pos = OCP1.DecodeVariant<OcaWhenPhysicalAbsolute, OcaWhenPhysicalRelative>(buffer, pos, out RunWhen, OcaWhenPhysicalAbsolute.OCP1Decode, OcaWhenPhysicalRelative.OCP1Decode);
+            pos = OCP1.DecodeUInt32(buffer, pos, out RunWhere);
+            v = new OcaJobQueueItem(ID, ProgramONo, RunMode, RunParameters, RunWhen, RunWhere);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaJobQueueItem' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += 4;
+            bytes += 4;
+            bytes += 2;
+            bytes += OCP1.EncodedLengthBlob(RunParameters);
+            bytes += OCP1.EncodedLengthVariant<OcaWhenPhysicalAbsolute, OcaWhenPhysicalRelative>(RunWhen, OcaWhenPhysicalAbsolute.OCP1EncodedLength, OcaWhenPhysicalRelative.OCP1EncodedLength);
+            bytes += 4;
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaJobQueueItem v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeUInt32(buffer, pos, ID);
+            pos = OCP1.EncodeUInt32(buffer, pos, ProgramONo);
+            pos = OCP1.EncodeBitSet16<OcaProgramRunMode>(buffer, pos, RunMode);
+            pos = OCP1.EncodeBlob(buffer, pos, RunParameters);
+            pos = OCP1.EncodeVariant<OcaWhenPhysicalAbsolute, OcaWhenPhysicalRelative>(buffer, pos, RunWhen, OcaWhenPhysicalAbsolute.OCP1Encoder, OcaWhenPhysicalRelative.OCP1Encoder);
+            pos = OCP1.EncodeUInt32(buffer, pos, RunWhere);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaJobQueueItem v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaJobQueueItem' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaJobQueueItem tmp = (OcaJobQueueItem)o;
+
+            return ContentComparer.AreEqual(ID, tmp.ID) && ContentComparer.AreEqual(ProgramONo, tmp.ProgramONo) && ContentComparer.AreEqual(RunMode, tmp.RunMode) && ContentComparer.AreEqual(RunParameters, tmp.RunParameters) && ContentComparer.AreEqual(RunWhen, tmp.RunWhen) && ContentComparer.AreEqual(RunWhere, tmp.RunWhere);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaJobQueueItem.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(ID) ^ ContentComparer.HashCode(ProgramONo) ^ ContentComparer.HashCode(RunMode) ^ ContentComparer.HashCode(RunParameters) ^ ContentComparer.HashCode(RunWhen) ^ ContentComparer.HashCode(RunWhere);
+        }
+    }
+
+    /// <summary>
+    /// Reasons why a Commandset terminated
+    /// </summary>
+    public enum OcaGenericEndState : byte
+    {
+        /// <summary>
+        /// Commandset terminated normally
+        /// </summary>
+        CompletedNormally = 1,
+        /// <summary>
+        /// Commandset terminated in an orderly but exceptional manner.
+        /// </summary>
+        CompletedAbnormally = 2,
+        /// <summary>
+        /// Commandset execution was interrupted by controller action and did not
+        /// complete.
+        /// </summary>
+        Interrupted = 3,
+        /// <summary>
+        /// Commandset encountered an error and did not complete.
+        /// </summary>
+        Failed = 4,
+        _Min = 1,
+        _Max = 4,
+        _Invalid = 255,
+    };
+
+    /// <summary>
+    /// This class contains functions for OCP1 encoding OcaGenericEndState.
+    /// </summary>
+    public static class EncodersOcaGenericEndState
+    {
+        /// <summary>
+        /// Returns the length in bytes of the OCP1 encoding of OcaGenericEndState.
+        /// </summary>
+        public static uint OCP1EncodedLength(OcaGenericEndState v)
+        {
+            return 1;
+        }
+
+        /// <summary>
+        /// Decoder function for Enum OcaGenericEndState. If the decoded value is not in
+        /// the valid range for the given enum, v is set to OcaGenericEndState._Invalid.
+        /// </summary>
+        public static uint OCP1Decode(byte[] buffer, uint pos, out OcaGenericEndState v)
+        {
+            byte tmp;
+            pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+            if (tmp >= (byte)OcaGenericEndState._Min && tmp <= (byte)OcaGenericEndState._Max)
+                v = (OcaGenericEndState)tmp;
+            else
+                v = OcaGenericEndState._Invalid;
+
+            return pos;
+        }
+
+        /// <summary>
+        /// Encoder function for Enum OcaGenericEndState.
+        /// </summary>
+        public static uint OCP1Encode(byte[] buffer, uint pos, OcaGenericEndState v)
+        {
+            return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+        }
+    }
+
+    /// <summary>
+    /// OcaBlob with ancillary field that shall specify the MIME type of the
+    /// OcaBlob's content.
+    /// </summary>
+    public class OcaTypedBlob : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// MIME type of the content of the Content field.
+        /// </summary>
+        public System.String ContentType;
+
+        /// <summary>
+        /// OcaBlob whose payload has the format specified by the ContentType field.
+        /// </summary>
+        public System.Byte[] Content;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaTypedBlob() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaTypedBlob(System.String ContentType, System.Byte[] Content)
+        {
+            this.ContentType = ContentType;
+            this.Content = Content;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaTypedBlob' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaTypedBlob v)
+        {
+            System.String ContentType;
+            System.Byte[] Content;
+            pos = OCP1.DecodeString(buffer, pos, out ContentType);
+            pos = OCP1.DecodeBlob(buffer, pos, out Content);
+            v = new OcaTypedBlob(ContentType, Content);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaTypedBlob' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += OCP1.EncodedLengthString(ContentType);
+            bytes += OCP1.EncodedLengthBlob(Content);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaTypedBlob v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeString(buffer, pos, ContentType);
+            pos = OCP1.EncodeBlob(buffer, pos, Content);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaTypedBlob v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaTypedBlob' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaTypedBlob tmp = (OcaTypedBlob)o;
+
+            return ContentComparer.AreEqual(ContentType, tmp.ContentType) && ContentComparer.AreEqual(Content, tmp.Content);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaTypedBlob.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(ContentType) ^ ContentComparer.HashCode(Content);
+        }
+    }
+
+    /// <summary>
+    /// Execution result of a Program.
+    /// </summary>
+    public class OcaProgramResult : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Completed normally, completed abnormally, aborted, or failed
+        /// </summary>
+        public OcaGenericEndState EndState;
+
+        /// <summary>
+        /// Program-specific return info - may be null.
+        /// </summary>
+        public OcaTypedBlob[] Data;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaProgramResult() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaProgramResult(OcaGenericEndState EndState, OcaTypedBlob[] Data)
+        {
+            this.EndState = EndState;
+            this.Data = Data;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaProgramResult' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaProgramResult v)
+        {
+            OcaGenericEndState EndState;
+            OcaTypedBlob[] Data;
+            pos = EncodersOcaGenericEndState.OCP1Decode(buffer, pos, out EndState);
+            pos = OCP1.DecodeArray<OcaTypedBlob>(buffer, pos, out Data, OcaTypedBlob.OCP1Decode);
+            v = new OcaProgramResult(EndState, Data);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaProgramResult' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += 1;
+            bytes += OCP1.EncodedLengthArray<OcaTypedBlob>(Data, OcaTypedBlob.OCP1EncodedLength);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaProgramResult v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = EncodersOcaGenericEndState.OCP1Encode(buffer, pos, EndState);
+            pos = OCP1.EncodeArray<OcaTypedBlob>(buffer, pos, Data, OcaTypedBlob.OCP1Encoder);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaProgramResult v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaProgramResult' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaProgramResult tmp = (OcaProgramResult)o;
+
+            return ContentComparer.AreEqual(EndState, tmp.EndState) && ContentComparer.AreEqual(Data, tmp.Data);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaProgramResult.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(EndState) ^ ContentComparer.HashCode(Data);
+        }
+    }
+
+    /// <summary>
+    /// Execution result of a Command in a Commandset.
+    /// </summary>
+    public class OcaCommandResult : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Status code returned by command method. nb This field replaces the
+        /// previous field EndState as of AES70-2024.
+        /// </summary>
+        public OcaStatus Status;
+
+        /// <summary>
+        /// Command-specific return info - may be null. nb Datatype changed from
+        /// OcaBlob to OcaList&lt;OcaLongBlob&gt; in AES70-2024.
+        /// </summary>
+        public System.Byte[][] Data;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaCommandResult() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaCommandResult(OcaStatus Status, System.Byte[][] Data)
+        {
+            this.Status = Status;
+            this.Data = Data;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaCommandResult' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaCommandResult v)
+        {
+            OcaStatus Status;
+            System.Byte[][] Data;
+            pos = EncodersOcaStatus.OCP1Decode(buffer, pos, out Status);
+            pos = OCP1.DecodeArray<System.Byte[]>(buffer, pos, out Data, OCP1.DecodeLongBlob);
+            v = new OcaCommandResult(Status, Data);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaCommandResult' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += 1;
+            bytes += OCP1.EncodedLengthArray<System.Byte[]>(Data, OCP1.EncodedLengthLongBlob);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaCommandResult v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = EncodersOcaStatus.OCP1Encode(buffer, pos, Status);
+            pos = OCP1.EncodeArray<System.Byte[]>(buffer, pos, Data, OCP1.EncodeLongBlob);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaCommandResult v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaCommandResult' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaCommandResult tmp = (OcaCommandResult)o;
+
+            return ContentComparer.AreEqual(Status, tmp.Status) && ContentComparer.AreEqual(Data, tmp.Data);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaCommandResult.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(Status) ^ ContentComparer.HashCode(Data);
+        }
+    }
+
+    /// <summary>
+    /// Execution result of a Commandset
+    /// </summary>
+    public class OcaCommandSetResult : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Completed normally, completed abnormally, aborted, or failed
+        /// </summary>
+        public OcaGenericEndState EndState;
+
+        /// <summary>
+        /// One entry per (successfully or unsuccessfully) executed command.
+        /// Unexecuted commands are not in the list.
+        /// </summary>
+        public OcaCommandResult[] CommandResults;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaCommandSetResult() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaCommandSetResult(OcaGenericEndState EndState, OcaCommandResult[] CommandResults)
+        {
+            this.EndState = EndState;
+            this.CommandResults = CommandResults;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaCommandSetResult' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaCommandSetResult v)
+        {
+            OcaGenericEndState EndState;
+            OcaCommandResult[] CommandResults;
+            pos = EncodersOcaGenericEndState.OCP1Decode(buffer, pos, out EndState);
+            pos = OCP1.DecodeArray<OcaCommandResult>(buffer, pos, out CommandResults, OcaCommandResult.OCP1Decode);
+            v = new OcaCommandSetResult(EndState, CommandResults);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaCommandSetResult' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += 1;
+            bytes += OCP1.EncodedLengthArray<OcaCommandResult>(CommandResults, OcaCommandResult.OCP1EncodedLength);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaCommandSetResult v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = EncodersOcaGenericEndState.OCP1Encode(buffer, pos, EndState);
+            pos = OCP1.EncodeArray<OcaCommandResult>(buffer, pos, CommandResults, OcaCommandResult.OCP1Encoder);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaCommandSetResult v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaCommandSetResult' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaCommandSetResult tmp = (OcaCommandSetResult)o;
+
+            return ContentComparer.AreEqual(EndState, tmp.EndState) && ContentComparer.AreEqual(CommandResults, tmp.CommandResults);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaCommandSetResult.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(EndState) ^ ContentComparer.HashCode(CommandResults);
+        }
+    }
+
+    /// <summary>
+    /// Security types for stream endpoints
+    /// </summary>
+    public enum OcaSecurityType : byte
+    {
+        /// <summary>
+        /// No security
+        /// </summary>
+        None = 0,
+        /// <summary>
+        /// Default security type for the current context
+        /// </summary>
+        Default = 1,
+        _Min = 0,
+        _Max = 1,
+        _Invalid = 255,
+    };
+
+    /// <summary>
+    /// This class contains functions for OCP1 encoding OcaSecurityType.
+    /// </summary>
+    public static class EncodersOcaSecurityType
+    {
+        /// <summary>
+        /// Returns the length in bytes of the OCP1 encoding of OcaSecurityType.
+        /// </summary>
+        public static uint OCP1EncodedLength(OcaSecurityType v)
+        {
+            return 1;
+        }
+
+        /// <summary>
+        /// Decoder function for Enum OcaSecurityType. If the decoded value is not in
+        /// the valid range for the given enum, v is set to OcaSecurityType._Invalid.
+        /// </summary>
+        public static uint OCP1Decode(byte[] buffer, uint pos, out OcaSecurityType v)
+        {
+            byte tmp;
+            pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+            if (tmp >= (byte)OcaSecurityType._Min && tmp <= (byte)OcaSecurityType._Max)
+                v = (OcaSecurityType)tmp;
+            else
+                v = OcaSecurityType._Invalid;
+
+            return pos;
+        }
+
+        /// <summary>
+        /// Encoder function for Enum OcaSecurityType.
+        /// </summary>
+        public static uint OCP1Encode(byte[] buffer, uint pos, OcaSecurityType v)
+        {
+            return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+        }
+    }
+
+    /// <summary>
+    /// Lock state of object
+    /// </summary>
+    public enum OcaLockState : byte
+    {
+        /// <summary>
+        /// Not locked
+        /// </summary>
+        NoLock = 0,
+        /// <summary>
+        /// Others may read but not write. Lockholder may write.
+        /// </summary>
+        LockNoWrite = 1,
+        /// <summary>
+        /// No one except lockholder may read or write.
+        /// </summary>
+        LockNoReadWrite = 2,
+        _Min = 0,
+        _Max = 2,
+        _Invalid = 255,
+    };
+
+    /// <summary>
+    /// This class contains functions for OCP1 encoding OcaLockState.
+    /// </summary>
+    public static class EncodersOcaLockState
+    {
+        /// <summary>
+        /// Returns the length in bytes of the OCP1 encoding of OcaLockState.
+        /// </summary>
+        public static uint OCP1EncodedLength(OcaLockState v)
+        {
+            return 1;
+        }
+
+        /// <summary>
+        /// Decoder function for Enum OcaLockState. If the decoded value is not in
+        /// the valid range for the given enum, v is set to OcaLockState._Invalid.
+        /// </summary>
+        public static uint OCP1Decode(byte[] buffer, uint pos, out OcaLockState v)
+        {
+            byte tmp;
+            pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+            if (tmp >= (byte)OcaLockState._Min && tmp <= (byte)OcaLockState._Max)
+                v = (OcaLockState)tmp;
+            else
+                v = OcaLockState._Invalid;
+
+            return pos;
+        }
+
+        /// <summary>
+        /// Encoder function for Enum OcaLockState.
+        /// </summary>
+        public static uint OCP1Encode(byte[] buffer, uint pos, OcaLockState v)
+        {
+            return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+        }
+    }
 
     /// <summary>
     /// This was not documented in the OCA standard.
@@ -767,7 +2049,6 @@ namespace DeusO.AES70
         /// Version number of the class.
         /// </summary>
         public System.UInt16 ClassVersion;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -840,7 +2121,7 @@ namespace DeusO.AES70
 
             OcaClassIdentification tmp = (OcaClassIdentification)o;
 
-            return ClassID.Equals(tmp.ClassID) && ClassVersion.Equals(tmp.ClassVersion);
+            return ContentComparer.AreEqual(ClassID, tmp.ClassID) && ContentComparer.AreEqual(ClassVersion, tmp.ClassVersion);
         }
 
         /// <summary>
@@ -849,9 +2130,8 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return ClassID.GetHashCode() ^ ClassVersion.GetHashCode();
+            return ContentComparer.HashCode(ClassID) ^ ContentComparer.HashCode(ClassVersion);
         }
-
     }
 
     /// <summary>
@@ -862,7 +2142,14 @@ namespace DeusO.AES70
     {
 
         /// <summary>
-        /// Host ID of device that contains the referenced object.
+        /// Service ID of host that contains the referenced object, as registered in
+        /// the network discovery system being used. Format depends on discovery
+        /// system type. NOTE For AES70-2023 and later, the value for this property
+        /// will normally be the Service Name of the target host's service, as
+        /// registered in DNS-SD - see [AES70-3]. For AES70-2018, the value for this
+        /// property will normally be the value of the ServiceID property of the
+        /// OcaControlNetwork object that describes the target host's network
+        /// connection. This property is inherited from OcaApplicationNetwork.
         /// </summary>
         public System.Byte[] HostID;
 
@@ -870,7 +2157,6 @@ namespace DeusO.AES70
         /// Object number of referenced object.
         /// </summary>
         public System.UInt32 ONo;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -943,7 +2229,7 @@ namespace DeusO.AES70
 
             OcaOPath tmp = (OcaOPath)o;
 
-            return HostID.Equals(tmp.HostID) && ONo.Equals(tmp.ONo);
+            return ContentComparer.AreEqual(HostID, tmp.HostID) && ContentComparer.AreEqual(ONo, tmp.ONo);
         }
 
         /// <summary>
@@ -952,9 +2238,8 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return HostID.GetHashCode() ^ ONo.GetHashCode();
+            return ContentComparer.HashCode(HostID) ^ ContentComparer.HashCode(ONo);
         }
-
     }
 
     /// <summary>
@@ -973,7 +2258,6 @@ namespace DeusO.AES70
         /// Class identification of referenced object.
         /// </summary>
         public OcaClassIdentification ClassIdentification;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -1046,7 +2330,7 @@ namespace DeusO.AES70
 
             OcaObjectIdentification tmp = (OcaObjectIdentification)o;
 
-            return ONo.Equals(tmp.ONo) && ClassIdentification.Equals(tmp.ClassIdentification);
+            return ContentComparer.AreEqual(ONo, tmp.ONo) && ContentComparer.AreEqual(ClassIdentification, tmp.ClassIdentification);
         }
 
         /// <summary>
@@ -1055,9 +2339,8 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return ONo.GetHashCode() ^ ClassIdentification.GetHashCode();
+            return ContentComparer.HashCode(ONo) ^ ContentComparer.HashCode(ClassIdentification);
         }
-
     }
 
     /// <summary>
@@ -1077,8 +2360,6 @@ namespace DeusO.AES70
         /// Index of the method (in the class description).
         /// </summary>
         public System.UInt16 MethodIndex;
-
-
 
         /// <summary>
         /// Initializes all properties to the given value.
@@ -1143,7 +2424,7 @@ namespace DeusO.AES70
 
             OcaMethodID tmp = (OcaMethodID)o;
 
-            return DefLevel.Equals(tmp.DefLevel) && MethodIndex.Equals(tmp.MethodIndex);
+            return ContentComparer.AreEqual(DefLevel, tmp.DefLevel) && ContentComparer.AreEqual(MethodIndex, tmp.MethodIndex);
         }
 
         /// <summary>
@@ -1152,9 +2433,8 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return DefLevel.GetHashCode() ^ MethodIndex.GetHashCode();
+            return ContentComparer.HashCode(DefLevel) ^ ContentComparer.HashCode(MethodIndex);
         }
-
     }
 
     /// <summary>
@@ -1174,8 +2454,6 @@ namespace DeusO.AES70
         /// Index of the property (in the class description).
         /// </summary>
         public System.UInt16 PropertyIndex;
-
-
 
         /// <summary>
         /// Initializes all properties to the given value.
@@ -1240,7 +2518,7 @@ namespace DeusO.AES70
 
             OcaPropertyID tmp = (OcaPropertyID)o;
 
-            return DefLevel.Equals(tmp.DefLevel) && PropertyIndex.Equals(tmp.PropertyIndex);
+            return ContentComparer.AreEqual(DefLevel, tmp.DefLevel) && ContentComparer.AreEqual(PropertyIndex, tmp.PropertyIndex);
         }
 
         /// <summary>
@@ -1249,15 +2527,14 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return DefLevel.GetHashCode() ^ PropertyIndex.GetHashCode();
+            return ContentComparer.HashCode(DefLevel) ^ ContentComparer.HashCode(PropertyIndex);
         }
-
     }
 
     /// <summary>
-    /// Representation of an OCA event ID. A class may define at most 255
-    /// events of its own. Additional events may be inherited, so the total
-    /// number may exceed 255.
+    /// Representation of an OCA event ID. A class may define at most 255 events
+    /// of its own. Additional events may be inherited, so the total number may
+    /// exceed 255.
     /// </summary>
     public struct OcaEventID : OCP1.IDataType
     {
@@ -1271,8 +2548,6 @@ namespace DeusO.AES70
         /// Index of the event (in the class description).
         /// </summary>
         public System.UInt16 EventIndex;
-
-
 
         /// <summary>
         /// Initializes all properties to the given value.
@@ -1337,7 +2612,7 @@ namespace DeusO.AES70
 
             OcaEventID tmp = (OcaEventID)o;
 
-            return DefLevel.Equals(tmp.DefLevel) && EventIndex.Equals(tmp.EventIndex);
+            return ContentComparer.AreEqual(DefLevel, tmp.DefLevel) && ContentComparer.AreEqual(EventIndex, tmp.EventIndex);
         }
 
         /// <summary>
@@ -1346,9 +2621,8 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return DefLevel.GetHashCode() ^ EventIndex.GetHashCode();
+            return ContentComparer.HashCode(DefLevel) ^ ContentComparer.HashCode(EventIndex);
         }
-
     }
 
     /// <summary>
@@ -1378,8 +2652,6 @@ namespace DeusO.AES70
         /// Method ID of SET method
         /// </summary>
         public OcaMethodID SetterMethodID;
-
-
 
         /// <summary>
         /// Initializes all properties to the given value.
@@ -1452,7 +2724,7 @@ namespace DeusO.AES70
 
             OcaPropertyDescriptor tmp = (OcaPropertyDescriptor)o;
 
-            return PropertyID.Equals(tmp.PropertyID) && BaseDataType.Equals(tmp.BaseDataType) && GetterMethodID.Equals(tmp.GetterMethodID) && SetterMethodID.Equals(tmp.SetterMethodID);
+            return ContentComparer.AreEqual(PropertyID, tmp.PropertyID) && ContentComparer.AreEqual(BaseDataType, tmp.BaseDataType) && ContentComparer.AreEqual(GetterMethodID, tmp.GetterMethodID) && ContentComparer.AreEqual(SetterMethodID, tmp.SetterMethodID);
         }
 
         /// <summary>
@@ -1461,15 +2733,13 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return PropertyID.GetHashCode() ^ BaseDataType.GetHashCode() ^ GetterMethodID.GetHashCode() ^ SetterMethodID.GetHashCode();
+            return ContentComparer.HashCode(PropertyID) ^ ContentComparer.HashCode(BaseDataType) ^ ContentComparer.HashCode(GetterMethodID) ^ ContentComparer.HashCode(SetterMethodID);
         }
-
     }
 
     /// <summary>
-    /// Template for complete identification of an OCA property instance,
-    /// including object number, property ID, Get and Set method IDs, and
-    /// datatype.
+    /// Identification of an OCA property instance, including object number,
+    /// property ID, Get and Set method IDs, and datatype.
     /// </summary>
     public class OcaProperty : OCP1.IDataType
     {
@@ -1483,7 +2753,6 @@ namespace DeusO.AES70
         /// Property descriptor.
         /// </summary>
         public OcaPropertyDescriptor Descriptor;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -1553,7 +2822,7 @@ namespace DeusO.AES70
 
             OcaProperty tmp = (OcaProperty)o;
 
-            return ONo.Equals(tmp.ONo) && Descriptor.Equals(tmp.Descriptor);
+            return ContentComparer.AreEqual(ONo, tmp.ONo) && ContentComparer.AreEqual(Descriptor, tmp.Descriptor);
         }
 
         /// <summary>
@@ -1562,9 +2831,119 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return ONo.GetHashCode() ^ Descriptor.GetHashCode();
+            return ContentComparer.HashCode(ONo) ^ ContentComparer.HashCode(Descriptor);
+        }
+    }
+
+    /// <summary>
+    /// Descriptor of a Counter update, used by OcaCounterNotifier, in its
+    /// CounterUpdate() event and its GetLastUpdate() method.
+    /// </summary>
+    public class OcaCounterUpdate : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Identifies Counterset within Device.
+        /// </summary>
+        public System.Byte[] CounterSetID;
+
+        /// <summary>
+        /// Identifies Counter within Counterset.
+        /// </summary>
+        public System.UInt16 CounterID;
+
+        /// <summary>
+        /// The Counter's value.
+        /// </summary>
+        public System.UInt64 Value;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaCounterUpdate() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaCounterUpdate(System.Byte[] CounterSetID, System.UInt16 CounterID, System.UInt64 Value)
+        {
+            this.CounterSetID = CounterSetID;
+            this.CounterID = CounterID;
+            this.Value = Value;
         }
 
+        /// <summary>
+        /// Decode one instance of <see cref='OcaCounterUpdate' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaCounterUpdate v)
+        {
+            System.Byte[] CounterSetID;
+            System.UInt16 CounterID;
+            System.UInt64 Value;
+            pos = OCP1.DecodeBlob(buffer, pos, out CounterSetID);
+            pos = OCP1.DecodeUInt16(buffer, pos, out CounterID);
+            pos = OCP1.DecodeUInt64(buffer, pos, out Value);
+            v = new OcaCounterUpdate(CounterSetID, CounterID, Value);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaCounterUpdate' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += OCP1.EncodedLengthBlob(CounterSetID);
+            bytes += 2;
+            bytes += 8;
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaCounterUpdate v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeBlob(buffer, pos, CounterSetID);
+            pos = OCP1.EncodeUInt16(buffer, pos, CounterID);
+            pos = OCP1.EncodeUInt64(buffer, pos, Value);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaCounterUpdate v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaCounterUpdate' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaCounterUpdate tmp = (OcaCounterUpdate)o;
+
+            return ContentComparer.AreEqual(CounterSetID, tmp.CounterSetID) && ContentComparer.AreEqual(CounterID, tmp.CounterID) && ContentComparer.AreEqual(Value, tmp.Value);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaCounterUpdate.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(CounterSetID) ^ ContentComparer.HashCode(CounterID) ^ ContentComparer.HashCode(Value);
+        }
     }
 
     /// <summary>
@@ -1573,67 +2952,87 @@ namespace DeusO.AES70
     public enum OcaStatus : byte
     {
         /// <summary>
-        /// This was not documented in the OCA standard.
+        /// Method call was successful.
         /// </summary>
         OK = 0,
         /// <summary>
-        /// This was not documented in the OCA standard.
+        /// Controller sent a Control Protocol PDU whose protocol version the Device
+        /// cannot handle.
         /// </summary>
         ProtocolVersionError = 1,
         /// <summary>
-        /// This was not documented in the OCA standard.
+        /// Command execution failed due to an internal Device error.
         /// </summary>
         DeviceError = 2,
         /// <summary>
-        /// This was not documented in the OCA standard.
+        /// Command attempted to access an object with a lock status too restrictive
+        /// for the requested operation.
         /// </summary>
         Locked = 3,
         /// <summary>
-        /// This was not documented in the OCA standard.
+        /// One or more method parameters in a Command was in an invalid format.
         /// </summary>
         BadFormat = 4,
         /// <summary>
-        /// This was not documented in the OCA standard.
+        /// Object number in a Command referenced a nonexistent object.
         /// </summary>
         BadONo = 5,
         /// <summary>
-        /// This was not documented in the OCA standard.
+        /// One or more method parameters given in a Command was unacceptable in the
+        /// current context, or a required parameter was missing.
         /// </summary>
         ParameterError = 6,
         /// <summary>
-        /// This was not documented in the OCA standard.
+        /// One or more parameter values given in a Command was too large or too
+        /// small for the current context.
         /// </summary>
         ParameterOutOfRange = 7,
         /// <summary>
-        /// This was not documented in the OCA standard.
+        /// Method ID in Command referenced a method the Device does not implement.
         /// </summary>
         NotImplemented = 8,
         /// <summary>
-        /// This was not documented in the OCA standard.
+        /// Command requested an action that is invalid in the current context.
         /// </summary>
         InvalidRequest = 9,
         /// <summary>
-        /// This was not documented in the OCA standard.
+        /// Command execution failed, but not due to an internal Device error.
         /// </summary>
         ProcessingFailed = 10,
         /// <summary>
-        /// This was not documented in the OCA standard.
+        /// Method ID in a Command referenced a nonexistent method.
         /// </summary>
         BadMethod = 11,
         /// <summary>
-        /// This was not documented in the OCA standard.
+        /// Command execution partly succeeded. Example: in a method that operates
+        /// on a specified list of items, some items were processed successfully,
+        /// some not.
         /// </summary>
         PartiallySucceeded = 12,
         /// <summary>
-        /// This was not documented in the OCA standard.
+        /// Device failed to process a Command within the given timeout time. Valid
+        /// only for methods with timeout parameters.
         /// </summary>
         Timeout = 13,
         /// <summary>
-        /// This was not documented in the OCA standard.
+        /// Device did not have enough available memory to store an incoming PDU.
         /// </summary>
         BufferOverflow = 14,
+        /// <summary>
+        /// Command requested an action for which the Controller had insufficient
+        /// permission.
+        /// </summary>
+        PermissionDenied = 15,
+        /// <summary>
+        /// Device did not have enough available memory to process the Command.
+        /// </summary>
+        OutOfMemory = 16,
+        /// <summary>
+        /// Command could not be executed because required resources are busy.
+        /// </summary>
+        Busy = 17,
         _Min = 0,
-        _Max = 14,
+        _Max = 17,
         _Invalid = 255,
     };
 
@@ -1675,27 +3074,413 @@ namespace DeusO.AES70
         }
     }
 
+    /// <summary>
+    /// Bitset that specifies the fields to be returned by a search for Action
+    /// Objects in a Block
+    /// </summary>
+    public class OcaActionObjectSearchResultFlags : OcaBitSet16
+    {
+        public OcaActionObjectSearchResultFlags() : base()
+        {
+        }
+
+        public OcaActionObjectSearchResultFlags(ushort data) : base(data)
+        {
+        }
+
+        /// <summary>
+        /// 1 to return Object number
+        /// </summary>
+        public bool ONo
+        {
+            get
+            {
+                return this[0];
+            }
+            set
+            {
+                this[0] = value;
+            }
+        }
+
+        /// <summary>
+        /// 1 to return Class identification
+        /// </summary>
+        public bool ClassIdentification
+        {
+            get
+            {
+                return this[1];
+            }
+            set
+            {
+                this[1] = value;
+            }
+        }
+
+        /// <summary>
+        /// 1 to return Container path
+        /// </summary>
+        public bool ContainerPath
+        {
+            get
+            {
+                return this[2];
+            }
+            set
+            {
+                this[2] = value;
+            }
+        }
+
+        /// <summary>
+        /// 1 to return Role
+        /// </summary>
+        public bool Role
+        {
+            get
+            {
+                return this[3];
+            }
+            set
+            {
+                this[3] = value;
+            }
+        }
+
+        /// <summary>
+        /// 1 to return Label
+        /// </summary>
+        public bool Label
+        {
+            get
+            {
+                return this[4];
+            }
+            set
+            {
+                this[4] = value;
+            }
+        }
+    }
 
     /// <summary>
-    /// Globally unique identifier of something that belongs to an
-    /// organization.
+    /// Result of Action Object search via the FindActionObject...() methods of
+    /// OcaBlock. Dynamic format, form used depends on type of search and
+    /// options.
+    /// </summary>
+    public class OcaActionObjectSearchResult : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// ONo &amp; class identification of Action Object found
+        /// </summary>
+        public OcaObjectIdentification Identification;
+
+        /// <summary>
+        /// Array of ONos leading from root to this Action Object's Owner
+        /// </summary>
+        public System.UInt32[] ContainerPath;
+
+        /// <summary>
+        /// Role property of Action Object found
+        /// </summary>
+        public System.String Role;
+
+        /// <summary>
+        /// Label property of Action Object found
+        /// </summary>
+        public System.String Label;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaActionObjectSearchResult() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaActionObjectSearchResult(OcaObjectIdentification Identification, System.UInt32[] ContainerPath, System.String Role, System.String Label)
+        {
+            this.Identification = Identification;
+            this.ContainerPath = ContainerPath;
+            this.Role = Role;
+            this.Label = Label;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaActionObjectSearchResult' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaActionObjectSearchResult v)
+        {
+            OcaObjectIdentification Identification;
+            System.UInt32[] ContainerPath;
+            System.String Role;
+            System.String Label;
+            pos = OcaObjectIdentification.OCP1Decode(buffer, pos, out Identification);
+            pos = OCP1.DecodeArray<System.UInt32>(buffer, pos, out ContainerPath, OCP1.DecodeUInt32);
+            pos = OCP1.DecodeString(buffer, pos, out Role);
+            pos = OCP1.DecodeString(buffer, pos, out Label);
+            v = new OcaActionObjectSearchResult(Identification, ContainerPath, Role, Label);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaActionObjectSearchResult' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += Identification.OCP1EncodedLength();
+            bytes += OCP1.EncodedLengthArray<System.UInt32>(ContainerPath, OCP1.EncodedLengthUInt32);
+            bytes += OCP1.EncodedLengthString(Role);
+            bytes += OCP1.EncodedLengthString(Label);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaActionObjectSearchResult v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = Identification.OCP1Encode(buffer, pos);
+            pos = OCP1.EncodeArray<System.UInt32>(buffer, pos, ContainerPath, OCP1.EncodeUInt32);
+            pos = OCP1.EncodeString(buffer, pos, Role);
+            pos = OCP1.EncodeString(buffer, pos, Label);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaActionObjectSearchResult v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaActionObjectSearchResult' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaActionObjectSearchResult tmp = (OcaActionObjectSearchResult)o;
+
+            return ContentComparer.AreEqual(Identification, tmp.Identification) && ContentComparer.AreEqual(ContainerPath, tmp.ContainerPath) && ContentComparer.AreEqual(Role, tmp.Role) && ContentComparer.AreEqual(Label, tmp.Label);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaActionObjectSearchResult.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(Identification) ^ ContentComparer.HashCode(ContainerPath) ^ ContentComparer.HashCode(Role) ^ ContentComparer.HashCode(Label);
+        }
+    }
+
+    /// <summary>
+    /// Result of Dataset search via the FindDatasets(...) and
+    /// FindDatasetsRecursive(...) methods of OcaBlock.
+    /// </summary>
+    public class OcaDatasetSearchResult : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Member descriptor of Dataset Object
+        /// </summary>
+        public OcaBlockMember Object;
+
+        /// <summary>
+        /// Dataset name
+        /// </summary>
+        public System.String Name;
+
+        /// <summary>
+        /// Dataset type
+        /// </summary>
+        public System.String Type;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaDatasetSearchResult() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaDatasetSearchResult(OcaBlockMember Object, System.String Name, System.String Type)
+        {
+            this.Object = Object;
+            this.Name = Name;
+            this.Type = Type;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaDatasetSearchResult' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaDatasetSearchResult v)
+        {
+            OcaBlockMember Object;
+            System.String Name;
+            System.String Type;
+            pos = OcaBlockMember.OCP1Decode(buffer, pos, out Object);
+            pos = OCP1.DecodeString(buffer, pos, out Name);
+            pos = OCP1.DecodeString(buffer, pos, out Type);
+            v = new OcaDatasetSearchResult(Object, Name, Type);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaDatasetSearchResult' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += Object.OCP1EncodedLength();
+            bytes += OCP1.EncodedLengthString(Name);
+            bytes += OCP1.EncodedLengthString(Type);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaDatasetSearchResult v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = Object.OCP1Encode(buffer, pos);
+            pos = OCP1.EncodeString(buffer, pos, Name);
+            pos = OCP1.EncodeString(buffer, pos, Type);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaDatasetSearchResult v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaDatasetSearchResult' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaDatasetSearchResult tmp = (OcaDatasetSearchResult)o;
+
+            return ContentComparer.AreEqual(Object, tmp.Object) && ContentComparer.AreEqual(Name, tmp.Name) && ContentComparer.AreEqual(Type, tmp.Type);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaDatasetSearchResult.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(Object) ^ ContentComparer.HashCode(Name) ^ ContentComparer.HashCode(Type);
+        }
+    }
+
+    /// <summary>
+    /// Bitset that defines a Block's Configurability.
+    /// </summary>
+    public class OcaBlockConfigurability : OcaBitSet16
+    {
+        public OcaBlockConfigurability() : base()
+        {
+        }
+
+        public OcaBlockConfigurability(ushort data) : base(data)
+        {
+        }
+
+        /// <summary>
+        /// Bit. If zero, Action Objects shall not be added or removed while Online.
+        /// If one, Action Objects may be added or deleted, either by Controllers or
+        /// by the Device itself.
+        /// </summary>
+        public bool ActionObjects
+        {
+            get
+            {
+                return this[0];
+            }
+            set
+            {
+                this[0] = value;
+            }
+        }
+
+        /// <summary>
+        /// Bit: If zero, Signal Paths shall not be added or removed while Online.
+        /// If one, Signal Paths may be added or deleted, either by Controllers or
+        /// by the Device itself.
+        /// </summary>
+        public bool SignalPaths
+        {
+            get
+            {
+                return this[1];
+            }
+            set
+            {
+                this[1] = value;
+            }
+        }
+
+        /// <summary>
+        /// Bit: If zero, DatasetObjects shall not be added or removed while Online.
+        /// If one, Datasets may be added or deleted, either by Controllers or by
+        /// the Device itself.
+        /// </summary>
+        public bool DatasetObjects
+        {
+            get
+            {
+                return this[2];
+            }
+            set
+            {
+                this[2] = value;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Globally unique identifier of something that belongs to an organization.
+    /// An identifier with both Authority and ID fields of zero shall be
+    /// interpreted as a null value.
     /// </summary>
     public class OcaGlobalTypeIdentifier : OCP1.IDataType
     {
 
         /// <summary>
-        /// Unique identifier of organization that has authority over this
-        /// reusable block type. A zero value indicates a global type defined by
-        /// the AES70 standard itself.
+        /// Unique identifier of organization that has authority over this reusable
+        /// block type.
         /// </summary>
-        public byte[/* 3 */] Authority;
+        public byte[/* 3 */] Organization;
 
         /// <summary>
-        /// ID of library volume type defined by given Authority. Value is unique
-        /// within the given Authority.
+        /// ID of item defined by given Authority. Value is unique within the given
+        /// Authority.
         /// </summary>
         public System.UInt32 ID;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -1705,9 +3490,9 @@ namespace DeusO.AES70
         /// <summary>
         /// Initializes all properties to the given value.
         /// </summary>
-        public OcaGlobalTypeIdentifier(byte[/* 3 */] Authority, System.UInt32 ID)
+        public OcaGlobalTypeIdentifier(byte[/* 3 */] Organization, System.UInt32 ID)
         {
-            this.Authority = Authority;
+            this.Organization = Organization;
             this.ID = ID;
         }
 
@@ -1717,11 +3502,11 @@ namespace DeusO.AES70
         public static uint OCP1Decode(System.Byte[] buffer, uint pos,
                                       out OcaGlobalTypeIdentifier v)
         {
-            byte[/* 3 */] Authority;
+            byte[/* 3 */] Organization;
             System.UInt32 ID;
-            pos = OCP1.DecodeBlobFixedLen(buffer, pos, out Authority, 3);
+            pos = OCP1.DecodeBlobFixedLen(buffer, pos, out Organization, 3);
             pos = OCP1.DecodeUInt32(buffer, pos, out ID);
-            v = new OcaGlobalTypeIdentifier(Authority, ID);
+            v = new OcaGlobalTypeIdentifier(Organization, ID);
             return pos;
         }
 
@@ -1731,7 +3516,7 @@ namespace DeusO.AES70
         public uint OCP1EncodedLength()
         {
             uint bytes = 0;
-            bytes += OCP1.EncodedLengthBlobFixedLen(Authority, 3);
+            bytes += OCP1.EncodedLengthBlobFixedLen(Organization, 3);
             bytes += 4;
             return bytes;
         }
@@ -1746,7 +3531,7 @@ namespace DeusO.AES70
         /// </summary>
         public uint OCP1Encode(System.Byte[] buffer, uint pos)
         {
-            pos = OCP1.EncodeBlobFixedLen(buffer, pos, Authority, 3);
+            pos = OCP1.EncodeBlobFixedLen(buffer, pos, Organization, 3);
             pos = OCP1.EncodeUInt32(buffer, pos, ID);
             return pos;
         }
@@ -1768,7 +3553,7 @@ namespace DeusO.AES70
 
             OcaGlobalTypeIdentifier tmp = (OcaGlobalTypeIdentifier)o;
 
-            return Authority.Equals(tmp.Authority) && ID.Equals(tmp.ID);
+            return ContentComparer.AreEqual(Organization, tmp.Organization) && ContentComparer.AreEqual(ID, tmp.ID);
         }
 
         /// <summary>
@@ -1777,9 +3562,264 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return Authority.GetHashCode() ^ ID.GetHashCode();
+            return ContentComparer.HashCode(Organization) ^ ContentComparer.HashCode(ID);
+        }
+    }
+
+    /// <summary>
+    /// Bitset to indicate which method parameters contain valid data. The
+    /// position of a bit in the bitset shall correspond to the ordinal position
+    /// of the respective parameter of the method in question.
+    /// </summary>
+    public class OcaParameterMask : OcaBitSet16
+    {
+        public OcaParameterMask() : base()
+        {
         }
 
+        public OcaParameterMask(ushort data) : base(data)
+        {
+        }
+
+        /// <summary>
+        /// This was not documented in the OCA standard.
+        /// </summary>
+        public bool Par1
+        {
+            get
+            {
+                return this[0];
+            }
+            set
+            {
+                this[0] = value;
+            }
+        }
+
+        /// <summary>
+        /// This was not documented in the OCA standard.
+        /// </summary>
+        public bool Par2
+        {
+            get
+            {
+                return this[1];
+            }
+            set
+            {
+                this[1] = value;
+            }
+        }
+
+        /// <summary>
+        /// This was not documented in the OCA standard.
+        /// </summary>
+        public bool Par3
+        {
+            get
+            {
+                return this[2];
+            }
+            set
+            {
+                this[2] = value;
+            }
+        }
+
+        /// <summary>
+        /// This was not documented in the OCA standard.
+        /// </summary>
+        public bool Par4
+        {
+            get
+            {
+                return this[3];
+            }
+            set
+            {
+                this[3] = value;
+            }
+        }
+
+        /// <summary>
+        /// This was not documented in the OCA standard.
+        /// </summary>
+        public bool Par5
+        {
+            get
+            {
+                return this[4];
+            }
+            set
+            {
+                this[4] = value;
+            }
+        }
+
+        /// <summary>
+        /// This was not documented in the OCA standard.
+        /// </summary>
+        public bool Par6
+        {
+            get
+            {
+                return this[5];
+            }
+            set
+            {
+                this[5] = value;
+            }
+        }
+
+        /// <summary>
+        /// This was not documented in the OCA standard.
+        /// </summary>
+        public bool Par7
+        {
+            get
+            {
+                return this[6];
+            }
+            set
+            {
+                this[6] = value;
+            }
+        }
+
+        /// <summary>
+        /// This was not documented in the OCA standard.
+        /// </summary>
+        public bool Par8
+        {
+            get
+            {
+                return this[7];
+            }
+            set
+            {
+                this[7] = value;
+            }
+        }
+
+        /// <summary>
+        /// This was not documented in the OCA standard.
+        /// </summary>
+        public bool Par9
+        {
+            get
+            {
+                return this[8];
+            }
+            set
+            {
+                this[8] = value;
+            }
+        }
+
+        /// <summary>
+        /// This was not documented in the OCA standard.
+        /// </summary>
+        public bool Par10
+        {
+            get
+            {
+                return this[9];
+            }
+            set
+            {
+                this[9] = value;
+            }
+        }
+
+        /// <summary>
+        /// This was not documented in the OCA standard.
+        /// </summary>
+        public bool Par11
+        {
+            get
+            {
+                return this[10];
+            }
+            set
+            {
+                this[10] = value;
+            }
+        }
+
+        /// <summary>
+        /// This was not documented in the OCA standard.
+        /// </summary>
+        public bool Par12
+        {
+            get
+            {
+                return this[11];
+            }
+            set
+            {
+                this[11] = value;
+            }
+        }
+
+        /// <summary>
+        /// This was not documented in the OCA standard.
+        /// </summary>
+        public bool Par13
+        {
+            get
+            {
+                return this[12];
+            }
+            set
+            {
+                this[12] = value;
+            }
+        }
+
+        /// <summary>
+        /// This was not documented in the OCA standard.
+        /// </summary>
+        public bool Par14
+        {
+            get
+            {
+                return this[13];
+            }
+            set
+            {
+                this[13] = value;
+            }
+        }
+
+        /// <summary>
+        /// This was not documented in the OCA standard.
+        /// </summary>
+        public bool Par15
+        {
+            get
+            {
+                return this[14];
+            }
+            set
+            {
+                this[14] = value;
+            }
+        }
+
+        /// <summary>
+        /// This was not documented in the OCA standard.
+        /// </summary>
+        public bool Par16
+        {
+            get
+            {
+                return this[15];
+            }
+            set
+            {
+                this[15] = value;
+            }
+        }
     }
 
     /// <summary>
@@ -1856,34 +3896,139 @@ namespace DeusO.AES70
         }
     }
 
+    /// <summary>
+    /// BItset that specifies which fields in OcaPositionAndOrientation are
+    /// used. A "1" value shall signify that the corresponding
+    /// OcaPositionAndOrientation field is used.
+    /// </summary>
+    public class OcaPositionDescriptorFieldFlags : OcaBitSet16
+    {
+        public OcaPositionDescriptorFieldFlags() : base()
+        {
+        }
+
+        public OcaPositionDescriptorFieldFlags(ushort data) : base(data)
+        {
+        }
+
+        /// <summary>
+        /// TRUE if and only if Value[1] is valid
+        /// </summary>
+        public bool Field1
+        {
+            get
+            {
+                return this[0];
+            }
+            set
+            {
+                this[0] = value;
+            }
+        }
+
+        /// <summary>
+        /// TRUE if and only if Value[2] is valid
+        /// </summary>
+        public bool Field2
+        {
+            get
+            {
+                return this[1];
+            }
+            set
+            {
+                this[1] = value;
+            }
+        }
+
+        /// <summary>
+        /// TRUE if and only if Value[3] is valid
+        /// </summary>
+        public bool Field3
+        {
+            get
+            {
+                return this[2];
+            }
+            set
+            {
+                this[2] = value;
+            }
+        }
+
+        /// <summary>
+        /// TRUE if and only if Value[4] is valid
+        /// </summary>
+        public bool Field4
+        {
+            get
+            {
+                return this[3];
+            }
+            set
+            {
+                this[3] = value;
+            }
+        }
+
+        /// <summary>
+        /// TRUE if and only if Value[5] is valid
+        /// </summary>
+        public bool Field5
+        {
+            get
+            {
+                return this[4];
+            }
+            set
+            {
+                this[4] = value;
+            }
+        }
+
+        /// <summary>
+        /// TRUE if and only if Value[6] is valid
+        /// </summary>
+        public bool Field6
+        {
+            get
+            {
+                return this[5];
+            }
+            set
+            {
+                this[5] = value;
+            }
+        }
+    }
 
     /// <summary>
-    /// Enumeration that designates the type of position coordinate system
-    /// used. For details, see the AES70-1 description of the
-    /// <see cref="DeusO.AES70.Controller.OcaPhysicalPosition" /> class.
+    /// Enumeration that designates the type of position coordinate system used.
+    /// For details, see the AES70-1 description of the OcaPhysicalPosition
+    /// class.
     /// </summary>
     public enum OcaPositionCoordinateSystem : byte
     {
         /// <summary>
-        /// Six-axis robotic coordinates: {X, Y, Z, rX, rY, rZ} . r&lt;axis&gt; is
-        /// anticlockwise rotation around the given axis - X, Y, or Z. For
+        /// Six-axis robotic coordinates: {X, Y, Z, rX, rY, rZ} . r&lt;axis&gt;
+        /// shall be anticlockwise rotation around the given axis - X, Y, or Z. For
         /// details, see AES70-1, section 5.5.9.
         /// </summary>
         Robotic = 1,
         /// <summary>
-        /// Object-based audio, polar version, per section 8 of the ITU radio
-        /// Audio Definition Model defined in ITU-R BS.2076-1. For details, see
-        /// the ITU standard and AES70-1, section 5.5.9.  Azimuth is angle in the
+        /// Object-based audio, polar version, per section 8 of the ITU radio Audio
+        /// Definition Model defined in ITU-R BS.2076-1. For details, see the ITU
+        /// standard and AES70-1, section 5.5.9. - Azimuth shall be angle in the
         /// horizontal plane with 0 degrees as straight ahead, and positive angles
-        /// to the left (or anti-clockwise) when viewed from above.    Elevation
-        /// is angle in the vertical plane with 0 degrees horizontally ahead, and
-        /// positive angles going up.
+        /// to the left (or anti-clockwise) when viewed from above. - Elevation
+        /// shall be angle in the vertical plane with 0 degrees horizontally ahead,
+        /// and positive angles going up.
         /// </summary>
         ItuAudioObjectBasedPolar = 2,
         /// <summary>
         /// Object-based audio, Cartesian version, per section 8 of the ITU radio
-        /// Audio Definition Model defined in ITU-R BS.2076-1. For details, see
-        /// the ITU standard and AES70-1, section 5.5.9.
+        /// Audio Definition Model defined in ITU-R BS.2076-1. For details, see the
+        /// ITU standard and AES70-1, section 5.5.9.
         /// </summary>
         ItuAudioObjectBasedCartesian = 3,
         /// <summary>
@@ -1894,8 +4039,8 @@ namespace DeusO.AES70
         ItuAudioSceneBasedPolar = 4,
         /// <summary>
         /// Scene-based audio, Cartesian version, per section 8 of the ITU radio
-        /// Audio Definition Model defined in ITU-R BS.2076-1. For details, see
-        /// the ITU standard and AES70-1, section 5.5.9.
+        /// Audio Definition Model defined in ITU-R BS.2076-1. For details, see the
+        /// ITU standard and AES70-1, section 5.5.9.
         /// </summary>
         ItuAudioSceneBasedCartesian = 5,
         /// <summary>
@@ -1950,20 +4095,19 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
-    /// A six-axis c1,c2,c3,c4,c5,c6) coordinate. For mechanical systems,
-    /// these axes shall be interpreted as follows:  c1 = X; axial
-    /// (fore-and-aft) position c2 = Y; lateral (side-to-side) position c3 =
-    /// Z; vertical position c4 = rX; rotation around the X-axis, also known
-    /// as Roll c5 = rY; rotation around the Y-axis, also known as Pitch c6 =
-    /// rZ; rotation around the Z-axis. also known as Yaw  Rotation angles are
-    /// measured according to the right-hand rule:  if the right hand "holds"
-    /// an axis with the thumb pointing in the direction of ascending
-    /// coordinate values, then the fingers point in the direction of
-    /// ascending angle values. For GPS systems, these axes shall be
-    /// interpreted as follows:  c1 = longitude c2 = latitude c3 = altitude c4
-    /// : not used c5 : not used c6 : not used
+    /// A six-axis (c1,c2,c3,c4,c5,c6) coordinate. For mechanical systems, these
+    /// axes shall be interpreted as follows: - c1 = X; axial (fore-and-aft)
+    /// position - c2 = Y; lateral (side-to-side) position - c3 = Z; vertical
+    /// position - c4 = rX; rotation around the X-axis, also known as Roll - c5
+    /// = rY; rotation around the Y-axis, also known as Pitch - c6 = rZ;
+    /// rotation around the Z-axis. also known as Yaw Rotation angles are
+    /// measured according to the right-hand rule: if the right hand "holds" an
+    /// axis with the thumb pointing in the direction of ascending coordinate
+    /// values, then the fingers point in the direction of ascending angle
+    /// values. For GPS systems, these axes shall be interpreted as follows: -
+    /// c1 = longitude - c2 = latitude - c3 = altitude - c4 : not used - c5 :
+    /// not used - c6 : not used
     /// </summary>
     public class OcaPositionDescriptor : OCP1.IDataType
     {
@@ -1976,13 +4120,12 @@ namespace DeusO.AES70
         /// <summary>
         /// Which fields of the Values[] array contain valid values.
         /// </summary>
-        public OcaBitSet16 FieldFlags;
+        public OcaPositionDescriptorFieldFlags FieldFlags;
 
         /// <summary>
         /// The coordinates
         /// </summary>
         public System.Single[] Values;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -1992,7 +4135,7 @@ namespace DeusO.AES70
         /// <summary>
         /// Initializes all properties to the given value.
         /// </summary>
-        public OcaPositionDescriptor(OcaPositionCoordinateSystem CoordinateSystem, OcaBitSet16 FieldFlags, System.Single[] Values)
+        public OcaPositionDescriptor(OcaPositionCoordinateSystem CoordinateSystem, OcaPositionDescriptorFieldFlags FieldFlags, System.Single[] Values)
         {
             this.CoordinateSystem = CoordinateSystem;
             this.FieldFlags = FieldFlags;
@@ -2006,10 +4149,10 @@ namespace DeusO.AES70
                                       out OcaPositionDescriptor v)
         {
             OcaPositionCoordinateSystem CoordinateSystem;
-            OcaBitSet16 FieldFlags;
+            OcaPositionDescriptorFieldFlags FieldFlags;
             System.Single[] Values;
             pos = EncodersOcaPositionCoordinateSystem.OCP1Decode(buffer, pos, out CoordinateSystem);
-            pos = OCP1.DecodeBitSet16<OcaBitSet16>(buffer, pos, out FieldFlags);
+            pos = OCP1.DecodeBitSet16<OcaPositionDescriptorFieldFlags>(buffer, pos, out FieldFlags);
             pos = OCP1.DecodeArrayFixedLen<System.Single>(buffer, pos, out Values, 6, OCP1.DecodeSingle);
             v = new OcaPositionDescriptor(CoordinateSystem, FieldFlags, Values);
             return pos;
@@ -2034,7 +4177,7 @@ namespace DeusO.AES70
         public uint OCP1Encode(System.Byte[] buffer, uint pos)
         {
             pos = EncodersOcaPositionCoordinateSystem.OCP1Encode(buffer, pos, CoordinateSystem);
-            pos = OCP1.EncodeBitSet16<OcaBitSet16>(buffer, pos, FieldFlags);
+            pos = OCP1.EncodeBitSet16<OcaPositionDescriptorFieldFlags>(buffer, pos, FieldFlags);
             pos = OCP1.EncodeArrayFixedLen<System.Single>(buffer, pos, Values, 6, OCP1.EncodeSingle);
             return pos;
         }
@@ -2056,7 +4199,7 @@ namespace DeusO.AES70
 
             OcaPositionDescriptor tmp = (OcaPositionDescriptor)o;
 
-            return CoordinateSystem.Equals(tmp.CoordinateSystem) && FieldFlags.Equals(tmp.FieldFlags) && Values.Equals(tmp.Values);
+            return ContentComparer.AreEqual(CoordinateSystem, tmp.CoordinateSystem) && ContentComparer.AreEqual(FieldFlags, tmp.FieldFlags) && ContentComparer.AreEqual(Values, tmp.Values);
         }
 
         /// <summary>
@@ -2065,37 +4208,2058 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return CoordinateSystem.GetHashCode() ^ FieldFlags.GetHashCode() ^ Values.GetHashCode();
+            return ContentComparer.HashCode(CoordinateSystem) ^ ContentComparer.HashCode(FieldFlags) ^ ContentComparer.HashCode(Values);
         }
-
     }
 
     /// <summary>
-    /// Structure that describes a manager instance.
+    /// Media stream endpoint descriptor. Collected by
+    /// OcaMediaTransportApplication.
+    /// </summary>
+    public class OcaMediaStreamEndpoint : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Internal ID.
+        /// </summary>
+        public System.UInt32 IDInternal;
+
+        /// <summary>
+        /// Public identifier of endpoint. May be advertised on the network.
+        /// </summary>
+        public System.Byte[] IDExternal;
+
+        /// <summary>
+        /// Input or output (input -&gt; samples flow into endpoint from network,
+        /// output-&gt;samples flow out of endpoint into network)
+        /// </summary>
+        public OcaIODirection Direction;
+
+        /// <summary>
+        /// Arbitrary user-settable label for endpoint.
+        /// </summary>
+        public System.String UserLabel;
+
+        /// <summary>
+        /// ID(s) of the Network Assignment(s) this endpoint is using.
+        /// </summary>
+        public System.UInt16[] NetworkAssignmentIDs;
+
+        /// <summary>
+        /// Media stream mode capabilities of this endpoint. List of indexes into
+        /// OcaMediaTransportApplication.MediaStreamModeCapabilities.
+        /// </summary>
+        public System.UInt16[] StreamModeCapabilityIDs;
+
+        /// <summary>
+        /// ONo of OcaMediaClock3 media clock for this endpoint.
+        /// </summary>
+        public System.UInt32 ClockONo;
+
+        /// <summary>
+        /// TRUE if and only if channel map may be modified at runtime.
+        /// </summary>
+        public System.Boolean ChannelMapDynamic;
+
+        /// <summary>
+        /// Map of this endpoint's signal channels to OCA Ports of the owning
+        /// OcaMediaTransportApplication object. Each input endpoint channel may be
+        /// mapped to zero or more output Ports; each output endpoint channel may be
+        /// mapped to at most one input Port.
+        /// </summary>
+        public Dictionary<System.UInt16, List<OcaPortID>> ChannelMap;
+
+        /// <summary>
+        /// Alignment Level of the endpoint. The dBFS value is referenced to the
+        /// endpoint's fullscale value, not to Device's internal fullscale value.
+        /// </summary>
+        public System.Single AlignmentLevel;
+
+        /// <summary>
+        /// Stream mode of current connection. If there is a no current connection,
+        /// value is undefined.
+        /// </summary>
+        public OcaMediaStreamMode CurrentStreamMode;
+
+        /// <summary>
+        /// Security type of this endpoint, if any.
+        /// </summary>
+        public OcaSecurityType SecurityType;
+
+        /// <summary>
+        /// Unicast or multicast
+        /// </summary>
+        public OcaMediaStreamCastMode StreamCastMode;
+
+        /// <summary>
+        /// Adaptation-specific connection data, e.g. IP addresses and ports of
+        /// input and output endpoints. Specific media transport adaptations will
+        /// define the fine-structure of this OcaBlob.
+        /// </summary>
+        public System.Byte[] AdaptationData;
+
+        /// <summary>
+        /// ID of redundant set this endpoint belongs to. Unique within
+        /// OcaMediaTransportApplication instance.
+        /// </summary>
+        public System.UInt16 RedundantSetID;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaMediaStreamEndpoint() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaMediaStreamEndpoint(System.UInt32 IDInternal, System.Byte[] IDExternal, OcaIODirection Direction, System.String UserLabel, System.UInt16[] NetworkAssignmentIDs, System.UInt16[] StreamModeCapabilityIDs, System.UInt32 ClockONo, System.Boolean ChannelMapDynamic, Dictionary<System.UInt16, List<OcaPortID>> ChannelMap, System.Single AlignmentLevel, OcaMediaStreamMode CurrentStreamMode, OcaSecurityType SecurityType, OcaMediaStreamCastMode StreamCastMode, System.Byte[] AdaptationData, System.UInt16 RedundantSetID)
+        {
+            this.IDInternal = IDInternal;
+            this.IDExternal = IDExternal;
+            this.Direction = Direction;
+            this.UserLabel = UserLabel;
+            this.NetworkAssignmentIDs = NetworkAssignmentIDs;
+            this.StreamModeCapabilityIDs = StreamModeCapabilityIDs;
+            this.ClockONo = ClockONo;
+            this.ChannelMapDynamic = ChannelMapDynamic;
+            this.ChannelMap = ChannelMap;
+            this.AlignmentLevel = AlignmentLevel;
+            this.CurrentStreamMode = CurrentStreamMode;
+            this.SecurityType = SecurityType;
+            this.StreamCastMode = StreamCastMode;
+            this.AdaptationData = AdaptationData;
+            this.RedundantSetID = RedundantSetID;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaMediaStreamEndpoint' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaMediaStreamEndpoint v)
+        {
+            System.UInt32 IDInternal;
+            System.Byte[] IDExternal;
+            OcaIODirection Direction;
+            System.String UserLabel;
+            System.UInt16[] NetworkAssignmentIDs;
+            System.UInt16[] StreamModeCapabilityIDs;
+            System.UInt32 ClockONo;
+            System.Boolean ChannelMapDynamic;
+            Dictionary<System.UInt16, List<OcaPortID>> ChannelMap;
+            System.Single AlignmentLevel;
+            OcaMediaStreamMode CurrentStreamMode;
+            OcaSecurityType SecurityType;
+            OcaMediaStreamCastMode StreamCastMode;
+            System.Byte[] AdaptationData;
+            System.UInt16 RedundantSetID;
+            pos = OCP1.DecodeUInt32(buffer, pos, out IDInternal);
+            pos = OCP1.DecodeBlob(buffer, pos, out IDExternal);
+            pos = EncodersOcaIODirection.OCP1Decode(buffer, pos, out Direction);
+            pos = OCP1.DecodeString(buffer, pos, out UserLabel);
+            pos = OCP1.DecodeArray<System.UInt16>(buffer, pos, out NetworkAssignmentIDs, OCP1.DecodeUInt16);
+            pos = OCP1.DecodeArray<System.UInt16>(buffer, pos, out StreamModeCapabilityIDs, OCP1.DecodeUInt16);
+            pos = OCP1.DecodeUInt32(buffer, pos, out ClockONo);
+            pos = OCP1.DecodeBoolean(buffer, pos, out ChannelMapDynamic);
+            pos = OCP1.DecodeMultiMap<System.UInt16, OcaPortID>(buffer, pos, out ChannelMap, OCP1.DecodeUInt16, OcaPortID.OCP1Decode);
+            pos = OCP1.DecodeSingle(buffer, pos, out AlignmentLevel);
+            pos = OcaMediaStreamMode.OCP1Decode(buffer, pos, out CurrentStreamMode);
+            pos = EncodersOcaSecurityType.OCP1Decode(buffer, pos, out SecurityType);
+            pos = EncodersOcaMediaStreamCastMode.OCP1Decode(buffer, pos, out StreamCastMode);
+            pos = OCP1.DecodeBlob(buffer, pos, out AdaptationData);
+            pos = OCP1.DecodeUInt16(buffer, pos, out RedundantSetID);
+            v = new OcaMediaStreamEndpoint(IDInternal, IDExternal, Direction, UserLabel, NetworkAssignmentIDs, StreamModeCapabilityIDs, ClockONo, ChannelMapDynamic, ChannelMap, AlignmentLevel, CurrentStreamMode, SecurityType, StreamCastMode, AdaptationData, RedundantSetID);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaMediaStreamEndpoint' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += 4;
+            bytes += OCP1.EncodedLengthBlob(IDExternal);
+            bytes += 1;
+            bytes += OCP1.EncodedLengthString(UserLabel);
+            bytes += OCP1.EncodedLengthArray<System.UInt16>(NetworkAssignmentIDs, OCP1.EncodedLengthUInt16);
+            bytes += OCP1.EncodedLengthArray<System.UInt16>(StreamModeCapabilityIDs, OCP1.EncodedLengthUInt16);
+            bytes += 4;
+            bytes += 1;
+            bytes += OCP1.EncodedLengthMultiMap<System.UInt16, OcaPortID>(ChannelMap, OCP1.EncodedLengthUInt16, OcaPortID.OCP1EncodedLength);
+            bytes += 4;
+            bytes += CurrentStreamMode.OCP1EncodedLength();
+            bytes += 1;
+            bytes += 1;
+            bytes += OCP1.EncodedLengthBlob(AdaptationData);
+            bytes += 2;
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaMediaStreamEndpoint v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeUInt32(buffer, pos, IDInternal);
+            pos = OCP1.EncodeBlob(buffer, pos, IDExternal);
+            pos = EncodersOcaIODirection.OCP1Encode(buffer, pos, Direction);
+            pos = OCP1.EncodeString(buffer, pos, UserLabel);
+            pos = OCP1.EncodeArray<System.UInt16>(buffer, pos, NetworkAssignmentIDs, OCP1.EncodeUInt16);
+            pos = OCP1.EncodeArray<System.UInt16>(buffer, pos, StreamModeCapabilityIDs, OCP1.EncodeUInt16);
+            pos = OCP1.EncodeUInt32(buffer, pos, ClockONo);
+            pos = OCP1.EncodeBoolean(buffer, pos, ChannelMapDynamic);
+            pos = OCP1.EncodeMultiMap<System.UInt16, OcaPortID>(buffer, pos, ChannelMap, OCP1.EncodeUInt16, OcaPortID.OCP1Encoder);
+            pos = OCP1.EncodeSingle(buffer, pos, AlignmentLevel);
+            pos = CurrentStreamMode.OCP1Encode(buffer, pos);
+            pos = EncodersOcaSecurityType.OCP1Encode(buffer, pos, SecurityType);
+            pos = EncodersOcaMediaStreamCastMode.OCP1Encode(buffer, pos, StreamCastMode);
+            pos = OCP1.EncodeBlob(buffer, pos, AdaptationData);
+            pos = OCP1.EncodeUInt16(buffer, pos, RedundantSetID);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaMediaStreamEndpoint v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaMediaStreamEndpoint' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaMediaStreamEndpoint tmp = (OcaMediaStreamEndpoint)o;
+
+            return ContentComparer.AreEqual(IDInternal, tmp.IDInternal) && ContentComparer.AreEqual(IDExternal, tmp.IDExternal) && ContentComparer.AreEqual(Direction, tmp.Direction) && ContentComparer.AreEqual(UserLabel, tmp.UserLabel) && ContentComparer.AreEqual(NetworkAssignmentIDs, tmp.NetworkAssignmentIDs) && ContentComparer.AreEqual(StreamModeCapabilityIDs, tmp.StreamModeCapabilityIDs) && ContentComparer.AreEqual(ClockONo, tmp.ClockONo) && ContentComparer.AreEqual(ChannelMapDynamic, tmp.ChannelMapDynamic) && ContentComparer.AreEqual(ChannelMap, tmp.ChannelMap) && ContentComparer.AreEqual(AlignmentLevel, tmp.AlignmentLevel) && ContentComparer.AreEqual(CurrentStreamMode, tmp.CurrentStreamMode) && ContentComparer.AreEqual(SecurityType, tmp.SecurityType) && ContentComparer.AreEqual(StreamCastMode, tmp.StreamCastMode) && ContentComparer.AreEqual(AdaptationData, tmp.AdaptationData) && ContentComparer.AreEqual(RedundantSetID, tmp.RedundantSetID);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaMediaStreamEndpoint.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(IDInternal) ^ ContentComparer.HashCode(IDExternal) ^ ContentComparer.HashCode(Direction) ^ ContentComparer.HashCode(UserLabel) ^ ContentComparer.HashCode(NetworkAssignmentIDs) ^ ContentComparer.HashCode(StreamModeCapabilityIDs) ^ ContentComparer.HashCode(ClockONo) ^ ContentComparer.HashCode(ChannelMapDynamic) ^ ContentComparer.HashCode(ChannelMap) ^ ContentComparer.HashCode(AlignmentLevel) ^ ContentComparer.HashCode(CurrentStreamMode) ^ ContentComparer.HashCode(SecurityType) ^ ContentComparer.HashCode(StreamCastMode) ^ ContentComparer.HashCode(AdaptationData) ^ ContentComparer.HashCode(RedundantSetID);
+        }
+    }
+
+    /// <summary>
+    /// State of a stream endpoint.
+    /// </summary>
+    public enum OcaMediaStreamEndpointState : byte
+    {
+        /// <summary>
+        /// State of endpoint is unknown.
+        /// </summary>
+        Unknown = 0,
+        /// <summary>
+        /// Endpoint is not ready for media transport.
+        /// </summary>
+        NotReady = 1,
+        /// <summary>
+        /// Endpoint is ready for media transport but is not connected to a stream.
+        /// </summary>
+        Ready = 2,
+        /// <summary>
+        /// Endpoint has a connection but media stream data is not flowing.
+        /// </summary>
+        Connected = 3,
+        /// <summary>
+        /// Endpoint has a connection and media stream data is flowing.
+        /// </summary>
+        Running = 4,
+        /// <summary>
+        /// Data transfer has been halted due to errors.
+        /// </summary>
+        ErrorHalt = 5,
+        _Min = 0,
+        _Max = 5,
+        _Invalid = 255,
+    };
+
+    /// <summary>
+    /// This class contains functions for OCP1 encoding OcaMediaStreamEndpointState.
+    /// </summary>
+    public static class EncodersOcaMediaStreamEndpointState
+    {
+        /// <summary>
+        /// Returns the length in bytes of the OCP1 encoding of OcaMediaStreamEndpointState.
+        /// </summary>
+        public static uint OCP1EncodedLength(OcaMediaStreamEndpointState v)
+        {
+            return 1;
+        }
+
+        /// <summary>
+        /// Decoder function for Enum OcaMediaStreamEndpointState. If the decoded value is not in
+        /// the valid range for the given enum, v is set to OcaMediaStreamEndpointState._Invalid.
+        /// </summary>
+        public static uint OCP1Decode(byte[] buffer, uint pos, out OcaMediaStreamEndpointState v)
+        {
+            byte tmp;
+            pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+            if (tmp >= (byte)OcaMediaStreamEndpointState._Min && tmp <= (byte)OcaMediaStreamEndpointState._Max)
+                v = (OcaMediaStreamEndpointState)tmp;
+            else
+                v = OcaMediaStreamEndpointState._Invalid;
+
+            return pos;
+        }
+
+        /// <summary>
+        /// Encoder function for Enum OcaMediaStreamEndpointState.
+        /// </summary>
+        public static uint OCP1Encode(byte[] buffer, uint pos, OcaMediaStreamEndpointState v)
+        {
+            return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+        }
+    }
+
+    /// <summary>
+    /// Current status of a media stream endpoint.
+    /// </summary>
+    public struct OcaMediaStreamEndpointStatus : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Endpoint state
+        /// </summary>
+        public OcaMediaStreamEndpointState State;
+
+        /// <summary>
+        /// Indicates what type of error the endpoint has encountered. Irrelevant if
+        /// State is not Fault.
+        /// </summary>
+        public System.UInt16 ErrorCode;
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaMediaStreamEndpointStatus(OcaMediaStreamEndpointState State, System.UInt16 ErrorCode)
+        {
+            this.State = State;
+            this.ErrorCode = ErrorCode;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaMediaStreamEndpointStatus' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaMediaStreamEndpointStatus v)
+        {
+            OcaMediaStreamEndpointState State;
+            System.UInt16 ErrorCode;
+            pos = EncodersOcaMediaStreamEndpointState.OCP1Decode(buffer, pos, out State);
+            pos = OCP1.DecodeUInt16(buffer, pos, out ErrorCode);
+            v = new OcaMediaStreamEndpointStatus(State, ErrorCode);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaMediaStreamEndpointStatus' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            return 3;
+        }
+
+        public static uint OCP1EncodedLength(OcaMediaStreamEndpointStatus v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = EncodersOcaMediaStreamEndpointState.OCP1Encode(buffer, pos, State);
+            pos = OCP1.EncodeUInt16(buffer, pos, ErrorCode);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaMediaStreamEndpointStatus v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaMediaStreamEndpointStatus' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaMediaStreamEndpointStatus tmp = (OcaMediaStreamEndpointStatus)o;
+
+            return ContentComparer.AreEqual(State, tmp.State) && ContentComparer.AreEqual(ErrorCode, tmp.ErrorCode);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaMediaStreamEndpointStatus.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(State) ^ ContentComparer.HashCode(ErrorCode);
+        }
+    }
+
+    /// <summary>
+    /// Command values for
+    /// OcaMediaTransportApplication.ApplyEndpointCommand(...)
+    /// </summary>
+    public enum OcaMediaStreamEndpointCommand : byte
+    {
+        /// <summary>
+        /// No-op. State shall not be changed.
+        /// </summary>
+        None = 0,
+        /// <summary>
+        /// Prepare Endpoint for connection. If the command succeeds, the resulting
+        /// state shall be Ready.
+        /// </summary>
+        SetReady = 1,
+        /// <summary>
+        /// Connect to a stream. If the command succeeds, the resulting state shall
+        /// be Connected.
+        /// </summary>
+        Connect = 2,
+        /// <summary>
+        /// Connect to a stream. If the command succeeds, the resulting state shall
+        /// be Running.
+        /// </summary>
+        ConnectAndStart = 3,
+        /// <summary>
+        /// Disconnect from a stream. If the command succeeds, the resulting state
+        /// shall be Ready.
+        /// </summary>
+        Disconnect = 4,
+        /// <summary>
+        /// Stop media data transfer and disconnect from a running stream. If the
+        /// command succeeds, the resulting state shall be Ready.
+        /// </summary>
+        StopAndDisconnect = 5,
+        /// <summary>
+        /// Commence media data transfer. If the command succeeds, the resulting
+        /// state shall be Running.
+        /// </summary>
+        Start = 6,
+        /// <summary>
+        /// Stop media data transfer, but preserve the connection. If the command
+        /// succeeds, the resulting state shall be Connected.
+        /// </summary>
+        Stop = 7,
+        _Min = 0,
+        _Max = 7,
+        _Invalid = 255,
+    };
+
+    /// <summary>
+    /// This class contains functions for OCP1 encoding OcaMediaStreamEndpointCommand.
+    /// </summary>
+    public static class EncodersOcaMediaStreamEndpointCommand
+    {
+        /// <summary>
+        /// Returns the length in bytes of the OCP1 encoding of OcaMediaStreamEndpointCommand.
+        /// </summary>
+        public static uint OCP1EncodedLength(OcaMediaStreamEndpointCommand v)
+        {
+            return 1;
+        }
+
+        /// <summary>
+        /// Decoder function for Enum OcaMediaStreamEndpointCommand. If the decoded value is not in
+        /// the valid range for the given enum, v is set to OcaMediaStreamEndpointCommand._Invalid.
+        /// </summary>
+        public static uint OCP1Decode(byte[] buffer, uint pos, out OcaMediaStreamEndpointCommand v)
+        {
+            byte tmp;
+            pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+            if (tmp >= (byte)OcaMediaStreamEndpointCommand._Min && tmp <= (byte)OcaMediaStreamEndpointCommand._Max)
+                v = (OcaMediaStreamEndpointCommand)tmp;
+            else
+                v = OcaMediaStreamEndpointCommand._Invalid;
+
+            return pos;
+        }
+
+        /// <summary>
+        /// Encoder function for Enum OcaMediaStreamEndpointCommand.
+        /// </summary>
+        public static uint OCP1Encode(byte[] buffer, uint pos, OcaMediaStreamEndpointCommand v)
+        {
+            return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+        }
+    }
+
+    /// <summary>
+    /// Bitset describing the I/O direction(s) an Endpoint supports.
+    /// </summary>
+    public class OcaMediaStreamModeCapabilityDirection : OcaBitSet16
+    {
+        public OcaMediaStreamModeCapabilityDirection() : base()
+        {
+        }
+
+        public OcaMediaStreamModeCapabilityDirection(ushort data) : base(data)
+        {
+        }
+
+        /// <summary>
+        /// 1 if and only if capability descriptor applies to input endpoints
+        /// </summary>
+        public bool Input
+        {
+            get
+            {
+                return this[0];
+            }
+            set
+            {
+                this[0] = value;
+            }
+        }
+
+        /// <summary>
+        /// 1 if and only if capability descriptor applies to output endpoints
+        /// </summary>
+        public bool Output
+        {
+            get
+            {
+                return this[1];
+            }
+            set
+            {
+                this[1] = value;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Media stream mode capability descriptor.
+    /// </summary>
+    public class OcaMediaStreamModeCapability : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// ID of this capability
+        /// </summary>
+        public System.UInt16 ID;
+
+        /// <summary>
+        /// Arbitrary user-supplied name of this capability
+        /// </summary>
+        public System.String Name;
+
+        /// <summary>
+        /// Supported input/output direction - input, output, or both.
+        /// </summary>
+        public OcaMediaStreamModeCapabilityDirection Direction;
+
+        /// <summary>
+        /// Supported frame formats
+        /// </summary>
+        public OcaMediaFrameFormat[] FrameFormatList;
+
+        /// <summary>
+        /// Supported encoding types
+        /// </summary>
+        public System.String[] EncodingTypeList;
+
+        /// <summary>
+        /// Supported sampling rates
+        /// </summary>
+        public System.Single[] SamplingRateList;
+
+        /// <summary>
+        /// Supported channel count list. If both a list and a range are specified,
+        /// the capability includes all channel counts within the union of the two
+        /// constraints.
+        /// </summary>
+        public System.UInt16[] ChannelCountList;
+
+        /// <summary>
+        /// Supported channel count range. If both a list and a range are specified,
+        /// the capability includes all channel counts within the union of the two
+        /// constraints.
+        /// </summary>
+        public OcaInterval<System.UInt16> ChannelCountRange;
+
+        /// <summary>
+        /// Supported packet-time value list. If both a list and a range are
+        /// specified, the capability includes all packet times within the union of
+        /// the two constraints.
+        /// </summary>
+        public System.Single[] PacketTimeList;
+
+        /// <summary>
+        /// Range of supported packet-time values. If both a list and a range are
+        /// specified, the capability includes all packet times within the union of
+        /// the two constraints.
+        /// </summary>
+        public OcaInterval<System.Single> PacketTimeRange;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaMediaStreamModeCapability() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaMediaStreamModeCapability(System.UInt16 ID, System.String Name, OcaMediaStreamModeCapabilityDirection Direction, OcaMediaFrameFormat[] FrameFormatList, System.String[] EncodingTypeList, System.Single[] SamplingRateList, System.UInt16[] ChannelCountList, OcaInterval<System.UInt16> ChannelCountRange, System.Single[] PacketTimeList, OcaInterval<System.Single> PacketTimeRange)
+        {
+            this.ID = ID;
+            this.Name = Name;
+            this.Direction = Direction;
+            this.FrameFormatList = FrameFormatList;
+            this.EncodingTypeList = EncodingTypeList;
+            this.SamplingRateList = SamplingRateList;
+            this.ChannelCountList = ChannelCountList;
+            this.ChannelCountRange = ChannelCountRange;
+            this.PacketTimeList = PacketTimeList;
+            this.PacketTimeRange = PacketTimeRange;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaMediaStreamModeCapability' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaMediaStreamModeCapability v)
+        {
+            System.UInt16 ID;
+            System.String Name;
+            OcaMediaStreamModeCapabilityDirection Direction;
+            OcaMediaFrameFormat[] FrameFormatList;
+            System.String[] EncodingTypeList;
+            System.Single[] SamplingRateList;
+            System.UInt16[] ChannelCountList;
+            OcaInterval<System.UInt16> ChannelCountRange;
+            System.Single[] PacketTimeList;
+            OcaInterval<System.Single> PacketTimeRange;
+            pos = OCP1.DecodeUInt16(buffer, pos, out ID);
+            pos = OCP1.DecodeString(buffer, pos, out Name);
+            pos = OCP1.DecodeBitSet16<OcaMediaStreamModeCapabilityDirection>(buffer, pos, out Direction);
+            pos = OCP1.DecodeArray<OcaMediaFrameFormat>(buffer, pos, out FrameFormatList, EncodersOcaMediaFrameFormat.OCP1Decode);
+            pos = OCP1.DecodeArray<System.String>(buffer, pos, out EncodingTypeList, OCP1.DecodeString);
+            pos = OCP1.DecodeArray<System.Single>(buffer, pos, out SamplingRateList, OCP1.DecodeSingle);
+            pos = OCP1.DecodeArray<System.UInt16>(buffer, pos, out ChannelCountList, OCP1.DecodeUInt16);
+            pos = OCP1.DecodeInterval<System.UInt16>(buffer, pos, out ChannelCountRange, OCP1.DecodeUInt16);
+            pos = OCP1.DecodeArray<System.Single>(buffer, pos, out PacketTimeList, OCP1.DecodeSingle);
+            pos = OCP1.DecodeInterval<System.Single>(buffer, pos, out PacketTimeRange, OCP1.DecodeSingle);
+            v = new OcaMediaStreamModeCapability(ID, Name, Direction, FrameFormatList, EncodingTypeList, SamplingRateList, ChannelCountList, ChannelCountRange, PacketTimeList, PacketTimeRange);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaMediaStreamModeCapability' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += 2;
+            bytes += OCP1.EncodedLengthString(Name);
+            bytes += 2;
+            bytes += OCP1.EncodedLengthArray<OcaMediaFrameFormat>(FrameFormatList, EncodersOcaMediaFrameFormat.OCP1EncodedLength);
+            bytes += OCP1.EncodedLengthArray<System.String>(EncodingTypeList, OCP1.EncodedLengthString);
+            bytes += OCP1.EncodedLengthArray<System.Single>(SamplingRateList, OCP1.EncodedLengthSingle);
+            bytes += OCP1.EncodedLengthArray<System.UInt16>(ChannelCountList, OCP1.EncodedLengthUInt16);
+            bytes += OCP1.EncodedLengthInterval<System.UInt16>(ChannelCountRange, OCP1.EncodedLengthUInt16);
+            bytes += OCP1.EncodedLengthArray<System.Single>(PacketTimeList, OCP1.EncodedLengthSingle);
+            bytes += OCP1.EncodedLengthInterval<System.Single>(PacketTimeRange, OCP1.EncodedLengthSingle);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaMediaStreamModeCapability v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeUInt16(buffer, pos, ID);
+            pos = OCP1.EncodeString(buffer, pos, Name);
+            pos = OCP1.EncodeBitSet16<OcaMediaStreamModeCapabilityDirection>(buffer, pos, Direction);
+            pos = OCP1.EncodeArray<OcaMediaFrameFormat>(buffer, pos, FrameFormatList, EncodersOcaMediaFrameFormat.OCP1Encode);
+            pos = OCP1.EncodeArray<System.String>(buffer, pos, EncodingTypeList, OCP1.EncodeString);
+            pos = OCP1.EncodeArray<System.Single>(buffer, pos, SamplingRateList, OCP1.EncodeSingle);
+            pos = OCP1.EncodeArray<System.UInt16>(buffer, pos, ChannelCountList, OCP1.EncodeUInt16);
+            pos = OCP1.EncodeInterval<System.UInt16>(buffer, pos, ChannelCountRange, OCP1.EncodeUInt16);
+            pos = OCP1.EncodeArray<System.Single>(buffer, pos, PacketTimeList, OCP1.EncodeSingle);
+            pos = OCP1.EncodeInterval<System.Single>(buffer, pos, PacketTimeRange, OCP1.EncodeSingle);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaMediaStreamModeCapability v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaMediaStreamModeCapability' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaMediaStreamModeCapability tmp = (OcaMediaStreamModeCapability)o;
+
+            return ContentComparer.AreEqual(ID, tmp.ID) && ContentComparer.AreEqual(Name, tmp.Name) && ContentComparer.AreEqual(Direction, tmp.Direction) && ContentComparer.AreEqual(FrameFormatList, tmp.FrameFormatList) && ContentComparer.AreEqual(EncodingTypeList, tmp.EncodingTypeList) && ContentComparer.AreEqual(SamplingRateList, tmp.SamplingRateList) && ContentComparer.AreEqual(ChannelCountList, tmp.ChannelCountList) && ContentComparer.AreEqual(ChannelCountRange, tmp.ChannelCountRange) && ContentComparer.AreEqual(PacketTimeList, tmp.PacketTimeList) && ContentComparer.AreEqual(PacketTimeRange, tmp.PacketTimeRange);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaMediaStreamModeCapability.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(ID) ^ ContentComparer.HashCode(Name) ^ ContentComparer.HashCode(Direction) ^ ContentComparer.HashCode(FrameFormatList) ^ ContentComparer.HashCode(EncodingTypeList) ^ ContentComparer.HashCode(SamplingRateList) ^ ContentComparer.HashCode(ChannelCountList) ^ ContentComparer.HashCode(ChannelCountRange) ^ ContentComparer.HashCode(PacketTimeList) ^ ContentComparer.HashCode(PacketTimeRange);
+        }
+    }
+
+    /// <summary>
+    /// A Media Stream connection belonging to an OcaMediaTransportSession
+    /// instance.
+    /// </summary>
+    public class OcaMediaTransportSessionConnection : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Local ID of this connection, unique within OcaMediaTransportSession
+        /// instance.
+        /// </summary>
+        public System.UInt32 ID;
+
+        /// <summary>
+        /// Value of the IDInternal property of the OcaMediaStreamEndpoint
+        /// descriptor that applies to the local endpoint of the connection.
+        /// </summary>
+        public System.UInt32 LocalEndpointID;
+
+        /// <summary>
+        /// External ID of the remote endpoint of the connection. Typically, this
+        /// will be the value of the IDexternal property of the applicable
+        /// OcaMediaStreamEndpoint descriptor in the remote device.
+        /// </summary>
+        public System.Byte[] RemoteEndpointID;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaMediaTransportSessionConnection() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaMediaTransportSessionConnection(System.UInt32 ID, System.UInt32 LocalEndpointID, System.Byte[] RemoteEndpointID)
+        {
+            this.ID = ID;
+            this.LocalEndpointID = LocalEndpointID;
+            this.RemoteEndpointID = RemoteEndpointID;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaMediaTransportSessionConnection' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaMediaTransportSessionConnection v)
+        {
+            System.UInt32 ID;
+            System.UInt32 LocalEndpointID;
+            System.Byte[] RemoteEndpointID;
+            pos = OCP1.DecodeUInt32(buffer, pos, out ID);
+            pos = OCP1.DecodeUInt32(buffer, pos, out LocalEndpointID);
+            pos = OCP1.DecodeBlob(buffer, pos, out RemoteEndpointID);
+            v = new OcaMediaTransportSessionConnection(ID, LocalEndpointID, RemoteEndpointID);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaMediaTransportSessionConnection' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += 4;
+            bytes += 4;
+            bytes += OCP1.EncodedLengthBlob(RemoteEndpointID);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaMediaTransportSessionConnection v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeUInt32(buffer, pos, ID);
+            pos = OCP1.EncodeUInt32(buffer, pos, LocalEndpointID);
+            pos = OCP1.EncodeBlob(buffer, pos, RemoteEndpointID);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaMediaTransportSessionConnection v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaMediaTransportSessionConnection' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaMediaTransportSessionConnection tmp = (OcaMediaTransportSessionConnection)o;
+
+            return ContentComparer.AreEqual(ID, tmp.ID) && ContentComparer.AreEqual(LocalEndpointID, tmp.LocalEndpointID) && ContentComparer.AreEqual(RemoteEndpointID, tmp.RemoteEndpointID);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaMediaTransportSessionConnection.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(ID) ^ ContentComparer.HashCode(LocalEndpointID) ^ ContentComparer.HashCode(RemoteEndpointID);
+        }
+    }
+
+    /// <summary>
+    /// State of a stream connection belonging to an OcaMediaTransportSession
+    /// instance. The state of a stream connection is the union of the states of
+    /// its two endpoints.
+    /// </summary>
+    public struct OcaMediaTransportSessionConnectionState : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// State of local endpoint of a connection.
+        /// </summary>
+        public OcaMediaStreamEndpointState LocalEndpointState;
+
+        /// <summary>
+        /// State of remote endpoint of a connection.
+        /// </summary>
+        public OcaMediaStreamEndpointState RemoteEndpointState;
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaMediaTransportSessionConnectionState(OcaMediaStreamEndpointState LocalEndpointState, OcaMediaStreamEndpointState RemoteEndpointState)
+        {
+            this.LocalEndpointState = LocalEndpointState;
+            this.RemoteEndpointState = RemoteEndpointState;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaMediaTransportSessionConnectionState' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaMediaTransportSessionConnectionState v)
+        {
+            OcaMediaStreamEndpointState LocalEndpointState;
+            OcaMediaStreamEndpointState RemoteEndpointState;
+            pos = EncodersOcaMediaStreamEndpointState.OCP1Decode(buffer, pos, out LocalEndpointState);
+            pos = EncodersOcaMediaStreamEndpointState.OCP1Decode(buffer, pos, out RemoteEndpointState);
+            v = new OcaMediaTransportSessionConnectionState(LocalEndpointState, RemoteEndpointState);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaMediaTransportSessionConnectionState' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            return 2;
+        }
+
+        public static uint OCP1EncodedLength(OcaMediaTransportSessionConnectionState v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = EncodersOcaMediaStreamEndpointState.OCP1Encode(buffer, pos, LocalEndpointState);
+            pos = EncodersOcaMediaStreamEndpointState.OCP1Encode(buffer, pos, RemoteEndpointState);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaMediaTransportSessionConnectionState v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaMediaTransportSessionConnectionState' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaMediaTransportSessionConnectionState tmp = (OcaMediaTransportSessionConnectionState)o;
+
+            return ContentComparer.AreEqual(LocalEndpointState, tmp.LocalEndpointState) && ContentComparer.AreEqual(RemoteEndpointState, tmp.RemoteEndpointState);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaMediaTransportSessionConnectionState.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(LocalEndpointState) ^ ContentComparer.HashCode(RemoteEndpointState);
+        }
+    }
+
+    /// <summary>
+    /// Container of all the Media Transport Sessions belonging to a Media
+    /// Transport Session control Agent.
+    /// </summary>
+    public class OcaMediaTransportSession : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Internal ID, unique within OcaTransportSessionControlAgent instance.
+        /// </summary>
+        public System.UInt32 IDInternal;
+
+        /// <summary>
+        /// External ID, i.e. the ID that is published to the network. Format is
+        /// Adaptation-specific.
+        /// </summary>
+        public System.Byte[] IDExternal;
+
+        /// <summary>
+        /// Arbitrary text label - not programmatically significant.
+        /// </summary>
+        public System.String UserLabel;
+
+        /// <summary>
+        /// TRUE if and only if media streaming is allowed. If set to FALSE, does
+        /// not cause disconnection.
+        /// </summary>
+        public System.Boolean StreamingEnabled;
+
+        /// <summary>
+        /// Adaptation-specific data.
+        /// </summary>
+        public System.Byte[] AdaptationData;
+
+        /// <summary>
+        /// This session's stream connections.
+        /// </summary>
+        public OcaMediaTransportSessionConnection[] Connections;
+
+        /// <summary>
+        /// State(s) of session's connection(s). Map key is connection ID.
+        /// </summary>
+        public Dictionary<System.UInt32, OcaMediaTransportSessionConnectionState> ConnectionStates;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaMediaTransportSession() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaMediaTransportSession(System.UInt32 IDInternal, System.Byte[] IDExternal, System.String UserLabel, System.Boolean StreamingEnabled, System.Byte[] AdaptationData, OcaMediaTransportSessionConnection[] Connections, Dictionary<System.UInt32, OcaMediaTransportSessionConnectionState> ConnectionStates)
+        {
+            this.IDInternal = IDInternal;
+            this.IDExternal = IDExternal;
+            this.UserLabel = UserLabel;
+            this.StreamingEnabled = StreamingEnabled;
+            this.AdaptationData = AdaptationData;
+            this.Connections = Connections;
+            this.ConnectionStates = ConnectionStates;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaMediaTransportSession' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaMediaTransportSession v)
+        {
+            System.UInt32 IDInternal;
+            System.Byte[] IDExternal;
+            System.String UserLabel;
+            System.Boolean StreamingEnabled;
+            System.Byte[] AdaptationData;
+            OcaMediaTransportSessionConnection[] Connections;
+            Dictionary<System.UInt32, OcaMediaTransportSessionConnectionState> ConnectionStates;
+            pos = OCP1.DecodeUInt32(buffer, pos, out IDInternal);
+            pos = OCP1.DecodeBlob(buffer, pos, out IDExternal);
+            pos = OCP1.DecodeString(buffer, pos, out UserLabel);
+            pos = OCP1.DecodeBoolean(buffer, pos, out StreamingEnabled);
+            pos = OCP1.DecodeBlob(buffer, pos, out AdaptationData);
+            pos = OCP1.DecodeArray<OcaMediaTransportSessionConnection>(buffer, pos, out Connections, OcaMediaTransportSessionConnection.OCP1Decode);
+            pos = OCP1.DecodeMap<System.UInt32, OcaMediaTransportSessionConnectionState>(buffer, pos, out ConnectionStates, OCP1.DecodeUInt32, OcaMediaTransportSessionConnectionState.OCP1Decode);
+            v = new OcaMediaTransportSession(IDInternal, IDExternal, UserLabel, StreamingEnabled, AdaptationData, Connections, ConnectionStates);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaMediaTransportSession' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += 4;
+            bytes += OCP1.EncodedLengthBlob(IDExternal);
+            bytes += OCP1.EncodedLengthString(UserLabel);
+            bytes += 1;
+            bytes += OCP1.EncodedLengthBlob(AdaptationData);
+            bytes += OCP1.EncodedLengthArray<OcaMediaTransportSessionConnection>(Connections, OcaMediaTransportSessionConnection.OCP1EncodedLength);
+            bytes += OCP1.EncodedLengthMap<System.UInt32, OcaMediaTransportSessionConnectionState>(ConnectionStates, OCP1.EncodedLengthUInt32, OcaMediaTransportSessionConnectionState.OCP1EncodedLength);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaMediaTransportSession v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeUInt32(buffer, pos, IDInternal);
+            pos = OCP1.EncodeBlob(buffer, pos, IDExternal);
+            pos = OCP1.EncodeString(buffer, pos, UserLabel);
+            pos = OCP1.EncodeBoolean(buffer, pos, StreamingEnabled);
+            pos = OCP1.EncodeBlob(buffer, pos, AdaptationData);
+            pos = OCP1.EncodeArray<OcaMediaTransportSessionConnection>(buffer, pos, Connections, OcaMediaTransportSessionConnection.OCP1Encoder);
+            pos = OCP1.EncodeMap<System.UInt32, OcaMediaTransportSessionConnectionState>(buffer, pos, ConnectionStates, OCP1.EncodeUInt32, OcaMediaTransportSessionConnectionState.OCP1Encoder);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaMediaTransportSession v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaMediaTransportSession' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaMediaTransportSession tmp = (OcaMediaTransportSession)o;
+
+            return ContentComparer.AreEqual(IDInternal, tmp.IDInternal) && ContentComparer.AreEqual(IDExternal, tmp.IDExternal) && ContentComparer.AreEqual(UserLabel, tmp.UserLabel) && ContentComparer.AreEqual(StreamingEnabled, tmp.StreamingEnabled) && ContentComparer.AreEqual(AdaptationData, tmp.AdaptationData) && ContentComparer.AreEqual(Connections, tmp.Connections) && ContentComparer.AreEqual(ConnectionStates, tmp.ConnectionStates);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaMediaTransportSession.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(IDInternal) ^ ContentComparer.HashCode(IDExternal) ^ ContentComparer.HashCode(UserLabel) ^ ContentComparer.HashCode(StreamingEnabled) ^ ContentComparer.HashCode(AdaptationData) ^ ContentComparer.HashCode(Connections) ^ ContentComparer.HashCode(ConnectionStates);
+        }
+    }
+
+    /// <summary>
+    /// State of a session
+    /// </summary>
+    public enum OcaMediaTransportSessionState : byte
+    {
+        /// <summary>
+        /// Session has no connection information
+        /// </summary>
+        Unconfigured = 1,
+        /// <summary>
+        /// Session has connection information but not all of its connections are
+        /// actually connected.
+        /// </summary>
+        Configured = 2,
+        /// <summary>
+        /// All Media Stream connections are connected but no data is flowing.
+        /// </summary>
+        ConnectedNotStreaming = 3,
+        /// <summary>
+        /// All Media Stream connections are connected and data is flowing.
+        /// </summary>
+        ConnectedStreaming = 4,
+        /// <summary>
+        /// An error has occurred. Condition of Media Stream data flow is
+        /// application- and circumstance-dependent.
+        /// </summary>
+        Error = 5,
+        _Min = 1,
+        _Max = 5,
+        _Invalid = 255,
+    };
+
+    /// <summary>
+    /// This class contains functions for OCP1 encoding OcaMediaTransportSessionState.
+    /// </summary>
+    public static class EncodersOcaMediaTransportSessionState
+    {
+        /// <summary>
+        /// Returns the length in bytes of the OCP1 encoding of OcaMediaTransportSessionState.
+        /// </summary>
+        public static uint OCP1EncodedLength(OcaMediaTransportSessionState v)
+        {
+            return 1;
+        }
+
+        /// <summary>
+        /// Decoder function for Enum OcaMediaTransportSessionState. If the decoded value is not in
+        /// the valid range for the given enum, v is set to OcaMediaTransportSessionState._Invalid.
+        /// </summary>
+        public static uint OCP1Decode(byte[] buffer, uint pos, out OcaMediaTransportSessionState v)
+        {
+            byte tmp;
+            pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+            if (tmp >= (byte)OcaMediaTransportSessionState._Min && tmp <= (byte)OcaMediaTransportSessionState._Max)
+                v = (OcaMediaTransportSessionState)tmp;
+            else
+                v = OcaMediaTransportSessionState._Invalid;
+
+            return pos;
+        }
+
+        /// <summary>
+        /// Encoder function for Enum OcaMediaTransportSessionState.
+        /// </summary>
+        public static uint OCP1Encode(byte[] buffer, uint pos, OcaMediaTransportSessionState v)
+        {
+            return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+        }
+    }
+
+    /// <summary>
+    /// Status of a media transport session. Two parts: a generic part, and an
+    /// application-specific part.
+    /// </summary>
+    public class OcaMediaTransportSessionStatus : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Generic state of session
+        /// </summary>
+        public OcaMediaTransportSessionState State;
+
+        /// <summary>
+        /// Adaptation-dependent state data
+        /// </summary>
+        public System.Byte[] AdaptationData;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaMediaTransportSessionStatus() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaMediaTransportSessionStatus(OcaMediaTransportSessionState State, System.Byte[] AdaptationData)
+        {
+            this.State = State;
+            this.AdaptationData = AdaptationData;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaMediaTransportSessionStatus' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaMediaTransportSessionStatus v)
+        {
+            OcaMediaTransportSessionState State;
+            System.Byte[] AdaptationData;
+            pos = EncodersOcaMediaTransportSessionState.OCP1Decode(buffer, pos, out State);
+            pos = OCP1.DecodeBlob(buffer, pos, out AdaptationData);
+            v = new OcaMediaTransportSessionStatus(State, AdaptationData);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaMediaTransportSessionStatus' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += 1;
+            bytes += OCP1.EncodedLengthBlob(AdaptationData);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaMediaTransportSessionStatus v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = EncodersOcaMediaTransportSessionState.OCP1Encode(buffer, pos, State);
+            pos = OCP1.EncodeBlob(buffer, pos, AdaptationData);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaMediaTransportSessionStatus v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaMediaTransportSessionStatus' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaMediaTransportSessionStatus tmp = (OcaMediaTransportSessionStatus)o;
+
+            return ContentComparer.AreEqual(State, tmp.State) && ContentComparer.AreEqual(AdaptationData, tmp.AdaptationData);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaMediaTransportSessionStatus.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(State) ^ ContentComparer.HashCode(AdaptationData);
+        }
+    }
+
+    /// <summary>
+    /// Format of a log record. Payload format is application-specific; header
+    /// data is standard.
+    /// </summary>
+    public class OcaLogRecord : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Application-specific value used for categorizing log records for
+        /// selective retrieval.
+        /// </summary>
+        public System.UInt32 FunctionalCategory;
+
+        /// <summary>
+        /// Severity of log record. Recommended values are the same as those for the
+        /// Syslog format as specified by [RFC 5424]; see also {Wiki-004}.
+        /// </summary>
+        public System.Int32 Severity;
+
+        /// <summary>
+        /// ONo of object that generated the log record.
+        /// </summary>
+        public System.UInt32 EmitterONo;
+
+        /// <summary>
+        /// Date/time the log record was generated.
+        /// </summary>
+        public OcaTime Timestamp;
+
+        /// <summary>
+        /// Device- or application- specific content of the log record.
+        /// </summary>
+        public System.Byte[] Payload;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaLogRecord() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaLogRecord(System.UInt32 FunctionalCategory, System.Int32 Severity, System.UInt32 EmitterONo, OcaTime Timestamp, System.Byte[] Payload)
+        {
+            this.FunctionalCategory = FunctionalCategory;
+            this.Severity = Severity;
+            this.EmitterONo = EmitterONo;
+            this.Timestamp = Timestamp;
+            this.Payload = Payload;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaLogRecord' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaLogRecord v)
+        {
+            System.UInt32 FunctionalCategory;
+            System.Int32 Severity;
+            System.UInt32 EmitterONo;
+            OcaTime Timestamp;
+            System.Byte[] Payload;
+            pos = OCP1.DecodeUInt32(buffer, pos, out FunctionalCategory);
+            pos = OCP1.DecodeInt32(buffer, pos, out Severity);
+            pos = OCP1.DecodeUInt32(buffer, pos, out EmitterONo);
+            pos = OcaTime.OCP1Decode(buffer, pos, out Timestamp);
+            pos = OCP1.DecodeBlob(buffer, pos, out Payload);
+            v = new OcaLogRecord(FunctionalCategory, Severity, EmitterONo, Timestamp, Payload);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaLogRecord' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += 4;
+            bytes += 4;
+            bytes += 4;
+            bytes += 13;
+            bytes += OCP1.EncodedLengthBlob(Payload);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaLogRecord v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeUInt32(buffer, pos, FunctionalCategory);
+            pos = OCP1.EncodeInt32(buffer, pos, Severity);
+            pos = OCP1.EncodeUInt32(buffer, pos, EmitterONo);
+            pos = Timestamp.OCP1Encode(buffer, pos);
+            pos = OCP1.EncodeBlob(buffer, pos, Payload);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaLogRecord v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaLogRecord' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaLogRecord tmp = (OcaLogRecord)o;
+
+            return ContentComparer.AreEqual(FunctionalCategory, tmp.FunctionalCategory) && ContentComparer.AreEqual(Severity, tmp.Severity) && ContentComparer.AreEqual(EmitterONo, tmp.EmitterONo) && ContentComparer.AreEqual(Timestamp, tmp.Timestamp) && ContentComparer.AreEqual(Payload, tmp.Payload);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaLogRecord.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(FunctionalCategory) ^ ContentComparer.HashCode(Severity) ^ ContentComparer.HashCode(EmitterONo) ^ ContentComparer.HashCode(Timestamp) ^ ContentComparer.HashCode(Payload);
+        }
+    }
+
+    /// <summary>
+    /// Filter for log entry retrieval.
+    /// </summary>
+    public class OcaLogFilter : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Application-specific value used for categorizing log records
+        /// </summary>
+        public System.UInt32 FunctionalCategory;
+
+        /// <summary>
+        /// Range of severity levels to retrieve
+        /// </summary>
+        public OcaInterval<System.Int32> SeverityRange;
+
+        /// <summary>
+        /// ONo of object that generated the log record, or zero to accept log
+        /// entries from all objects.
+        /// </summary>
+        public System.UInt32 EmitterONo;
+
+        /// <summary>
+        /// Range of timestamps to be accepted.
+        /// </summary>
+        public OcaInterval<OcaTime> TimestampRange;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaLogFilter() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaLogFilter(System.UInt32 FunctionalCategory, OcaInterval<System.Int32> SeverityRange, System.UInt32 EmitterONo, OcaInterval<OcaTime> TimestampRange)
+        {
+            this.FunctionalCategory = FunctionalCategory;
+            this.SeverityRange = SeverityRange;
+            this.EmitterONo = EmitterONo;
+            this.TimestampRange = TimestampRange;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaLogFilter' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaLogFilter v)
+        {
+            System.UInt32 FunctionalCategory;
+            OcaInterval<System.Int32> SeverityRange;
+            System.UInt32 EmitterONo;
+            OcaInterval<OcaTime> TimestampRange;
+            pos = OCP1.DecodeUInt32(buffer, pos, out FunctionalCategory);
+            pos = OCP1.DecodeInterval<System.Int32>(buffer, pos, out SeverityRange, OCP1.DecodeInt32);
+            pos = OCP1.DecodeUInt32(buffer, pos, out EmitterONo);
+            pos = OCP1.DecodeInterval<OcaTime>(buffer, pos, out TimestampRange, OcaTime.OCP1Decode);
+            v = new OcaLogFilter(FunctionalCategory, SeverityRange, EmitterONo, TimestampRange);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaLogFilter' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += 4;
+            bytes += OCP1.EncodedLengthInterval<System.Int32>(SeverityRange, OCP1.EncodedLengthInt32);
+            bytes += 4;
+            bytes += OCP1.EncodedLengthInterval<OcaTime>(TimestampRange, OcaTime.OCP1EncodedLength);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaLogFilter v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeUInt32(buffer, pos, FunctionalCategory);
+            pos = OCP1.EncodeInterval<System.Int32>(buffer, pos, SeverityRange, OCP1.EncodeInt32);
+            pos = OCP1.EncodeUInt32(buffer, pos, EmitterONo);
+            pos = OCP1.EncodeInterval<OcaTime>(buffer, pos, TimestampRange, OcaTime.OCP1Encoder);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaLogFilter v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaLogFilter' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaLogFilter tmp = (OcaLogFilter)o;
+
+            return ContentComparer.AreEqual(FunctionalCategory, tmp.FunctionalCategory) && ContentComparer.AreEqual(SeverityRange, tmp.SeverityRange) && ContentComparer.AreEqual(EmitterONo, tmp.EmitterONo) && ContentComparer.AreEqual(TimestampRange, tmp.TimestampRange);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaLogFilter.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(FunctionalCategory) ^ ContentComparer.HashCode(SeverityRange) ^ ContentComparer.HashCode(EmitterONo) ^ ContentComparer.HashCode(TimestampRange);
+        }
+    }
+
+    /// <summary>
+    /// Options for media playback
+    /// </summary>
+    public enum OcaMediaPlayOption : byte
+    {
+        /// <summary>
+        /// Play until end of specified interval is reached or operation is halted
+        /// by a controller action.
+        /// </summary>
+        Normal = 0,
+        /// <summary>
+        /// Play until end of specified interval is reached or operation is halted
+        /// by a controller action. If end of interval is reached, close session.
+        /// </summary>
+        Autoclose = 1,
+        /// <summary>
+        /// Repeat playback of specified interval until operation is halted by a
+        /// controller action.
+        /// </summary>
+        RepeatInterval = 2,
+        _Min = 0,
+        _Max = 2,
+        _Invalid = 255,
+    };
+
+    /// <summary>
+    /// This class contains functions for OCP1 encoding OcaMediaPlayOption.
+    /// </summary>
+    public static class EncodersOcaMediaPlayOption
+    {
+        /// <summary>
+        /// Returns the length in bytes of the OCP1 encoding of OcaMediaPlayOption.
+        /// </summary>
+        public static uint OCP1EncodedLength(OcaMediaPlayOption v)
+        {
+            return 1;
+        }
+
+        /// <summary>
+        /// Decoder function for Enum OcaMediaPlayOption. If the decoded value is not in
+        /// the valid range for the given enum, v is set to OcaMediaPlayOption._Invalid.
+        /// </summary>
+        public static uint OCP1Decode(byte[] buffer, uint pos, out OcaMediaPlayOption v)
+        {
+            byte tmp;
+            pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+            if (tmp >= (byte)OcaMediaPlayOption._Min && tmp <= (byte)OcaMediaPlayOption._Max)
+                v = (OcaMediaPlayOption)tmp;
+            else
+                v = OcaMediaPlayOption._Invalid;
+
+            return pos;
+        }
+
+        /// <summary>
+        /// Encoder function for Enum OcaMediaPlayOption.
+        /// </summary>
+        public static uint OCP1Encode(byte[] buffer, uint pos, OcaMediaPlayOption v)
+        {
+            return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+        }
+    }
+
+    /// <summary>
+    /// State of OcaMediaRecorderPlayer object
+    /// </summary>
+    public enum OcaMediaRecorderPlayerState : byte
+    {
+        /// <summary>
+        /// No media volume is open. Recorder/player is doing nothing.
+        /// </summary>
+        Idle = 0,
+        /// <summary>
+        /// Media volume is open but recorder/player is neither seeking, recording,
+        /// nor playing.
+        /// </summary>
+        Stopped = 1,
+        /// <summary>
+        /// Recorder/player is locating a designated position in a media file.
+        /// </summary>
+        Seeking = 2,
+        /// <summary>
+        /// Recorder/player is recording.
+        /// </summary>
+        Recording = 3,
+        /// <summary>
+        /// Recorder/player is playing.
+        /// </summary>
+        Playing = 4,
+        _Min = 0,
+        _Max = 4,
+        _Invalid = 255,
+    };
+
+    /// <summary>
+    /// This class contains functions for OCP1 encoding OcaMediaRecorderPlayerState.
+    /// </summary>
+    public static class EncodersOcaMediaRecorderPlayerState
+    {
+        /// <summary>
+        /// Returns the length in bytes of the OCP1 encoding of OcaMediaRecorderPlayerState.
+        /// </summary>
+        public static uint OCP1EncodedLength(OcaMediaRecorderPlayerState v)
+        {
+            return 1;
+        }
+
+        /// <summary>
+        /// Decoder function for Enum OcaMediaRecorderPlayerState. If the decoded value is not in
+        /// the valid range for the given enum, v is set to OcaMediaRecorderPlayerState._Invalid.
+        /// </summary>
+        public static uint OCP1Decode(byte[] buffer, uint pos, out OcaMediaRecorderPlayerState v)
+        {
+            byte tmp;
+            pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+            if (tmp >= (byte)OcaMediaRecorderPlayerState._Min && tmp <= (byte)OcaMediaRecorderPlayerState._Max)
+                v = (OcaMediaRecorderPlayerState)tmp;
+            else
+                v = OcaMediaRecorderPlayerState._Invalid;
+
+            return pos;
+        }
+
+        /// <summary>
+        /// Encoder function for Enum OcaMediaRecorderPlayerState.
+        /// </summary>
+        public static uint OCP1Encode(byte[] buffer, uint pos, OcaMediaRecorderPlayerState v)
+        {
+            return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+        }
+    }
+
+    /// <summary>
+    /// Media volume access mode: record or play.
+    /// </summary>
+    public enum OcaMediaAccessMode : byte
+    {
+        /// <summary>
+        /// No media volume is open.
+        /// </summary>
+        None = 0,
+        /// <summary>
+        /// Media volume will be played.
+        /// </summary>
+        Play = 1,
+        /// <summary>
+        /// Media volume will be recorded.
+        /// </summary>
+        Record = 2,
+        _Min = 0,
+        _Max = 2,
+        _Invalid = 255,
+    };
+
+    /// <summary>
+    /// This class contains functions for OCP1 encoding OcaMediaAccessMode.
+    /// </summary>
+    public static class EncodersOcaMediaAccessMode
+    {
+        /// <summary>
+        /// Returns the length in bytes of the OCP1 encoding of OcaMediaAccessMode.
+        /// </summary>
+        public static uint OCP1EncodedLength(OcaMediaAccessMode v)
+        {
+            return 1;
+        }
+
+        /// <summary>
+        /// Decoder function for Enum OcaMediaAccessMode. If the decoded value is not in
+        /// the valid range for the given enum, v is set to OcaMediaAccessMode._Invalid.
+        /// </summary>
+        public static uint OCP1Decode(byte[] buffer, uint pos, out OcaMediaAccessMode v)
+        {
+            byte tmp;
+            pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+            if (tmp >= (byte)OcaMediaAccessMode._Min && tmp <= (byte)OcaMediaAccessMode._Max)
+                v = (OcaMediaAccessMode)tmp;
+            else
+                v = OcaMediaAccessMode._Invalid;
+
+            return pos;
+        }
+
+        /// <summary>
+        /// Encoder function for Enum OcaMediaAccessMode.
+        /// </summary>
+        public static uint OCP1Encode(byte[] buffer, uint pos, OcaMediaAccessMode v)
+        {
+            return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+        }
+    }
+
+    /// <summary>
+    /// Media track function. Controls handling of a track during
+    /// OcaMediaRecorderPlayer operations.
+    /// </summary>
+    public class OcaMediaTrackFunction : OcaBitSet16
+    {
+        public OcaMediaTrackFunction() : base()
+        {
+        }
+
+        public OcaMediaTrackFunction(ushort data) : base(data)
+        {
+        }
+
+        /// <summary>
+        /// 1 if and only if the track shall play when OcaMediaRecorderPlayer is in
+        /// Play mode
+        /// </summary>
+        public bool PlayInPlayMode
+        {
+            get
+            {
+                return this[0];
+            }
+            set
+            {
+                this[0] = value;
+            }
+        }
+
+        /// <summary>
+        /// 1 if and only if the track shall play when OcaMediaRecorderPlayer is in
+        /// Record mode
+        /// </summary>
+        public bool PlayInRecordMode
+        {
+            get
+            {
+                return this[1];
+            }
+            set
+            {
+                this[1] = value;
+            }
+        }
+
+        /// <summary>
+        /// 1 if and only if the track shall record when OcaMediaRecorderPlayer is
+        /// in Record mode
+        /// </summary>
+        public bool RecordInRecordMode
+        {
+            get
+            {
+                return this[2];
+            }
+            set
+            {
+                this[2] = value;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Type of media position specified: samples or nanoseconds
+    /// </summary>
+    public enum OcaMediaVolumePositionType : ushort
+    {
+        /// <summary>
+        /// Position is specified as number of samples after start of this media
+        /// volume.
+        /// </summary>
+        Samples = 0,
+        /// <summary>
+        /// Position is specified as time in floating-point seconds after start of
+        /// this media volume.
+        /// </summary>
+        Seconds = 1,
+        _Min = 0,
+        _Max = 1,
+        _Invalid = 65535,
+    };
+
+    /// <summary>
+    /// This class contains functions for OCP1 encoding OcaMediaVolumePositionType.
+    /// </summary>
+    public static class EncodersOcaMediaVolumePositionType
+    {
+        /// <summary>
+        /// Returns the length in bytes of the OCP1 encoding of OcaMediaVolumePositionType.
+        /// </summary>
+        public static uint OCP1EncodedLength(OcaMediaVolumePositionType v)
+        {
+            return 2;
+        }
+
+        /// <summary>
+        /// Decoder function for Enum OcaMediaVolumePositionType. If the decoded value is not in
+        /// the valid range for the given enum, v is set to OcaMediaVolumePositionType._Invalid.
+        /// </summary>
+        public static uint OCP1Decode(byte[] buffer, uint pos, out OcaMediaVolumePositionType v)
+        {
+            ushort tmp;
+            pos = OCP1.DecodeUInt16(buffer, pos, out tmp);
+            if (tmp >= (ushort)OcaMediaVolumePositionType._Min && tmp <= (ushort)OcaMediaVolumePositionType._Max)
+                v = (OcaMediaVolumePositionType)tmp;
+            else
+                v = OcaMediaVolumePositionType._Invalid;
+
+            return pos;
+        }
+
+        /// <summary>
+        /// Encoder function for Enum OcaMediaVolumePositionType.
+        /// </summary>
+        public static uint OCP1Encode(byte[] buffer, uint pos, OcaMediaVolumePositionType v)
+        {
+            return OCP1.EncodeUInt16(buffer, pos, (ushort)v);
+        }
+    }
+
+    /// <summary>
+    /// Position within a media volume - samples or seconds.
+    /// </summary>
+    public struct OcaMediaVolumePosition : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// What kind of position specification - samples or seconds.
+        /// </summary>
+        public OcaMediaVolumePositionType PositionType;
+
+        /// <summary>
+        /// Position - sample count or time in floating-point seconds after start of
+        /// Media Volume.
+        /// </summary>
+        public System.UInt64 Position;
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaMediaVolumePosition(OcaMediaVolumePositionType PositionType, System.UInt64 Position)
+        {
+            this.PositionType = PositionType;
+            this.Position = Position;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaMediaVolumePosition' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaMediaVolumePosition v)
+        {
+            OcaMediaVolumePositionType PositionType;
+            System.UInt64 Position;
+            pos = EncodersOcaMediaVolumePositionType.OCP1Decode(buffer, pos, out PositionType);
+            pos = OCP1.DecodeUInt64(buffer, pos, out Position);
+            v = new OcaMediaVolumePosition(PositionType, Position);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaMediaVolumePosition' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            return 10;
+        }
+
+        public static uint OCP1EncodedLength(OcaMediaVolumePosition v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = EncodersOcaMediaVolumePositionType.OCP1Encode(buffer, pos, PositionType);
+            pos = OCP1.EncodeUInt64(buffer, pos, Position);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaMediaVolumePosition v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaMediaVolumePosition' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaMediaVolumePosition tmp = (OcaMediaVolumePosition)o;
+
+            return ContentComparer.AreEqual(PositionType, tmp.PositionType) && ContentComparer.AreEqual(Position, tmp.Position);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaMediaVolumePosition.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(PositionType) ^ ContentComparer.HashCode(Position);
+        }
+    }
+
+    /// <summary>
+    /// A member of a CommandSet. See the datatype OcaCommandSet.
+    /// </summary>
+    public class OcaCommand : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Method identification (ONo &amp; ID) of method the command invokes. nb
+        /// Datatype corrected to OcaMethod in AES70-2024.
+        /// </summary>
+        public OcaMethod Method;
+
+        /// <summary>
+        /// Command parameters, if any. Format is method-specific. nb Datatype
+        /// changed from OcaList&lt;OcaBlob&gt; to OcaList&lt;OcaLongBlob&gt; in
+        /// AES70-2024.
+        /// </summary>
+        public System.Byte[][] Parameters;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaCommand() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaCommand(OcaMethod Method, System.Byte[][] Parameters)
+        {
+            this.Method = Method;
+            this.Parameters = Parameters;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaCommand' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaCommand v)
+        {
+            OcaMethod Method;
+            System.Byte[][] Parameters;
+            pos = OcaMethod.OCP1Decode(buffer, pos, out Method);
+            pos = OCP1.DecodeArray<System.Byte[]>(buffer, pos, out Parameters, OCP1.DecodeLongBlob);
+            v = new OcaCommand(Method, Parameters);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaCommand' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += 8;
+            bytes += OCP1.EncodedLengthArray<System.Byte[]>(Parameters, OCP1.EncodedLengthLongBlob);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaCommand v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = Method.OCP1Encode(buffer, pos);
+            pos = OCP1.EncodeArray<System.Byte[]>(buffer, pos, Parameters, OCP1.EncodeLongBlob);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaCommand v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaCommand' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaCommand tmp = (OcaCommand)o;
+
+            return ContentComparer.AreEqual(Method, tmp.Method) && ContentComparer.AreEqual(Parameters, tmp.Parameters);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaCommand.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(Method) ^ ContentComparer.HashCode(Parameters);
+        }
+    }
+
+    /// <summary>
+    /// Structure that describes a Manager instance.
     /// </summary>
     public class OcaManagerDescriptor : OCP1.IDataType
     {
 
         /// <summary>
-        /// Object number of this manager instance.
+        /// Object number of this Manager instance.
         /// </summary>
         public System.UInt32 ObjectNumber;
 
         /// <summary>
-        /// Name of the manager instance.
+        /// Name of this Manager instance.
         /// </summary>
         public System.String Name;
 
         /// <summary>
-        /// ClassID of the class from which the manager instance was created.
+        /// ClassID of the class from which the Manager instance was constructed.
         /// </summary>
         public System.UInt16[] ClassID;
 
         /// <summary>
-        /// Version number of the class from which this instance was created.
+        /// Version number of the class from which this Manager instance was
+        /// constructed.
         /// </summary>
         public System.UInt16 ClassVersion;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -2178,7 +6342,7 @@ namespace DeusO.AES70
 
             OcaManagerDescriptor tmp = (OcaManagerDescriptor)o;
 
-            return ObjectNumber.Equals(tmp.ObjectNumber) && Name.Equals(tmp.Name) && ClassID.Equals(tmp.ClassID) && ClassVersion.Equals(tmp.ClassVersion);
+            return ContentComparer.AreEqual(ObjectNumber, tmp.ObjectNumber) && ContentComparer.AreEqual(Name, tmp.Name) && ContentComparer.AreEqual(ClassID, tmp.ClassID) && ContentComparer.AreEqual(ClassVersion, tmp.ClassVersion);
         }
 
         /// <summary>
@@ -2187,76 +6351,355 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return ObjectNumber.GetHashCode() ^ Name.GetHashCode() ^ ClassID.GetHashCode() ^ ClassVersion.GetHashCode();
+            return ContentComparer.HashCode(ObjectNumber) ^ ContentComparer.HashCode(Name) ^ ContentComparer.HashCode(ClassID) ^ ContentComparer.HashCode(ClassVersion);
         }
-
     }
 
     /// <summary>
-    /// Object numbers for the manager classes.
+    /// Structure that describes a manufacturer.
+    /// </summary>
+    public class OcaManufacturer : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Manufacturer's name
+        /// </summary>
+        public System.String Name;
+
+        /// <summary>
+        /// Manufacturer's IEEE OUI or CID, if any. Zero value means OUI or CID is
+        /// not specified.
+        /// </summary>
+        public byte[/* 3 */] OrganizationID;
+
+        /// <summary>
+        /// URL of the manufacturer's website. If none, an empty string shall be
+        /// provided.
+        /// </summary>
+        public System.String Website;
+
+        /// <summary>
+        /// Contact information for business issues. If none, an empty string shall
+        /// be provided.
+        /// </summary>
+        public System.String BusinessContact;
+
+        /// <summary>
+        /// Contact information for technical issues. If none, an empty string shall
+        /// be provided.
+        /// </summary>
+        public System.String TechnicalContact;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaManufacturer() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaManufacturer(System.String Name, byte[/* 3 */] OrganizationID, System.String Website, System.String BusinessContact, System.String TechnicalContact)
+        {
+            this.Name = Name;
+            this.OrganizationID = OrganizationID;
+            this.Website = Website;
+            this.BusinessContact = BusinessContact;
+            this.TechnicalContact = TechnicalContact;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaManufacturer' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaManufacturer v)
+        {
+            System.String Name;
+            byte[/* 3 */] OrganizationID;
+            System.String Website;
+            System.String BusinessContact;
+            System.String TechnicalContact;
+            pos = OCP1.DecodeString(buffer, pos, out Name);
+            pos = OCP1.DecodeBlobFixedLen(buffer, pos, out OrganizationID, 3);
+            pos = OCP1.DecodeString(buffer, pos, out Website);
+            pos = OCP1.DecodeString(buffer, pos, out BusinessContact);
+            pos = OCP1.DecodeString(buffer, pos, out TechnicalContact);
+            v = new OcaManufacturer(Name, OrganizationID, Website, BusinessContact, TechnicalContact);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaManufacturer' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += OCP1.EncodedLengthString(Name);
+            bytes += OCP1.EncodedLengthBlobFixedLen(OrganizationID, 3);
+            bytes += OCP1.EncodedLengthString(Website);
+            bytes += OCP1.EncodedLengthString(BusinessContact);
+            bytes += OCP1.EncodedLengthString(TechnicalContact);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaManufacturer v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeString(buffer, pos, Name);
+            pos = OCP1.EncodeBlobFixedLen(buffer, pos, OrganizationID, 3);
+            pos = OCP1.EncodeString(buffer, pos, Website);
+            pos = OCP1.EncodeString(buffer, pos, BusinessContact);
+            pos = OCP1.EncodeString(buffer, pos, TechnicalContact);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaManufacturer v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaManufacturer' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaManufacturer tmp = (OcaManufacturer)o;
+
+            return ContentComparer.AreEqual(Name, tmp.Name) && ContentComparer.AreEqual(OrganizationID, tmp.OrganizationID) && ContentComparer.AreEqual(Website, tmp.Website) && ContentComparer.AreEqual(BusinessContact, tmp.BusinessContact) && ContentComparer.AreEqual(TechnicalContact, tmp.TechnicalContact);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaManufacturer.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(Name) ^ ContentComparer.HashCode(OrganizationID) ^ ContentComparer.HashCode(Website) ^ ContentComparer.HashCode(BusinessContact) ^ ContentComparer.HashCode(TechnicalContact);
+        }
+    }
+
+    /// <summary>
+    /// Structure that describes a Product.
+    /// </summary>
+    public class OcaProduct : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Product name
+        /// </summary>
+        public System.String Name;
+
+        /// <summary>
+        /// Manufacturer's unique model identifier.
+        /// </summary>
+        public System.String ModelID;
+
+        /// <summary>
+        /// Manufacturer's product revision level code
+        /// </summary>
+        public System.String RevisionLevel;
+
+        /// <summary>
+        /// Brand name under which product is sold
+        /// </summary>
+        public System.String BrandName;
+
+        /// <summary>
+        /// Unique UUID of product. Not manufacturer-specific.
+        /// </summary>
+        public System.String UUID;
+
+        /// <summary>
+        /// Text description of product
+        /// </summary>
+        public System.String Description;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaProduct() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaProduct(System.String Name, System.String ModelID, System.String RevisionLevel, System.String BrandName, System.String UUID, System.String Description)
+        {
+            this.Name = Name;
+            this.ModelID = ModelID;
+            this.RevisionLevel = RevisionLevel;
+            this.BrandName = BrandName;
+            this.UUID = UUID;
+            this.Description = Description;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaProduct' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaProduct v)
+        {
+            System.String Name;
+            System.String ModelID;
+            System.String RevisionLevel;
+            System.String BrandName;
+            System.String UUID;
+            System.String Description;
+            pos = OCP1.DecodeString(buffer, pos, out Name);
+            pos = OCP1.DecodeString(buffer, pos, out ModelID);
+            pos = OCP1.DecodeString(buffer, pos, out RevisionLevel);
+            pos = OCP1.DecodeString(buffer, pos, out BrandName);
+            pos = OCP1.DecodeString(buffer, pos, out UUID);
+            pos = OCP1.DecodeString(buffer, pos, out Description);
+            v = new OcaProduct(Name, ModelID, RevisionLevel, BrandName, UUID, Description);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaProduct' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += OCP1.EncodedLengthString(Name);
+            bytes += OCP1.EncodedLengthString(ModelID);
+            bytes += OCP1.EncodedLengthString(RevisionLevel);
+            bytes += OCP1.EncodedLengthString(BrandName);
+            bytes += OCP1.EncodedLengthString(UUID);
+            bytes += OCP1.EncodedLengthString(Description);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaProduct v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeString(buffer, pos, Name);
+            pos = OCP1.EncodeString(buffer, pos, ModelID);
+            pos = OCP1.EncodeString(buffer, pos, RevisionLevel);
+            pos = OCP1.EncodeString(buffer, pos, BrandName);
+            pos = OCP1.EncodeString(buffer, pos, UUID);
+            pos = OCP1.EncodeString(buffer, pos, Description);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaProduct v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaProduct' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaProduct tmp = (OcaProduct)o;
+
+            return ContentComparer.AreEqual(Name, tmp.Name) && ContentComparer.AreEqual(ModelID, tmp.ModelID) && ContentComparer.AreEqual(RevisionLevel, tmp.RevisionLevel) && ContentComparer.AreEqual(BrandName, tmp.BrandName) && ContentComparer.AreEqual(UUID, tmp.UUID) && ContentComparer.AreEqual(Description, tmp.Description);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaProduct.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(Name) ^ ContentComparer.HashCode(ModelID) ^ ContentComparer.HashCode(RevisionLevel) ^ ContentComparer.HashCode(BrandName) ^ ContentComparer.HashCode(UUID) ^ ContentComparer.HashCode(Description);
+        }
+    }
+
+    /// <summary>
+    /// Datatype that defines the fixed object numbers assigned to the various
+    /// OcaManager objects.
     /// </summary>
     public static class OcaManagerDefaultObjectNumbers
     {
         /// <summary>
-        /// The object number of the <see cref='DeusO.AES70.Controller.OcaDeviceManager' />.
+        /// Required
         /// </summary>
         public const uint DeviceManager = 1;
         /// <summary>
-        /// The object number of the <see cref='DeusO.AES70.Controller.OcaSecurityManager' />.
+        /// Optional
         /// </summary>
         public const uint SecurityManager = 2;
         /// <summary>
-        /// The object number of the <see cref='DeusO.AES70.Controller.OcaFirmwareManager' />.
+        /// Optional
         /// </summary>
         public const uint FirmwareManager = 3;
         /// <summary>
-        /// The object number of the <see cref='DeusO.AES70.Controller.OcaSubscriptionManager' />.
+        /// Required
         /// </summary>
         public const uint SubscriptionManager = 4;
         /// <summary>
-        /// The object number of the <see cref='DeusO.AES70.Controller.OcaPowerManager' />.
+        /// Optional
         /// </summary>
         public const uint PowerManager = 5;
         /// <summary>
-        /// The object number of the <see cref='DeusO.AES70.Controller.OcaNetworkManager' />.
+        /// Required if Device has OcaNetworkInterface and/or OcaNetworkApplication
+        /// objects, or subclasses of them
         /// </summary>
         public const uint NetworkManager = 6;
         /// <summary>
-        /// The object number of the <see cref='DeusO.AES70.Controller.OcaMediaClockManager' />.
+        /// Required if device supports AES70-controlled media transport
         /// </summary>
         public const uint MediaClockManager = 7;
         /// <summary>
-        /// The object number of the <see cref='DeusO.AES70.Controller.OcaLibraryManager' />.
+        /// Deprecated in OCA 1.5
         /// </summary>
         public const uint LibraryManager = 8;
         /// <summary>
-        /// The object number of the <see cref='DeusO.AES70.Controller.OcaAudioProcessingManager' />.
+        /// Optional
         /// </summary>
         public const uint AudioProcessingManager = 9;
         /// <summary>
-        /// The object number of the <see cref='DeusO.AES70.Controller.OcaDeviceTimeManager' />.
+        /// Required if device knows what time it is
         /// </summary>
         public const uint DeviceTimeManager = 10;
         /// <summary>
-        /// The object number of the <see cref='DeusO.AES70.Controller.OcaTaskManager' />.
+        /// Deprecated in OCA 1.5
         /// </summary>
         public const uint TaskManager = 11;
         /// <summary>
-        /// The object number of the <see cref='DeusO.AES70.Controller.OcaCodingManager' />.
+        /// Deprecated in OCA 1.5
         /// </summary>
         public const uint CodingManager = 12;
         /// <summary>
-        /// The object number of the <see cref='DeusO.AES70.Controller.OcaDiagnosticManager' />.
+        /// Optional
         /// </summary>
         public const uint DiagnosticManager = 13;
+        /// <summary>
+        /// Optional
+        /// </summary>
+        public const uint LockManager = 14;
     }
 
     /// <summary>
-    /// Bitset defining bit flags that indicate the device states CAP devices
+    /// Bitset defining bit flags that indicate the device states AES70 devices
     /// can be in. The state is returned by the device's Device Manager on
-    /// request. Any combination of the flags may be returned, unless
-    /// specified otherwise for the specific flag. The value 0x0000 indicates
-    /// the device is fully operational.
+    /// request. Any combination of the flags may be returned, unless specified
+    /// otherwise for the specific flag. The value 0x0000 indicates the device
+    /// is fully operational.
     /// </summary>
     public class OcaDeviceState : OcaBitSet16
     {
@@ -2267,10 +6710,11 @@ namespace DeusO.AES70
         public OcaDeviceState(ushort data) : base(data)
         {
         }
+
         /// <summary>
-        /// The device is operational. This state 'logically follows' from the
-        /// fact that the 'Initializing' and 'Updating' flags are not set (since
-        /// this is not a bit flag itself).
+        /// The device is operational. This state 'logically follows' from the fact
+        /// that the 'Initializing' and 'Updating' flags are not set (since this is
+        /// not a bit flag itself).
         /// </summary>
         public bool Operational
         {
@@ -2331,8 +6775,8 @@ namespace DeusO.AES70
         }
 
         /// <summary>
-        /// The device is upgrading firmware. This flag cannot be combined with
-        /// the 'Initializing' flag.
+        /// The device is upgrading firmware. This flag cannot be combined with the
+        /// 'Initializing' flag.
         /// </summary>
         public bool Updating
         {
@@ -2345,26 +6789,10 @@ namespace DeusO.AES70
                 this[4] = value;
             }
         }
-
-        /// <summary>
-        /// This was not documented in the OCA standard.
-        /// </summary>
-        public bool unused
-        {
-            get
-            {
-                return this[5];
-            }
-            set
-            {
-                this[5] = value;
-            }
-        }
-
-    };
+    }
 
     /// <summary>
-    /// 64 bit device type GUID.
+    /// This was not documented in the OCA standard.
     /// </summary>
     public class OcaModelGUID : OCP1.IDataType
     {
@@ -2380,11 +6808,10 @@ namespace DeusO.AES70
         public byte[/* 3 */] MfrCode;
 
         /// <summary>
-        /// Model code. Unique within the given manufacturer's products. May be
-        /// set freely by the manufacturer.
+        /// Model code. Unique within the given manufacturer's products. May be set
+        /// freely by the manufacturer.
         /// </summary>
         public byte[/* 4 */] ModelCode;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -2462,7 +6889,7 @@ namespace DeusO.AES70
 
             OcaModelGUID tmp = (OcaModelGUID)o;
 
-            return Reserved.Equals(tmp.Reserved) && MfrCode.Equals(tmp.MfrCode) && ModelCode.Equals(tmp.ModelCode);
+            return ContentComparer.AreEqual(Reserved, tmp.Reserved) && ContentComparer.AreEqual(MfrCode, tmp.MfrCode) && ContentComparer.AreEqual(ModelCode, tmp.ModelCode);
         }
 
         /// <summary>
@@ -2471,9 +6898,8 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return Reserved.GetHashCode() ^ MfrCode.GetHashCode() ^ ModelCode.GetHashCode();
+            return ContentComparer.HashCode(Reserved) ^ ContentComparer.HashCode(MfrCode) ^ ContentComparer.HashCode(ModelCode);
         }
-
     }
 
     /// <summary>
@@ -2496,7 +6922,6 @@ namespace DeusO.AES70
         /// Text name for the version of this model, e.g. "1.2.1a".
         /// </summary>
         public System.String Version;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -2574,7 +6999,7 @@ namespace DeusO.AES70
 
             OcaModelDescription tmp = (OcaModelDescription)o;
 
-            return Manufacturer.Equals(tmp.Manufacturer) && Name.Equals(tmp.Name) && Version.Equals(tmp.Version);
+            return ContentComparer.AreEqual(Manufacturer, tmp.Manufacturer) && ContentComparer.AreEqual(Name, tmp.Name) && ContentComparer.AreEqual(Version, tmp.Version);
         }
 
         /// <summary>
@@ -2583,9 +7008,8 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return Manufacturer.GetHashCode() ^ Name.GetHashCode() ^ Version.GetHashCode();
+            return ContentComparer.HashCode(Manufacturer) ^ ContentComparer.HashCode(Name) ^ ContentComparer.HashCode(Version);
         }
-
     }
 
     /// <summary>
@@ -2606,12 +7030,16 @@ namespace DeusO.AES70
         /// </summary>
         Upgrade = 2,
         /// <summary>
-        /// Reset due to an external request (i.e. Reset method of DeviceManager
-        /// or hardware reset pin).
+        /// Reset due to an external request (i.e. Reset method of DeviceManager or
+        /// hardware reset pin).
         /// </summary>
         ExternalRequest = 3,
+        /// <summary>
+        /// This was not documented in the OCA standard.
+        /// </summary>
+        Unknown = 255,
         _Min = 0,
-        _Max = 3,
+        _Max = 255,
         _Invalid = 255,
     };
 
@@ -2653,7 +7081,6 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
     /// Enumeration defining the power states that OCA devices can be in. The
     /// state is returned by the device's Power Manager on request.
@@ -2674,8 +7101,8 @@ namespace DeusO.AES70
         /// </summary>
         Standby = 2,
         /// <summary>
-        /// The device is off, but may (depending on implementation) be awoken by
-        /// a transport-dependent wakeup mechanism.
+        /// The device is off, but may (depending on implementation) be awoken by a
+        /// transport-dependent wakeup mechanism.
         /// </summary>
         Off = 3,
         _Min = 0,
@@ -2721,7 +7148,6 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
     /// Representation of an OCA event, i.e. the unique combination of emitter
     /// ONo and the EventID.
@@ -2738,8 +7164,6 @@ namespace DeusO.AES70
         /// Event ID of the subscribed event.
         /// </summary>
         public OcaEventID EventID;
-
-
 
         /// <summary>
         /// Initializes all properties to the given value.
@@ -2804,7 +7228,7 @@ namespace DeusO.AES70
 
             OcaEvent tmp = (OcaEvent)o;
 
-            return EmitterONo.Equals(tmp.EmitterONo) && EventID.Equals(tmp.EventID);
+            return ContentComparer.AreEqual(EmitterONo, tmp.EmitterONo) && ContentComparer.AreEqual(EventID, tmp.EventID);
         }
 
         /// <summary>
@@ -2813,9 +7237,8 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return EmitterONo.GetHashCode() ^ EventID.GetHashCode();
+            return ContentComparer.HashCode(EmitterONo) ^ ContentComparer.HashCode(EventID);
         }
-
     }
 
     /// <summary>
@@ -2832,12 +7255,10 @@ namespace DeusO.AES70
         public System.UInt32 ONo;
 
         /// <summary>
-        /// The method ID. For Null Method Identifier, value of all subfields
-        /// shall be zero.
+        /// The method ID. For Null Method Identifier, value of all subfields shall
+        /// be zero.
         /// </summary>
         public OcaMethodID MethodID;
-
-
 
         /// <summary>
         /// Initializes all properties to the given value.
@@ -2902,7 +7323,7 @@ namespace DeusO.AES70
 
             OcaMethod tmp = (OcaMethod)o;
 
-            return ONo.Equals(tmp.ONo) && MethodID.Equals(tmp.MethodID);
+            return ContentComparer.AreEqual(ONo, tmp.ONo) && ContentComparer.AreEqual(MethodID, tmp.MethodID);
         }
 
         /// <summary>
@@ -2911,9 +7332,110 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return ONo.GetHashCode() ^ MethodID.GetHashCode();
+            return ContentComparer.HashCode(ONo) ^ ContentComparer.HashCode(MethodID);
+        }
+    }
+
+    /// <summary>
+    /// Member of the OcaGroupExceptionEventData list.
+    /// </summary>
+    public struct OcaGroupException : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// ONo of Group Member raising the exception
+        /// </summary>
+        public System.UInt32 ONo;
+
+        /// <summary>
+        /// Method ID of the called method that returned a not-OK status, thereby
+        /// causing the exception.
+        /// </summary>
+        public OcaMethodID MethodID;
+
+        /// <summary>
+        /// Status code returned by the called method.
+        /// </summary>
+        public OcaStatus Status;
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaGroupException(System.UInt32 ONo, OcaMethodID MethodID, OcaStatus Status)
+        {
+            this.ONo = ONo;
+            this.MethodID = MethodID;
+            this.Status = Status;
         }
 
+        /// <summary>
+        /// Decode one instance of <see cref='OcaGroupException' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaGroupException v)
+        {
+            System.UInt32 ONo;
+            OcaMethodID MethodID;
+            OcaStatus Status;
+            pos = OCP1.DecodeUInt32(buffer, pos, out ONo);
+            pos = OcaMethodID.OCP1Decode(buffer, pos, out MethodID);
+            pos = EncodersOcaStatus.OCP1Decode(buffer, pos, out Status);
+            v = new OcaGroupException(ONo, MethodID, Status);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaGroupException' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            return 9;
+        }
+
+        public static uint OCP1EncodedLength(OcaGroupException v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeUInt32(buffer, pos, ONo);
+            pos = MethodID.OCP1Encode(buffer, pos);
+            pos = EncodersOcaStatus.OCP1Encode(buffer, pos, Status);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaGroupException v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaGroupException' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaGroupException tmp = (OcaGroupException)o;
+
+            return ContentComparer.AreEqual(ONo, tmp.ONo) && ContentComparer.AreEqual(MethodID, tmp.MethodID) && ContentComparer.AreEqual(Status, tmp.Status);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaGroupException.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(ONo) ^ ContentComparer.HashCode(MethodID) ^ ContentComparer.HashCode(Status);
+        }
     }
 
     /// <summary>
@@ -2926,23 +7448,30 @@ namespace DeusO.AES70
         /// </summary>
         CurrentChanged = 1,
         /// <summary>
-        /// Minimum value has changed.
+        /// Minimum value has changed. Note that datatypes of min and max may not be
+        /// the same as the datatype of the current value.
         /// </summary>
         MinChanged = 2,
         /// <summary>
-        /// Maximum value has changed.
+        /// Maximum value has changed. Note that datatypes of min and max may not be
+        /// the same as the datatype of the current value.
         /// </summary>
         MaxChanged = 3,
         /// <summary>
-        /// An item has been added to a list or a map property.
+        /// One or more items of a list, map, or multimap property have been added.
+        /// PropertyValue field of event data contains the entire property value.
         /// </summary>
         ItemAdded = 4,
         /// <summary>
-        /// An item of a list or a map property has been changed.
+        /// One or more items of a list, map, or multimap property have been
+        /// changed. PropertyValue field of event data contains the entire property
+        /// value.
         /// </summary>
         ItemChanged = 5,
         /// <summary>
-        /// An item of a list or a map property has been deleted.
+        /// One or more items of a list, map, or multimap property have been
+        /// deleted. PropertyValue field of event data contains the entire property
+        /// value.
         /// </summary>
         ItemDeleted = 6,
         _Min = 1,
@@ -2988,12 +7517,6 @@ namespace DeusO.AES70
         }
     }
 
-
-    /// <summary>
-    /// Event data for the OcaLibVolChanged event, which signals a change in
-    /// an OcaLibrary.Volumes property.
-    /// </summary>
-
     /// <summary>
     /// Bitset describing which elements of a media connector have changed.
     /// </summary>
@@ -3006,6 +7529,7 @@ namespace DeusO.AES70
         public OcaMediaConnectorElement(ushort data) : base(data)
         {
         }
+
         /// <summary>
         /// Channel pin map has changed.
         /// </summary>
@@ -3081,8 +7605,7 @@ namespace DeusO.AES70
                 this[4] = value;
             }
         }
-
-    };
+    }
 
     /// <summary>
     /// Status options for a stream connector.
@@ -3154,7 +7677,6 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
     /// Represents the current status of a media (source or sink) connector.
     /// </summary>
@@ -3176,8 +7698,6 @@ namespace DeusO.AES70
         /// State is Fault).
         /// </summary>
         public System.UInt16 ErrorCode;
-
-
 
         /// <summary>
         /// Initializes all properties to the given value.
@@ -3246,7 +7766,7 @@ namespace DeusO.AES70
 
             OcaMediaConnectorStatus tmp = (OcaMediaConnectorStatus)o;
 
-            return ConnectorID.Equals(tmp.ConnectorID) && State.Equals(tmp.State) && ErrorCode.Equals(tmp.ErrorCode);
+            return ContentComparer.AreEqual(ConnectorID, tmp.ConnectorID) && ContentComparer.AreEqual(State, tmp.State) && ContentComparer.AreEqual(ErrorCode, tmp.ErrorCode);
         }
 
         /// <summary>
@@ -3255,19 +7775,14 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return ConnectorID.GetHashCode() ^ State.GetHashCode() ^ ErrorCode.GetHashCode();
+            return ContentComparer.HashCode(ConnectorID) ^ ContentComparer.HashCode(State) ^ ContentComparer.HashCode(ErrorCode);
         }
-
     }
 
     /// <summary>
-    /// This was not documented in the OCA standard.
-    /// </summary>
-
-    /// <summary>
-    /// States of <see cref="DeusO.AES70.OcaTask" /> object. State values
-    /// change as a result of the object's having received a comment or
-    /// encountering processing events (e.g. completion).
+    /// States of OcaTask object. State values change as a result of the
+    /// object's having received a comment or encountering processing events
+    /// (e.g. completion).
     /// </summary>
     public enum OcaTaskState : byte
     {
@@ -3350,14 +7865,9 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
-    /// Status of an OcaTask: task state plus a nonspecific blob named
-    /// Parameter which the application can use, or not.  The initial value of
-    /// Parameter is null.  The controller sets the value of Parameter via the
-    /// Control() method.  If the task's state changes due to an internal
-    /// event (examples: task duration value reached; or failure due to an
-    /// error), Parameter is not changed.
+    /// Status of an OcaTask: task state plus an error code that gives more
+    /// detail. Deprecated in OCA 1.5.
     /// </summary>
     public struct OcaTaskStatus : OCP1.IDataType
     {
@@ -3376,8 +7886,6 @@ namespace DeusO.AES70
         /// Error code. Value is application-specific.
         /// </summary>
         public System.UInt16 ErrorCode;
-
-
 
         /// <summary>
         /// Initializes all properties to the given value.
@@ -3446,7 +7954,7 @@ namespace DeusO.AES70
 
             OcaTaskStatus tmp = (OcaTaskStatus)o;
 
-            return ID.Equals(tmp.ID) && State.Equals(tmp.State) && ErrorCode.Equals(tmp.ErrorCode);
+            return ContentComparer.AreEqual(ID, tmp.ID) && ContentComparer.AreEqual(State, tmp.State) && ContentComparer.AreEqual(ErrorCode, tmp.ErrorCode);
         }
 
         /// <summary>
@@ -3455,9 +7963,8 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return ID.GetHashCode() ^ State.GetHashCode() ^ ErrorCode.GetHashCode();
+            return ContentComparer.HashCode(ID) ^ ContentComparer.HashCode(State) ^ ContentComparer.HashCode(ErrorCode);
         }
-
     }
 
     /// <summary>
@@ -3475,8 +7982,6 @@ namespace DeusO.AES70
         /// ID of LibVol within the given library.
         /// </summary>
         public System.UInt32 ID;
-
-
 
         /// <summary>
         /// Initializes all properties to the given value.
@@ -3541,7 +8046,7 @@ namespace DeusO.AES70
 
             OcaLibVolIdentifier tmp = (OcaLibVolIdentifier)o;
 
-            return Library.Equals(tmp.Library) && ID.Equals(tmp.ID);
+            return ContentComparer.AreEqual(Library, tmp.Library) && ContentComparer.AreEqual(ID, tmp.ID);
         }
 
         /// <summary>
@@ -3550,98 +8055,35 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return Library.GetHashCode() ^ ID.GetHashCode();
-        }
-
-    }
-
-    /// <summary>
-    /// This was not documented in the OCA standard.
-    /// </summary>
-
-    /// <summary>
-    /// Enum that describes whether a port is for input or output.
-    /// </summary>
-    public enum OcaPortMode : byte
-    {
-        /// <summary>
-        /// Input port
-        /// </summary>
-        Input = 1,
-        /// <summary>
-        /// Output port
-        /// </summary>
-        Output = 2,
-        _Min = 1,
-        _Max = 2,
-        _Invalid = 255,
-    };
-
-    /// <summary>
-    /// This class contains functions for OCP1 encoding OcaPortMode.
-    /// </summary>
-    public static class EncodersOcaPortMode
-    {
-        /// <summary>
-        /// Returns the length in bytes of the OCP1 encoding of OcaPortMode.
-        /// </summary>
-        public static uint OCP1EncodedLength(OcaPortMode v)
-        {
-            return 1;
-        }
-
-        /// <summary>
-        /// Decoder function for Enum OcaPortMode. If the decoded value is not in
-        /// the valid range for the given enum, v is set to OcaPortMode._Invalid.
-        /// </summary>
-        public static uint OCP1Decode(byte[] buffer, uint pos, out OcaPortMode v)
-        {
-            byte tmp;
-            pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
-            if (tmp >= (byte)OcaPortMode._Min && tmp <= (byte)OcaPortMode._Max)
-                v = (OcaPortMode)tmp;
-            else
-                v = OcaPortMode._Invalid;
-
-            return pos;
-        }
-
-        /// <summary>
-        /// Encoder function for Enum OcaPortMode.
-        /// </summary>
-        public static uint OCP1Encode(byte[] buffer, uint pos, OcaPortMode v)
-        {
-            return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+            return ContentComparer.HashCode(Library) ^ ContentComparer.HashCode(ID);
         }
     }
 
-
     /// <summary>
-    /// Unique identifier of input or output port within a given worker or
-    /// block class. Port numbers are ordinals starting at 1, and there are
-    /// separate numbering spaces for input and output ports.
+    /// Unique identifier of input or output Port within a given Worker or Block
+    /// class. Port numbers are ordinals starting at 1, and there are separate
+    /// numbering spaces for input and output Ports.
     /// </summary>
     public struct OcaPortID : OCP1.IDataType
     {
 
         /// <summary>
-        /// Enum that indicates whether the port is for input or output.
+        /// Indicates whether the port is for input or output. Before OCA 1.5, was
+        /// named Mode, with (now-renamed) datatype OcaPortMode.
         /// </summary>
-        public OcaPortMode Mode;
+        public OcaIODirection Direction;
 
         /// <summary>
         /// Index of port within given input or output set of specified object.
         /// </summary>
         public System.UInt16 Index;
 
-
-
         /// <summary>
         /// Initializes all properties to the given value.
         /// </summary>
-        public OcaPortID(OcaPortMode Mode, System.UInt16 Index)
+        public OcaPortID(OcaIODirection Direction, System.UInt16 Index)
         {
-            this.Mode = Mode;
+            this.Direction = Direction;
             this.Index = Index;
         }
 
@@ -3651,11 +8093,11 @@ namespace DeusO.AES70
         public static uint OCP1Decode(System.Byte[] buffer, uint pos,
                                       out OcaPortID v)
         {
-            OcaPortMode Mode;
+            OcaIODirection Direction;
             System.UInt16 Index;
-            pos = EncodersOcaPortMode.OCP1Decode(buffer, pos, out Mode);
+            pos = EncodersOcaIODirection.OCP1Decode(buffer, pos, out Direction);
             pos = OCP1.DecodeUInt16(buffer, pos, out Index);
-            v = new OcaPortID(Mode, Index);
+            v = new OcaPortID(Direction, Index);
             return pos;
         }
 
@@ -3677,7 +8119,7 @@ namespace DeusO.AES70
         /// </summary>
         public uint OCP1Encode(System.Byte[] buffer, uint pos)
         {
-            pos = EncodersOcaPortMode.OCP1Encode(buffer, pos, Mode);
+            pos = EncodersOcaIODirection.OCP1Encode(buffer, pos, Direction);
             pos = OCP1.EncodeUInt16(buffer, pos, Index);
             return pos;
         }
@@ -3699,7 +8141,7 @@ namespace DeusO.AES70
 
             OcaPortID tmp = (OcaPortID)o;
 
-            return Mode.Equals(tmp.Mode) && Index.Equals(tmp.Index);
+            return ContentComparer.AreEqual(Direction, tmp.Direction) && ContentComparer.AreEqual(Index, tmp.Index);
         }
 
         /// <summary>
@@ -3708,26 +8150,236 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return Mode.GetHashCode() ^ Index.GetHashCode();
+            return ContentComparer.HashCode(Direction) ^ ContentComparer.HashCode(Index);
         }
-
     }
 
     /// <summary>
-    /// Type of media endpoint: unicast or multicast.
+    /// Media stream frame formats.
+    /// </summary>
+    public enum OcaMediaFrameFormat : byte
+    {
+        /// <summary>
+        /// Undefined frame format
+        /// </summary>
+        Undefined = 0,
+        /// <summary>
+        /// Real-Time Transport Protocol (RTP) frame format. RTP is specified in
+        /// [RFC 3550].
+        /// </summary>
+        RTP = 1,
+        /// <summary>
+        /// AAF ("AVTP Audio Format") frame, as defined in IEEE 1722.1. Note: This
+        /// is not the same as Advanced Authoring Format.
+        /// </summary>
+        AAF = 2,
+        /// <summary>
+        /// CRF_Milan format. Frame format of clock reference streams defined by the
+        /// Milan profile of IEEE AVB.
+        /// </summary>
+        CRF_MILAN = 3,
+        /// <summary>
+        /// [IEC 61883-6] format. Audio transport frame format used by IEEE 1394
+        /// (FireWire)
+        /// </summary>
+        IEC_61883_6 = 4,
+        /// <summary>
+        /// Frame format for USB 2.0 media transport.
+        /// </summary>
+        USB_AUDIO_2_0 = 5,
+        /// <summary>
+        /// Nonstandard values start at this number.
+        /// </summary>
+        ExtensionPoint = 65,
+        _Min = 0,
+        _Max = 65,
+        _Invalid = 255,
+    };
+
+    /// <summary>
+    /// This class contains functions for OCP1 encoding OcaMediaFrameFormat.
+    /// </summary>
+    public static class EncodersOcaMediaFrameFormat
+    {
+        /// <summary>
+        /// Returns the length in bytes of the OCP1 encoding of OcaMediaFrameFormat.
+        /// </summary>
+        public static uint OCP1EncodedLength(OcaMediaFrameFormat v)
+        {
+            return 1;
+        }
+
+        /// <summary>
+        /// Decoder function for Enum OcaMediaFrameFormat. If the decoded value is not in
+        /// the valid range for the given enum, v is set to OcaMediaFrameFormat._Invalid.
+        /// </summary>
+        public static uint OCP1Decode(byte[] buffer, uint pos, out OcaMediaFrameFormat v)
+        {
+            byte tmp;
+            pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+            if (tmp >= (byte)OcaMediaFrameFormat._Min && tmp <= (byte)OcaMediaFrameFormat._Max)
+                v = (OcaMediaFrameFormat)tmp;
+            else
+                v = OcaMediaFrameFormat._Invalid;
+
+            return pos;
+        }
+
+        /// <summary>
+        /// Encoder function for Enum OcaMediaFrameFormat.
+        /// </summary>
+        public static uint OCP1Encode(byte[] buffer, uint pos, OcaMediaFrameFormat v)
+        {
+            return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+        }
+    }
+
+    /// <summary>
+    /// Current media stream mode descriptor.
+    /// </summary>
+    public class OcaMediaStreamMode : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Media frame format
+        /// </summary>
+        public OcaMediaFrameFormat FrameFormat;
+
+        /// <summary>
+        /// Media encoding type
+        /// </summary>
+        public System.String EncodingType;
+
+        /// <summary>
+        /// Media sampling rate
+        /// </summary>
+        public System.Single SamplingRate;
+
+        /// <summary>
+        /// Number of signal channels in the stream
+        /// </summary>
+        public System.UInt16 ChannelCount;
+
+        /// <summary>
+        /// Duration of the media signal fragment carried in a single network
+        /// packet.
+        /// </summary>
+        public System.Single PacketTime;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaMediaStreamMode() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaMediaStreamMode(OcaMediaFrameFormat FrameFormat, System.String EncodingType, System.Single SamplingRate, System.UInt16 ChannelCount, System.Single PacketTime)
+        {
+            this.FrameFormat = FrameFormat;
+            this.EncodingType = EncodingType;
+            this.SamplingRate = SamplingRate;
+            this.ChannelCount = ChannelCount;
+            this.PacketTime = PacketTime;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaMediaStreamMode' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaMediaStreamMode v)
+        {
+            OcaMediaFrameFormat FrameFormat;
+            System.String EncodingType;
+            System.Single SamplingRate;
+            System.UInt16 ChannelCount;
+            System.Single PacketTime;
+            pos = EncodersOcaMediaFrameFormat.OCP1Decode(buffer, pos, out FrameFormat);
+            pos = OCP1.DecodeString(buffer, pos, out EncodingType);
+            pos = OCP1.DecodeSingle(buffer, pos, out SamplingRate);
+            pos = OCP1.DecodeUInt16(buffer, pos, out ChannelCount);
+            pos = OCP1.DecodeSingle(buffer, pos, out PacketTime);
+            v = new OcaMediaStreamMode(FrameFormat, EncodingType, SamplingRate, ChannelCount, PacketTime);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaMediaStreamMode' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += 1;
+            bytes += OCP1.EncodedLengthString(EncodingType);
+            bytes += 4;
+            bytes += 2;
+            bytes += 4;
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaMediaStreamMode v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = EncodersOcaMediaFrameFormat.OCP1Encode(buffer, pos, FrameFormat);
+            pos = OCP1.EncodeString(buffer, pos, EncodingType);
+            pos = OCP1.EncodeSingle(buffer, pos, SamplingRate);
+            pos = OCP1.EncodeUInt16(buffer, pos, ChannelCount);
+            pos = OCP1.EncodeSingle(buffer, pos, PacketTime);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaMediaStreamMode v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaMediaStreamMode' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaMediaStreamMode tmp = (OcaMediaStreamMode)o;
+
+            return ContentComparer.AreEqual(FrameFormat, tmp.FrameFormat) && ContentComparer.AreEqual(EncodingType, tmp.EncodingType) && ContentComparer.AreEqual(SamplingRate, tmp.SamplingRate) && ContentComparer.AreEqual(ChannelCount, tmp.ChannelCount) && ContentComparer.AreEqual(PacketTime, tmp.PacketTime);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaMediaStreamMode.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(FrameFormat) ^ ContentComparer.HashCode(EncodingType) ^ ContentComparer.HashCode(SamplingRate) ^ ContentComparer.HashCode(ChannelCount) ^ ContentComparer.HashCode(PacketTime);
+        }
+    }
+
+    /// <summary>
+    /// Transmission mode: unicast or multicast
     /// </summary>
     public enum OcaMediaStreamCastMode : byte
     {
         /// <summary>
-        /// Undefined streamcast mode
+        /// Unknown mode
         /// </summary>
-        None = 0,
+        Unknown = 0,
         /// <summary>
-        /// Unicast stream
+        /// Unicast mode
         /// </summary>
         Unicast = 1,
         /// <summary>
-        /// Multicast stream
+        /// Multicast mode
         /// </summary>
         Multicast = 2,
         _Min = 0,
@@ -3773,29 +8425,26 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
     /// A single-channel or multichannel connection between a local media
     /// connector (i.e. OcaMedia(Source/Sink)Connector instance) of an
-    /// <see cref="DeusO.AES70.Controller.OcaMediaTransportNetwork" /> object
-    /// in this node and another ("remote") media source or sink. Normally,
-    /// the remote source or sink is in another node. The remote end may or
-    /// may not be an OCA-compliant device. A connection is unidirectional.
-    /// Its direction is determined by the connector that owns the connection.
-    /// Its direction is either:  Outbound: A signal flow from a source
-    /// connector to an external destination; or Inbound: A signal flow from
-    /// an external source to a sink connector.  An
-    /// <see cref="DeusO.AES70.OcaMediaConnection" /> object may represent a
-    /// connection to either a unicast or a multicast stream. Any given
-    /// OcaMedia(Source/Sink)Connector object will only have one media
-    /// connection. In non-OCA documents, connections are sometimes referred
-    /// to as streams or flows.
+    /// OcaMediaTransportNetwork object in this node and another ("remote")
+    /// media source or sink. Normally, the remote source or sink is in another
+    /// node. The remote end may or may not be an OCA-compliant device. A
+    /// connection is unidirectional. Its direction is determined by the
+    /// connector that owns the connection. Its direction is either: - Outbound:
+    /// A signal flow from a source connector to an external destination; or -
+    /// Inbound: A signal flow from an external source to a sink connector. An
+    /// OcaMediaConnection object may represent a connection to either a unicast
+    /// or a multicast stream. Any given OcaMedia(Source/Sink)Connector object
+    /// will only have one media connection. In non-OCA documents, connections
+    /// are sometimes referred to as streams or flows.
     /// </summary>
     public class OcaMediaConnection : OCP1.IDataType
     {
 
         /// <summary>
-        /// True iff connection is secure.
+        /// True if and only if connection is secure.
         /// </summary>
         public System.Boolean Secure;
 
@@ -3814,7 +8463,6 @@ namespace DeusO.AES70
         /// Number of channels in connected stream
         /// </summary>
         public System.UInt16 StreamChannelCount;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -3897,7 +8545,7 @@ namespace DeusO.AES70
 
             OcaMediaConnection tmp = (OcaMediaConnection)o;
 
-            return Secure.Equals(tmp.Secure) && StreamParameters.Equals(tmp.StreamParameters) && StreamCastMode.Equals(tmp.StreamCastMode) && StreamChannelCount.Equals(tmp.StreamChannelCount);
+            return ContentComparer.AreEqual(Secure, tmp.Secure) && ContentComparer.AreEqual(StreamParameters, tmp.StreamParameters) && ContentComparer.AreEqual(StreamCastMode, tmp.StreamCastMode) && ContentComparer.AreEqual(StreamChannelCount, tmp.StreamChannelCount);
         }
 
         /// <summary>
@@ -3906,9 +8554,8 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return Secure.GetHashCode() ^ StreamParameters.GetHashCode() ^ StreamCastMode.GetHashCode() ^ StreamChannelCount.GetHashCode();
+            return ContentComparer.HashCode(Secure) ^ ContentComparer.HashCode(StreamParameters) ^ ContentComparer.HashCode(StreamCastMode) ^ ContentComparer.HashCode(StreamChannelCount);
         }
-
     }
 
     /// <summary>
@@ -3928,12 +8575,10 @@ namespace DeusO.AES70
         public System.String CodecParameters;
 
         /// <summary>
-        /// Object number of <see cref="DeusO.AES70.Controller.OcaMediaClock3" />
-        /// object to use for this coding scheme. May be zero if no
-        /// <see cref="DeusO.AES70.Controller.OcaMediaClock3" /> object is used.
+        /// Object number of OcaMediaClock3 object to use for this coding scheme.
+        /// May be zero if no OcaMediaClock3 object is used.
         /// </summary>
         public System.UInt32 ClockONo;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -4011,7 +8656,7 @@ namespace DeusO.AES70
 
             OcaMediaCoding tmp = (OcaMediaCoding)o;
 
-            return CodingSchemeID.Equals(tmp.CodingSchemeID) && CodecParameters.Equals(tmp.CodecParameters) && ClockONo.Equals(tmp.ClockONo);
+            return ContentComparer.AreEqual(CodingSchemeID, tmp.CodingSchemeID) && ContentComparer.AreEqual(CodecParameters, tmp.CodecParameters) && ContentComparer.AreEqual(ClockONo, tmp.ClockONo);
         }
 
         /// <summary>
@@ -4020,9 +8665,8 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return CodingSchemeID.GetHashCode() ^ CodecParameters.GetHashCode() ^ ClockONo.GetHashCode();
+            return ContentComparer.HashCode(CodingSchemeID) ^ ContentComparer.HashCode(CodecParameters) ^ ContentComparer.HashCode(ClockONo);
         }
-
     }
 
     /// <summary>
@@ -4045,8 +8689,8 @@ namespace DeusO.AES70
 
         /// <summary>
         /// Descriptor of the stream connection to this connector. If there is no
-        /// stream connected to this controller, (i.e. property Connected =
-        /// FALSE), the value of this property is undefined.
+        /// stream connected to this controller, (i.e. property Connected = FALSE),
+        /// the value of this property is undefined.
         /// </summary>
         public OcaMediaConnection Connection;
 
@@ -4070,9 +8714,9 @@ namespace DeusO.AES70
         public Dictionary<System.UInt16, OcaPortID> ChannelPinMap;
 
         /// <summary>
-        /// Alignment level of the interface. Note that the dBFS value is
-        /// referenced to the interface's fullscale value, not to device's
-        /// internal fullscale value.
+        /// Alignment level of the interface. Note that the dBFS value is referenced
+        /// to the interface's fullscale value, not to device's internal fullscale
+        /// value.
         /// </summary>
         public System.Single AlignmentLevel;
 
@@ -4080,7 +8724,6 @@ namespace DeusO.AES70
         /// Coding currently used by this connector.
         /// </summary>
         public OcaMediaCoding CurrentCoding;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -4139,7 +8782,7 @@ namespace DeusO.AES70
             bytes += Connection.OCP1EncodedLength();
             bytes += OCP1.EncodedLengthArray<OcaMediaCoding>(AvailableCodings, OcaMediaCoding.OCP1EncodedLength);
             bytes += 2;
-            bytes += 2 + (uint)ChannelPinMap.Count * 5;
+            bytes += OCP1.EncodedLengthMap<System.UInt16, OcaPortID>(ChannelPinMap, OCP1.EncodedLengthUInt16, OcaPortID.OCP1EncodedLength);
             bytes += 4;
             bytes += CurrentCoding.OCP1EncodedLength();
             return bytes;
@@ -4183,7 +8826,7 @@ namespace DeusO.AES70
 
             OcaMediaSourceConnector tmp = (OcaMediaSourceConnector)o;
 
-            return IDInternal.Equals(tmp.IDInternal) && IDExternal.Equals(tmp.IDExternal) && Connection.Equals(tmp.Connection) && AvailableCodings.Equals(tmp.AvailableCodings) && PinCount.Equals(tmp.PinCount) && ChannelPinMap.Equals(tmp.ChannelPinMap) && AlignmentLevel.Equals(tmp.AlignmentLevel) && CurrentCoding.Equals(tmp.CurrentCoding);
+            return ContentComparer.AreEqual(IDInternal, tmp.IDInternal) && ContentComparer.AreEqual(IDExternal, tmp.IDExternal) && ContentComparer.AreEqual(Connection, tmp.Connection) && ContentComparer.AreEqual(AvailableCodings, tmp.AvailableCodings) && ContentComparer.AreEqual(PinCount, tmp.PinCount) && ContentComparer.AreEqual(ChannelPinMap, tmp.ChannelPinMap) && ContentComparer.AreEqual(AlignmentLevel, tmp.AlignmentLevel) && ContentComparer.AreEqual(CurrentCoding, tmp.CurrentCoding);
         }
 
         /// <summary>
@@ -4192,14 +8835,9 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return IDInternal.GetHashCode() ^ IDExternal.GetHashCode() ^ Connection.GetHashCode() ^ AvailableCodings.GetHashCode() ^ PinCount.GetHashCode() ^ ChannelPinMap.GetHashCode() ^ AlignmentLevel.GetHashCode() ^ CurrentCoding.GetHashCode();
+            return ContentComparer.HashCode(IDInternal) ^ ContentComparer.HashCode(IDExternal) ^ ContentComparer.HashCode(Connection) ^ ContentComparer.HashCode(AvailableCodings) ^ ContentComparer.HashCode(PinCount) ^ ContentComparer.HashCode(ChannelPinMap) ^ ContentComparer.HashCode(AlignmentLevel) ^ ContentComparer.HashCode(CurrentCoding);
         }
-
     }
-
-    /// <summary>
-    /// This was not documented in the OCA standard.
-    /// </summary>
 
     /// <summary>
     /// Media sink (i.e. input) connector. Connects to an inbound stream.
@@ -4221,8 +8859,8 @@ namespace DeusO.AES70
 
         /// <summary>
         /// Descriptor of the stream connection to this connector. If there is no
-        /// stream connected to this controller, (i.e. property Connected =
-        /// FALSE), the value of this property is undefined.
+        /// stream connected to this controller, (i.e. property Connected = FALSE),
+        /// the value of this property is undefined.
         /// </summary>
         public OcaMediaConnection Connection;
 
@@ -4238,22 +8876,21 @@ namespace DeusO.AES70
 
         /// <summary>
         /// Map of stream pins (sink channels) to OCA ports (output ports) of the
-        /// owning OcaMediaNetwork object. This defines what pins that are
-        /// received from the network are sent to what OCA ports. A pin can only
-        /// carry one network channel, but can be sent to multiple ports. That is
-        /// why this data member is a multimap, a pin identifier can map to
-        /// multiple ports. A pin is identified by an OcaUint16 with value
-        /// 1..MaxPinCount. Not having a certain pin identifier in this map means
-        /// that the pin is empty (i.e. not carrying a sink channel). A pin
-        /// identifier cannot be part of the map more than MaxChannelsPerPin
-        /// times, unless MaxChannelsPerPin is zero.
+        /// owning OcaMediaNetwork object. This defines what pins that are received
+        /// from the network are sent to what OCA ports. A pin can only carry one
+        /// network channel, but can be sent to multiple ports. That is why this
+        /// data member is a multimap, a pin identifier can map to multiple ports. A
+        /// pin is identified by an OcaUint16 with value 1..MaxPinCount. Not having
+        /// a certain pin identifier in this map means that the pin is empty (i.e.
+        /// not carrying a sink channel). A pin identifier cannot be part of the map
+        /// more than MaxChannelsPerPin times, unless MaxChannelsPerPin is zero.
         /// </summary>
         public Dictionary<System.UInt16, List<OcaPortID>> ChannelPinMap;
 
         /// <summary>
-        /// Alignment level of the interface. Note that the dBFS value is
-        /// referenced to the interface's fullscale value, not to device's
-        /// internal fullscale value.
+        /// Alignment level of the interface. Note that the dBFS value is referenced
+        /// to the interface's fullscale value, not to device's internal fullscale
+        /// value.
         /// </summary>
         public System.Single AlignmentLevel;
 
@@ -4267,7 +8904,6 @@ namespace DeusO.AES70
         /// Coding currently used by this connector.
         /// </summary>
         public OcaMediaCoding CurrentCoding;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -4375,7 +9011,7 @@ namespace DeusO.AES70
 
             OcaMediaSinkConnector tmp = (OcaMediaSinkConnector)o;
 
-            return IDInternal.Equals(tmp.IDInternal) && IDExternal.Equals(tmp.IDExternal) && Connection.Equals(tmp.Connection) && AvailableCodings.Equals(tmp.AvailableCodings) && PinCount.Equals(tmp.PinCount) && ChannelPinMap.Equals(tmp.ChannelPinMap) && AlignmentLevel.Equals(tmp.AlignmentLevel) && AlignmentGain.Equals(tmp.AlignmentGain) && CurrentCoding.Equals(tmp.CurrentCoding);
+            return ContentComparer.AreEqual(IDInternal, tmp.IDInternal) && ContentComparer.AreEqual(IDExternal, tmp.IDExternal) && ContentComparer.AreEqual(Connection, tmp.Connection) && ContentComparer.AreEqual(AvailableCodings, tmp.AvailableCodings) && ContentComparer.AreEqual(PinCount, tmp.PinCount) && ContentComparer.AreEqual(ChannelPinMap, tmp.ChannelPinMap) && ContentComparer.AreEqual(AlignmentLevel, tmp.AlignmentLevel) && ContentComparer.AreEqual(AlignmentGain, tmp.AlignmentGain) && ContentComparer.AreEqual(CurrentCoding, tmp.CurrentCoding);
         }
 
         /// <summary>
@@ -4384,43 +9020,13 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return IDInternal.GetHashCode() ^ IDExternal.GetHashCode() ^ Connection.GetHashCode() ^ AvailableCodings.GetHashCode() ^ PinCount.GetHashCode() ^ ChannelPinMap.GetHashCode() ^ AlignmentLevel.GetHashCode() ^ AlignmentGain.GetHashCode() ^ CurrentCoding.GetHashCode();
+            return ContentComparer.HashCode(IDInternal) ^ ContentComparer.HashCode(IDExternal) ^ ContentComparer.HashCode(Connection) ^ ContentComparer.HashCode(AvailableCodings) ^ ContentComparer.HashCode(PinCount) ^ ContentComparer.HashCode(ChannelPinMap) ^ ContentComparer.HashCode(AlignmentLevel) ^ ContentComparer.HashCode(AlignmentGain) ^ ContentComparer.HashCode(CurrentCoding);
         }
-
     }
 
     /// <summary>
-    /// This was not documented in the OCA standard.
-    /// </summary>
-
-    /// <summary>
-    /// Event data for events returning object lists, for example the
-    /// SynchronizeState event defined in OcaSubscriptionManager.
-    /// </summary>
-
-    /// <summary>
-    /// Event data for event OcaNumericObserver.Observation. Note: due to an
-    /// error in AES70-2015, this class was not made a subclass of
-    /// OcaEventData. Therefore, this class explicitly defines the Event
-    /// property explicitly, rather than inheriting it from OcaEventData, as
-    /// other event data classes do. However, the effect is the same as for
-    /// all event data classes: the first property in the data structure is an
-    /// <see cref="DeusO.AES70.OcaEvent" /> value.
-    /// </summary>
-
-    /// <summary>
-    /// Event data for event OcaNumericObserverList.Observation. Note: due to
-    /// an error in AES70-2015, this class was not made a subclass of
-    /// OcaEventData. Therefore, this class explicitly defines the Event
-    /// property explicitly, rather than inheriting it from OcaEventData, as
-    /// other event data classes do. However, the effect is the same as for
-    /// all event data classes: the first property in the data structure is an
-    /// <see cref="DeusO.AES70.OcaEvent" /> value.
-    /// </summary>
-
-    /// <summary>
     /// Enum describing status change types, as used in OcaGrouper's
-    /// StatusChange event.
+    /// StatusChange event. Deprecated in AES70-2024.
     /// </summary>
     public enum OcaGrouperStatusChangeType : byte
     {
@@ -4439,8 +9045,8 @@ namespace DeusO.AES70
         /// </summary>
         citizenConnectionLost = 3,
         /// <summary>
-        /// Previously offline citizen has lost its connection with the grouper
-        /// and is now in the online state.
+        /// Previously offline citizen has lost its connection with the grouper and
+        /// is now in the online state.
         /// </summary>
         citizenConnectionReEstablished = 4,
         /// <summary>
@@ -4498,25 +9104,27 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
-    /// Class that defines the event data parameter for the StatusChange event
-    /// defined in OcaGrouper.
-    /// </summary>
-
-    /// <summary>
-    /// Enum for subscriptions that specifies whether its notification
-    /// messages are to be delivered by reliable means (e.g. TCP) or fast
-    /// means (e.g. UDP).
+    /// Enum for subscriptions that specifies whether its notification messages
+    /// are to be delivered by normal means (e.g. TCP) or lightweight means
+    /// (e.g. UDP).
     /// </summary>
     public enum OcaNotificationDeliveryMode : byte
     {
         /// <summary>
-        /// Reliable delivery mode, e.g. TCP.
+        /// Normal delivery mode Name was 'Reliable' in AES70-2018 and earlier.
+        /// </summary>
+        Normal = 1,
+        /// <summary>
+        /// Lightweight delivery mode. Name was 'Fast' in AES70-2018 and earlier.
+        /// </summary>
+        Lightweight = 2,
+        /// <summary>
+        /// This is an alias for Normal.
         /// </summary>
         Reliable = 1,
         /// <summary>
-        /// Fast delivery mode, e.g. UDP.
+        /// This is an alias for Lightweight.
         /// </summary>
         Fast = 2,
         _Min = 1,
@@ -4562,10 +9170,8 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
-    /// Enum describing
-    /// <see cref="DeusO.AES70.Controller.OcaSubscriptionManager" /> states.
+    /// Enum describing OcaSubscriptionManager states.
     /// </summary>
     public enum OcaSubscriptionManagerState : byte
     {
@@ -4620,7 +9226,6 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
     /// An absolute level expressed in dB above the given absolute reference
     /// level.
@@ -4634,12 +9239,10 @@ namespace DeusO.AES70
         public System.Single Value;
 
         /// <summary>
-        /// Reference level in dBz. See the definition of OcaDBz for an
-        /// explanation of the dBz unit.
+        /// Reference level in dBz. See the definition of OcaDBz for an explanation
+        /// of the dBz unit.
         /// </summary>
         public System.Single Ref;
-
-
 
         /// <summary>
         /// Initializes all properties to the given value.
@@ -4704,7 +9307,7 @@ namespace DeusO.AES70
 
             OcaDBr tmp = (OcaDBr)o;
 
-            return Value.Equals(tmp.Value) && Ref.Equals(tmp.Ref);
+            return ContentComparer.AreEqual(Value, tmp.Value) && ContentComparer.AreEqual(Ref, tmp.Ref);
         }
 
         /// <summary>
@@ -4713,15 +9316,7 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return Value.GetHashCode() ^ Ref.GetHashCode();
-        }
-
-        /// <summary>
-        /// Returns the numerical value.
-        /// </summary>
-        static public implicit operator float(OcaDBr v)
-        {
-            return v.Value;
+            return ContentComparer.HashCode(Value) ^ ContentComparer.HashCode(Ref);
         }
     }
 
@@ -4740,8 +9335,6 @@ namespace DeusO.AES70
         /// Impedance phase in radians.
         /// </summary>
         public System.Single Phase;
-
-
 
         /// <summary>
         /// Initializes all properties to the given value.
@@ -4806,7 +9399,7 @@ namespace DeusO.AES70
 
             OcaImpedance tmp = (OcaImpedance)o;
 
-            return Magnitude.Equals(tmp.Magnitude) && Phase.Equals(tmp.Phase);
+            return ContentComparer.AreEqual(Magnitude, tmp.Magnitude) && ContentComparer.AreEqual(Phase, tmp.Phase);
         }
 
         /// <summary>
@@ -4815,9 +9408,8 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return Magnitude.GetHashCode() ^ Phase.GetHashCode();
+            return ContentComparer.HashCode(Magnitude) ^ ContentComparer.HashCode(Phase);
         }
-
     }
 
     /// <summary>
@@ -4876,7 +9468,6 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
     /// Polarity states
     /// </summary>
@@ -4933,42 +9524,42 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
-    /// Enumeration of types of delay units that are available in OCA.
+    /// Enumeration of types of delay units that are available in AES70. This
+    /// enumeration is deprecated in AES70-2022.
     /// </summary>
     public enum OcaDelayUnit : byte
     {
         /// <summary>
-        /// Time
+        /// PTP time value
         /// </summary>
         Time = 1,
         /// <summary>
-        /// Distance
+        /// This was not documented in the OCA standard.
         /// </summary>
         Distance = 2,
         /// <summary>
-        /// Samples
+        /// This was not documented in the OCA standard.
         /// </summary>
         Samples = 3,
         /// <summary>
-        /// Samples
+        /// This was not documented in the OCA standard.
         /// </summary>
         Microseconds = 4,
         /// <summary>
-        /// Samples
+        /// This was not documented in the OCA standard.
         /// </summary>
         Milliseconds = 5,
         /// <summary>
-        /// Samples
+        /// This was not documented in the OCA standard.
         /// </summary>
         Centimeters = 6,
         /// <summary>
-        /// Samples
+        /// This was not documented in the OCA standard.
         /// </summary>
         Inches = 7,
         /// <summary>
-        /// Samples
+        /// This was not documented in the OCA standard.
         /// </summary>
         Feet = 8,
         _Min = 1,
@@ -5014,9 +9605,9 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
-    /// Multifield descriptor that defines a delay value element.
+    /// Multifield descriptor that defines a delay value element. This datatype
+    /// is deprecated in AES70-2022.
     /// </summary>
     public struct OcaDelayValue : OCP1.IDataType
     {
@@ -5030,8 +9621,6 @@ namespace DeusO.AES70
         /// The unit of the delay value.
         /// </summary>
         public OcaDelayUnit DelayUnit;
-
-
 
         /// <summary>
         /// Initializes all properties to the given value.
@@ -5096,7 +9685,7 @@ namespace DeusO.AES70
 
             OcaDelayValue tmp = (OcaDelayValue)o;
 
-            return DelayValue.Equals(tmp.DelayValue) && DelayUnit.Equals(tmp.DelayUnit);
+            return ContentComparer.AreEqual(DelayValue, tmp.DelayValue) && ContentComparer.AreEqual(DelayUnit, tmp.DelayUnit);
         }
 
         /// <summary>
@@ -5105,13 +9694,12 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return DelayValue.GetHashCode() ^ DelayUnit.GetHashCode();
+            return ContentComparer.HashCode(DelayValue) ^ ContentComparer.HashCode(DelayUnit);
         }
-
     }
 
     /// <summary>
-    /// A complex (i.e. magnitude + phase) transfer function.
+    /// Complex (i.e. magnitude + phase) transfer function.
     /// </summary>
     public class OcaTransferFunction : OCP1.IDataType
     {
@@ -5130,7 +9718,6 @@ namespace DeusO.AES70
         /// Phase in radians.
         /// </summary>
         public System.Single[] Phase;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -5169,9 +9756,9 @@ namespace DeusO.AES70
         public uint OCP1EncodedLength()
         {
             uint bytes = 0;
-            bytes += 2 + (uint)Frequency.Length * 4;
-            bytes += 2 + (uint)Amplitude.Length * 4;
-            bytes += 2 + (uint)Phase.Length * 4;
+            bytes += OCP1.EncodedLengthArray<System.Single>(Frequency, OCP1.EncodedLengthSingle);
+            bytes += OCP1.EncodedLengthArray<System.Single>(Amplitude, OCP1.EncodedLengthSingle);
+            bytes += OCP1.EncodedLengthArray<System.Single>(Phase, OCP1.EncodedLengthSingle);
             return bytes;
         }
 
@@ -5208,7 +9795,7 @@ namespace DeusO.AES70
 
             OcaTransferFunction tmp = (OcaTransferFunction)o;
 
-            return Frequency.Equals(tmp.Frequency) && Amplitude.Equals(tmp.Amplitude) && Phase.Equals(tmp.Phase);
+            return ContentComparer.AreEqual(Frequency, tmp.Frequency) && ContentComparer.AreEqual(Amplitude, tmp.Amplitude) && ContentComparer.AreEqual(Phase, tmp.Phase);
         }
 
         /// <summary>
@@ -5217,14 +9804,12 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return Frequency.GetHashCode() ^ Amplitude.GetHashCode() ^ Phase.GetHashCode();
+            return ContentComparer.HashCode(Frequency) ^ ContentComparer.HashCode(Amplitude) ^ ContentComparer.HashCode(Phase);
         }
-
     }
 
     /// <summary>
-    /// Enumeration of classicalr filter types that can be used by OCA
-    /// objects.
+    /// Enumeration of classical filter shapes
     /// </summary>
     public enum OcaClassicalFilterShape : byte
     {
@@ -5237,7 +9822,8 @@ namespace DeusO.AES70
         /// </summary>
         Bessel = 2,
         /// <summary>
-        /// Linkwitz-Riley
+        /// Chebyshev. In OcaFilterClassical, ripple factor is specified by the
+        /// Parameter property.
         /// </summary>
         Chebyshev = 3,
         /// <summary>
@@ -5287,30 +9873,29 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
     /// Enumeration of passband types that can be used by OCA objects.
     /// </summary>
     public enum OcaFilterPassband : byte
     {
         /// <summary>
-        /// High pass
+        /// This was not documented in the OCA standard.
         /// </summary>
         HiPass = 1,
         /// <summary>
-        /// Low pass
+        /// This was not documented in the OCA standard.
         /// </summary>
         LowPass = 2,
         /// <summary>
-        /// All pass
+        /// This was not documented in the OCA standard.
         /// </summary>
         BandPass = 3,
         /// <summary>
-        /// All pass
+        /// This was not documented in the OCA standard.
         /// </summary>
         BandReject = 4,
         /// <summary>
-        /// All pass
+        /// This was not documented in the OCA standard.
         /// </summary>
         AllPass = 5,
         _Min = 1,
@@ -5356,7 +9941,6 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
     /// Enumeration of curve shapes used by OcaFilterParametric.
     /// </summary>
@@ -5399,19 +9983,19 @@ namespace DeusO.AES70
         /// </summary>
         Notch = 8,
         /// <summary>
-        /// Notch
+        /// Bass control with fixed hinge point.
         /// </summary>
         ToneControlLowFixed = 9,
         /// <summary>
-        /// Notch
+        /// Bass control with sliding hinge point (e.g. Baxandall)
         /// </summary>
         ToneControlLowSliding = 10,
         /// <summary>
-        /// Notch
+        /// Treble control with fixed hinge point.
         /// </summary>
         ToneControlHighFixed = 11,
         /// <summary>
-        /// Notch
+        /// Treble control with sliding hinge point (e.g. Baxandall)
         /// </summary>
         ToneControlHighSliding = 12,
         _Min = 0,
@@ -5457,7 +10041,6 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
     /// Enumeration of the types of dynamics functions available from class
     /// OcaDynamics.
@@ -5483,7 +10066,8 @@ namespace DeusO.AES70
         /// </summary>
         Expand = 3,
         /// <summary>
-        /// Gate function (expand with fixed 'infinite' downward expansion ratio).
+        /// Gate function (downward expand with fixed 'infinite' downward expansion
+        /// ratio).
         /// </summary>
         Gate = 4,
         _Min = 0,
@@ -5529,9 +10113,9 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
-    /// Multifield descriptor for a pilot tone detector element.
+    /// Multifield descriptor for a pilot tone detector element. Deprecated in
+    /// OCA 1.5.
     /// </summary>
     public class OcaPilotToneDetectorSpec : OCP1.IDataType
     {
@@ -5550,7 +10134,6 @@ namespace DeusO.AES70
         /// Poll interval in milliseconds.
         /// </summary>
         public System.UInt32 PollInterval;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -5624,7 +10207,7 @@ namespace DeusO.AES70
 
             OcaPilotToneDetectorSpec tmp = (OcaPilotToneDetectorSpec)o;
 
-            return Threshold.Equals(tmp.Threshold) && Frequency.Equals(tmp.Frequency) && PollInterval.Equals(tmp.PollInterval);
+            return ContentComparer.AreEqual(Threshold, tmp.Threshold) && ContentComparer.AreEqual(Frequency, tmp.Frequency) && ContentComparer.AreEqual(PollInterval, tmp.PollInterval);
         }
 
         /// <summary>
@@ -5633,9 +10216,8 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return Threshold.GetHashCode() ^ Frequency.GetHashCode() ^ PollInterval.GetHashCode();
+            return ContentComparer.HashCode(Threshold) ^ ContentComparer.HashCode(Frequency) ^ ContentComparer.HashCode(PollInterval);
         }
-
     }
 
     /// <summary>
@@ -5718,7 +10300,6 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
     /// Enumeration of waveform types that can be used by OCA objects.
     /// </summary>
@@ -5779,13 +10360,163 @@ namespace DeusO.AES70
         }
     }
 
+    /// <summary>
+    /// Value of OcaTimeSource.TimeDeliveryParameters when
+    /// OcaTimeSource.DeliveryMechanism = StreamEndpoint. This datatype shall be
+    /// rendered as a JSON object in the parameter record.
+    /// </summary>
+    public struct OcaTimeDeliveryParameters_StreamEndpoint : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// ONo of media transport network application object that owns the
+        /// endpoint.
+        /// </summary>
+        public System.UInt32 EndpointOwner;
+
+        /// <summary>
+        /// Endpoint index within its owner.
+        /// </summary>
+        public System.UInt32 EndpointID;
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaTimeDeliveryParameters_StreamEndpoint(System.UInt32 EndpointOwner, System.UInt32 EndpointID)
+        {
+            this.EndpointOwner = EndpointOwner;
+            this.EndpointID = EndpointID;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaTimeDeliveryParameters_StreamEndpoint' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaTimeDeliveryParameters_StreamEndpoint v)
+        {
+            System.UInt32 EndpointOwner;
+            System.UInt32 EndpointID;
+            pos = OCP1.DecodeUInt32(buffer, pos, out EndpointOwner);
+            pos = OCP1.DecodeUInt32(buffer, pos, out EndpointID);
+            v = new OcaTimeDeliveryParameters_StreamEndpoint(EndpointOwner, EndpointID);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaTimeDeliveryParameters_StreamEndpoint' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            return 8;
+        }
+
+        public static uint OCP1EncodedLength(OcaTimeDeliveryParameters_StreamEndpoint v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeUInt32(buffer, pos, EndpointOwner);
+            pos = OCP1.EncodeUInt32(buffer, pos, EndpointID);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaTimeDeliveryParameters_StreamEndpoint v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaTimeDeliveryParameters_StreamEndpoint' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaTimeDeliveryParameters_StreamEndpoint tmp = (OcaTimeDeliveryParameters_StreamEndpoint)o;
+
+            return ContentComparer.AreEqual(EndpointOwner, tmp.EndpointOwner) && ContentComparer.AreEqual(EndpointID, tmp.EndpointID);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaTimeDeliveryParameters_StreamEndpoint.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(EndpointOwner) ^ ContentComparer.HashCode(EndpointID);
+        }
+    }
 
     /// <summary>
-    /// Enumeration of units of measure that can be used in OCA classes. Only
-    /// SI (base or derived) units are specified, so that internal
-    /// calculations will not need to convert. If conversion is needed it
-    /// should only be done in user interfaces. The datatype of a reading
-    /// expressed in one of these units of measure is FLOAT.
+    /// Enum that describes whether a port is for input or output.
+    /// </summary>
+    public enum OcaIODirection : byte
+    {
+        /// <summary>
+        /// Input port
+        /// </summary>
+        Input = 1,
+        /// <summary>
+        /// Output port
+        /// </summary>
+        Output = 2,
+        _Min = 1,
+        _Max = 2,
+        _Invalid = 255,
+    };
+
+    /// <summary>
+    /// This class contains functions for OCP1 encoding OcaIODirection.
+    /// </summary>
+    public static class EncodersOcaIODirection
+    {
+        /// <summary>
+        /// Returns the length in bytes of the OCP1 encoding of OcaIODirection.
+        /// </summary>
+        public static uint OCP1EncodedLength(OcaIODirection v)
+        {
+            return 1;
+        }
+
+        /// <summary>
+        /// Decoder function for Enum OcaIODirection. If the decoded value is not in
+        /// the valid range for the given enum, v is set to OcaIODirection._Invalid.
+        /// </summary>
+        public static uint OCP1Decode(byte[] buffer, uint pos, out OcaIODirection v)
+        {
+            byte tmp;
+            pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+            if (tmp >= (byte)OcaIODirection._Min && tmp <= (byte)OcaIODirection._Max)
+                v = (OcaIODirection)tmp;
+            else
+                v = OcaIODirection._Invalid;
+
+            return pos;
+        }
+
+        /// <summary>
+        /// Encoder function for Enum OcaIODirection.
+        /// </summary>
+        public static uint OCP1Encode(byte[] buffer, uint pos, OcaIODirection v)
+        {
+            return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+        }
+    }
+
+    /// <summary>
+    /// Enumeration of units of measure that can be used in OCA classes. Only SI
+    /// (base or derived) units are specified, so that internal calculations
+    /// will not need to convert. If conversion is needed it should only be done
+    /// in user interfaces. The datatype of a reading expressed in one of these
+    /// units of measure is FLOAT.
     /// </summary>
     public enum OcaUnitOfMeasure : byte
     {
@@ -5856,17 +10587,16 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
     /// Enumeration of presentation units that can be used in OCA classes.
-    /// Property values of OCA objects are always in SI units (unless
-    /// explicitly documented otherwise), but the presentation unit can also
-    /// be stored to indicate in which unit the value was presented in a user
-    /// interface. This way another controller can also present it in that
-    /// unit (i.e. doing a conversion on the controller before presenting it)
-    /// to keep the user presentation uniform. Note that the presentation unit
-    /// may be equal to the unit of the property (in which case of course no
-    /// conversion is needed).
+    /// Property values of OCA objects are always in SI units (unless explicitly
+    /// documented otherwise), but the presentation unit can also be stored to
+    /// indicate in which unit the value was presented in a user interface. This
+    /// way another controller can also present it in that unit (i.e. doing a
+    /// conversion on the controller before presenting it) to keep the user
+    /// presentation uniform. Note that the presentation unit may be equal to
+    /// the unit of the property (in which case of course no conversion is
+    /// needed).
     /// </summary>
     public enum OcaPresentationUnit : byte
     {
@@ -5925,6 +10655,210 @@ namespace DeusO.AES70
         }
     }
 
+    /// <summary>
+    /// (X,Y) of a Matrix Member. X=column, Y=row. Zero-relative: X=0 is first
+    /// column, Y=0 is first row.
+    /// </summary>
+    public struct OcaMatrixCoordinates : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Column index of Matrix Member. First column is numbered zero.
+        /// </summary>
+        public System.UInt16 X;
+
+        /// <summary>
+        /// Row index of Matrix Member. First row is numbered zero.
+        /// </summary>
+        public System.UInt16 Y;
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaMatrixCoordinates(System.UInt16 X, System.UInt16 Y)
+        {
+            this.X = X;
+            this.Y = Y;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaMatrixCoordinates' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaMatrixCoordinates v)
+        {
+            System.UInt16 X;
+            System.UInt16 Y;
+            pos = OCP1.DecodeUInt16(buffer, pos, out X);
+            pos = OCP1.DecodeUInt16(buffer, pos, out Y);
+            v = new OcaMatrixCoordinates(X, Y);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaMatrixCoordinates' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            return 4;
+        }
+
+        public static uint OCP1EncodedLength(OcaMatrixCoordinates v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeUInt16(buffer, pos, X);
+            pos = OCP1.EncodeUInt16(buffer, pos, Y);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaMatrixCoordinates v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaMatrixCoordinates' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaMatrixCoordinates tmp = (OcaMatrixCoordinates)o;
+
+            return ContentComparer.AreEqual(X, tmp.X) && ContentComparer.AreEqual(Y, tmp.Y);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaMatrixCoordinates.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(X) ^ ContentComparer.HashCode(Y);
+        }
+    }
+
+    /// <summary>
+    /// (X,Y) of a Matrix Member. X=column, Y=row. Zero-relative: X=0 is first
+    /// column, Y=0 is first row.
+    /// </summary>
+    public class OcaMatrixCommand : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Coordinates of method owner's Matrix Member. First column and first row
+        /// are numbered zero.
+        /// </summary>
+        public OcaMatrixCoordinates Coordinates;
+
+        /// <summary>
+        /// ID of the method
+        /// </summary>
+        public OcaMethodID ID;
+
+        /// <summary>
+        /// Command parameters, if any. Format is method-specific.
+        /// </summary>
+        public System.Byte[][] Parameters;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaMatrixCommand() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaMatrixCommand(OcaMatrixCoordinates Coordinates, OcaMethodID ID, System.Byte[][] Parameters)
+        {
+            this.Coordinates = Coordinates;
+            this.ID = ID;
+            this.Parameters = Parameters;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaMatrixCommand' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaMatrixCommand v)
+        {
+            OcaMatrixCoordinates Coordinates;
+            OcaMethodID ID;
+            System.Byte[][] Parameters;
+            pos = OcaMatrixCoordinates.OCP1Decode(buffer, pos, out Coordinates);
+            pos = OcaMethodID.OCP1Decode(buffer, pos, out ID);
+            pos = OCP1.DecodeArray<System.Byte[]>(buffer, pos, out Parameters, OCP1.DecodeLongBlob);
+            v = new OcaMatrixCommand(Coordinates, ID, Parameters);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaMatrixCommand' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += 4;
+            bytes += 4;
+            bytes += OCP1.EncodedLengthArray<System.Byte[]>(Parameters, OCP1.EncodedLengthLongBlob);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaMatrixCommand v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = Coordinates.OCP1Encode(buffer, pos);
+            pos = ID.OCP1Encode(buffer, pos);
+            pos = OCP1.EncodeArray<System.Byte[]>(buffer, pos, Parameters, OCP1.EncodeLongBlob);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaMatrixCommand v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaMatrixCommand' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaMatrixCommand tmp = (OcaMatrixCommand)o;
+
+            return ContentComparer.AreEqual(Coordinates, tmp.Coordinates) && ContentComparer.AreEqual(ID, tmp.ID) && ContentComparer.AreEqual(Parameters, tmp.Parameters);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaMatrixCommand.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(Coordinates) ^ ContentComparer.HashCode(ID) ^ ContentComparer.HashCode(Parameters);
+        }
+    }
 
     /// <summary>
     /// Enumeration of the types of level detector characteristics. Used in
@@ -5987,10 +10921,9 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
-    /// Enum that describes whether an OcaSensor's current reading value can
-    /// be trusted, and if not, why not.
+    /// Enum that describes whether an OcaSensor's current reading value can be
+    /// trusted, and if not, why not.
     /// </summary>
     public enum OcaSensorReadingState : byte
     {
@@ -6058,7 +10991,6 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
     /// Enumeration of level meter laws.
     /// </summary>
@@ -6069,8 +11001,8 @@ namespace DeusO.AES70
         /// </summary>
         VU = 1,
         /// <summary>
-        /// Classic VU meter per ANSI C16.5-1942, British Standard BS 6840, and
-        /// IEC 60268-17.
+        /// Classic VU meter per ANSI C16.5-1942, British Standard BS 6840, and IEC
+        /// 60268-17.
         /// </summary>
         StandardVU = 2,
         /// <summary>
@@ -6094,8 +11026,8 @@ namespace DeusO.AES70
         /// </summary>
         Peak = 7,
         /// <summary>
-        /// Proprietery classes shall add values of this value or greater. Values
-        /// 0 to 127 are reserved.
+        /// Proprietery classes shall add values of this value or greater. Values 0
+        /// to 127 are reserved.
         /// </summary>
         ProprietaryValueBase = 128,
         _Min = 1,
@@ -6141,6 +11073,251 @@ namespace DeusO.AES70
         }
     }
 
+    /// <summary>
+    /// Types of sampling rate converters
+    /// </summary>
+    public enum OcaSamplingRateConverterType : byte
+    {
+        /// <summary>
+        /// No sampling rate converter
+        /// </summary>
+        None = 0,
+        /// <summary>
+        /// Synchronous sampling rate converter
+        /// </summary>
+        Synchronous = 1,
+        /// <summary>
+        /// Asynchronous sampling rate converter
+        /// </summary>
+        Asynchronous = 2,
+        _Min = 0,
+        _Max = 2,
+        _Invalid = 255,
+    };
+
+    /// <summary>
+    /// This class contains functions for OCP1 encoding OcaSamplingRateConverterType.
+    /// </summary>
+    public static class EncodersOcaSamplingRateConverterType
+    {
+        /// <summary>
+        /// Returns the length in bytes of the OCP1 encoding of OcaSamplingRateConverterType.
+        /// </summary>
+        public static uint OCP1EncodedLength(OcaSamplingRateConverterType v)
+        {
+            return 1;
+        }
+
+        /// <summary>
+        /// Decoder function for Enum OcaSamplingRateConverterType. If the decoded value is not in
+        /// the valid range for the given enum, v is set to OcaSamplingRateConverterType._Invalid.
+        /// </summary>
+        public static uint OCP1Decode(byte[] buffer, uint pos, out OcaSamplingRateConverterType v)
+        {
+            byte tmp;
+            pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+            if (tmp >= (byte)OcaSamplingRateConverterType._Min && tmp <= (byte)OcaSamplingRateConverterType._Max)
+                v = (OcaSamplingRateConverterType)tmp;
+            else
+                v = OcaSamplingRateConverterType._Invalid;
+
+            return pos;
+        }
+
+        /// <summary>
+        /// Encoder function for Enum OcaSamplingRateConverterType.
+        /// </summary>
+        public static uint OCP1Encode(byte[] buffer, uint pos, OcaSamplingRateConverterType v)
+        {
+            return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+        }
+    }
+
+    /// <summary>
+    /// Port clock map entry that describes the clocking and sample-rate
+    /// conversion (if any) of an OcaPort.
+    /// </summary>
+    public struct OcaPortClockMapEntry : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Object number of the OcaMediaClock3 object that clocks this port.
+        /// </summary>
+        public System.UInt32 ClockONo;
+
+        /// <summary>
+        /// Sampling Rate Converter (SRC) type - none, asynchronous, synchronous.
+        /// </summary>
+        public OcaSamplingRateConverterType SRCType;
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaPortClockMapEntry(System.UInt32 ClockONo, OcaSamplingRateConverterType SRCType)
+        {
+            this.ClockONo = ClockONo;
+            this.SRCType = SRCType;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaPortClockMapEntry' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaPortClockMapEntry v)
+        {
+            System.UInt32 ClockONo;
+            OcaSamplingRateConverterType SRCType;
+            pos = OCP1.DecodeUInt32(buffer, pos, out ClockONo);
+            pos = EncodersOcaSamplingRateConverterType.OCP1Decode(buffer, pos, out SRCType);
+            v = new OcaPortClockMapEntry(ClockONo, SRCType);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaPortClockMapEntry' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            return 5;
+        }
+
+        public static uint OCP1EncodedLength(OcaPortClockMapEntry v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeUInt32(buffer, pos, ClockONo);
+            pos = EncodersOcaSamplingRateConverterType.OCP1Encode(buffer, pos, SRCType);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaPortClockMapEntry v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaPortClockMapEntry' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaPortClockMapEntry tmp = (OcaPortClockMapEntry)o;
+
+            return ContentComparer.AreEqual(ClockONo, tmp.ClockONo) && ContentComparer.AreEqual(SRCType, tmp.SRCType);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaPortClockMapEntry.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(ClockONo) ^ ContentComparer.HashCode(SRCType);
+        }
+    }
+
+    /// <summary>
+    /// Representation of an OCA (input or output) port that is used in the
+    /// signal path representation of an OCA device.
+    /// </summary>
+    public struct OcaPortIdentification : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// ONo of object that owns the port.
+        /// </summary>
+        public System.UInt32 Owner;
+
+        /// <summary>
+        /// ID of the port. ID={mode,index}; mode is input or output.
+        /// </summary>
+        public OcaPortID ID;
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaPortIdentification(System.UInt32 Owner, OcaPortID ID)
+        {
+            this.Owner = Owner;
+            this.ID = ID;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaPortIdentification' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaPortIdentification v)
+        {
+            System.UInt32 Owner;
+            OcaPortID ID;
+            pos = OCP1.DecodeUInt32(buffer, pos, out Owner);
+            pos = OcaPortID.OCP1Decode(buffer, pos, out ID);
+            v = new OcaPortIdentification(Owner, ID);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaPortIdentification' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            return 7;
+        }
+
+        public static uint OCP1EncodedLength(OcaPortIdentification v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeUInt32(buffer, pos, Owner);
+            pos = ID.OCP1Encode(buffer, pos);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaPortIdentification v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaPortIdentification' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaPortIdentification tmp = (OcaPortIdentification)o;
+
+            return ContentComparer.AreEqual(Owner, tmp.Owner) && ContentComparer.AreEqual(ID, tmp.ID);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaPortIdentification.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(Owner) ^ ContentComparer.HashCode(ID);
+        }
+    }
 
     /// <summary>
     /// Describes an object that is a member of a block.
@@ -6157,7 +11334,6 @@ namespace DeusO.AES70
         /// Object number of a the block that contains the member.
         /// </summary>
         public System.UInt32 ContainerObjectNumber;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -6230,7 +11406,7 @@ namespace DeusO.AES70
 
             OcaBlockMember tmp = (OcaBlockMember)o;
 
-            return MemberObjectIdentification.Equals(tmp.MemberObjectIdentification) && ContainerObjectNumber.Equals(tmp.ContainerObjectNumber);
+            return ContentComparer.AreEqual(MemberObjectIdentification, tmp.MemberObjectIdentification) && ContentComparer.AreEqual(ContainerObjectNumber, tmp.ContainerObjectNumber);
         }
 
         /// <summary>
@@ -6239,9 +11415,8 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return MemberObjectIdentification.GetHashCode() ^ ContainerObjectNumber.GetHashCode();
+            return ContentComparer.HashCode(MemberObjectIdentification) ^ ContentComparer.HashCode(ContainerObjectNumber);
         }
-
     }
 
     /// <summary>
@@ -6262,10 +11437,10 @@ namespace DeusO.AES70
         public OcaPortID ID;
 
         /// <summary>
-        /// Port ID of the port.
+        /// Role of the port in the containing object. Values beginning with "oca"
+        /// in any character case are reserved for AES use.
         /// </summary>
-        public System.String Name;
-
+        public System.String Role;
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -6275,11 +11450,11 @@ namespace DeusO.AES70
         /// <summary>
         /// Initializes all properties to the given value.
         /// </summary>
-        public OcaPort(System.UInt32 Owner, OcaPortID ID, System.String Name)
+        public OcaPort(System.UInt32 Owner, OcaPortID ID, System.String Role)
         {
             this.Owner = Owner;
             this.ID = ID;
-            this.Name = Name;
+            this.Role = Role;
         }
 
         /// <summary>
@@ -6290,11 +11465,11 @@ namespace DeusO.AES70
         {
             System.UInt32 Owner;
             OcaPortID ID;
-            System.String Name;
+            System.String Role;
             pos = OCP1.DecodeUInt32(buffer, pos, out Owner);
             pos = OcaPortID.OCP1Decode(buffer, pos, out ID);
-            pos = OCP1.DecodeString(buffer, pos, out Name);
-            v = new OcaPort(Owner, ID, Name);
+            pos = OCP1.DecodeString(buffer, pos, out Role);
+            v = new OcaPort(Owner, ID, Role);
             return pos;
         }
 
@@ -6306,7 +11481,7 @@ namespace DeusO.AES70
             uint bytes = 0;
             bytes += 4;
             bytes += 3;
-            bytes += OCP1.EncodedLengthString(Name);
+            bytes += OCP1.EncodedLengthString(Role);
             return bytes;
         }
 
@@ -6322,7 +11497,7 @@ namespace DeusO.AES70
         {
             pos = OCP1.EncodeUInt32(buffer, pos, Owner);
             pos = ID.OCP1Encode(buffer, pos);
-            pos = OCP1.EncodeString(buffer, pos, Name);
+            pos = OCP1.EncodeString(buffer, pos, Role);
             return pos;
         }
 
@@ -6343,7 +11518,7 @@ namespace DeusO.AES70
 
             OcaPort tmp = (OcaPort)o;
 
-            return Owner.Equals(tmp.Owner) && ID.Equals(tmp.ID) && Name.Equals(tmp.Name);
+            return ContentComparer.AreEqual(Owner, tmp.Owner) && ContentComparer.AreEqual(ID, tmp.ID) && ContentComparer.AreEqual(Role, tmp.Role);
         }
 
         /// <summary>
@@ -6352,27 +11527,25 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return Owner.GetHashCode() ^ ID.GetHashCode() ^ Name.GetHashCode();
+            return ContentComparer.HashCode(Owner) ^ ContentComparer.HashCode(ID) ^ ContentComparer.HashCode(Role);
         }
-
     }
 
     /// <summary>
-    /// Signal path between two object ports in the same device.
+    /// Signal path between two OcaPorts in the same device.
     /// </summary>
     public class OcaSignalPath : OCP1.IDataType
     {
 
         /// <summary>
-        /// Source port (i.e. output port) of the signal path.
+        /// Output port. Signal originates here.
         /// </summary>
-        public OcaPort SourcePort;
+        public OcaPort OutputPort;
 
         /// <summary>
-        /// Sink port (i.e. input port) of the signal path.
+        /// Input port. Signal is received here.
         /// </summary>
-        public OcaPort SinkPort;
-
+        public OcaPort InputPort;
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -6382,10 +11555,10 @@ namespace DeusO.AES70
         /// <summary>
         /// Initializes all properties to the given value.
         /// </summary>
-        public OcaSignalPath(OcaPort SourcePort, OcaPort SinkPort)
+        public OcaSignalPath(OcaPort OutputPort, OcaPort InputPort)
         {
-            this.SourcePort = SourcePort;
-            this.SinkPort = SinkPort;
+            this.OutputPort = OutputPort;
+            this.InputPort = InputPort;
         }
 
         /// <summary>
@@ -6394,11 +11567,11 @@ namespace DeusO.AES70
         public static uint OCP1Decode(System.Byte[] buffer, uint pos,
                                       out OcaSignalPath v)
         {
-            OcaPort SourcePort;
-            OcaPort SinkPort;
-            pos = OcaPort.OCP1Decode(buffer, pos, out SourcePort);
-            pos = OcaPort.OCP1Decode(buffer, pos, out SinkPort);
-            v = new OcaSignalPath(SourcePort, SinkPort);
+            OcaPort OutputPort;
+            OcaPort InputPort;
+            pos = OcaPort.OCP1Decode(buffer, pos, out OutputPort);
+            pos = OcaPort.OCP1Decode(buffer, pos, out InputPort);
+            v = new OcaSignalPath(OutputPort, InputPort);
             return pos;
         }
 
@@ -6408,8 +11581,8 @@ namespace DeusO.AES70
         public uint OCP1EncodedLength()
         {
             uint bytes = 0;
-            bytes += SourcePort.OCP1EncodedLength();
-            bytes += SinkPort.OCP1EncodedLength();
+            bytes += OutputPort.OCP1EncodedLength();
+            bytes += InputPort.OCP1EncodedLength();
             return bytes;
         }
 
@@ -6423,8 +11596,8 @@ namespace DeusO.AES70
         /// </summary>
         public uint OCP1Encode(System.Byte[] buffer, uint pos)
         {
-            pos = SourcePort.OCP1Encode(buffer, pos);
-            pos = SinkPort.OCP1Encode(buffer, pos);
+            pos = OutputPort.OCP1Encode(buffer, pos);
+            pos = InputPort.OCP1Encode(buffer, pos);
             return pos;
         }
 
@@ -6445,7 +11618,7 @@ namespace DeusO.AES70
 
             OcaSignalPath tmp = (OcaSignalPath)o;
 
-            return SourcePort.Equals(tmp.SourcePort) && SinkPort.Equals(tmp.SinkPort);
+            return ContentComparer.AreEqual(OutputPort, tmp.OutputPort) && ContentComparer.AreEqual(InputPort, tmp.InputPort);
         }
 
         /// <summary>
@@ -6454,14 +11627,96 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return SourcePort.GetHashCode() ^ SinkPort.GetHashCode();
+            return ContentComparer.HashCode(OutputPort) ^ ContentComparer.HashCode(InputPort);
+        }
+    }
+
+    /// <summary>
+    /// Describes proto-member of a block factory. Deprecated in v3.
+    /// </summary>
+    public struct OcaProtoMember : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Describes prototype of member
+        /// </summary>
+        public System.UInt32 ProtoMemberPOno;
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaProtoMember(System.UInt32 ProtoMemberPOno)
+        {
+            this.ProtoMemberPOno = ProtoMemberPOno;
         }
 
+        /// <summary>
+        /// Decode one instance of <see cref='OcaProtoMember' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaProtoMember v)
+        {
+            System.UInt32 ProtoMemberPOno;
+            pos = OCP1.DecodeUInt32(buffer, pos, out ProtoMemberPOno);
+            v = new OcaProtoMember(ProtoMemberPOno);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaProtoMember' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            return 4;
+        }
+
+        public static uint OCP1EncodedLength(OcaProtoMember v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeUInt32(buffer, pos, ProtoMemberPOno);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaProtoMember v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaProtoMember' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaProtoMember tmp = (OcaProtoMember)o;
+
+            return ContentComparer.AreEqual(ProtoMemberPOno, tmp.ProtoMemberPOno);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaProtoMember.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(ProtoMemberPOno);
+        }
     }
 
     /// <summary>
     /// Prototype object identification. Composite of prototype object number
-    /// and prototype object's class identification. Used in OcaBlockFactory.
+    /// and prototype object's class identification.
     /// </summary>
     public class OcaProtoObjectIdentification : OCP1.IDataType
     {
@@ -6475,7 +11730,6 @@ namespace DeusO.AES70
         /// Class identification of referenced object.
         /// </summary>
         public OcaClassIdentification ClassIdentification;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -6548,7 +11802,7 @@ namespace DeusO.AES70
 
             OcaProtoObjectIdentification tmp = (OcaProtoObjectIdentification)o;
 
-            return POno.Equals(tmp.POno) && ClassIdentification.Equals(tmp.ClassIdentification);
+            return ContentComparer.AreEqual(POno, tmp.POno) && ContentComparer.AreEqual(ClassIdentification, tmp.ClassIdentification);
         }
 
         /// <summary>
@@ -6557,15 +11811,15 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return POno.GetHashCode() ^ ClassIdentification.GetHashCode();
+            return ContentComparer.HashCode(POno) ^ ContentComparer.HashCode(ClassIdentification);
         }
-
     }
 
     /// <summary>
     /// Unique identifier of prototype input or output port within a block
     /// factory. Prototype port numbers are ordinals starting at 1, and there
-    /// are separate numbering spaces for input and output ports.
+    /// are separate numbering spaces for input and output ports. Deprecated in
+    /// AES70-2022, replaced by OcaPortID, which is identical.
     /// </summary>
     public struct OcaProtoPortID : OCP1.IDataType
     {
@@ -6574,21 +11828,19 @@ namespace DeusO.AES70
         /// Enum that indicates whether the prototype port is an for input or
         /// output.
         /// </summary>
-        public OcaPortMode Mode;
+        public OcaIODirection Direction;
 
         /// <summary>
         /// Number of the proto port within input or output group. 1-based.
         /// </summary>
         public System.UInt16 Index;
 
-
-
         /// <summary>
         /// Initializes all properties to the given value.
         /// </summary>
-        public OcaProtoPortID(OcaPortMode Mode, System.UInt16 Index)
+        public OcaProtoPortID(OcaIODirection Direction, System.UInt16 Index)
         {
-            this.Mode = Mode;
+            this.Direction = Direction;
             this.Index = Index;
         }
 
@@ -6598,11 +11850,11 @@ namespace DeusO.AES70
         public static uint OCP1Decode(System.Byte[] buffer, uint pos,
                                       out OcaProtoPortID v)
         {
-            OcaPortMode Mode;
+            OcaIODirection Direction;
             System.UInt16 Index;
-            pos = EncodersOcaPortMode.OCP1Decode(buffer, pos, out Mode);
+            pos = EncodersOcaIODirection.OCP1Decode(buffer, pos, out Direction);
             pos = OCP1.DecodeUInt16(buffer, pos, out Index);
-            v = new OcaProtoPortID(Mode, Index);
+            v = new OcaProtoPortID(Direction, Index);
             return pos;
         }
 
@@ -6624,7 +11876,7 @@ namespace DeusO.AES70
         /// </summary>
         public uint OCP1Encode(System.Byte[] buffer, uint pos)
         {
-            pos = EncodersOcaPortMode.OCP1Encode(buffer, pos, Mode);
+            pos = EncodersOcaIODirection.OCP1Encode(buffer, pos, Direction);
             pos = OCP1.EncodeUInt16(buffer, pos, Index);
             return pos;
         }
@@ -6646,7 +11898,7 @@ namespace DeusO.AES70
 
             OcaProtoPortID tmp = (OcaProtoPortID)o;
 
-            return Mode.Equals(tmp.Mode) && Index.Equals(tmp.Index);
+            return ContentComparer.AreEqual(Direction, tmp.Direction) && ContentComparer.AreEqual(Index, tmp.Index);
         }
 
         /// <summary>
@@ -6655,35 +11907,32 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return Mode.GetHashCode() ^ Index.GetHashCode();
+            return ContentComparer.HashCode(Direction) ^ ContentComparer.HashCode(Index);
         }
-
     }
 
     /// <summary>
-    /// Representation of an OCA (input or output) proto-port that is used in
-    /// the proto-signal path representation of an OCA device.
+    /// This was not documented in the OCA standard.
     /// </summary>
     public class OcaProtoPort : OCP1.IDataType
     {
 
         /// <summary>
-        /// Proto-object number of the proto-member that owns the proto-port. The
-        /// value of 0 (zero) is special, and refers to the block itself, rather
-        /// than to any of its members.
+        /// Prototype object number of the prototype member that owns the prototype
+        /// port. The value of 0 (zero) is special, and refers to the block itself,
+        /// rather than to any of its members.
         /// </summary>
         public System.UInt32 Owner;
 
         /// <summary>
-        /// ID of the proto-port.
+        /// ID of the prototype port.
         /// </summary>
-        public OcaProtoPortID ProtoID;
+        public OcaPortID ProtoID;
 
         /// <summary>
-        /// Name of the proto-port.
+        /// Name of the prototype port.
         /// </summary>
         public System.String Name;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -6693,7 +11942,7 @@ namespace DeusO.AES70
         /// <summary>
         /// Initializes all properties to the given value.
         /// </summary>
-        public OcaProtoPort(System.UInt32 Owner, OcaProtoPortID ProtoID, System.String Name)
+        public OcaProtoPort(System.UInt32 Owner, OcaPortID ProtoID, System.String Name)
         {
             this.Owner = Owner;
             this.ProtoID = ProtoID;
@@ -6707,10 +11956,10 @@ namespace DeusO.AES70
                                       out OcaProtoPort v)
         {
             System.UInt32 Owner;
-            OcaProtoPortID ProtoID;
+            OcaPortID ProtoID;
             System.String Name;
             pos = OCP1.DecodeUInt32(buffer, pos, out Owner);
-            pos = OcaProtoPortID.OCP1Decode(buffer, pos, out ProtoID);
+            pos = OcaPortID.OCP1Decode(buffer, pos, out ProtoID);
             pos = OCP1.DecodeString(buffer, pos, out Name);
             v = new OcaProtoPort(Owner, ProtoID, Name);
             return pos;
@@ -6761,7 +12010,7 @@ namespace DeusO.AES70
 
             OcaProtoPort tmp = (OcaProtoPort)o;
 
-            return Owner.Equals(tmp.Owner) && ProtoID.Equals(tmp.ProtoID) && Name.Equals(tmp.Name);
+            return ContentComparer.AreEqual(Owner, tmp.Owner) && ContentComparer.AreEqual(ProtoID, tmp.ProtoID) && ContentComparer.AreEqual(Name, tmp.Name);
         }
 
         /// <summary>
@@ -6770,27 +12019,129 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return Owner.GetHashCode() ^ ProtoID.GetHashCode() ^ Name.GetHashCode();
+            return ContentComparer.HashCode(Owner) ^ ContentComparer.HashCode(ProtoID) ^ ContentComparer.HashCode(Name);
         }
-
     }
 
     /// <summary>
-    /// Proto-signal path between two proto-member ports in a factory.
+    /// Entry describing the clocking and sampling rate conversion (if any) of
+    /// an OcaPort. Stored in the ProtoPortClockMap property of
+    /// OcaBlockFactoryAgent.
+    /// </summary>
+    public class OcaProtoPortClockMapEntry : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Object number of the OcaMediaClock3 object that clocks this Port. Value
+        /// is either a prototype ONo or a regular ONo.
+        /// </summary>
+        public OneOf.OneOf<System.UInt32, System.UInt32> ClockONo;
+
+        /// <summary>
+        /// Sampling rate converter type - none, asynchronous, synchronous.
+        /// </summary>
+        public OcaSamplingRateConverterType SRCType;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaProtoPortClockMapEntry() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaProtoPortClockMapEntry(OneOf.OneOf<System.UInt32, System.UInt32> ClockONo, OcaSamplingRateConverterType SRCType)
+        {
+            this.ClockONo = ClockONo;
+            this.SRCType = SRCType;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaProtoPortClockMapEntry' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaProtoPortClockMapEntry v)
+        {
+            OneOf.OneOf<System.UInt32, System.UInt32> ClockONo;
+            OcaSamplingRateConverterType SRCType;
+            pos = OCP1.DecodeVariant<System.UInt32, System.UInt32>(buffer, pos, out ClockONo, OCP1.DecodeUInt32, OCP1.DecodeUInt32);
+            pos = EncodersOcaSamplingRateConverterType.OCP1Decode(buffer, pos, out SRCType);
+            v = new OcaProtoPortClockMapEntry(ClockONo, SRCType);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaProtoPortClockMapEntry' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += OCP1.EncodedLengthVariant<System.UInt32, System.UInt32>(ClockONo, OCP1.EncodedLengthUInt32, OCP1.EncodedLengthUInt32);
+            bytes += 1;
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaProtoPortClockMapEntry v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeVariant<System.UInt32, System.UInt32>(buffer, pos, ClockONo, OCP1.EncodeUInt32, OCP1.EncodeUInt32);
+            pos = EncodersOcaSamplingRateConverterType.OCP1Encode(buffer, pos, SRCType);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaProtoPortClockMapEntry v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaProtoPortClockMapEntry' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaProtoPortClockMapEntry tmp = (OcaProtoPortClockMapEntry)o;
+
+            return ContentComparer.AreEqual(ClockONo, tmp.ClockONo) && ContentComparer.AreEqual(SRCType, tmp.SRCType);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaProtoPortClockMapEntry.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(ClockONo) ^ ContentComparer.HashCode(SRCType);
+        }
+    }
+
+    /// <summary>
+    /// Prototype signal path between two prototype member ports in a factory.
     /// </summary>
     public class OcaProtoSignalPath : OCP1.IDataType
     {
 
         /// <summary>
-        /// Source proto-port (i.e. output port) of the proto-signal path.
+        /// Output port (i.e. signal source) of the prototype signal path.
         /// </summary>
-        public OcaProtoPort SourceProtoPort;
+        public OcaProtoPort OutputProtoPort;
 
         /// <summary>
-        /// Sink proto-port (i.e. input port) of the proto-signal path.
+        /// Input prototype port (i.e. signal destination port) of the prototype
+        /// signal path.
         /// </summary>
-        public OcaProtoPort SinkProtoPort;
-
+        public OcaProtoPort InputProtoPort;
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -6800,10 +12151,10 @@ namespace DeusO.AES70
         /// <summary>
         /// Initializes all properties to the given value.
         /// </summary>
-        public OcaProtoSignalPath(OcaProtoPort SourceProtoPort, OcaProtoPort SinkProtoPort)
+        public OcaProtoSignalPath(OcaProtoPort OutputProtoPort, OcaProtoPort InputProtoPort)
         {
-            this.SourceProtoPort = SourceProtoPort;
-            this.SinkProtoPort = SinkProtoPort;
+            this.OutputProtoPort = OutputProtoPort;
+            this.InputProtoPort = InputProtoPort;
         }
 
         /// <summary>
@@ -6812,11 +12163,11 @@ namespace DeusO.AES70
         public static uint OCP1Decode(System.Byte[] buffer, uint pos,
                                       out OcaProtoSignalPath v)
         {
-            OcaProtoPort SourceProtoPort;
-            OcaProtoPort SinkProtoPort;
-            pos = OcaProtoPort.OCP1Decode(buffer, pos, out SourceProtoPort);
-            pos = OcaProtoPort.OCP1Decode(buffer, pos, out SinkProtoPort);
-            v = new OcaProtoSignalPath(SourceProtoPort, SinkProtoPort);
+            OcaProtoPort OutputProtoPort;
+            OcaProtoPort InputProtoPort;
+            pos = OcaProtoPort.OCP1Decode(buffer, pos, out OutputProtoPort);
+            pos = OcaProtoPort.OCP1Decode(buffer, pos, out InputProtoPort);
+            v = new OcaProtoSignalPath(OutputProtoPort, InputProtoPort);
             return pos;
         }
 
@@ -6826,8 +12177,8 @@ namespace DeusO.AES70
         public uint OCP1EncodedLength()
         {
             uint bytes = 0;
-            bytes += SourceProtoPort.OCP1EncodedLength();
-            bytes += SinkProtoPort.OCP1EncodedLength();
+            bytes += OutputProtoPort.OCP1EncodedLength();
+            bytes += InputProtoPort.OCP1EncodedLength();
             return bytes;
         }
 
@@ -6841,8 +12192,8 @@ namespace DeusO.AES70
         /// </summary>
         public uint OCP1Encode(System.Byte[] buffer, uint pos)
         {
-            pos = SourceProtoPort.OCP1Encode(buffer, pos);
-            pos = SinkProtoPort.OCP1Encode(buffer, pos);
+            pos = OutputProtoPort.OCP1Encode(buffer, pos);
+            pos = InputProtoPort.OCP1Encode(buffer, pos);
             return pos;
         }
 
@@ -6863,7 +12214,7 @@ namespace DeusO.AES70
 
             OcaProtoSignalPath tmp = (OcaProtoSignalPath)o;
 
-            return SourceProtoPort.Equals(tmp.SourceProtoPort) && SinkProtoPort.Equals(tmp.SinkProtoPort);
+            return ContentComparer.AreEqual(OutputProtoPort, tmp.OutputProtoPort) && ContentComparer.AreEqual(InputProtoPort, tmp.InputProtoPort);
         }
 
         /// <summary>
@@ -6872,16 +12223,16 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return SourceProtoPort.GetHashCode() ^ SinkProtoPort.GetHashCode();
+            return ContentComparer.HashCode(OutputProtoPort) ^ ContentComparer.HashCode(InputProtoPort);
         }
-
     }
 
     /// <summary>
     /// Result of object search via the Find...() methods of OcaBlock. Dynamic
     /// format, form used depends on type of search and options. The FieldMap
     /// parameter of the Find...() methods specifies which optional fields
-    /// should be returned as nonnull.
+    /// should be returned as nonnull. Deprecated in OCA 1.5, replaced by
+    /// OcaMemberSearchResult.
     /// </summary>
     public class OcaObjectSearchResult : OCP1.IDataType
     {
@@ -6910,7 +12261,6 @@ namespace DeusO.AES70
         /// Object user-specified label
         /// </summary>
         public System.String Label;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -6957,7 +12307,7 @@ namespace DeusO.AES70
             uint bytes = 0;
             bytes += 4;
             bytes += ClassIdentification.OCP1EncodedLength();
-            bytes += 2 + (uint)ContainerPath.Length * 4;
+            bytes += OCP1.EncodedLengthArray<System.UInt32>(ContainerPath, OCP1.EncodedLengthUInt32);
             bytes += OCP1.EncodedLengthString(Role);
             bytes += OCP1.EncodedLengthString(Label);
             return bytes;
@@ -6998,7 +12348,7 @@ namespace DeusO.AES70
 
             OcaObjectSearchResult tmp = (OcaObjectSearchResult)o;
 
-            return ONo.Equals(tmp.ONo) && ClassIdentification.Equals(tmp.ClassIdentification) && ContainerPath.Equals(tmp.ContainerPath) && Role.Equals(tmp.Role) && Label.Equals(tmp.Label);
+            return ContentComparer.AreEqual(ONo, tmp.ONo) && ContentComparer.AreEqual(ClassIdentification, tmp.ClassIdentification) && ContentComparer.AreEqual(ContainerPath, tmp.ContainerPath) && ContentComparer.AreEqual(Role, tmp.Role) && ContentComparer.AreEqual(Label, tmp.Label);
         }
 
         /// <summary>
@@ -7007,13 +12357,13 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return ONo.GetHashCode() ^ ClassIdentification.GetHashCode() ^ ContainerPath.GetHashCode() ^ Role.GetHashCode() ^ Label.GetHashCode();
+            return ContentComparer.HashCode(ONo) ^ ContentComparer.HashCode(ClassIdentification) ^ ContentComparer.HashCode(ContainerPath) ^ ContentComparer.HashCode(Role) ^ ContentComparer.HashCode(Label);
         }
-
     }
 
     /// <summary>
-    /// Bitset that describes the contents of an OcaSearchResult
+    /// Bitset that describes the contents of an OcaObjectSearchResult. In OCA
+    /// 1.5, replaced by OcaActionObjectSearchResultFlags.
     /// </summary>
     public class OcaObjectSearchResultFlags : OcaBitSet16
     {
@@ -7024,8 +12374,9 @@ namespace DeusO.AES70
         public OcaObjectSearchResultFlags(ushort data) : base(data)
         {
         }
+
         /// <summary>
-        /// 1 to return Object number
+        /// Return object number
         /// </summary>
         public bool ONo
         {
@@ -7040,7 +12391,7 @@ namespace DeusO.AES70
         }
 
         /// <summary>
-        /// Class identification
+        /// Return class identification
         /// </summary>
         public bool ClassIdentification
         {
@@ -7055,7 +12406,7 @@ namespace DeusO.AES70
         }
 
         /// <summary>
-        /// Container path
+        /// Return container path
         /// </summary>
         public bool ContainerPath
         {
@@ -7070,7 +12421,7 @@ namespace DeusO.AES70
         }
 
         /// <summary>
-        /// Role
+        /// Return role
         /// </summary>
         public bool Role
         {
@@ -7085,7 +12436,7 @@ namespace DeusO.AES70
         }
 
         /// <summary>
-        /// Label
+        /// Return label
         /// </summary>
         public bool Label
         {
@@ -7098,46 +12449,29 @@ namespace DeusO.AES70
                 this[4] = value;
             }
         }
-
-        /// <summary>
-        /// 11 unused bit positions
-        /// </summary>
-        public bool unused
-        {
-            get
-            {
-                return this[5];
-            }
-            set
-            {
-                this[5] = value;
-            }
-        }
-
-    };
+    }
 
     /// <summary>
-    /// Describes a group in a grouper.
+    /// Describes a Group in a Grouper. Deprecated in AES70-2024.
     /// </summary>
     public class OcaGrouperGroup : OCP1.IDataType
     {
 
         /// <summary>
-        /// Index of group in Grouper
+        /// Index of Group in Grouper
         /// </summary>
         public System.UInt16 Index;
 
         /// <summary>
-        /// Name of the group.
+        /// Name of Group
         /// </summary>
         public System.String Name;
 
         /// <summary>
-        /// Object number of the group's proxy. The proxy's class is the same as
-        /// the Grouper's citizen class.
+        /// Object Number of the Group's Proxy. The Proxy's class shall be the same
+        /// as the Grouper's Citizen Class.
         /// </summary>
         public System.UInt32 ProxyONo;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -7215,7 +12549,7 @@ namespace DeusO.AES70
 
             OcaGrouperGroup tmp = (OcaGrouperGroup)o;
 
-            return Index.Equals(tmp.Index) && Name.Equals(tmp.Name) && ProxyONo.Equals(tmp.ProxyONo);
+            return ContentComparer.AreEqual(Index, tmp.Index) && ContentComparer.AreEqual(Name, tmp.Name) && ContentComparer.AreEqual(ProxyONo, tmp.ProxyONo);
         }
 
         /// <summary>
@@ -7224,34 +12558,32 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return Index.GetHashCode() ^ Name.GetHashCode() ^ ProxyONo.GetHashCode();
+            return ContentComparer.HashCode(Index) ^ ContentComparer.HashCode(Name) ^ ContentComparer.HashCode(ProxyONo);
         }
-
     }
 
     /// <summary>
-    /// Describes a citizen of a grouper. Refers to a specific worker object
-    /// somewhere in the media network.
+    /// Describes a Citizen of a Grouper. Refers to a specific Worker object
+    /// somewhere in the media network. Deprecated in AES70-2024.
     /// </summary>
     public class OcaGrouperCitizen : OCP1.IDataType
     {
 
         /// <summary>
-        /// Index of citizen in Grouper
+        /// Index of Citizen in Grouper
         /// </summary>
         public System.UInt16 Index;
 
         /// <summary>
-        /// Object path (= hostname + object number) of the worker object that is
-        /// the citizen of the grouper.
+        /// Object Path (= hostname + Object Number) of the Worker object that is
+        /// the Citizen of the Grouper.
         /// </summary>
         public OcaOPath ObjectPath;
 
         /// <summary>
-        /// True iff connection from grouper to citizen is healthy.
+        /// True if and only if connection from Grouper to Citizen is healthy.
         /// </summary>
         public System.Boolean Online;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -7329,7 +12661,7 @@ namespace DeusO.AES70
 
             OcaGrouperCitizen tmp = (OcaGrouperCitizen)o;
 
-            return Index.Equals(tmp.Index) && ObjectPath.Equals(tmp.ObjectPath) && Online.Equals(tmp.Online);
+            return ContentComparer.AreEqual(Index, tmp.Index) && ContentComparer.AreEqual(ObjectPath, tmp.ObjectPath) && ContentComparer.AreEqual(Online, tmp.Online);
         }
 
         /// <summary>
@@ -7338,30 +12670,26 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return Index.GetHashCode() ^ ObjectPath.GetHashCode() ^ Online.GetHashCode();
+            return ContentComparer.HashCode(Index) ^ ContentComparer.HashCode(ObjectPath) ^ ContentComparer.HashCode(Online);
         }
-
     }
 
     /// <summary>
-    /// Describes the enrollment of a citizen into a group.
+    /// Describes the Enrollment of a Citizen in a Group. Deprecated in
+    /// AES70-2024.
     /// </summary>
     public struct OcaGrouperEnrollment : OCP1.IDataType
     {
 
         /// <summary>
-        /// Grouper's index of group in which the citizen identified by
-        /// CitizenIndex is enrolled.
+        /// Index of Group in which the given Citizen identified is enrolled.
         /// </summary>
         public System.UInt16 GroupIndex;
 
         /// <summary>
-        /// Grouper's index of a citizen enrolled in the group identified by
-        /// GroupIndex.
+        /// This was not documented in the OCA standard.
         /// </summary>
         public System.UInt16 CitizenIndex;
-
-
 
         /// <summary>
         /// Initializes all properties to the given value.
@@ -7426,7 +12754,7 @@ namespace DeusO.AES70
 
             OcaGrouperEnrollment tmp = (OcaGrouperEnrollment)o;
 
-            return GroupIndex.Equals(tmp.GroupIndex) && CitizenIndex.Equals(tmp.CitizenIndex);
+            return ContentComparer.AreEqual(GroupIndex, tmp.GroupIndex) && ContentComparer.AreEqual(CitizenIndex, tmp.CitizenIndex);
         }
 
         /// <summary>
@@ -7435,24 +12763,22 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return GroupIndex.GetHashCode() ^ CitizenIndex.GetHashCode();
+            return ContentComparer.HashCode(GroupIndex) ^ ContentComparer.HashCode(CitizenIndex);
         }
-
     }
 
     /// <summary>
-    /// Select mode of OcaGrouper: master-slave or peer-to-peer
+    /// Select mode of OcaGrouper: hierarchical or peer-to-peer. Deprecated in
+    /// AES70-2024.
     /// </summary>
     public enum OcaGrouperMode : byte
     {
         /// <summary>
-        /// <see cref="DeusO.AES70.Controller.OcaGrouper" /> is in master-slave
-        /// mode.
+        /// OcaGrouper is in hierarchical mode.
         /// </summary>
-        MasterSlave = 1,
+        Hierarchical = 1,
         /// <summary>
-        /// <see cref="DeusO.AES70.Controller.OcaGrouper" /> is in peer-to-peer
-        /// mode.
+        /// OcaGrouper is in peer-to-peer mode.
         /// </summary>
         PeerToPeer = 2,
         _Min = 1,
@@ -7498,9 +12824,8 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
-    /// Interpolation law for ramper to use.
+    /// State of observer
     /// </summary>
     public enum OcaObserverState : byte
     {
@@ -7554,7 +12879,6 @@ namespace DeusO.AES70
             return OCP1.EncodeUInt8(buffer, pos, (byte)v);
         }
     }
-
 
     /// <summary>
     /// Enumeration of relational operators that can be used in OCA classes.
@@ -7632,6 +12956,106 @@ namespace DeusO.AES70
         }
     }
 
+    /// <summary>
+    /// Construction parameter. Defines the value of a property that will be set
+    /// at object construction time.
+    /// </summary>
+    public class OcaConstructionParameter : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Property ID.
+        /// </summary>
+        public OcaPropertyID ID;
+
+        /// <summary>
+        /// Property value.
+        /// </summary>
+        public System.Byte[] Value;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaConstructionParameter() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaConstructionParameter(OcaPropertyID ID, System.Byte[] Value)
+        {
+            this.ID = ID;
+            this.Value = Value;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaConstructionParameter' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaConstructionParameter v)
+        {
+            OcaPropertyID ID;
+            System.Byte[] Value;
+            pos = OcaPropertyID.OCP1Decode(buffer, pos, out ID);
+            pos = OCP1.DecodeBlob(buffer, pos, out Value);
+            v = new OcaConstructionParameter(ID, Value);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaConstructionParameter' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += 4;
+            bytes += OCP1.EncodedLengthBlob(Value);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaConstructionParameter v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = ID.OCP1Encode(buffer, pos);
+            pos = OCP1.EncodeBlob(buffer, pos, Value);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaConstructionParameter v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaConstructionParameter' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaConstructionParameter tmp = (OcaConstructionParameter)o;
+
+            return ContentComparer.AreEqual(ID, tmp.ID) && ContentComparer.AreEqual(Value, tmp.Value);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaConstructionParameter.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(ID) ^ ContentComparer.HashCode(Value);
+        }
+    }
 
     /// <summary>
     /// Type of power supply.
@@ -7701,7 +13125,6 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
     /// Physical location of a device power supply.
     /// </summary>
@@ -7762,9 +13185,8 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
-    /// Status of a device power supply.
+    /// State of a power supply.
     /// </summary>
     public enum OcaPowerSupplyState : byte
     {
@@ -7827,7 +13249,6 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
     /// Command repertoire of OcaRamper's Control method.
     /// </summary>
@@ -7843,7 +13264,7 @@ namespace DeusO.AES70
         Start = 2,
         /// <summary>
         /// If Ramping, stop ramping. Return to Initialized or Scheduled state,
-        /// whichever is appropriate. Else return to
+        /// whichever is appropriate.
         /// </summary>
         Halt = 3,
         _Min = 1,
@@ -7889,26 +13310,26 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
-    /// States of the ramper. Here are the rules for ramper state change:  A
-    /// freshly-constructed ramper's state is NotInitialized.    A ramper
-    /// becomes Initialized when : The ramper is NotInitialized; AND
-    /// TargetProperty has been set to a valid value; AND  Goal has been set;
-    /// AND  Duration has been set.    A ramper becomes Scheduled when It is
-    /// Initialized; AND Tstart and TimeMode have been set; AND (Tstart +
-    /// Duration) is in the future.    A ramper becomes Enabled when it is
-    /// Scheduled AND receives an Enable command.    A ramper becomes Ramping
-    /// when: It is Enabled and the ramp start time is reached; OR It is
-    /// Initialized, Scheduled, or Enabled and a Start command is received.
-    /// Completion of a ramp or Receipt of a Halt command causes the state to
-    /// become: Scheduled, if Tstart, Time Mode have been set; AND (Tstart +
-    /// Duration) is in the future. Otherwise, Initialized.
+    /// States of the Ramper . Here are the rules for Ramper state changes: - A
+    /// freshly-constructed Ramper's state shall be NotInitialized. - A Ramper's
+    /// state shall become Initialized when: Its state is NotInitialized, AND
+    /// TargetProperty has been set to a valid value, AND Goal has been set, AND
+    /// Duration has been set. - A Ramper's state shall become Scheduled when:
+    /// It is Initialized, AND StartWhen has been set, AND The given start time
+    /// + Duration is in the future. - A Ramper's state shall become Enabled
+    /// when: Its state is Scheduled, AND It receives an Enable command. - A
+    /// Ramper's state shall become Ramping when: It is Enabled and the ramp
+    /// start time is reached, OR It is Initialized, Scheduled, or Enabled and a
+    /// Start command is received. - When a ramp operation completes, or when
+    /// Halt command is received: - The Ramper's state shall become Scheduled,
+    /// when: StartWhen has been set, AND The given start time + Duration is in
+    /// the future. - Otherwise, the Ramper's state shall become Initialized.
     /// </summary>
     public enum OcaRamperState : byte
     {
         /// <summary>
-        /// Ramper is not initialized and may not be started or enabled.
+        /// Ramper is not initialized and can not be started or enabled.
         /// </summary>
         NotInitialized = 1,
         /// <summary>
@@ -7916,7 +13337,7 @@ namespace DeusO.AES70
         /// nonscheduled ramp is one that has no defined start time and must be
         /// started with the Start command.
         /// </summary>
-        Iniitialized = 2,
+        Initialized = 2,
         /// <summary>
         /// Ramper is initialized sufficiently for both nonscheduled and scheduled
         /// ramps to work. A scheduled ramp is one that has a defined start time.
@@ -7974,20 +13395,17 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
-    /// Time mode of <see cref="DeusO.AES70.OcaTask" /> agent.
+    /// Time mode of OcaTask agent.
     /// </summary>
     public enum OcaTimeMode : byte
     {
         /// <summary>
-        /// <see cref="DeusO.AES70.Controller.OcaRamper" /> or
-        /// <see cref="DeusO.AES70.OcaTask" /> time mode is absolute.
+        /// OcaRamper or OcaTask time mode is absolute.
         /// </summary>
         Absolute = 1,
         /// <summary>
-        /// <see cref="DeusO.AES70.Controller.OcaRamper" /> or
-        /// <see cref="DeusO.AES70.OcaTask" /> time mode is relative.
+        /// OcaRamper or OcaTask time mode is relative.
         /// </summary>
         Relative = 2,
         _Min = 1,
@@ -8033,126 +13451,16 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
-    /// An absolute or relative PTP time. Format is standard PTP format: - 48
-    /// bit integer seconds - 32 bit integer nanoseconds PLUS a boolean sign
-    /// (positive=TRUE) field. Absolute times are always positive. Relative
-    /// times may be positive or negative.
-    /// </summary>
-    public struct OcaTimePTP : OCP1.IDataType
-    {
-
-        /// <summary>
-        /// TRUE if and only if time value is negative. Absolute times are always
-        /// positive.
-        /// </summary>
-        public System.Boolean Negative;
-
-        /// <summary>
-        /// 48 bits of seconds
-        /// </summary>
-        public System.UInt64 Seconds;
-
-        /// <summary>
-        /// 32 bits of nano seconds
-        /// </summary>
-        public System.UInt32 Nanoseconds;
-
-
-
-        /// <summary>
-        /// Initializes all properties to the given value.
-        /// </summary>
-        public OcaTimePTP(System.Boolean Negative, System.UInt64 Seconds, System.UInt32 Nanoseconds)
-        {
-            this.Negative = Negative;
-            this.Seconds = Seconds;
-            this.Nanoseconds = Nanoseconds;
-        }
-
-        /// <summary>
-        /// Decode one instance of <see cref='OcaTimePTP' />.
-        /// </summary>
-        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
-                                      out OcaTimePTP v)
-        {
-            System.Boolean Negative;
-            System.UInt64 Seconds;
-            System.UInt32 Nanoseconds;
-            pos = OCP1.DecodeBoolean(buffer, pos, out Negative);
-            pos = OCP1.DecodeUInt64(buffer, pos, out Seconds);
-            pos = OCP1.DecodeUInt32(buffer, pos, out Nanoseconds);
-            v = new OcaTimePTP(Negative, Seconds, Nanoseconds);
-            return pos;
-        }
-
-        /// <summary>
-        /// Returns the length of the encoding of <see cref='OcaTimePTP' />.
-        /// </summary>
-        public uint OCP1EncodedLength()
-        {
-            return 13;
-        }
-
-        public static uint OCP1EncodedLength(OcaTimePTP v)
-        {
-            return v.OCP1EncodedLength();
-        }
-
-        /// <summary>
-        /// Encode this object.
-        /// </summary>
-        public uint OCP1Encode(System.Byte[] buffer, uint pos)
-        {
-            pos = OCP1.EncodeBoolean(buffer, pos, Negative);
-            pos = OCP1.EncodeUInt64(buffer, pos, Seconds);
-            pos = OCP1.EncodeUInt32(buffer, pos, Nanoseconds);
-            return pos;
-        }
-
-        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaTimePTP v)
-        {
-            return v.OCP1Encode(buffer, pos);
-        }
-
-        /// <summary>
-        /// Checks equality. Returns <c>true</c> if <c>o</c> is
-        /// also of class <see cref='OcaTimePTP' /> and all their properties
-        /// are equal.
-        /// </summary>
-        public override bool Equals(Object o)
-        {
-            if (o == null || GetType() != o.GetType())
-                return false;
-
-            OcaTimePTP tmp = (OcaTimePTP)o;
-
-            return Negative.Equals(tmp.Negative) && Seconds.Equals(tmp.Seconds) && Nanoseconds.Equals(tmp.Nanoseconds);
-        }
-
-        /// <summary>
-        /// Returns a hash value for this object. This method
-        /// is compatible with <see cref='OcaTimePTP.Equals(Object)' />.
-        /// </summary>
-        public override int GetHashCode()
-        {
-            return Negative.GetHashCode() ^ Seconds.GetHashCode() ^ Nanoseconds.GetHashCode();
-        }
-
-    }
-
-    /// <summary>
-    /// An execution thread that runs an AES70 Program. Programs are
-    /// <see cref="DeusO.AES70.Controller.OcaLibrary" /> volumes that contain
-    /// application-specific execution instructions.
+    /// An execution thread that runs an AES70 Program. Programs are OcaLibrary
+    /// volumes that contain application-specific execution instructions.
+    /// Deprecated in OCA 1.5.
     /// </summary>
     public class OcaTask : OCP1.IDataType
     {
 
         /// <summary>
-        /// Task ID - assigned by
-        /// <see cref="DeusO.AES70.Controller.OcaTaskManager" />
+        /// Task ID - assigned by OcaTaskManager
         /// </summary>
         public System.UInt32 ID;
 
@@ -8162,7 +13470,7 @@ namespace DeusO.AES70
         public System.String Label;
 
         /// <summary>
-        /// ID of program this task was given or null if it's idle.
+        /// ID of program this task was given or all null if it's idle.
         /// </summary>
         public OcaLibVolIdentifier ProgramID;
 
@@ -8177,8 +13485,7 @@ namespace DeusO.AES70
         public OcaTimeMode TimeMode;
 
         /// <summary>
-        /// ONo of relevant <see cref="DeusO.AES70.Controller.OcaTimeSource" />
-        /// object or zero to use device time (see OcaDeviceTimeManager).
+        /// ONo of relevant OcaTimeSource object, or zero if none.
         /// </summary>
         public System.UInt32 TimeSourceONo;
 
@@ -8186,25 +13493,23 @@ namespace DeusO.AES70
         /// Time at which to start task, or zero if task will be manually started.
         /// If TimeMode=Relative, the actual event start time equals the value of
         /// StartTime plus the absolute time that StartTime was most recently set.
-        /// Datatype shall depend on value of TimeUnits: - If TimeUnits is
-        /// seconds, datatype shall be OcaTimePTP; - If TimeUnits is samples,
-        /// datatype shall be OcaUint64. If TimeMode=Absolute, the actual event
-        /// start time equals the value of StartTime
+        /// Datatype shall depend on value of TimeUnits: - If TimeUnits is seconds,
+        /// datatype shall be OcaTime; - If TimeUnits is samples, datatype shall be
+        /// OcaUint64. If TimeMode=Absolute, the actual event start time equals the
+        /// value of StartTime
         /// </summary>
-        public OcaTimePTP StartTime;
+        public OcaTime StartTime;
 
         /// <summary>
-        /// Duration of task execution, or zero to run until complete or
-        /// explicitly stopped.
+        /// Duration of task execution, or zero to run until complete or explicitly
+        /// stopped.
         /// </summary>
-        public OcaTimePTP Duration;
+        public System.Single Duration;
 
         /// <summary>
-        /// Arbitrary application-specific parameters for the Task and its
-        /// Program.
+        /// Arbitrary application-specific parameters for the Task and its Program.
         /// </summary>
         public System.Byte[] ApplicationSpecificParameters;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -8214,7 +13519,7 @@ namespace DeusO.AES70
         /// <summary>
         /// Initializes all properties to the given value.
         /// </summary>
-        public OcaTask(System.UInt32 ID, System.String Label, OcaLibVolIdentifier ProgramID, System.UInt16 GroupID, OcaTimeMode TimeMode, System.UInt32 TimeSourceONo, OcaTimePTP StartTime, OcaTimePTP Duration, System.Byte[] ApplicationSpecificParameters)
+        public OcaTask(System.UInt32 ID, System.String Label, OcaLibVolIdentifier ProgramID, System.UInt16 GroupID, OcaTimeMode TimeMode, System.UInt32 TimeSourceONo, OcaTime StartTime, System.Single Duration, System.Byte[] ApplicationSpecificParameters)
         {
             this.ID = ID;
             this.Label = Label;
@@ -8239,8 +13544,8 @@ namespace DeusO.AES70
             System.UInt16 GroupID;
             OcaTimeMode TimeMode;
             System.UInt32 TimeSourceONo;
-            OcaTimePTP StartTime;
-            OcaTimePTP Duration;
+            OcaTime StartTime;
+            System.Single Duration;
             System.Byte[] ApplicationSpecificParameters;
             pos = OCP1.DecodeUInt32(buffer, pos, out ID);
             pos = OCP1.DecodeString(buffer, pos, out Label);
@@ -8248,8 +13553,8 @@ namespace DeusO.AES70
             pos = OCP1.DecodeUInt16(buffer, pos, out GroupID);
             pos = EncodersOcaTimeMode.OCP1Decode(buffer, pos, out TimeMode);
             pos = OCP1.DecodeUInt32(buffer, pos, out TimeSourceONo);
-            pos = OcaTimePTP.OCP1Decode(buffer, pos, out StartTime);
-            pos = OcaTimePTP.OCP1Decode(buffer, pos, out Duration);
+            pos = OcaTime.OCP1Decode(buffer, pos, out StartTime);
+            pos = OCP1.DecodeSingle(buffer, pos, out Duration);
             pos = OCP1.DecodeBlob(buffer, pos, out ApplicationSpecificParameters);
             v = new OcaTask(ID, Label, ProgramID, GroupID, TimeMode, TimeSourceONo, StartTime, Duration, ApplicationSpecificParameters);
             return pos;
@@ -8268,7 +13573,7 @@ namespace DeusO.AES70
             bytes += 1;
             bytes += 4;
             bytes += 13;
-            bytes += 13;
+            bytes += 4;
             bytes += OCP1.EncodedLengthBlob(ApplicationSpecificParameters);
             return bytes;
         }
@@ -8290,7 +13595,7 @@ namespace DeusO.AES70
             pos = EncodersOcaTimeMode.OCP1Encode(buffer, pos, TimeMode);
             pos = OCP1.EncodeUInt32(buffer, pos, TimeSourceONo);
             pos = StartTime.OCP1Encode(buffer, pos);
-            pos = Duration.OCP1Encode(buffer, pos);
+            pos = OCP1.EncodeSingle(buffer, pos, Duration);
             pos = OCP1.EncodeBlob(buffer, pos, ApplicationSpecificParameters);
             return pos;
         }
@@ -8312,7 +13617,7 @@ namespace DeusO.AES70
 
             OcaTask tmp = (OcaTask)o;
 
-            return ID.Equals(tmp.ID) && Label.Equals(tmp.Label) && ProgramID.Equals(tmp.ProgramID) && GroupID.Equals(tmp.GroupID) && TimeMode.Equals(tmp.TimeMode) && TimeSourceONo.Equals(tmp.TimeSourceONo) && StartTime.Equals(tmp.StartTime) && Duration.Equals(tmp.Duration) && ApplicationSpecificParameters.Equals(tmp.ApplicationSpecificParameters);
+            return ContentComparer.AreEqual(ID, tmp.ID) && ContentComparer.AreEqual(Label, tmp.Label) && ContentComparer.AreEqual(ProgramID, tmp.ProgramID) && ContentComparer.AreEqual(GroupID, tmp.GroupID) && ContentComparer.AreEqual(TimeMode, tmp.TimeMode) && ContentComparer.AreEqual(TimeSourceONo, tmp.TimeSourceONo) && ContentComparer.AreEqual(StartTime, tmp.StartTime) && ContentComparer.AreEqual(Duration, tmp.Duration) && ContentComparer.AreEqual(ApplicationSpecificParameters, tmp.ApplicationSpecificParameters);
         }
 
         /// <summary>
@@ -8321,13 +13626,13 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return ID.GetHashCode() ^ Label.GetHashCode() ^ ProgramID.GetHashCode() ^ GroupID.GetHashCode() ^ TimeMode.GetHashCode() ^ TimeSourceONo.GetHashCode() ^ StartTime.GetHashCode() ^ Duration.GetHashCode() ^ ApplicationSpecificParameters.GetHashCode();
+            return ContentComparer.HashCode(ID) ^ ContentComparer.HashCode(Label) ^ ContentComparer.HashCode(ProgramID) ^ ContentComparer.HashCode(GroupID) ^ ContentComparer.HashCode(TimeMode) ^ ContentComparer.HashCode(TimeSourceONo) ^ ContentComparer.HashCode(StartTime) ^ ContentComparer.HashCode(Duration) ^ ContentComparer.HashCode(ApplicationSpecificParameters);
         }
-
     }
 
     /// <summary>
-    /// Commands controllers can send to OcaTasks to change their states
+    /// Commands controllers can send to OcaTasks to change their states.
+    /// Deprecated in OCA 1.5.
     /// </summary>
     public enum OcaTaskCommand : byte
     {
@@ -8336,24 +13641,20 @@ namespace DeusO.AES70
         /// </summary>
         None = 0,
         /// <summary>
-        /// Initialize task. If successful, resulting task state is Disabled. In
-        /// this state, a prescheduled task will not automatically run, nor can
-        /// the task be started with a Start command.
+        /// Initialize task. If successful, resulting task state is Ready, but the
+        /// task is not running.
         /// </summary>
         Prepare = 1,
         /// <summary>
-        /// Make task available for scheduled or manual start. If successful,
-        /// resulting task state is Enabled. In this state, the task can be
-        /// started manually or at a scheduled time.
-        /// </summary>
-        Enable = 2,
-        /// <summary>
-        /// Start task execution immediately. If successful, resulting task state
-        /// is Running.
+        /// Start task execution. Initial state must be Ready. If successful,
+        /// resulting task state is Running. If unsuccessful, resulting state is
+        /// Ended, with an externally stored result code indicating failed start.
+        /// See OcaTaskExecutionResult for standard result codes.
         /// </summary>
         Start = 3,
         /// <summary>
-        /// Stop task gracefully. If successful, resulting task state is Stopped.
+        /// Stop task gracefully. If successful, resulting task state is Ended. If
+        /// unsuccessful, resulting task state is unchanged.
         /// </summary>
         Stop = 4,
         /// <summary>
@@ -8362,9 +13663,8 @@ namespace DeusO.AES70
         /// </summary>
         Abort = 5,
         /// <summary>
-        /// Place task into Disabled state. In this state, a prescheduled task
-        /// will not automatically run, nor can the task be started with a Start
-        /// command.
+        /// Place task into Disabled state. In this state, a prescheduled task will
+        /// not automatically run, nor can the task be started with a Start command.
         /// </summary>
         Disable = 6,
         /// <summary>
@@ -8414,21 +13714,17 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
-    /// States of <see cref="DeusO.AES70.Controller.OcaTaskManager" /> object.
-    /// These states represent the overall state of task processing in the
-    /// device.  Device task processing state is Enabled by default. In
-    /// Enabled state, tasks may be running.   Device task processing state
-    /// may be Disabled by the
-    /// <see cref="DeusO.AES70.Controller.OcaTaskManager" /> Disable command.
-    /// The Disable command will succeed only if no tasks are running.   Tasks
-    /// may be stopped by:  passing the
-    /// <see cref="DeusO.AES70.Controller.OcaTaskManager" /> a Stop or Abort
-    /// command, which will stop all tasks in the device; or passing a Stop or
-    /// Abort command to each OcaTaskGroup agent, which will stop all the
-    /// tasks in the given task groups; or  passing a Stop or Abort command to
-    /// each task individually.
+    /// States of OcaTaskManager object. These states represent the overall
+    /// state of task processing in the device. - Device task processing state
+    /// is Enabled by default. In Enabled state, tasks may be running. - Device
+    /// task processing state may be Disabled by the OcaTaskManager Disable
+    /// command. - The Disable command will succeed only if no tasks are
+    /// running. Tasks may be stopped by: - passing the OcaTaskManager a Stop or
+    /// Abort command, which will stop all tasks in the device; or - passing a
+    /// Stop or Abort command to each OcaTaskGroup agent, which will stop all
+    /// the tasks in the given task groups; or - passing a Stop or Abort command
+    /// to each task individually. Deprecated in OCA 1.5.
     /// </summary>
     public enum OcaTaskManagerState : byte
     {
@@ -8486,7 +13782,6 @@ namespace DeusO.AES70
             return OCP1.EncodeUInt8(buffer, pos, (byte)v);
         }
     }
-
 
     /// <summary>
     /// Interpolation law for ramper to use.
@@ -8552,7 +13847,6 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
     /// Enum that describes type of data in a standard library volume.
     /// </summary>
@@ -8571,7 +13865,7 @@ namespace DeusO.AES70
         /// </summary>
         Patch = 2,
         /// <summary>
-        /// A program that may be run by an <see cref="DeusO.AES70.OcaTask" />
+        /// A program that may be run by an OcaTask
         /// </summary>
         Program = 3,
         _Min = 0,
@@ -8617,7 +13911,6 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
     /// Globally unique identifier of a library type.
     /// </summary>
@@ -8626,18 +13919,16 @@ namespace DeusO.AES70
 
         /// <summary>
         /// Unique identifier of organization that has authority over this library
-        /// volume type. A zero value indicates a standard library volume type
-        /// defined by the AES70 standard.
+        /// volume type.
         /// </summary>
         public byte[/* 3 */] Authority;
 
         /// <summary>
         /// ID of library volume type defined by given Authority. Value is unique
-        /// within the given Authority. If Authority=0, the values of this
-        /// property are given by enum OcaLibVolStandardID.
+        /// within the given Authority. If Authority=0, the values of this property
+        /// are given by enum OcaLibVolStandardID.
         /// </summary>
         public System.UInt32 ID;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -8710,7 +14001,7 @@ namespace DeusO.AES70
 
             OcaLibVolType tmp = (OcaLibVolType)o;
 
-            return Authority.Equals(tmp.Authority) && ID.Equals(tmp.ID);
+            return ContentComparer.AreEqual(Authority, tmp.Authority) && ContentComparer.AreEqual(ID, tmp.ID);
         }
 
         /// <summary>
@@ -8719,14 +14010,13 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return Authority.GetHashCode() ^ ID.GetHashCode();
+            return ContentComparer.HashCode(Authority) ^ ContentComparer.HashCode(ID);
         }
-
     }
 
     /// <summary>
-    /// Full identifier (type + object number) of Library (i.e. of an
-    /// <see cref="DeusO.AES70.Controller.OcaLibrary" /> instance)
+    /// Full identifier (type + object number) of Library (i.e. of an OcaLibrary
+    /// instance)
     /// </summary>
     public class OcaLibraryIdentifier : OCP1.IDataType
     {
@@ -8740,7 +14030,6 @@ namespace DeusO.AES70
         /// Object number of library.
         /// </summary>
         public System.UInt32 ONo;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -8813,7 +14102,7 @@ namespace DeusO.AES70
 
             OcaLibraryIdentifier tmp = (OcaLibraryIdentifier)o;
 
-            return Type.Equals(tmp.Type) && ONo.Equals(tmp.ONo);
+            return ContentComparer.AreEqual(Type, tmp.Type) && ContentComparer.AreEqual(ONo, tmp.ONo);
         }
 
         /// <summary>
@@ -8822,9 +14111,8 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return Type.GetHashCode() ^ ONo.GetHashCode();
+            return ContentComparer.HashCode(Type) ^ ContentComparer.HashCode(ONo);
         }
-
     }
 
     /// <summary>
@@ -8891,10 +14179,8 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
-    /// Descriptor of a library volume. See 03
-    /// <see cref="DeusO.AES70.Controller.OcaLibrary" /> for explanation.
+    /// Descriptor of a library volume. See 03 OcaLibrary for explanation.
     /// </summary>
     public class OcaLibVolMetadata : OCP1.IDataType
     {
@@ -8927,8 +14213,7 @@ namespace DeusO.AES70
         /// <summary>
         /// Latest update timestamp.
         /// </summary>
-        public OcaTimePTP UpDate;
-
+        public OcaTime UpDate;
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -8938,7 +14223,7 @@ namespace DeusO.AES70
         /// <summary>
         /// Initializes all properties to the given value.
         /// </summary>
-        public OcaLibVolMetadata(System.String Name, OcaLibVolType VolType, OcaLibAccess Access, System.UInt32 Version, System.String Creator, OcaTimePTP UpDate)
+        public OcaLibVolMetadata(System.String Name, OcaLibVolType VolType, OcaLibAccess Access, System.UInt32 Version, System.String Creator, OcaTime UpDate)
         {
             this.Name = Name;
             this.VolType = VolType;
@@ -8959,13 +14244,13 @@ namespace DeusO.AES70
             OcaLibAccess Access;
             System.UInt32 Version;
             System.String Creator;
-            OcaTimePTP UpDate;
+            OcaTime UpDate;
             pos = OCP1.DecodeString(buffer, pos, out Name);
             pos = OcaLibVolType.OCP1Decode(buffer, pos, out VolType);
             pos = EncodersOcaLibAccess.OCP1Decode(buffer, pos, out Access);
             pos = OCP1.DecodeUInt32(buffer, pos, out Version);
             pos = OCP1.DecodeString(buffer, pos, out Creator);
-            pos = OcaTimePTP.OCP1Decode(buffer, pos, out UpDate);
+            pos = OcaTime.OCP1Decode(buffer, pos, out UpDate);
             v = new OcaLibVolMetadata(Name, VolType, Access, Version, Creator, UpDate);
             return pos;
         }
@@ -9021,7 +14306,7 @@ namespace DeusO.AES70
 
             OcaLibVolMetadata tmp = (OcaLibVolMetadata)o;
 
-            return Name.Equals(tmp.Name) && VolType.Equals(tmp.VolType) && Access.Equals(tmp.Access) && Version.Equals(tmp.Version) && Creator.Equals(tmp.Creator) && UpDate.Equals(tmp.UpDate);
+            return ContentComparer.AreEqual(Name, tmp.Name) && ContentComparer.AreEqual(VolType, tmp.VolType) && ContentComparer.AreEqual(Access, tmp.Access) && ContentComparer.AreEqual(Version, tmp.Version) && ContentComparer.AreEqual(Creator, tmp.Creator) && ContentComparer.AreEqual(UpDate, tmp.UpDate);
         }
 
         /// <summary>
@@ -9030,113 +14315,8 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return Name.GetHashCode() ^ VolType.GetHashCode() ^ Access.GetHashCode() ^ Version.GetHashCode() ^ Creator.GetHashCode() ^ UpDate.GetHashCode();
+            return ContentComparer.HashCode(Name) ^ ContentComparer.HashCode(VolType) ^ ContentComparer.HashCode(Access) ^ ContentComparer.HashCode(Version) ^ ContentComparer.HashCode(Creator) ^ ContentComparer.HashCode(UpDate);
         }
-
-    }
-
-    /// <summary>
-    /// Library volume. template. Template parameter is datatype of the
-    /// volume. See 03 <see cref="DeusO.AES70.Controller.OcaLibrary" /> for
-    /// explanation.
-    /// </summary>
-    public class OcaLibVol : OCP1.IDataType
-    {
-
-        /// <summary>
-        /// Descriptor of library volume
-        /// </summary>
-        public OcaLibVolMetadata Metadata;
-
-        /// <summary>
-        /// Contents of library volume. Type depends on template parameter.
-        /// </summary>
-        public System.Byte[] Data;
-
-
-        /// <summary>
-        /// Default constructor. Leaves all properties uninitialized.
-        /// </summary>
-        public OcaLibVol() { }
-
-        /// <summary>
-        /// Initializes all properties to the given value.
-        /// </summary>
-        public OcaLibVol(OcaLibVolMetadata Metadata, System.Byte[] Data)
-        {
-            this.Metadata = Metadata;
-            this.Data = Data;
-        }
-
-        /// <summary>
-        /// Decode one instance of <see cref='OcaLibVol' />.
-        /// </summary>
-        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
-                                      out OcaLibVol v)
-        {
-            OcaLibVolMetadata Metadata;
-            System.Byte[] Data;
-            pos = OcaLibVolMetadata.OCP1Decode(buffer, pos, out Metadata);
-            pos = OCP1.DecodeBlob(buffer, pos, out Data);
-            v = new OcaLibVol(Metadata, Data);
-            return pos;
-        }
-
-        /// <summary>
-        /// Returns the length of the encoding of <see cref='OcaLibVol' />.
-        /// </summary>
-        public uint OCP1EncodedLength()
-        {
-            uint bytes = 0;
-            bytes += Metadata.OCP1EncodedLength();
-            bytes += OCP1.EncodedLengthBlob(Data);
-            return bytes;
-        }
-
-        public static uint OCP1EncodedLength(OcaLibVol v)
-        {
-            return v.OCP1EncodedLength();
-        }
-
-        /// <summary>
-        /// Encode this object.
-        /// </summary>
-        public uint OCP1Encode(System.Byte[] buffer, uint pos)
-        {
-            pos = Metadata.OCP1Encode(buffer, pos);
-            pos = OCP1.EncodeBlob(buffer, pos, Data);
-            return pos;
-        }
-
-        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaLibVol v)
-        {
-            return v.OCP1Encode(buffer, pos);
-        }
-
-        /// <summary>
-        /// Checks equality. Returns <c>true</c> if <c>o</c> is
-        /// also of class <see cref='OcaLibVol' /> and all their properties
-        /// are equal.
-        /// </summary>
-        public override bool Equals(Object o)
-        {
-            if (o == null || GetType() != o.GetType())
-                return false;
-
-            OcaLibVol tmp = (OcaLibVol)o;
-
-            return Metadata.Equals(tmp.Metadata) && Data.Equals(tmp.Data);
-        }
-
-        /// <summary>
-        /// Returns a hash value for this object. This method
-        /// is compatible with <see cref='OcaLibVol.Equals(Object)' />.
-        /// </summary>
-        public override int GetHashCode()
-        {
-            return Metadata.GetHashCode() ^ Data.GetHashCode();
-        }
-
     }
 
     /// <summary>
@@ -9144,9 +14324,9 @@ namespace DeusO.AES70
     /// Parset is a collection of operating parameter settings that can be
     /// applied to a block. Each Parset is associated with a specific block
     /// type, but not with a specific instance of that type. A Parset may be
-    /// applied to any block instance of the associated type. A block's type
-    /// is a the object number of its factory or, for factory-defined blocks,
-    /// a unique identifier set at time of manufacture.
+    /// applied to any block instance of the associated type. A block's type is
+    /// a the object number of its factory or, for factory-defined blocks, a
+    /// unique identifier set at time of manufacture.
     /// </summary>
     public class OcaLibVolData_ParamSet : OCP1.IDataType
     {
@@ -9162,7 +14342,6 @@ namespace DeusO.AES70
         /// ParamSet payload
         /// </summary>
         public System.Byte[] ParData;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -9235,7 +14414,7 @@ namespace DeusO.AES70
 
             OcaLibVolData_ParamSet tmp = (OcaLibVolData_ParamSet)o;
 
-            return TargetBlockType.Equals(tmp.TargetBlockType) && ParData.Equals(tmp.ParData);
+            return ContentComparer.AreEqual(TargetBlockType, tmp.TargetBlockType) && ContentComparer.AreEqual(ParData, tmp.ParData);
         }
 
         /// <summary>
@@ -9244,14 +14423,13 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return TargetBlockType.GetHashCode() ^ ParData.GetHashCode();
+            return ContentComparer.HashCode(TargetBlockType) ^ ContentComparer.HashCode(ParData);
         }
-
     }
 
     /// <summary>
-    /// A ParamSet assigment is the description of a binding of a ParamSet to
-    /// a block instance.
+    /// A ParamSet assigment is the description of a binding of a ParamSet to a
+    /// block instance.
     /// </summary>
     public struct OcaLibParamSetAssignment : OCP1.IDataType
     {
@@ -9265,8 +14443,6 @@ namespace DeusO.AES70
         /// Object number of the block to which the paramset assignment applies.
         /// </summary>
         public System.UInt32 TargetBlockONo;
-
-
 
         /// <summary>
         /// Initializes all properties to the given value.
@@ -9331,7 +14507,7 @@ namespace DeusO.AES70
 
             OcaLibParamSetAssignment tmp = (OcaLibParamSetAssignment)o;
 
-            return ParamSetIdentifier.Equals(tmp.ParamSetIdentifier) && TargetBlockONo.Equals(tmp.TargetBlockONo);
+            return ContentComparer.AreEqual(ParamSetIdentifier, tmp.ParamSetIdentifier) && ContentComparer.AreEqual(TargetBlockONo, tmp.TargetBlockONo);
         }
 
         /// <summary>
@@ -9340,9 +14516,344 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return ParamSetIdentifier.GetHashCode() ^ TargetBlockONo.GetHashCode();
+            return ContentComparer.HashCode(ParamSetIdentifier) ^ ContentComparer.HashCode(TargetBlockONo);
+        }
+    }
+
+    /// <summary>
+    /// Library volume data for a Patch volume. A Patch a collection of ParamSet
+    /// assignments. A ParamSet assigment is the description of a binding of a
+    /// ParamSet to a block instance. To "apply" a Patch is to apply all of its
+    /// assignments. To apply an assignment is to set all of its ParamSet's
+    /// parameter values into its block.
+    /// </summary>
+    public class OcaLibVolData_Patch : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// List of ParamSet assignments in this patch.
+        /// </summary>
+        public OcaLibParamSetAssignment[] Assignments;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaLibVolData_Patch() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaLibVolData_Patch(OcaLibParamSetAssignment[] Assignments)
+        {
+            this.Assignments = Assignments;
         }
 
+        /// <summary>
+        /// Decode one instance of <see cref='OcaLibVolData_Patch' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaLibVolData_Patch v)
+        {
+            OcaLibParamSetAssignment[] Assignments;
+            pos = OCP1.DecodeArray<OcaLibParamSetAssignment>(buffer, pos, out Assignments, OcaLibParamSetAssignment.OCP1Decode);
+            v = new OcaLibVolData_Patch(Assignments);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaLibVolData_Patch' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += OCP1.EncodedLengthArray<OcaLibParamSetAssignment>(Assignments, OcaLibParamSetAssignment.OCP1EncodedLength);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaLibVolData_Patch v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeArray<OcaLibParamSetAssignment>(buffer, pos, Assignments, OcaLibParamSetAssignment.OCP1Encoder);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaLibVolData_Patch v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaLibVolData_Patch' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaLibVolData_Patch tmp = (OcaLibVolData_Patch)o;
+
+            return ContentComparer.AreEqual(Assignments, tmp.Assignments);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaLibVolData_Patch.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(Assignments);
+        }
+    }
+
+    /// <summary>
+    /// States of OcaTask object. State values shall change as a result of the
+    /// object's having received a Command or encountering processing events
+    /// (e.g. completion).
+    /// </summary>
+    public enum OcaTaskGenericState : byte
+    {
+        /// <summary>
+        /// No (invalid) encoding.
+        /// </summary>
+        None = 0,
+        /// <summary>
+        /// Task is ready to be initialized.
+        /// </summary>
+        Idle = 1,
+        /// <summary>
+        /// Task is initialized.
+        /// </summary>
+        Ready = 2,
+        /// <summary>
+        /// Task is executing.
+        /// </summary>
+        Running = 3,
+        /// <summary>
+        /// Execution has terminated. Success or failure is indicated elsewhere.
+        /// </summary>
+        Ended = 4,
+        _Min = 0,
+        _Max = 4,
+        _Invalid = 255,
+    };
+
+    /// <summary>
+    /// This class contains functions for OCP1 encoding OcaTaskGenericState.
+    /// </summary>
+    public static class EncodersOcaTaskGenericState
+    {
+        /// <summary>
+        /// Returns the length in bytes of the OCP1 encoding of OcaTaskGenericState.
+        /// </summary>
+        public static uint OCP1EncodedLength(OcaTaskGenericState v)
+        {
+            return 1;
+        }
+
+        /// <summary>
+        /// Decoder function for Enum OcaTaskGenericState. If the decoded value is not in
+        /// the valid range for the given enum, v is set to OcaTaskGenericState._Invalid.
+        /// </summary>
+        public static uint OCP1Decode(byte[] buffer, uint pos, out OcaTaskGenericState v)
+        {
+            byte tmp;
+            pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+            if (tmp >= (byte)OcaTaskGenericState._Min && tmp <= (byte)OcaTaskGenericState._Max)
+                v = (OcaTaskGenericState)tmp;
+            else
+                v = OcaTaskGenericState._Invalid;
+
+            return pos;
+        }
+
+        /// <summary>
+        /// Encoder function for Enum OcaTaskGenericState.
+        /// </summary>
+        public static uint OCP1Encode(byte[] buffer, uint pos, OcaTaskGenericState v)
+        {
+            return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+        }
+    }
+
+    /// <summary>
+    /// Operational state of task: generic state + task-specific details
+    /// </summary>
+    public class OcaTaskOperationalState : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Generic state of this Task Agent.
+        /// </summary>
+        public OcaTaskGenericState Generic;
+
+        /// <summary>
+        /// Device-specific state details (optional)
+        /// </summary>
+        public OcaTypedBlob[] Details;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaTaskOperationalState() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaTaskOperationalState(OcaTaskGenericState Generic, OcaTypedBlob[] Details)
+        {
+            this.Generic = Generic;
+            this.Details = Details;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaTaskOperationalState' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaTaskOperationalState v)
+        {
+            OcaTaskGenericState Generic;
+            OcaTypedBlob[] Details;
+            pos = EncodersOcaTaskGenericState.OCP1Decode(buffer, pos, out Generic);
+            pos = OCP1.DecodeArray<OcaTypedBlob>(buffer, pos, out Details, OcaTypedBlob.OCP1Decode);
+            v = new OcaTaskOperationalState(Generic, Details);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaTaskOperationalState' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += 1;
+            bytes += OCP1.EncodedLengthArray<OcaTypedBlob>(Details, OcaTypedBlob.OCP1EncodedLength);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaTaskOperationalState v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = EncodersOcaTaskGenericState.OCP1Encode(buffer, pos, Generic);
+            pos = OCP1.EncodeArray<OcaTypedBlob>(buffer, pos, Details, OcaTypedBlob.OCP1Encoder);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaTaskOperationalState v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaTaskOperationalState' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaTaskOperationalState tmp = (OcaTaskOperationalState)o;
+
+            return ContentComparer.AreEqual(Generic, tmp.Generic) && ContentComparer.AreEqual(Details, tmp.Details);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaTaskOperationalState.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(Generic) ^ ContentComparer.HashCode(Details);
+        }
+    }
+
+    /// <summary>
+    /// States of OcaTaskScheduler object. State values shall change when the
+    /// object receives a Command or when processing events (e.g. completion)
+    /// occur.
+    /// </summary>
+    public enum OcaTaskSchedulerState : byte
+    {
+        /// <summary>
+        /// Scheduler is in an unknown state.
+        /// </summary>
+        Unknown = 0,
+        /// <summary>
+        /// Scheduler is running normally. All functions are enabled.
+        /// </summary>
+        Running = 1,
+        /// <summary>
+        /// Scheduler is paused: no runs will be started, but controller may still
+        /// manage run queues normally.
+        /// </summary>
+        Paused = 2,
+        /// <summary>
+        /// Enqueued runs are being started normally, but no new run queue items may
+        /// be added. Controllers may still delete run queue items.
+        /// </summary>
+        Draining = 3,
+        /// <summary>
+        /// No runs are being scheduled and no run queue maintenance is allowed.
+        /// </summary>
+        Stopped = 4,
+        _Min = 0,
+        _Max = 4,
+        _Invalid = 255,
+    };
+
+    /// <summary>
+    /// This class contains functions for OCP1 encoding OcaTaskSchedulerState.
+    /// </summary>
+    public static class EncodersOcaTaskSchedulerState
+    {
+        /// <summary>
+        /// Returns the length in bytes of the OCP1 encoding of OcaTaskSchedulerState.
+        /// </summary>
+        public static uint OCP1EncodedLength(OcaTaskSchedulerState v)
+        {
+            return 1;
+        }
+
+        /// <summary>
+        /// Decoder function for Enum OcaTaskSchedulerState. If the decoded value is not in
+        /// the valid range for the given enum, v is set to OcaTaskSchedulerState._Invalid.
+        /// </summary>
+        public static uint OCP1Decode(byte[] buffer, uint pos, out OcaTaskSchedulerState v)
+        {
+            byte tmp;
+            pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+            if (tmp >= (byte)OcaTaskSchedulerState._Min && tmp <= (byte)OcaTaskSchedulerState._Max)
+                v = (OcaTaskSchedulerState)tmp;
+            else
+                v = OcaTaskSchedulerState._Invalid;
+
+            return pos;
+        }
+
+        /// <summary>
+        /// Encoder function for Enum OcaTaskSchedulerState.
+        /// </summary>
+        public static uint OCP1Encode(byte[] buffer, uint pos, OcaTaskSchedulerState v)
+        {
+            return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+        }
     }
 
     /// <summary>
@@ -9413,111 +14924,6 @@ namespace DeusO.AES70
         }
     }
 
-
-    /// <summary>
-    /// Descriptor of a system interface used by a network. Format is data
-    /// network type dependent.
-    /// </summary>
-    public class OcaNetworkSystemInterfaceDescriptor : OCP1.IDataType
-    {
-
-        /// <summary>
-        /// Parameters for the operating system interface the network uses to do
-        /// I/O.
-        /// </summary>
-        public System.Byte[] SystemInterfaceParameters;
-
-        /// <summary>
-        /// The data network address that corresponds to this system interface.
-        /// </summary>
-        public System.Byte[] MyNetworkAddress;
-
-
-        /// <summary>
-        /// Default constructor. Leaves all properties uninitialized.
-        /// </summary>
-        public OcaNetworkSystemInterfaceDescriptor() { }
-
-        /// <summary>
-        /// Initializes all properties to the given value.
-        /// </summary>
-        public OcaNetworkSystemInterfaceDescriptor(System.Byte[] SystemInterfaceParameters, System.Byte[] MyNetworkAddress)
-        {
-            this.SystemInterfaceParameters = SystemInterfaceParameters;
-            this.MyNetworkAddress = MyNetworkAddress;
-        }
-
-        /// <summary>
-        /// Decode one instance of <see cref='OcaNetworkSystemInterfaceDescriptor' />.
-        /// </summary>
-        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
-                                      out OcaNetworkSystemInterfaceDescriptor v)
-        {
-            System.Byte[] SystemInterfaceParameters;
-            System.Byte[] MyNetworkAddress;
-            pos = OCP1.DecodeBlob(buffer, pos, out SystemInterfaceParameters);
-            pos = OCP1.DecodeBlob(buffer, pos, out MyNetworkAddress);
-            v = new OcaNetworkSystemInterfaceDescriptor(SystemInterfaceParameters, MyNetworkAddress);
-            return pos;
-        }
-
-        /// <summary>
-        /// Returns the length of the encoding of <see cref='OcaNetworkSystemInterfaceDescriptor' />.
-        /// </summary>
-        public uint OCP1EncodedLength()
-        {
-            uint bytes = 0;
-            bytes += OCP1.EncodedLengthBlob(SystemInterfaceParameters);
-            bytes += OCP1.EncodedLengthBlob(MyNetworkAddress);
-            return bytes;
-        }
-
-        public static uint OCP1EncodedLength(OcaNetworkSystemInterfaceDescriptor v)
-        {
-            return v.OCP1EncodedLength();
-        }
-
-        /// <summary>
-        /// Encode this object.
-        /// </summary>
-        public uint OCP1Encode(System.Byte[] buffer, uint pos)
-        {
-            pos = OCP1.EncodeBlob(buffer, pos, SystemInterfaceParameters);
-            pos = OCP1.EncodeBlob(buffer, pos, MyNetworkAddress);
-            return pos;
-        }
-
-        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaNetworkSystemInterfaceDescriptor v)
-        {
-            return v.OCP1Encode(buffer, pos);
-        }
-
-        /// <summary>
-        /// Checks equality. Returns <c>true</c> if <c>o</c> is
-        /// also of class <see cref='OcaNetworkSystemInterfaceDescriptor' /> and all their properties
-        /// are equal.
-        /// </summary>
-        public override bool Equals(Object o)
-        {
-            if (o == null || GetType() != o.GetType())
-                return false;
-
-            OcaNetworkSystemInterfaceDescriptor tmp = (OcaNetworkSystemInterfaceDescriptor)o;
-
-            return SystemInterfaceParameters.Equals(tmp.SystemInterfaceParameters) && MyNetworkAddress.Equals(tmp.MyNetworkAddress);
-        }
-
-        /// <summary>
-        /// Returns a hash value for this object. This method
-        /// is compatible with <see cref='OcaNetworkSystemInterfaceDescriptor.Equals(Object)' />.
-        /// </summary>
-        public override int GetHashCode()
-        {
-            return SystemInterfaceParameters.GetHashCode() ^ MyNetworkAddress.GetHashCode();
-        }
-
-    }
-
     /// <summary>
     /// Network states.
     /// </summary>
@@ -9539,38 +14945,8 @@ namespace DeusO.AES70
         /// application data transfer.
         /// </summary>
         Readying = 2,
-        /// <summary>
-        /// Application network is connected to host data network and is ready for
-        /// connection establishing and application data transfer.
-        /// </summary>
-        Ready = 3,
-        /// <summary>
-        /// Application network is connected to host data network and is executing
-        /// connection establishment and application data transfer.
-        /// </summary>
-        Running = 4,
-        /// <summary>
-        /// All application data transfer is paused, but connections are still in
-        /// place.
-        /// </summary>
-        Paused = 5,
-        /// <summary>
-        /// Network is in the process of stopping all media application data
-        /// transport activity and is deleting all media transport connections.
-        /// </summary>
-        Stopping = 6,
-        /// <summary>
-        /// No application data transport connections exist, but application
-        /// network is still connected to host data network.
-        /// </summary>
-        Stopped = 7,
-        /// <summary>
-        /// Application network has ceased all activity due to an error, but
-        /// operating storage elements have not been freed.
-        /// </summary>
-        Fault = 8,
         _Min = 0,
-        _Max = 8,
+        _Max = 2,
         _Invalid = 255,
     };
 
@@ -9612,7 +14988,6 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
     /// Command values for OcaMediaNetwork.Control().
     /// </summary>
@@ -9628,28 +15003,12 @@ namespace DeusO.AES70
         /// </summary>
         Prepare = 1,
         /// <summary>
-        /// Commence media data connection-making and data transfer. Resulting
-        /// state = Running.
+        /// Commence media data connection-making and data transfer. Resulting state
+        /// = Running.
         /// </summary>
         Start = 2,
-        /// <summary>
-        /// Temporarily halt all media data transfer, but preserve media
-        /// connections. Resulting state = Paused. nb To unpause, a Start command
-        /// should be used.
-        /// </summary>
-        Pause = 3,
-        /// <summary>
-        /// Cease data transfer and delete all media connections. Resulting state
-        /// = Stopped.
-        /// </summary>
-        Stop = 4,
-        /// <summary>
-        /// Cease all media transfer, delete all media transport connections, and
-        /// disconnect from the host data network. Resulting state = NotReady.
-        /// </summary>
-        Reset = 5,
         _Min = 0,
-        _Max = 5,
+        _Max = 2,
         _Invalid = 255,
     };
 
@@ -9690,7 +15049,6 @@ namespace DeusO.AES70
             return OCP1.EncodeUInt8(buffer, pos, (byte)v);
         }
     }
-
 
     /// <summary>
     /// Media transport protocols available.
@@ -9777,7 +15135,6 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
     /// Network control protocols available.
     /// </summary>
@@ -9796,8 +15153,8 @@ namespace DeusO.AES70
         /// </summary>
         OCP02 = 2,
         /// <summary>
-        /// OCP.3 - Character XML or JSON (tbd) version of OCA protocol, for
-        /// serial links and other purposes.
+        /// OCP.3 - Character XML or JSON (tbd) version of OCA protocol, for serial
+        /// links and other purposes.
         /// </summary>
         OCP03 = 3,
         _Min = 0,
@@ -9843,7 +15200,6 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
     /// Command values for OcaMediaNetwork.ControlConnector(...)
     /// </summary>
@@ -9854,13 +15210,13 @@ namespace DeusO.AES70
         /// </summary>
         None = 0,
         /// <summary>
-        /// Commence media data connection-making and data transfer. Resulting
-        /// state = Running.
+        /// Commence media data connection-making and data transfer. Resulting state
+        /// = Running.
         /// </summary>
         Start = 1,
         /// <summary>
-        /// Pause transferring media data, but preserve media connections.
-        /// Resulting state = Paused.
+        /// Pause transferring media data, but preserve media connections. Resulting
+        /// state = Paused.
         /// </summary>
         Pause = 2,
         _Min = 0,
@@ -9906,18 +15262,763 @@ namespace DeusO.AES70
         }
     }
 
+    /// <summary>
+    /// Network Interface state.
+    /// </summary>
+    public enum OcaNetworkInterfaceState : byte
+    {
+        /// <summary>
+        /// Network interface is not ready for data transfer.
+        /// </summary>
+        NotReady = 0,
+        /// <summary>
+        /// Network interface is ready for data transfer.
+        /// </summary>
+        Ready = 1,
+        /// <summary>
+        /// Network interface has ceased all activity due to an error.
+        /// </summary>
+        Fault = 2,
+        _Min = 0,
+        _Max = 2,
+        _Invalid = 255,
+    };
 
     /// <summary>
-    /// Lock states of media clocks.
+    /// This class contains functions for OCP1 encoding OcaNetworkInterfaceState.
+    /// </summary>
+    public static class EncodersOcaNetworkInterfaceState
+    {
+        /// <summary>
+        /// Returns the length in bytes of the OCP1 encoding of OcaNetworkInterfaceState.
+        /// </summary>
+        public static uint OCP1EncodedLength(OcaNetworkInterfaceState v)
+        {
+            return 1;
+        }
+
+        /// <summary>
+        /// Decoder function for Enum OcaNetworkInterfaceState. If the decoded value is not in
+        /// the valid range for the given enum, v is set to OcaNetworkInterfaceState._Invalid.
+        /// </summary>
+        public static uint OCP1Decode(byte[] buffer, uint pos, out OcaNetworkInterfaceState v)
+        {
+            byte tmp;
+            pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+            if (tmp >= (byte)OcaNetworkInterfaceState._Min && tmp <= (byte)OcaNetworkInterfaceState._Max)
+                v = (OcaNetworkInterfaceState)tmp;
+            else
+                v = OcaNetworkInterfaceState._Invalid;
+
+            return pos;
+        }
+
+        /// <summary>
+        /// Encoder function for Enum OcaNetworkInterfaceState.
+        /// </summary>
+        public static uint OCP1Encode(byte[] buffer, uint pos, OcaNetworkInterfaceState v)
+        {
+            return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+        }
+    }
+
+    /// <summary>
+    /// Network-type-specific network interface status.
+    /// </summary>
+    public class OcaNetworkInterfaceStatus : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Generic state of the network interface
+        /// </summary>
+        public OcaNetworkInterfaceState State;
+
+        /// <summary>
+        /// Adaptation-dependent state data
+        /// </summary>
+        public System.Byte[] AdaptationData;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaNetworkInterfaceStatus() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaNetworkInterfaceStatus(OcaNetworkInterfaceState State, System.Byte[] AdaptationData)
+        {
+            this.State = State;
+            this.AdaptationData = AdaptationData;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaNetworkInterfaceStatus' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaNetworkInterfaceStatus v)
+        {
+            OcaNetworkInterfaceState State;
+            System.Byte[] AdaptationData;
+            pos = EncodersOcaNetworkInterfaceState.OCP1Decode(buffer, pos, out State);
+            pos = OCP1.DecodeBlob(buffer, pos, out AdaptationData);
+            v = new OcaNetworkInterfaceStatus(State, AdaptationData);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaNetworkInterfaceStatus' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += 1;
+            bytes += OCP1.EncodedLengthBlob(AdaptationData);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaNetworkInterfaceStatus v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = EncodersOcaNetworkInterfaceState.OCP1Encode(buffer, pos, State);
+            pos = OCP1.EncodeBlob(buffer, pos, AdaptationData);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaNetworkInterfaceStatus v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaNetworkInterfaceStatus' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaNetworkInterfaceStatus tmp = (OcaNetworkInterfaceStatus)o;
+
+            return ContentComparer.AreEqual(State, tmp.State) && ContentComparer.AreEqual(AdaptationData, tmp.AdaptationData);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaNetworkInterfaceStatus.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(State) ^ ContentComparer.HashCode(AdaptationData);
+        }
+    }
+
+    /// <summary>
+    /// Command values for OcaNetworkInterface.ApplyCommand().
+    /// </summary>
+    public enum OcaNetworkInterfaceCommand : byte
+    {
+        /// <summary>
+        /// If State is NotReady or Fault: applies TargetNetworkSettings sets
+        /// NetworkSettingsPending to FALSE sets State to Ready commences network
+        /// I/O. else does nothing.
+        /// </summary>
+        Start = 0,
+        /// <summary>
+        /// Ceases network I/O and sets State to NotReady.
+        /// </summary>
+        Stop = 1,
+        /// <summary>
+        /// Performs a Stop command,. After State becomes NotReady, performs a Start
+        /// command.
+        /// </summary>
+        Restart = 2,
+        _Min = 0,
+        _Max = 2,
+        _Invalid = 255,
+    };
+
+    /// <summary>
+    /// This class contains functions for OCP1 encoding OcaNetworkInterfaceCommand.
+    /// </summary>
+    public static class EncodersOcaNetworkInterfaceCommand
+    {
+        /// <summary>
+        /// Returns the length in bytes of the OCP1 encoding of OcaNetworkInterfaceCommand.
+        /// </summary>
+        public static uint OCP1EncodedLength(OcaNetworkInterfaceCommand v)
+        {
+            return 1;
+        }
+
+        /// <summary>
+        /// Decoder function for Enum OcaNetworkInterfaceCommand. If the decoded value is not in
+        /// the valid range for the given enum, v is set to OcaNetworkInterfaceCommand._Invalid.
+        /// </summary>
+        public static uint OCP1Decode(byte[] buffer, uint pos, out OcaNetworkInterfaceCommand v)
+        {
+            byte tmp;
+            pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+            if (tmp >= (byte)OcaNetworkInterfaceCommand._Min && tmp <= (byte)OcaNetworkInterfaceCommand._Max)
+                v = (OcaNetworkInterfaceCommand)tmp;
+            else
+                v = OcaNetworkInterfaceCommand._Invalid;
+
+            return pos;
+        }
+
+        /// <summary>
+        /// Encoder function for Enum OcaNetworkInterfaceCommand.
+        /// </summary>
+        public static uint OCP1Encode(byte[] buffer, uint pos, OcaNetworkInterfaceCommand v)
+        {
+            return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+        }
+    }
+
+    /// <summary>
+    /// Network advertising services.
+    /// </summary>
+    public enum OcaNetworkAdvertisingService : byte
+    {
+        /// <summary>
+        /// Network Advertisement service DNS-SD [RFC 6763]
+        /// </summary>
+        DNSSD = 0,
+        /// <summary>
+        /// Network Advertisement service mDNS [RFC 6762] + DNS-SD [RFC 6763]
+        /// </summary>
+        MDNS_DNSSD = 1,
+        /// <summary>
+        /// Network Advertisement service defined by AMWA NMOS. {NMOS-IS-04}
+        /// </summary>
+        NMOS = 2,
+        /// <summary>
+        /// Proprietary additions start here.
+        /// </summary>
+        ExpansionBase = 128,
+        _Min = 0,
+        _Max = 128,
+        _Invalid = 255,
+    };
+
+    /// <summary>
+    /// This class contains functions for OCP1 encoding OcaNetworkAdvertisingService.
+    /// </summary>
+    public static class EncodersOcaNetworkAdvertisingService
+    {
+        /// <summary>
+        /// Returns the length in bytes of the OCP1 encoding of OcaNetworkAdvertisingService.
+        /// </summary>
+        public static uint OCP1EncodedLength(OcaNetworkAdvertisingService v)
+        {
+            return 1;
+        }
+
+        /// <summary>
+        /// Decoder function for Enum OcaNetworkAdvertisingService. If the decoded value is not in
+        /// the valid range for the given enum, v is set to OcaNetworkAdvertisingService._Invalid.
+        /// </summary>
+        public static uint OCP1Decode(byte[] buffer, uint pos, out OcaNetworkAdvertisingService v)
+        {
+            byte tmp;
+            pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+            if (tmp >= (byte)OcaNetworkAdvertisingService._Min && tmp <= (byte)OcaNetworkAdvertisingService._Max)
+                v = (OcaNetworkAdvertisingService)tmp;
+            else
+                v = OcaNetworkAdvertisingService._Invalid;
+
+            return pos;
+        }
+
+        /// <summary>
+        /// Encoder function for Enum OcaNetworkAdvertisingService.
+        /// </summary>
+        public static uint OCP1Encode(byte[] buffer, uint pos, OcaNetworkAdvertisingService v)
+        {
+            return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+        }
+    }
+
+    /// <summary>
+    /// Descriptor of a Network Advertising mechanism specified by a Network
+    /// Assignment.
+    /// </summary>
+    public class OcaNetworkAdvertisingMechanism : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Advertising service used
+        /// </summary>
+        public OcaNetworkAdvertisingService Service;
+
+        /// <summary>
+        /// Advertising parameters. Content depends on advertising service used.
+        /// </summary>
+        public System.String Parameters;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaNetworkAdvertisingMechanism() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaNetworkAdvertisingMechanism(OcaNetworkAdvertisingService Service, System.String Parameters)
+        {
+            this.Service = Service;
+            this.Parameters = Parameters;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaNetworkAdvertisingMechanism' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaNetworkAdvertisingMechanism v)
+        {
+            OcaNetworkAdvertisingService Service;
+            System.String Parameters;
+            pos = EncodersOcaNetworkAdvertisingService.OCP1Decode(buffer, pos, out Service);
+            pos = OCP1.DecodeString(buffer, pos, out Parameters);
+            v = new OcaNetworkAdvertisingMechanism(Service, Parameters);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaNetworkAdvertisingMechanism' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += 1;
+            bytes += OCP1.EncodedLengthString(Parameters);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaNetworkAdvertisingMechanism v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = EncodersOcaNetworkAdvertisingService.OCP1Encode(buffer, pos, Service);
+            pos = OCP1.EncodeString(buffer, pos, Parameters);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaNetworkAdvertisingMechanism v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaNetworkAdvertisingMechanism' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaNetworkAdvertisingMechanism tmp = (OcaNetworkAdvertisingMechanism)o;
+
+            return ContentComparer.AreEqual(Service, tmp.Service) && ContentComparer.AreEqual(Parameters, tmp.Parameters);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaNetworkAdvertisingMechanism.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(Service) ^ ContentComparer.HashCode(Parameters);
+        }
+    }
+
+    /// <summary>
+    /// Assignment of a Network Interface object to a Network Application
+    /// object. Also specifies associated Network Advertising mechanism(s).
+    /// </summary>
+    public class OcaNetworkInterfaceAssignment : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Internal ID of Network Assignment. Unique within the instance of
+        /// OcaMediaTransportApplication (or subclass) that owns the Assignment.
+        /// </summary>
+        public System.UInt16 ID;
+
+        /// <summary>
+        /// ONo of the Network Interface
+        /// </summary>
+        public System.UInt32 NetworkInterfaceONo;
+
+        /// <summary>
+        /// Assignment-specific parameters. Format depends on application. For
+        /// example, IP-based applications can use this field to designate the IP
+        /// port being used.
+        /// </summary>
+        public System.Byte[] NetworkBindingParameters;
+
+        /// <summary>
+        /// List of identities of security keys that apply to this assignment.
+        /// Assumes the identities refer to private shared keys registered in
+        /// OcaSecurityManager.
+        /// </summary>
+        public System.String[] SecurityKeyIdentities;
+
+        /// <summary>
+        /// List of advertising mechanisms associated with this Assignment. May be
+        /// empty.
+        /// </summary>
+        public OcaNetworkAdvertisingMechanism[] AdvertisingMechanisms;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaNetworkInterfaceAssignment() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaNetworkInterfaceAssignment(System.UInt16 ID, System.UInt32 NetworkInterfaceONo, System.Byte[] NetworkBindingParameters, System.String[] SecurityKeyIdentities, OcaNetworkAdvertisingMechanism[] AdvertisingMechanisms)
+        {
+            this.ID = ID;
+            this.NetworkInterfaceONo = NetworkInterfaceONo;
+            this.NetworkBindingParameters = NetworkBindingParameters;
+            this.SecurityKeyIdentities = SecurityKeyIdentities;
+            this.AdvertisingMechanisms = AdvertisingMechanisms;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaNetworkInterfaceAssignment' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaNetworkInterfaceAssignment v)
+        {
+            System.UInt16 ID;
+            System.UInt32 NetworkInterfaceONo;
+            System.Byte[] NetworkBindingParameters;
+            System.String[] SecurityKeyIdentities;
+            OcaNetworkAdvertisingMechanism[] AdvertisingMechanisms;
+            pos = OCP1.DecodeUInt16(buffer, pos, out ID);
+            pos = OCP1.DecodeUInt32(buffer, pos, out NetworkInterfaceONo);
+            pos = OCP1.DecodeBlob(buffer, pos, out NetworkBindingParameters);
+            pos = OCP1.DecodeArray<System.String>(buffer, pos, out SecurityKeyIdentities, OCP1.DecodeString);
+            pos = OCP1.DecodeArray<OcaNetworkAdvertisingMechanism>(buffer, pos, out AdvertisingMechanisms, OcaNetworkAdvertisingMechanism.OCP1Decode);
+            v = new OcaNetworkInterfaceAssignment(ID, NetworkInterfaceONo, NetworkBindingParameters, SecurityKeyIdentities, AdvertisingMechanisms);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaNetworkInterfaceAssignment' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += 2;
+            bytes += 4;
+            bytes += OCP1.EncodedLengthBlob(NetworkBindingParameters);
+            bytes += OCP1.EncodedLengthArray<System.String>(SecurityKeyIdentities, OCP1.EncodedLengthString);
+            bytes += OCP1.EncodedLengthArray<OcaNetworkAdvertisingMechanism>(AdvertisingMechanisms, OcaNetworkAdvertisingMechanism.OCP1EncodedLength);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaNetworkInterfaceAssignment v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeUInt16(buffer, pos, ID);
+            pos = OCP1.EncodeUInt32(buffer, pos, NetworkInterfaceONo);
+            pos = OCP1.EncodeBlob(buffer, pos, NetworkBindingParameters);
+            pos = OCP1.EncodeArray<System.String>(buffer, pos, SecurityKeyIdentities, OCP1.EncodeString);
+            pos = OCP1.EncodeArray<OcaNetworkAdvertisingMechanism>(buffer, pos, AdvertisingMechanisms, OcaNetworkAdvertisingMechanism.OCP1Encoder);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaNetworkInterfaceAssignment v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaNetworkInterfaceAssignment' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaNetworkInterfaceAssignment tmp = (OcaNetworkInterfaceAssignment)o;
+
+            return ContentComparer.AreEqual(ID, tmp.ID) && ContentComparer.AreEqual(NetworkInterfaceONo, tmp.NetworkInterfaceONo) && ContentComparer.AreEqual(NetworkBindingParameters, tmp.NetworkBindingParameters) && ContentComparer.AreEqual(SecurityKeyIdentities, tmp.SecurityKeyIdentities) && ContentComparer.AreEqual(AdvertisingMechanisms, tmp.AdvertisingMechanisms);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaNetworkInterfaceAssignment.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(ID) ^ ContentComparer.HashCode(NetworkInterfaceONo) ^ ContentComparer.HashCode(NetworkBindingParameters) ^ ContentComparer.HashCode(SecurityKeyIdentities) ^ ContentComparer.HashCode(AdvertisingMechanisms);
+        }
+    }
+
+    /// <summary>
+    /// Media transport application's transport timing parameters
+    /// </summary>
+    public struct OcaMediaTransportTimingParameters : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Minimum receive buffer capacity in floating-point seconds
+        /// </summary>
+        public System.Single MinReceiveBufferCapacity;
+
+        /// <summary>
+        /// Maximum receive buffer capacity in floating-point seconds
+        /// </summary>
+        public System.Single MaxReceiveBufferCapacity;
+
+        /// <summary>
+        /// Transmission time variation in floating-point seconds
+        /// </summary>
+        public System.Single TransmissionTimeVariation;
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaMediaTransportTimingParameters(System.Single MinReceiveBufferCapacity, System.Single MaxReceiveBufferCapacity, System.Single TransmissionTimeVariation)
+        {
+            this.MinReceiveBufferCapacity = MinReceiveBufferCapacity;
+            this.MaxReceiveBufferCapacity = MaxReceiveBufferCapacity;
+            this.TransmissionTimeVariation = TransmissionTimeVariation;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaMediaTransportTimingParameters' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaMediaTransportTimingParameters v)
+        {
+            System.Single MinReceiveBufferCapacity;
+            System.Single MaxReceiveBufferCapacity;
+            System.Single TransmissionTimeVariation;
+            pos = OCP1.DecodeSingle(buffer, pos, out MinReceiveBufferCapacity);
+            pos = OCP1.DecodeSingle(buffer, pos, out MaxReceiveBufferCapacity);
+            pos = OCP1.DecodeSingle(buffer, pos, out TransmissionTimeVariation);
+            v = new OcaMediaTransportTimingParameters(MinReceiveBufferCapacity, MaxReceiveBufferCapacity, TransmissionTimeVariation);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaMediaTransportTimingParameters' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            return 12;
+        }
+
+        public static uint OCP1EncodedLength(OcaMediaTransportTimingParameters v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeSingle(buffer, pos, MinReceiveBufferCapacity);
+            pos = OCP1.EncodeSingle(buffer, pos, MaxReceiveBufferCapacity);
+            pos = OCP1.EncodeSingle(buffer, pos, TransmissionTimeVariation);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaMediaTransportTimingParameters v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaMediaTransportTimingParameters' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaMediaTransportTimingParameters tmp = (OcaMediaTransportTimingParameters)o;
+
+            return ContentComparer.AreEqual(MinReceiveBufferCapacity, tmp.MinReceiveBufferCapacity) && ContentComparer.AreEqual(MaxReceiveBufferCapacity, tmp.MaxReceiveBufferCapacity) && ContentComparer.AreEqual(TransmissionTimeVariation, tmp.TransmissionTimeVariation);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaMediaTransportTimingParameters.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(MinReceiveBufferCapacity) ^ ContentComparer.HashCode(MaxReceiveBufferCapacity) ^ ContentComparer.HashCode(TransmissionTimeVariation);
+        }
+    }
+
+    /// <summary>
+    /// Filter parameters for OcaCountersetNotifier.
+    /// </summary>
+    public class OcaCounterNotifierFilterParameters : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Threshold comparison value. If Operator is zero, no threshold test is
+        /// performed. See description of class OcaCounterNotifier.
+        /// </summary>
+        public System.UInt64 Threshold;
+
+        /// <summary>
+        /// Type of threshold comparison. See description of class
+        /// OcaCounterNotifier.
+        /// </summary>
+        public OcaRelationalOperator Operator;
+
+        /// <summary>
+        /// Period for periodic updates, in seconds. Zero value means no periodic
+        /// updates. See description of class OcaCounterNotifier.
+        /// </summary>
+        public System.Single Period;
+
+        /// <summary>
+        /// Count increment for "every-n-counts" updates. Absolute value, applies
+        /// when counter changes by +n or -n. Zero value means no "every-n"
+        /// notifications. See description of class OcaCounterNotifier.
+        /// </summary>
+        public System.UInt64 CountDelta;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaCounterNotifierFilterParameters() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaCounterNotifierFilterParameters(System.UInt64 Threshold, OcaRelationalOperator Operator, System.Single Period, System.UInt64 CountDelta)
+        {
+            this.Threshold = Threshold;
+            this.Operator = Operator;
+            this.Period = Period;
+            this.CountDelta = CountDelta;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaCounterNotifierFilterParameters' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaCounterNotifierFilterParameters v)
+        {
+            System.UInt64 Threshold;
+            OcaRelationalOperator Operator;
+            System.Single Period;
+            System.UInt64 CountDelta;
+            pos = OCP1.DecodeUInt64(buffer, pos, out Threshold);
+            pos = EncodersOcaRelationalOperator.OCP1Decode(buffer, pos, out Operator);
+            pos = OCP1.DecodeSingle(buffer, pos, out Period);
+            pos = OCP1.DecodeUInt64(buffer, pos, out CountDelta);
+            v = new OcaCounterNotifierFilterParameters(Threshold, Operator, Period, CountDelta);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaCounterNotifierFilterParameters' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            return 21;
+        }
+
+        public static uint OCP1EncodedLength(OcaCounterNotifierFilterParameters v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeUInt64(buffer, pos, Threshold);
+            pos = EncodersOcaRelationalOperator.OCP1Encode(buffer, pos, Operator);
+            pos = OCP1.EncodeSingle(buffer, pos, Period);
+            pos = OCP1.EncodeUInt64(buffer, pos, CountDelta);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaCounterNotifierFilterParameters v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaCounterNotifierFilterParameters' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaCounterNotifierFilterParameters tmp = (OcaCounterNotifierFilterParameters)o;
+
+            return ContentComparer.AreEqual(Threshold, tmp.Threshold) && ContentComparer.AreEqual(Operator, tmp.Operator) && ContentComparer.AreEqual(Period, tmp.Period) && ContentComparer.AreEqual(CountDelta, tmp.CountDelta);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaCounterNotifierFilterParameters.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(Threshold) ^ ContentComparer.HashCode(Operator) ^ ContentComparer.HashCode(Period) ^ ContentComparer.HashCode(CountDelta);
+        }
+    }
+
+    /// <summary>
+    /// Availability states of a Media Clock
     /// </summary>
     public enum OcaMediaClockAvailability : byte
     {
         /// <summary>
-        /// Media clock is unavailable.
+        /// Media Clock is unavailable.
         /// </summary>
         Unavailable = 0,
         /// <summary>
-        /// Media clock is available.
+        /// Media Clock is available.
         /// </summary>
         Available = 1,
         _Min = 0,
@@ -9963,9 +16064,8 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
-    /// Media clock nominal rate and associated parameters.
+    /// Media Clock nominal rate and associated parameters.
     /// </summary>
     public class OcaMediaClockRate : OCP1.IDataType
     {
@@ -9976,23 +16076,22 @@ namespace DeusO.AES70
         public System.Single NominalRate;
 
         /// <summary>
-        /// Pull range in hertz. Not all clock types will specify this. Use IEEE
-        /// NaN for unspecified value (OcaFrequency is IEEE floating-point).
+        /// Pull range in hertz. Not all clock types will specify this. Use IEEE NaN
+        /// for an unspecified value (OcaFrequency is IEEE floating-point).
         /// </summary>
         public System.Single PullRange;
 
         /// <summary>
-        /// Accuracy in ppm. Not all clock types will specify this. Use IEEE NaN
-        /// for unspecified value.
+        /// Accuracy in ppm. Not all clock types will specify this. Use IEEE NaN for
+        /// an unspecified value.
         /// </summary>
         public System.Single Accuracy;
 
         /// <summary>
         /// Maximum jitter in ppm. Not all clock types will specify this. Use IEEE
-        /// NaN for unspecified value.
+        /// NaN foran unspecified value.
         /// </summary>
         public System.Single JitterMax;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -10070,7 +16169,7 @@ namespace DeusO.AES70
 
             OcaMediaClockRate tmp = (OcaMediaClockRate)o;
 
-            return NominalRate.Equals(tmp.NominalRate) && PullRange.Equals(tmp.PullRange) && Accuracy.Equals(tmp.Accuracy) && JitterMax.Equals(tmp.JitterMax);
+            return ContentComparer.AreEqual(NominalRate, tmp.NominalRate) && ContentComparer.AreEqual(PullRange, tmp.PullRange) && ContentComparer.AreEqual(Accuracy, tmp.Accuracy) && ContentComparer.AreEqual(JitterMax, tmp.JitterMax);
         }
 
         /// <summary>
@@ -10079,13 +16178,12 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return NominalRate.GetHashCode() ^ PullRange.GetHashCode() ^ Accuracy.GetHashCode() ^ JitterMax.GetHashCode();
+            return ContentComparer.HashCode(NominalRate) ^ ContentComparer.HashCode(PullRange) ^ ContentComparer.HashCode(Accuracy) ^ ContentComparer.HashCode(JitterMax);
         }
-
     }
 
     /// <summary>
-    /// Types of time references.
+    /// Types of time references. This datatype is deprecated as of AES70-2023.
     /// </summary>
     public enum OcaTimeReferenceType : byte
     {
@@ -10102,19 +16200,15 @@ namespace DeusO.AES70
         /// </summary>
         Private = 2,
         /// <summary>
-        /// Time reference is the U.S. Global Positioning System (GPS).
+        /// Time reference is International Atomic Time
         /// </summary>
-        GPS = 3,
+        TAI = 3,
         /// <summary>
-        /// Time reference is the European Galileo global positioning system.
+        /// Proprietary time references start here.
         /// </summary>
-        Galileo = 4,
-        /// <summary>
-        /// Time reference is the Russian GLONASS global positioning system.
-        /// </summary>
-        GLONASS = 5,
+        ExpansionBase = 128,
         _Min = 0,
-        _Max = 5,
+        _Max = 128,
         _Invalid = 255,
     };
 
@@ -10156,7 +16250,6 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
     /// Types of time sources. See RFC7273 particularly sections 4.4-4.8 .
     /// </summary>
@@ -10193,17 +16286,25 @@ namespace DeusO.AES70
         /// <summary>
         /// Time protocol is IEEE 802.1as.
         /// </summary>
-        IEEE_AVB = 7,
+        IEEE_802_1AS = 7,
         /// <summary>
-        /// Time protocol is AES11.
+        /// Time protocol is derived from a stream endpoint.
         /// </summary>
-        AES11 = 8,
+        StreamEndpoint = 8,
+        /// <summary>
+        /// Time protocol is AES11 - see [AES11].
+        /// </summary>
+        AES11 = 9,
         /// <summary>
         /// Time protocol is Genlock
         /// </summary>
-        Genlock = 9,
+        Genlock = 10,
+        /// <summary>
+        /// Proprietary additions start here.
+        /// </summary>
+        ExpansionBase = 128,
         _Min = 0,
-        _Max = 9,
+        _Max = 128,
         _Invalid = 255,
     };
 
@@ -10245,9 +16346,153 @@ namespace DeusO.AES70
         }
     }
 
+    /// <summary>
+    /// Types of time delivery mechanisms. See [RFC 7273] for a detailed
+    /// discussion of time sources , particularly sections 4.4-4.8. See the
+    /// various time delivery method specifications (e.g. [IEEE-1588] (PTP) [RFC
+    /// 5905] (NTP) [AES11] for more details.
+    /// </summary>
+    public enum OcaTimeDeliveryMechanism : byte
+    {
+        /// <summary>
+        /// Time delivery mechanism is undefined.
+        /// </summary>
+        Undefined = 0,
+        /// <summary>
+        /// Time reference is inside device..
+        /// </summary>
+        Local = 1,
+        /// <summary>
+        /// Time delivery mechanism is not a public standard or specification.
+        /// </summary>
+        Private = 2,
+        /// <summary>
+        /// Time delivery mechanism is Network Time Protocol. [RFC 5905]
+        /// </summary>
+        NTP = 3,
+        /// <summary>
+        /// Time delivery mechanism is Simple Network Time Protocol. [RFC 5905]
+        /// </summary>
+        SNTP = 4,
+        /// <summary>
+        /// Time delivery mechanism is IEEE1588-2002.
+        /// </summary>
+        IEEE1588_2002 = 5,
+        /// <summary>
+        /// Time delivery mechanism is IEEE 1588-2008.
+        /// </summary>
+        IEEE1588_2008 = 6,
+        /// <summary>
+        /// Time delivery mechanism is IEEE 1588-2019.
+        /// </summary>
+        IEEE1588_2019 = 7,
+        /// <summary>
+        /// Time delivery mechanism is IEEE 802.1AS, a profile of IEEE 1588-2008.
+        /// </summary>
+        IEEE8021AS = 8,
+        /// <summary>
+        /// Time delivery mechanism is an internal link to a stream endpoint that
+        /// knows the time. See datatype OcaTimeDeliveryParameters_StreamEndpoint.
+        /// </summary>
+        StreamEndpoint = 9,
+        /// <summary>
+        /// Time delivery mechanism is AES11. See [AES11].
+        /// </summary>
+        AES11 = 11,
+        /// <summary>
+        /// Time delivery mechanism is a terrestrial radio signal.
+        /// </summary>
+        TerrestrialRadio = 12,
+        /// <summary>
+        /// Time delivery mechanism is the U.S. Global Positioning System (GPS).
+        /// </summary>
+        GPS = 13,
+        /// <summary>
+        /// Time delivery mechanism is the European Galileo global positioning
+        /// system.
+        /// </summary>
+        Galileo = 14,
+        /// <summary>
+        /// Time delivery mechanism is the Russian GLONASS global positioning
+        /// system.
+        /// </summary>
+        GLONASS = 15,
+        /// <summary>
+        /// Time delivery mechanism is the Chinese Beidou global positioning system.
+        /// </summary>
+        Beidou = 16,
+        /// <summary>
+        /// Time delivery mechanism is the Indian INRSS global positioning system.
+        /// </summary>
+        INRSS = 17,
+        /// <summary>
+        /// Proprietary additions start here.
+        /// </summary>
+        ExpansionBase = 128,
+        /// <summary>
+        /// Time reference is inside device. Name chanaged to "Local" in AES70-2023.
+        /// </summary>
+        None = 1,
+        /// <summary>
+        /// Time delivery mechanism is IEEE 1588v1, aka IEEE1588-2002. Name chanaged
+        /// to "IEEE1588_2002" in AES70-2023.
+        /// </summary>
+        IEEE1588v1 = 5,
+        /// <summary>
+        /// Time delivery mechanism is IEEE 1588v2, aka IEEE1588-2008. Name chanaged
+        /// to "IEEE1588_2008" in AES70-2023.
+        /// </summary>
+        IEEE1588v2 = 6,
+        /// <summary>
+        /// Time delivery mechanism is IEEE 1588v 2.1, aka IEEE1588-2019. Name
+        /// chanaged to "IEEE1588_2019" in AES70-2023.
+        /// </summary>
+        IEEE1588v2_1 = 7,
+        _Min = 0,
+        _Max = 128,
+        _Invalid = 255,
+    };
 
     /// <summary>
-    /// States of time sources
+    /// This class contains functions for OCP1 encoding OcaTimeDeliveryMechanism.
+    /// </summary>
+    public static class EncodersOcaTimeDeliveryMechanism
+    {
+        /// <summary>
+        /// Returns the length in bytes of the OCP1 encoding of OcaTimeDeliveryMechanism.
+        /// </summary>
+        public static uint OCP1EncodedLength(OcaTimeDeliveryMechanism v)
+        {
+            return 1;
+        }
+
+        /// <summary>
+        /// Decoder function for Enum OcaTimeDeliveryMechanism. If the decoded value is not in
+        /// the valid range for the given enum, v is set to OcaTimeDeliveryMechanism._Invalid.
+        /// </summary>
+        public static uint OCP1Decode(byte[] buffer, uint pos, out OcaTimeDeliveryMechanism v)
+        {
+            byte tmp;
+            pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+            if (tmp >= (byte)OcaTimeDeliveryMechanism._Min && tmp <= (byte)OcaTimeDeliveryMechanism._Max)
+                v = (OcaTimeDeliveryMechanism)tmp;
+            else
+                v = OcaTimeDeliveryMechanism._Invalid;
+
+            return pos;
+        }
+
+        /// <summary>
+        /// Encoder function for Enum OcaTimeDeliveryMechanism.
+        /// </summary>
+        public static uint OCP1Encode(byte[] buffer, uint pos, OcaTimeDeliveryMechanism v)
+        {
+            return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+        }
+    }
+
+    /// <summary>
+    /// Availability states of a time source
     /// </summary>
     public enum OcaTimeSourceAvailability : byte
     {
@@ -10302,14 +16547,13 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
-    /// Synchronization statuses.
+    /// Synchronization status of a time source.
     /// </summary>
     public enum OcaTimeSourceSyncStatus : byte
     {
         /// <summary>
-        /// Lock state is undefined.
+        /// Synchronization state is undefined.
         /// </summary>
         Undefined = 0,
         /// <summary>
@@ -10367,10 +16611,324 @@ namespace DeusO.AES70
         }
     }
 
+    /// <summary>
+    /// Bitset describing which bounds of an OcaInterval have been specified,
+    /// and whether each specified bound is inclusive or exclusive. Bitset
+    /// values have the following meanings: MinOmitted: 0 if Min is specified, 1
+    /// if omitted MaxOmitted: 0 if Max is specified, 1 if omitted MinInclusive:
+    /// 0 if Min is an exclusive bound, 1 if inclusive MaxInclusive: 0 if Max is
+    /// an exclusive bound, 1 if inclusive Thus , for OcaInterval = {Min, Max,
+    /// Bounds}, and where a means any bit value - 1 or 0 x means any number Q
+    /// designates the quantity under test: {x,x,0b0000} = empty interval
+    /// {x,x,0baa11} = whole number line {10,40,0b0000} = 10 &lt; Q &lt; 40
+    /// {10,40,0b1100} = 10 &lt;= Q &lt;= 40 {10,x,0ba110} = 10 &lt;= Q
+    /// {10,x,0ba010} = 10 &lt; Q
+    /// </summary>
+    public class OcaIntervalBounds : OcaBitSet16
+    {
+        public OcaIntervalBounds() : base()
+        {
+        }
+
+        public OcaIntervalBounds(ushort data) : base(data)
+        {
+        }
+
+        /// <summary>
+        /// TRUE if and only if Min is omitted
+        /// </summary>
+        public bool MinOmitted
+        {
+            get
+            {
+                return this[0];
+            }
+            set
+            {
+                this[0] = value;
+            }
+        }
+
+        /// <summary>
+        /// TRUE if and only if Max is omitted
+        /// </summary>
+        public bool MaxOmitted
+        {
+            get
+            {
+                return this[1];
+            }
+            set
+            {
+                this[1] = value;
+            }
+        }
+
+        /// <summary>
+        /// TRUE if and only if Min is inclusive
+        /// </summary>
+        public bool MinInclusive
+        {
+            get
+            {
+                return this[2];
+            }
+            set
+            {
+                this[2] = value;
+            }
+        }
+
+        /// <summary>
+        /// TRUE if and only if Max is inclusive
+        /// </summary>
+        public bool MaxInclusive
+        {
+            get
+            {
+                return this[3];
+            }
+            set
+            {
+                this[3] = value;
+            }
+        }
+    }
 
     /// <summary>
-    /// ID of a system interface used by a network. Format is data network
-    /// type dependent.
+    /// A general-purpose Counter. See [AES70-1(Counters and Countersets)].
+    /// </summary>
+    public class OcaCounter : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Counter identifier. Unique within enclosing Counterset.
+        /// </summary>
+        public System.UInt16 ID;
+
+        /// <summary>
+        /// The count.
+        /// </summary>
+        public System.UInt64 Value;
+
+        /// <summary>
+        /// Value that a reset sets in the Counter.
+        /// </summary>
+        public System.UInt64 InitialValue;
+
+        /// <summary>
+        /// Readonly name of Counter's function in context. Values beginning with
+        /// "oca" in any character case shall be reserved for AES use.
+        /// </summary>
+        public System.String Role;
+
+        /// <summary>
+        /// List of ONos of Notifiers attached to this Counter. May be empty.
+        /// </summary>
+        public System.UInt32[] Notifiers;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaCounter() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaCounter(System.UInt16 ID, System.UInt64 Value, System.UInt64 InitialValue, System.String Role, System.UInt32[] Notifiers)
+        {
+            this.ID = ID;
+            this.Value = Value;
+            this.InitialValue = InitialValue;
+            this.Role = Role;
+            this.Notifiers = Notifiers;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaCounter' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaCounter v)
+        {
+            System.UInt16 ID;
+            System.UInt64 Value;
+            System.UInt64 InitialValue;
+            System.String Role;
+            System.UInt32[] Notifiers;
+            pos = OCP1.DecodeUInt16(buffer, pos, out ID);
+            pos = OCP1.DecodeUInt64(buffer, pos, out Value);
+            pos = OCP1.DecodeUInt64(buffer, pos, out InitialValue);
+            pos = OCP1.DecodeString(buffer, pos, out Role);
+            pos = OCP1.DecodeArray<System.UInt32>(buffer, pos, out Notifiers, OCP1.DecodeUInt32);
+            v = new OcaCounter(ID, Value, InitialValue, Role, Notifiers);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaCounter' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += 2;
+            bytes += 8;
+            bytes += 8;
+            bytes += OCP1.EncodedLengthString(Role);
+            bytes += OCP1.EncodedLengthArray<System.UInt32>(Notifiers, OCP1.EncodedLengthUInt32);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaCounter v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeUInt16(buffer, pos, ID);
+            pos = OCP1.EncodeUInt64(buffer, pos, Value);
+            pos = OCP1.EncodeUInt64(buffer, pos, InitialValue);
+            pos = OCP1.EncodeString(buffer, pos, Role);
+            pos = OCP1.EncodeArray<System.UInt32>(buffer, pos, Notifiers, OCP1.EncodeUInt32);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaCounter v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaCounter' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaCounter tmp = (OcaCounter)o;
+
+            return ContentComparer.AreEqual(ID, tmp.ID) && ContentComparer.AreEqual(Value, tmp.Value) && ContentComparer.AreEqual(InitialValue, tmp.InitialValue) && ContentComparer.AreEqual(Role, tmp.Role) && ContentComparer.AreEqual(Notifiers, tmp.Notifiers);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaCounter.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(ID) ^ ContentComparer.HashCode(Value) ^ ContentComparer.HashCode(InitialValue) ^ ContentComparer.HashCode(Role) ^ ContentComparer.HashCode(Notifiers);
+        }
+    }
+
+    /// <summary>
+    /// A set of Counters
+    /// </summary>
+    public class OcaCounterSet : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Nonvolatile, unique identifier of this Counterset within this Device.
+        /// </summary>
+        public System.Byte[] ID;
+
+        /// <summary>
+        /// List of Counters in this Counterset.
+        /// </summary>
+        public OcaCounter[] Counters;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaCounterSet() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaCounterSet(System.Byte[] ID, OcaCounter[] Counters)
+        {
+            this.ID = ID;
+            this.Counters = Counters;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaCounterSet' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaCounterSet v)
+        {
+            System.Byte[] ID;
+            OcaCounter[] Counters;
+            pos = OCP1.DecodeBlob(buffer, pos, out ID);
+            pos = OCP1.DecodeArray<OcaCounter>(buffer, pos, out Counters, OcaCounter.OCP1Decode);
+            v = new OcaCounterSet(ID, Counters);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaCounterSet' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += OCP1.EncodedLengthBlob(ID);
+            bytes += OCP1.EncodedLengthArray<OcaCounter>(Counters, OcaCounter.OCP1EncodedLength);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaCounterSet v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeBlob(buffer, pos, ID);
+            pos = OCP1.EncodeArray<OcaCounter>(buffer, pos, Counters, OcaCounter.OCP1Encoder);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaCounterSet v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaCounterSet' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaCounterSet tmp = (OcaCounterSet)o;
+
+            return ContentComparer.AreEqual(ID, tmp.ID) && ContentComparer.AreEqual(Counters, tmp.Counters);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaCounterSet.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(ID) ^ ContentComparer.HashCode(Counters);
+        }
+    }
+
+    /// <summary>
+    /// ID of a system interface used by a network. Format is data network type
+    /// dependent.
     /// </summary>
     public class OcaNetworkSystemInterfaceID : OCP1.IDataType
     {
@@ -10384,7 +16942,6 @@ namespace DeusO.AES70
         /// The data network address that corresponds to this system interface.
         /// </summary>
         public System.Byte[] MyNetworkAddress;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -10457,7 +17014,7 @@ namespace DeusO.AES70
 
             OcaNetworkSystemInterfaceID tmp = (OcaNetworkSystemInterfaceID)o;
 
-            return SystemInterfaceHandle.Equals(tmp.SystemInterfaceHandle) && MyNetworkAddress.Equals(tmp.MyNetworkAddress);
+            return ContentComparer.AreEqual(SystemInterfaceHandle, tmp.SystemInterfaceHandle) && ContentComparer.AreEqual(MyNetworkAddress, tmp.MyNetworkAddress);
         }
 
         /// <summary>
@@ -10466,9 +17023,8 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return SystemInterfaceHandle.GetHashCode() ^ MyNetworkAddress.GetHashCode();
+            return ContentComparer.HashCode(SystemInterfaceHandle) ^ ContentComparer.HashCode(MyNetworkAddress);
         }
-
     }
 
     /// <summary>
@@ -10486,8 +17042,6 @@ namespace DeusO.AES70
         /// The number of transmitter packet errors.
         /// </summary>
         public System.UInt32 txPacketErrors;
-
-
 
         /// <summary>
         /// Initializes all properties to the given value.
@@ -10552,7 +17106,7 @@ namespace DeusO.AES70
 
             OcaNetworkStatistics tmp = (OcaNetworkStatistics)o;
 
-            return rxPacketErrors.Equals(tmp.rxPacketErrors) && txPacketErrors.Equals(tmp.txPacketErrors);
+            return ContentComparer.AreEqual(rxPacketErrors, tmp.rxPacketErrors) && ContentComparer.AreEqual(txPacketErrors, tmp.txPacketErrors);
         }
 
         /// <summary>
@@ -10561,31 +17115,23 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return rxPacketErrors.GetHashCode() ^ txPacketErrors.GetHashCode();
+            return ContentComparer.HashCode(rxPacketErrors) ^ ContentComparer.HashCode(txPacketErrors);
         }
-
     }
 
     /// <summary>
-    /// A signal source or sink connector at the far end of a stream -
-    /// normally, in another device. Not all of the fields of this datatype
-    /// need be used. The fields used will depend on remote device type, media
-    /// transport network type, and media transport implementation. Normal
-    /// usage scenarios are:  Unicast input or output: The
-    /// <see cref="DeusO.AES70.OcaStream" /> object is instantiated in an
-    /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> object in the
-    /// local device, and it links to an
-    /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> object in a
-    /// remote device.  Multicast input: The
-    /// <see cref="DeusO.AES70.OcaStream" /> object is instantiated in an
-    /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> object in the
-    /// local device, and, it may or may not link to an
-    /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> object in a
-    /// remote device.  Multicast output: The
-    /// <see cref="DeusO.AES70.OcaStream" /> object is instantiated in an
-    /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> object in the
-    /// local device, but in this case does not link to any specific remote
-    /// connector object.
+    /// A signal source or sink connector at the far end of a stream - normally,
+    /// in another device. Not all of the fields of this datatype need be used.
+    /// The fields used will depend on remote device type, media transport
+    /// network type, and media transport implementation. Normal usage scenarios
+    /// are: - Unicast input or output: The OcaStream object is instantiated in
+    /// an OcaStreamConnector object in the local device, and it links to an
+    /// OcaStreamConnector object in a remote device. - Multicast input: The
+    /// OcaStream object is instantiated in an OcaStreamConnector object in the
+    /// local device, and, it may or may not link to an OcaStreamConnector
+    /// object in a remote device. - Multicast output: The OcaStream object is
+    /// instantiated in an OcaStreamConnector object in the local device, but in
+    /// this case does not link to any specific remote connector object.
     /// </summary>
     public class OcaStreamConnectorIdentification : OCP1.IDataType
     {
@@ -10601,8 +17147,8 @@ namespace DeusO.AES70
         public System.Byte[] NetworkAddress;
 
         /// <summary>
-        /// Public name or binary ID of node within the host to which this
-        /// connector belongs.
+        /// Public name or binary ID of node within the host to which this connector
+        /// belongs.
         /// </summary>
         public System.Byte[] NodeID;
 
@@ -10610,7 +17156,6 @@ namespace DeusO.AES70
         /// Public name or binary ID of this stream connector.
         /// </summary>
         public System.Byte[] StreamConnectorID;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -10693,7 +17238,7 @@ namespace DeusO.AES70
 
             OcaStreamConnectorIdentification tmp = (OcaStreamConnectorIdentification)o;
 
-            return HostID.Equals(tmp.HostID) && NetworkAddress.Equals(tmp.NetworkAddress) && NodeID.Equals(tmp.NodeID) && StreamConnectorID.Equals(tmp.StreamConnectorID);
+            return ContentComparer.AreEqual(HostID, tmp.HostID) && ContentComparer.AreEqual(NetworkAddress, tmp.NetworkAddress) && ContentComparer.AreEqual(NodeID, tmp.NodeID) && ContentComparer.AreEqual(StreamConnectorID, tmp.StreamConnectorID);
         }
 
         /// <summary>
@@ -10702,9 +17247,8 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return HostID.GetHashCode() ^ NetworkAddress.GetHashCode() ^ NodeID.GetHashCode() ^ StreamConnectorID.GetHashCode();
+            return ContentComparer.HashCode(HostID) ^ ContentComparer.HashCode(NetworkAddress) ^ ContentComparer.HashCode(NodeID) ^ ContentComparer.HashCode(StreamConnectorID);
         }
-
     }
 
     /// <summary>
@@ -10767,7 +17311,6 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
     /// Status options for a stream.
     /// </summary>
@@ -10828,25 +17371,17 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
     /// A single-channel or multichannel signal flow between a local stream
-    /// connector (i.e.
-    /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> instance) of
-    /// an <see cref="DeusO.AES70.Controller.OcaStreamNetwork" /> object in
-    /// this node and another ("remote") stream connector. Normally, the
-    /// remote stream connector is in another node. Each stream is
-    /// unidirectional. With respect to the
-    /// <see cref="DeusO.AES70.Controller.OcaStreamNetwork" /> object in
-    /// question, a stream is either:  Outbound: A signal flow from an output
-    /// connector port in the
-    /// <see cref="DeusO.AES70.Controller.OcaStreamNetwork" /> object to an
-    /// external destination; or Inbound: A signal flow from an external
-    /// source to an input connector in the
-    /// <see cref="DeusO.AES70.Controller.OcaStreamNetwork" /> object.  An
-    /// <see cref="DeusO.AES70.OcaStream" /> object may represent either a
-    /// unicast or a multicast stream. Any given
-    /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> object may
+    /// connector (i.e. OcaStreamConnector instance) of an OcaStreamNetwork
+    /// object in this node and another ("remote") stream connector. Normally,
+    /// the remote stream connector is in another node. Each stream is
+    /// unidirectional. With respect to the OcaStreamNetwork object in question,
+    /// a stream is either: - Outbound: A signal flow from an output connector
+    /// port in the OcaStreamNetwork object to an external destination; or -
+    /// Inbound: A signal flow from an external source to an input connector in
+    /// the OcaStreamNetwork object. An OcaStream object may represent either a
+    /// unicast or a multicast stream. Any given OcaStreamConnector object may
     /// support multiple outbound flows, but not multiple inbound flows.
     /// </summary>
     public class OcaStream : OCP1.IDataType
@@ -10873,16 +17408,14 @@ namespace DeusO.AES70
         public System.String Label;
 
         /// <summary>
-        /// Object number of
-        /// <see cref="DeusO.AES70.Controller.OcaStreamConnector" /> object to
-        /// which this stream is connected. A value of zero means the stream is
-        /// not connected to any connector in this device.
+        /// Object number of OcaStreamConnector object to which this stream is
+        /// connected. A value of zero means the stream is not connected to any
+        /// connector in this device.
         /// </summary>
         public System.UInt32 LocalConnectorONo;
 
         /// <summary>
-        /// Traffic priority of stream. Values are network implementation
-        /// dependant.
+        /// Traffic priority of stream. Values are network implementation dependant.
         /// </summary>
         public System.UInt16 Priority;
 
@@ -10892,7 +17425,7 @@ namespace DeusO.AES70
         public OcaStreamConnectorIdentification RemoteConnectorIdentification;
 
         /// <summary>
-        /// True iff connection is secure.
+        /// True if and only if connection is secure.
         /// </summary>
         public System.Boolean Secure;
 
@@ -10910,7 +17443,6 @@ namespace DeusO.AES70
         /// Unicast or multicast
         /// </summary>
         public OcaStreamType StreamType;
-
 
         /// <summary>
         /// Default constructor. Leaves all properties uninitialized.
@@ -11028,7 +17560,7 @@ namespace DeusO.AES70
 
             OcaStream tmp = (OcaStream)o;
 
-            return ErrorNumber.Equals(tmp.ErrorNumber) && IDAdvertised.Equals(tmp.IDAdvertised) && Index.Equals(tmp.Index) && Label.Equals(tmp.Label) && LocalConnectorONo.Equals(tmp.LocalConnectorONo) && Priority.Equals(tmp.Priority) && RemoteConnectorIdentification.Equals(tmp.RemoteConnectorIdentification) && Secure.Equals(tmp.Secure) && Status.Equals(tmp.Status) && StreamParameters.Equals(tmp.StreamParameters) && StreamType.Equals(tmp.StreamType);
+            return ContentComparer.AreEqual(ErrorNumber, tmp.ErrorNumber) && ContentComparer.AreEqual(IDAdvertised, tmp.IDAdvertised) && ContentComparer.AreEqual(Index, tmp.Index) && ContentComparer.AreEqual(Label, tmp.Label) && ContentComparer.AreEqual(LocalConnectorONo, tmp.LocalConnectorONo) && ContentComparer.AreEqual(Priority, tmp.Priority) && ContentComparer.AreEqual(RemoteConnectorIdentification, tmp.RemoteConnectorIdentification) && ContentComparer.AreEqual(Secure, tmp.Secure) && ContentComparer.AreEqual(Status, tmp.Status) && ContentComparer.AreEqual(StreamParameters, tmp.StreamParameters) && ContentComparer.AreEqual(StreamType, tmp.StreamType);
         }
 
         /// <summary>
@@ -11037,9 +17569,8 @@ namespace DeusO.AES70
         /// </summary>
         public override int GetHashCode()
         {
-            return ErrorNumber.GetHashCode() ^ IDAdvertised.GetHashCode() ^ Index.GetHashCode() ^ Label.GetHashCode() ^ LocalConnectorONo.GetHashCode() ^ Priority.GetHashCode() ^ RemoteConnectorIdentification.GetHashCode() ^ Secure.GetHashCode() ^ Status.GetHashCode() ^ StreamParameters.GetHashCode() ^ StreamType.GetHashCode();
+            return ContentComparer.HashCode(ErrorNumber) ^ ContentComparer.HashCode(IDAdvertised) ^ ContentComparer.HashCode(Index) ^ ContentComparer.HashCode(Label) ^ ContentComparer.HashCode(LocalConnectorONo) ^ ContentComparer.HashCode(Priority) ^ ContentComparer.HashCode(RemoteConnectorIdentification) ^ ContentComparer.HashCode(Secure) ^ ContentComparer.HashCode(Status) ^ ContentComparer.HashCode(StreamParameters) ^ ContentComparer.HashCode(StreamType);
         }
-
     }
 
     /// <summary>
@@ -11110,7 +17641,6 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
     /// Types of media clocks.
     /// </summary>
@@ -11174,7 +17704,6 @@ namespace DeusO.AES70
             return OCP1.EncodeUInt8(buffer, pos, (byte)v);
         }
     }
-
 
     /// <summary>
     /// Network status enum.
@@ -11241,7 +17770,6 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
     /// Status options for a stream connector.
     /// </summary>
@@ -11261,8 +17789,8 @@ namespace DeusO.AES70
         /// </summary>
         Connected = 2,
         /// <summary>
-        /// Connector is connected to at least one stream but data transfer has
-        /// been halted by controller request.
+        /// Connector is connected to at least one stream but data transfer has been
+        /// halted by controller request.
         /// </summary>
         Paused = 3,
         _Min = 0,
@@ -11307,7 +17835,6 @@ namespace DeusO.AES70
             return OCP1.EncodeUInt8(buffer, pos, (byte)v);
         }
     }
-
 
     /// <summary>
     /// Status options for a stream.
@@ -11369,10 +17896,9 @@ namespace DeusO.AES70
         }
     }
 
-
     /// <summary>
-    /// enum that describes whether a port is a source (= sends program into
-    /// the network; "talker") or sink (=receives program from the network;
+    /// enum that describes whether a port is a source (= sends program into the
+    /// network; "talker") or sink (=receives program from the network;
     /// "listener")
     /// </summary>
     public enum OcaNetworkMediaSourceOrSink : byte
@@ -11429,6 +17955,666 @@ namespace DeusO.AES70
         public static uint OCP1Encode(byte[] buffer, uint pos, OcaNetworkMediaSourceOrSink v)
         {
             return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+        }
+    }
+
+    /// <summary>
+    /// Descriptor of an IPV4 gateway
+    /// </summary>
+    public class OcaIP4Gateway : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Prefix of destinations to which this gateway provides access.
+        /// </summary>
+        public System.String DestinationPrefix;
+
+        /// <summary>
+        /// Address of this gateway
+        /// </summary>
+        public System.String GatewayAddress;
+
+        /// <summary>
+        /// Cost of using this gateway. 0=lowest.
+        /// </summary>
+        public System.UInt16 Metric;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaIP4Gateway() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaIP4Gateway(System.String DestinationPrefix, System.String GatewayAddress, System.UInt16 Metric)
+        {
+            this.DestinationPrefix = DestinationPrefix;
+            this.GatewayAddress = GatewayAddress;
+            this.Metric = Metric;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaIP4Gateway' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaIP4Gateway v)
+        {
+            System.String DestinationPrefix;
+            System.String GatewayAddress;
+            System.UInt16 Metric;
+            pos = OCP1.DecodeString(buffer, pos, out DestinationPrefix);
+            pos = OCP1.DecodeString(buffer, pos, out GatewayAddress);
+            pos = OCP1.DecodeUInt16(buffer, pos, out Metric);
+            v = new OcaIP4Gateway(DestinationPrefix, GatewayAddress, Metric);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaIP4Gateway' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += OCP1.EncodedLengthString(DestinationPrefix);
+            bytes += OCP1.EncodedLengthString(GatewayAddress);
+            bytes += 2;
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaIP4Gateway v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeString(buffer, pos, DestinationPrefix);
+            pos = OCP1.EncodeString(buffer, pos, GatewayAddress);
+            pos = OCP1.EncodeUInt16(buffer, pos, Metric);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaIP4Gateway v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaIP4Gateway' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaIP4Gateway tmp = (OcaIP4Gateway)o;
+
+            return ContentComparer.AreEqual(DestinationPrefix, tmp.DestinationPrefix) && ContentComparer.AreEqual(GatewayAddress, tmp.GatewayAddress) && ContentComparer.AreEqual(Metric, tmp.Metric);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaIP4Gateway.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(DestinationPrefix) ^ ContentComparer.HashCode(GatewayAddress) ^ ContentComparer.HashCode(Metric);
+        }
+    }
+
+    /// <summary>
+    /// Autoconfiguration mode
+    /// </summary>
+    public enum OcaIP4AutoconfigMode : byte
+    {
+        /// <summary>
+        /// No autoconfig - manual address entry
+        /// </summary>
+        None = 0,
+        /// <summary>
+        /// DHCP
+        /// </summary>
+        DHCP = 1,
+        /// <summary>
+        /// DHCP with link-local fallback
+        /// </summary>
+        DHCP_LINKLOCAL = 2,
+        /// <summary>
+        /// Link-local only
+        /// </summary>
+        LINKLOCAL = 3,
+        _Min = 0,
+        _Max = 3,
+        _Invalid = 255,
+    };
+
+    /// <summary>
+    /// This class contains functions for OCP1 encoding OcaIP4AutoconfigMode.
+    /// </summary>
+    public static class EncodersOcaIP4AutoconfigMode
+    {
+        /// <summary>
+        /// Returns the length in bytes of the OCP1 encoding of OcaIP4AutoconfigMode.
+        /// </summary>
+        public static uint OCP1EncodedLength(OcaIP4AutoconfigMode v)
+        {
+            return 1;
+        }
+
+        /// <summary>
+        /// Decoder function for Enum OcaIP4AutoconfigMode. If the decoded value is not in
+        /// the valid range for the given enum, v is set to OcaIP4AutoconfigMode._Invalid.
+        /// </summary>
+        public static uint OCP1Decode(byte[] buffer, uint pos, out OcaIP4AutoconfigMode v)
+        {
+            byte tmp;
+            pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+            if (tmp >= (byte)OcaIP4AutoconfigMode._Min && tmp <= (byte)OcaIP4AutoconfigMode._Max)
+                v = (OcaIP4AutoconfigMode)tmp;
+            else
+                v = OcaIP4AutoconfigMode._Invalid;
+
+            return pos;
+        }
+
+        /// <summary>
+        /// Encoder function for Enum OcaIP4AutoconfigMode.
+        /// </summary>
+        public static uint OCP1Encode(byte[] buffer, uint pos, OcaIP4AutoconfigMode v)
+        {
+            return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+        }
+    }
+
+    /// <summary>
+    /// IPv4 parameters for OcaNetworkInterface. Stored in the
+    /// .CurrentNetworkSettings and .TargetNetworkSettings properties.
+    /// </summary>
+    public class OcaIP4NetworkSettings : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Network address and prefix of this interface
+        /// </summary>
+        public System.String AddressAndPrefix;
+
+        /// <summary>
+        /// See OcaIP4AutoconfigMode definition.
+        /// </summary>
+        public OcaIP4AutoconfigMode AutoconfigMode;
+
+        /// <summary>
+        /// DHCP server address
+        /// </summary>
+        public System.String DhcpServerAddress;
+
+        /// <summary>
+        /// Address of default gateway. 0.0.0.0 means there is none.
+        /// </summary>
+        public System.String DefaultGatewayAddress;
+
+        /// <summary>
+        /// Descriptor(s) of specific gateway(s). May be empty.
+        /// </summary>
+        public OcaIP4Gateway[] AdditionalGateways;
+
+        /// <summary>
+        /// DNS server address(es)
+        /// </summary>
+        public System.String[] DnsServerAddresses;
+
+        /// <summary>
+        /// Additional connection parameters, if any.
+        /// </summary>
+        public System.String AdditionalParameters;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaIP4NetworkSettings() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaIP4NetworkSettings(System.String AddressAndPrefix, OcaIP4AutoconfigMode AutoconfigMode, System.String DhcpServerAddress, System.String DefaultGatewayAddress, OcaIP4Gateway[] AdditionalGateways, System.String[] DnsServerAddresses, System.String AdditionalParameters)
+        {
+            this.AddressAndPrefix = AddressAndPrefix;
+            this.AutoconfigMode = AutoconfigMode;
+            this.DhcpServerAddress = DhcpServerAddress;
+            this.DefaultGatewayAddress = DefaultGatewayAddress;
+            this.AdditionalGateways = AdditionalGateways;
+            this.DnsServerAddresses = DnsServerAddresses;
+            this.AdditionalParameters = AdditionalParameters;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaIP4NetworkSettings' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaIP4NetworkSettings v)
+        {
+            System.String AddressAndPrefix;
+            OcaIP4AutoconfigMode AutoconfigMode;
+            System.String DhcpServerAddress;
+            System.String DefaultGatewayAddress;
+            OcaIP4Gateway[] AdditionalGateways;
+            System.String[] DnsServerAddresses;
+            System.String AdditionalParameters;
+            pos = OCP1.DecodeString(buffer, pos, out AddressAndPrefix);
+            pos = EncodersOcaIP4AutoconfigMode.OCP1Decode(buffer, pos, out AutoconfigMode);
+            pos = OCP1.DecodeString(buffer, pos, out DhcpServerAddress);
+            pos = OCP1.DecodeString(buffer, pos, out DefaultGatewayAddress);
+            pos = OCP1.DecodeArray<OcaIP4Gateway>(buffer, pos, out AdditionalGateways, OcaIP4Gateway.OCP1Decode);
+            pos = OCP1.DecodeArray<System.String>(buffer, pos, out DnsServerAddresses, OCP1.DecodeString);
+            pos = OCP1.DecodeString(buffer, pos, out AdditionalParameters);
+            v = new OcaIP4NetworkSettings(AddressAndPrefix, AutoconfigMode, DhcpServerAddress, DefaultGatewayAddress, AdditionalGateways, DnsServerAddresses, AdditionalParameters);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaIP4NetworkSettings' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += OCP1.EncodedLengthString(AddressAndPrefix);
+            bytes += 1;
+            bytes += OCP1.EncodedLengthString(DhcpServerAddress);
+            bytes += OCP1.EncodedLengthString(DefaultGatewayAddress);
+            bytes += OCP1.EncodedLengthArray<OcaIP4Gateway>(AdditionalGateways, OcaIP4Gateway.OCP1EncodedLength);
+            bytes += OCP1.EncodedLengthArray<System.String>(DnsServerAddresses, OCP1.EncodedLengthString);
+            bytes += OCP1.EncodedLengthString(AdditionalParameters);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaIP4NetworkSettings v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeString(buffer, pos, AddressAndPrefix);
+            pos = EncodersOcaIP4AutoconfigMode.OCP1Encode(buffer, pos, AutoconfigMode);
+            pos = OCP1.EncodeString(buffer, pos, DhcpServerAddress);
+            pos = OCP1.EncodeString(buffer, pos, DefaultGatewayAddress);
+            pos = OCP1.EncodeArray<OcaIP4Gateway>(buffer, pos, AdditionalGateways, OcaIP4Gateway.OCP1Encoder);
+            pos = OCP1.EncodeArray<System.String>(buffer, pos, DnsServerAddresses, OCP1.EncodeString);
+            pos = OCP1.EncodeString(buffer, pos, AdditionalParameters);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaIP4NetworkSettings v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaIP4NetworkSettings' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaIP4NetworkSettings tmp = (OcaIP4NetworkSettings)o;
+
+            return ContentComparer.AreEqual(AddressAndPrefix, tmp.AddressAndPrefix) && ContentComparer.AreEqual(AutoconfigMode, tmp.AutoconfigMode) && ContentComparer.AreEqual(DhcpServerAddress, tmp.DhcpServerAddress) && ContentComparer.AreEqual(DefaultGatewayAddress, tmp.DefaultGatewayAddress) && ContentComparer.AreEqual(AdditionalGateways, tmp.AdditionalGateways) && ContentComparer.AreEqual(DnsServerAddresses, tmp.DnsServerAddresses) && ContentComparer.AreEqual(AdditionalParameters, tmp.AdditionalParameters);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaIP4NetworkSettings.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(AddressAndPrefix) ^ ContentComparer.HashCode(AutoconfigMode) ^ ContentComparer.HashCode(DhcpServerAddress) ^ ContentComparer.HashCode(DefaultGatewayAddress) ^ ContentComparer.HashCode(AdditionalGateways) ^ ContentComparer.HashCode(DnsServerAddresses) ^ ContentComparer.HashCode(AdditionalParameters);
+        }
+    }
+
+    /// <summary>
+    /// Autoconfiguration mode
+    /// </summary>
+    public enum OcaIP6AutoconfigMode : byte
+    {
+        /// <summary>
+        /// No autoconfig - manual address entry
+        /// </summary>
+        NONE = 0,
+        /// <summary>
+        /// Stateless Auto Address Configuration. Address = prefix || mac-addr;
+        /// mac-addr is MAC address in IEEE EUI-64 format. See [RFC 3315].
+        /// </summary>
+        SLAAC = 1,
+        /// <summary>
+        /// Use SLAAC for address; DHCPv6 server provides ancillary info
+        /// </summary>
+        DHCP_STATELESS = 2,
+        /// <summary>
+        /// Use a DHCPv6 server for both address and ancillary info.
+        /// </summary>
+        DHCP_STATEFUL = 3,
+        _Min = 0,
+        _Max = 3,
+        _Invalid = 255,
+    };
+
+    /// <summary>
+    /// This class contains functions for OCP1 encoding OcaIP6AutoconfigMode.
+    /// </summary>
+    public static class EncodersOcaIP6AutoconfigMode
+    {
+        /// <summary>
+        /// Returns the length in bytes of the OCP1 encoding of OcaIP6AutoconfigMode.
+        /// </summary>
+        public static uint OCP1EncodedLength(OcaIP6AutoconfigMode v)
+        {
+            return 1;
+        }
+
+        /// <summary>
+        /// Decoder function for Enum OcaIP6AutoconfigMode. If the decoded value is not in
+        /// the valid range for the given enum, v is set to OcaIP6AutoconfigMode._Invalid.
+        /// </summary>
+        public static uint OCP1Decode(byte[] buffer, uint pos, out OcaIP6AutoconfigMode v)
+        {
+            byte tmp;
+            pos = OCP1.DecodeUInt8(buffer, pos, out tmp);
+            if (tmp >= (byte)OcaIP6AutoconfigMode._Min && tmp <= (byte)OcaIP6AutoconfigMode._Max)
+                v = (OcaIP6AutoconfigMode)tmp;
+            else
+                v = OcaIP6AutoconfigMode._Invalid;
+
+            return pos;
+        }
+
+        /// <summary>
+        /// Encoder function for Enum OcaIP6AutoconfigMode.
+        /// </summary>
+        public static uint OCP1Encode(byte[] buffer, uint pos, OcaIP6AutoconfigMode v)
+        {
+            return OCP1.EncodeUInt8(buffer, pos, (byte)v);
+        }
+    }
+
+    /// <summary>
+    /// Descriptor of an IPV6 gateway
+    /// </summary>
+    public class OcaIP6Gateway : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Prefix of destinations to which this gateway provides access.
+        /// </summary>
+        public System.String DestinationPrefix;
+
+        /// <summary>
+        /// Address of this gateway
+        /// </summary>
+        public System.String GatewayAddress;
+
+        /// <summary>
+        /// Cost of using this gateway. 0=lowest.
+        /// </summary>
+        public System.UInt16 Metric;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaIP6Gateway() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaIP6Gateway(System.String DestinationPrefix, System.String GatewayAddress, System.UInt16 Metric)
+        {
+            this.DestinationPrefix = DestinationPrefix;
+            this.GatewayAddress = GatewayAddress;
+            this.Metric = Metric;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaIP6Gateway' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaIP6Gateway v)
+        {
+            System.String DestinationPrefix;
+            System.String GatewayAddress;
+            System.UInt16 Metric;
+            pos = OCP1.DecodeString(buffer, pos, out DestinationPrefix);
+            pos = OCP1.DecodeString(buffer, pos, out GatewayAddress);
+            pos = OCP1.DecodeUInt16(buffer, pos, out Metric);
+            v = new OcaIP6Gateway(DestinationPrefix, GatewayAddress, Metric);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaIP6Gateway' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += OCP1.EncodedLengthString(DestinationPrefix);
+            bytes += OCP1.EncodedLengthString(GatewayAddress);
+            bytes += 2;
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaIP6Gateway v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeString(buffer, pos, DestinationPrefix);
+            pos = OCP1.EncodeString(buffer, pos, GatewayAddress);
+            pos = OCP1.EncodeUInt16(buffer, pos, Metric);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaIP6Gateway v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaIP6Gateway' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaIP6Gateway tmp = (OcaIP6Gateway)o;
+
+            return ContentComparer.AreEqual(DestinationPrefix, tmp.DestinationPrefix) && ContentComparer.AreEqual(GatewayAddress, tmp.GatewayAddress) && ContentComparer.AreEqual(Metric, tmp.Metric);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaIP6Gateway.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(DestinationPrefix) ^ ContentComparer.HashCode(GatewayAddress) ^ ContentComparer.HashCode(Metric);
+        }
+    }
+
+    /// <summary>
+    /// IPv4 parameters for OcaNetworkInterface.AdaptationData
+    /// </summary>
+    public class OcaIP6NetworkSettings : OCP1.IDataType
+    {
+
+        /// <summary>
+        /// Current interface address including prefix len
+        /// </summary>
+        public System.String AddressAndPrefix;
+
+        /// <summary>
+        /// {NONE, SLAAC, DHCP_STATELESS, DHCP_STATEFUL}
+        /// </summary>
+        public OcaIP6AutoconfigMode AutoconfigMode;
+
+        /// <summary>
+        /// Link-local address
+        /// </summary>
+        public System.String LinkLocalAddress;
+
+        /// <summary>
+        /// Network address
+        /// </summary>
+        public System.String DhcpServerAddress;
+
+        /// <summary>
+        /// Network address
+        /// </summary>
+        public System.String DefaultGatewayAddress;
+
+        /// <summary>
+        /// Gateway descriptor(s)
+        /// </summary>
+        public OcaIP6Gateway[] AdditionalGateways;
+
+        /// <summary>
+        /// DNS server address(es)
+        /// </summary>
+        public System.String[] DnsServerAddresses;
+
+        /// <summary>
+        /// Additional connection parameters, if any.
+        /// </summary>
+        public System.String AdditionalParameters;
+
+        /// <summary>
+        /// Default constructor. Leaves all properties uninitialized.
+        /// </summary>
+        public OcaIP6NetworkSettings() { }
+
+        /// <summary>
+        /// Initializes all properties to the given value.
+        /// </summary>
+        public OcaIP6NetworkSettings(System.String AddressAndPrefix, OcaIP6AutoconfigMode AutoconfigMode, System.String LinkLocalAddress, System.String DhcpServerAddress, System.String DefaultGatewayAddress, OcaIP6Gateway[] AdditionalGateways, System.String[] DnsServerAddresses, System.String AdditionalParameters)
+        {
+            this.AddressAndPrefix = AddressAndPrefix;
+            this.AutoconfigMode = AutoconfigMode;
+            this.LinkLocalAddress = LinkLocalAddress;
+            this.DhcpServerAddress = DhcpServerAddress;
+            this.DefaultGatewayAddress = DefaultGatewayAddress;
+            this.AdditionalGateways = AdditionalGateways;
+            this.DnsServerAddresses = DnsServerAddresses;
+            this.AdditionalParameters = AdditionalParameters;
+        }
+
+        /// <summary>
+        /// Decode one instance of <see cref='OcaIP6NetworkSettings' />.
+        /// </summary>
+        public static uint OCP1Decode(System.Byte[] buffer, uint pos,
+                                      out OcaIP6NetworkSettings v)
+        {
+            System.String AddressAndPrefix;
+            OcaIP6AutoconfigMode AutoconfigMode;
+            System.String LinkLocalAddress;
+            System.String DhcpServerAddress;
+            System.String DefaultGatewayAddress;
+            OcaIP6Gateway[] AdditionalGateways;
+            System.String[] DnsServerAddresses;
+            System.String AdditionalParameters;
+            pos = OCP1.DecodeString(buffer, pos, out AddressAndPrefix);
+            pos = EncodersOcaIP6AutoconfigMode.OCP1Decode(buffer, pos, out AutoconfigMode);
+            pos = OCP1.DecodeString(buffer, pos, out LinkLocalAddress);
+            pos = OCP1.DecodeString(buffer, pos, out DhcpServerAddress);
+            pos = OCP1.DecodeString(buffer, pos, out DefaultGatewayAddress);
+            pos = OCP1.DecodeArray<OcaIP6Gateway>(buffer, pos, out AdditionalGateways, OcaIP6Gateway.OCP1Decode);
+            pos = OCP1.DecodeArray<System.String>(buffer, pos, out DnsServerAddresses, OCP1.DecodeString);
+            pos = OCP1.DecodeString(buffer, pos, out AdditionalParameters);
+            v = new OcaIP6NetworkSettings(AddressAndPrefix, AutoconfigMode, LinkLocalAddress, DhcpServerAddress, DefaultGatewayAddress, AdditionalGateways, DnsServerAddresses, AdditionalParameters);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <see cref='OcaIP6NetworkSettings' />.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            uint bytes = 0;
+            bytes += OCP1.EncodedLengthString(AddressAndPrefix);
+            bytes += 1;
+            bytes += OCP1.EncodedLengthString(LinkLocalAddress);
+            bytes += OCP1.EncodedLengthString(DhcpServerAddress);
+            bytes += OCP1.EncodedLengthString(DefaultGatewayAddress);
+            bytes += OCP1.EncodedLengthArray<OcaIP6Gateway>(AdditionalGateways, OcaIP6Gateway.OCP1EncodedLength);
+            bytes += OCP1.EncodedLengthArray<System.String>(DnsServerAddresses, OCP1.EncodedLengthString);
+            bytes += OCP1.EncodedLengthString(AdditionalParameters);
+            return bytes;
+        }
+
+        public static uint OCP1EncodedLength(OcaIP6NetworkSettings v)
+        {
+            return v.OCP1EncodedLength();
+        }
+
+        /// <summary>
+        /// Encode this object.
+        /// </summary>
+        public uint OCP1Encode(System.Byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeString(buffer, pos, AddressAndPrefix);
+            pos = EncodersOcaIP6AutoconfigMode.OCP1Encode(buffer, pos, AutoconfigMode);
+            pos = OCP1.EncodeString(buffer, pos, LinkLocalAddress);
+            pos = OCP1.EncodeString(buffer, pos, DhcpServerAddress);
+            pos = OCP1.EncodeString(buffer, pos, DefaultGatewayAddress);
+            pos = OCP1.EncodeArray<OcaIP6Gateway>(buffer, pos, AdditionalGateways, OcaIP6Gateway.OCP1Encoder);
+            pos = OCP1.EncodeArray<System.String>(buffer, pos, DnsServerAddresses, OCP1.EncodeString);
+            pos = OCP1.EncodeString(buffer, pos, AdditionalParameters);
+            return pos;
+        }
+
+        public static uint OCP1Encoder(byte[] buffer, uint pos, OcaIP6NetworkSettings v)
+        {
+            return v.OCP1Encode(buffer, pos);
+        }
+
+        /// <summary>
+        /// Checks equality. Returns <c>true</c> if <c>o</c> is
+        /// also of class <see cref='OcaIP6NetworkSettings' /> and all their properties
+        /// are equal.
+        /// </summary>
+        public override bool Equals(Object o)
+        {
+            if (o == null || GetType() != o.GetType())
+                return false;
+
+            OcaIP6NetworkSettings tmp = (OcaIP6NetworkSettings)o;
+
+            return ContentComparer.AreEqual(AddressAndPrefix, tmp.AddressAndPrefix) && ContentComparer.AreEqual(AutoconfigMode, tmp.AutoconfigMode) && ContentComparer.AreEqual(LinkLocalAddress, tmp.LinkLocalAddress) && ContentComparer.AreEqual(DhcpServerAddress, tmp.DhcpServerAddress) && ContentComparer.AreEqual(DefaultGatewayAddress, tmp.DefaultGatewayAddress) && ContentComparer.AreEqual(AdditionalGateways, tmp.AdditionalGateways) && ContentComparer.AreEqual(DnsServerAddresses, tmp.DnsServerAddresses) && ContentComparer.AreEqual(AdditionalParameters, tmp.AdditionalParameters);
+        }
+
+        /// <summary>
+        /// Returns a hash value for this object. This method
+        /// is compatible with <see cref='OcaIP6NetworkSettings.Equals(Object)' />.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return ContentComparer.HashCode(AddressAndPrefix) ^ ContentComparer.HashCode(AutoconfigMode) ^ ContentComparer.HashCode(LinkLocalAddress) ^ ContentComparer.HashCode(DhcpServerAddress) ^ ContentComparer.HashCode(DefaultGatewayAddress) ^ ContentComparer.HashCode(AdditionalGateways) ^ ContentComparer.HashCode(DnsServerAddresses) ^ ContentComparer.HashCode(AdditionalParameters);
         }
     }
 

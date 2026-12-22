@@ -9,8 +9,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="OneOf" Version="3.0.271" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Compile Include="src/lib/**/*.cs" />
-    <Compile Remove="src/lib/TestHelpers.cs" />
+    <Compile Remove="src/lib/TestHelpers*.cs" />
   </ItemGroup>
 
 </Project>

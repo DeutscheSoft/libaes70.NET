@@ -122,6 +122,31 @@ public class ConnectionTests
         });
     }
 
+    [Theory(Timeout = TIMEOUT)]
+    [InlineData(true)]
+    [InlineData(false)]
+    public Task CommandsAfterCloseFail(bool closed_by_device)
+    {
+        return WithSilentServer(async (device, client) =>
+        {
+            Task pending = device.Root.GetRole();
+
+            if (closed_by_device)
+                client.Close();
+            else
+                device.Close();
+
+            // Pending commands are rejected at the end of the close handling.
+            await Wait.Until(() => pending.IsFaulted, "Pending command was not rejected.");
+
+            Task task = device.Root.GetRole();
+
+            await Wait.Until(() => task.IsCompleted, "Command did not complete.");
+            Assert.True(task.IsFaulted);
+            Assert.Equal(0, device.PendingCommands);
+        });
+    }
+
     private static async Task CheckKeepalive(Device device)
     {
         bool closed = false;

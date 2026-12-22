@@ -50,3 +50,17 @@ public sealed class DeviceFactAttribute : FactAttribute
             Skip = AllClassesTarget.VariableName + " is not set.";
     }
 }
+
+/// <summary>
+/// Like <see cref="DeviceFactAttribute" /> for tests with parameters.
+/// </summary>
+public sealed class DeviceTheoryAttribute : TheoryAttribute
+{
+    public DeviceTheoryAttribute()
+    {
+        Timeout = 60 * 1000;
+
+        if (!AllClassesTarget.IsAvailable)
+            Skip = AllClassesTarget.VariableName + " is not set.";
+    }
+}

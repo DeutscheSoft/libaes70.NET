@@ -172,6 +172,11 @@ namespace DeusO.AES70
         /// Keepalive message.
         /// </summary>
         public const byte KEEPALIVE = 4;
+
+        /// <summary>
+        /// Notification message for EV2 subscriptions.
+        /// </summary>
+        public const byte NTF2 = 5;
     }
 
     /// <summary>
@@ -488,6 +493,112 @@ namespace DeusO.AES70
             pos = OCP1.EncodeUInt32(buffer, pos, OCP1EncodedLength());
             pos = Event.OCP1Encode(buffer, pos);
             pos = parameters.OCP1Encode(buffer, pos);
+            return pos;
+        }
+    }
+
+    /// <summary>
+    /// A notification for subscriptions created using
+    /// <c>OcaSubscriptionManager.AddSubscription2</c>. This mechanism is called
+    /// EV2 and does not exist in AES70-2018.
+    /// </summary>
+    public class Notification2 : PDUType
+    {
+        // size, event and exception flag
+        private const uint HEADER_SIZE = 4 + 8 + 1;
+
+        /// <summary>Event identification.</summary>
+        public OcaEvent Event;
+
+        /// <summary>
+        /// If true, the device has terminated the subscription and
+        /// <see cref="parameters" /> contains the reason.
+        /// </summary>
+        public bool IsException;
+
+        /// <summary>
+        /// Event parameters. The number of parameters is not transmitted.
+        /// <c>count</c> is one if there is any data.
+        /// </summary>
+        public Parameters parameters;
+
+        /// <summary>
+        /// Creates a notification.
+        /// </summary>
+        public Notification2(OcaEvent Event, bool IsException, byte[] data)
+        {
+            this.Event = Event;
+            this.IsException = IsException;
+            this.parameters = new Parameters((byte)(data == null || data.Length == 0 ? 0 : 1), data);
+        }
+
+        /// <summary>
+        /// Returns the type.
+        /// </summary>
+        public byte GetPDUType()
+        {
+            return PDU.NTF2;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of this object.
+        /// </summary>
+        public uint OCP1EncodedLength()
+        {
+            return HEADER_SIZE + (uint)(parameters.data == null ? 0 : parameters.data.Length);
+        }
+
+        /// <summary>
+        /// Decodes a notification.
+        /// </summary>
+        public static uint OCP1Decode(byte[] buffer, uint pos, uint end, out Notification2 v)
+        {
+            uint size;
+            OcaEvent Event;
+            bool IsException;
+
+            if (end - pos < HEADER_SIZE)
+            {
+                throw new ProtocolError("Notification2 larger than message.");
+            }
+
+            uint start = pos;
+
+            pos = OCP1.DecodeUInt32(buffer, pos, out size);
+
+            if (size < HEADER_SIZE)
+            {
+                throw new ProtocolError("Notification2 too small.");
+            }
+
+            if (size > end - start)
+            {
+                throw new ProtocolError("Notification2 larger than message.");
+            }
+
+            pos = OcaEvent.OCP1Decode(buffer, pos, out Event);
+            pos = OCP1.DecodeBoolean(buffer, pos, out IsException);
+
+            byte[] data = new byte[size - HEADER_SIZE];
+            Buffer.BlockCopy(buffer, (int)pos, data, 0, data.Length);
+
+            v = new Notification2(Event, IsException, data);
+            return start + size;
+        }
+
+        /// <summary>
+        /// Encodes this object.
+        /// </summary>
+        public uint OCP1Encode(byte[] buffer, uint pos)
+        {
+            pos = OCP1.EncodeUInt32(buffer, pos, OCP1EncodedLength());
+            pos = Event.OCP1Encode(buffer, pos);
+            pos = OCP1.EncodeBoolean(buffer, pos, IsException);
+            if (parameters.data != null)
+            {
+                Buffer.BlockCopy(parameters.data, 0, buffer, (int)pos, parameters.data.Length);
+                pos += (uint)parameters.data.Length;
+            }
             return pos;
         }
     }
@@ -1034,6 +1145,14 @@ namespace DeusO.AES70
                     {
                         Notification tmp;
                         pos = Notification.OCP1Decode(buffer, pos, end, out tmp);
+                        ret[i] = (PDUType)tmp;
+                    }
+                    break;
+                case PDU.NTF2:
+                    for (ushort i = 0; i < count; i++)
+                    {
+                        Notification2 tmp;
+                        pos = Notification2.OCP1Decode(buffer, pos, end, out tmp);
                         ret[i] = (PDUType)tmp;
                     }
                     break;

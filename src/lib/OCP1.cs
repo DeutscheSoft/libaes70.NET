@@ -1229,5 +1229,251 @@ namespace DeusO.AES70
                 return EncodeMultiMap<TKey, TValue>(buffer, pos, v, encode_key, encode_value);
             };
         }
+
+        /*
+         * Types added in AES70-2024.
+         */
+
+        // Prevents the allocation of large buffers for invalid length fields.
+        // The encoding of each entry has at least one byte.
+        private static int CheckLength(byte[] buffer, uint pos, uint n)
+        {
+            if (n > buffer.Length - pos)
+                throw new ProtocolError("Length field exceeds the available data.");
+            return (int)n;
+        }
+
+        /// <summary>
+        /// Decodes one <c>LongBlob</c>.
+        /// </summary>
+        public static uint DecodeLongBlob(byte[] buffer, uint pos, out byte[] v)
+        {
+            uint n;
+            pos = DecodeUInt32(buffer, pos, out n);
+            v = new byte[CheckLength(buffer, pos, n)];
+            Array.Copy(buffer, pos, v, 0, n);
+            return pos + n;
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of <c>LongBlob</c>.
+        /// </summary>
+        public static uint EncodedLengthLongBlob(byte[] v)
+        {
+            return 4 + (uint)((v == null) ? 0 : v.Length);
+        }
+
+        /// <summary>
+        /// Encodes a <c>LongBlob</c>.
+        /// </summary>
+        public static uint EncodeLongBlob(byte[] buffer, uint pos, byte[] v)
+        {
+            uint n = (uint)((v == null) ? 0 : v.Length);
+            pos = EncodeUInt32(buffer, pos, n);
+            if (n > 0) Array.Copy(v, 0, buffer, pos, n);
+            return pos + n;
+        }
+
+        /// <summary>
+        /// Decodes an <c>Array</c> with a 32 bit length field.
+        /// </summary>
+        public static uint DecodeArray32<T>(byte[] buffer, uint pos, out T[] v, DecodeFunc<T> decode)
+        {
+            uint n;
+            pos = DecodeUInt32(buffer, pos, out n);
+            T[] ret = new T[CheckLength(buffer, pos, n)];
+
+            for (uint i = 0; i < n; i++)
+            {
+                pos = decode(buffer, pos, out ret[i]);
+            }
+
+            v = ret;
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns a delegate which decodes an <c>Array</c> with a 32 bit length field.
+        /// </summary>
+        public static DecodeFunc<T[]> DecoderArray32<T>(DecodeFunc<T> decode)
+        {
+            return (byte[] buffer, uint pos, out T[] v) => DecodeArray32<T>(buffer, pos, out v, decode);
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of an <c>Array</c> with a 32 bit length field.
+        /// </summary>
+        public static uint EncodedLengthArray32<T>(T[] v, EncodedLengthFunc<T> len)
+        {
+            // The only difference is the size of the length field.
+            return 2 + EncodedLengthArray<T>(v, len);
+        }
+
+        /// <summary>
+        /// Returns a delegate which calculates the length of the encoding of an
+        /// <c>Array</c> with a 32 bit length field.
+        /// </summary>
+        public static EncodedLengthFunc<T[]> MakeEncodedLengthArray32<T>(EncodedLengthFunc<T> len)
+        {
+            return (T[] v) => EncodedLengthArray32<T>(v, len);
+        }
+
+        /// <summary>
+        /// Encodes an <c>Array</c> with a 32 bit length field.
+        /// </summary>
+        public static uint EncodeArray32<T>(byte[] buffer, uint pos, T[] v, EncodeFunc<T> encode)
+        {
+            uint n = (uint)((v == null) ? 0 : v.Length);
+            pos = EncodeUInt32(buffer, pos, n);
+
+            for (uint i = 0; i < n; i++)
+            {
+                pos = encode(buffer, pos, v[i]);
+            }
+
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns a delegate which encodes an <c>Array</c> with a 32 bit length field.
+        /// </summary>
+        public static EncodeFunc<T[]> MakeEncoderArray32<T>(EncodeFunc<T> encode)
+        {
+            return (byte[] buffer, uint pos, T[] v) => EncodeArray32<T>(buffer, pos, v, encode);
+        }
+
+        /// <summary>
+        /// Decodes an <see cref="OcaInterval{T}" />.
+        /// </summary>
+        public static uint DecodeInterval<T>(byte[] buffer, uint pos, out OcaInterval<T> v, DecodeFunc<T> decode)
+        {
+            T min, max;
+            OcaIntervalBounds bounds;
+            pos = decode(buffer, pos, out min);
+            pos = decode(buffer, pos, out max);
+            pos = DecodeBitSet16<OcaIntervalBounds>(buffer, pos, out bounds);
+            v = new OcaInterval<T>(min, max, bounds);
+            return pos;
+        }
+
+        /// <summary>
+        /// Returns a delegate which decodes an <see cref="OcaInterval{T}" />.
+        /// </summary>
+        public static DecodeFunc<OcaInterval<T>> DecoderInterval<T>(DecodeFunc<T> decode)
+        {
+            return (byte[] buffer, uint pos, out OcaInterval<T> v) => DecodeInterval<T>(buffer, pos, out v, decode);
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of an <see cref="OcaInterval{T}" />.
+        /// </summary>
+        public static uint EncodedLengthInterval<T>(OcaInterval<T> v, EncodedLengthFunc<T> len)
+        {
+            return len(v.Min) + len(v.Max) + 2;
+        }
+
+        /// <summary>
+        /// Returns a delegate which calculates the length of the encoding of an
+        /// <see cref="OcaInterval{T}" />.
+        /// </summary>
+        public static EncodedLengthFunc<OcaInterval<T>> MakeEncodedLengthInterval<T>(EncodedLengthFunc<T> len)
+        {
+            return (OcaInterval<T> v) => EncodedLengthInterval<T>(v, len);
+        }
+
+        /// <summary>
+        /// Encodes an <see cref="OcaInterval{T}" />.
+        /// </summary>
+        public static uint EncodeInterval<T>(byte[] buffer, uint pos, OcaInterval<T> v, EncodeFunc<T> encode)
+        {
+            pos = encode(buffer, pos, v.Min);
+            pos = encode(buffer, pos, v.Max);
+            return EncodeBitSet16<OcaIntervalBounds>(buffer, pos, v.Bounds);
+        }
+
+        /// <summary>
+        /// Returns a delegate which encodes an <see cref="OcaInterval{T}" />.
+        /// </summary>
+        public static EncodeFunc<OcaInterval<T>> MakeEncoderInterval<T>(EncodeFunc<T> encode)
+        {
+            return (byte[] buffer, uint pos, OcaInterval<T> v) => EncodeInterval<T>(buffer, pos, v, encode);
+        }
+
+        /// <summary>
+        /// Decodes an <see cref="OneOf.OneOf{T1, T2}" />.
+        /// </summary>
+        public static uint DecodeVariant<T1, T2>(byte[] buffer, uint pos, out OneOf.OneOf<T1, T2> v,
+                                                 DecodeFunc<T1> decode1, DecodeFunc<T2> decode2)
+        {
+            byte index;
+            pos = DecodeUInt8(buffer, pos, out index);
+
+            switch (index)
+            {
+                case 0:
+                    {
+                        T1 value;
+                        pos = decode1(buffer, pos, out value);
+                        v = OneOf.OneOf<T1, T2>.FromT0(value);
+                        return pos;
+                    }
+                case 1:
+                    {
+                        T2 value;
+                        pos = decode2(buffer, pos, out value);
+                        v = OneOf.OneOf<T1, T2>.FromT1(value);
+                        return pos;
+                    }
+                default:
+                    throw new ProtocolError("Invalid index in variant.");
+            }
+        }
+
+        /// <summary>
+        /// Returns a delegate which decodes an <see cref="OneOf.OneOf{T1, T2}" />.
+        /// </summary>
+        public static DecodeFunc<OneOf.OneOf<T1, T2>> DecoderVariant<T1, T2>(DecodeFunc<T1> decode1, DecodeFunc<T2> decode2)
+        {
+            return (byte[] buffer, uint pos, out OneOf.OneOf<T1, T2> v) =>
+                DecodeVariant<T1, T2>(buffer, pos, out v, decode1, decode2);
+        }
+
+        /// <summary>
+        /// Returns the length of the encoding of an <see cref="OneOf.OneOf{T1, T2}" />.
+        /// </summary>
+        public static uint EncodedLengthVariant<T1, T2>(OneOf.OneOf<T1, T2> v,
+                                                        EncodedLengthFunc<T1> len1, EncodedLengthFunc<T2> len2)
+        {
+            return 1 + (v.Index == 0 ? len1(v.AsT0) : len2(v.AsT1));
+        }
+
+        /// <summary>
+        /// Returns a delegate which calculates the length of the encoding of an
+        /// <see cref="OneOf.OneOf{T1, T2}" />.
+        /// </summary>
+        public static EncodedLengthFunc<OneOf.OneOf<T1, T2>> MakeEncodedLengthVariant<T1, T2>(EncodedLengthFunc<T1> len1,
+                                                                                             EncodedLengthFunc<T2> len2)
+        {
+            return (OneOf.OneOf<T1, T2> v) => EncodedLengthVariant<T1, T2>(v, len1, len2);
+        }
+
+        /// <summary>
+        /// Encodes an <see cref="OneOf.OneOf{T1, T2}" />.
+        /// </summary>
+        public static uint EncodeVariant<T1, T2>(byte[] buffer, uint pos, OneOf.OneOf<T1, T2> v,
+                                                 EncodeFunc<T1> encode1, EncodeFunc<T2> encode2)
+        {
+            pos = EncodeUInt8(buffer, pos, (byte)v.Index);
+            return v.Index == 0 ? encode1(buffer, pos, v.AsT0) : encode2(buffer, pos, v.AsT1);
+        }
+
+        /// <summary>
+        /// Returns a delegate which encodes an <see cref="OneOf.OneOf{T1, T2}" />.
+        /// </summary>
+        public static EncodeFunc<OneOf.OneOf<T1, T2>> MakeEncoderVariant<T1, T2>(EncodeFunc<T1> encode1, EncodeFunc<T2> encode2)
+        {
+            return (byte[] buffer, uint pos, OneOf.OneOf<T1, T2> v) =>
+                EncodeVariant<T1, T2>(buffer, pos, v, encode1, encode2);
+        }
     }
 }

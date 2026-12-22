@@ -44,6 +44,8 @@ namespace DeusO.AES70.Controller
         private Dictionary<uint, PendingCommand>
           pending_calls = new Dictionary<uint, PendingCommand>();
         private Queue<PendingCommand> queued_commands = new Queue<PendingCommand>();
+        // set when the connection has been closed, protected by the same lock
+        private Exception close_error = null;
 
         private Timer retry_timer = null;
         private uint retry_interval = 0;
@@ -291,6 +293,13 @@ namespace DeusO.AES70.Controller
         public OcaDiagnosticManager DiagnosticManager;
 
         /// <summary>
+        /// The lock manager.
+        /// This object may not exist in the device.
+        /// To test if it is, call <see cref='OcaRootBase.Exists' />
+        /// </summary>
+        public OcaLockManager LockManager;
+
+        /// <summary>
         /// The device root block. All control objects inside of a device are contained
         /// inside of this object.
         /// </summary>
@@ -317,12 +326,188 @@ namespace DeusO.AES70.Controller
             TaskManager = new OcaTaskManager(this, (uint)OcaManagerDefaultObjectNumbers.TaskManager);
             CodingManager = new OcaCodingManager(this, (uint)OcaManagerDefaultObjectNumbers.CodingManager);
             DiagnosticManager = new OcaDiagnosticManager(this, (uint)OcaManagerDefaultObjectNumbers.DiagnosticManager);
+            LockManager = new OcaLockManager(this, (uint)OcaManagerDefaultObjectNumbers.LockManager);
             Root = new OcaBlock(this, 100);
 
             connection.SetNonblocking(LowHandleMessage, LowHandleClose, this);
         }
 
-        private readonly Dictionary<ulong, EventHandler<Parameters>> _event_handlers = new Dictionary<ulong, EventHandler<Parameters>>();
+        /// <summary>
+        /// Defines whether EV2 subscriptions are used. This is <c>null</c> until
+        /// the first subscription has been created. That subscription is used to
+        /// detect whether the device supports EV2, otherwise EV1 is used. This
+        /// can be set before the first subscription in order to skip the detection.
+        /// </summary>
+        public bool? supports_ev2 = null;
+
+        // The pending EV2 detection. Protected by lock (_subscriptions)
+        private Task<int> _ev2_detection = null;
+
+        /// <summary>
+        /// This event is triggered when the device terminated a subscription, for
+        /// instance because the object has been deleted. No more events will be
+        /// received. In order to subscribe again, all event handlers need to be
+        /// removed first.
+        /// </summary>
+        public event EventHandler<NotificationError> OnNotificationError;
+
+        // NOTE: setting the full method to zero
+        // should be legal, but some devices do not like
+        // that.
+        private static readonly OcaMethod ev1_subscriber = new OcaMethod(1, new OcaMethodID(2, 3));
+
+        private class Subscription
+        {
+            public EventHandler<Parameters> handlers;
+            // The last operation. Operations for the same event run one after another.
+            public Task operation = Task.FromResult(0);
+            // Incremented with each operation.
+            public uint generation = 0;
+            // 1 or 2 for EV1 and EV2, or 0 if there is no subscription in the
+            // device.
+            public int version = 0;
+        }
+
+        // Access is protected by lock (_subscriptions)
+        private readonly Dictionary<ulong, Subscription> _subscriptions = new Dictionary<ulong, Subscription>();
+
+        private static ulong EventKey(OcaEvent ev)
+        {
+            return ((ulong)ev.EventID.DefLevel << 16) |
+                   ((ulong)ev.EventID.EventIndex) |
+                   ((ulong)ev.EmitterONo << 32);
+        }
+
+        private async Task<int> AddSubscriptionEV2(OcaEvent ev)
+        {
+            await SubscriptionManager.AddSubscription2(ev, OcaNotificationDeliveryMode.Normal, null);
+            return 2;
+        }
+
+        private async Task<int> AddSubscriptionEV1(OcaEvent ev)
+        {
+            await SubscriptionManager.AddSubscription(
+                ev, ev1_subscriber, null, OcaNotificationDeliveryMode.Normal, null);
+            return 1;
+        }
+
+        private async Task<int> DetectEV2(OcaEvent ev)
+        {
+            int version;
+
+            try
+            {
+                version = await AddSubscriptionEV2(ev);
+            }
+            catch (CommandError)
+            {
+                // Devices use different status codes for unknown methods. If EV1
+                // fails as well, the reason was something else and we still do
+                // not know if the device supports EV2.
+                version = await AddSubscriptionEV1(ev);
+            }
+
+            supports_ev2 = version == 2;
+            return version;
+        }
+
+        // Returns the version of the subscription.
+        private async Task<int> AddSubscription(OcaEvent ev)
+        {
+            while (supports_ev2 == null)
+            {
+                Task<int> detection;
+                bool is_owner = false;
+
+                lock (_subscriptions)
+                {
+                    detection = _ev2_detection;
+
+                    if (detection == null)
+                    {
+                        is_owner = true;
+                        detection = _ev2_detection = DetectEV2(ev);
+                    }
+                }
+
+                if (is_owner)
+                {
+                    try
+                    {
+                        return await detection;
+                    }
+                    finally
+                    {
+                        lock (_subscriptions) _ev2_detection = null;
+                    }
+                }
+
+                try
+                {
+                    await detection;
+                }
+                catch (Exception)
+                {
+                    // This is reported to the owner. Yield since the owner
+                    // might not have removed the failed task, yet.
+                    await Task.Yield();
+                }
+            }
+
+            return await (supports_ev2.Value ? AddSubscriptionEV2(ev) : AddSubscriptionEV1(ev));
+        }
+
+        private static async Task WaitFor(Task task)
+        {
+            try
+            {
+                await task;
+            }
+            catch (Exception)
+            {
+                // This is reported to the caller which started it.
+            }
+        }
+
+        private async Task RunSubscribe(OcaEvent ev, Subscription subscription, Task previous, uint generation)
+        {
+            await WaitFor(previous);
+
+            try
+            {
+                int version = await AddSubscription(ev);
+
+                lock (_subscriptions) subscription.version = version;
+            }
+            catch (Exception)
+            {
+                lock (_subscriptions)
+                {
+                    // Subscribe again when the next handler is added.
+                    if (subscription.generation == generation)
+                        subscription.handlers = null;
+                }
+                throw;
+            }
+        }
+
+        private async Task RunUnsubscribe(OcaEvent ev, Subscription subscription, Task previous)
+        {
+            await WaitFor(previous);
+
+            int version;
+
+            lock (_subscriptions)
+            {
+                version = subscription.version;
+                subscription.version = 0;
+            }
+
+            if (version == 2)
+                await SubscriptionManager.RemoveSubscription2(ev, OcaNotificationDeliveryMode.Normal, null);
+            else if (version == 1)
+                await SubscriptionManager.RemoveSubscription(ev, ev1_subscriber);
+        }
 
         /// <summary>
         /// Subscribe to an event.
@@ -331,40 +516,27 @@ namespace DeusO.AES70.Controller
         /// <param name="handler"></param>
         public Task Subscribe(OcaEvent ev, EventHandler<Parameters> handler)
         {
-            ulong handle = ((ulong)ev.EventID.DefLevel << 16) |
-                           ((ulong)ev.EventID.EventIndex) |
-                           ((ulong)ev.EmitterONo << 32);
-            bool do_subscribe = false;
-            lock (_event_handlers)
-            {
-                EventHandler<Parameters> tmp;
+            ulong key = EventKey(ev);
 
-                if (_event_handlers.TryGetValue(handle, out tmp))
-                {
-                    _event_handlers[handle] = tmp + handler;
-                }
-                else
-                {
-                    do_subscribe = true;
-                    _event_handlers[handle] = handler;
-                }
-            }
+            lock (_subscriptions)
+            {
+                Subscription subscription;
 
-            if (do_subscribe)
-            {
-                // NOTE: setting the full method to zero
-                // should be legal, but some devices do not like
-                // that.
-                return SubscriptionManager.AddSubscription(
-                    ev,
-                    new OcaMethod(1, new OcaMethodID(2, 3)),
-                    null,
-                    OcaNotificationDeliveryMode.Reliable,
-                    null);
-            }
-            else
-            {
-                return Task.Run(() => { });
+                if (!_subscriptions.TryGetValue(key, out subscription))
+                    _subscriptions[key] = subscription = new Subscription();
+
+                bool do_subscribe = subscription.handlers == null;
+
+                subscription.handlers += handler;
+
+                if (do_subscribe)
+                {
+                    uint generation = ++subscription.generation;
+
+                    subscription.operation = RunSubscribe(ev, subscription, subscription.operation, generation);
+                }
+
+                return subscription.operation;
             }
         }
 
@@ -375,39 +547,76 @@ namespace DeusO.AES70.Controller
         /// <param name="handler"></param>
         public Task Unsubscribe(OcaEvent ev, EventHandler<Parameters> handler)
         {
-            ulong handle = ((ulong)ev.EventID.DefLevel << 16) |
-                           ((ulong)ev.EventID.EventIndex) |
-                           ((ulong)ev.EmitterONo << 32);
-            bool do_unsubscribe = false;
-            lock (_event_handlers)
+            lock (_subscriptions)
             {
-                EventHandler<Parameters> tmp;
+                Subscription subscription;
 
-                if (_event_handlers.TryGetValue(handle, out tmp))
-                {
-                    tmp -= handler;
-                    if (tmp == null)
-                    {
-                        do_unsubscribe = true;
-                        _event_handlers.Remove(handle);
-                    }
-                    else
-                    {
-                        _event_handlers[handle] = tmp;
-                    }
-                }
+                if (!_subscriptions.TryGetValue(EventKey(ev), out subscription) || subscription.handlers == null)
+                    return Task.FromResult(0);
+
+                subscription.handlers -= handler;
+
+                if (subscription.handlers != null)
+                    return Task.FromResult(0);
+
+                subscription.generation++;
+                return subscription.operation = RunUnsubscribe(ev, subscription, subscription.operation);
+            }
+        }
+
+        /// <summary>
+        /// Returns the task which creates the subscription for an event. It is the
+        /// same task <see cref="Subscribe" /> returned for the first handler.
+        /// </summary>
+        internal Task GetSubscription(OcaEvent ev)
+        {
+            lock (_subscriptions)
+            {
+                Subscription subscription;
+
+                // If the subscription has already failed, the handlers have been
+                // removed again, but the failed task is still there.
+                if (!_subscriptions.TryGetValue(EventKey(ev), out subscription))
+                    throw new InvalidOperationException("There are no handlers for this event.");
+
+                return subscription.operation;
+            }
+        }
+
+        private void HandleNotification(OcaEvent ev, Parameters parameters)
+        {
+            EventHandler<Parameters> handler = null;
+
+            lock (_subscriptions)
+            {
+                Subscription subscription;
+
+                if (_subscriptions.TryGetValue(EventKey(ev), out subscription))
+                    handler = subscription.handlers;
             }
 
-            if (do_unsubscribe)
+            if (handler != null)
+                handler(this, parameters);
+        }
+
+        private void HandleNotificationException(Notification2 ntf)
+        {
+            lock (_subscriptions)
             {
-                return SubscriptionManager.RemoveSubscription(
-                    ev,
-                    new OcaMethod(1, new OcaMethodID(2, 3)));
+                Subscription subscription;
+
+                if (!_subscriptions.TryGetValue(EventKey(ntf.Event), out subscription) || subscription.handlers == null)
+                    return;
+
+                // The subscription does not exist in the device anymore.
+                subscription.handlers = null;
+                subscription.version = 0;
             }
-            else
-            {
-                return Task.Run(() => { });
-            }
+
+            var handler = OnNotificationError;
+
+            if (handler != null)
+                handler(this, new NotificationError(ntf));
         }
 
         /// <summary>internal method</summary>
@@ -421,6 +630,8 @@ namespace DeusO.AES70.Controller
         /// <summary>internal method</summary>
         protected void HandleClose(Exception e)
         {
+            lock (pending_calls) close_error = e;
+
             var handler = OnClose;
 
             if (handler != null)
@@ -493,19 +704,20 @@ namespace DeusO.AES70.Controller
                         for (int i = 0; i < message.Length; i++)
                         {
                             Notification ntf = (Notification)message[i];
-                            OcaEvent ev = ntf.Event;
-                            ulong handle = ((ulong)ev.EventID.DefLevel << 16) |
-                                           ((ulong)ev.EventID.EventIndex) |
-                                           ((ulong)ev.EmitterONo << 32);
+                            HandleNotification(ntf.Event, ntf.parameters);
+                        }
+                    }
+                    break;
+                case PDU.NTF2:
+                    {
+                        for (int i = 0; i < message.Length; i++)
+                        {
+                            Notification2 ntf = (Notification2)message[i];
 
-                            EventHandler<Parameters> handler = null;
-
-                            lock (_event_handlers)
-                            {
-                                _event_handlers.TryGetValue(handle, out handler);
-                            }
-                            if (handler != null)
-                                handler(this, ntf.parameters);
+                            if (ntf.IsException)
+                                HandleNotificationException(ntf);
+                            else
+                                HandleNotification(ntf.Event, ntf.parameters);
                         }
                     }
                     break;
@@ -532,6 +744,13 @@ namespace DeusO.AES70.Controller
 
             lock (pending_calls)
             {
+                if (close_error != null)
+                {
+                    // There will be no response.
+                    entry.source.SetException(close_error);
+                    return entry.source.Task;
+                }
+
                 if (command_limit > 0 && pending_calls.Count >= command_limit)
                 {
                     queued_commands.Enqueue(entry);
