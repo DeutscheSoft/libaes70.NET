@@ -27,6 +27,12 @@ public sealed class FakeDevice : IDisposable
     /// </summary>
     public Func<OcaMethodID, OcaStatus> GetStatus = method => OcaStatus.OK;
 
+    /// <summary>
+    /// Returns the encoded return values for a command, or null to use
+    /// <see cref="GetStatus" /> instead.
+    /// </summary>
+    public Func<CommandRrq, Parameters?> GetResult = command => null;
+
     /// <summary>The connected controller.</summary>
     public Device Controller { get; private set; }
 
@@ -60,6 +66,15 @@ public sealed class FakeDevice : IDisposable
                 {
                     foreach (var command in message.OfType<CommandRrq>())
                     {
+                        Parameters? result = GetResult(command);
+
+                        if (result != null)
+                        {
+                            Calls.Enqueue(command.method);
+                            Send(new Response(command.handle, OcaStatus.OK, result.Value));
+                            continue;
+                        }
+
                         bool isSubscriptionManager = command.target == OcaManagerDefaultObjectNumbers.SubscriptionManager;
                         OcaStatus status = isSubscriptionManager ? GetStatus(command.method) : OcaStatus.NotImplemented;
 

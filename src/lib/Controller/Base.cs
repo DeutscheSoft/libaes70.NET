@@ -652,15 +652,37 @@ namespace DeusO.AES70.Controller
             }
 
             OcaBlockMember[] members = (OcaBlockMember[])tmp;
+            uint root = Item.GetObjectNumber();
 
+            // The standard does not define the order of the members, a block
+            // can be listed after its members. Therefore all nodes are created
+            // before they are added to their containers.
             var nodes = new Dictionary<uint, ObjectTree>();
 
-            nodes[Item.GetObjectNumber()] = this;
+            nodes[root] = this;
 
-            for (int i = 0; i < members.Length; i++)
+            foreach (OcaBlockMember member in members)
             {
-                IRemoteObject o = device.CreateObject(members[i].MemberObjectIdentification);
-                nodes[members[i].ContainerObjectNumber].Add(o);
+                IRemoteObject o = device.CreateObject(member.MemberObjectIdentification);
+
+                // Objects of unknown classes are left out, as well as their
+                // children. Only blocks can contain objects, and those are known.
+                if (o != null)
+                    nodes[member.MemberObjectIdentification.ONo] = new ObjectTree(o);
+            }
+
+            foreach (OcaBlockMember member in members)
+            {
+                ObjectTree node, parent;
+
+                if (!nodes.TryGetValue(member.MemberObjectIdentification.ONo, out node))
+                    continue;
+
+                if (!nodes.TryGetValue(member.ContainerObjectNumber, out parent))
+                    throw new ProtocolError("GetActionObjectsRecursive returned an object inside of an unknown block.");
+
+                node.Parent = parent;
+                parent.Add(node);
             }
 
             return true;
@@ -681,6 +703,9 @@ namespace DeusO.AES70.Controller
 
             for (int i = 0; i < children.Length; i++)
             {
+                // object of an unknown class
+                if (children[i] == null) continue;
+
                 ObjectTree tmp = Add(children[i]);
                 tasks.Add(tmp.FetchChildren());
             }
