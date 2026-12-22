@@ -1,0 +1,41 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 9.0.x
+
+      # Builds all target frameworks of the library.
+      - name: Build
+        run: dotnet build libaes70.csproj --configuration Release
+
+      # Tests which need the all_classes example device are skipped because
+      # AES70_TEST_DEVICE_ALL_CLASSES is not set.
+      - name: Test
+        run: dotnet test Projects/Tests/Tests.csproj --logger "console;verbosity=normal"
+
+      # Checks that the package can be created. It is not published.
+      - name: Pack
+        run: dotnet pack libaes70.csproj --configuration Release --no-build --output package
+
+      - uses: actions/upload-artifact@v7
+        if: matrix.os == 'ubuntu-latest'
+        with:
+          name: package
+          path: package/
