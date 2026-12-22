@@ -346,8 +346,8 @@ namespace DeusO.AES70.Controller
         /// <summary>
         /// This event is triggered when the device terminated a subscription, for
         /// instance because the object has been deleted. No more events will be
-        /// received. In order to subscribe again, all event handlers need to be
-        /// removed first.
+        /// received. The error is also reported to the object, see
+        /// <see cref="Base.SubscriptionError" /> and <see cref="Base.ObjectRemoved" />.
         /// </summary>
         public event EventHandler<NotificationError> OnNotificationError;
 
@@ -359,6 +359,8 @@ namespace DeusO.AES70.Controller
         private class Subscription
         {
             public EventHandler<Parameters> handlers;
+            // Called when the device terminates the subscription.
+            public EventHandler<NotificationError> error_handlers;
             // The last operation. Operations for the same event run one after another.
             public Task operation = Task.FromResult(0);
             // Incremented with each operation.
@@ -516,6 +518,20 @@ namespace DeusO.AES70.Controller
         /// <param name="handler"></param>
         public Task Subscribe(OcaEvent ev, EventHandler<Parameters> handler)
         {
+            return Subscribe(ev, handler, null);
+        }
+
+        /// <summary>
+        /// Subscribe to an event.
+        /// </summary>
+        /// <param name="ev">The event.</param>
+        /// <param name="handler">Called for each notification.</param>
+        /// <param name="error_handler">Called if the device terminates the
+        /// subscription, see <see cref="OnNotificationError" />. Afterwards,
+        /// all handlers have been removed.</param>
+        public Task Subscribe(OcaEvent ev, EventHandler<Parameters> handler,
+                              EventHandler<NotificationError> error_handler)
+        {
             ulong key = EventKey(ev);
 
             lock (_subscriptions)
@@ -528,6 +544,7 @@ namespace DeusO.AES70.Controller
                 bool do_subscribe = subscription.handlers == null;
 
                 subscription.handlers += handler;
+                subscription.error_handlers += error_handler;
 
                 if (do_subscribe)
                 {
@@ -547,6 +564,16 @@ namespace DeusO.AES70.Controller
         /// <param name="handler"></param>
         public Task Unsubscribe(OcaEvent ev, EventHandler<Parameters> handler)
         {
+            return Unsubscribe(ev, handler, null);
+        }
+
+        /// <summary>
+        /// Unsubscribe from an event. The handlers have to be the same which have
+        /// been passed to <see cref="Subscribe(OcaEvent, EventHandler{Parameters}, EventHandler{NotificationError})" />.
+        /// </summary>
+        public Task Unsubscribe(OcaEvent ev, EventHandler<Parameters> handler,
+                                EventHandler<NotificationError> error_handler)
+        {
             lock (_subscriptions)
             {
                 Subscription subscription;
@@ -555,6 +582,7 @@ namespace DeusO.AES70.Controller
                     return Task.FromResult(0);
 
                 subscription.handlers -= handler;
+                subscription.error_handlers -= error_handler;
 
                 if (subscription.handlers != null)
                     return Task.FromResult(0);
@@ -601,6 +629,8 @@ namespace DeusO.AES70.Controller
 
         private void HandleNotificationException(Notification2 ntf)
         {
+            EventHandler<NotificationError> error_handlers;
+
             lock (_subscriptions)
             {
                 Subscription subscription;
@@ -609,14 +639,21 @@ namespace DeusO.AES70.Controller
                     return;
 
                 // The subscription does not exist in the device anymore.
+                error_handlers = subscription.error_handlers;
                 subscription.handlers = null;
+                subscription.error_handlers = null;
                 subscription.version = 0;
             }
+
+            var error = new NotificationError(ntf);
+
+            if (error_handlers != null)
+                error_handlers(this, error);
 
             var handler = OnNotificationError;
 
             if (handler != null)
-                handler(this, new NotificationError(ntf));
+                handler(this, error);
         }
 
         /// <summary>internal method</summary>

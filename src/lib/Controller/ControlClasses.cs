@@ -352,6 +352,16 @@ namespace DeusO.AES70.Controller
             handler(this, new Tuple<OcaPropertyID, System.Byte[], OcaPropertyChangeType>(PropertyID, PropertyValue, ChangeType));
         }
 
+        private void _OcaPropertyChangedErrorHandler(object sender, NotificationError e)
+        {
+            // The device has removed the subscription.
+            lock (EventLock)
+            {
+                _OcaPropertyChanged = null;
+            }
+            OnSubscriptionError(e);
+        }
+
         /// <summary>
         /// General event that is emitted when a property changes. In each setter
         /// method (of derived classes) this event shall be raised with the proper
@@ -367,7 +377,7 @@ namespace DeusO.AES70.Controller
                     {
                         // subscribe
                         HandleAsyncError(
-                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(1, 1)), this._OcaPropertyChangedHandler));
+                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(1, 1)), this._OcaPropertyChangedHandler, this._OcaPropertyChangedErrorHandler));
                     }
                     _OcaPropertyChanged += value;
                 }
@@ -381,7 +391,7 @@ namespace DeusO.AES70.Controller
                     if (_OcaPropertyChanged == null)
                     {
                         HandleAsyncError(
-                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(1, 1)), this._OcaPropertyChangedHandler));
+                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(1, 1)), this._OcaPropertyChangedHandler, this._OcaPropertyChangedErrorHandler));
                     }
                 }
             }
@@ -17135,6 +17145,16 @@ namespace DeusO.AES70.Controller
             handler(this, EventArgs.Empty);
         }
 
+        private void _IdentifyErrorHandler(object sender, NotificationError e)
+        {
+            // The device has removed the subscription.
+            lock (EventLock)
+            {
+                _Identify = null;
+            }
+            OnSubscriptionError(e);
+        }
+
         /// <summary>
         /// Event that shall be raised whenever the Device identification control is
         /// activated. No event data.
@@ -17149,7 +17169,7 @@ namespace DeusO.AES70.Controller
                     {
                         // subscribe
                         HandleAsyncError(
-                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(4, 1)), this._IdentifyHandler));
+                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(4, 1)), this._IdentifyHandler, this._IdentifyErrorHandler));
                     }
                     _Identify += value;
                 }
@@ -17163,7 +17183,7 @@ namespace DeusO.AES70.Controller
                     if (_Identify == null)
                     {
                         HandleAsyncError(
-                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(4, 1)), this._IdentifyHandler));
+                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(4, 1)), this._IdentifyHandler, this._IdentifyErrorHandler));
                     }
                 }
             }
@@ -27962,6 +27982,16 @@ namespace DeusO.AES70.Controller
             handler(this, new Tuple<System.Double>(Reading));
         }
 
+        private void _ObservationErrorHandler(object sender, NotificationError e)
+        {
+            // The device has removed the subscription.
+            lock (EventLock)
+            {
+                _Observation = null;
+            }
+            OnSubscriptionError(e);
+        }
+
         /// <summary>
         /// Gets state of the Observer.
         /// </summary>
@@ -27975,7 +28005,7 @@ namespace DeusO.AES70.Controller
                     {
                         // subscribe
                         HandleAsyncError(
-                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._ObservationHandler));
+                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._ObservationHandler, this._ObservationErrorHandler));
                     }
                     _Observation += value;
                 }
@@ -27989,7 +28019,7 @@ namespace DeusO.AES70.Controller
                     if (_Observation == null)
                     {
                         HandleAsyncError(
-                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._ObservationHandler));
+                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._ObservationHandler, this._ObservationErrorHandler));
                     }
                 }
             }
@@ -29338,6 +29368,16 @@ namespace DeusO.AES70.Controller
             handler(this, new Tuple<System.Double[]>(Reading));
         }
 
+        private void _ObservationErrorHandler(object sender, NotificationError e)
+        {
+            // The device has removed the subscription.
+            lock (EventLock)
+            {
+                _Observation = null;
+            }
+            OnSubscriptionError(e);
+        }
+
         /// <summary>
         /// Event emitted to signal an asynchronous, periodic, or
         /// conditional-periodic observation. This event returns the complete list
@@ -29358,7 +29398,7 @@ namespace DeusO.AES70.Controller
                     {
                         // subscribe
                         HandleAsyncError(
-                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._ObservationHandler));
+                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._ObservationHandler, this._ObservationErrorHandler));
                     }
                     _Observation += value;
                 }
@@ -29372,7 +29412,7 @@ namespace DeusO.AES70.Controller
                     if (_Observation == null)
                     {
                         HandleAsyncError(
-                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._ObservationHandler));
+                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._ObservationHandler, this._ObservationErrorHandler));
                     }
                 }
             }
@@ -30114,6 +30154,16 @@ namespace DeusO.AES70.Controller
             handler(this, new Tuple<OcaExecutableType, System.UInt32, OneOf.OneOf<OcaProgramResult, OcaCommandSetResult>>(ExecutableType, ExecutableONo, Result));
         }
 
+        private void _ExecutionTerminatedErrorHandler(object sender, NotificationError e)
+        {
+            // The device has removed the subscription.
+            lock (EventLock)
+            {
+                _ExecutionTerminated = null;
+            }
+            OnSubscriptionError(e);
+        }
+
         /// <summary>
         /// Event raised when execution terminates for any reason.
         /// </summary>
@@ -30127,7 +30177,7 @@ namespace DeusO.AES70.Controller
                     {
                         // subscribe
                         HandleAsyncError(
-                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._ExecutionTerminatedHandler));
+                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._ExecutionTerminatedHandler, this._ExecutionTerminatedErrorHandler));
                     }
                     _ExecutionTerminated += value;
                 }
@@ -30141,7 +30191,7 @@ namespace DeusO.AES70.Controller
                     if (_ExecutionTerminated == null)
                     {
                         HandleAsyncError(
-                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._ExecutionTerminatedHandler));
+                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._ExecutionTerminatedHandler, this._ExecutionTerminatedErrorHandler));
                     }
                 }
             }
@@ -30806,6 +30856,16 @@ namespace DeusO.AES70.Controller
             handler(this, new Tuple<OcaJobQueueItem, OcaJobDisposition, System.Byte[]>(QueueItem, Disposition, DispositionDetails));
         }
 
+        private void _JobDisposedErrorHandler(object sender, NotificationError e)
+        {
+            // The device has removed the subscription.
+            lock (EventLock)
+            {
+                _JobDisposed = null;
+            }
+            OnSubscriptionError(e);
+        }
+
         /// <summary>
         /// Event raised when a job queue item is removed from the queue, either
         /// because it has fulfilled its purpose or because it has been explicitly
@@ -30821,7 +30881,7 @@ namespace DeusO.AES70.Controller
                     {
                         // subscribe
                         HandleAsyncError(
-                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._JobDisposedHandler));
+                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._JobDisposedHandler, this._JobDisposedErrorHandler));
                     }
                     _JobDisposed += value;
                 }
@@ -30835,7 +30895,7 @@ namespace DeusO.AES70.Controller
                     if (_JobDisposed == null)
                     {
                         HandleAsyncError(
-                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._JobDisposedHandler));
+                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._JobDisposedHandler, this._JobDisposedErrorHandler));
                     }
                 }
             }
@@ -32805,6 +32865,16 @@ namespace DeusO.AES70.Controller
             handler(this, new Tuple<OcaCounterUpdate[]>(Updates));
         }
 
+        private void _CounterUpdateErrorHandler(object sender, NotificationError e)
+        {
+            // The device has removed the subscription.
+            lock (EventLock)
+            {
+                _CounterUpdate = null;
+            }
+            OnSubscriptionError(e);
+        }
+
         /// <summary>
         /// Event raised when filter conditions are met.
         /// </summary>
@@ -32818,7 +32888,7 @@ namespace DeusO.AES70.Controller
                     {
                         // subscribe
                         HandleAsyncError(
-                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._CounterUpdateHandler));
+                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._CounterUpdateHandler, this._CounterUpdateErrorHandler));
                     }
                     _CounterUpdate += value;
                 }
@@ -32832,7 +32902,7 @@ namespace DeusO.AES70.Controller
                     if (_CounterUpdate == null)
                     {
                         HandleAsyncError(
-                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._CounterUpdateHandler));
+                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._CounterUpdateHandler, this._CounterUpdateErrorHandler));
                     }
                 }
             }
@@ -35461,6 +35531,16 @@ namespace DeusO.AES70.Controller
             handler(this, new Tuple<OcaGroupException[]>(eventData));
         }
 
+        private void _GroupExceptionErrorHandler(object sender, NotificationError e)
+        {
+            // The device has removed the subscription.
+            lock (EventLock)
+            {
+                _GroupException = null;
+            }
+            OnSubscriptionError(e);
+        }
+
         /// <summary>
         /// Event that is emitted whenever a value-setting operation returns a
         /// status other than OK. NOTE. This is an ordinary event that causes a
@@ -35480,7 +35560,7 @@ namespace DeusO.AES70.Controller
                     {
                         // subscribe
                         HandleAsyncError(
-                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._GroupExceptionHandler));
+                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._GroupExceptionHandler, this._GroupExceptionErrorHandler));
                     }
                     _GroupException += value;
                 }
@@ -35494,7 +35574,7 @@ namespace DeusO.AES70.Controller
                     if (_GroupException == null)
                     {
                         HandleAsyncError(
-                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._GroupExceptionHandler));
+                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._GroupExceptionHandler, this._GroupExceptionErrorHandler));
                     }
                 }
             }
@@ -45469,6 +45549,16 @@ namespace DeusO.AES70.Controller
             handler(this, EventArgs.Empty);
         }
 
+        private void _NotificationsDisabledErrorHandler(object sender, NotificationError e)
+        {
+            // The device has removed the subscription.
+            lock (EventLock)
+            {
+                _NotificationsDisabled = null;
+            }
+            OnSubscriptionError(e);
+        }
+
         /// <summary>
         /// Event that is raised when the value of the State property changes from
         /// Normal to EventsDisabled.
@@ -45483,7 +45573,7 @@ namespace DeusO.AES70.Controller
                     {
                         // subscribe
                         HandleAsyncError(
-                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._NotificationsDisabledHandler));
+                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._NotificationsDisabledHandler, this._NotificationsDisabledErrorHandler));
                     }
                     _NotificationsDisabled += value;
                 }
@@ -45497,7 +45587,7 @@ namespace DeusO.AES70.Controller
                     if (_NotificationsDisabled == null)
                     {
                         HandleAsyncError(
-                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._NotificationsDisabledHandler));
+                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._NotificationsDisabledHandler, this._NotificationsDisabledErrorHandler));
                     }
                 }
             }
@@ -45519,6 +45609,16 @@ namespace DeusO.AES70.Controller
             handler(this, new Tuple<System.UInt32[]>(objectList));
         }
 
+        private void _SynchronizeStateErrorHandler(object sender, NotificationError e)
+        {
+            // The device has removed the subscription.
+            lock (EventLock)
+            {
+                _SynchronizeState = null;
+            }
+            OnSubscriptionError(e);
+        }
+
         /// <summary>
         /// Event that is raised when the value of the State property changes from
         /// EventsDisabled to Normal. Event data includes a lists of which objects
@@ -45534,7 +45634,7 @@ namespace DeusO.AES70.Controller
                     {
                         // subscribe
                         HandleAsyncError(
-                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 2)), this._SynchronizeStateHandler));
+                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 2)), this._SynchronizeStateHandler, this._SynchronizeStateErrorHandler));
                     }
                     _SynchronizeState += value;
                 }
@@ -45548,7 +45648,7 @@ namespace DeusO.AES70.Controller
                     if (_SynchronizeState == null)
                     {
                         HandleAsyncError(
-                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 2)), this._SynchronizeStateHandler));
+                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 2)), this._SynchronizeStateHandler, this._SynchronizeStateErrorHandler));
                     }
                 }
             }
@@ -49027,6 +49127,16 @@ namespace DeusO.AES70.Controller
             handler(this, new Tuple<System.UInt16, System.UInt16, OcaGrouperStatusChangeType>(groupIndex, citizenIndex, changeType));
         }
 
+        private void _StatusChangeErrorHandler(object sender, NotificationError e)
+        {
+            // The device has removed the subscription.
+            lock (EventLock)
+            {
+                _StatusChange = null;
+            }
+            OnSubscriptionError(e);
+        }
+
         /// <summary>
         /// Event that is emitted whenever key aspects of a group's status change.
         /// Status events include: - Citizen joins grouper - Citizen leaves grouper
@@ -49044,7 +49154,7 @@ namespace DeusO.AES70.Controller
                     {
                         // subscribe
                         HandleAsyncError(
-                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._StatusChangeHandler));
+                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._StatusChangeHandler, this._StatusChangeErrorHandler));
                     }
                     _StatusChange += value;
                 }
@@ -49058,7 +49168,7 @@ namespace DeusO.AES70.Controller
                     if (_StatusChange == null)
                     {
                         HandleAsyncError(
-                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._StatusChangeHandler));
+                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._StatusChangeHandler, this._StatusChangeErrorHandler));
                     }
                 }
             }
@@ -50811,6 +50921,16 @@ namespace DeusO.AES70.Controller
             handler(this, new Tuple<System.UInt32, OcaLibVolIdentifier, OcaTaskStatus>(TaskID, ProgramID, Status));
         }
 
+        private void _TaskStateChangedErrorHandler(object sender, NotificationError e)
+        {
+            // The device has removed the subscription.
+            lock (EventLock)
+            {
+                _TaskStateChanged = null;
+            }
+            OnSubscriptionError(e);
+        }
+
         /// <summary>
         /// This was not documented in the OCA standard.
         /// </summary>
@@ -50824,7 +50944,7 @@ namespace DeusO.AES70.Controller
                     {
                         // subscribe
                         HandleAsyncError(
-                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._TaskStateChangedHandler));
+                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._TaskStateChangedHandler, this._TaskStateChangedErrorHandler));
                     }
                     _TaskStateChanged += value;
                 }
@@ -50838,7 +50958,7 @@ namespace DeusO.AES70.Controller
                     if (_TaskStateChanged == null)
                     {
                         HandleAsyncError(
-                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._TaskStateChangedHandler));
+                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._TaskStateChangedHandler, this._TaskStateChangedErrorHandler));
                     }
                 }
             }
@@ -56564,6 +56684,16 @@ namespace DeusO.AES70.Controller
             handler(this, new Tuple<OcaMediaSourceConnector, OcaPropertyChangeType, OcaMediaConnectorElement>(SourceConnector, ChangeType, ChangedElement));
         }
 
+        private void _SourceConnectorChangedErrorHandler(object sender, NotificationError e)
+        {
+            // The device has removed the subscription.
+            lock (EventLock)
+            {
+                _SourceConnectorChanged = null;
+            }
+            OnSubscriptionError(e);
+        }
+
         /// <summary>
         /// Event indicating that a media source connector has changed. The change
         /// type indicates if the connector was added, deleted or changed.
@@ -56578,7 +56708,7 @@ namespace DeusO.AES70.Controller
                     {
                         // subscribe
                         HandleAsyncError(
-                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._SourceConnectorChangedHandler));
+                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._SourceConnectorChangedHandler, this._SourceConnectorChangedErrorHandler));
                     }
                     _SourceConnectorChanged += value;
                 }
@@ -56592,7 +56722,7 @@ namespace DeusO.AES70.Controller
                     if (_SourceConnectorChanged == null)
                     {
                         HandleAsyncError(
-                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._SourceConnectorChangedHandler));
+                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 1)), this._SourceConnectorChangedHandler, this._SourceConnectorChangedErrorHandler));
                     }
                 }
             }
@@ -56618,6 +56748,16 @@ namespace DeusO.AES70.Controller
             handler(this, new Tuple<OcaMediaSinkConnector, OcaPropertyChangeType, OcaMediaConnectorElement>(SinkConnector, ChangeType, ChangedElement));
         }
 
+        private void _SinkConnectorChangedErrorHandler(object sender, NotificationError e)
+        {
+            // The device has removed the subscription.
+            lock (EventLock)
+            {
+                _SinkConnectorChanged = null;
+            }
+            OnSubscriptionError(e);
+        }
+
         /// <summary>
         /// Event indicating that a media sink connector has changed. The change
         /// type indicates if the connector was added, deleted or changed.
@@ -56632,7 +56772,7 @@ namespace DeusO.AES70.Controller
                     {
                         // subscribe
                         HandleAsyncError(
-                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 2)), this._SinkConnectorChangedHandler));
+                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 2)), this._SinkConnectorChangedHandler, this._SinkConnectorChangedErrorHandler));
                     }
                     _SinkConnectorChanged += value;
                 }
@@ -56646,7 +56786,7 @@ namespace DeusO.AES70.Controller
                     if (_SinkConnectorChanged == null)
                     {
                         HandleAsyncError(
-                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 2)), this._SinkConnectorChangedHandler));
+                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 2)), this._SinkConnectorChangedHandler, this._SinkConnectorChangedErrorHandler));
                     }
                 }
             }
@@ -56668,6 +56808,16 @@ namespace DeusO.AES70.Controller
             handler(this, new Tuple<OcaMediaConnectorStatus>(eventData));
         }
 
+        private void _ConnectorStatusChangedErrorHandler(object sender, NotificationError e)
+        {
+            // The device has removed the subscription.
+            lock (EventLock)
+            {
+                _ConnectorStatusChanged = null;
+            }
+            OnSubscriptionError(e);
+        }
+
         /// <summary>
         /// Event indicating that the status of a source or sink connector has
         /// changed.
@@ -56682,7 +56832,7 @@ namespace DeusO.AES70.Controller
                     {
                         // subscribe
                         HandleAsyncError(
-                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 3)), this._ConnectorStatusChangedHandler));
+                          device.Subscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 3)), this._ConnectorStatusChangedHandler, this._ConnectorStatusChangedErrorHandler));
                     }
                     _ConnectorStatusChanged += value;
                 }
@@ -56696,7 +56846,7 @@ namespace DeusO.AES70.Controller
                     if (_ConnectorStatusChanged == null)
                     {
                         HandleAsyncError(
-                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 3)), this._ConnectorStatusChangedHandler));
+                          device.Unsubscribe(new OcaEvent(ObjectNumber, new OcaEventID(3, 3)), this._ConnectorStatusChangedHandler, this._ConnectorStatusChangedErrorHandler));
                     }
                 }
             }

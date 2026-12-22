@@ -89,6 +89,39 @@ namespace DeusO.AES70.Controller
         }
 
         /// <summary>
+        /// This event is triggered when the device terminated a subscription. The
+        /// handlers of the corresponding event have been removed, adding a handler
+        /// again creates a new subscription. The most common reason is that the
+        /// object has been removed, see <see cref="ObjectRemoved" />.
+        /// </summary>
+        public event EventHandler<NotificationError> SubscriptionError;
+
+        /// <summary>
+        /// This event is triggered once when the device reports that the object has
+        /// been removed. This happens in addition to <see cref="SubscriptionError" />
+        /// and requires at least one event handler on the object.
+        /// </summary>
+        public event EventHandler ObjectRemoved;
+
+        private int removed = 0;
+
+        /// <summary>
+        /// Used to trigger <see cref='SubscriptionError'/> and <see cref='ObjectRemoved'/>.
+        /// </summary>
+        protected void OnSubscriptionError(NotificationError e)
+        {
+            var handler = SubscriptionError;
+            if (handler != null) handler(this, e);
+
+            if (e.Type == NotificationExceptionType.ObjectDeleted &&
+                System.Threading.Interlocked.Exchange(ref removed, 1) == 0)
+            {
+                var removed_handler = ObjectRemoved;
+                if (removed_handler != null) removed_handler(this, EventArgs.Empty);
+            }
+        }
+
+        /// <summary>
         /// Execute a task and handle any exceptions by triggering <see cref='AsyncError'/>.
         /// </summary>
         protected void HandleAsyncError(Task task)
@@ -245,6 +278,28 @@ namespace DeusO.AES70.Controller
             this.SynchronizeAllPropertiesHandler(data.Item1, data.Item2, data.Item3);
         }
 
+        // set when the device terminated the property change subscription
+        private volatile bool terminated = false;
+
+        /// <summary>
+        /// <c>true</c> if property values are being kept up to date. This becomes
+        /// <c>false</c> when the device terminates the subscription, see
+        /// <see cref="Base.SubscriptionError" />. The properties will not be
+        /// updated anymore, use <c>FetchProperties()</c> to create a new instance.
+        /// </summary>
+        public bool IsSynchronized
+        {
+            get { return HandlerCount > 0 && !terminated; }
+        }
+
+        private void ObjectSubscriptionErrorHandler(object sender, NotificationError e)
+        {
+            if (e.Event.EventID.DefLevel != 1 || e.Event.EventID.EventIndex != 1) return;
+
+            terminated = true;
+            OnSubscriptionError(e);
+        }
+
         /// <summary>
         /// Register that some handler will be listening for ProperyChangedEvents
         /// internally.
@@ -269,6 +324,7 @@ namespace DeusO.AES70.Controller
 
             if (count == 1)
             {
+                o.SubscriptionError += this.ObjectSubscriptionErrorHandler;
                 ((OcaRootBase)o).OcaPropertyChanged += this.OcaPropertyChangedHandler;
             }
 
@@ -285,6 +341,7 @@ namespace DeusO.AES70.Controller
             if (count == 0 && this is OcaRootPropertiesBase)
             {
                 ((OcaRootBase)o).OcaPropertyChanged -= this.OcaPropertyChangedHandler;
+                o.SubscriptionError -= this.ObjectSubscriptionErrorHandler;
             }
         }
 
@@ -412,8 +469,8 @@ namespace DeusO.AES70.Controller
         /// </summary>
         public IRemoteObject Item;
 
-        private ObjectPropertiesBase _properties;
-        private TaskCompletionSource<ObjectPropertiesBase> _properties_source;
+        // protected by lock (this)
+        private Task<ObjectPropertiesBase> _properties;
 
         private Dictionary<string, ObjectTree> _rolemap;
         private TaskCompletionSource<Dictionary<string, ObjectTree>> _rolemap_source;
@@ -527,31 +584,27 @@ namespace DeusO.AES70.Controller
         /// to be cached.</param>
         public async Task<ObjectPropertiesBase> FetchProperties(HashSet<string> blacklist = null)
         {
-            ObjectPropertiesBase p = _properties;
-
-            if (p != null) return p;
-
             if (blacklist != null)
             {
                 return await Item.FetchProperties(blacklist);
             }
 
-            TaskCompletionSource<ObjectPropertiesBase> tmp;
+            Task<ObjectPropertiesBase> task;
 
             lock (this)
             {
-                tmp = _properties_source;
+                task = _properties;
 
-                if (tmp == null)
-                    _properties_source = new TaskCompletionSource<ObjectPropertiesBase>();
+                // Fetch again after an error or if the properties are not being
+                // updated anymore.
+                bool is_stale = task != null && task.IsCompleted &&
+                                (task.Status != TaskStatus.RanToCompletion || !task.Result.IsSynchronized);
+
+                if (task == null || is_stale)
+                    _properties = task = Item.FetchProperties();
             }
 
-            if (tmp != null)
-                return await tmp.Task;
-
-            _properties = await Item.FetchProperties();
-
-            return _properties;
+            return await task;
         }
 
         /// <summary>

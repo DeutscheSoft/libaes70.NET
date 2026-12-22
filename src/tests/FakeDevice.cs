@@ -21,7 +21,10 @@ public sealed class FakeDevice : IDisposable
     /// <summary>All methods which have been called.</summary>
     public readonly ConcurrentQueue<OcaMethodID> Calls = new ConcurrentQueue<OcaMethodID>();
 
-    /// <summary>Returns the response status for a method.</summary>
+    /// <summary>
+    /// Returns the response status for a method of the subscription manager.
+    /// All other objects do not implement any methods.
+    /// </summary>
     public Func<OcaMethodID, OcaStatus> GetStatus = method => OcaStatus.OK;
 
     /// <summary>The connected controller.</summary>
@@ -57,8 +60,11 @@ public sealed class FakeDevice : IDisposable
                 {
                     foreach (var command in message.OfType<CommandRrq>())
                     {
+                        bool isSubscriptionManager = command.target == OcaManagerDefaultObjectNumbers.SubscriptionManager;
+                        OcaStatus status = isSubscriptionManager ? GetStatus(command.method) : OcaStatus.NotImplemented;
+
                         Calls.Enqueue(command.method);
-                        Send(new Response(command.handle, GetStatus(command.method), new Parameters()));
+                        Send(new Response(command.handle, status, new Parameters()));
                     }
                 }
             }

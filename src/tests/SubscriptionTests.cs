@@ -154,6 +154,76 @@ public class SubscriptionTests
         Assert.Equal(new[] { FakeDevice.AddSubscription2, FakeDevice.AddSubscription2 }, fake.Calls);
     }
 
+    private static byte[] ExceptionData(NotificationExceptionType type)
+    {
+        return new byte[] { (byte)type, 1, 0, 0 };
+    }
+
+    [Theory(Timeout = TIMEOUT)]
+    [InlineData(NotificationExceptionType.ObjectDeleted)]
+    [InlineData(NotificationExceptionType.CanceledByDevice)]
+    public async Task ObjectsAreNotifiedOfExceptions(NotificationExceptionType type)
+    {
+        using var fake = await FakeDevice.Create();
+        var sensor = new OcaIdentificationSensor(fake.Controller, 4096);
+        var errors = new ConcurrentQueue<NotificationError>();
+        int removed = 0;
+        int changes = 0;
+
+        sensor.SubscriptionError += (sender, e) => errors.Enqueue(e);
+        sensor.ObjectRemoved += (sender, e) => Interlocked.Increment(ref removed);
+        sensor.OcaPropertyChanged += (sender, e) => Interlocked.Increment(ref changes);
+
+        OcaIdentificationSensorProperties properties = await sensor.FetchProperties();
+        Assert.True(properties.IsSynchronized);
+
+        var propertyErrors = new ConcurrentQueue<NotificationError>();
+        properties.SubscriptionError += (sender, e) => propertyErrors.Enqueue(e);
+
+        // also subscribe to a second event of the same object
+        sensor.Identify += (sender, e) => { };
+        await Wait.Until(() => fake.Calls.Count(m => m.Equals(FakeDevice.AddSubscription2)) == 2, "Not subscribed.");
+
+        var event2 = new OcaEvent(4096, new OcaEventID(4, 1));
+
+        fake.Send(new Notification2(new OcaEvent(4096, new OcaEventID(1, 1)), true, ExceptionData(type)));
+        fake.Send(new Notification2(event2, true, ExceptionData(type)));
+        await Wait.Until(() => errors.Count == 2, "Errors were not reported.");
+
+        Assert.Equal(type, errors.First().Type);
+        Assert.Equal(event2, errors.Last().Event);
+        Assert.Equal(type == NotificationExceptionType.ObjectDeleted ? 1 : 0, removed);
+        Assert.False(properties.IsSynchronized);
+        Assert.Single(propertyErrors);
+
+        // Handlers have been removed, adding one subscribes asensor.
+        int count = fake.Calls.Count;
+        sensor.OcaPropertyChanged += (sender, e) => Interlocked.Increment(ref changes);
+        await Wait.Until(() => fake.Calls.Count == count + 1, "Not subscribed asensor.");
+        Assert.Equal(FakeDevice.AddSubscription2, fake.Calls.Last());
+        Assert.Equal(0, changes);
+    }
+
+    [Fact(Timeout = TIMEOUT)]
+    public async Task ObjectTreeFetchesStalePropertiesAgain()
+    {
+        using var fake = await FakeDevice.Create();
+        var node = new ObjectTree(new OcaGain(fake.Controller, 4096));
+
+        // concurrent calls share the result
+        var results = await Task.WhenAll(node.FetchProperties(), node.FetchProperties());
+        Assert.Same(results[0], results[1]);
+        Assert.Same(results[0], await node.FetchProperties());
+
+        fake.Send(new Notification2(new OcaEvent(4096, new OcaEventID(1, 1)), true,
+                                    ExceptionData(NotificationExceptionType.ObjectDeleted)));
+        await Wait.Until(() => !results[0].IsSynchronized, "Properties are still synchronized.");
+
+        ObjectPropertiesBase properties = await node.FetchProperties();
+        Assert.NotSame(results[0], properties);
+        Assert.True(properties.IsSynchronized);
+    }
+
     [DeviceTheory]
     [InlineData(null)]
     [InlineData(false)]
